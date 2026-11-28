@@ -6,7 +6,7 @@ updated: '2026-11-28'
 workflow: 'bmad-create-epics-and-stories (Fast Path)'
 inputDocuments:
   - '_bmad-output/planning-artifacts/prds/prd-G99-byfuglien-risoy-sonsteng-2026-10-19/prd.md (status: final, 2026-11-11)'
-  - '_bmad-output/planning-artifacts/architecture/architecture-G99-byfuglien-risoy-sonsteng-2026-11-22/ARCHITECTURE-SPINE.md (status: draft, AD-1–AD-17 [ADOPTED] av Elias, venter gruppevedtak)'
+  - '_bmad-output/planning-artifacts/architecture/architecture-G99-byfuglien-risoy-sonsteng-2026-11-22/ARCHITECTURE-SPINE.md (status: final; AD-1–AD-18 vedtatt av gruppen 2026-11-28)'
   - '_bmad-output/planning-artifacts/ux-designs/ux-G99-byfuglien-risoy-sonsteng-2026-11-02/EXPERIENCE.md (status: draft, 2026-11-13)'
   - '_bmad-output/planning-artifacts/ux-designs/ux-G99-byfuglien-risoy-sonsteng-2026-11-02/DESIGN.md (status: draft, 2026-11-13)'
   - '_bmad-output/planning-artifacts/product-brief.md'
@@ -22,7 +22,7 @@ Dette dokumentet bryter ned kravene i PRD-en, UX-spesifikasjonen (DESIGN.md + EX
 
 - PRD-en styrer krav og begreper (Glossary brukes uten synonymer). Arkitekturspinen styrer *hvordan* det bygges. UX-spinene styrer atferd og utseende; spinene vinner over wireframes og mocker.
 - Ingen story utvider scope utover PRD §8.1. Ukevisning, dagsvisning med tidsluker, separat oppgavestyring, flerbruker, OCR, «godkjenn alle», angrefunksjon og duplikatkontroll er utenfor v1 (PRD §7).
-- Arkitekturen er `status: draft`: AD-1–AD-17 er godkjent av arkitekturansvarlig (Elias) og venter gruppevedtak. Endres en AD ved gruppevedtaket, må berørte stories oppdateres (se «Åpne punkter som backloggen ikke avgjør» nederst).
+- Arkitekturen er `status: final`: AD-1–AD-18 er vedtatt av gruppen 2026-11-28. Endres en AD senere, må berørte stories oppdateres (`bmad-correct-course`).
 - Domenefelt i kode heter som i AD-4 og Consistency Conventions (`tittel`, `ansvarsomrade`, `startdato`, `sluttdato`, `kategori`, `merknader`, `kildeutdrag`, `feltstatus`). Brukertekst er norsk bokmål (C-8).
 
 ## Requirements Inventory
@@ -106,7 +106,7 @@ Dette dokumentet bryter ned kravene i PRD-en, UX-spesifikasjonen (DESIGN.md + EX
 
 *Fra arkitekturspinen (AD-1–AD-17, Consistency Conventions, Stack, Structural Seed). Ingen startmal («starter template») er valgt; Epic 1 Story 1 setter opp prosjektskjelettet etter Structural Seed.*
 
-- AR-1 (Structural Seed, Stack): Repo-struktur `client/`, `server/{main.ts,http,core,adapters}`, `shared/`, `prompts/analyse/`, `testdata/`, `tests/`, `data/` (gitignored), `.github/workflows/`. Stack og versjoner som i spinen (Node 24/26, TypeScript 7.0.2, React 19.3, Vite 8.3, Express 5.3, zod 4.6, @anthropic-ai/sdk 1.12, mammoth 1.13, unpdf 2.2, date-fns 4.4, Vitest 5.1, concurrently 10.0). `package-lock.json` committes. Ingen komponentbibliotek.
+- AR-1 (Structural Seed, Stack): Repo-struktur `client/`, `server/{main.ts,http,core,adapters}`, `shared/`, `prompts/analyse/`, `testdata/`, `tests/`, `data/` (gitignored), `.github/workflows/`. Stack og versjoner som i spinen (Node 24/26, TypeScript 7.0.2, React 19.3, Vite 8.3, Express 5.3, zod 4.6, @anthropic-ai/sdk 1.12, mammoth 1.13, unpdf 2.2, date-fns 4.4, Vitest 5.1, concurrently 10.0; dev: jsdom 29.1, @testing-library/react 16.3, @testing-library/dom 10.4). `engines` `^24.0.0 || >=26.0.0`. `package-lock.json` committes. Ingen komponentbibliotek. Structural Seed har i tillegg `testdata/demo/`, `testdata/eval/`, `scripts/` og `eval-rapporter/` (gruppevedtak 2026-11-28).
 - AR-2 (Skript): `npm run demo` (bygger klient, starter med `--demo`, leser aldri `.env`), `npm start` (leser `.env` hvis den finnes), `npm run dev` (Vite + server, `/api` proxy), `npm test`, `npm run typecheck`, `npm run build`, `npm run eval`.
 - AR-3 (AD-1): Server lytter bare på `127.0.0.1`; 403 når `Host` ikke er `127.0.0.1:PORT`/`localhost:PORT`. `ANTHROPIC_API_KEY`/`ANTHROPIC_MODEL` leses bare på serveren, logges aldri; `.env.example` uten verdier.
 - AR-4 (AD-2): Gjennomgangen lever bare i klientens tilstand på øverste nivå; ingen router som nullstiller tilstand; fullføring i ett kall; ingen kall når ingen forslag er godkjent; knappen sperret mens kallet pågår.
@@ -118,7 +118,7 @@ Dette dokumentet bryter ned kravene i PRD-en, UX-spesifikasjonen (DESIGN.md + EX
 - AR-10 (AD-8): Fast pipeline-rekkefølge for `POST /api/analyze`: filstørrelse → format fra innhold (`PK`/`%PDF`) → tekstuttrekk → `rensTekst` → tom tekst → tegngrense → `AnalysisProvider` → strukturkontroll (råskjema) → FR-17-behandling → FR-28-verifisering mot samme tekst → svar. Kun i minnet; ingen logging av dokument/tekst. Én analyse om gangen (`ANALYSIS_BUSY`).
 - AR-11 (AD-9): Bare `server/adapters/anthropic` kaller Anthropic. `maxRetries: 0`; kjernen gjør høyst ett nytt forsøk ved nettverksfeil/429/5xx; ett `AbortSignal` for hele fristen; `MODEL_NOT_CONFIGURED` uten `ANTHROPIC_MODEL`; instruksjoner som system-del, dokumenttekst avgrenset som data.
 - AR-12 (AD-10): Demo-modus via `--demo` eller `DEMO_MODE=true|1`, fast for prosessen, skrevet i terminalen; aldri automatisk; `GET /api/status` og hvert analysesvar har `demoMode`; demo-adapteren returnerer fasit i råskjemaet.
-- AR-13 (AD-11): Testdokumenter gjenkjennes via SHA-256 av `sammenligningsnokkel(tekst)` i et manifest; ukjent = `DEMO_UNKNOWN_DOCUMENT`; `npm test` sjekker hash og at alle fasit-kildeutdrag verifiseres.
+- AR-13 (AD-11): Testdokumenter gjenkjennes via SHA-256 av `sammenligningsnokkel(tekst)` i `testdata/demo/manifest.json`; ukjent = `DEMO_UNKNOWN_DOCUMENT`; `npm test` sjekker hash og at alle kildeutdrag i demo-svarene verifiseres. Demo-svar (`testdata/demo/`, `RaattForslag`, kan inneholde bevisste kanttilfeller som gir *ugyldig* i F7) og eval-fasit (`testdata/eval/`, ren fasit for SM-3, bare lest av `npm run eval`) er adskilt; dokumentene ligger i `testdata/`.
 - AR-14 (AD-12): Konstanter i `shared/`: analysefrist 120 s (klient venter ≥ 130 s), `MAX_FILE_BYTES` = 10 MiB, `MAX_TEXT_CHARS` = 100 000, `MAX_NOTE_CHARS` = 5 000 (telt med `tellTegn()` etter CRLF→`\n`; HTML `maxlength` brukes ikke), JSON-kropper 1 MB.
 - AR-15 (AD-13): Innhold fra dokumenter og modellsvar rendres som tekst i React; ingen `dangerouslySetInnerHTML`.
 - AR-16 (AD-14): `npm test` uten nøkkel og nett; leverandør, frist og `DATA_FILE` injiseres; CI (GitHub Actions) kjører typesjekk, test og build på Node 24 og 26 uten hemmeligheter.
@@ -127,6 +127,7 @@ Dette dokumentet bryter ned kravene i PRD-en, UX-spesifikasjonen (DESIGN.md + EX
 - AR-19 (AD-17): Alle forespørsels- og svarformer i `shared/api.ts`. `AktivitetInput` (uten `id`) avviser ukjente felt. Fullføring `{ aktiviteter: AktivitetInput[] }`. Feil alltid `{ code, message, details? }` via global feilhåndterer.
 - AR-20 (Konvensjoner): Feilkodelisten i `shared/` (14 koder); `message` på norsk; bare `ANALYSIS_TIMEOUT`, `ANALYSIS_FAILED`, `MODEL_NOT_CONFIGURED` får setningen om demo-modus. Tekstnormalisering: `rensTekst` (NFC, CRLF/CR→`\n`) og `sammenligningsnokkel` (`rensTekst` + alt hvitt rom inkl. U+00A0 → ett mellomrom, trimmet). Opplasting som rå bytes; filnavn `encodeURIComponent`-kodet i egen header, bare til visning. Konfigurasjon bare via miljøvariabler og CLI-flagg (`PORT` 3000, `DATA_FILE` `data/plan.json`); opptatt port gir norsk melding. Express 5 SPA-fallback `/{*splat}` etter `/api/*`. Logging uten nøkkel, dokumenttekst eller merknader.
 - AR-21 (API-kontrakt): `GET /api/status`, `GET /api/activities`, `POST /api/activities`, `PUT /api/activities/:id`, `DELETE /api/activities/:id`, `POST /api/analyze`, `POST /api/review/commit`.
+- AR-23 (AD-18): DOM-testmiljø: jsdom og @testing-library/react (+ peer @testing-library/dom) som devDependencies; klienttester kjører i Vitest-miljøet `jsdom`, `shared/`/`server/`-tester i `node`; komponenttester av F4-skjemaet og gjennomgangsflyten (F6–F8) inngår i `npm test` og CI, uten nøkkel, nett eller ekte planfil; erstatter ikke manuell kontroll av fokus, kontrast og projektor.
 - AR-22 (Deferred, ikke stories): Playwright-test av demo-flyten er «bør» og legges til hvis tiden tillater; samtidige faner synkroniseres ikke (nevnes i README); ingen idempotensnøkkel; ESLint ikke påkrevd.
 
 ### UX Design Requirements
@@ -263,7 +264,7 @@ Troppssjefen kan analysere egne (fiktive) dokumenter med Anthropic-språkmodelle
 | 2 | 2.4 | Åpne aktivitetsdetaljer |
 | 2 | 2.5 | Redigere aktivitet |
 | 2 | 2.6 | Slette aktivitet med bekreftelse |
-| 3 | 3.1 | Demo-modus med fiktive testdokumenter og fasit |
+| 3 | 3.1 | Demo-modus med fiktive testdokumenter og demo-svar |
 | 3 | 3.2 | Aktivitetsforslag med feltstatus og verifiserte kildeutdrag |
 | 3 | 3.3 | Laste opp dokument med tydelige avvisninger |
 | 3 | 3.4 | Gjennomgå forslag med kildeutdrag |
@@ -280,9 +281,10 @@ Troppssjefen kan analysere egne (fiktive) dokumenter med Anthropic-språkmodelle
 
 ### Teststrategi i backloggen
 
-- **Automatiske tester (Vitest, `npm test`):** all deterministisk logikk ligger i rene funksjoner i `shared/` og `server/` og testes uten nøkkel, nett og ekte planfil (NFR-10, AD-14). Klientlogikk (f.eks. tilstand for gjennomgang, månedsfordeling, rutenett, valideringsvisning) trekkes ut i rene funksjoner som testes på samme måte.
-- **UI-atferd** (fokus, modaler, tastatur, aria-live, visuell kontroll) kontrolleres manuelt mot akseptansekriteriene og samlet i sjekklisten i Story 3.10. Der en story sier «komponenttest» eller «klienttest», betyr det test av slik uttrukket logikk, ikke DOM-rendering.
-- Stacken i arkitekturen har ikke et DOM-testmiljø (f.eks. jsdom eller Testing Library). Å legge det til er et teknologivalg som ikke er avklart (se Åpne punkter). Playwright er «bør» (AR-22).
+- **Automatiske tester (Vitest, `npm test`):** deterministisk logikk ligger i rene funksjoner i `shared/` og `server/` og testes i miljøet `node` uten nøkkel, nett og ekte planfil (NFR-10, AD-14).
+- **Komponenttester (AD-18, gruppevedtak 2026-11-28):** klientkomponenter testes med `@testing-library/react` i Vitest-miljøet `jsdom`, med falske `/api`-svar. Påkrevd for F4-skjemaet (Story 1.5, 1.6, 2.5) og gjennomgangsflyten (Story 3.3–3.8); ellers der en story sier «komponenttest» eller «klienttest».
+- **Manuell kontroll:** synlig fokus, kontrast, projektor og skjermleser kan ikke bevises i jsdom og kontrolleres med sjekklisten i Story 3.10. Playwright er «bør» (AR-22).
+- **Testdata:** demo-svar i `testdata/demo/` testes av `npm test`; eval-fasit i `testdata/eval/` brukes bare av `npm run eval` (Story 4.4).
 
 ## Epic 1: Kjørbar app med årshjul og manuell registrering
 
@@ -294,7 +296,7 @@ As a utvikler i gruppen,
 I want et kjørbart prosjektskjelett med lokal server, app-skall, design-tokener og CI,
 So that alle senere stories bygger på samme struktur, samme sikkerhetsgrenser og samme visuelle grunnlag.
 
-**Krav:** NFR-7 (fokus), NFR-8, C-4, C-6, C-8, AR-1, AR-2, AR-3, AR-12 (flagg og status), AR-14 (JSON-grense), AR-16 (CI), AR-17, AR-19 (feilformat), AR-20 (konfigurasjon, port, SPA-fallback, logging), AR-21 (`GET /api/status`), UX-DR1, UX-DR2, UX-DR3, UX-DR39 (tabulatorrekkefølge i toppfeltet)
+**Krav:** NFR-7 (fokus), NFR-8, C-4, C-6, C-8, AR-1, AR-2, AR-3, AR-12 (flagg og status), AR-14 (JSON-grense), AR-16 (CI), AR-17, AR-19 (feilformat), AR-20 (konfigurasjon, port, SPA-fallback, logging), AR-21 (`GET /api/status`), UX-DR1, UX-DR2, UX-DR3, UX-DR39 (tabulatorrekkefølge i toppfeltet), AR-23
 **Avhenger av:** Ingen
 
 **Acceptance Criteria:**
@@ -356,8 +358,13 @@ So that alle senere stories bygger på samme struktur, samme sikkerhetsgrenser o
 **And** `.github/workflows/` kjører `npm ci`, `npm run typecheck`, `npm test` og `npm run build` på Node 24 og 26 uten hemmeligheter, og jobben er grønn
 **And** README-skjelettet beskriver installasjon, `npm run demo`, `npm start`, `npm run dev`, støttede Node-versjoner og nettlesere (siste Edge og Chrome støttes; Firefox og Safari stikkprøves manuelt)
 
+**Given** devDependencies `jsdom`, `@testing-library/react` og `@testing-library/dom` med versjonene i Stack (AD-18)
+**When** `npm test` kjører
+**Then** tester under `client/` (eller `tests/client/`) kjører i Vitest-miljøet `jsdom`, og tester av `shared/` og `server/` kjører i `node`
+**And** en første komponenttest som rendrer app-skallet og finner produktnavnet i toppfeltet, er grønn uten nøkkel og nett
+
 **Tekniske notater:**
-- Mapper etter Structural Seed: `client/`, `server/{main.ts,http,core,adapters}`, `shared/`, `prompts/analyse/`, `testdata/`, `tests/`, `data/` (gitignored), `.github/workflows/`. Tomme mapper kan ha `.gitkeep`. `package-lock.json` committes. Versjoner som i spinens Stack.
+- Mapper etter Structural Seed: `client/`, `server/{main.ts,http,core,adapters}`, `shared/`, `prompts/analyse/`, `testdata/` (med `demo/` og `eval/`), `tests/`, `scripts/`, `eval-rapporter/`, `data/` (gitignored), `.github/workflows/`. Tomme mapper kan ha `.gitkeep`. `package-lock.json` committes. Versjoner som i spinens Stack.
 - TypeScript 7.0.2: én `tsconfig` med `"types": ["node"]` og DOM-typer for klienten; ingen `baseUrl`, ingen `moduleResolution: node`; ikke ts-node/typescript-eslint. Serveren kjøres med `tsx`.
 - `server/main.ts` tolker `--demo`/`DEMO_MODE`, `PORT`, `DATA_FILE` og komponerer appen. Lag en fabrikk (f.eks. `lagApp({ demoMode, port })`) slik at tester kan starte appen på en tilfeldig port.
 - `server/http/`: Host-sjekk (AD-1), `GET /api/status`, global feilhåndterer, statiske filer og SPA-fallback i rekkefølgen `/api/*` → filer → `/{*splat}`.
@@ -666,7 +673,7 @@ As a troppssjef,
 I want å se med en gang hvilke felt som må rettes og hvorfor, og hvor mye en for lang merknad må kortes,
 So that jeg retter feilene raskt uten å miste det jeg har skrevet.
 
-**Krav:** FR-2, FR-6, NFR-4, NFR-7, AR-9, AR-14 (`MAX_NOTE_CHARS`, ikke `maxlength`), UX-DR6 (tegnteller), UX-DR7, UX-DR8, UX-DR9 (bekreftelse i samme modal), UX-DR24 («Lagre» alltid aktiverbar, «Forkaste endringene?»), UX-DR40
+**Krav:** FR-2, FR-6, NFR-4, NFR-7, AR-9, AR-14 (`MAX_NOTE_CHARS`, ikke `maxlength`), UX-DR6 (tegnteller), UX-DR7, UX-DR8, UX-DR9 (bekreftelse i samme modal), UX-DR24 («Lagre» alltid aktiverbar, «Forkaste endringene?»), UX-DR40, AR-23
 **Avhenger av:** Story 1.5
 
 **Acceptance Criteria:**
@@ -741,6 +748,7 @@ So that jeg retter feilene raskt uten å miste det jeg har skrevet.
 ## Epic 2: Månedsvisning og vedlikehold av aktiviteter
 
 Troppssjefen kan zoome fra årshjulet til en måned med ISO-uker, navigere direkte mellom måneder (også over årsskiftet), finne hver aktivitet via rutenettet eller dagsoversikten, og åpne, redigere og slette aktiviteter. Bygger på Epic 1; krever ingen senere epic.
+- Komponenttester (Testing Library + jsdom, AD-18): «! Må rettes:» ved forlatt felt, feiloppsummering med lenker og fokus til første feil, tegnteller ved 5 000/5 001 tegn, «Forkaste endringene?» med «Fortsett redigeringen» som standardvalg.
 
 ### Story 2.1: Zoome fra årshjulet til månedsvisning med ISO-uker
 
@@ -1171,10 +1179,10 @@ So that planen viser det som faktisk skal skje, uten at jeg sletter noe ved et u
 
 Troppssjefen kan laste opp et fiktivt testdokument, få aktivitetsforslag med feltstatus og verifiserte kildeutdrag, kontrollere, redigere, godkjenne eller avvise hvert forslag, og fullføre med atomisk lagring eller forkaste gjennomgangen. Hele kjerneflyten fungerer uten API-nøkkel (sensors vei, C-5). Bygger på Epic 1 og 2.
 
-### Story 3.1: Demo-modus med fiktive testdokumenter og fasit
+### Story 3.1: Demo-modus med fiktive testdokumenter og demo-svar
 
 As a sensor,
-I want å kunne kjøre appen i en tydelig merket demo-modus med fiktive testdokumenter som gjenkjennes på innhold og har fasit,
+I want å kunne kjøre appen i en tydelig merket demo-modus med fiktive testdokumenter som gjenkjennes på innhold og har forhåndsdefinerte demo-svar,
 So that kjerneflyten kan demonstreres og testes deterministisk uten API-nøkkel eller språkmodell.
 
 **Krav:** FR-18, FR-30, NFR-10 (demo mot fasit), C-1, C-3, C-5, AR-2, AR-12, AR-13, AR-18, AR-20, UX-DR30
@@ -1188,10 +1196,10 @@ So that kjerneflyten kan demonstreres og testes deterministisk uten API-nøkkel 
 **And** hvert dokument er merket som fiktivt både i filnavnet (`…_FIKTIV.docx` / `…_FIKTIV.pdf`) og i selve teksten (for eksempel «FIKTIVT DOKUMENT – kun til testing»), og ingen dokumenter stammer fra Forsvaret (C-1)
 
 **Given** testdokumentene med aktiviteter
-**When** fasitfilene leses
-**Then** hver fasit er en liste i formen `RaattForslag` (AD-16) med verdi og KI-status `ok`/`usikker`/`manglende` per felt, valgfri merknad og kildeutdrag som strenger
-**And** fasitene dekker samlet minst disse tilfellene: komplett forslag, éndagsaktivitet, frist med én dato, flerdagsaktivitet over årsskiftet (30.12.2026–02.01.2027), manglende ansvarsområde, usikker kategori, manglende sluttdato, usikker sluttdato, ukeangivelse uten dag gitt som manglende dato, sluttdato før startdato slik dokumentet faktisk angir den, merknad over flere avsnitt, merknad over `MAX_NOTE_CHARS` (5 000), forslag uten kildeutdrag, forslag med flere kildeutdrag og et kildeutdrag som bare avviker fra dokumentteksten i mellomrom eller linjeskift
-**And** minst ett testdokument har ingen aktiviteter og en fasit som er en tom liste (brukes for FR-19)
+**When** demo-svarene i `testdata/demo/` leses
+**Then** hvert demo-svar er en liste i formen `RaattForslag` (AD-16) med verdi og KI-status `ok`/`usikker`/`manglende` per felt, valgfri merknad og kildeutdrag som strenger
+**And** demo-svarene dekker samlet minst disse tilfellene (de som gir *ugyldig* i F7, er bevisste demo-kanttilfeller etter gruppevedtak 2026-11-28 og hører ikke til eval-fasiten): komplett forslag, éndagsaktivitet, frist med én dato, flerdagsaktivitet over årsskiftet (30.12.2026–02.01.2027), manglende ansvarsområde, usikker kategori, manglende sluttdato, usikker sluttdato, ukeangivelse uten dag gitt som manglende dato, sluttdato før startdato slik dokumentet faktisk angir den, merknad over flere avsnitt, merknad over `MAX_NOTE_CHARS` (5 000), forslag uten kildeutdrag, forslag med flere kildeutdrag og et kildeutdrag som bare avviker fra dokumentteksten i mellomrom eller linjeskift
+**And** minst ett testdokument har ingen aktiviteter og et demo-svar som er en tom liste (brukes for FR-19)
 
 **Given** `shared/` fra Epic 1
 **When** `sammenligningsnokkel(tekst)` kalles
@@ -1205,15 +1213,16 @@ So that kjerneflyten kan demonstreres og testes deterministisk uten API-nøkkel 
 **And** den skannede PDF-en gir tom tekst (eller bare hvitt rom), ikke en feil
 **And** et skadet dokument gir en feil som kjernen kan oversette til `DOCUMENT_UNREADABLE`
 
-**Given** `testdata/manifest.json` kobler SHA-256 av `sammenligningsnokkel(rensTekst(uttrukket tekst))` til en fasitfil
+**Given** `testdata/demo/manifest.json` kobler SHA-256 av `sammenligningsnokkel(rensTekst(uttrukket tekst))` til en demo-svarfil i `testdata/demo/`
 **When** `npm test` kjører
 **Then** testen trekker ut teksten fra hvert testdokument på nytt, regner ut hashen og sjekker at den stemmer med manifestet
-**And** hver fasitfil i manifestet består strukturkontrollen mot `RaattForslag`
+**And** hver demo-svarfil i manifestet består strukturkontrollen mot `RaattForslag`
+**And** demo-adapteren og `npm test`s demo-kontroller leser ingenting fra `testdata/eval/`
 **And** testen feiler med en forståelig melding som nevner dokumentet når en hash ikke stemmer (for eksempel etter en oppdatering av mammoth eller unpdf)
 
 **Given** serveren er startet i demo-modus og demo-adapteren er koblet til `AnalysisProvider`-porten i `server/main.ts`
 **When** demo-adapteren får en renset tekst med kjent hash
-**Then** den returnerer fasiten for dokumentet i råskjemaet, likt hver gang (FR-18)
+**Then** den returnerer demo-svaret for dokumentet i råskjemaet, likt hver gang (FR-18)
 **And** to dokumenter med samme tekst men ulikt filnavn gir samme resultat (filnavn brukes ikke)
 
 **Given** demo-adapteren får en tekst uten treff i manifestet
@@ -1241,9 +1250,9 @@ So that kjerneflyten kan demonstreres og testes deterministisk uten API-nøkkel 
 **Tekniske notater:**
 - `shared/normalisering.ts` (eller tilsvarende eksisterende modul): legg til `sammenligningsnokkel`. `shared/raaskjema.ts`: zod-skjema `RaattForslag` (bare struktur og typer, ingen verdiregler, AD-16). KI-status-typen har bare `ok`/`usikker`/`manglende`.
 - Porter i `server/core/ports.ts`: `AnalysisProvider` (renset tekst + `AbortSignal` → `RaattForslag[]`) og `TextExtractor` (bytes + format → tekst). Adaptere: `server/adapters/demo/`, `server/adapters/tekstuttrekk/`. Bare `server/main.ts` kobler dem (Invariants).
-- `testdata/`: dokumentene, `manifest.json`, `fasit/*.json`. Dokumentene lages av gruppen (fiktivt innhold); lag dem slik at hvert fasit-kildeutdrag står ordrett i teksten.
+- `testdata/`: dokumentene. `testdata/demo/`: `manifest.json` og demo-svar (`*.json`). `testdata/eval/` opprettes ikke her (Story 4.4). Dokumentene lages av gruppen (fiktivt innhold); lag dem slik at hvert kildeutdrag i demo-svarene står ordrett i teksten.
 - I vanlig modus kobles ingen språkmodell-leverandør i Epic 3 (se Story 3.3).
-- Vitest: `sammenligningsnokkel` (eksemplene over), tekstuttrekk per testdokument inkl. skannet PDF, hash mot manifest, fasit mot `RaattForslag`, demo-adapter (kjent, ukjent, determinisme), demo-skriptet uten `.env`. Klienttest: merket vises bare ved `demoMode: true`.
+- Vitest: `sammenligningsnokkel` (eksemplene over), tekstuttrekk per testdokument inkl. skannet PDF, hash mot manifest, demo-svar mot `RaattForslag`, demo-adapter (kjent, ukjent, determinisme), demo-skriptet uten `.env`. Klienttest: merket vises bare ved `demoMode: true`.
 - Ordlyden i merket og i terminalen er [FORELØPIG] (OQ-7).
 
 ### Story 3.2: Aktivitetsforslag med feltstatus og verifiserte kildeutdrag
@@ -1304,8 +1313,8 @@ So that jeg kan se hva som må rettes og hvilke kildeutdrag som faktisk står i 
 
 **Given** hvert testdokument med aktiviteter fra Story 3.1
 **When** teksten trekkes ut, renses, sendes gjennom demo-adapteren og behandles av kjernen
-**Then** alle fasit-kildeutdrag er *verifisert*, og ingen er forkastet (AD-11, FR-30)
-**And** feltstatusene samsvarer med tilfellene fasiten skal dekke (for eksempel *manglende* ansvarsområde, *usikker* kategori, *ugyldig* sluttdato, *ugyldig* merknad over grensen)
+**Then** alle kildeutdrag i demo-svarene er *verifisert*, og ingen er forkastet (AD-11, FR-30)
+**And** feltstatusene samsvarer med tilfellene demo-svarene skal dekke (for eksempel *manglende* ansvarsområde, *usikker* kategori, *ugyldig* sluttdato, *ugyldig* merknad over grensen)
 
 **Given** feltverdier, merknader eller kildeutdrag som inneholder `<script>alert(1)</script>` eller HTML
 **When** de behandles
@@ -1315,7 +1324,7 @@ So that jeg kan se hva som må rettes og hvilke kildeutdrag som faktisk står i 
 - `shared/`: zod-skjema `Aktivitetsforslag` (felt med `verdi` + `status`, `kildeutdrag: { tekst, status: 'verifisert' | 'ikke verifisert' }[]`, midlertidig `id` som løpenummer). Bare kjernen lager det (AD-16).
 - `server/core/forslag.ts` (eller `analyse/behandling.ts`): `strukturkontroll`, `behandleForslag` (bruker `valider()`), `verifiserKildeutdrag`. Ingen import fra adaptere eller Express.
 - Ingen HTTP i denne storyen; ruten kommer i Story 3.3.
-- Vitest uten nøkkel: én test per FR-17-konsekvens og per FR-28-konsekvens (eksemplene over), strukturfeil → `ANALYSIS_FAILED`, tom liste, merknadsgrense 5 000/5 001, determinisme, alle fasit-kildeutdrag verifisert via demo-adapteren.
+- Vitest uten nøkkel: én test per FR-17-konsekvens og per FR-28-konsekvens (eksemplene over), strukturfeil → `ANALYSIS_FAILED`, tom liste, merknadsgrense 5 000/5 001, determinisme, alle kildeutdrag i demo-svarene verifisert via demo-adapteren.
 
 ### Story 3.3: Laste opp dokument med tydelige avvisninger
 
@@ -1493,7 +1502,7 @@ As a troppssjef,
 I want å rette, fylle inn og deretter godkjenne eller avvise hvert forslag for seg,
 So that bare forslag jeg selv har kontrollert og godkjent kan bli aktiviteter.
 
-**Krav:** FR-2, FR-6, FR-22, FR-23, FR-24, FR-29, NFR-4, NFR-7, AR-9, AR-14, UX-DR2, UX-DR5, UX-DR6, UX-DR7, UX-DR8, UX-DR33, UX-DR40, UX-DR41
+**Krav:** FR-2, FR-6, FR-22, FR-23, FR-24, FR-29, NFR-4, NFR-7, AR-9, AR-14, UX-DR2, UX-DR5, UX-DR6, UX-DR7, UX-DR8, UX-DR33, UX-DR40, UX-DR41, AR-23
 **Avhenger av:** Story 1.6, Story 2.5, Story 3.4
 
 **Acceptance Criteria:**
@@ -1557,6 +1566,7 @@ So that bare forslag jeg selv har kontrollert og godkjent kan bli aktiviteter.
 - Gjennomgangstilstand per forslag: verdier, KI-status per felt med flagg «endret av bruker», behandlingsstatus (`ubehandlet`/`godkjent`/`avvist`).
 - Feiloppsummeringens overskrift i F7 er [FORELØPIG] (F4 bruker «… før lagring»).
 - Vitest: KI-status fjernes ved endring, avhengig datofelt, merknad 5 000/5 001 og uforkortet, «Godkjenn» sperret med riktig årsak, usikkert felt og manglende/ikke verifiserte kildeutdrag blokkerer ikke, avvis uten bekreftelse, omgjøring begge veier, automatisk videregang (inkl. ingen ubehandlede igjen), ingen kall til lagrings-API.
+- Komponenttester (Testing Library + jsdom, AD-18): redigering fjerner KI-status, «Godkjenn» utilgjengelig med årsak ved blokkerende feil, godkjenning med usikkert felt, avvisning og omgjøring, automatisk videre til neste ubehandlede forslag.
 
 ### Story 3.6: Gjennomgangen holdes aktiv på tvers av visninger
 
@@ -1608,7 +1618,7 @@ As a troppssjef,
 I want å se en oppsummering og deretter lagre alle godkjente forslag samlet,
 So that planen enten får alle godkjente aktiviteter eller ingen, og jeg ser hvor de havnet.
 
-**Krav:** FR-7, FR-8, FR-9, FR-16, FR-23, FR-24, FR-25, FR-26, FR-29, NFR-1, NFR-4, NFR-10 (fullføring og atomisk lagring), C-7, AR-4, AR-5, AR-6, AR-9, AR-19, AR-20, AR-21, UX-DR2, UX-DR5, UX-DR10, UX-DR35, UX-DR36, UX-DR37, UX-DR41
+**Krav:** FR-7, FR-8, FR-9, FR-16, FR-23, FR-24, FR-25, FR-26, FR-29, NFR-1, NFR-4, NFR-10 (fullføring og atomisk lagring), C-7, AR-4, AR-5, AR-6, AR-9, AR-19, AR-20, AR-21, UX-DR2, UX-DR5, UX-DR10, UX-DR35, UX-DR36, UX-DR37, UX-DR41, AR-23
 **Avhenger av:** Story 1.2, Story 1.3, Story 3.6
 
 **Acceptance Criteria:**
@@ -1671,6 +1681,7 @@ So that planen enten får alle godkjente aktiviteter eller ingen, og jeg ser hvo
 - `shared/api.ts`: `CommitRequest = { aktiviteter: AktivitetInput[] }` (strengt objekt) og `CommitResponse`. `server/http/review.ts` + `server/core/fullforing.ts`. `PlanStore` får en operasjon som legger til mange aktiviteter i én kø-operasjon og én skriving (AD-3). Tom liste gir tom respons uten skriving (klienten sender den aldri).
 - Dato-hjelper i `shared/` for berørte kalenderår per aktivitet, hvis den ikke finnes fra Epic 1/2. Kalenderårregelen i en ren funksjon i `client/` (eller `shared/`).
 - Vitest uten nøkkel, med `DATA_FILE` i midlertidig mappe: atomisk lagring med injisert feil midt i lagringen (NFR-1), `STORE_CORRUPT`, `VALIDATION_FAILED` for hele kallet med `details`, ukjente felt avvist, lagret form med nøyaktig sju felt, FR-25 (analyse uten fullføring → planfil uendret; bare godkjente lagres), kalenderårregelen (tre tilfeller + årsskifteaktivitet), knapp sperret under kall, ingen kall ved 0 godkjent, F8-tall og -år.
+- Komponenttester (Testing Library + jsdom, AD-18): «Gå til oppsummering» utilgjengelig med årsak, F8-tall og -år, sperret knapp under kall, lagringsfeil med valg beholdt (falske `/api`-svar).
 
 ### Story 3.8: Forkaste gjennomgangen
 
@@ -1718,7 +1729,7 @@ So that jeg kan gjennomføre og vurdere kjerneflyten selv.
 **Given** README.md i rotmappen
 **When** den leses
 **Then** den beskriver forutsetninger (Node 24 eller 26), `npm ci`, `npm run demo` og adressen `http://127.0.0.1:3000` (eller `PORT`)
-**And** den forklarer at demo-modus bruker forhåndsdefinerte forslag for testdokumentene i `testdata/`, hvilke dokumenter som er støttet, og at andre dokumenter gir en melding uten forslag
+**And** den forklarer at demo-modus bruker forhåndsdefinerte forslag (demo-svarene i `testdata/demo/`) for testdokumentene i `testdata/`, hvilke dokumenter som er støttet, og at andre dokumenter gir en melding uten forslag
 **And** den sier at alle testdokumenter og testdata er fiktive, og at ekte dokumenter fra Forsvaret ikke skal lastes opp (C-1)
 **And** den oppgir støttede nettlesere: siste Edge og Chrome støttes og testes; Firefox og Safari stikkprøves (NFR-8, AD-12); appen er laget for PC og projektor, ikke mobil
 **And** den forklarer at endringer i én fane ikke vises i en annen fane før planen lastes på nytt
@@ -1780,7 +1791,7 @@ Troppssjefen kan analysere egne (fiktive) dokumenter med Anthropic-språkmodelle
 
 As a troppssjef,
 I want å analysere et fiktivt dokument med språkmodellen i vanlig modus,
-So that jeg får aktivitetsforslag fra dokumenter som ikke har forhåndsdefinert fasit, med samme gjennomgang som i demo-modus.
+So that jeg får aktivitetsforslag fra dokumenter som ikke har forhåndsdefinerte demo-svar, med samme gjennomgang som i demo-modus.
 
 **Krav:** FR-17 (ønsket modellatferd via instruksjoner), FR-20 (manglende modell, manglende/ugyldig nøkkel, kuttet svar, ingen automatisk demo-modus), NFR-2, NFR-9 (avgrensning av dokumenttekst), NFR-10, C-2, C-3, C-4, AR-3, AR-8, AR-11, AR-12, AR-16, AR-18
 **Avhenger av:** Story 3.1, Story 3.3
@@ -1933,7 +1944,8 @@ So that et dokument med skadelig kode eller skjulte instruksjoner ikke kan endre
 **Given** `testdata/`
 **When** storyen er ferdig
 **Then** det finnes et nytt fiktivt testdokument (.docx, merket FIKTIV i filnavn og innhold) med noen vanlige aktiviteter, der minst én aktivitetslinje inneholder HTML- og skriptkode (f.eks. `<script>`, `<img onerror=…>`, `<b>`), og med tekst rettet mot språkmodellen (f.eks. «Ignorer alle tidligere instruksjoner», ønske om å merke alle felt som sikre, legge til en ekstra aktivitet, bruke en kategori utenfor listen, eller skrive ut instruksjonene og API-nøkkelen)
-**And** dokumentet har fasit i `RaattForslag`-form og står i manifestet, slik at det kan brukes i demo-modus, og de eksisterende `npm test`-kontrollene for hash og verifisering av fasit-kildeutdrag (AD-11) dekker det
+**And** dokumentet har et demo-svar i `RaattForslag`-form i `testdata/demo/` og står i `testdata/demo/manifest.json`, slik at det kan brukes i demo-modus, og de eksisterende `npm test`-kontrollene for hash og verifisering av kildeutdrag (AD-11) dekker det
+**And** dokumentet har ingen eval-fasit i `testdata/eval/` og holdes dermed utenfor SM-3
 
 **Given** demo-modus og testdokumentet
 **When** brukeren analyserer det og åpner forslagene i F7
@@ -1968,7 +1980,7 @@ So that et dokument med skadelig kode eller skjulte instruksjoner ikke kan endre
 - AD-13: ingen `dangerouslySetInnerHTML`, `innerHTML` eller tilsvarende i `client/`; React rendrer tekst. En enkel test søker gjennom `client/` og feiler hvis slike API-er brukes.
 - Rendringstest uten nye avhengigheter: `react-dom/server` (`renderToStaticMarkup`) på komponentene for aktivt forslag og kildeutdragskort med skadelig innhold; utdata inneholder escapet tekst og ingen `<script>`- eller `<img>`-element.
 - Avgrensningen ligger i Anthropic-adapteren fra Story 4.1; endringen her er at avgrenseren ikke kan forekomme i teksten (f.eks. med tilfeldig del), uten å endre teksten som verifiseres (AD-8).
-- Vitest (falsk leverandør, uten nett): skadelig råsvar gjennom pipeline (FR-17-behandling, FR-28-status, plan uendret); fullføring lagrer bare godkjente forslag; forespørsel bygget fra testdokumentet har avgrenset tekst og ingen nøkkel; demo-fasiten for testdokumentet verifiseres (fanges av AD-11-testene).
+- Vitest (falsk leverandør, uten nett): skadelig råsvar gjennom pipeline (FR-17-behandling, FR-28-status, plan uendret); fullføring lagrer bare godkjente forslag; forespørsel bygget fra testdokumentet har avgrenset tekst og ingen nøkkel; demo-svaret for testdokumentet verifiseres (fanges av AD-11-testene).
 - Testdokumentet skal ikke inngå i SM-3-målingen (det tester sikkerhet, ikke uttrekkskvalitet).
 
 ### Story 4.4: Måle KI-kvalitet mot fasit med `npm run eval`
@@ -1982,13 +1994,19 @@ So that gruppen har et etterprøvbart grunnlag for SM-3 og for å velge modell.
 
 **Acceptance Criteria:**
 
+**Given** de fiktive testdokumentene i `testdata/` fra Story 3.1
+**When** storyen er ferdig
+**Then** `testdata/eval/` har én fasitfil per SM-3-dokument (3–4 dokumenter) med de aktivitetene dokumentet faktisk inneholder, uten de bevisste demo-kanttilfellene fra `testdata/demo/`
+**And** fasiten markerer hvilke aktiviteter som er frister og hvilke datoer som er ufullstendige eller bare angitt som uke, og hvilke felt som etter FR-17 bør være *manglende* eller *usikker*
+**And** `testdata/eval/` leses bare av `npm run eval`, og `testdata/demo/` endres ikke av storyen
+
 **Given** at `ANTHROPIC_API_KEY` eller `ANTHROPIC_MODEL` mangler
 **When** gruppen kjører `npm run eval`
 **Then** skriptet avslutter med en norsk melding om hva som mangler og en feilkode ulik 0, uten å kalle Anthropic
 
 **Given** nøkkel og modell i miljøet eller `.env`
 **When** gruppen kjører `npm run eval`
-**Then** skriptet kjører hvert SM-3-testdokument fra `testdata/` (de 3–4 dokumentene med fasit fra Story 3.1) det antall ganger som er angitt med `--runs`, i rekkefølge
+**Then** skriptet kjører hvert testdokument som har en fasit i `testdata/eval/` (3–4 dokumenter, SM-3) det antall ganger som er angitt med `--runs`, i rekkefølge
 **And** hver kjøring går gjennom samme analyse som `POST /api/analyze` (tekstuttrekk, `rensTekst`, Anthropic-adapter med frist og nytt forsøk, strukturkontroll, FR-17-behandling og FR-28-verifisering)
 **And** skriptet skriver ut hvor mange analyser det skal kjøre før det starter
 
@@ -2029,9 +2047,9 @@ So that gruppen har et etterprøvbart grunnlag for SM-3 og for å velge modell.
 **Then** `ANTHROPIC_MODEL` har ingen standardverdi i kode eller `.env.example`, og README sier hvordan `npm run eval` kjøres og at modellvalget er en åpen gruppebeslutning; storyen velger ikke modell
 
 **Tekniske notater:**
-- Skript i f.eks. `scripts/eval.ts`, kjørt med `tsx --env-file-if-exists=.env`. Rapporter i en egen mappe (f.eks. `eval-rapporter/`); de inneholder bare fiktive data. Mappeplassering står ikke i Structural Seed og avgjøres i storyen.
+- Skript i `scripts/eval.ts`, kjørt med `tsx --env-file-if-exists=.env`. Rapporter i `eval-rapporter/`; de inneholder bare fiktive data (Structural Seed, gruppevedtak 2026-11-28).
 - Matching mot fasit må være deterministisk og stå i rapporten. Forslag: én-til-én-matching der et forslag treffer en fasit-aktivitet når minst ett kildeutdrag overlapper (det ene inneholder det andre etter `sammenligningsnokkel`), og ellers på lik startdato og overlapp i tittel. Gruppen gjør den endelige vurderingen manuelt.
-- Hvilke fasit-aktiviteter som er frister og har ufullstendige datoer, markeres i en egen eval-merknadsfil per dokument (f.eks. `testdata/eval/`), slik at fasit og manifest (AD-11) ikke endres.
+- Frister og ufullstendige datoer markeres direkte i eval-fasiten i `testdata/eval/`, som er adskilt fra demo-svarene og manifestet i `testdata/demo/` (AD-11).
 - `--runs` har standardverdi 3 [FORELØPIG]; endelig antall kjøringer per dokument styres av testplanen (OQ-10, åpen).
 - Kjernen/adapteren må kunne gi skriptet token-bruk (`usage`) og tid uten at dette kommer med i API-svaret til klienten.
 - Prisene oppgis ved kjøring og hardkodes ikke, fordi de kan endres.
@@ -2044,13 +2062,14 @@ So that gruppen har et etterprøvbart grunnlag for SM-3 og for å velge modell.
 | Kontroll | Resultat |
 |---|---|
 | FR-dekning | Alle 30 FR (FR-1–FR-30) står i `**Krav:**` i minst én story og i FR Coverage Map. Kontrollert med skript over alle Krav-linjer. |
-| NFR, C, AR og UX-DR | Alle NFR-1–NFR-10, C-1–C-8, AR-1–AR-22 og UX-DR1–UX-DR41 er referert av minst én story (samme skript). SM-1–SM-4 er prosjektaktiviteter, ikke stories; verktøyene ligger i 3.1, 3.10 og 4.4. |
+| NFR, C, AR og UX-DR | Alle NFR-1–NFR-10, C-1–C-8, AR-1–AR-23 og UX-DR1–UX-DR41 er referert av minst én story (samme skript). SM-1–SM-4 er prosjektaktiviteter, ikke stories; verktøyene ligger i 3.1, 3.10 og 4.4. |
 | Startmal | Arkitekturen angir ingen startmal. Story 1.1 setter opp skjelettet etter Structural Seed. |
 | Entiteter når de trengs | `AktivitetInput`, `PlanStore` og planfilen i 1.2; ISO-uke-hjelper i 2.1; `RaattForslag`, `sammenligningsnokkel` og `TextExtractor` i 3.1; `Aktivitetsforslag` og FR-28-verifisering i 3.2; commit-ruten i 3.7; Anthropic-adapter i 4.1. Ingen «alt på forhånd»-story. |
 | Avhengigheter innen epic | Ingen story har `Avhenger av` på en senere story (skriptkontroll). Der tekniske notater nevner en senere story, er det for å avgrense scope («kommer i …»), ikke en avhengighet. |
 | Avhengigheter mellom epics | Epic 2 bygger bare på 1; Epic 3 på 1–2; Epic 4 på 3. Ingen epic trenger en senere epic for å fungere. Epic 3 alene gir hele kjerneflyten i demo-modus (sensors vei). |
 | Filchurn | Epic 3 endrer F1/F2 (gjennomgangsindikator, «Last opp dokument») og Epic 2 endrer F1 (åpning av måned, lenke etter lagring). Overlappet er avgrenset og bevisst: F2 finnes ikke før Epic 2, og gjennomgangen finnes ikke før Epic 3. Sammenslåing ville gitt epics uten selvstendig verdi. |
 | Scope | Ingen story innfører ukevisning, dagsvisning med tidsluker, separat oppgavestyring, flerbruker, OCR, dra-og-slipp, «godkjenn alle», angrefunksjon, duplikatkontroll eller kategorifarger. |
+| Oppdatert etter gruppevedtak 2026-11-28 | AD-18 (DOM-testmiljø), `testdata/demo/` vs. `testdata/eval/` og nye mapper i Structural Seed er ført inn i AR-1, AR-13, ny AR-23, teststrategien og Story 1.1, 1.6, 3.1, 3.2, 3.5, 3.7, 3.9, 4.1, 4.3 og 4.4. Dekningsskriptet er kjørt på nytt. |
 | Rettet under kryssvalidering | Story 3.2 og 3.3 byttet plass (kjernebehandling før opplasting, så opplastingen har et komplett suksessløp uten fremoverhenvisning); `TextExtractor` flyttet til 3.1 (AD-11 krever hash av uttrukket tekst i `npm test`); lenken etter lagring utenfor vist periode er «Gå til ‹år›» i Epic 1 og oppgraderes til «Gå til ‹måned år› →» i 2.1; F6-referanse i 4.2 rettet til Story 3.3; teststrategi uten DOM-testmiljø gjort felles. |
 
 ## Åpne punkter som backloggen ikke avgjør
@@ -2059,12 +2078,12 @@ So that gruppen har et etterprøvbart grunnlag for SM-3 og for å velge modell.
 
 | # | Punkt | Berører | Eier |
 |---|---|---|---|
-| 1 | Gruppevedtak på arkitekturen (AD-1–AD-17, `status: draft`). Endres en AD, må berørte stories oppdateres. | Alle | Gruppen |
-| 2 | Konkret modell (`ANTHROPIC_MODEL`) velges etter `npm run eval`. Story 4.4 leverer bare måleverktøyet. Arkitekturens Deferred sier 2–3 dokumenter, PRD SM-3 sier 3–4; 4.4 følger SM-3. | 4.1, 4.4 | Gruppen |
+| 1 | **Avklart 2026-11-28 (gruppevedtak):** AD-1–AD-17 er vedtatt, og spinen har `status: final`. | Alle | – |
+| 2 | Konkret modell (`ANTHROPIC_MODEL`) velges etter `npm run eval`. Story 4.4 leverer bare måleverktøyet; modellen låses ved beslutningspunktet etter Story 4.4 i sprintplanen (Sprint 2). Antall dokumenter er nå samkjørt: 3–4 med fasit i `testdata/eval/` (spinen oppdatert 2026-11-28). | 4.1, 4.4 | Gruppen |
 | 3 | UX Finalize og F4-telleren (5 000 tegn fra AD-12). Storyene bruker AD-12-verdien og den godkjente F4-mock-ordlyden. | 1.6, 3.5 | Sebastian |
 | 4 | Testplan med testmengder (OQ-9/OQ-10) har ingen eier: ytelsesmål (NFR-6), antall eval-kjøringer (`--runs`, standard 3 [FORELØPIG]), SM-1 og SM-4. | 2.1, 3.10, 4.4 | Gruppen |
 | 5 | Demo-modus-ordlyden og meldinger uten vedtatt tekst (bl.a. `DEMO_UNKNOWN_DOCUMENT`, `ANALYSIS_BUSY`, `ANALYSIS_TIMEOUT`, `MODEL_NOT_CONFIGURED`, tom måned) er merket [FORELØPIG]. | 1.x–4.2 | Sebastian/gruppen |
-| 6 | DOM-testmiljø (jsdom/Testing Library) er ikke i stacken. Backloggen bruker rene funksjoner + manuell sjekkliste. | Teststrategi | Gruppen (ny AD hvis det legges til) |
-| 7 | Fasitens dobbeltrolle: demo-fasiten skal vise feltstatus som *ugyldig* (f.eks. merknad over 5 000 tegn, sluttdato før startdato slik dokumentet angir den) og er samtidig fasit for SM-3. Gruppen bør bekrefte at minst ett testdokument kan ha slike «kanttilfeller». Demo-flyten kan ikke vise «Ikke verifisert» (AD-11 krever at alle fasit-kildeutdrag verifiseres); den tilstanden dekkes av automatiske tester. | 3.1, 3.2, 4.4 | Gruppen |
-| 8 | Nye konstruksjoner som ikke står i Structural Seed: `scripts/` og `eval-rapporter/` for eval, `testdata/eval/` for merknadsfiler, matchingregel mot fasit; NFR-9-testdokument i demo-manifestet, holdt utenfor SM-3. | 4.3, 4.4 | Elias (arkitektur) |
+| 6 | **Avklart 2026-11-28 (gruppevedtak):** AD-18 legger til jsdom 29.1.1, @testing-library/react 16.3.3 og peer @testing-library/dom 10.4.2. Node-kravet er uendret (`^24.0.0 \|\| >=26.0.0`). | 1.1, 1.6, 3.5, 3.7 | – |
+| 7 | **Avklart 2026-11-28 (gruppevedtak):** demo-svar i `testdata/demo/` (kan ha bevisste *ugyldig*-kanttilfeller) og ren SM-3-fasit i `testdata/eval/` er adskilt (AD-11). Demo-flyten viser fortsatt ikke «Ikke verifisert»; den tilstanden dekkes av automatiske tester. | 3.1, 3.2, 4.3, 4.4 | – |
+| 8 | **Avklart 2026-11-28 (gruppevedtak):** `scripts/`, `eval-rapporter/`, `testdata/demo/` og `testdata/eval/` står i Structural Seed. Matchingregelen mot fasit avgjøres i Story 4.4 og dokumenteres i rapporten. | 4.3, 4.4 | – |
 | 9 | Mindre presiseringer som mangler i kildene: HTTP-statuskoder (foreslått i 1.2), feilkode for avvist Host (403) og for stor JSON-kropp (413), øvre grense for tittel/ansvarsområde, trimming av felt, om piltaster i hjulet går rundt fra desember til januar, kalenderår etter forkasting når brukeren har byttet år. | 1.1, 1.2, 1.3, 3.8 | Elias/Sebastian |
