@@ -56,7 +56,7 @@ Siste oppdateringer på `feat/1-1-prosjektskjelett` før merge av PR #4, etter a
 - `npm run typecheck` uten feil og `npm test` 7 filer, 59 tester grønne (Node 24.22.3).
 
 ### Åpne punkter
-- Den ordrette oppstartsprompten for Story 1.1 mangler i KI-loggen og må limes inn av Elias.
+- Den ordrette oppstartsprompten for Story 1.1 mangler i KI-loggen og må limes inn av Elias (løst kl. 19:02, se under).
 - Edge er ikke testet visuelt, selv om arkitekturen nevner Edge og Chrome som testede nettlesere.
 
 ## 2026-11-30 kl. 19:01 — Elias
@@ -70,6 +70,7 @@ Bytte ut plassholderen for oppstartsprompten i KI-loggen med den ordrette prompt
 
 ### Resultat
 - Plassholderen er erstattet med teksten Elias limte inn. Teksten er en kortere, sammenfattet versjon; den prompten som ble sendt til Claude Code i denne økten var lengre og ble kuttet midt i («… validerer»). Elias må selv bekrefte at den innlimte teksten er prompten han faktisk skrev.
+- Kl. 19:02 sendte Elias hele den ordrette oppstartsprompten. Den kortere teksten er byttet ut med den fullstendige prompten, og KI-loggen har fått en merknad om at innlimingen i Claude-økten ble kuttet etter «validerer», og at resten ble hentet fra akseptansekriteriene i `epics.md`.
 - Punktet om den manglende oppstartsprompten er lukket i `issues.md`. Ingen kode er endret; typesjekk og tester er ikke kjørt på nytt i denne økten.
 
 ### Åpne punkter

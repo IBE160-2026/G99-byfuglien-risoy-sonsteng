@@ -10,7 +10,7 @@ Starte Sprint 1 med Story 1.1: lage et kjørbart prosjektskjelett med lokal serv
 
 ## Prompt (ordrett)
 
-1. Oppstartsprompten for implementeringen (Story 1.1):
+1. Oppstartsprompten for implementeringen (Story 1.1). Innlimingen i Claude-økten ble kuttet etter «validerer», så Claude hentet resten fra akseptansekriteriene for Story 1.1 i `epics.md`. Hele prompten slik den ble skrevet:
 
 > Vi har nå merget hele planleggingsgrunnlaget (`PRD`, `UX`, `ARCHITECTURE-SPINE.md`, `epics.md` og `sprint-status.yaml`) inn i `main`, og starter **Sprint 1** av Sambandet v1.
 >
@@ -18,7 +18,16 @@ Starte Sprint 1 med Story 1.1: lage et kjørbart prosjektskjelett med lokal serv
 > 1. Hent oppdatert `main` (`git checkout main && git pull`) og opprett en ny feature-branch `feat/1-1-prosjektskjelett`.
 > 2. Les `ARCHITECTURE-SPINE.md` (`AD-1` til `AD-18`, inkl. Structural Seed / mappetreet og låste S1-versjoner), `DESIGN.md` (CSS-tokener, farger, typografi og kategorikoder), `_bmad-output/planning-artifacts/epics.md` (**Story 1.1**) og `sprint-status.yaml`.
 > 3. Oppdater status for **Story 1.1** fra `ready-for-dev` til `in-progress` i `sprint-status.yaml`.
-> 4. Implementer **Story 1.1 (Kjørbart prosjektskjelett)** i tråd med akseptansekriteriene (mappestruktur fra Structural Seed, `package.json` med låste S1-versjoner og skript, Express-server på `127.0.0.1:3000` med Host-sjekk, `/api/status` og `{ code, message }`, React app-skall med CSS-tokener fra `DESIGN.md`, `.env.example`, `.gitignore`, GitHub Actions CI for Node 24/26 og Vitest-tester).
+> 4. Implementer **Story 1.1 (Kjørbart prosjektskjelett)** i tråd med akseptansekriteriene:
+>    - Opprett mappestrukturen fra Structural Seed (`client/`, `server/`, `shared/`, `prompts/analyse/`, `testdata/demo/`, `testdata/eval/`, `scripts/`, `eval-rapporter/`).
+>    - Sett opp `package.json`, `tsconfig.json` og Vite-konfigurasjon med de låste S1-pakkene (`React 19.3`, `Vite 8.3`, `Express 5.3`, `Zod 4.6`, `date-fns 4.4`, `Vitest 5.1`, `jsdom 29.1.1`, `@testing-library/react 16.3.3`, `@testing-library/dom`, `TypeScript 7.0` osv.) og skriptene `npm run dev`, `npm run build`, `npm start`, `npm run demo` (som setter `--demo` / `DEMO_MODE=true`), `npm test` og `npm run typecheck`.
+>    - Implementer Express-serveren som binder til `127.0.0.1` (port 3000 som standard), støtter `--env-file-if-exists`, validerer `Host`-header mot DNS rebinding (`AD-14`), eksponerer `GET /api/status` (`{ "demoMode": boolean }`), og bruker standardisert feilformat `{ code, message }` fra `shared/api.ts` (`AD-17`).
+>    - Sett opp React app-skallet i `client/` med CSS-variabler hentet direkte fra `DESIGN.md` (uten eksterne UI-rammeverk), som henter `GET /api/status` ved oppstart og viser et kjørbart startbilde (inkl. fast demo-merke når `demoMode: true`).
+>    - Opprett `.env.example` og oppdater `.gitignore` (slik at `data/`, `node_modules/`, `dist/`, `.env` ignoreres).
+>    - Opprett GitHub Actions CI-workflow (`.github/workflows/ci.yml`) som kjører `npm run typecheck` og `npm test` på Node 24 og 26 uten API-nøkkel.
+>    - Skriv enhetstester med Vitest som verifiserer `GET /api/status` (både vanlig modus og demo-modus), `Host`-header-avvisning og app-skallet.
+>
+> Kjør `npm run typecheck`, `npm test` og `npm run build`, og vis meg en oppsummering av filene og testresultatene før vi committer, pusher og oppretter PR for Story 1.1.
 
 2. Commit, push og PR:
 
