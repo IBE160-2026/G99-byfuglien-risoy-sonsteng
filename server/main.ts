@@ -5,6 +5,7 @@
  */
 import path from 'node:path';
 import { PRODUKTNAVN } from '../shared/produkt';
+import { createJsonPlanStore } from './adapters/json-store';
 import { ConfigError, parseConfig } from './config';
 import { createApp } from './http/app';
 import { describeListenError, LISTEN_HOST, listen, listeningPort } from './http/listen';
@@ -24,7 +25,9 @@ async function main(): Promise<void> {
     throw err;
   }
 
-  const app = createApp({ demoMode: config.demoMode, clientDistDir });
+  const dataFile = path.resolve(config.dataFile);
+  const planStore = createJsonPlanStore({ filsti: dataFile });
+  const app = createApp({ demoMode: config.demoMode, planStore, clientDistDir });
 
   let server;
   try {
@@ -41,6 +44,7 @@ async function main(): Promise<void> {
     : 'vanlig modus (dokumentanalyse med språkmodell)';
   console.log(`${PRODUKTNAVN} kjører på http://${LISTEN_HOST}:${listeningPort(server)}`);
   console.log(`Modus: ${modus}`);
+  console.log(`Planfil: ${dataFile}`);
   console.log('Trykk Ctrl+C for å stoppe.');
 }
 

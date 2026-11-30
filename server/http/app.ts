@@ -3,12 +3,16 @@ import path from 'node:path';
 import express from 'express';
 import type { StatusSvar } from '../../shared/api';
 import { MAX_JSON_BYTES } from '../../shared/grenser';
+import type { PlanStore } from '../core/plan-store';
+import { createActivitiesRouter } from './activities';
 import { notFound } from './api-error';
 import { errorHandler } from './error-handler';
 import { hostCheck } from './host-check';
 
 export interface AppOptions {
   demoMode: boolean;
+  /** Where the plan is read and written (AD-3). Tests use a temporary folder (AD-14). */
+  planStore: PlanStore;
   /** Folder with the built client (client/dist). Omitted in tests that only use the API. */
   clientDistDir?: string;
 }
@@ -20,7 +24,7 @@ const CLIENT_NOT_BUILT =
  * Builds the Express app without starting it, so tests can listen on a random port.
  * Order (Consistency Conventions › Statiske filer): Host check → /api/* → static files → SPA fallback.
  */
-export function createApp({ demoMode, clientDistDir }: AppOptions): express.Express {
+export function createApp({ demoMode, planStore, clientDistDir }: AppOptions): express.Express {
   const app = express();
   app.disable('x-powered-by');
 
@@ -32,6 +36,7 @@ export function createApp({ demoMode, clientDistDir }: AppOptions): express.Expr
     const svar: StatusSvar = { demoMode };
     res.json(svar);
   });
+  api.use('/activities', createActivitiesRouter(planStore));
   api.use((_req, _res, next) => {
     next(notFound('Denne adressen finnes ikke i appens API. Last siden på nytt og prøv igjen.'));
   });

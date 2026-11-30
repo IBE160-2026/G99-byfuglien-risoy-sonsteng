@@ -6,7 +6,7 @@ Sambandet er et lokalt, KI-assistert årshjul: troppssjefen ser og vedlikeholder
 
 Repoet inneholder gruppens applikasjon og dokumentasjon av utvikling, testing og kvalitetssikring med KI.
 
-> **Status:** prosjektskjelett (Story 1.1). Årshjul, aktiviteter og dokumentanalyse kommer i senere stories.
+> **Status:** prosjektskjelett (Story 1.1) og varig lagring av aktiviteter via API-et (Story 1.2). Årshjul, skjema og dokumentanalyse kommer i senere stories.
 
 ## Krav
 
@@ -44,6 +44,14 @@ Kopier `.env.example` til `.env` og fyll inn det du trenger. `.env` committes al
 | `DATA_FILE` | `data/plan.json` | Planfilen. Mappen `data/` er gitignored. |
 
 Modus (vanlig eller demo) skrives i terminalen ved oppstart og kan ikke endres mens appen kjører.
+
+### Lagring
+
+Planen lagres i én JSON-fil (`DATA_FILE`, standard `data/plan.json`). Stien skrives i terminalen ved oppstart. Mappen opprettes ved første lagring, og en manglende eller tom fil betyr en tom plan.
+
+- Hver lagring skrives først til en midlertidig fil i samme mappe og erstatter deretter planfilen. Feiler lagringen, er planfilen uendret.
+- Kan planfilen ikke leses (skadet fil eller ukjent `schemaVersion`), viser appen en melding med filstien og endrer ikke filen. Ta en kopi av filen og flytt den eller gi den nytt navn for å starte med en tom plan.
+- Flere faner eller vinduer synkroniseres ikke: endringer fra én fane vises i en annen først når siden lastes på nytt.
 
 ## Utvikling
 
