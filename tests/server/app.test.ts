@@ -6,7 +6,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { FeilSvar, StatusSvar } from '../../shared/api';
 import { MAX_JSON_BYTES } from '../../shared/grenser';
 import { createApp } from '../../server/http/app';
-import { closeServer, rawRequest, startTestServer } from './helpers';
+import { closeServer, memoryPlanStore, rawRequest, startTestServer } from './helpers';
 
 describe('app with the built client', () => {
   let server: Server;
@@ -17,7 +17,7 @@ describe('app with the built client', () => {
     distDir = mkdtempSync(path.join(tmpdir(), 'sambandet-dist-'));
     writeFileSync(path.join(distDir, 'index.html'), '<!doctype html><html lang="nb"><title>klient</title></html>');
     writeFileSync(path.join(distDir, 'app.js'), 'console.log("klient");');
-    ({ server, port } = await startTestServer(createApp({ demoMode: false, clientDistDir: distDir })));
+    ({ server, port } = await startTestServer(createApp({ demoMode: false, planStore: memoryPlanStore(), clientDistDir: distDir })));
   });
 
   afterAll(async () => {
@@ -125,7 +125,7 @@ describe('app in demo mode', () => {
   let port: number;
 
   beforeAll(async () => {
-    ({ server, port } = await startTestServer(createApp({ demoMode: true })));
+    ({ server, port } = await startTestServer(createApp({ demoMode: true, planStore: memoryPlanStore() })));
   });
 
   afterAll(async () => {
@@ -145,7 +145,7 @@ describe('app when the client is not built', () => {
 
   beforeAll(async () => {
     emptyDir = mkdtempSync(path.join(tmpdir(), 'sambandet-tom-'));
-    ({ server, port } = await startTestServer(createApp({ demoMode: false, clientDistDir: emptyDir })));
+    ({ server, port } = await startTestServer(createApp({ demoMode: false, planStore: memoryPlanStore(), clientDistDir: emptyDir })));
   });
 
   afterAll(async () => {

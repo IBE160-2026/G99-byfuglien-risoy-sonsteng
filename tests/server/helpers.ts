@@ -1,5 +1,7 @@
 import { request as httpRequest, type Server } from 'node:http';
 import type { RequestListener } from 'node:http';
+import type { Aktivitet } from '../../shared/api';
+import type { PlanStore } from '../../server/core/plan-store';
 import { listen, listeningPort } from '../../server/http/listen';
 
 export interface RawResponse {
@@ -55,4 +57,17 @@ export function rawRequest(
     if (options.body !== undefined) req.write(options.body);
     req.end();
   });
+}
+
+/** A PlanStore in memory, for tests that do not care about the plan file. */
+export function memoryPlanStore(start: Aktivitet[] = []): PlanStore {
+  let aktiviteter = [...start];
+  return {
+    list: async () => [...aktiviteter],
+    endre: async (endre) => {
+      const { aktiviteter: nye, resultat } = endre(aktiviteter);
+      aktiviteter = [...nye];
+      return resultat;
+    },
+  };
 }
