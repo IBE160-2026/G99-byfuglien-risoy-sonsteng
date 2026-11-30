@@ -1,0 +1,82 @@
+import type { ErrorRequestHandler } from 'express';
+import type { FeilSvar } from '../../shared/api';
+import { MAX_JSON_BYTES } from '../../shared/grenser';
+import { ApiError } from './api-error';
+
+interface ErrorResponse {
+  status: number;
+  body: FeilSvar;
+}
+
+/** Errors from Express' body parser carry `type` and `status`. */
+function bodyParserError(err: unknown): { type?: unknown; status?: unknown } | undefined {
+  return typeof err === 'object' && err !== null && 'type' in err ? (err as { type?: unknown; status?: unknown }) : undefined;
+}
+
+export function toErrorResponse(err: unknown): ErrorResponse {
+  if (err instanceof ApiError) {
+    const body: FeilSvar = { code: err.code, message: err.message };
+    if (err.details !== undefined) body.details = err.details;
+    return { status: err.status, body };
+  }
+
+  const parserError = bodyParserError(err);
+  if (parserError?.type === 'entity.parse.failed') {
+    return {
+      status: 400,
+      body: {
+        code: 'VALIDATION_FAILED',
+        message: 'Forespørselen inneholdt ugyldige data og ble ikke behandlet. Last siden på nytt og prøv igjen.',
+      },
+    };
+  }
+  if (parserError?.type === 'entity.too.large') {
+    const mb = MAX_JSON_BYTES / (1024 * 1024);
+    return {
+      status: 413,
+      body: {
+        code: 'VALIDATION_FAILED',
+        message: `Forespørselen er større enn ${mb} MB og ble ikke behandlet. Gjør endringen mindre og prøv igjen.`,
+      },
+    };
+  }
+  if (typeof parserError?.status === 'number' && parserError.status >= 400 && parserError.status < 500) {
+    return {
+      status: parserError.status,
+      body: {
+        code: 'VALIDATION_FAILED',
+        message: 'Forespørselen kunne ikke behandles. Last siden på nytt og prøv igjen.',
+      },
+    };
+  }
+
+  return {
+    status: 500,
+    body: {
+      code: 'INTERNAL_ERROR',
+      message: 'Noe gikk galt på serveren. Prøv igjen. Hvis feilen gjentar seg, start appen på nytt.',
+    },
+  };
+}
+
+/** Short description for the log: never stack trace, request body or environment. */
+function describeForLog(err: unknown): string {
+  if (err instanceof Error) {
+    const code = (err as { code?: unknown }).code;
+    return typeof code === 'string' ? `${err.name} (${code})` : err.name;
+  }
+  return typeof err;
+}
+
+/** Global error handler: every error, including Express' own, becomes { code, message, details? }. */
+export const errorHandler: ErrorRequestHandler = (err, req, res, next) => {
+  if (res.headersSent) {
+    next(err);
+    return;
+  }
+  const { status, body } = toErrorResponse(err);
+  if (status >= 500) {
+    console.error(`Serverfeil ved ${req.method} ${req.path}: ${describeForLog(err)}`);
+  }
+  res.status(status).json(body);
+};
