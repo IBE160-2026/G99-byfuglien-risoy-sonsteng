@@ -21,7 +21,7 @@ run_by: 'Claude Code for Lars Tellef Risøy'
 | Arkitektur | `ARCHITECTURE-SPINE.md`, `final`, AD-1–AD-18; presiseringer 2026-11-30; `lint_spine.py`: 0 funn |
 | Epics og stories | `epics.md`, 4 epics, 28 stories, korrigert etter `sprint-change-proposal-2026-11-30.md` |
 | Testplan | `docs/testplan/testplan.md` v1 (eier Lars), parametere som forslag |
-| Sporing | `sprint-status.yaml` regenerert og validert (`sprint_plan.py validate`: gyldig); Story 1.1 `done`, Story 1.2 `in-progress` |
+| Sporing | `sprint-status.yaml` regenerert og validert (`sprint_plan.py validate`: gyldig); Story 1.1 og 1.2 `done` (1.2 merget i PR #5) |
 
 ## Kontroller
 
@@ -38,7 +38,7 @@ run_by: 'Claude Code for Lars Tellef Risøy'
 
 1. **Testplanparametere er forslag.** Testmengde for NFR-6 (berører ferdigstilling av 1.3, 2.1, 2.4) og `--runs` (4.4) står som [FORSLAG] til Lars fastsetter dem. Eier: Lars. Blokkerer ikke oppstart.
 2. **[FORELØPIG] mikrotekst** for ukjent lagringsutfall, samordnet `MODEL_NOT_CONFIGURED` og noen feilkoder skal godkjennes av Sebastian. UX tillater foreløpig ordlyd under implementering. Eier: Sebastian.
-3. **Pågående Story 1.2** (`feat/1-2-planstore-og-lagring`) teller tegn før NFC; storyen og spinen krever nå `tellTegn` på `rensTekst`. Må tilpasses av Elias før merge. Eier: Elias.
+3. **Story 1.2** er merget (PR #5) med `tellTegn` som teller før NFC; storyen og spinen krever nå `tellTegn` på `rensTekst`. Serveren påvirkes ikke, men telleren i klienten gjør det. Oppfølging: tilpasses før Story 1.6 ferdigstilles (`epics.md`, åpent punkt 12). Eier: Elias.
 
 ## Utenfor gate-spørsmålet, men dokumentert
 

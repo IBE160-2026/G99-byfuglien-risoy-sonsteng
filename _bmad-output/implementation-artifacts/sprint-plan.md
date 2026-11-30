@@ -50,7 +50,7 @@ Lars Tellef Risøy eier testplanen (`docs/testplan/testplan.md`, OQ-9/OQ-10).
 
 | Person | Stories og oppgaver |
 |---|---|
-| **Elias** | 1.2 (pågår; mål merget 1.–2.12), 3.1, 3.2, **3.3a** (serverdelen av analysen, flyttet fra Sebastians Sprint 2) |
+| **Elias** | 1.2 (ferdig, PR #5), oppfølging av `tellTegn`, 3.1, 3.2, **3.3a** (serverdelen av analysen, flyttet fra Sebastians Sprint 2) |
 | **Sebastian** | 1.3, 1.4, 2.1, 2.2, 2.3. Avtaler felles tilstand i `App` og plassene i toppfeltet med Lars og Elias første dag. |
 | **Lars** | I prioritert rekkefølge: (1) ferdigstille planleggingsrevisjonen (dokumenter, Implementation Readiness, PR); (2) **minimum av testdokumenter tir 1.12** (én .docx og én tekstbasert PDF med aktiviteter, den skannede PDF-en og dekningsmatrisen), resten tor 3.12; (3) parametrene i testplanen (testmengde for NFR-6, `--runs`) og eval-fasitens format med Elias ons 2.12; (4) 1.5 og 1.6; (5) eval-fasit innen 6.12; (6) 2.4, 2.5 og 2.6. **Opsjon for eierskap:** Lars tar 3.7a hvis det er kapasitet. 3.7a er en nødvendig leveranse og forutsetning for 3.7b; tar ikke Lars den i Sprint 1, eier Elias den. |
 
@@ -152,3 +152,4 @@ Prioriteringen kutter ikke vedtatte krav. Nivå 1 kan bare reduseres med et PRD-
 - **A2:** kapasitet per person per uke.
 - **G3:** beskyttelse av `main` (PR, godkjenning fra et annet medlem, grønn CI) er ønsket praksis, men krever administratortilgang til repoet, som Lars ikke har. Registrert som gjenstående tiltak.
 - Testplanparametrene (testmengde for NFR-6, `--runs`) står som forslag til Lars har fastsatt dem.
+- `tellTegn` i `shared/tekst.ts` tilpasses `rensTekst`-regelen før Story 1.6 ferdigstilles (Elias; Story 1.2 ble merget før presiseringen).

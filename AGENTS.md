@@ -3,7 +3,7 @@
 Instruksjoner for KI-agenter (Claude Code, Codex, o.l.) som jobber i dette repoet.
 
 <!-- bmad:context -->
-<!-- Verified 2026-11-30 against 412887d. Managed by bmad-project-context; edits inside this block are replaced on refresh. Keep anything you want preserved outside the markers. -->
+<!-- Verified 2026-11-30 against a73ba22. Managed by bmad-project-context; edits inside this block are replaced on refresh. Keep anything you want preserved outside the markers. -->
 
 ## Sambandet
 
@@ -31,7 +31,7 @@ G99 — Sambandet er et gruppeprosjekt i IBE160 Programmering med KI ved Høgsko
 
 - Domenefelt på norsk uten æøå (`tittel`, `ansvarsomrade`, `merknader`); øvrige identifikatorer, filnavn og API-stier på engelsk; brukertekst på norsk bokmål.
 - Kategorier, `valider()`, grenser, `tellTegn` og feilkoder hører bare hjemme i `shared/`; importer dem, kopier dem aldri inn i `client/` eller `server/`.
-- Kalenderdatoer er strenger `ÅÅÅÅ-MM-DD`; bruk aldri `Date` eller tidssoner for dem – gå via dato-hjelperne i `shared/` (`shared/dato.ts`, opprettes i Story 1.2).
+- Kalenderdatoer er strenger `ÅÅÅÅ-MM-DD`; bruk aldri `Date` eller tidssoner for dem – gå via `shared/dato.ts`.
 - `client/` importerer aldri fra `server/`; `server/core/` importerer aldri adaptere eller Express; bare `server/main.ts` kobler porter til adaptere.
 - Feil svares alltid som `{ code, message, details? }` med kode fra `shared/feilkoder.ts`; nye koder krever endring i arkitekturen via `bmad-correct-course`.
 - Vis dokument- og modelltekst som ren tekst; aldri `dangerouslySetInnerHTML`.
