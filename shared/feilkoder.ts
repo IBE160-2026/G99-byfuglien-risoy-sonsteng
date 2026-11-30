@@ -6,8 +6,8 @@
 export const FEILKODER = [
   'NOT_FOUND',
   'VALIDATION_FAILED',
-  // Not in the spine's list: used only by the global error handler for
-  // unexpected server errors, so every error keeps the { code, message } shape.
+  // Used only by the global error handler for unexpected server errors,
+  // so every error keeps the { code, message } shape.
   'INTERNAL_ERROR',
 ] as const;
 
