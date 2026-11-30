@@ -43,3 +43,22 @@ Elias godkjente de tre avklaringene mot prompten (`/api/activities`, ingen demo-
 ### Åpne punkter
 - CI må bli grønn på Node 24 og 26.
 - Sebastian eller Lars må reviewe PR-en og godkjenne KI-loggen før den committes.
+
+## 2026-11-30 kl. 19:56 — Elias
+
+### Oppgave
+Siste oppdateringer på `feat/1-2-planstore-og-lagring` før merge av PR #5, etter at Lars godkjente PR-en og KI-loggen med forbehold om kryssjekk av kontraktene.
+
+### Plan
+- Fylle inn «Kontrollert av: Lars» og et oppfølgingspunkt i KI-loggen, og ta filen med i repoet.
+- Legge samme oppfølgingspunkt i `issues.md`.
+- Sette Story 1.2 til `done`, committe og pushe.
+
+### Resultat
+- `docs/ki-logg/2026-11-30-story-1-2-planstore-og-lagring.md` er lagret med «Kontrollert av: Lars» og avsnittet «Kontroll og oppfølging».
+- Oppfølgingspunktet om kryssjekk står i `issues.md`; punktene om KI-logg og review er lukket.
+- Story 1.2 er satt til `done` i `sprint-status.yaml` (epic-1 står fortsatt `in-progress`).
+- Ingen kode er endret; typesjekk og tester er ikke kjørt på nytt i denne økten.
+
+### Åpne punkter
+- Lars og Sebastian kryssjekker kontraktene fra Story 1.2 når de starter på Story 1.3–1.6 (står i `issues.md`).
