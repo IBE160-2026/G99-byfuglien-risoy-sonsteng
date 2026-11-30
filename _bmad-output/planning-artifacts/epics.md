@@ -346,7 +346,7 @@ So that alle senere stories bygger på samme struktur, samme sikkerhetsgrenser o
 
 **Given** den globale stilfilen i `client/`
 **When** den kontrolleres mot DESIGN.md-frontmatter
-**Then** alle 16 fargetokener, 8 typografistiler, avrundingene `full`/`lg`/`md` og avstandstokenene finnes som CSS custom properties, definert ett sted
+**Then** alle 21 fargetokener, 8 typografistiler, avrundingene `full`/`lg`/`md` og avstandstokenene finnes som CSS custom properties, definert ett sted
 **And** systemfontstabelen fra DESIGN.md brukes uten webfont, og tall bruker `tabular-nums` der DESIGN.md krever det
 **And** fokusringen er 3 px `--color-focus` med 3 px hvit `outline-offset` og vises bare ved `:focus-visible`; oransje brukes ikke i noen annen regel
 **And** primærknapp (svart pille, hvit tekst, min. 44 px) og sekundærknapp (hvit pille, 2 px svart kant, min. 44 px) finnes som felles stiler

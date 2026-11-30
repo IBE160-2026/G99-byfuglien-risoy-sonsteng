@@ -1,0 +1,40 @@
+{
+  "name": "sambandet",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Sambandet v1 – lokalt, KI-assistert årshjul (IBE160, gruppe G99)",
+  "type": "module",
+  "engines": {
+    "node": "^24.0.0 || >=26.0.0"
+  },
+  "scripts": {
+    "dev": "concurrently --kill-others --names server,klient \"node --env-file-if-exists=.env --watch --import tsx server/main.ts\" \"vite\"",
+    "build": "vite build",
+    "start": "node --env-file-if-exists=.env --import tsx server/main.ts",
+    "demo": "vite build && node --import tsx server/main.ts --demo",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "date-fns": "4.4.0",
+    "express": "5.3.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tsx": "4.23.15",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/react": "16.3.3",
+    "@types/express": "5.0.6",
+    "@types/node": "^24.0.0",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.0",
+    "concurrently": "10.0.7",
+    "jsdom": "29.1.1",
+    "typescript": "7.0.2",
+    "vite": "8.3.8",
+    "vitest": "5.1.1"
+  }
+}

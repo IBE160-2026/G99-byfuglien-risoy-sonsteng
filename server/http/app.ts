@@ -1,0 +1,58 @@
+import { existsSync } from 'node:fs';
+import path from 'node:path';
+import express from 'express';
+import type { StatusSvar } from '../../shared/api';
+import { MAX_JSON_BYTES } from '../../shared/grenser';
+import { notFound } from './api-error';
+import { errorHandler } from './error-handler';
+import { hostCheck } from './host-check';
+
+export interface AppOptions {
+  demoMode: boolean;
+  /** Folder with the built client (client/dist). Omitted in tests that only use the API. */
+  clientDistDir?: string;
+}
+
+const CLIENT_NOT_BUILT =
+  'Klienten er ikke bygget ennå. Kjør «npm run build» og last siden på nytt, eller bruk «npm run demo» eller «npm run dev».';
+
+/**
+ * Builds the Express app without starting it, so tests can listen on a random port.
+ * Order (Consistency Conventions › Statiske filer): Host check → /api/* → static files → SPA fallback.
+ */
+export function createApp({ demoMode, clientDistDir }: AppOptions): express.Express {
+  const app = express();
+  app.disable('x-powered-by');
+
+  app.use(hostCheck);
+
+  const api = express.Router();
+  api.use(express.json({ limit: MAX_JSON_BYTES }));
+  api.get('/status', (_req, res) => {
+    const svar: StatusSvar = { demoMode };
+    res.json(svar);
+  });
+  api.use((_req, _res, next) => {
+    next(notFound('Denne adressen finnes ikke i appens API. Last siden på nytt og prøv igjen.'));
+  });
+  app.use('/api', api);
+
+  if (clientDistDir !== undefined) {
+    const indexFile = path.join(clientDistDir, 'index.html');
+    app.use(express.static(clientDistDir, { index: false }));
+    app.get('/{*splat}', (_req, res) => {
+      if (!existsSync(indexFile)) {
+        res.status(503).type('text/plain; charset=utf-8').send(CLIENT_NOT_BUILT);
+        return;
+      }
+      res.sendFile(indexFile);
+    });
+  }
+
+  app.use((_req, _res, next) => {
+    next(notFound());
+  });
+  app.use(errorHandler);
+
+  return app;
+}
