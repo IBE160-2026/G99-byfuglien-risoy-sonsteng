@@ -6,6 +6,10 @@
 export const FEILKODER = [
   'NOT_FOUND',
   'VALIDATION_FAILED',
+  // The plan file cannot be read or parsed, or has an unknown schemaVersion (AD-3).
+  'STORE_CORRUPT',
+  // Writing or renaming the plan file failed; the plan is unchanged (AD-3).
+  'STORE_WRITE_FAILED',
   // Used only by the global error handler for unexpected server errors,
   // so every error keeps the { code, message } shape.
   'INTERNAL_ERROR',

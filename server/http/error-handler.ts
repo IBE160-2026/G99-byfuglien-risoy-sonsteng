@@ -1,7 +1,10 @@
 import type { ErrorRequestHandler } from 'express';
 import type { FeilSvar } from '../../shared/api';
 import { MAX_JSON_BYTES } from '../../shared/grenser';
+import { ValideringsFeil } from '../core/aktiviteter';
+import { StoreCorruptError, StoreWriteError } from '../core/plan-store';
 import { ApiError } from './api-error';
+import { valideringsfeil } from './validering';
 
 interface ErrorResponse {
   status: number;
@@ -13,7 +16,30 @@ function bodyParserError(err: unknown): { type?: unknown; status?: unknown } | u
   return typeof err === 'object' && err !== null && 'type' in err ? (err as { type?: unknown; status?: unknown }) : undefined;
 }
 
-export function toErrorResponse(err: unknown): ErrorResponse {
+/** Errors from the core become API errors with Norwegian messages (NFR-4). */
+function fromCoreError(err: unknown): ApiError | undefined {
+  if (err instanceof ValideringsFeil) {
+    return valideringsfeil({ felt: { ...err.feltstatus } });
+  }
+  if (err instanceof StoreCorruptError) {
+    return new ApiError(
+      500,
+      'STORE_CORRUPT',
+      `Planen kunne ikke leses fra filen «${err.filsti}». Filen er skadet eller har et format appen ikke kjenner. Appen endrer ikke filen og lagrer ingenting før den kan leses. Ta en kopi av filen, og flytt den eller gi den nytt navn for å starte med en tom plan. Last deretter siden på nytt.`,
+    );
+  }
+  if (err instanceof StoreWriteError) {
+    return new ApiError(
+      500,
+      'STORE_WRITE_FAILED',
+      `Lagringen mislyktes. Ingenting er lagret, og planen er uendret. Prøv igjen. Hvis feilen gjentar seg, kontroller at det er ledig diskplass og skrivetilgang til planfilen «${err.filsti}».`,
+    );
+  }
+  return undefined;
+}
+
+export function toErrorResponse(original: unknown): ErrorResponse {
+  const err = fromCoreError(original) ?? original;
   if (err instanceof ApiError) {
     const body: FeilSvar = { code: err.code, message: err.message };
     if (err.details !== undefined) body.details = err.details;

@@ -5,3 +5,6 @@
 
 /** Maximum size of a JSON request body: 1 MB. */
 export const MAX_JSON_BYTES = 1024 * 1024;
+
+/** Maximum length of the notes field, in code points counted with tellTegn() (FR-6). */
+export const MAX_NOTE_CHARS = 5_000;
