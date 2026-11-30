@@ -19,5 +19,5 @@
 - [x] 2026-11-30 [story-1-1-prosjektskjelett](996-2026-11-30-18-27-49-story-1-1-prosjektskjelett.md) — rett «16 fargetokener» i Story 1.1 (DESIGN.md har 21) (rettet i PR #4)
 - [x] 2026-11-30 [story-1-1-prosjektskjelett](996-2026-11-30-18-27-49-story-1-1-prosjektskjelett.md) — sett Story 1.1 til `review` når koden er committet og CI er grønn (satt rett til `done` etter Lars' godkjenning, 2026-11-30)
 - [x] 2026-11-30 [story-1-1-prosjektskjelett](996-2026-11-30-18-27-49-story-1-1-prosjektskjelett.md) — KI-logg for Story 1.1 må kontrolleres og godkjennes av et gruppemedlem (godkjent av Lars, 2026-11-30)
-- [ ] 2026-11-30 [story-1-1-prosjektskjelett](996-2026-11-30-18-27-49-story-1-1-prosjektskjelett.md) — lim inn den ordrette oppstartsprompten for Story 1.1 i KI-loggen
+- [x] 2026-11-30 [story-1-1-prosjektskjelett](996-2026-11-30-18-27-49-story-1-1-prosjektskjelett.md) — lim inn den ordrette oppstartsprompten for Story 1.1 i KI-loggen (løst 2026-11-30)
 - [ ] 2026-11-30 [story-1-1-prosjektskjelett](996-2026-11-30-18-27-49-story-1-1-prosjektskjelett.md) — visuell kontroll i Edge (bare Chrome og Safari er testet)

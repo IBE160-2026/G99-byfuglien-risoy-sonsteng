@@ -58,3 +58,19 @@ Siste oppdateringer på `feat/1-1-prosjektskjelett` før merge av PR #4, etter a
 ### Åpne punkter
 - Den ordrette oppstartsprompten for Story 1.1 mangler i KI-loggen og må limes inn av Elias.
 - Edge er ikke testet visuelt, selv om arkitekturen nevner Edge og Chrome som testede nettlesere.
+
+## 2026-11-30 kl. 19:01 — Elias
+
+### Oppgave
+Bytte ut plassholderen for oppstartsprompten i KI-loggen med den ordrette prompten Elias oppga, og committe og pushe til `feat/1-1-prosjektskjelett`.
+
+### Plan
+- Erstatte plassholderen i `docs/ki-logg/2026-11-30-story-1-1-prosjektskjelett.md`.
+- Lukke det tilhørende punktet i `issues.md`; la punktet om visuell kontroll i Edge stå åpent.
+
+### Resultat
+- Plassholderen er erstattet med teksten Elias limte inn. Teksten er en kortere, sammenfattet versjon; den prompten som ble sendt til Claude Code i denne økten var lengre og ble kuttet midt i («… validerer»). Elias må selv bekrefte at den innlimte teksten er prompten han faktisk skrev.
+- Punktet om den manglende oppstartsprompten er lukket i `issues.md`. Ingen kode er endret; typesjekk og tester er ikke kjørt på nytt i denne økten.
+
+### Åpne punkter
+- Edge er ikke testet visuelt; Sebastian eller Lars tar det på Windows, eller vi tar det før innlevering (står allerede i `issues.md`).
