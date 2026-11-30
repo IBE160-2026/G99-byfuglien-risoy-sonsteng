@@ -1,104 +1,154 @@
 ---
 status: draft
 created: '2026-11-28'
-updated: '2026-11-28'
+updated: '2026-11-30'
 workflow: 'bmad-sprint-planning'
 inputs:
-  - '_bmad-output/planning-artifacts/epics.md (4 epics, 26 stories)'
-  - '_bmad-output/implementation-artifacts/sprint-status.yaml (generert av sprint_plan.py 2026-11-28)'
+  - '_bmad-output/planning-artifacts/epics.md (4 epics, 28 stories etter sprint change proposal 2026-11-30)'
+  - '_bmad-output/implementation-artifacts/sprint-status.yaml (generert av sprint_plan.py, sist 2026-11-30)'
   - '_bmad-output/planning-artifacts/architecture/architecture-G99-byfuglien-risoy-sonsteng-2026-11-22/ARCHITECTURE-SPINE.md (status: final, AD-1–AD-18)'
+  - '_bmad-output/planning-artifacts/sprint-change-proposal-2026-11-30.md (godkjent av Lars Tellef Risøy)'
+  - 'docs/testplan/testplan.md (v1, eier Lars Tellef Risøy)'
 ---
 
 # Sprintplan – Sambandet v1
 
-> Levering ca. **15.12.2026**. To sprinter på én uke og to bufferdager. Fordelingen er bestemt av Elias for gruppen 2026-11-28. Sprintstatus spores i `sprint-status.yaml`; denne filen beskriver rekkefølge, eierskap, risiko og beslutningspunkter.
+> Levering ca. **15.12.2026**. To sprinter på én uke og to bufferdager. Opprinnelig fordeling bestemt av Elias for gruppen 2026-11-28. **Revidert 2026-11-30** etter konsistens- og kvalitetsanalysen; revisjonen (B1, B5, B7) er godkjent av Lars Tellef Risøy, ikke vedtatt enstemmig av gruppen, og gruppen informeres. Sprintstatus spores i `sprint-status.yaml`; denne filen beskriver rekkefølge, eierskap, risiko og beslutningspunkter.
+
+> **Målplan, ikke sikker plan.** Innleveringsfristen (dato, klokkeslett og hva som leveres, inkludert refleksjonsrapporten) og hvor mye kapasitet hvert medlem har per uke er ikke avklart (A1, A2). Til de er avklart, er datoene under mål og ikke forpliktelser. Planen er justert for at hver story også krever BMAD-syklus, code review, PR-review, menneskelig godkjenning, KI-logg, testing og retting.
 
 ## Readiness-vurdering (BMAD-gate)
 
-**Verdikt: PASS med to forutsetninger før oppstart 30.11.** Alle 30 FR, 10 NFR, 8 C, 23 AR og 41 UX-DR er sporet til stories, epicene har ingen fremoverhenvisninger, og arkitekturen er vedtatt av gruppen (AD-1–AD-18, `status: final`, 2026-11-28).
+Forutsetningene fra 2026-11-28 er oppfylt: UX Finalize ble gjennomført 2026-11-22, og UX, arkitektur, epics og sprintplan er merget til `main` (PR #3). Story 1.1 er ferdig (PR #4). Etter korrigeringene 2026-11-30 er Implementation Readiness kjørt på nytt; resultatet står i `_bmad-output/planning-artifacts/implementation-readiness-2026-11-30.md`.
 
-Gjenstår før oppstart:
-
-1. **Sebastian:** UX Finalize (inkl. F4-telleren med 5 000 tegn fra AD-12).
-2. **PR til `main`** med UX, arkitektur, epics og sprintplan, slik at alle starter fra samme grunnlag.
-
-Øvrige forutsetninger: alle har Node 24 eller 26 lokalt. Lars eier testplanen (OQ-9/OQ-10), som trengs før Story 3.10 og 4.4.
+Lars Tellef Risøy eier testplanen (`docs/testplan/testplan.md`, OQ-9/OQ-10).
 
 ## Arbeidsregler
 
-- Én branch per story, små commits, og PR med `bmad-code-review` av et annet gruppemedlem før merge til `main`.
-- Prompter lagres og KI-bruk logges som før (`docs/ki-logg/`, `.logs/`).
-- Hvis en avhengighet ikke er merget, jobber man mot porten eller med falske `/api`-svar og kobler sammen når den er merget. Det gjør parallelt arbeid mulig uten å bryte rekkefølgen i epicene.
+- Felles arbeidsregler står i `AGENTS.md` › Arbeidsregler for gruppen (story-syklus, Git, beslutningsnivåer).
+- Én branch per story, små commits, og PR med `bmad-code-review` i egen økt, helst av et annet gruppemedlem, før merge til `main`.
+- **Review 7.–12.12:** Elias og Sebastian tar hverandres code reviews. Lars har begrenset kapasitet og skal ikke være en forutsetning for andres merger i denne perioden.
+- **Avtalte grensesnitt:** en story kan startes mot avtalte signaturer eller falske `/api`-svar i formen fra `shared/api.ts`, og ferdigstilles når avhengighetene er merget. Uferdige delleveranser merges ikke; deling skjer bare som formell oppdeling i selvstendig testbare stories (`bmad-correct-course`).
 - `npm test` og CI skal være grønne på `main` hele tiden. Ingen API-nøkkel i Git (C-4).
+- **Oppdelte stories (3.3a, 3.3b, 3.7a, 3.7b):** oppgi hele nøkkelen fra `sprint-status.yaml` (for eksempel `3-3a-analyse-api-med-tydelige-avvisninger`) når `bmad-build` startes. Workflowen finner ellers storyen ved å sammenligne de to første delene av nøkkelen som tall, og kan da ikke oppdatere statusen.
+
+## Avhengigheter for oppstart og ferdigstilling
+
+| Story | Kan startes når | Kan ferdigstilles når |
+|---|---|---|
+| 1.3, 1.5 | Signaturene fra 1.2 er avtalt | 1.2 er merget (1.5 også 1.3) |
+| 2.1 | 1.3 er merget | 1.5 er merget |
+| 2.4 | `åpneAktivitet(id, utløser)` er avtalt | 2.2 og 2.3 er merget |
+| 3.1 | Minimum av testdokumenter finnes (se under) | Alle testdokumentene finnes |
+| 3.3b | Formene i `shared/api.ts` finnes | 1.5, 2.1 og 3.3a er merget |
+| 3.5 | 1.6 er merget | 3.4 er merget |
+| 3.7b | Formene i `shared/api.ts` finnes | 1.3, 3.6 og 3.7a er merget |
+| 3.8 | – | 3.6 er merget |
+| 3.9 (C-5) | README-utkast | 3.7b er merget |
 
 ## Sprint 1 (30.11–06.12): grunnmur, årshjul, månedsvisning og demo-kjerne
 
-| Person | Stories | Innhold |
-|---|---|---|
-| **Elias** | 1.1, 1.2, 3.1, 3.2 | Prosjektskjelett og CI, `PlanStore` og `valider()`, `testdata/demo/` med manifest og demo-svar, tekstuttrekk, demo-adapter, FR-17-behandling og FR-28-verifisering |
-| **Sebastian** | 1.3, 1.4, 2.1, 2.2, 2.3 | Årshjul (F1) med kategorifordeling, månedsvisning (F2) med ISO-uker, rutenett og dagsoversikt |
-| **Lars** (eier av testplanen) | 1.5, 1.6, 2.4, 2.5, 2.6 + fasit i `testdata/eval/` | F4-skjema og validering, F3-detaljer, redigering og F5-sletting; testplan; SM-3-fasit for de 3–4 testdokumentene |
+| Person | Stories og oppgaver |
+|---|---|
+| **Elias** | 1.2 (pågår; mål merget 1.–2.12), 3.1, 3.2, **3.3a** (serverdelen av analysen, flyttet fra Sebastians Sprint 2) |
+| **Sebastian** | 1.3, 1.4, 2.1, 2.2, 2.3. Avtaler felles tilstand i `App` og plassene i toppfeltet med Lars og Elias første dag. |
+| **Lars** | I prioritert rekkefølge: (1) ferdigstille planleggingsrevisjonen (dokumenter, Implementation Readiness, PR); (2) **minimum av testdokumenter tir 1.12** (én .docx og én tekstbasert PDF med aktiviteter, den skannede PDF-en og dekningsmatrisen), resten tor 3.12; (3) parametrene i testplanen (testmengde for NFR-6, `--runs`) og eval-fasitens format med Elias ons 2.12; (4) 1.5 og 1.6; (5) eval-fasit innen 6.12; (6) 2.4, 2.5 og 2.6. **Opsjon for eierskap:** Lars tar 3.7a hvis det er kapasitet. 3.7a er en nødvendig leveranse og forutsetning for 3.7b; tar ikke Lars den i Sprint 1, eier Elias den. |
 
-**Rekkefølge og kritisk sti:**
+**Kontrollpunkt fre 4.12:** er 2.4–2.6 i rute? Hvis ikke, avgjøres det om 2.6 flyttes til Elias i Sprint 2, fordi SM-1 (UJ-2) trenger redigering og sletting senest 14.12. Er 3.7a ikke startet av Lars, eier Elias den og leverer den i Sprint 2, merget senest tir 8.12 slik at 3.7b kan ferdigstilles 10.–11.12.
 
-1. **1.1 (Elias)** blokkerer alt. Mål: merget mandag 30.11 eller tirsdag 1.12.
-2. **1.2 (Elias)** rett etter. Sebastian og Lars starter samtidig med falske API-svar.
-3. Sebastian: 1.3 → 1.4 → 2.1 → 2.2 → 2.3. Lars: 1.5 (trenger F1 fra 1.3 for retur og melding) → 1.6 → 2.4 (trenger rutenett og dagsoversikt fra 2.2/2.3) → 2.5 → 2.6.
-4. Elias: 3.1 → 3.2 (avhenger bare av Epic 1-grunnmuren).
-5. Lars lager testdokumentene (innhold, fiktive) tidlig i uka, fordi 3.1 trenger dem for manifest og demo-svar.
-
-**Sprintmål 06.12:** appen kjører lokalt fra ren klone. Årshjul og månedsvisning fungerer, og aktiviteter kan opprettes, åpnes, redigeres og slettes. Demo-kjernen gjør et testdokument om til behandlede forslag med verifiserte kildeutdrag (testet i `npm test`). Eval-fasiten er klar.
+**Sprintmål 06.12:** appen kjører lokalt fra ren klone. Årshjul og månedsvisning fungerer, og aktiviteter kan opprettes (og helst åpnes, redigeres og slettes). Demo-kjernen og analyse-API-et gjør et testdokument om til behandlede forslag med verifiserte kildeutdrag (testet i `npm test`). Testdokumentene og eval-fasiten er klare.
 
 **Risiko i Sprint 1:**
 
-- Sebastian har en sekvensiell kjede på fem stories, og Lars' 2.4 venter på slutten av den (2.2/2.3). Hvis 2.3 glipper, kan Lars starte 2.4 fra rutenettet (2.2) og legge åpning fra dagsoversikten til etterpå.
-- 1.5 er den største storyen i Epic 1. Datovelgeren kan skilles ut hvis den blir for stor.
+- Lars har mest planleggings- og testarbeid i tillegg til stories; prioriteringsrekkefølgen over avgjør hva som skyves.
+- Sebastians kjede på fem stories; 2.3 er ikke på C-5-stien og kan gli uten å blokkere andre.
+- 1.5 er den største storyen i Epic 1 (egen datovelger, felles modal og mekanismen for lagringsutfall).
 
 ## Sprint 2 (07.12–13.12): kjerneflyten i demo-modus og KI-analyse
 
-| Person | Stories | Innhold |
-|---|---|---|
-| **Elias** | 4.1, 4.2, 4.3, 4.4 + beslutningspunkt for modellvalg | Anthropic-adapter og instruksjoner, frist og nytt forsøk, prompt injection, `npm run eval` |
-| **Sebastian** | 3.3, 3.4, 3.5, 3.6, 3.7, 3.8 | Opplasting (F6), gjennomgang (F7), aktiv gjennomgang på tvers av visninger, oppsummering og fullføring (F8), forkasting |
-| **Lars** | 3.9, 3.10 + helhetlig testgjennomgang | README og sensorens demo-vei fra ren klone, tastatur- og tilgjengelighetssjekkliste, CI og regresjonstesting av hele kjerneflyten |
+| Person | Stories og oppgaver |
+|---|---|
+| **Elias** | 3.7a først hvis Lars ikke tok den (merget senest tir 8.12), deretter 4.1 → 4.2 → 4.4 → modellvalg senest fre 11.12 → 4.3. 3.8 hvis 4.4 er ferdig før 10.12. Code review av Sebastians PR-er. |
+| **Sebastian** | 3.3b → 3.4 → 3.5 → 3.6 → **3.7b (mål merget 10.–11.12)**; 3.8 hvis Elias ikke tar den. Code review av Elias' PR-er. |
+| **Lars** (begrenset kapasitet) | Oppgaver ingen andre er avhengige av: eventuelle rester av 2.4–2.6, tekst til sjekklisten i 3.10, README-utkast til 3.9, materiell til SM-1 og SM-4 (oppgaver, Excel-mal, fasit), avtale med eksterne deltakere. |
 
-**Rekkefølge og kritisk sti:**
+**Kontrollpunkt ons 9.12:** omprioritering etter prioriteringen ved tidsnød under.
 
-1. **3.3 (Sebastian)** åpner `POST /api/analyze` og F6, og både resten av Epic 3 og Elias' 4.1 venter på den. Mål: merget innen tirsdag 8.12.
-2. Sebastian: 3.3 → 3.4 → 3.5 → 3.6 → 3.7 → 3.8.
-3. Elias: 4.1 bygges mot `AnalysisProvider`-porten og kjernen fra 3.2 (Sprint 1) og kobles til ruten når 3.3 er merget → 4.2 → 4.4 → beslutningspunkt. 4.3 krever også F7 og fullføring (3.4, 3.7) og tas derfor sist.
-4. Lars: 3.9 og 3.10 krever at 3.8 er merget. Fram til da skriver Lars sjekklisten og README-utkastet og tester stories etter hvert som de merges.
-
-**Sprintmål 13.12:** hele kjerneflyten (UJ-1–UJ-3) fungerer i demo-modus fra ren klone, analyse med språkmodellen virker, og modellen er låst.
+**Sprintmål 13.12:** hele kjerneflyten (UJ-1–UJ-3) fungerer i demo-modus fra ren klone, første eksterne C-5-test er gjennomført, analyse med språkmodellen virker, og modellen er låst.
 
 **Risiko i Sprint 2:**
 
-- **Sebastian har seks stories, og 3.3 inneholder hele server-pipelinen** (AD-8: størrelse, format, tekstuttrekk, `ANALYSIS_BUSY`). Forslag: Elias tar serverdelen av 3.3 (pipelinen bygger på hans 3.1/3.2) og Sebastian F6-flaten, i samme story med to forfattere. Det reduserer også ventetiden for 4.1.
-- Hvis 3.7 eller 3.8 glipper, venter både 4.3 og 3.9/3.10. Da brukes bufferen 14.12 til dette, og 4.3 kan krympes til automatiske tester med falsk leverandør.
+- Sebastians kjede 3.3b → 3.7b er kritisk sti for C-5. Glipper Epic 2, startes 3.3b likevel mot F1, og koblingene i F2 legges til etterpå.
+- Hvis 3.7b glipper, flyttes C-5 til 13.12 og rettingene til 14.12.
 - Epic 3 er sikkerhetsnettet: selv om Epic 4 forsinkes, kan produktet leveres og demonstreres i demo-modus (C-5).
+
+### Kritisk sti
+
+```
+testdok-minimum (Lars 1.12) → 3.1 → 3.2 → 3.3a (Elias 6.12) ─┐
+1.2 (Elias) → 1.3 → 2.1 → 2.2 → 2.3 (Sebastian 6.12) ─────────┼→ 3.3b → 3.4 → 3.5 → 3.6 → 3.7b (Sebastian 10.–11.12)
+1.5 / 1.6 (Lars ~3.–4.12) ────────────────────────────────────┘      → C-5 (12.–13.12) → retting (14.12) → levering
+Epic 4: 3.3a → 4.1 → 4.2 → 4.4 (+ eval-fasit fra Lars 6.12) → modellvalg 11.12 → SM-3-vurdering (Lars 13.–14.12)
+```
+
+### Fellesfiler og eierskap
+
+| Fil eller område | Eier | Regel |
+|---|---|---|
+| `shared/feilkoder.ts`, `shared/api.ts` | Elias | Bare tillegg; endringer i eksisterende former avtales |
+| `shared/dato.ts` | Elias | `tolkVisningsdato` og visningsformatet i `valider()` lages av Lars i 1.5 |
+| `client/App.tsx` (felles tilstand), toppfeltet | Sebastian | Tilstanden avtales første dag |
+| Modal, meldingsstripe, feltkomponenter, modulen for lagringsutfall | Lars | Gjenbrukes i 2.x og 3.x |
+| `server/http/app.ts`, `server/main.ts` | Elias | Én linje per rute; små PR-er |
 
 ### Beslutningspunkt etter Story 4.4: lås Claude-modellen
 
 | | |
 |---|---|
 | **Når** | Rett etter at Story 4.4 er merget, senest fredag 11.12, før sluttest og levering |
-| **Grunnlag** | Rapportene i `eval-rapporter/` fra `npm run eval` med minst to kandidatmodeller på alle dokumentene i `testdata/eval/` (antall kjøringer etter Lars' testplan, OQ-10) |
+| **Grunnlag** | Rapportene i `eval-rapporter/` fra `npm run eval` med minst to kandidatmodeller på alle dokumentene i `testdata/eval/` (antall kjøringer etter testplanen, OQ-10) |
 | **Kriterier** (arkitekturens Deferred) | Kvalitet mot fasit (SM-3), tregeste kjøring godt under 120 s (revurder over ca. 60–70 % av grensen), kostnad per analyse |
 | **Hvem** | Hele gruppen (Elias, Sebastian, Lars) |
 | **Resultat** | Valgt `ANTHROPIC_MODEL` skrives i arkitekturens `.memlog.md` og README, og åpent punkt 2 i `epics.md` lukkes. Ingen kodeendring er nødvendig (modellen leses fra miljøvariabel) |
 | **Hvis ingen modell er god nok** | Dokumenter funnene (SM-3 setter ingen prosentgrense) og vurder `bmad-correct-course` før instruksjonene endres |
 
+## Test- og avslutningsaktiviteter (testplanen)
+
+| Når | Aktivitet | Ansvar |
+|---|---|---|
+| Sprint 1 og etter 3.7b | Intern C-5-prøve fra ren klone på Windows med Edge | Lars |
+| 12.–13.12 | Første eksterne C-5-test (krever 3.7b merget og README-utkast) | Lars (eller den som er tilgjengelig 12.12) |
+| 14.12 | Rettinger fra C-5; SM-1 (MVP-kriterium) og SM-4, helst med en annen deltaker enn i C-5 | Lars, gruppen |
+| 13.–15.12 | Gjennomføring av 3.10, SM-2-kryssliste og regresjon, SM-3-vurdering | Lars |
+| Etter avklaring av A1 | Refleksjonsrapport og kort retrospektiv | Gruppen |
+
+C-5 og SM-1 dokumenteres hver for seg. Er samme person med i begge, gjennomføres SM-1 først, og læringseffekten føres som begrensning.
+
+## Prioritering ved tidsnød
+
+Prioriteringen kutter ikke vedtatte krav. Nivå 1 kan bare reduseres med et PRD-vedtak via `bmad-correct-course`.
+
+1. **Nødvendig (kuttes ikke):** alle FR implementert og verifisert; NFR-1–NFR-10 etterprøvd (blant annet atomisk lagring, robusthet, tidsgrense, manuell tastaturkontroll og kontrastmåling, Edge og Chrome med stikkprøver i Firefox og Safari etter AD-12, storskjerm i 1920 × 1080, NFR-9-dokumentet og de automatiske sikkerhetstestene); C-1–C-8 inkludert ekstern C-5-test; SM-1, SM-2 og SM-3; SM-4 gjennomføres; BMADs kvalitetsporter (story-syklus, code review, grønn CI, menneskelig godkjenning, KI-logg).
+2. **Supplerende testdybde (kan reduseres; reduksjonen dokumenteres):** eval-kjøringer og modeller utover minimum i testplanen, test på ekte projektor, manuell kjøring av NFR-9-dokumentet mot ekte språkmodell (4.3), SM-4 med flere deltakere eller balansert rekkefølge, klassifiseringstesten fra UX.
+3. **Valgfritt:** Playwright, ESLint, retrospektiv per epic, at Lars (og ikke Elias) eier 3.7a, språkvask av [FORELØPIG] mikrotekst utover det som trengs, rydding i mekaniske PRD-punkter.
+
 ## Buffer (14.12–15.12): sluttpolering og sensortest
 
-- C-5-test: en person utenfor gruppen kloner repoet, følger README og gjennomfører kjerneflyten i demo-modus.
-- Sluttpolering av funn fra 3.10 og regresjonstesten. Ingen nye funksjoner.
-- SM-1 (brukertest uten veiledning) og SM-4 (sammenligning med Excel) gjennomføres etter testplanen der tiden tillater. Ellers dokumenteres de som begrensning i refleksjonsrapporten.
+- Rettinger fra C-5 og regresjonstesten. Ingen nye funksjoner.
+- SM-1 og SM-4 (planlagt 14.12), SM-2-kryssliste ferdigstilles.
 - Kort retrospektiv som grunnlag for refleksjonsrapporten. Retrospektivene per epic i `sprint-status.yaml` er valgfrie.
 
-## Arbeidsmengde per person
+## Arbeidsmengde per person (målplan)
 
 | Person | Sprint 1 | Sprint 2 | Totalt |
 |---|---|---|---|
-| Elias | 1.1, 1.2, 3.1, 3.2 | 4.1, 4.2, 4.3, 4.4 | 8 stories + modellvalg |
-| Sebastian | 1.3, 1.4, 2.1, 2.2, 2.3 | 3.3, 3.4, 3.5, 3.6, 3.7, 3.8 | 11 stories |
-| Lars | 1.5, 1.6, 2.4, 2.5, 2.6 | 3.9, 3.10 | 7 stories + testplan, eval-fasit og helhetlig testing |
+| Elias | 1.2, 3.1, 3.2, 3.3a | 4.1, 4.2, 4.3, 4.4 (+ 3.7a/3.8 ved behov) | 8 stories + modellvalg |
+| Sebastian | 1.3, 1.4, 2.1, 2.2, 2.3 | 3.3b, 3.4, 3.5, 3.6, 3.7b (+ 3.8) | 10–11 stories |
+| Lars | 1.5, 1.6, 2.4, 2.5, 2.6 (+ eierskap til 3.7a som opsjon) | 3.9, 3.10 (gjennomføring fra 13.12) | 7 stories + planleggingsrevisjon, testplan, testdokumenter, eval-fasit og testaktiviteter |
+
+## Gjenstående avklaringer
+
+- **A1:** innleveringsfrist og hva som leveres.
+- **A2:** kapasitet per person per uke.
+- **G3:** beskyttelse av `main` (PR, godkjenning fra et annet medlem, grønn CI) er ønsket praksis, men krever administratortilgang til repoet, som Lars ikke har. Registrert som gjenstående tiltak.
+- Testplanparametrene (testmengde for NFR-6, `--runs`) står som forslag til Lars har fastsatt dem.

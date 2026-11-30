@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 11-28-2026 17:58
-last_updated: 11-30-2026 18:55
+last_updated: 11-30-2026 19:46
 project: G99-byfuglien-risoy-sonsteng
 project_key: NOKEY
 tracking_system: file-system
@@ -37,7 +37,7 @@ story_location: _bmad-output/implementation-artifacts
 development_status:
   epic-1: in-progress
   1-1-kjørbart-prosjektskjelett-med-lokal-server-og-design-tokener: done
-  1-2-varig-lagring-av-aktiviteter-med-felles-validering: backlog
+  1-2-varig-lagring-av-aktiviteter-med-felles-validering: in-progress
   1-3-årshjul-med-antall-aktiviteter-per-måned-og-valg-av-kalender: backlog
   1-4-kategorifordeling-og-tegnforklaring-i-årshjulet: backlog
   1-5-opprette-aktivitet-i-skjema: backlog
@@ -56,11 +56,13 @@ development_status:
   epic-3: backlog
   3-1-demo-modus-med-fiktive-testdokumenter-og-demo-svar: backlog
   3-2-aktivitetsforslag-med-feltstatus-og-verifiserte-kildeutdrag: backlog
-  3-3-laste-opp-dokument-med-tydelige-avvisninger: backlog
+  3-3a-analyse-api-med-tydelige-avvisninger: backlog
+  3-3b-laste-opp-dokument-og-se-analysen-i-f6: backlog
   3-4-gjennomgå-forslag-med-kildeutdrag: backlog
   3-5-redigere-godkjenne-og-avvise-forslag: backlog
   3-6-gjennomgangen-holdes-aktiv-på-tvers-av-visninger: backlog
-  3-7-oppsummering-og-atomisk-fullføring: backlog
+  3-7a-atomisk-fullføring-på-serveren: backlog
+  3-7b-oppsummering-og-fullføring-i-klienten: backlog
   3-8-forkaste-gjennomgangen: backlog
   3-9-sensorens-vei-readme-og-demo-fra-ren-klone: backlog
   3-10-tastatur-og-tilgjengelighetskontroll-av-kjerneflyten: backlog

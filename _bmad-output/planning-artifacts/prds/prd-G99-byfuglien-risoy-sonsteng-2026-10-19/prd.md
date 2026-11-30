@@ -2,7 +2,7 @@
 title: "PRD – KI-assistert interaktivt årshjul"
 status: final
 created: 2026-10-19
-updated: 2026-11-11
+updated: 2026-11-30
 ---
 
 # PRD: KI-assistert interaktivt årshjul
@@ -57,7 +57,7 @@ Første versjon utvikles og testes med troppssjefer som primærmålgruppe. Andre
   - **Persona og kontekst:** Troppssjef Berg leder en tropp og har mottatt en ordre fra overordnet ledd om øvelser, utdanning og frister de kommende månedene. Aktivitetene må inn i planen før neste planleggingsmøte, og Berg vil unngå å skrive dem inn manuelt.
   - **Utgangspunkt:** Berg åpner applikasjonen lokalt i nettleseren og ser årshjulet for inneværende kalenderår med eksisterende aktiviteter. Applikasjonen er en lokal enkeltbrukerløsning uten innlogging.
   - **Flyt:**
-    1. **Last opp dokument:** Berg laster opp ordren (et fiktivt dokument i .docx-format). Dokumentet brukes kun til analyse og lagres ikke permanent.
+    1. **Last opp dokument:** Berg laster opp ordren (et fiktivt dokument i .docx-format eller som tekstbasert PDF). Dokumentet brukes kun til analyse og lagres ikke permanent.
     2. **Få aktivitetsforslag:** Analysen gjøres av språkmodellen eller i demo-modus. Applikasjonen viser en liste med aktivitetsforslag, hver med tittel, startdato, sluttdato, kategori, ansvarsområde og eventuelle merknader foreslått av KI, samt ett eller flere tilknyttede kildeutdrag når dette er tilgjengelig. Feltstatus (manglende, ugyldig eller usikker) er tydelig markert.
     3. **Kontroller forslagene mot kilden:** Berg går gjennom aktivitetsforslagene ett for ett. Ved hvert forslag vises kildeutdragene, for eksempel i et panel til høyre.
        - Ett forslag er komplett, og kildeutdraget bekrefter det. Berg godkjenner.
@@ -180,7 +180,7 @@ Første versjon utvikles og testes med troppssjefer som primærmålgruppe. Andre
 - **Obligatoriske felt** — Tittel, startdato, sluttdato, kategori og ansvarsområde.
 - **Kategori** — Én verdi valgt fra kategorilisten. Kategorier utenfor kategorilisten kan ikke velges eller opprettes. Hver kategori har en fast visuell identitet som ikke er avhengig av farge alene.
 - **Kategoriliste** — Den forhåndsdefinerte, faste listen over kategorier. Innholdet fastsettes i UX-workflowen og er vedtatt (OQ-3).
-- **Ansvarsområde** — Fritekstfelt som angir hvem som har ansvaret for aktiviteten.
+- **Ansvarsområde** — Fritekstfelt som angir hvem som har ansvaret for aktiviteten. Feltet er obligatorisk fordi planen skal kunne svare på hvem som har ansvaret (UJ-3). Prisen er at brukeren må fylle inn feltet når et dokument ikke oppgir en ansvarlig; andelen aktivitetsforslag med *manglende* ansvarsområde rapporteres i SM-3.
 - **Merknader** — Valgfritt fritekstfelt på en aktivitet for lengre tekst med flere avsnitt: utfyllende informasjon, kladd, vurderinger, forberedelser og egne tanker. Lagres permanent sammen med aktiviteten.
 
 **Dokument og KI**
