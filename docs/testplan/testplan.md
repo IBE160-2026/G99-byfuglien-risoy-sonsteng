@@ -1,0 +1,85 @@
+---
+status: draft
+version: v1
+owner: Lars Tellef Risøy
+created: '2026-11-30'
+updated: '2026-11-30'
+binds: [OQ-9, OQ-10, SM-1, SM-2, SM-3, SM-4, C-5, NFR-6]
+---
+
+# Testplan – Sambandet v1
+
+> **Eier:** Lars Tellef Risøy (eierskap avklart 2026-11-28, bekreftet i revisjonen 2026-11-30). Punkter merket **[FORSLAG]** er utkast som eieren fastsetter. Testplanen fastsetter metoder, testdata, prosedyrer og mengder (PRD §9, OQ-9, OQ-10). Den kan **ikke** redusere MVP-kravene eller nødvendig verifikasjon av FR, NFR og C.
+
+## 1. Testnivåer
+
+| Nivå | Hva | Når | Verktøy |
+|---|---|---|---|
+| Automatiske tester | Deterministiske regler i `shared/` og `server/` (miljø `node`), komponenttester av F4 og gjennomgangsflyten (miljø `jsdom`, AD-18). Test først for kriterier som kan automatiseres (G4). | Hver story; CI på Node 24 og 26 | `npm test` |
+| Manuell kontroll | Kriterier som ikke kan bevises automatisk: synlig fokus, kontrast (WCAG 2.1 1.4.3), tastaturflyt, storskjerm og projektor, nettlesere | Per story der kriteriet krever det; samlet i Story 3.10 | Sjekkliste `docs/tilgjengelighet/sjekkliste-kjerneflyt.md` |
+| KI-kvalitet | SM-3 mot eval-fasit, modellvalg | Etter Story 4.4, senest 11.12 | `npm run eval` |
+| Eksterne tester | C-5, SM-1, SM-4 | 12.–14.12 | Avsnitt 4–6 |
+
+## 2. Testdokumenter (OQ-9)
+
+Alle dokumenter er fiktive og merket `FIKTIV` i filnavn og tekst (C-1).
+
+| Sett | Innhold | Brukes av | Leveres |
+|---|---|---|---|
+| SM-3-dokumenter | 3–4 dokumenter med aktiviteter, minst én .docx og én tekstbasert PDF | Demo-svar (3.1), eval-fasit (4.4), SM-1 | **Minimum for oppstart av 3.1:** én .docx og én PDF tir 1.12; resten tor 3.12 |
+| Avvisning og kanttilfeller | Én skannet PDF uten uttrekkbar tekst, ett dokument uten aktiviteter | 3.1, 3.3a | Skannet PDF tir 1.12; tomt dokument tor 3.12 |
+| Sikkerhet (NFR-9) | Ett dokument med HTML/skript og instruksjoner til språkmodellen, ingen eval-fasit | 4.3 | Story 4.3 |
+| Skadet og for stort dokument | Lages i testene (avkortet .docx, generert fil over 10 MiB), committes ikke | 3.3a | Story 3.3a |
+
+- **Dekningsmatrise:** `testdata/README.md` viser hvilket av de 15 demo-kanttilfellene i Story 3.1 som ligger i hvilket dokument. Leveres sammen med minimumet tir 1.12.
+- **Demo-svar og eval-fasit er adskilt** (AD-11): demo-svarene (`testdata/demo/`) skrives av Elias i Story 3.1 og kan ha bevisste *ugyldig*-kanttilfeller. Eval-fasiten (`testdata/eval/`) er det dokumentet faktisk sier, med frister og ufullstendige datoer markert.
+- **Eval-fasit:** lages av Lars innen 6.12 i formatet Story 4.4 definerer. Formatet avtales med Elias ons 2.12.
+
+## 3. Parametere (OQ-10)
+
+| Parameter | Verdi | Brukes i |
+|---|---|---|
+| Testmengde for NFR-6 (under 1 s) | **[FORSLAG]** 300 aktiviteter fordelt på 2025–2027, inkludert scenariet med 20 aktiviteter i mars 2026 (FR-13) | 1.3, 2.1, 2.4 |
+| Måling av NFR-6 | **[FORSLAG]** Manuell måling i Edge og Chrome med utviklerverktøyenes ytelsesfane på PC, én gang per navigasjonstype; resultatet føres i sjekklisten | 3.10 |
+| Eval-kjøringer per dokument (`--runs`) | **[FORSLAG]** 3 | 4.4 |
+| Kandidatmodeller | Minst 2 (sprintplanens beslutningspunkt) | 4.4 |
+| Nettlesere | Siste Edge og Chrome testes; Firefox og Safari stikkprøves (AD-12) | 3.10 |
+| Skjerm | PC og ekstern skjerm eller storskjerm i 1920 × 1080; ekte projektor hvis tilgjengelig (ellers ført som ikke gjennomført med begrunnelse) | 3.10 |
+
+## 4. C-5: kjørbarhet fra ren klone
+
+- **Formål:** kan en person utenfor gruppen få appen i gang fra README uten gruppens nøkler og gjennomføre kjerneflyten i demo-modus (opplasting, gjennomgang, godkjenning, fullføring, visning i årshjulet)?
+- **Intern prøve:** Lars kjører ren klone på Windows med Edge etter Sprint 1 (6.12) og etter at 3.7b er merget.
+- **Ekstern test:** lør 12.12 eller søn 13.12, når 3.7b er merget og README-utkastet (3.9) finnes. Rettinger 14.12.
+- **Resultat:** bestått/ikke bestått per steg, med dato, Node-versjon, operativsystem, nettleser, avvik og hva som ble rettet (`docs/etterproving/c5-demo-fra-ren-klone.md`, Story 3.9).
+
+## 5. SM-1: hele arbeidsflyten uten veiledning (MVP-kriterium)
+
+- **Formål:** kan deltakeren gjennomføre UJ-1, UJ-2 og UJ-3 fra start til slutt uten veiledning? Minst én deltaker har ikke vært med på utviklingen (PRD §9.1).
+- **Gjennomføring:** demo-modus med SM-3-dokumentene. Deltakeren får skriftlige oppgaver for hver brukerreise, ingen hjelp underveis. Observatøren noterer steder der deltakeren stopper opp, feil og avvik.
+- **Tidspunkt:** helst 14.12 med en annen person enn i C-5, etter rettingene fra C-5.
+- **Hvis bare én ekstern person er tilgjengelig:** SM-1 gjennomføres først på en maskin der appen allerede kjører, og C-5 etterpå på deltakerens maskin. C-5 og SM-1 dokumenteres hver for seg, og læringseffekten føres som begrensning.
+
+## 6. SM-4: sammenligning med Excel
+
+- **Oppgave:** samme planleggingsoppgave (et SM-3-dokument) føres inn i en plan i Excel og i appen. Tid fra start til ferdig plan og antall feil mot fasit registreres for hver metode.
+- **Materiell:** oppgavetekst, Excel-mal og fasit lages av Lars 7.–12.12.
+- **Læringseffekt:** **[FORSLAG]** rekkefølgen varieres mellom deltakere (Excel først / appen først); med én deltaker brukes to likeverdige dokumenter, og rekkefølgen føres som begrensning.
+- **Hypotese (ikke terskel):** vi forventer at oppgaven tar kortere tid i appen enn i Excel, uten flere feil mot fasit. Er det motsatt, rapporteres og analyseres det (counter-metric Riktighet).
+- **Tidspunkt:** 14.12.
+
+## 7. SM-3: KI-uttrekk mot fasit
+
+- 3–4 SM-3-dokumenter, `--runs` ganger hver, med hver kandidatmodell (`npm run eval`, Story 4.4).
+- Rapporten viser det PRD §9.2 krever, og i tillegg andelen forslag med *manglende* ansvarsområde (oppfølging av faglærerens tilbakemelding 4.3).
+- **Hypotese (ikke terskel):** vi forventer at brukeren må rette høyst ett felt per forslag i et flertall av forslagene. Resultatet vurderes manuelt med feil, variasjon, begrensninger og konsekvenser for kontrollarbeidet.
+- Vurderingen skrives av Lars 13.–14.12 på grunnlag av rapportene i `eval-rapporter/`.
+
+## 8. SM-2: verifikasjon av MVP-kravene
+
+- En kryssliste FR/NFR/C → story → automatisk test eller manuell kontroll → resultat lages fra `epics.md` og fylles ut fortløpende; den sluttføres 13.–15.12.
+- Krav som ikke kan verifiseres automatisk, kontrolleres manuelt med notert resultat. Ingenting markeres verifisert uten at kontrollen er gjort.
+
+## 9. Supplerende testdybde
+
+Kan reduseres ved tidsnød (sprintplanen, nivå 2), og reduksjonen dokumenteres: flere eval-kjøringer eller modeller enn minimum, test på ekte projektor, manuell kjøring av NFR-9-dokumentet mot ekte modell (4.3), SM-4 med flere deltakere, og klassifiseringstesten fra UX (25–30 fiktive aktiviteter kategorisert hver for seg av gruppens medlemmer).

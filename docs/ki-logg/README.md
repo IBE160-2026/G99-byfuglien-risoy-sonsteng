@@ -26,6 +26,9 @@ Reglene gjelder alle gruppemedlemmer.
   den før den lagres.
 - Unngå unødvendig dobbeltlogging: henvis til eksisterende logger i stedet for å
   gjenta detaljene som står der.
+- Kontroll og godkjenning av KI-loggen inngår i PR-reviewen. En logg som mangler
+  godkjenning, gjennomgås av et gruppemedlem før den godkjennes; godkjenninger
+  etterkonstrueres ikke.
 
 ## Mal
 
@@ -60,4 +63,9 @@ begrunnelsen for det.>
 
 <Hvordan resultatet ble testet: kommandoer, manuelle steg og utfall. Skriv
 «Ikke testet» hvis ingen test ble gjort.>
+
+## Kontroll og avvik (valgfri)
+
+<Hvordan KI-leveransen ble kontrollert (for eksempel mot krav, med tester eller
+av ChatGPT som kontrollagent), avvik som ble funnet, og hva som ble rettet.>
 ```

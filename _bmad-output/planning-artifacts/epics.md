@@ -2,13 +2,15 @@
 stepsCompleted: [1, 2, 3, 4]
 status: draft
 created: '2026-11-28'
-updated: '2026-11-28'
+updated: '2026-11-30'
 workflow: 'bmad-create-epics-and-stories (Fast Path)'
 inputDocuments:
   - '_bmad-output/planning-artifacts/prds/prd-G99-byfuglien-risoy-sonsteng-2026-10-19/prd.md (status: final, 2026-11-11)'
   - '_bmad-output/planning-artifacts/architecture/architecture-G99-byfuglien-risoy-sonsteng-2026-11-22/ARCHITECTURE-SPINE.md (status: final; AD-1–AD-18 vedtatt av gruppen 2026-11-28)'
-  - '_bmad-output/planning-artifacts/ux-designs/ux-G99-byfuglien-risoy-sonsteng-2026-11-02/EXPERIENCE.md (status: draft, 2026-11-13)'
-  - '_bmad-output/planning-artifacts/ux-designs/ux-G99-byfuglien-risoy-sonsteng-2026-11-02/DESIGN.md (status: draft, 2026-11-13)'
+  - '_bmad-output/planning-artifacts/ux-designs/ux-G99-byfuglien-risoy-sonsteng-2026-11-02/EXPERIENCE.md (status: final, 2026-11-22)'
+  - '_bmad-output/planning-artifacts/ux-designs/ux-G99-byfuglien-risoy-sonsteng-2026-11-02/DESIGN.md (status: final, 2026-11-22)'
+  - '_bmad-output/planning-artifacts/sprint-change-proposal-2026-11-30.md (godkjent av Lars Tellef Risøy 2026-11-30)'
+  - 'docs/testplan/testplan.md (v1, eier Lars Tellef Risøy)'
   - '_bmad-output/planning-artifacts/product-brief.md'
 ---
 
@@ -100,7 +102,7 @@ Dette dokumentet bryter ned kravene i PRD-en, UX-spesifikasjonen (DESIGN.md + EX
 - C-7: Dokument, dokumenttekst og kildeutdrag lagres ikke; godkjente merknader lagres.
 - C-8: Brukergrensesnitt på norsk bokmål.
 
-**Suksesskriterier som ikke er stories:** SM-1 (brukertest uten veiledning), SM-2 (verifisering av alle MVP-krav), SM-3 (KI-uttrekk mot fasit) og SM-4 (sammenligning med Excel) er prosjektaktiviteter som styres av testplanen (OQ-9/OQ-10, eier ikke avklart). Backloggen leverer verktøyene de trenger: testdokumenter med fasit (Story 3.1), `npm run eval` (Story 4.4) og en manuell sjekkliste for kjerneflyten (Story 3.10).
+**Suksesskriterier som ikke er stories:** SM-1 (brukertest uten veiledning), SM-2 (verifisering av alle MVP-krav), SM-3 (KI-uttrekk mot fasit) og SM-4 (sammenligning med Excel) er prosjektaktiviteter som styres av testplanen `docs/testplan/testplan.md` (OQ-9/OQ-10, eier Lars Tellef Risøy). SM-1 og SM-2 er MVP-kriterier (PRD §9.1) og planlagte aktiviteter, ikke valgfrie. Testplanen kan ikke redusere MVP-kravene eller nødvendig verifikasjon av FR, NFR og C. Backloggen leverer verktøyene de trenger: testdokumenter (Story 3.1), eval-fasit og `npm run eval` (Story 4.4), C-5-dokumentasjon (Story 3.9) og en manuell sjekkliste for kjerneflyten (Story 3.10).
 
 ### Additional Requirements
 
@@ -132,11 +134,11 @@ Dette dokumentet bryter ned kravene i PRD-en, UX-spesifikasjonen (DESIGN.md + EX
 
 ### UX Design Requirements
 
-*Fra EXPERIENCE.md og DESIGN.md (begge `status: draft`). Punkter merket [VALIDERES] i UX-spinene implementeres etter spesifikasjonen og kontrolleres i Story 3.10; [FORELØPIG]-tekst brukes som foreløpig ordlyd.*
+*Fra EXPERIENCE.md og DESIGN.md (begge `status: final`, 2026-11-22). Punkter merket [VALIDERES] i UX-spinene implementeres etter spesifikasjonen og kontrolleres i Story 3.10; [FORELØPIG]-tekst brukes som foreløpig ordlyd.*
 
 **Tokener og grunnkomponenter**
 
-- UX-DR1: Fargetokener (16 farger), typografi (8 stiler, systemfontstabel), avrunding (`full`, `lg` 16 px, `md` 10 px) og avstander fra DESIGN.md-frontmatter som CSS custom properties; bare lys modus; tekst ≥ 16 px, ≥ 18 px for status og handling.
+- UX-DR1: Fargetokener (21 farger), typografi (8 stiler, systemfontstabel), avrunding (`full`, `lg` 16 px, `md` 10 px) og avstander fra DESIGN.md-frontmatter som CSS custom properties; bare lys modus; tekst ≥ 16 px, ≥ 18 px for status og handling.
 - UX-DR2: Primærknapp (svart pille, hvit tekst, min. 44 px, én per flate; trygt valg fremhevet i bekreftelser) og sekundærknapp (hvit pille, 2 px svart kant).
 - UX-DR3: Fokusring 3 px `{colors.focus}` med 3 px hvit `outline-offset`, bare ved `:focus-visible`; oransje brukes ikke til noe annet.
 - UX-DR4: Valgt/aktiv-markering: 2 px sterk kant, panelbakgrunn og tekst («Valgt: Mars 2026», «Aktiv»); kalenderårvelgeren bruker årstall + markering + `aria-current`; aldri oransje, aldri helsvart sektor.
@@ -177,7 +179,7 @@ Dette dokumentet bryter ned kravene i PRD-en, UX-spesifikasjonen (DESIGN.md + EX
 - UX-DR27: F6: fast påminnelse «Bruk bare fiktive dokumenter – ikke last opp ekte dokumenter fra Forsvaret.» og «Dokumentet brukes bare til analysen og lagres ikke.»; «Velg fil» får fokus; «Analyser dokumentet» utilgjengelig med årsak til fil er valgt; ingen dra-og-slipp.
 - UX-DR28: Fremdriftsindikator under analyse: ubestemt, statustekst «Analyserer «filnavn» …» i aria-live, «Dette kan ta litt tid. Analysen avsluttes automatisk hvis den ikke gir svar.»; modalen kan ikke lukkes, Esc gjør ingenting, ingen avbryt.
 - UX-DR29: F6-tilstander: feil format, for stor fil, skannet PDF, ingen aktiviteter, ukjent demo-dokument, feilet analyse/tidsgrense («Prøv igjen» primær, «Lukk»); brukeren blir i tilstanden til egen handling; «Lukk» gir fokus til «Last opp dokument».
-- UX-DR30: Demo-modus-merke fast i toppfeltet på alle flater: «DEMO-MODUS – forhåndsdefinerte forslag, ingen språkmodell» [FORELØPIG], tekst + stiplet ramme.
+- UX-DR30: Demo-modus-merke fast i toppfeltet på alle flater: «DEMO-MODUS – forhåndsdefinerte forslag, ingen språkmodell» (godkjent av Sebastian 2026-11-22), tekst + stiplet ramme.
 - UX-DR31: Gjennomgangsindikator i F1 og F2: «Gjennomgang pågår: N av M forslag gjenstår» + «Gå til gjennomgangen», ikke lukkbar, aria-live; «Last opp dokument» synlig men utilgjengelig med forklaring.
 - UX-DR32: F7 forslagsoversikt: nummer + kort tittel, behandlingsstatus og separate problemmerker («! 2 må rettes», «? Usikker», «Kilde ikke verifisert», «Ingen kilde»); «Aktiv»-markering; piltaster i listen; kan skjules («Vis alle forslag (15)»), valget huskes i aktiv gjennomgang.
 - UX-DR33: F7 aktivt forslag: felt og kildeutdrag samtidig; teller «Godkjent · Avvist · Ubehandlet» alltid synlig; «Godkjenn» utilgjengelig med liste over felt og årsak; «Avvis» alltid tilgjengelig; automatisk videre til neste ubehandlede etter valg; ingen sortering/filtrering; ingen «godkjenn alle».
@@ -266,11 +268,13 @@ Troppssjefen kan analysere egne (fiktive) dokumenter med Anthropic-språkmodelle
 | 2 | 2.6 | Slette aktivitet med bekreftelse |
 | 3 | 3.1 | Demo-modus med fiktive testdokumenter og demo-svar |
 | 3 | 3.2 | Aktivitetsforslag med feltstatus og verifiserte kildeutdrag |
-| 3 | 3.3 | Laste opp dokument med tydelige avvisninger |
+| 3 | 3.3a | Analyse-API med tydelige avvisninger |
+| 3 | 3.3b | Laste opp dokument og se analysen i F6 |
 | 3 | 3.4 | Gjennomgå forslag med kildeutdrag |
 | 3 | 3.5 | Redigere, godkjenne og avvise forslag |
 | 3 | 3.6 | Gjennomgangen holdes aktiv på tvers av visninger |
-| 3 | 3.7 | Oppsummering og atomisk fullføring |
+| 3 | 3.7a | Atomisk fullføring på serveren |
+| 3 | 3.7b | Oppsummering og fullføring i klienten |
 | 3 | 3.8 | Forkaste gjennomgangen |
 | 3 | 3.9 | Sensorens vei: README og demo fra ren klone |
 | 3 | 3.10 | Tastatur- og tilgjengelighetskontroll av kjerneflyten |
@@ -282,7 +286,8 @@ Troppssjefen kan analysere egne (fiktive) dokumenter med Anthropic-språkmodelle
 ### Teststrategi i backloggen
 
 - **Automatiske tester (Vitest, `npm test`):** deterministisk logikk ligger i rene funksjoner i `shared/` og `server/` og testes i miljøet `node` uten nøkkel, nett og ekte planfil (NFR-10, AD-14).
-- **Komponenttester (AD-18, gruppevedtak 2026-11-28):** klientkomponenter testes med `@testing-library/react` i Vitest-miljøet `jsdom`, med falske `/api`-svar. Påkrevd for F4-skjemaet (Story 1.5, 1.6, 2.5) og gjennomgangsflyten (Story 3.3–3.8); ellers der en story sier «komponenttest» eller «klienttest».
+- **Komponenttester (AD-18, gruppevedtak 2026-11-28):** klientkomponenter testes med `@testing-library/react` i Vitest-miljøet `jsdom`, med falske `/api`-svar. Påkrevd for F4-skjemaet (Story 1.5, 1.6, 2.5) og gjennomgangsflyten (Story 3.3b–3.8); ellers der en story sier «komponenttest» eller «klienttest».
+- **Test først og manuell kontroll (G4, godkjent 2026-11-30):** kriterier som kan verifiseres automatisk, får testen skrevet først (TDD, `_bmad/custom/bmad-build.toml`). Kriterier som krever manuell kontroll (synlig fokus, kontrast, projektor, skjermleser, nettleserstikkprøver, ekte språkmodell), listes i story-spesifikasjonen med hvordan og av hvem de kontrolleres, og regnes ikke som verifisert før resultatet er notert.
 - **Manuell kontroll:** synlig fokus, kontrast, projektor og skjermleser kan ikke bevises i jsdom og kontrolleres med sjekklisten i Story 3.10. Playwright er «bør» (AR-22).
 - **Testdata:** demo-svar i `testdata/demo/` testes av `npm test`; eval-fasit i `testdata/eval/` brukes bare av `npm run eval` (Story 4.4).
 
@@ -412,8 +417,8 @@ So that planen alltid er gyldig og jeg kan stole på at den ikke forsvinner elle
 **When** de valideres
 **Then** tom merknad er gyldig
 **And** en merknad på nøyaktig `MAX_NOTE_CHARS` = 5 000 kodepunkter er gyldig, og 5 001 kodepunkter er *ugyldig* med antall tegn for mye (her 1)
-**And** `tellTegn()` teller kodepunkter etter at CRLF er gjort om til `\n`: 4 998 tegn + `"\r\n"` + 1 tegn = 5 000 og er gyldig; ett emoji (for eksempel «👍») teller 1
-**And** `rensTekst()` gjør teksten om til Unicode NFC og CRLF/CR til `\n` uten å fjerne avsnitt eller forkorte teksten
+**And** `tellTegn(t)` teller kodepunkter i `rensTekst(t)` (Unicode NFC og CRLF/CR → `\n`), slik at telleren, `valider()` og lagringen bruker samme telling: 4 998 tegn + `"\r\n"` + 1 tegn = 5 000 og er gyldig; ett emoji (for eksempel «👍») teller 1; «e» + kombinerende akutt aksent (U+0301) teller 1; en enkeltstående CR teller 1
+**And** `rensTekst()` gjør teksten om til Unicode NFC og CRLF/CR til `\n` uten å fjerne avsnitt, forkorte, trimme eller slå sammen mellomrom
 
 **Given** en tom eller manglende planfil på stien i `DATA_FILE`
 **When** klienten kaller `GET /api/activities`
@@ -445,7 +450,12 @@ So that planen alltid er gyldig og jeg kan stole på at den ikke forsvinner elle
 **When** klienten kaller `POST /api/activities`
 **Then** serveren svarer med `STORE_WRITE_FAILED` og en norsk melding, aldri 201
 **And** planfilen er byte for byte uendret, og `GET /api/activities` gir samme liste som før (NFR-1)
+**And** `STORE_WRITE_FAILED` gis bare når planfilen er uendret: en feil etter vellykket rename meldes ikke som `STORE_WRITE_FAILED`, og en eventuell kopi av planen i minnet oppdateres først etter vellykket rename (grunnlaget for klientens skille mellom bekreftet feil og ukjent utfall)
 **And** feiler rename med `EPERM` eller `EBUSY` noen få ganger før det lykkes, blir aktiviteten lagret
+
+**Given** et skrivekall (`POST`, og senere `PUT`, `DELETE` og fullføring) og et `GET /api/activities` som sendes etter at skrivekallet er besvart
+**When** serveren behandler dem
+**Then** serveren svarer på skrivekallet – også med en feil – først når operasjonen i `PlanStore`-køen er fullført eller avvist, og `GET` leser planen etter den operasjonen (grunnlaget for at klienten ikke kan få et bekreftet feilsvar mens en skriving fortsatt pågår, og for sammenligningen ved ukjent utfall)
 
 **Given** 20 samtidige gyldige `POST /api/activities`
 **When** alle er besvart
@@ -591,7 +601,7 @@ As a troppssjef,
 I want å registrere en ny aktivitet i et skjema fra årsvisningen,
 So that endringer som ikke står i noe dokument, kommer inn i planen og vises i årshjulet med en gang.
 
-**Krav:** FR-1, FR-6 (merknader med avsnitt), FR-7, FR-8 (oppdatering uten omstart), NFR-1, NFR-4, NFR-7, AR-7, AR-15, AR-19, UX-DR2, UX-DR6 (etiketter, kategori-nedtrekk, datofelt), UX-DR9, UX-DR10, UX-DR12, UX-DR24 (innledende fokus, ingen forhåndsutfylt dato, lagringsfeil i modalen), UX-DR26 (retur og fokus etter ny aktivitet), UX-DR40, UX-DR41 (meldingsstripe)
+**Krav:** FR-1, FR-2 (datotolkning), FR-6 (merknader med avsnitt), FR-7, FR-8 (oppdatering uten omstart), NFR-1, NFR-4, NFR-7, AR-7, AR-9, AR-15, AR-19, AR-23, UX-DR2, UX-DR6 (etiketter, kategori-nedtrekk, datofelt), UX-DR9, UX-DR10, UX-DR12, UX-DR24 (innledende fokus, ingen forhåndsutfylt dato, lagringsfeil i modalen), UX-DR26 (retur og fokus etter ny aktivitet), UX-DR40, UX-DR41 (meldingsstripe)
 **Avhenger av:** Story 1.2, Story 1.3
 
 **Acceptance Criteria:**
@@ -612,6 +622,11 @@ So that endringer som ikke står i noe dokument, kommer inn i planen og vises i 
 **Then** datoen godtas i formatet dd.mm.åååå og sendes til serveren som `2026-03-24`
 **And** feltet har også en datovelger som kan brukes med tastatur (piltaster mellom dager, Enter velger, Esc lukker bare datovelgeren og gir fokus tilbake til datovelgerknappen) og mus
 **And** datovelgeren åpner på inneværende måned uten forhåndsvalgt dato
+
+**Given** et datofelt med tekst som ikke er en ekte dato skrevet som dd.mm.åååå (for eksempel `2026-03-14`, `1.3.2026`, `24.3.2026` eller `30.02.2026`)
+**When** brukeren velger «Lagre»
+**Then** `valider()` med datoformatet for visning gir feltet status *ugyldig*, ingenting sendes til serveren, og årsaken står under feltet etter «! Må rettes:»
+**And** et tomt datofelt gir *manglende*, og tekst sendes aldri til serveren som dato uten å være tolket til `ÅÅÅÅ-MM-DD`
 
 **Given** merknader med flere avsnitt
 **When** brukeren skriver tekst med tomme linjer mellom avsnitt og lagrer
@@ -639,11 +654,19 @@ So that endringer som ikke står i noe dokument, kommer inn i planen og vises i 
 **Then** modalen blir stående med alle verdier, og årsaken fra serveren står i tekst under hvert felt det gjelder, innledet med «! Må rettes:»
 **And** ingen melding om vellykket lagring vises, og planen er uendret
 
-**Given** at serveren svarer `STORE_WRITE_FAILED` eller `STORE_CORRUPT`, eller ikke svarer
+**Given** at serveren svarer `STORE_WRITE_FAILED` eller `STORE_CORRUPT`, eller avviser kroppen som for stor (413) – svar som betyr at ingenting er lagret (bekreftet lagringsfeil)
 **When** brukeren har valgt «Lagre»
 **Then** øverst i modalen vises «Lagringen mislyktes. Ingen endringer er lagret. Prøv igjen.», og ved `STORE_CORRUPT` i tillegg serverens melding om planfilen
 **And** alle verdiene i skjemaet er beholdt, meldingen kan nås med tastatur og skjermleser, og ingen melding om vellykket lagring vises (NFR-1)
 **And** et nytt trykk på «Lagre» prøver igjen
+
+**Given** at brukeren har valgt «Lagre», og klienten ikke får et lesbart svar (nettverksfeil, serveren stoppet), eller serveren svarer `INTERNAL_ERROR` eller en uventet status (ukjent utfall)
+**When** svaret er behandlet
+**Then** skjemaet blir stående med alle verdier, ingen melding om vellykket eller mislykket lagring vises, og kallet gjentas ikke automatisk
+**And** øverst i modalen står at det er usikkert om aktiviteten ble lagret, og hva brukeren kan gjøre (for eksempel «Fikk ikke svar fra appen. Aktiviteten kan være lagret. Kontroller planen før du prøver igjen.» [FORELØPIG]), og «Lagre» er utilgjengelig med synlig årsak til planen er hentet på nytt
+**And** klienten henter planen én gang straks og ellers når brukeren velger «Hent planen på nytt»; svarer ikke serveren, beholdes tilstanden med beskjed om å kontrollere at appen kjører
+**And** når planen er hentet, sammenlignes den med planen klienten hadde før kallet: *lagret* (nøyaktig én ny `id` med de innsendte feltene) behandles som vellykket lagring; *ikke funnet* (ingen slik aktivitet, og planen ellers uendret) gjør «Lagre» tilgjengelig igjen med beskjed om at aktiviteten ikke finnes i planen; *uavklart* (alle andre tilfeller, for eksempel endringer fra en annen fane) ber brukeren kontrollere årshjulet selv, og et nytt forsøk krever at brukeren bekrefter det (for eksempel «Lagre likevel» [FORELØPIG])
+**And** planen hentes først når skrivekallet er avsluttet (svar eller brudd), og *ikke funnet* vises aldri som bekreftet mislykket lagring: teksten «Ingen endringer er lagret» brukes bare for bekreftede feilsvar fra serveren
 
 **Given** at en lagring pågår
 **When** brukeren trykker «Lagre» på nytt før svaret er kommet
@@ -661,11 +684,14 @@ So that endringer som ikke står i noe dokument, kommer inn i planen og vises i 
 
 **Tekniske notater:**
 - `client/`: felles modal-komponent (fokusfelle, Esc, fokusretur til utløsende element, dempet bakgrunn, `role="dialog"`, `aria-modal`, `aria-labelledby`), meldingsstripe-komponent (`aria-live="polite"`, «Lukk»), skjema F4, datofelt med egen datovelger (ingen komponentbibliotek, AD-15), tekstlenke-stil.
-- Omregning dd.mm.åååå ↔ `ÅÅÅÅ-MM-DD` og formatering for meldinger skjer i dato-hjelperne i `shared/` (AD-5). Tekst som ikke kan tolkes som dd.mm.åååå, sendes uendret slik at `valider()` på serveren gir *ugyldig*.
+- Omregning dd.mm.åååå ↔ `ÅÅÅÅ-MM-DD` og formatering for meldinger skjer i dato-hjelperne i `shared/` (AD-5). `tolkVisningsdato()` i `shared/dato.ts` godtar bare dd.mm.åååå som ekte kalenderdato (mellomrom før og etter fjernes) og gir ellers ingen dato. `valider()` får valget `datoformat: 'visning'`, slik at klienten får *manglende*/*ugyldig* fra samme funksjon som serveren (AD-7); serveren bruker alltid standardformatet `ÅÅÅÅ-MM-DD`. Rå tekst sendes aldri som dato (sprint change proposal 2026-11-30, K1).
+- Feltkomponentene (tekst, datofelt med datovelger, kategori, merknader) er kontrollerte komponenter som tar imot startverdier, slik at Story 2.5 (redigering) og Story 3.5 (forslag i F7) gjenbruker dem uten egne regler.
+- Lagringsutfall: en felles klientmodul skiller mellom *bekreftet lagringsfeil* (serveren svarte `VALIDATION_FAILED`, 413, `NOT_FOUND`, `STORE_CORRUPT` eller `STORE_WRITE_FAILED`) og *ukjent utfall* (intet eller uleselig svar, `INTERNAL_ERROR`, uventet status). Ved ukjent utfall henter den planen og sammenligner med planen før kallet (felt sammenlignes etter `rensTekst`), med utfallene *lagret*, *ikke funnet* og *uavklart*. `GET /api/activities` går gjennom samme kø i `PlanStore` (AD-3), så en skriving serveren har tatt imot før hentingen, er med i svaret; *ikke funnet* sier likevel bare at endringen ikke finnes i planen nå. Modulen gjenbrukes i Story 2.5, 2.6 og 3.7b. Ingen idempotensnøkkel (Deferred i spinen).
 - Kategorietiketten «Ø – Øvelser og oppdrag» lages fra `shared/kategorier.ts`.
 - Planen i klienten oppdateres med aktiviteten fra svaret; ingen ny henting er nødvendig.
 - Forespørselskroppen bygges og kontrolleres med `AktivitetInput` fra `shared/api.ts`.
-- Vitest: omregning og formatering av datoer (inkl. `29.02.2028`, `30.02.2026`, `1.3.2026`), meldingstekst for éndag og flerdag, avgjørelsen om aktiviteten berører valgt år (lenke eller ikke). Modal, fokus og meldingsstripe kontrolleres manuelt med tastatur i Edge og Chrome.
+- Vitest: `tolkVisningsdato` og `valider()` med visningsformat (`24.03.2026` og `29.02.2028` gyldige; `30.02.2026`, `1.3.2026`, `24.3.2026` og `2026-03-14` ugyldige; tomt felt manglende), formatering av datoer, meldingstekst for éndag og flerdag, avgjørelsen om aktiviteten berører valgt år (lenke eller ikke), sammenligningen i modulen for lagringsutfall (lagret, ikke funnet, uavklart).
+- Komponenttester (Testing Library + jsdom, AD-18, falske `/api`-svar): modal med fokusfelle, Esc og fokusretur, meldingsstripe, lagring, ugyldig dato uten kall, bekreftet lagringsfeil med verdier beholdt, ukjent utfall uten automatisk gjentakelse og med sperret «Lagre» til planen er hentet. Synlig fokus kontrolleres manuelt med tastatur i Edge og Chrome.
 
 ### Story 1.6: Feltvalidering, feiloppsummering og merknadsgrense i skjemaet
 
@@ -696,7 +722,7 @@ So that jeg retter feilene raskt uten å miste det jeg har skrevet.
 
 **Given** en dato som ikke kan tolkes eller ikke finnes (for eksempel `30.02.2026` eller `2026-03-14`)
 **When** feltet forlates
-**Then** feltet får «! Må rettes: Ugyldig – …» med en årsak som sier at datoen må være en ekte dato skrevet som dd.mm.åååå (ordlyd [FORELØPIG])
+**Then** feltet får «! Må rettes: Ugyldig – …» med en årsak som sier at datoen må være en ekte dato skrevet som dd.mm.åååå (ordlyd [FORELØPIG]), med samme tolkning som i Story 1.5 (`valider()` med visningsformat)
 
 **Given** et skjema med feil i sluttdato, kategori, ansvarsområde og merknader
 **When** brukeren velger «Lagre»
@@ -712,10 +738,10 @@ So that jeg retter feilene raskt uten å miste det jeg har skrevet.
 
 **Given** merknadsfeltet
 **When** det er tomt
-**Then** telleren under feltet viser «0 tegn» i `metadata`-typografi
+**Then** telleren under feltet viser «0 tegn · maks 5 000 tegn» i `metadata`-typografi (godkjent av Sebastian 2026-11-22)
 **And** mens brukeren skriver, viser telleren antall tegn talt med `tellTegn()` (CRLF teller 1, et emoji teller 1)
-**And** når teksten har 5 120 tegn, viser telleren «120 tegn over grensen», og ved forlatt felt eller «Lagre» står «! Må rettes: Ugyldig – 120 tegn for mye. Kort ned teksten eller fjern merknaden. Teksten forkortes ikke automatisk.»
-**And** nøyaktig 5 000 tegn er gyldig, og 5 001 tegn gir «1 tegn over grensen»
+**And** når teksten har 5 120 tegn, viser telleren «120 tegn over grensen · maks 5 000 tegn», og ved forlatt felt eller «Lagre» står «! Må rettes: Ugyldig – 120 tegn for mye. Kort ned teksten eller fjern merknaden. Teksten forkortes ikke automatisk.»
+**And** nøyaktig 5 000 tegn er gyldig, og 5 001 tegn gir «1 tegn over grensen · maks 5 000 tegn»
 **And** en tom merknad blokkerer ikke lagring
 
 **Given** brukeren limer inn eller skriver 6 000 tegn i merknader
@@ -741,14 +767,14 @@ So that jeg retter feilene raskt uten å miste det jeg har skrevet.
 **Tekniske notater:**
 - Klienten bruker samme `valider()`, `tellTegn()`, `rensTekst()` og `MAX_NOTE_CHARS` som serveren (AD-6, AD-7); ingen egne regler eller grenser i `client/`.
 - Komponenter: feltstatusmelding («! Må rettes:»), feiloppsummering, tegnteller. Telleren skal ikke annonsere hvert tastetrykk (ikke `aria-live` på telleren); den knyttes til feltet med `aria-describedby`.
-- Ordlyden i telleren følger den godkjente F4-mocken («0 tegn», «N tegn over grensen»); om telleren også skal vise grensen (5 000), er ikke avgjort i UX og kan justeres.
+- Ordlyden i telleren følger endelig UX: «0 tegn · maks 5 000 tegn» og «N tegn over grensen · maks 5 000 tegn» (godkjent av Sebastian 2026-11-22). Telleren viser antallet fra `tellTegn()` på feltets tekst uten å skrive om teksten mens brukeren skriver; «endret» avgjøres på tekst etter `rensTekst`.
 - «Endret» betyr at minst ett felt avviker fra startverdien da skjemaet ble åpnet.
-- Vitest: avledning av feltmeldinger og oppsummering fra `valider()`-resultat (rekkefølge, antall, første feil), tellerens tekst for 0, 5 000, 5 001 og 5 120 tegn, CRLF og emoji, avhengig revalidering av sluttdato. Fokus og bekreftelsesdialog kontrolleres manuelt med tastatur.
+- Vitest: avledning av feltmeldinger og oppsummering fra `valider()`-resultat (rekkefølge, antall, første feil), tellerens tekst for 0, 5 000, 5 001 og 5 120 tegn, CRLF og emoji, avhengig revalidering av sluttdato.
+- Komponenttester (Testing Library + jsdom, AD-18): «! Må rettes:» ved forlatt felt, feiloppsummering med lenker og fokus til første feil, tegnteller ved 5 000/5 001 tegn, «Forkaste endringene?» med «Fortsett redigeringen» som standardvalg. Synlig fokus kontrolleres manuelt med tastatur.
 
 ## Epic 2: Månedsvisning og vedlikehold av aktiviteter
 
 Troppssjefen kan zoome fra årshjulet til en måned med ISO-uker, navigere direkte mellom måneder (også over årsskiftet), finne hver aktivitet via rutenettet eller dagsoversikten, og åpne, redigere og slette aktiviteter. Bygger på Epic 1; krever ingen senere epic.
-- Komponenttester (Testing Library + jsdom, AD-18): «! Må rettes:» ved forlatt felt, feiloppsummering med lenker og fokus til første feil, tegnteller ved 5 000/5 001 tegn, «Forkaste endringene?» med «Fortsett redigeringen» som standardvalg.
 
 ### Story 2.1: Zoome fra årshjulet til månedsvisning med ISO-uker
 
@@ -757,7 +783,7 @@ I want å åpne en måned fra årshjulet og bla direkte mellom måneder i et rut
 So that jeg kan svare på «hva skjer i mars?» i planleggingsmøtet uten å gå via årsvisningen hver gang.
 
 **Krav:** FR-10, FR-14 (månedsvisning), NFR-6, NFR-7, NFR-10 (FR-10), AR-4 (ingen router som nullstiller tilstand), AR-7, AR-8, UX-DR15, UX-DR16, UX-DR18, UX-DR20, UX-DR22, UX-DR24 (datovelger fra F2), UX-DR26 (lenke til riktig periode), UX-DR12
-**Avhenger av:** Story 1.3, Story 1.4, Story 1.5, Story 1.6
+**Avhenger av:** Story 1.3 (oppstart). Story 1.5 må være merget før storyen ferdigstilles (kriteriene om «Ny aktivitet» fra F2, datovelgeren og retur/lenke). Story 1.4 og 1.6 trengs ikke: tastaturmodellen kommer fra 1.3, og 2.1 legger bare til Enter/Space og klikk (sprint change proposal 2026-11-30).
 
 **Acceptance Criteria:**
 
@@ -967,7 +993,7 @@ I want å åpne en aktivitet fra rutenettet eller dagsoversikten og se alle felt
 So that jeg kan svare på hvem som har ansvaret og hva som er notert, uten å lete i Excel eller ordre.
 
 **Krav:** FR-3, FR-6 (visning), FR-12, NFR-6, NFR-7, NFR-9, AR-6, AR-15, UX-DR9, UX-DR23, UX-DR26 (fokusretur)
-**Avhenger av:** Story 2.2, Story 2.3
+**Avhenger av:** Story 2.2, Story 2.3 (ferdigstilling). Kan startes mot en avtalt funksjon `åpneAktivitet(id, utløser)` i App-tilstanden, som blokkene (2.2) og radene i dagsoversikten (2.3) kaller.
 
 **Acceptance Criteria:**
 
@@ -1030,7 +1056,7 @@ As a troppssjef,
 I want å endre alle feltene i en aktivitet fra detaljvisningen og lagre,
 So that planen følger endringer, f.eks. når en utdanningsaktivitet flyttes én uke.
 
-**Krav:** FR-4, FR-2 (ved redigering), FR-6, FR-8 (oppdatering etter redigering), FR-11 (endring gjelder alle perioder), NFR-1, NFR-4, NFR-7, AR-5, AR-6, AR-7, AR-9, AR-19, AR-21 (`PUT /api/activities/:id`), UX-DR8, UX-DR9, UX-DR23, UX-DR24, UX-DR26
+**Krav:** FR-4, FR-2 (ved redigering), FR-6, FR-8 (oppdatering etter redigering), FR-11 (endring gjelder alle perioder), NFR-1, NFR-4, NFR-7, AR-5, AR-6, AR-7, AR-9, AR-19, AR-21 (`PUT /api/activities/:id`), AR-23, UX-DR8, UX-DR9, UX-DR23, UX-DR24, UX-DR26
 **Avhenger av:** Story 1.2, Story 1.5, Story 1.6, Story 2.4
 
 **Acceptance Criteria:**
@@ -1077,10 +1103,15 @@ So that planen følger endringer, f.eks. når en utdanningsaktivitet flyttes én
 **When** serveren mottar `PUT /api/activities/:id`
 **Then** den svarer med `STORE_CORRUPT` og skriver ikke til filen
 
-**Given** lagringen feiler (`STORE_WRITE_FAILED`, `STORE_CORRUPT`, `NOT_FOUND` eller nettverksfeil)
+**Given** lagringen feiler med bekreftet lagringsfeil (`STORE_WRITE_FAILED`, `STORE_CORRUPT` eller `NOT_FOUND`)
 **When** brukeren har valgt «Lagre» i redigeringen
 **Then** F4 blir stående med brukerens verdier, og øverst i modalen vises «Lagringen mislyktes. Ingen endringer er lagret. Prøv igjen.» (ved `STORE_CORRUPT` og `NOT_FOUND` i tillegg serverens melding om hva brukeren kan gjøre)
 **And** «Endringene er lagret.» vises ikke, og F1/F2 viser den tidligere lagrede aktiviteten
+
+**Given** at klienten ikke får et lesbart svar på `PUT`, eller serveren svarer `INTERNAL_ERROR` eller en uventet status (ukjent utfall)
+**When** svaret er behandlet
+**Then** F4 blir stående med brukerens verdier, ingen melding om vellykket eller mislykket lagring vises, kallet gjentas ikke automatisk, og «Lagre» er utilgjengelig med synlig årsak til planen er hentet på nytt (modulen for lagringsutfall fra Story 1.5) [FORELØPIG ordlyd]
+**And** når planen er hentet: har aktiviteten de innsendte verdiene, behandles det som vellykket lagring (*lagret*); har den fortsatt de gamle verdiene og planen ellers er uendret, kan brukeren prøve igjen (*ikke funnet*); ellers (*uavklart*, for eksempel at aktiviteten er borte eller endret i en annen fane) bes brukeren kontrollere aktiviteten selv, og et nytt forsøk krever at brukeren bekrefter det
 
 **Given** F4 i redigering uten endringer i forhold til lagrede verdier
 **When** brukeren velger «Avbryt» eller trykker Esc
@@ -1108,7 +1139,7 @@ As a troppssjef,
 I want å slette en avlyst aktivitet etter en tydelig bekreftelse,
 So that planen viser det som faktisk skal skje, uten at jeg sletter noe ved et uhell.
 
-**Krav:** FR-5, FR-8 (oppdatering etter sletting), FR-11 (sletting gjelder alle perioder), NFR-1, NFR-4, NFR-7, AR-5, AR-6, AR-19, AR-21 (`DELETE /api/activities/:id`), UX-DR2, UX-DR9, UX-DR10, UX-DR23, UX-DR25, UX-DR26, UX-DR41
+**Krav:** FR-5, FR-8 (oppdatering etter sletting), FR-11 (sletting gjelder alle perioder), NFR-1, NFR-4, NFR-7, AR-5, AR-6, AR-19, AR-21 (`DELETE /api/activities/:id`), AR-23, UX-DR2, UX-DR9, UX-DR10, UX-DR23, UX-DR25, UX-DR26, UX-DR41
 **Avhenger av:** Story 1.2, Story 2.4
 
 **Acceptance Criteria:**
@@ -1146,7 +1177,7 @@ So that planen viser det som faktisk skal skje, uten at jeg sletter noe ved et u
 **When** brukeren går til desember 2026 og til F1 for 2026 og 2027
 **Then** aktiviteten vises ikke i noen av periodene, og månedstallene for desember 2026 og januar 2027 er redusert med 1 uten omstart
 
-**Given** F5 vises og slettingen feiler (`STORE_WRITE_FAILED`, `STORE_CORRUPT`, `NOT_FOUND` eller nettverksfeil)
+**Given** F5 vises og slettingen feiler med bekreftet lagringsfeil (`STORE_WRITE_FAILED` eller `STORE_CORRUPT`)
 **When** svaret kommer
 **Then** F5 og aktiviteten beholdes, og en feilmelding som sier at aktiviteten ikke er slettet og hva brukeren kan gjøre, vises i dialogen og annonseres til skjermleser (f.eks. «Slettingen mislyktes. Aktiviteten er ikke slettet. Prøv igjen.» [FORELØPIG ordlyd])
 **And** «Prøv igjen» er primærhandling, «Avbryt» er tilgjengelig, og ingen ny sletting skjer automatisk
@@ -1155,6 +1186,15 @@ So that planen viser det som faktisk skal skje, uten at jeg sletter noe ved et u
 **Given** F5 er i feiltilstand
 **When** brukeren velger «Prøv igjen» og slettingen nå lykkes
 **Then** returen og meldingen er som ved vellykket sletting
+
+**Given** F5 vises
+**When** serveren svarer `NOT_FOUND` på slettingen (aktiviteten er allerede borte, for eksempel slettet i en annen fane eller ved et tidligere forsøk)
+**Then** aktiviteten fjernes fra klientens plan, modalen lukkes med retur som ved vellykket sletting, og meldingsstripen sier at aktiviteten ikke lenger finnes i planen (for eksempel «Aktiviteten finnes ikke lenger i planen.» [FORELØPIG]), ikke at slettingen mislyktes
+
+**Given** F5 vises
+**When** klienten ikke får et lesbart svar på `DELETE`, eller serveren svarer `INTERNAL_ERROR` eller en uventet status (ukjent utfall)
+**Then** F5 og aktiviteten beholdes, ingen melding om vellykket eller mislykket sletting vises, kallet gjentas ikke automatisk, og «Slett aktiviteten»/«Prøv igjen» er utilgjengelig med synlig årsak til planen er hentet på nytt (modulen for lagringsutfall fra Story 1.5) [FORELØPIG ordlyd]
+**And** når planen er hentet: finnes ikke `id`, behandles det som vellykket sletting (*lagret*); finnes aktiviteten uendret og planen ellers er uendret, kan brukeren prøve igjen (*ikke funnet*); ellers (*uavklart*) bes brukeren kontrollere planen selv
 
 **Given** sletting pågår
 **When** brukeren velger «Slett aktiviteten» eller «Prøv igjen» på nytt
@@ -1192,7 +1232,8 @@ So that kjerneflyten kan demonstreres og testes deterministisk uten API-nøkkel 
 
 **Given** repoet er klonet
 **When** innholdet i `testdata/` gjennomgås
-**Then** det finnes 3–4 fiktive testdokumenter i .docx eller tekstbasert PDF, minst ett av hvert format, og minst én skannet PDF uten uttrekkbar tekst (bare bilde)
+**Then** det finnes 3–4 fiktive SM-3-dokumenter med aktiviteter i .docx eller tekstbasert PDF, minst ett av hvert format, og i tillegg minst én skannet PDF uten uttrekkbar tekst (bare bilde) og minst ett dokument uten aktiviteter
+**And** `testdata/README.md` har en dekningsmatrise som viser hvilket av demo-kanttilfellene under som ligger i hvilket dokument
 **And** hvert dokument er merket som fiktivt både i filnavnet (`…_FIKTIV.docx` / `…_FIKTIV.pdf`) og i selve teksten (for eksempel «FIKTIVT DOKUMENT – kun til testing»), og ingen dokumenter stammer fra Forsvaret (C-1)
 
 **Given** testdokumentene med aktiviteter
@@ -1240,20 +1281,24 @@ So that kjerneflyten kan demonstreres og testes deterministisk uten API-nøkkel 
 
 **Given** `GET /api/status` svarer `demoMode: true`
 **When** F1, F2 eller en modal over dem (F3–F5) vises
-**Then** toppfeltet viser demo-modus-merket «DEMO-MODUS – forhåndsdefinerte forslag, ingen språkmodell» [FORELØPIG] som tekst med stiplet ramme, uten fargebetydning
+**Then** toppfeltet viser demo-modus-merket «DEMO-MODUS – forhåndsdefinerte forslag, ingen språkmodell» (godkjent ordlyd) som tekst med stiplet ramme, uten fargebetydning
 **And** merket står fast så lenge appen kjører og kan ikke lukkes
 
 **Given** `GET /api/status` svarer `demoMode: false`, eller kallet feiler
 **When** en flate vises
 **Then** demo-modus-merket vises ikke; klienten gjetter aldri modus
 
+**Given** appen starter og `GET /api/status` har ikke svart ennå
+**When** F1 vises
+**Then** F1 vises uten demo-modus-merke og uten egen lastetilstand, og merket kommer til når svaret er `demoMode: true` (presisering av AD-10)
+
 **Tekniske notater:**
 - `shared/normalisering.ts` (eller tilsvarende eksisterende modul): legg til `sammenligningsnokkel`. `shared/raaskjema.ts`: zod-skjema `RaattForslag` (bare struktur og typer, ingen verdiregler, AD-16). KI-status-typen har bare `ok`/`usikker`/`manglende`.
 - Porter i `server/core/ports.ts`: `AnalysisProvider` (renset tekst + `AbortSignal` → `RaattForslag[]`) og `TextExtractor` (bytes + format → tekst). Adaptere: `server/adapters/demo/`, `server/adapters/tekstuttrekk/`. Bare `server/main.ts` kobler dem (Invariants).
-- `testdata/`: dokumentene. `testdata/demo/`: `manifest.json` og demo-svar (`*.json`). `testdata/eval/` opprettes ikke her (Story 4.4). Dokumentene lages av gruppen (fiktivt innhold); lag dem slik at hvert kildeutdrag i demo-svarene står ordrett i teksten.
-- I vanlig modus kobles ingen språkmodell-leverandør i Epic 3 (se Story 3.3).
+- `testdata/`: dokumentene. `testdata/demo/`: `manifest.json` og demo-svar (`*.json`). `testdata/eval/` fylles ikke her (Story 4.4). Dokumentene lages av Lars (eier av testplanen, `docs/testplan/testplan.md`); minimum for å starte storyen er én .docx og én tekstbasert PDF med aktiviteter, den skannede PDF-en og dekningsmatrisen. Hvert kildeutdrag i demo-svarene skal stå ordrett i teksten.
+- Ordlyden i terminalen er [FORELØPIG]; demo-merket er godkjent (OQ-7, UX 2026-11-22).
+- I vanlig modus kobles ingen språkmodell-leverandør i Epic 3 (se Story 3.3a).
 - Vitest: `sammenligningsnokkel` (eksemplene over), tekstuttrekk per testdokument inkl. skannet PDF, hash mot manifest, demo-svar mot `RaattForslag`, demo-adapter (kjent, ukjent, determinisme), demo-skriptet uten `.env`. Klienttest: merket vises bare ved `demoMode: true`.
-- Ordlyden i merket og i terminalen er [FORELØPIG] (OQ-7).
 
 ### Story 3.2: Aktivitetsforslag med feltstatus og verifiserte kildeutdrag
 
@@ -1323,37 +1368,21 @@ So that jeg kan se hva som må rettes og hvilke kildeutdrag som faktisk står i 
 **Tekniske notater:**
 - `shared/`: zod-skjema `Aktivitetsforslag` (felt med `verdi` + `status`, `kildeutdrag: { tekst, status: 'verifisert' | 'ikke verifisert' }[]`, midlertidig `id` som løpenummer). Bare kjernen lager det (AD-16).
 - `server/core/forslag.ts` (eller `analyse/behandling.ts`): `strukturkontroll`, `behandleForslag` (bruker `valider()`), `verifiserKildeutdrag`. Ingen import fra adaptere eller Express.
-- Ingen HTTP i denne storyen; ruten kommer i Story 3.3.
+- Ingen HTTP i denne storyen; ruten kommer i Story 3.3a.
 - Vitest uten nøkkel: én test per FR-17-konsekvens og per FR-28-konsekvens (eksemplene over), strukturfeil → `ANALYSIS_FAILED`, tom liste, merknadsgrense 5 000/5 001, determinisme, alle kildeutdrag i demo-svarene verifisert via demo-adapteren.
 
-### Story 3.3: Laste opp dokument med tydelige avvisninger
+### Story 3.3a: Analyse-API med tydelige avvisninger
 
 As a troppssjef,
-I want å velge et dokument, se at analysen pågår og få en tydelig melding når dokumentet ikke kan brukes,
-So that jeg enten får aktivitetsforslag til gjennomgang eller vet hva jeg kan gjøre, uten at planen endres.
+I want at serveren behandler et opplastet dokument i fast rekkefølge og avviser dokumenter den ikke kan bruke med en tydelig feilkode,
+So that jeg enten får aktivitetsforslag eller vet hva som er galt, uten at planen endres eller dokumentet blir liggende.
 
-**Krav:** FR-15, FR-16, FR-18, FR-19, FR-20 (feilet analyse fra strukturkontroll), NFR-2, NFR-4, NFR-5, NFR-9, C-3, C-7, AR-2, AR-4, AR-10, AR-12, AR-14, AR-19, AR-20, AR-21, UX-DR5, UX-DR9, UX-DR27, UX-DR28, UX-DR29, UX-DR30, UX-DR41
-**Avhenger av:** Story 1.1, Story 1.2, Story 2.1, Story 3.1, Story 3.2
+**Krav:** FR-15 (format og størrelse på serveren), FR-16, FR-18, FR-19, FR-20 (feilet analyse fra strukturkontroll), NFR-2, NFR-4, NFR-9, NFR-10, C-3, C-7, AR-2, AR-10, AR-12, AR-14, AR-19, AR-20, AR-21
+**Avhenger av:** Story 1.2, Story 3.1, Story 3.2
+
+*Delt ut fra opprinnelig Story 3.3 (sprint change proposal 2026-11-30): serverdelen. Klientdelen er Story 3.3b.*
 
 **Acceptance Criteria:**
-
-**Given** F1 eller F2 og ingen aktiv gjennomgang
-**When** brukeren velger «Last opp dokument» i toppfeltet
-**Then** F6 åpnes som modal med den faste påminnelsen «Bruk bare fiktive dokumenter – ikke last opp ekte dokumenter fra Forsvaret.» og teksten «Dokumentet brukes bare til analysen og lagres ikke.»
-**And** «Velg fil» får innledende fokus, og fokus holdes inne i modalen
-**And** «Analyser dokumentet» er utilgjengelig med synlig årsak knyttet til knappen for skjermleser (for eksempel «Velg en fil først.» [FORELØPIG]) til en fil er valgt
-**And** dra-og-slipp finnes ikke
-
-**Given** F6
-**When** brukeren velger en fil større enn `MAX_FILE_BYTES` (10 × 1024 × 1024 byte)
-**Then** dialogen viser straks «Dokumentet er for stort til å behandles. Velg et mindre dokument.», ingen kall sendes, og «Analyser dokumentet» forblir utilgjengelig
-**And** en fil på nøyaktig 10 485 760 byte avvises ikke ved filvalg
-
-**Given** en valgt fil
-**When** brukeren velger «Analyser dokumentet»
-**Then** klienten sender filen som rå bytes i `POST /api/analyze` med filnavnet `encodeURIComponent`-kodet i en egen header (navnet på headeren står i `shared/api.ts`)
-**And** F6 viser en ubestemt fremdriftsindikator og statusteksten «Analyserer «‹filnavn›» …» i aria-live, med «Dette kan ta litt tid. Analysen avsluttes automatisk hvis den ikke gir svar.»
-**And** modalen kan ikke lukkes, Esc gjør ingenting, og det finnes ingen avbryt-knapp
 
 **Given** `POST /api/analyze`
 **When** serveren behandler kallet
@@ -1376,6 +1405,64 @@ So that jeg enten får aktivitetsforslag til gjennomgang eller vet hva jeg kan g
 **Given** demo-modus
 **When** et støttet testdokument analyseres
 **Then** svaret har `demoMode: true` og de forhåndsdefinerte forslagene, likt ved hver analyse (FR-18)
+**And** et dokument uten aktiviteter gir et vellykket svar med `forslag: []` (FR-19)
+
+**Given** en feil i analysen
+**When** serveren svarer
+**Then** svaret har formen `{ code, message }`, og `message` er den norske teksten for koden fra feilkodemodulen i `shared/`, som klienten også bruker:
+- `FILE_TOO_LARGE` og `TEXT_TOO_LONG`: «Dokumentet er for stort til å behandles. Velg et mindre dokument.»
+- `UNSUPPORTED_FORMAT`, `DOCUMENT_UNREADABLE` og `NO_TEXT`: «Dokumentet kan ikke leses. Skannede PDF-er og bilder støttes ikke. Bruk .docx eller tekstbasert PDF.»
+- `DEMO_UNKNOWN_DOCUMENT`: melding om at dokumentet ikke er et støttet testdokument i demo-modus, at ingen forslag er laget og at planen er uendret [FORELØPIG]
+- `ANALYSIS_BUSY`: melding om at en annen analyse pågår, og at brukeren kan prøve igjen [FORELØPIG]
+- `ANALYSIS_FAILED`: «Analysen kunne ikke gjennomføres. Språkmodellen svarte ikke eller ga et ugyldig svar. Planen er uendret. Demo-modus finnes for støttede testdokumenter.»
+- `MODEL_NOT_CONFIGURED`: én samordnet melding som sier at språkmodellen ikke er satt opp, viser til README for modell og API-nøkkel, sier at planen er uendret og avsluttes med «Demo-modus finnes for støttede testdokumenter.» (for eksempel «Analysen kunne ikke gjennomføres fordi språkmodellen ikke er satt opp. Se README for hvordan du setter modell og API-nøkkel. Planen er uendret. Demo-modus finnes for støttede testdokumenter.» [FORELØPIG, godkjennes av Sebastian]); samme tekst brukes i Story 4.1 og 4.2
+**And** ingen melding er bare en teknisk kode, og bare `ANALYSIS_TIMEOUT`, `ANALYSIS_FAILED` og `MODEL_NOT_CONFIGURED` har setningen om demo-modus
+
+**Given** vanlig modus (uten `--demo`/`DEMO_MODE`)
+**When** et dokument med gyldig tekst analyseres
+**Then** analysen feiler med `MODEL_NOT_CONFIGURED`, ingen nettverkskall gjøres, og appen går ikke over til demo-modus
+
+**Given** et skadet dokument (for eksempel en .docx avkortet midt i filen) eller et svært stort dokument
+**When** det analyseres
+**Then** serveren svarer henholdsvis `DOCUMENT_UNREADABLE` og `FILE_TOO_LARGE`, kjører videre og kan ta imot en ny analyse, og planfilen er uendret (NFR-2)
+
+**Tekniske notater:**
+- `shared/api.ts`: `AnalyzeResponse = { demoMode, forslag: Aktivitetsforslag[] }` og header-navnet for filnavn (AD-17). Meldingstekstene ligger i feilkodemodulen i `shared/`, slik at klienten bruker samme tekst ved filvalg som serveren.
+- `server/http/analyze.ts`: `express.raw` med grense `MAX_FILE_BYTES`; Express sin «for stor kropp» gjøres om til `FILE_TOO_LARGE` av den globale feilhåndtereren. `server/core/analyse.ts`: pipeline og sperre i minnet (frigjøres i `finally`).
+- I vanlig modus kobler `server/main.ts` en leverandør som alltid feiler med `MODEL_NOT_CONFIGURED`; Epic 4 bytter den ut.
+- Vitest uten nøkkel: pipeline-rekkefølge med falske adaptere og spioner (leverandøren kalles ikke ved tidlig feil), grenser 10 485 760/10 485 761 byte og 100 000/100 001 tegn, magiske byte, skannet PDF → `NO_TEXT`, skadet .docx → `DOCUMENT_UNREADABLE`, `ANALYSIS_BUSY` med blokkerende falsk leverandør, ingen filer skrevet og ingen dokumenttekst i logg (spion på `console`), planfil uendret etter hver feil, demo-svar deterministisk, tomt demo-svar, `MODEL_NOT_CONFIGURED` i vanlig modus, meldingstekst per kode.
+- Serverens frist og klientens ventegrense hører til Epic 4 (NFR-3).
+
+### Story 3.3b: Laste opp dokument og se analysen i F6
+
+As a troppssjef,
+I want å velge et dokument, se at analysen pågår og få en tydelig melding når dokumentet ikke kan brukes,
+So that jeg enten kommer til gjennomgangen eller vet hva jeg kan gjøre, uten at planen endres.
+
+**Krav:** FR-15 (filvalg og ett dokument om gangen), FR-18 (demo-merke i F7), FR-19 (melding), FR-20 (visning av feilet analyse), NFR-4, NFR-5, NFR-7, NFR-9, AR-4, AR-14 (`MAX_FILE_BYTES` ved filvalg), AR-23, UX-DR5, UX-DR9, UX-DR27, UX-DR28, UX-DR29, UX-DR30, UX-DR41
+**Avhenger av:** Story 1.5 (modal), Story 2.1 (toppfeltet i F2), Story 3.3a
+
+*Delt ut fra opprinnelig Story 3.3 (sprint change proposal 2026-11-30): klientdelen. Kan startes mot falske `/api`-svar i formen fra `shared/api.ts`; ferdigstilles når 3.3a er merget.*
+
+**Acceptance Criteria:**
+
+**Given** F1 eller F2 og ingen aktiv gjennomgang
+**When** brukeren velger «Last opp dokument» i toppfeltet
+**Then** F6 åpnes som modal med den faste påminnelsen «Bruk bare fiktive dokumenter – ikke last opp ekte dokumenter fra Forsvaret.» og teksten «Dokumentet brukes bare til analysen og lagres ikke.»
+**And** «Velg fil» får innledende fokus, og fokus holdes inne i modalen
+**And** «Analyser dokumentet» er utilgjengelig med synlig årsak knyttet til knappen for skjermleser (for eksempel «Velg en fil først.» [FORELØPIG]) til en fil er valgt
+**And** dra-og-slipp finnes ikke
+
+**Given** F6
+**When** brukeren velger en fil større enn `MAX_FILE_BYTES` (10 × 1024 × 1024 byte)
+**Then** dialogen viser straks «Dokumentet er for stort til å behandles. Velg et mindre dokument.», ingen kall sendes, og «Analyser dokumentet» forblir utilgjengelig
+**And** en fil på nøyaktig 10 485 760 byte avvises ikke ved filvalg
+
+**Given** en valgt fil
+**When** brukeren velger «Analyser dokumentet»
+**Then** klienten sender filen som rå bytes i `POST /api/analyze` med filnavnet `encodeURIComponent`-kodet i en egen header (navnet på headeren står i `shared/api.ts`)
+**And** F6 viser en ubestemt fremdriftsindikator og statusteksten «Analyserer «‹filnavn›» …» i aria-live, med «Dette kan ta litt tid. Analysen avsluttes automatisk hvis den ikke gir svar.»
+**And** modalen kan ikke lukkes, Esc gjør ingenting, og det finnes ingen avbryt-knapp
 
 **Given** analysen gir minst ett forslag
 **When** svaret kommer til klienten
@@ -1388,35 +1475,20 @@ So that jeg enten får aktivitetsforslag til gjennomgang eller vet hva jeg kan g
 
 **Given** F6
 **When** serveren svarer med en feil
-**Then** dialogen viser meldingen for koden og blir stående til brukeren selv velger en handling (ingen automatisk retur):
-- `FILE_TOO_LARGE` og `TEXT_TOO_LONG`: «Dokumentet er for stort til å behandles. Velg et mindre dokument.»
-- `UNSUPPORTED_FORMAT`, `DOCUMENT_UNREADABLE` og `NO_TEXT` (for eksempel den skannede PDF-en eller et bilde): «Dokumentet kan ikke leses. Skannede PDF-er og bilder støttes ikke. Bruk .docx eller tekstbasert PDF.»
-- `DEMO_UNKNOWN_DOCUMENT`: melding om at dokumentet ikke er et støttet testdokument i demo-modus, at ingen forslag er laget og at planen er uendret [FORELØPIG]
-- `ANALYSIS_BUSY`: melding om at en annen analyse pågår, og at brukeren kan prøve igjen [FORELØPIG]
-- `ANALYSIS_FAILED` og `MODEL_NOT_CONFIGURED`: «Analysen kunne ikke gjennomføres. Språkmodellen svarte ikke eller ga et ugyldig svar. Planen er uendret. Demo-modus finnes for støttede testdokumenter.» (setningen om demo-modus [FORELØPIG], OQ-7), med «Prøv igjen» som primærknapp og «Lukk»
+**Then** dialogen viser meldingen for koden fra feilkodemodulen i `shared/` (Story 3.3a) og blir stående til brukeren selv velger en handling (ingen automatisk retur)
+**And** ved `ANALYSIS_FAILED` og `MODEL_NOT_CONFIGURED` er «Prøv igjen» primærknapp og «Lukk» sekundærknapp
 **And** ved avvist fil kan brukeren velge en ny fil eller «Lukk»
 **And** ingen forslag vises, ingen gjennomgang blir aktiv, og planen er uendret
 **And** ingen melding viser bare en teknisk kode
-
-**Given** vanlig modus (uten `--demo`/`DEMO_MODE`)
-**When** et dokument med gyldig tekst analyseres
-**Then** analysen feiler med `MODEL_NOT_CONFIGURED`, ingen nettverkskall gjøres, og appen går ikke over til demo-modus
 
 **Given** F6 i en avsluttet tilstand (resultat eller feil)
 **When** brukeren velger «Lukk» eller trykker Esc
 **Then** F6 lukkes, brukeren er i F1 eller F2 der opplastingen startet, og fokus står på «Last opp dokument»
 
-**Given** et skadet dokument (for eksempel en .docx avkortet midt i filen) eller et svært stort dokument
-**When** det analyseres
-**Then** brukeren får henholdsvis `DOCUMENT_UNREADABLE`- og `FILE_TOO_LARGE`-meldingen, serveren kjører videre og kan ta imot en ny analyse, og planfilen er uendret (NFR-2)
-
 **Tekniske notater:**
-- `shared/api.ts`: `AnalyzeResponse = { demoMode, forslag: Aktivitetsforslag[] }` og header-navnet for filnavn (AD-17). Meldingstekstene ligger i feilkodemodulen i `shared/`, slik at klienten bruker samme tekst ved filvalg som serveren.
-- `server/http/analyze.ts`: `express.raw` med grense `MAX_FILE_BYTES`; Express sin «for stor kropp» gjøres om til `FILE_TOO_LARGE` av den globale feilhåndtereren. `server/core/analyse.ts`: pipeline og sperre i minnet (frigjøres i `finally`).
-- I vanlig modus kobler `server/main.ts` en leverandør som alltid feiler med `MODEL_NOT_CONFIGURED`; Epic 4 bytter den ut.
 - Klient: F6-komponent med tilstandene velg fil · analyserer · ingen aktiviteter · feil; gjennomgangstilstand på øverste nivå i `App` (ingen router som nullstiller). Filnavn og meldinger rendres som tekst (AD-13).
-- Vitest uten nøkkel: pipeline-rekkefølge med falske adaptere og spioner (leverandøren kalles ikke ved tidlig feil), grenser 10 485 760/10 485 761 byte og 100 000/100 001 tegn, magiske byte, skannet PDF → `NO_TEXT`, skadet .docx → `DOCUMENT_UNREADABLE`, `ANALYSIS_BUSY` med blokkerende falsk leverandør, ingen filer skrevet og ingen dokumenttekst i logg (spion på `console`), planfil uendret etter hver feil, demo-svar deterministisk, `MODEL_NOT_CONFIGURED` i vanlig modus. Klienttester: størrelsessjekk ved filvalg, Esc under analyse, fokus ved åpning og lukking, «ingen aktiviteter».
-- Klientens egen ventegrense (minst 130 s, AD-12) og serverens frist hører til Epic 4 (NFR-3).
+- Komponenttester (Testing Library + jsdom, AD-18, falske `/api`-svar): størrelsessjekk ved filvalg, fremdrift og Esc under analyse, fokus ved åpning og lukking, «ingen aktiviteter», melding per feilkode, F7 åpnes med fokus på overskriften.
+- Klientens egen ventegrense (minst 130 s, AD-12) hører til Epic 4 (Story 4.2).
 
 ### Story 3.4: Gjennomgå forslag med kildeutdrag
 
@@ -1425,7 +1497,7 @@ I want å se alle aktivitetsforslagene med feltstatus og kildeutdrag samtidig, o
 So that jeg kan kontrollere hvert forslag mot det som faktisk står i dokumentet.
 
 **Krav:** FR-21, FR-27, FR-28 (visning), FR-29 (visning), FR-30, NFR-7, NFR-9, AR-15, UX-DR4, UX-DR7, UX-DR11, UX-DR30, UX-DR32, UX-DR33 (visning og teller), UX-DR34, UX-DR39, UX-DR40
-**Avhenger av:** Story 1.4, Story 1.6, Story 3.3
+**Avhenger av:** Story 1.4, Story 1.6, Story 3.3b
 
 **Acceptance Criteria:**
 
@@ -1503,7 +1575,7 @@ I want å rette, fylle inn og deretter godkjenne eller avvise hvert forslag for 
 So that bare forslag jeg selv har kontrollert og godkjent kan bli aktiviteter.
 
 **Krav:** FR-2, FR-6, FR-22, FR-23, FR-24, FR-29, NFR-4, NFR-7, AR-9, AR-14, UX-DR2, UX-DR5, UX-DR6, UX-DR7, UX-DR8, UX-DR33, UX-DR40, UX-DR41, AR-23
-**Avhenger av:** Story 1.6, Story 2.5, Story 3.4
+**Avhenger av:** Story 1.6 (feltkomponenter med startverdier), Story 3.4
 
 **Acceptance Criteria:**
 
@@ -1562,7 +1634,7 @@ So that bare forslag jeg selv har kontrollert og godkjent kan bli aktiviteter.
 **Then** ingen kall er sendt til `/api/activities` eller `/api/review/commit`, og planen er uendret (godkjenning alene endrer ikke planen)
 
 **Tekniske notater:**
-- Gjenbruk feltkomponentene og feiloppsummeringen fra F4 (Story 1.5, 1.6, 2.5); ingen egne valideringsregler i F7 (AD-7).
+- Gjenbruk feltkomponentene og feiloppsummeringen fra F4 (Story 1.5, 1.6; kontrollerte komponenter med startverdier); ingen egne valideringsregler i F7 (AD-7).
 - Gjennomgangstilstand per forslag: verdier, KI-status per felt med flagg «endret av bruker», behandlingsstatus (`ubehandlet`/`godkjent`/`avvist`).
 - Feiloppsummeringens overskrift i F7 er [FORELØPIG] (F4 bruker «… før lagring»).
 - Vitest: KI-status fjernes ved endring, avhengig datofelt, merknad 5 000/5 001 og uforkortet, «Godkjenn» sperret med riktig årsak, usikkert felt og manglende/ikke verifiserte kildeutdrag blokkerer ikke, avvis uten bekreftelse, omgjøring begge veier, automatisk videregang (inkl. ingen ubehandlede igjen), ingen kall til lagrings-API.
@@ -1612,14 +1684,57 @@ So that jeg kan sjekke planen midt i gjennomgangen uten å starte på nytt.
 - Indikator-komponent i F1 og F2; «Last opp dokument» bruker mønsteret «Deaktivert kontroll med årsak» (valg av `disabled`/`aria-disabled` [VALIDERES] i Story 3.10).
 - Vitest (komponent): F7 → F1 → F7 bevarer tilstand, indikatortekst og N/M, hjulet uten forslag, opplasting sperret, ny montering av `App` gir ingen gjennomgang. Test at klienten ikke skriver gjennomgangen til nettleserlagring.
 
-### Story 3.7: Oppsummering og atomisk fullføring
+### Story 3.7a: Atomisk fullføring på serveren
+
+As a troppssjef,
+I want at alle godkjente forslag lagres samlet i én operasjon,
+So that planen enten får alle godkjente aktiviteter eller ingen.
+
+**Krav:** FR-7, FR-23 (ingen KI-opprinnelse i lagret aktivitet), FR-25, FR-26 (atomisk lagring), NFR-1, NFR-4, NFR-10 (fullføring og atomisk lagring), C-7, AR-5, AR-6, AR-9, AR-19, AR-20, AR-21
+**Avhenger av:** Story 1.2
+
+*Delt ut fra opprinnelig Story 3.7 (sprint change proposal 2026-11-30): serverdelen. Klientdelen er Story 3.7b. 3.7a er en nødvendig leveranse og en forutsetning for å ferdigstille 3.7b; bare hvem som eier den, er åpent i sprintplanen.*
+
+**Acceptance Criteria:**
+
+**Given** `POST /api/review/commit`
+**When** kroppen inneholder et ukjent felt (for eksempel `kildeutdrag`, `feltstatus` eller `id`)
+**Then** hele kallet avvises med `VALIDATION_FAILED`, og planen er uendret
+
+**Given** `POST /api/review/commit` med flere aktiviteter der én har sluttdato før startdato eller merknad på 5 001 tegn
+**When** serveren validerer med `valider()`
+**Then** hele kallet avvises med `VALIDATION_FAILED` og `details` som peker på hvilke aktiviteter (indeks) og felt det gjelder, og ingen aktiviteter lagres
+
+**Given** et gyldig kall
+**When** serveren lagrer
+**Then** alle aktivitetene legges til i én operasjon i `PlanStore`-køen og én skriving (midlertidig fil + rename), hver med en ny UUID fra serveren
+**And** svaret inneholder de lagrede aktivitetene, og hver lagret aktivitet har nøyaktig feltene `id`, `tittel`, `ansvarsomrade`, `startdato`, `sluttdato`, `kategori` og `merknader`, uten KI-status, KI-opprinnelse eller kildeutdrag
+**And** bare aktivitetene i kroppen lagres (FR-25), og de finnes etter omstart av serveren med samme `DATA_FILE` (FR-7)
+
+**Given** en simulert lagringsfeil midt i fullføringen av tre aktiviteter (for eksempel at skrivingen eller rename feiler), eller en planfil med `STORE_CORRUPT`
+**When** kallet behandles
+**Then** planfilen er byte for byte uendret, ingen av aktivitetene er lagret, og serveren svarer med `STORE_WRITE_FAILED` eller `STORE_CORRUPT` (NFR-1)
+**And** `STORE_WRITE_FAILED` gis bare når planfilen er uendret; en feil etter vellykket rename meldes ikke som `STORE_WRITE_FAILED`
+**And** serveren svarer – også med en feil – først når fullføringen i `PlanStore`-køen er fullført eller avvist, slik at et senere `GET /api/activities` leser planen etter den (Story 1.2)
+
+**Given** en tom liste i `aktiviteter`
+**When** kallet behandles
+**Then** svaret er en tom liste, og planfilen skrives ikke (klienten sender aldri et slikt kall)
+
+**Tekniske notater:**
+- `shared/api.ts`: `CommitRequest = { aktiviteter: AktivitetInput[] }` (strengt objekt) og `CommitResponse`. `server/http/review.ts` + `server/core/fullforing.ts`. `PlanStore` får en operasjon som legger til mange aktiviteter i én kø-operasjon og én skriving (AD-3).
+- Vitest uten nøkkel, med `DATA_FILE` i midlertidig mappe: atomisk lagring med injisert feil midt i lagringen (NFR-1), `STORE_CORRUPT`, `VALIDATION_FAILED` for hele kallet med `details`, ukjente felt avvist, lagret form med nøyaktig sju felt, bare innsendte aktiviteter lagres, tom liste uten skriving, ingen `STORE_WRITE_FAILED` når rename har lyktes.
+
+### Story 3.7b: Oppsummering og fullføring i klienten
 
 As a troppssjef,
 I want å se en oppsummering og deretter lagre alle godkjente forslag samlet,
-So that planen enten får alle godkjente aktiviteter eller ingen, og jeg ser hvor de havnet.
+So that jeg ser hva som lagres og hvor aktivitetene havnet, og aldri får feil beskjed om utfallet.
 
-**Krav:** FR-7, FR-8, FR-9, FR-16, FR-23, FR-24, FR-25, FR-26, FR-29, NFR-1, NFR-4, NFR-10 (fullføring og atomisk lagring), C-7, AR-4, AR-5, AR-6, AR-9, AR-19, AR-20, AR-21, UX-DR2, UX-DR5, UX-DR10, UX-DR35, UX-DR36, UX-DR37, UX-DR41, AR-23
-**Avhenger av:** Story 1.2, Story 1.3, Story 3.6
+**Krav:** FR-8, FR-9, FR-16, FR-23, FR-24, FR-25, FR-26, FR-29, NFR-1, NFR-4, C-7, AR-4, AR-23, UX-DR2, UX-DR5, UX-DR10, UX-DR35, UX-DR36, UX-DR37, UX-DR41
+**Avhenger av:** Story 1.3, Story 3.6, Story 3.7a
+
+*Delt ut fra opprinnelig Story 3.7 (sprint change proposal 2026-11-30): klientdelen. Kan startes mot falske `/api`-svar; ferdigstilles når 3.7a er merget.*
 
 **Acceptance Criteria:**
 
@@ -1640,24 +1755,18 @@ So that planen enten får alle godkjente aktiviteter eller ingen, og jeg ser hvo
 **Then** klienten sender ett `POST /api/review/commit` med `{ aktiviteter: AktivitetInput[] }` som bare inneholder de godkjente forslagene med feltene `tittel`, `ansvarsomrade`, `startdato`, `sluttdato`, `kategori` og `merknader` (tom streng når den er tom)
 **And** knappen er sperret mens kallet pågår, slik at et dobbeltklikk gir bare ett kall
 
-**Given** `POST /api/review/commit`
-**When** kroppen inneholder et ukjent felt (for eksempel `kildeutdrag`, `feltstatus` eller `id`)
-**Then** hele kallet avvises med `VALIDATION_FAILED`, og planen er uendret
-
-**Given** `POST /api/review/commit` med flere aktiviteter der én har sluttdato før startdato eller merknad på 5 001 tegn
-**When** serveren validerer med `valider()`
-**Then** hele kallet avvises med `VALIDATION_FAILED` og `details` som peker på hvilke aktiviteter (indeks) og felt det gjelder, og ingen aktiviteter lagres
-
-**Given** et gyldig kall
-**When** serveren lagrer
-**Then** alle aktivitetene legges til i én operasjon i `PlanStore`-køen og én skriving (midlertidig fil + rename), hver med en ny UUID fra serveren
-**And** svaret inneholder de lagrede aktivitetene, og hver lagret aktivitet har nøyaktig feltene `id`, `tittel`, `ansvarsomrade`, `startdato`, `sluttdato`, `kategori` og `merknader`, uten KI-status, KI-opprinnelse eller kildeutdrag
-
-**Given** en simulert lagringsfeil midt i fullføringen av tre godkjente forslag (for eksempel at skrivingen eller rename feiler), eller en planfil med `STORE_CORRUPT`
-**When** brukeren velger «Fullfør og lagre»
-**Then** planfilen er byte for byte uendret, ingen av aktivitetene er lagret, og serveren svarer med `STORE_WRITE_FAILED` eller `STORE_CORRUPT` (NFR-1)
-**And** brukeren blir i F8 med «Lagringen mislyktes. Ingen aktiviteter er lagret. Valgene dine er beholdt. Prøv igjen.», gjennomgangen er fortsatt aktiv med alle valg, og ingen melding om vellykket lagring vises
+**Given** at serveren svarer `STORE_WRITE_FAILED`, `STORE_CORRUPT` eller `VALIDATION_FAILED` på fullføringen
+**When** svaret kommer
+**Then** brukeren blir i F8 med «Lagringen mislyktes. Ingen aktiviteter er lagret. Valgene dine er beholdt. Prøv igjen.» (ved `STORE_CORRUPT` i tillegg serverens melding om planfilen, ved `VALIDATION_FAILED` hvilke forslag og felt det gjelder), gjennomgangen er fortsatt aktiv med alle valg, og ingen melding om vellykket lagring vises (NFR-1)
 **And** «Fullfør og lagre» kan velges på nytt (ingen automatisk gjentakelse)
+
+**Given** F8 og «Fullfør og lagre» er valgt
+**When** klienten ikke får et lesbart svar (nettverksfeil, serveren stoppet), eller serveren svarer `INTERNAL_ERROR` eller en uventet status
+**Then** gjennomgangen er fortsatt aktiv med alle valg, ingen melding om vellykket eller mislykket lagring vises, og kallet gjentas ikke automatisk
+**And** F8 sier at det er usikkert om aktivitetene ble lagret, og hva brukeren kan gjøre (for eksempel «Fikk ikke svar fra appen. Aktivitetene kan være lagret. Kontroller planen før du prøver igjen.» [FORELØPIG]), og «Fullfør og lagre» er utilgjengelig med synlig årsak til planen er hentet på nytt
+**And** klienten henter planen én gang straks og ellers når brukeren velger «Hent planen på nytt»; svarer ikke serveren, beholdes tilstanden med beskjed om å kontrollere at appen kjører
+**And** når planen er hentet, sammenlignes den med planen klienten hadde før kallet (Story 1.5, mekanismen for lagringsutfall): *lagret* når alle godkjente forslag finnes som nye aktiviteter (nye `id`-er med like felt, telt som multisett) og planen ellers er uendret → behandles som vellykket fullføring under; *ikke funnet* når ingen av dem finnes og planen ellers er uendret → meldingen sier at aktivitetene ikke finnes i planen, og «Fullfør og lagre» kan velges på nytt; *uavklart* i alle andre tilfeller (delvis treff, andre endringer i planen, for eksempel fra en annen fane) → brukeren bes kontrollere årshjulet selv via «← Til årshjulet» (gjennomgangen er fortsatt aktiv), og et nytt forsøk krever at brukeren bekrefter det [FORELØPIG ordlyd]
+**And** planen hentes først når fullføringskallet er avsluttet, og *ikke funnet* vises aldri som bekreftet mislykket lagring («Ingen aktiviteter er lagret» brukes bare for bekreftede feilsvar)
 
 **Given** vellykket fullføring
 **When** svaret kommer
@@ -1675,13 +1784,13 @@ So that planen enten får alle godkjente aktiviteter eller ingen, og jeg ser hvo
 
 **Given** en analyse med forslag der noen godkjennes og noen avvises
 **When** gjennomgangen fullføres
-**Then** bare de godkjente legges inn i planen, og en analyse som ikke fullføres, endrer ikke planen (FR-25)
+**Then** bare de godkjente sendes og legges inn i planen, og en analyse som ikke fullføres, endrer ikke planen (FR-25)
 
 **Tekniske notater:**
-- `shared/api.ts`: `CommitRequest = { aktiviteter: AktivitetInput[] }` (strengt objekt) og `CommitResponse`. `server/http/review.ts` + `server/core/fullforing.ts`. `PlanStore` får en operasjon som legger til mange aktiviteter i én kø-operasjon og én skriving (AD-3). Tom liste gir tom respons uten skriving (klienten sender den aldri).
 - Dato-hjelper i `shared/` for berørte kalenderår per aktivitet, hvis den ikke finnes fra Epic 1/2. Kalenderårregelen i en ren funksjon i `client/` (eller `shared/`).
-- Vitest uten nøkkel, med `DATA_FILE` i midlertidig mappe: atomisk lagring med injisert feil midt i lagringen (NFR-1), `STORE_CORRUPT`, `VALIDATION_FAILED` for hele kallet med `details`, ukjente felt avvist, lagret form med nøyaktig sju felt, FR-25 (analyse uten fullføring → planfil uendret; bare godkjente lagres), kalenderårregelen (tre tilfeller + årsskifteaktivitet), knapp sperret under kall, ingen kall ved 0 godkjent, F8-tall og -år.
-- Komponenttester (Testing Library + jsdom, AD-18): «Gå til oppsummering» utilgjengelig med årsak, F8-tall og -år, sperret knapp under kall, lagringsfeil med valg beholdt (falske `/api`-svar).
+- Utfallet ved manglende svar bruker den felles klientmodulen for lagringsutfall fra Story 1.5. `GET /api/activities` går gjennom samme kø i `PlanStore` (AD-3), så en skriving serveren har tatt imot før hentingen, er med i svaret. Utfallet *ikke funnet* sier likevel bare at aktivitetene ikke finnes i planen nå, ikke at lagringen garantert mislyktes.
+- Vitest (rene funksjoner): kalenderårregelen (tre tilfeller + årsskifteaktivitet), F8-tall og -år, sammenligningen (lagret, ikke funnet, uavklart, duplikate forslag som multisett).
+- Komponenttester (Testing Library + jsdom, AD-18, falske `/api`-svar): «Gå til oppsummering» utilgjengelig med årsak, F8-tall og -år, sperret knapp under kall, bekreftet lagringsfeil med valg beholdt, manglende svar uten automatisk gjentakelse og med sperret knapp til planen er hentet, de tre utfallene, ingen kall ved 0 godkjente.
 
 ### Story 3.8: Forkaste gjennomgangen
 
@@ -1689,8 +1798,8 @@ As a troppssjef,
 I want å kunne forkaste en gjennomgang uten å lagre noe, med et trygt standardvalg,
 So that jeg kan avbryte en analyse jeg ikke vil bruke, uten å risikere planen.
 
-**Krav:** FR-15, FR-24, FR-26 (forkasting), FR-29, NFR-7, AR-4, UX-DR2, UX-DR9, UX-DR10, UX-DR38, UX-DR41
-**Avhenger av:** Story 3.7
+**Krav:** FR-15, FR-24, FR-26 (forkasting), FR-29, NFR-7, AR-4, AR-23, UX-DR2, UX-DR9, UX-DR10, UX-DR38, UX-DR41
+**Avhenger av:** Story 3.6 (forkasting trenger aktiv gjennomgang og indikator, ikke fullføringen)
 
 **Acceptance Criteria:**
 
@@ -1722,7 +1831,7 @@ I want en README som får appen til å kjøre i demo-modus fra en ren klone uten
 So that jeg kan gjennomføre og vurdere kjerneflyten selv.
 
 **Krav:** C-1, C-4, C-5, NFR-8, AR-2, AR-22 (samtidige faner nevnt i README)
-**Avhenger av:** Story 3.8
+**Avhenger av:** Story 3.7b (C-5-flyten bruker ikke forkasting). README-utkastet kan skrives før.
 
 **Acceptance Criteria:**
 
@@ -1743,7 +1852,7 @@ So that jeg kan gjennomføre og vurdere kjerneflyten selv.
 **Given** en person utenfor gruppen med en maskin uten gruppens nøkler
 **When** personen kloner repoet og følger bare README
 **Then** personen gjennomfører kjerneflyten i demo-modus: laster opp et støttet testdokument, går gjennom forslagene, godkjenner minst ett, fullfører og ser aktiviteten i årshjulet (C-5)
-**And** gjennomføringen dokumenteres i repoet med dato, Node-versjon, operativsystem, nettleser, eventuelle avvik og hva som ble rettet
+**And** gjennomføringen dokumenteres i repoet med dato, Node-versjon, operativsystem, nettleser, eventuelle avvik og hva som ble rettet, adskilt fra en eventuell SM-1-økt med samme person (testplanen)
 
 **Tekniske notater:**
 - README skrives på norsk bokmål. Modellvalg (`ANTHROPIC_MODEL`) er åpent og avgjøres etter `npm run eval` i Epic 4; README nevner bare at vanlig modus krever nøkkel og modell.
@@ -1780,7 +1889,7 @@ So that appen kan brukes i planleggingsmøter uten mus og med god lesbarhet.
 **Then** hvert funn er enten rettet (med henvisning til endringen) eller registrert som åpent punkt med eier i repoet
 
 **Tekniske notater:**
-- Fil for eksempel `docs/tilgjengelighet/sjekkliste-kjerneflyt.md`. Ingen ny produktfunksjonalitet.
+- Fil for eksempel `docs/tilgjengelighet/sjekkliste-kjerneflyt.md`. Ingen ny produktfunksjonalitet. Sjekklisten kan skrives før Story 3.8 er merget; gjennomføringen krever 3.8.
 - Playwright-test av demo-flyten er «bør» (AR-22) og ikke påkrevd i denne storyen.
 
 ## Epic 4: KI-analyse med språkmodellen og kvalitetsmåling
@@ -1794,7 +1903,7 @@ I want å analysere et fiktivt dokument med språkmodellen i vanlig modus,
 So that jeg får aktivitetsforslag fra dokumenter som ikke har forhåndsdefinerte demo-svar, med samme gjennomgang som i demo-modus.
 
 **Krav:** FR-17 (ønsket modellatferd via instruksjoner), FR-20 (manglende modell, manglende/ugyldig nøkkel, kuttet svar, ingen automatisk demo-modus), NFR-2, NFR-9 (avgrensning av dokumenttekst), NFR-10, C-2, C-3, C-4, AR-3, AR-8, AR-11, AR-12, AR-16, AR-18
-**Avhenger av:** Story 3.1, Story 3.3
+**Avhenger av:** Story 3.1, Story 3.3a
 
 **Acceptance Criteria:**
 
@@ -1805,7 +1914,7 @@ So that jeg får aktivitetsforslag fra dokumenter som ikke har forhåndsdefinert
 
 **Given** vanlig modus der `ANTHROPIC_MODEL` mangler (med eller uten nøkkel)
 **When** brukeren analyserer et dokument som består kontrollene for størrelse, format, tekstuttrekk, tom tekst og tegngrense
-**Then** svaret er feilen `MODEL_NOT_CONFIGURED` med norsk `message` som sier hva som må gjøres (sette `ANTHROPIC_MODEL`)
+**Then** svaret er feilen `MODEL_NOT_CONFIGURED` med den samordnede norske meldingen fra Story 3.3a (språkmodellen er ikke satt opp, se README for modell og API-nøkkel, setningen om demo-modus)
 **And** ingen forespørsel sendes til Anthropic, og planen er uendret
 
 **Given** vanlig modus uten modell
@@ -1814,7 +1923,7 @@ So that jeg får aktivitetsforslag fra dokumenter som ikke har forhåndsdefinert
 
 **Given** vanlig modus med modell satt, men uten nøkkel eller med en nøkkel Anthropic avviser (401)
 **When** brukeren analyserer et dokument
-**Then** svaret er `ANALYSIS_FAILED`, ingen forslag returneres, og planen er uendret
+**Then** svaret er `ANALYSIS_FAILED` med den generelle meldingen, ingen forslag returneres, og planen er uendret (endelig UX tillater den generelle meldingen; egen nøkkelvariant implementeres ikke i v1, sprint change proposal 2026-11-30, B3)
 **And** appen bytter ikke til demo-modus og viser ikke forhåndsdefinerte forslag, heller ikke når dokumentet er et støttet testdokument fra manifestet
 
 **Given** vanlig modus med nøkkel og modell
@@ -1866,7 +1975,7 @@ I want at analysen avsluttes innen rimelig tid og at jeg får en forståelig mel
 So that appen aldri henger, planen min er urørt, og jeg vet hva jeg kan gjøre videre.
 
 **Krav:** FR-20, NFR-2, NFR-3, NFR-4, NFR-10 (FR-20), AR-11, AR-14, AR-16, AR-20, UX-DR2, UX-DR9, UX-DR29, UX-DR40, UX-DR41
-**Avhenger av:** Story 3.2, Story 3.3, Story 4.1
+**Avhenger av:** Story 3.2, Story 3.3a, Story 3.3b, Story 4.1
 
 **Acceptance Criteria:**
 
@@ -1892,7 +2001,7 @@ So that appen aldri henger, planen min er urørt, og jeg vet hva jeg kan gjøre 
 
 **Given** feilkodene `ANALYSIS_TIMEOUT`, `ANALYSIS_FAILED` og `MODEL_NOT_CONFIGURED`
 **When** serveren svarer med en av dem
-**Then** `message` er på norsk, sier hva som skjedde, at planen er uendret og hva brukeren kan gjøre, og avsluttes med setningen «Demo-modus finnes for støttede testdokumenter.» [FORELØPIG]
+**Then** `message` er på norsk, sier hva som skjedde, at planen er uendret og hva brukeren kan gjøre, og avsluttes med setningen «Demo-modus finnes for støttede testdokumenter.» (godkjent av Sebastian 2026-11-22)
 **And** meldingen for `ANALYSIS_FAILED` er «Analysen kunne ikke gjennomføres. Språkmodellen svarte ikke eller ga et ugyldig svar. Planen er uendret. Demo-modus finnes for støttede testdokumenter.»
 **And** ingen andre feilkoder (f.eks. `NO_TEXT`, `UNSUPPORTED_FORMAT`, `DEMO_UNKNOWN_DOCUMENT`, `ANALYSIS_BUSY`) har setningen om demo-modus
 
@@ -1925,9 +2034,9 @@ So that appen aldri henger, planen min er urørt, og jeg vet hva jeg kan gjøre 
 - Fristen (`ANALYSIS_DEADLINE_MS` = 120 000) og klientens ventetid (≥ 130 000) er konstanter i `shared/` (AD-12). Fristen injiseres i kjernen slik at tester kan bruke kort frist (AD-14).
 - Nytt forsøk ligger i `server/core/` (ikke i SDK-en, som har `maxRetries: 0`) og bruker leverandørfeiltypene fra Story 4.1. Eventuell kort pause før nytt forsøk er en fast konstant og startes ikke når gjenstående frist er brukt opp.
 - Analyselåsen (`ANALYSIS_BUSY`) frigjøres i `finally`, også ved tidsgrense og avbrudd.
-- Meldingene for de tre kodene står i feilkodelisten i `shared/`; ordlyden for `ANALYSIS_TIMEOUT` og `MODEL_NOT_CONFIGURED` er ikke vedtatt i Voice and Tone og er [FORELØPIG]. Ingen plassholder som «[tidsgrense]» vises.
+- Meldingene for de tre kodene står i feilkodelisten i `shared/`; `MODEL_NOT_CONFIGURED` bruker den samordnede meldingen fra Story 3.3a. Ordlyden for `ANALYSIS_TIMEOUT` og `MODEL_NOT_CONFIGURED` er ikke vedtatt i Voice and Tone og er [FORELØPIG]. Ingen plassholder som «[tidsgrense]» vises.
 - Serverloggen kan skrive feiltype og HTTP-status, f.eks. at Anthropic svarte 401 og at `ANTHROPIC_API_KEY` bør kontrolleres, men aldri nøkkelverdien.
-- F6-tilstanden bygger på F6-modalen og feiltilstandene fra Story 3.3 (samme modal, knappemønster og fokusretur).
+- F6-tilstanden bygger på F6-modalen og feiltilstandene fra Story 3.3b (samme modal, knappemønster og fokusretur).
 - Vitest (falsk leverandør, kort frist, midlertidig `DATA_FILE`, uten nett): leverandør som aldri svarer → `ANALYSIS_TIMEOUT` og lås frigjort; 429 → suksess (to kall); 5xx → 5xx (`ANALYSIS_FAILED`, to kall); nettverksfeil → suksess; 401 og 400 (ett kall); ugyldig svar og strukturfeil (ett kall); tidsgrense under nytt forsøk; planfilen byte-lik før og etter hver feil; bare de tre kodene har setningen om demo-modus; logg fanget under testene inneholder ikke testnøkkel eller dokumenttekst; konstanttest: klientens ventetid ≥ frist + 10 s.
 
 ### Story 4.3: Robusthet mot ubetrodd innhold og prompt injection
@@ -1937,7 +2046,7 @@ I want at innhold i dokumenter og modellsvar aldri kjøres eller lagres uten at 
 So that et dokument med skadelig kode eller skjulte instruksjoner ikke kan endre planen eller appen.
 
 **Krav:** NFR-9, NFR-10, FR-25, FR-28, C-1, C-3, AR-11, AR-13, AR-15, UX-DR34
-**Avhenger av:** Story 3.1, Story 3.3, Story 3.4, Story 3.7, Story 4.1
+**Avhenger av:** Story 3.1, Story 3.3a, Story 3.3b, Story 3.4, Story 3.7b, Story 4.1
 
 **Acceptance Criteria:**
 
@@ -1990,13 +2099,13 @@ I want et manuelt skript som kjører analysen med språkmodellen flere ganger p�
 So that gruppen har et etterprøvbart grunnlag for SM-3 og for å velge modell.
 
 **Krav:** FR-17 (evaluering av ønsket modellatferd), NFR-3 (måling mot fristen), SM-3 (verktøy), C-1, C-2, C-4, AR-2, AR-16
-**Avhenger av:** Story 3.1, Story 3.3, Story 4.1, Story 4.2
+**Avhenger av:** Story 3.1, Story 3.3a, Story 4.1, Story 4.2
 
 **Acceptance Criteria:**
 
 **Given** de fiktive testdokumentene i `testdata/` fra Story 3.1
 **When** storyen er ferdig
-**Then** `testdata/eval/` har én fasitfil per SM-3-dokument (3–4 dokumenter) med de aktivitetene dokumentet faktisk inneholder, uten de bevisste demo-kanttilfellene fra `testdata/demo/`
+**Then** `testdata/eval/` har én fasitfil per SM-3-dokument (3–4 dokumenter) med de aktivitetene dokumentet faktisk inneholder, uten de bevisste demo-kanttilfellene fra `testdata/demo/`; fasiten lages av Lars (eier av testplanen) i formatet storyen definerer, avtalt før Sprint 1 slutter
 **And** fasiten markerer hvilke aktiviteter som er frister og hvilke datoer som er ufullstendige eller bare angitt som uke, og hvilke felt som etter FR-17 bør være *manglende* eller *usikker*
 **And** `testdata/eval/` leses bare av `npm run eval`, og `testdata/demo/` endres ikke av storyen
 
@@ -2015,6 +2124,7 @@ So that gruppen har et etterprøvbart grunnlag for SM-3 og for å velge modell.
 **Then** rapporten viser for hver kjøring: antall fasit-aktiviteter, antall funnet, antall ikke funnet og antall feilaktige forslag (forslag uten treff i fasit)
 **And** for hver funnet aktivitet: om startdato og sluttdato er korrekte, med egne tall for frister og for aktiviteter med ufullstendige datoer
 **And** hvordan feltstatus ble markert sammenlignet med fasit (f.eks. fasit *manglende* eller *usikker* der modellen ga en sikker verdi, og omvendt), og om kategorien er riktig, inkludert bruk av «Annet»
+**And** andelen forslag der ansvarsområdet er *manglende*, vist for seg (oppfølging av faglærerens PRD-tilbakemelding, punkt 4.3)
 **And** antall kildeutdrag som ble «Verifisert» og «Ikke verifisert»
 
 **Given** flere kjøringer per dokument
@@ -2050,7 +2160,7 @@ So that gruppen har et etterprøvbart grunnlag for SM-3 og for å velge modell.
 - Skript i `scripts/eval.ts`, kjørt med `tsx --env-file-if-exists=.env`. Rapporter i `eval-rapporter/`; de inneholder bare fiktive data (Structural Seed, gruppevedtak 2026-11-28).
 - Matching mot fasit må være deterministisk og stå i rapporten. Forslag: én-til-én-matching der et forslag treffer en fasit-aktivitet når minst ett kildeutdrag overlapper (det ene inneholder det andre etter `sammenligningsnokkel`), og ellers på lik startdato og overlapp i tittel. Gruppen gjør den endelige vurderingen manuelt.
 - Frister og ufullstendige datoer markeres direkte i eval-fasiten i `testdata/eval/`, som er adskilt fra demo-svarene og manifestet i `testdata/demo/` (AD-11).
-- `--runs` har standardverdi 3 [FORELØPIG]; endelig antall kjøringer per dokument styres av testplanen (OQ-10, åpen).
+- `--runs` har standardverdi 3 [FORELØPIG]; endelig antall kjøringer per dokument fastsettes i testplanen (`docs/testplan/testplan.md`, OQ-10).
 - Kjernen/adapteren må kunne gi skriptet token-bruk (`usage`) og tid uten at dette kommer med i API-svaret til klienten.
 - Prisene oppgis ved kjøring og hardkodes ikke, fordi de kan endres.
 - Arkitekturen (memloggen OQ-8) sier at fristen bør vurderes på nytt hvis tregeste kjøring passerer ca. 60–70 % av 120 s; rapporten viser andelen, men gjør ingen vurdering.
@@ -2070,6 +2180,7 @@ So that gruppen har et etterprøvbart grunnlag for SM-3 og for å velge modell.
 | Filchurn | Epic 3 endrer F1/F2 (gjennomgangsindikator, «Last opp dokument») og Epic 2 endrer F1 (åpning av måned, lenke etter lagring). Overlappet er avgrenset og bevisst: F2 finnes ikke før Epic 2, og gjennomgangen finnes ikke før Epic 3. Sammenslåing ville gitt epics uten selvstendig verdi. |
 | Scope | Ingen story innfører ukevisning, dagsvisning med tidsluker, separat oppgavestyring, flerbruker, OCR, dra-og-slipp, «godkjenn alle», angrefunksjon, duplikatkontroll eller kategorifarger. |
 | Oppdatert etter gruppevedtak 2026-11-28 | AD-18 (DOM-testmiljø), `testdata/demo/` vs. `testdata/eval/` og nye mapper i Structural Seed er ført inn i AR-1, AR-13, ny AR-23, teststrategien og Story 1.1, 1.6, 3.1, 3.2, 3.5, 3.7, 3.9, 4.1, 4.3 og 4.4. Dekningsskriptet er kjørt på nytt. |
+| Korrigert etter sprint change proposal 2026-11-30 | Godkjent av Lars Tellef Risøy (ikke enstemmig gruppevedtak). Story 3.3 delt i 3.3a/3.3b og 3.7 i 3.7a/3.7b (28 stories). Avhengigheter: 2.1 (1.3 for start, 1.5 for ferdigstilling), 3.5 → 1.6, 3.8 → 3.6, 3.9 → 3.7b. Presisert: datotolkning (1.5), tegntelling og lagringsgaranti (1.2), ukjent lagringsutfall (1.5, 2.5, 2.6, 3.7b), testdokumenter (3.1), samordnet `MODEL_NOT_CONFIGURED` (3.3a, 4.1, 4.2), komponenttester (1.5, 1.6), eier av testplanen, UX-henvisninger til `final`. Dekningsskriptet kjørt på nytt. |
 | Rettet under kryssvalidering | Story 3.2 og 3.3 byttet plass (kjernebehandling før opplasting, så opplastingen har et komplett suksessløp uten fremoverhenvisning); `TextExtractor` flyttet til 3.1 (AD-11 krever hash av uttrukket tekst i `npm test`); lenken etter lagring utenfor vist periode er «Gå til ‹år›» i Epic 1 og oppgraderes til «Gå til ‹måned år› →» i 2.1; F6-referanse i 4.2 rettet til Story 3.3; teststrategi uten DOM-testmiljø gjort felles. |
 
 ## Åpne punkter som backloggen ikke avgjør
@@ -2080,9 +2191,12 @@ So that gruppen har et etterprøvbart grunnlag for SM-3 og for å velge modell.
 |---|---|---|---|
 | 1 | **Avklart 2026-11-28 (gruppevedtak):** AD-1–AD-17 er vedtatt, og spinen har `status: final`. | Alle | – |
 | 2 | Konkret modell (`ANTHROPIC_MODEL`) velges etter `npm run eval`. Story 4.4 leverer bare måleverktøyet; modellen låses ved beslutningspunktet etter Story 4.4 i sprintplanen (Sprint 2). Antall dokumenter er nå samkjørt: 3–4 med fasit i `testdata/eval/` (spinen oppdatert 2026-11-28). | 4.1, 4.4 | Gruppen |
-| 3 | UX Finalize og F4-telleren (5 000 tegn fra AD-12). Storyene bruker AD-12-verdien og den godkjente F4-mock-ordlyden. | 1.6, 3.5 | Sebastian |
-| 4 | Testplan med testmengder (OQ-9/OQ-10) har ingen eier: ytelsesmål (NFR-6), antall eval-kjøringer (`--runs`, standard 3 [FORELØPIG]), SM-1 og SM-4. | 2.1, 3.10, 4.4 | Gruppen |
-| 5 | Demo-modus-ordlyden og meldinger uten vedtatt tekst (bl.a. `DEMO_UNKNOWN_DOCUMENT`, `ANALYSIS_BUSY`, `ANALYSIS_TIMEOUT`, `MODEL_NOT_CONFIGURED`, tom måned) er merket [FORELØPIG]. | 1.x–4.2 | Sebastian/gruppen |
+| 3 | **Avklart 2026-11-22:** UX Finalize er gjennomført; telleren viser «· maks 5 000 tegn» (Story 1.6). | 1.6, 3.5 | – |
+| 4 | Testplan v1 finnes (`docs/testplan/testplan.md`). Testmengde for NFR-6 og `--runs` står som [FORSLAG] til eieren har fastsatt dem. | 1.3, 2.1, 2.4, 3.10, 4.4 | Lars |
+| 5 | Demo-merket og setningen om demo-modus er godkjent (2026-11-22). Meldinger uten vedtatt tekst er fortsatt [FORELØPIG]: bl.a. `DEMO_UNKNOWN_DOCUMENT`, `ANALYSIS_BUSY`, `ANALYSIS_TIMEOUT`, den samordnede `MODEL_NOT_CONFIGURED`, ukjent lagringsutfall (1.5, 2.5, 2.6, 3.7b) og tom måned. | 1.x–4.2 | Sebastian |
+| 10 | **Avklart 2026-11-30 (godkjent av Lars):** egen melding ved nøkkelfeil implementeres ikke i v1; nøkkelfeil gir `ANALYSIS_FAILED` med den generelle meldingen, som endelig UX tillater. Ingen ny feilkode. | 3.3a, 4.1 | – |
+| 12 | Story 1.2 ble merget (PR #5) før presiseringen av `tellTegn` 2026-11-30, og `tellTegn` i `shared/tekst.ts` teller fortsatt før NFC. Serveren påvirkes ikke (merknader normaliseres med `rensTekst` før validering), men telleren i klienten gjør det. Oppfølging: `tellTegn` tilpasses til å telle kodepunkter i `rensTekst(t)`, med tester, før Story 1.6 ferdigstilles. | 1.2, 1.6 | Elias |
+| 11 | Innleveringsfrist (dato, klokkeslett og innhold, inkludert refleksjonsrapport) og hvert medlems kapasitet er ikke avklart (A1, A2). Sprintplanen er en målplan til dette er avklart. | Alle | Gruppen |
 | 6 | **Avklart 2026-11-28 (gruppevedtak):** AD-18 legger til jsdom 29.1.1, @testing-library/react 16.3.3 og peer @testing-library/dom 10.4.2. Node-kravet er uendret (`^24.0.0 \|\| >=26.0.0`). | 1.1, 1.6, 3.5, 3.7 | – |
 | 7 | **Avklart 2026-11-28 (gruppevedtak):** demo-svar i `testdata/demo/` (kan ha bevisste *ugyldig*-kanttilfeller) og ren SM-3-fasit i `testdata/eval/` er adskilt (AD-11). Demo-flyten viser fortsatt ikke «Ikke verifisert»; den tilstanden dekkes av automatiske tester. | 3.1, 3.2, 4.3, 4.4 | – |
 | 8 | **Avklart 2026-11-28 (gruppevedtak):** `scripts/`, `eval-rapporter/`, `testdata/demo/` og `testdata/eval/` står i Structural Seed. Matchingregelen mot fasit avgjøres i Story 4.4 og dokumenteres i rapporten. | 4.3, 4.4 | – |

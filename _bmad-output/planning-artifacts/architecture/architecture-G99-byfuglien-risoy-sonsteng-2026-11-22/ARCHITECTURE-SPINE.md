@@ -12,8 +12,9 @@ binds: [FR-1..FR-30, NFR-1..NFR-10, C-1..C-8, OQ-6, OQ-7, OQ-8]
 sources:
   - '_bmad-output/planning-artifacts/prds/prd-G99-byfuglien-risoy-sonsteng-2026-10-19/prd.md (2026-11-11)'
   - '_bmad-output/planning-artifacts/prds/prd-G99-byfuglien-risoy-sonsteng-2026-10-19/.memlog.md'
-  - '_bmad-output/planning-artifacts/ux-designs/ux-G99-byfuglien-risoy-sonsteng-2026-11-02/EXPERIENCE.md (draft 2026-11-13)'
-  - '_bmad-output/planning-artifacts/ux-designs/ux-G99-byfuglien-risoy-sonsteng-2026-11-02/DESIGN.md (draft 2026-11-13)'
+  - '_bmad-output/planning-artifacts/ux-designs/ux-G99-byfuglien-risoy-sonsteng-2026-11-02/EXPERIENCE.md (final 2026-11-22)'
+  - '_bmad-output/planning-artifacts/ux-designs/ux-G99-byfuglien-risoy-sonsteng-2026-11-02/DESIGN.md (final 2026-11-22)'
+  - '_bmad-output/planning-artifacts/sprint-change-proposal-2026-11-30.md (presiseringer godkjent av Lars Tellef Risøy)'
   - '_bmad-output/planning-artifacts/product-brief.md'
 companions:
   - '.memlog.md (i samme mappe: beslutningshistorikk og begrunnelser)'
@@ -22,7 +23,7 @@ companions:
 
 # Architecture Spine — Sambandet v1
 
-> **Status:** vedtatt (`status: final`). AD-1–AD-17 ble godkjent av arkitekturansvarlig (Elias) 2026-11-22 og vedtatt av gruppen 2026-11-28. AD-18, presiseringen av `testdata/demo/` og `testdata/eval/` (AD-10, AD-11, AD-16) og de nye mappene i Structural Seed er gruppevedtak 2026-11-28. `[ADOPTED]` betyr vedtatt av gruppen. Begrunnelser og forkastede alternativer står i `.memlog.md`. PRD-en er styrende for krav; denne spinen avgjør bare hvordan de bygges.
+> **Status:** vedtatt (`status: final`). AD-1–AD-17 ble godkjent av arkitekturansvarlig (Elias) 2026-11-22 og vedtatt av gruppen 2026-11-28. AD-18, presiseringen av `testdata/demo/` og `testdata/eval/` (AD-10, AD-11, AD-16) og de nye mappene i Structural Seed er gruppevedtak 2026-11-28. `[ADOPTED]` betyr vedtatt av gruppen. Presiseringene 2026-11-30 i AD-3, AD-5, AD-7, AD-10, AD-12, Feilkoder, Tekstnormalisering og Deferred kommer fra sprint change proposal 2026-11-30 og er godkjent av Lars Tellef Risøy (ikke enstemmig gruppevedtak); de endrer ingen beslutning. Begrunnelser og forkastede alternativer står i `.memlog.md`. PRD-en er styrende for krav; denne spinen avgjør bare hvordan de bygges.
 
 ## Design Paradigm
 
@@ -69,7 +70,7 @@ Pilene viser lovlig avhengighet. `client/` importerer aldri fra `server/`. `serv
 
 - **Binds:** FR-7, FR-4, FR-5, FR-26, NFR-1, NFR-2, NFR-4
 - **Prevents:** halvveis lagret plan, tapte endringer ved overlappende kall, at flere moduler skriver til filen, og at en skadet fil overskrives
-- **Rule:** All lesing og skriving går gjennom `PlanStore`. Alle endringer utføres én om gangen gjennom en kø i minnet (les → endre → skriv). Hver skriving går til en midlertidig fil med unikt navn i samme mappe og erstatter planfilen med rename; mappen opprettes ved behov, og rename forsøkes noen få ganger ved `EPERM`/`EBUSY`. Filen har `schemaVersion`. Mangler filen, er planen tom. Kan filen ikke leses eller parses, eller har den ukjent `schemaVersion`, svarer serveren med `STORE_CORRUPT` (melding med filsti og hva brukeren kan gjøre) og nekter alle skrivinger. Datamappen er gitignored.
+- **Rule:** All lesing og skriving går gjennom `PlanStore`. Alle endringer utføres én om gangen gjennom en kø i minnet (les → endre → skriv). Hver skriving går til en midlertidig fil med unikt navn i samme mappe og erstatter planfilen med rename; mappen opprettes ved behov, og rename forsøkes noen få ganger ved `EPERM`/`EBUSY`. Filen har `schemaVersion`. Mangler filen, er planen tom. Kan filen ikke leses eller parses, eller har den ukjent `schemaVersion`, svarer serveren med `STORE_CORRUPT` (melding med filsti og hva brukeren kan gjøre) og nekter alle skrivinger. `STORE_WRITE_FAILED` gis bare når planfilen er uendret; en eventuell kopi av planen i minnet oppdateres først etter vellykket rename (presisering 2026-11-30). Datamappen er gitignored.
 
 ### AD-4 — Aktivitetsmodellen [ADOPTED]
 
@@ -81,7 +82,7 @@ Pilene viser lovlig avhengighet. `client/` importerer aldri fra `server/`. `serv
 
 - **Binds:** FR-2, FR-8–FR-11, FR-17
 - **Prevents:** at en dato flytter seg én dag på grunn av tidssone eller sommertid, og at umulige datoer lagres
-- **Rule:** Datoer lagres og sendes som strengen `ÅÅÅÅ-MM-DD`. En dato er gyldig bare hvis den er en ekte kalenderdato (2026-02-30 er ugyldig). Omregning skjer bare i dato-hjelperne i `shared/`, og «i dag» regnes i lokal tid. Visning som `dd.mm.åååå` er bare UI.
+- **Rule:** Datoer lagres og sendes som strengen `ÅÅÅÅ-MM-DD`. En dato er gyldig bare hvis den er en ekte kalenderdato (2026-02-30 er ugyldig). Omregning skjer bare i dato-hjelperne i `shared/`, og «i dag» regnes i lokal tid. Visning som `dd.mm.åååå` er bare UI; inntastet `dd.mm.åååå` tolkes bare av `tolkVisningsdato()` i `shared/dato.ts` (presisering 2026-11-30).
 
 ### AD-6 — `shared/` er eneste kilde for domeneregler [ADOPTED]
 
@@ -93,7 +94,7 @@ Pilene viser lovlig avhengighet. `client/` importerer aldri fra `server/`. `serv
 
 - **Binds:** FR-2, FR-6, FR-22, FR-23, FR-26
 - **Prevents:** at klient og server, eller manuelt skjema og gjennomgang, gir ulik feltstatus, og at ugyldige data lagres
-- **Rule:** `valider()` i `shared/` er eneste kilde til status *manglende* og *ugyldig* for et felt. Klienten bruker den for umiddelbar tilbakemelding; serveren bruker den på hver skriving. Statusen KI satte, gjelder bare til brukeren har endret feltet. Er ett forslag i en fullføring ugyldig, avvises hele kallet med `VALIDATION_FAILED` og en liste over hvilke forslag og felt det gjelder.
+- **Rule:** `valider()` i `shared/` er eneste kilde til status *manglende* og *ugyldig* for et felt. Klienten bruker den for umiddelbar tilbakemelding; serveren bruker den på hver skriving. Statusen KI satte, gjelder bare til brukeren har endret feltet. Klienten kaller `valider()` med datoformatet for visning (`dd.mm.åååå`); tekst som ikke er en ekte dato i det formatet, er *ugyldig*, og rå tekst sendes aldri som dato. Serveren bruker alltid `ÅÅÅÅ-MM-DD` (presisering 2026-11-30). Er ett forslag i en fullføring ugyldig, avvises hele kallet med `VALIDATION_FAILED` og en liste over hvilke forslag og felt det gjelder.
 
 ### AD-8 — Analyse-pipeline på serveren [ADOPTED]
 
@@ -111,7 +112,7 @@ Pilene viser lovlig avhengighet. `client/` importerer aldri fra `server/`. `serv
 
 - **Binds:** FR-18, FR-20, FR-30, C-5, OQ-7
 - **Prevents:** stille eller automatisk demo-modus, og at klienten gjetter modus
-- **Rule:** Demo-modus slås på ved oppstart med flagget `--demo`, eller `DEMO_MODE` lik `true` eller `1`, og er fast så lenge prosessen kjører. Modus skrives i terminalen ved oppstart. Serveren går aldri automatisk over til demo-modus. `GET /api/status` returnerer `demoMode`, og hvert analysesvar har også `demoMode`; klienten viser demo-merket bare ut fra disse. Uten nøkkel i vanlig modus starter appen normalt; manglende eller ugyldig nøkkel gir feilet analyse (FR-20). Demo-adapteren returnerer demo-svaret fra `testdata/demo/` i råskjemaet (AD-16), slik at demo går gjennom den samme behandlingen og verifiseringen som Anthropic.
+- **Rule:** Demo-modus slås på ved oppstart med flagget `--demo`, eller `DEMO_MODE` lik `true` eller `1`, og er fast så lenge prosessen kjører. Modus skrives i terminalen ved oppstart. Serveren går aldri automatisk over til demo-modus. `GET /api/status` returnerer `demoMode`, og hvert analysesvar har også `demoMode`; klienten viser demo-merket bare ut fra disse. Før `GET /api/status` har svart, vises F1 uten demo-merke og uten egen lastetilstand (presisering 2026-11-30). Uten nøkkel i vanlig modus starter appen normalt; manglende eller ugyldig nøkkel gir feilet analyse (FR-20). Demo-adapteren returnerer demo-svaret fra `testdata/demo/` i råskjemaet (AD-16), slik at demo går gjennom den samme behandlingen og verifiseringen som Anthropic.
 
 ### AD-11 — Testdokumenter gjenkjennes på innhold [ADOPTED]
 
@@ -128,7 +129,7 @@ Pilene viser lovlig avhengighet. `client/` importerer aldri fra `server/`. `serv
   - analysefrist 120 s totalt, inkludert nytt forsøk; klienten venter minst 130 s før den selv gir opp
   - `MAX_FILE_BYTES` = 10 × 1024 × 1024; bare større filer avvises; kontrolleres ved filvalg og på serveren
   - `MAX_TEXT_CHARS` = 100 000 kodepunkter i renset tekst
-  - `MAX_NOTE_CHARS` = 5 000 kodepunkter, telt med `tellTegn()` etter at CRLF er gjort om til `\n`; HTML-attributtet `maxlength` brukes ikke, fordi det teller annerledes og kutter innlimt tekst (FR-6)
+  - `MAX_NOTE_CHARS` = 5 000 kodepunkter, telt med `tellTegn()` på `rensTekst`-normalisert tekst (NFC og CRLF/CR → `\n`, presisering 2026-11-30); HTML-attributtet `maxlength` brukes ikke, fordi det teller annerledes og kutter innlimt tekst (FR-6)
   - Express-grenser: rå opplasting = `MAX_FILE_BYTES` på analyseruten; JSON-kropper 1 MB
   - Nettlesere: siste Edge og Chrome støttes og testes; Firefox og Safari stikkprøves manuelt; dette står i README (NFR-8)
 
@@ -175,8 +176,8 @@ Pilene viser lovlig avhengighet. `client/` importerer aldri fra `server/`. `serv
 | Språk i kode | Domenefelt følger PRD-ordlisten på norsk uten æøå (`tittel`, `ansvarsomrade`, `kildeutdrag`, `feltstatus`). Øvrige identifikatorer, filnavn og API-stier på engelsk. Brukertekst på norsk bokmål (C-8). |
 | Feltstatus | `ok`, `usikker`, `manglende`, `ugyldig`. Modellen kan bare gi de tre første. |
 | Behandlingsstatus | `ubehandlet`, `godkjent`, `avvist` (bare i klienten). |
-| Feilkoder | Én liste i `shared/`: `FILE_TOO_LARGE`, `UNSUPPORTED_FORMAT`, `DOCUMENT_UNREADABLE`, `NO_TEXT`, `TEXT_TOO_LONG`, `DEMO_UNKNOWN_DOCUMENT`, `ANALYSIS_BUSY`, `ANALYSIS_TIMEOUT`, `ANALYSIS_FAILED`, `MODEL_NOT_CONFIGURED`, `VALIDATION_FAILED`, `NOT_FOUND`, `STORE_CORRUPT`, `STORE_WRITE_FAILED`, `INTERNAL_ERROR` (bare for uventede serverfeil med status 500, brukt av den globale feilhåndtereren). `message` er på norsk og sier hva brukeren kan gjøre (NFR-4). Bare `ANALYSIS_TIMEOUT`, `ANALYSIS_FAILED` og `MODEL_NOT_CONFIGURED` får setningen om demo-modus (FR-20). En global feilhåndterer gjør alle feil, også Express sine (for eksempel for stor kropp), om til dette formatet. |
-| Tekstnormalisering | To funksjoner i `shared/`. `rensTekst`: Unicode NFC og CRLF/CR til `\n`; brukes på uttrukket tekst før grensesjekk og før teksten sendes til modellen, og på merknader. `sammenligningsnokkel`: `rensTekst` pluss alt hvitt rom (også U+00A0) slått sammen til ett mellomrom og trimmet; brukes av FR-28-verifisering og AD-11-hash. |
+| Feilkoder | Én liste i `shared/`: `FILE_TOO_LARGE`, `UNSUPPORTED_FORMAT`, `DOCUMENT_UNREADABLE`, `NO_TEXT`, `TEXT_TOO_LONG`, `DEMO_UNKNOWN_DOCUMENT`, `ANALYSIS_BUSY`, `ANALYSIS_TIMEOUT`, `ANALYSIS_FAILED`, `MODEL_NOT_CONFIGURED`, `VALIDATION_FAILED`, `NOT_FOUND`, `STORE_CORRUPT`, `STORE_WRITE_FAILED`, `INTERNAL_ERROR` (bare for uventede serverfeil med status 500, brukt av den globale feilhåndtereren). `message` er på norsk og sier hva brukeren kan gjøre (NFR-4). Bare `ANALYSIS_TIMEOUT`, `ANALYSIS_FAILED` og `MODEL_NOT_CONFIGURED` får setningen om demo-modus (FR-20). Hver kode har én melding i `shared/`, som klient og server bruker. Manglende eller avvist API-nøkkel gir `ANALYSIS_FAILED` med den generelle meldingen; det er ingen egen kode for nøkkelfeil i v1 (presisering 2026-11-30). En global feilhåndterer gjør alle feil, også Express sine (for eksempel for stor kropp), om til dette formatet. |
+| Tekstnormalisering | `tellTegn(t)` teller kodepunkter i `rensTekst(t)` og brukes av telleren, `valider()` og lagringen (presisering 2026-11-30). To normaliseringsfunksjoner i `shared/`; ingen av dem trimmer eller forkorter merknader. `rensTekst`: Unicode NFC og CRLF/CR til `\n`; brukes på uttrukket tekst før grensesjekk og før teksten sendes til modellen, og på merknader. `sammenligningsnokkel`: `rensTekst` pluss alt hvitt rom (også U+00A0) slått sammen til ett mellomrom og trimmet; brukes av FR-28-verifisering og AD-11-hash. |
 | Opplasting | Filen sendes som rå bytes. Filnavnet sendes `encodeURIComponent`-kodet i en egen header og brukes bare til visning; formatet avgjøres av filinnholdet. |
 | Konfigurasjon | Bare miljøvariabler og CLI-flagg: `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL`, `DEMO_MODE` / `--demo`, `PORT` (standard 3000), `DATA_FILE` (standard `data/plan.json`). `npm start` og `npm run dev` laster `.env` med `--env-file-if-exists=.env`; `npm run demo` leser aldri `.env`. Opptatt port gir en norsk melding om `PORT`, ikke en stack trace. |
 | TypeScript 7 | Én `tsconfig` med `"types": ["node"]` for serveren og DOM-typer for klienten; ingen `baseUrl`, ingen `moduleResolution: node`. Verktøy som trenger det gamle TypeScript-API-et (for eksempel ts-node og typescript-eslint) brukes ikke. |
@@ -296,7 +297,7 @@ Ingen hosting eller deploy i v1: appen kjøres bare lokalt (C-5, C-6). CI kjøre
 - **Playwright-test av demo-flyten:** «bør», legges til hvis tiden tillater. Tastatur, fokus og projektor (NFR-7) kontrolleres med manuell sjekkliste.
 - **Organisering av CSS per komponent** (for eksempel CSS Modules eller vanlige stilfiler): avgjøres i første UI-story innenfor AD-15.
 - **Samtidige faner:** endringer serialiseres på serveren (AD-3), men en fane ser ikke andres endringer før den laster planen på nytt. Nevnes i README. Ingen låsing eller synkronisering i v1.
-- **Dobbel innsending av fullføring etter tapt svar:** dekkes av sperret knapp (AD-2); ingen idempotensnøkkel i v1.
+- **Tapt svar ved lagring (rettet 2026-11-30):** sperret knapp (AD-2) hindrer bare dobbel innsending mens kallet pågår. Får klienten ikke et lesbart svar (eller `INTERNAL_ERROR`), er utfallet ukjent: kallet gjentas ikke automatisk, verdiene beholdes, planen hentes på nytt og sammenlignes med planen før kallet (*lagret*, *ikke funnet*, *uavklart*) før brukeren kan prøve igjen (epics Story 1.5, 2.5, 2.6, 3.7b). Bare bekreftede feilkoder (`VALIDATION_FAILED`, 413, `NOT_FOUND`, `STORE_CORRUPT`, `STORE_WRITE_FAILED`) betyr at ingenting er lagret. Ingen idempotensnøkkel i v1.
 - **Flere brukere, innlogging, hosting, sikkerhetskopi:** utenfor v1 (C-6, PRD §7).
 - **ESLint og formatering:** ikke påkrevd; typesjekk holder i v1.
-- **Testplan med testmengder (OQ-9, OQ-10):** egen leveranse uten eier ennå; spinen gir bare rammen (AD-14).
+- **Testplan med testmengder (OQ-9, OQ-10):** egen leveranse, `docs/testplan/testplan.md`, eier Lars Tellef Risøy; spinen gir bare rammen (AD-14).
