@@ -21,13 +21,14 @@ Gjennomføre konsistens- og kvalitetsanalysen av planleggingsgrunnlaget før ord
 - **Implementation Readiness:** CONCERNS, ikke blokkerende (`implementation-readiness-2026-11-30.md`).
 - **bmad-project-context:** blokken ble lagt frem med ledger og skrevet i `AGENTS.md` etter Lars' klarsignal til ferdigstilling (verifisert mot `412887d`). «Om prosjektet» er flyttet inn i blokkens innledning; ingen instrukser er slettet. Alle stier kontrollert; `shared/dato.ts` finnes ennå ikke på `main` og er omtalt som opprettet i Story 1.2. `npm test` (59 grønne) og `npm run typecheck` kjørt på nytt etterpå.
 - **Sluttkontroll før commit:** oppdelte story-nøkler støttes av `sprint_plan.py` og `bmad-code-review`; `bmad-build` må startes med hele nøkkelen (ført inn i sprintplan og blokken). Eksplisitte kriterier om at serveren svarer først når køoperasjonen er ferdig, og at «ikke funnet» aldri er bekreftet feil (1.2, 1.5, 3.7a, 3.7b). 3.7a presisert som nødvendig; bare Lars' eierskap er valgfritt. `git diff --check` uten funn, ingen kodefiler endret, `config.user.toml` ignorert, ingen hemmeligheter; `sprint_plan.py --dry-run` `in_sync: true`.
+- **Før push:** `origin/main` hadde fått Story 1.2 (PR #5, a73ba22). Merget inn med merge-commit `8f09d57`; konflikten i `sprint-status.yaml` løst med de oppdelte storyene beholdt og Story 1.2 `done` som på main. `npm run typecheck`, `npm test` (13 filer, 174 tester grønne) og `npm run build` OK etter merge. `tellTegn` på main teller før NFC; ført som oppfølging (epics åpent punkt 12, readiness, sprintplan). Blokken i `AGENTS.md` verifisert mot a73ba22.
 - KI-loggen `docs/ki-logg/2026-11-30-kvalitetsanalyse-og-korrigering.md` er gjennomgått og godkjent av Lars og lagret.
 - Korrigeringene er committet lokalt i tre commits (planleggingsgrunnlag, arbeidsmetodikk, KI-logg) pluss denne loggcommiten; ikke pushet, ingen tag.
 
 ### Åpne punkter
 - Fastsette testplanparametrene (testmengde for NFR-6, `--runs`).
 - Levere minimum av testdokumenter og dekningsmatrise tir 1.12, resten tor 3.12; avtale fasitformat med Elias ons 2.12; eval-fasit innen 6.12.
-- Informere gruppen: Elias må tilpasse `tellTegn` i Story 1.2 til `rensTekst`-regelen; Sebastian må godkjenne [FORELØPIG] mikrotekst (ukjent utfall, `MODEL_NOT_CONFIGURED`).
+- Informere gruppen: Elias må tilpasse `tellTegn` til `rensTekst`-regelen før Story 1.6 ferdigstilles (Story 1.2 ble merget i PR #5 før presiseringen); Sebastian må godkjenne [FORELØPIG] mikrotekst (ukjent utfall, `MODEL_NOT_CONFIGURED`).
 - A1 (innleveringsfrist og innhold) og A2 (kapasitet per person) avklares i gruppen.
 - G3: beskyttelse av `main` krever administratortilgang til repoet.
 - G5: tag `planning-baseline-v1` etter Lars' godkjenning av leveransen og merge.
