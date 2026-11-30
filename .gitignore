@@ -61,3 +61,6 @@ Thumbs.db
 *.swp
 *.swo
 *~
+
+# Sambandet: planfilen og annen lokal data (AD-3)
+data/

@@ -2,7 +2,79 @@
 
 Gruppeprosjekt i **IBE160 Programmering med KI** ved Høgskolen i Molde, høsten 2026 (15 studiepoeng).
 
+Sambandet er et lokalt, KI-assistert årshjul: troppssjefen ser og vedlikeholder årets aktiviteter, og kan la en språkmodell foreslå aktiviteter fra et dokument som så gjennomgås før de lagres. Grensesnittet bruker foreløpig navnet «Årshjul (arbeidstittel)».
+
 Repoet inneholder gruppens applikasjon og dokumentasjon av utvikling, testing og kvalitetssikring med KI.
+
+> **Status:** prosjektskjelett (Story 1.1). Årshjul, aktiviteter og dokumentanalyse kommer i senere stories.
+
+## Krav
+
+- **Node.js 24 eller 26** (LTS). Andre versjoner støttes ikke.
+- **Nettleser:** siste versjon av Microsoft Edge og Google Chrome støttes og testes. Firefox og Safari stikkprøves manuelt.
+
+Appen kjøres bare lokalt på din egen maskin. Serveren lytter bare på `127.0.0.1` og er ikke tilgjengelig fra andre maskiner.
+
+## Installasjon
+
+```sh
+npm ci
+```
+
+## Kjøre appen
+
+| Kommando | Hva den gjør |
+| --- | --- |
+| `npm run demo` | Bygger klienten og starter appen i demo-modus på <http://127.0.0.1:3000>. Trenger ingen API-nøkkel og leser aldri `.env`. |
+| `npm start` | Starter appen i vanlig modus. Leser `.env` hvis den finnes. Kjør `npm run build` først for å få grensesnittet. |
+| `npm run dev` | Utviklingsmodus: Vite på <http://127.0.0.1:5173> og serveren med automatisk omstart. Vite sender `/api` videre til serveren. Leser `.env` hvis den finnes. |
+
+Appen starter også uten `.env` og uten API-nøkkel.
+
+### Konfigurasjon
+
+Kopier `.env.example` til `.env` og fyll inn det du trenger. `.env` committes aldri.
+
+| Variabel | Standard | Betydning |
+| --- | --- | --- |
+| `ANTHROPIC_API_KEY` | – | Nøkkel til språkmodellen. Leses bare av serveren. |
+| `ANTHROPIC_MODEL` | – | Modellen som brukes til dokumentanalyse. |
+| `DEMO_MODE` | av | `true` eller `1` slår på demo-modus (samme som flagget `--demo`). |
+| `PORT` | `3000` | Porten serveren lytter på. Er porten opptatt, velg en annen, for eksempel `PORT=3001`. |
+| `DATA_FILE` | `data/plan.json` | Planfilen. Mappen `data/` er gitignored. |
+
+Modus (vanlig eller demo) skrives i terminalen ved oppstart og kan ikke endres mens appen kjører.
+
+## Utvikling
+
+| Kommando | Hva den gjør |
+| --- | --- |
+| `npm test` | Enhets-, integrasjons- og komponenttester (Vitest). Trenger verken nøkkel eller nett. |
+| `npm run typecheck` | Typesjekk med TypeScript (`tsc --noEmit`). |
+| `npm run build` | Bygger klienten til `client/dist`. |
+
+CI (GitHub Actions) kjører `npm ci`, `npm run typecheck`, `npm test` og `npm run build` på Node 24 og 26.
+
+### Mappestruktur
+
+```text
+client/          React-app (Vite); global stilfil med design-tokener i client/src/styles/
+server/          Express-server: main.ts (oppstart), http/, core/, adapters/
+shared/          Domeneregler, skjemaer, grenser og feilkoder som klient og server deler
+prompts/analyse/ KI-instruksjoner (maler)
+testdata/        Fiktive testdokumenter; demo/ (demo-svar) og eval/ (fasit)
+tests/           Vitest: client/ kjører i jsdom, server/ og shared/ i node
+scripts/         Manuelle skript
+eval-rapporter/  Rapporter fra kvalitetsmålingen (bare fiktive data)
+```
+
+Arkitekturen er beskrevet i `_bmad-output/planning-artifacts/architecture/architecture-G99-byfuglien-risoy-sonsteng-2026-11-22/ARCHITECTURE-SPINE.md`.
+
+### CSS
+
+Alle farger, typografi, avrundinger og avstander fra DESIGN.md er definert én gang som CSS custom properties i `client/src/styles/global.css`. Den filen har også felles stiler for fokusring, knapper (`.button--primary`, `.button--secondary`) og paneler.
+
+Hver komponent har sin egen vanlige CSS-fil ved siden av komponenten (for eksempel `App.tsx` og `App.css`), som importeres fra komponenten. Klassenavn har komponentnavnet som prefiks (for eksempel `.app-header__product`) for å unngå kollisjoner. Komponent-CSS bruker bare variablene fra `global.css`, aldri egne fargekoder, og oransje (`--color-focus`) brukes bare til tastaturfokus. Ingen komponent- eller UI-bibliotek brukes.
 
 ## Medlemmer
 

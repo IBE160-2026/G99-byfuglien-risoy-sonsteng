@@ -1,0 +1,163 @@
+/*
+ * Global stylesheet: the tokens from DESIGN.md frontmatter, defined once as
+ * CSS custom properties (AD-15, UX-DR1). Components use only these variables,
+ * never their own colour codes. Light mode only. tests/shared/design-tokens.test.ts
+ * checks this file against DESIGN.md.
+ */
+
+:root {
+  color-scheme: light;
+
+  /* Colours */
+  --color-background: #FFFFFF;
+  --color-panel: #F3F5F8;
+  --color-text: #0B0B0B;
+  --color-text-muted: #3E3E3E;
+  --color-line-hairline: #BDBDBD;
+  --color-line-strong: #0B0B0B;
+  --color-primary: #0B0B0B;
+  --color-on-primary: #FFFFFF;
+  --color-secondary-bg: #FFFFFF;
+  --color-secondary-text: #0B0B0B;
+  --color-secondary-line: #0B0B0B;
+  --color-focus: #C75000; /* Keyboard focus only (UX-DR3). */
+  --color-focus-offset: #FFFFFF;
+  --color-status-blocking-text: #7D1010;
+  --color-status-blocking-bg: #FFFFFF;
+  --color-status-blocking-line: #0B0B0B;
+  --color-status-uncertain-text: #5C4300;
+  --color-status-uncertain-bg: #FFFFFF;
+  --color-status-uncertain-line: #3E3E3E;
+  --color-disabled-text: #4A4A4A;
+  --color-disabled-bg: #E6E6E6;
+
+  /* Typography: system font stack, no web font; weights 400, 600 and 700 only. */
+  --font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-year-in-wheel: 700 40px/1.1 var(--font-family);
+  --font-page-title: 600 32px/1.2 var(--font-family);
+  --font-wheel-count: 600 28px/1.1 var(--font-family);
+  --font-section-title: 600 24px/1.25 var(--font-family);
+  --font-body: 400 18px/1.5 var(--font-family);
+  --font-label: 600 18px/1.3 var(--font-family);
+  --font-metadata: 400 16px/1.4 var(--font-family);
+  --font-month-cell-activity: 600 16px/1.3 var(--font-family);
+
+  /* Rounding */
+  --radius-full: 9999px;
+  --radius-lg: 16px;
+  --radius-md: 10px;
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 32px;
+  --space-6: 48px;
+  --space-panel-padding: 24px;
+  --space-gap: 16px;
+  --space-gap-lg: 24px;
+  --space-target-min: 44px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-background);
+  color: var(--color-text);
+  font: var(--font-body);
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0 0 var(--space-3);
+}
+
+/* Focus ring (UX-DR3): 3 px focus colour with 3 px white offset, keyboard focus only.
+   The box-shadow fills the offset gap with white on any background.
+   --color-focus is not used in any other rule. */
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--color-focus-offset);
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Tabular numbers for dates, week numbers and counts (DESIGN.md › Typography). */
+.tabular-nums,
+time {
+  font-variant-numeric: tabular-nums;
+}
+
+.page-title {
+  font: var(--font-page-title);
+}
+
+.section-title {
+  font: var(--font-section-title);
+}
+
+.metadata {
+  font: var(--font-metadata);
+  color: var(--color-text-muted);
+}
+
+.panel {
+  background: var(--color-panel);
+  border: 1px solid var(--color-line-hairline);
+  border-radius: var(--radius-lg);
+  padding: var(--space-panel-padding);
+}
+
+/* Buttons (UX-DR2): pills, at least 44 px high, label typography. */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--space-target-min);
+  padding: var(--space-2) var(--space-4);
+  border: 2px solid transparent;
+  border-radius: var(--radius-full);
+  font: var(--font-label);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* Primary: black pill, white text. One per surface. */
+.button--primary {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+/* Secondary: white pill with 2 px black border. */
+.button--secondary {
+  background: var(--color-secondary-bg);
+  border-color: var(--color-secondary-line);
+  color: var(--color-secondary-text);
+}
+
+.button:disabled,
+.button[aria-disabled="true"] {
+  background: var(--color-disabled-bg);
+  border-color: var(--color-disabled-bg);
+  color: var(--color-disabled-text);
+  cursor: not-allowed;
+}
+
+.text-link {
+  color: var(--color-text);
+  font: var(--font-body);
+  text-decoration: underline;
+}

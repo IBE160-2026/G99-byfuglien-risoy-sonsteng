@@ -7,7 +7,7 @@ paradigm: 'lokal klient–server; ports and adapters i serverkjernen'
 scope: 'Hele Sambandet v1: nettleser-UI, lokal server, lagring, dokumentanalyse, demo-modus og tester'
 status: final
 created: '2026-11-22'
-updated: '2026-11-28'
+updated: '2026-11-30'
 binds: [FR-1..FR-30, NFR-1..NFR-10, C-1..C-8, OQ-6, OQ-7, OQ-8]
 sources:
   - '_bmad-output/planning-artifacts/prds/prd-G99-byfuglien-risoy-sonsteng-2026-10-19/prd.md (2026-11-11)'
@@ -175,7 +175,7 @@ Pilene viser lovlig avhengighet. `client/` importerer aldri fra `server/`. `serv
 | Språk i kode | Domenefelt følger PRD-ordlisten på norsk uten æøå (`tittel`, `ansvarsomrade`, `kildeutdrag`, `feltstatus`). Øvrige identifikatorer, filnavn og API-stier på engelsk. Brukertekst på norsk bokmål (C-8). |
 | Feltstatus | `ok`, `usikker`, `manglende`, `ugyldig`. Modellen kan bare gi de tre første. |
 | Behandlingsstatus | `ubehandlet`, `godkjent`, `avvist` (bare i klienten). |
-| Feilkoder | Én liste i `shared/`: `FILE_TOO_LARGE`, `UNSUPPORTED_FORMAT`, `DOCUMENT_UNREADABLE`, `NO_TEXT`, `TEXT_TOO_LONG`, `DEMO_UNKNOWN_DOCUMENT`, `ANALYSIS_BUSY`, `ANALYSIS_TIMEOUT`, `ANALYSIS_FAILED`, `MODEL_NOT_CONFIGURED`, `VALIDATION_FAILED`, `NOT_FOUND`, `STORE_CORRUPT`, `STORE_WRITE_FAILED`. `message` er på norsk og sier hva brukeren kan gjøre (NFR-4). Bare `ANALYSIS_TIMEOUT`, `ANALYSIS_FAILED` og `MODEL_NOT_CONFIGURED` får setningen om demo-modus (FR-20). En global feilhåndterer gjør alle feil, også Express sine (for eksempel for stor kropp), om til dette formatet. |
+| Feilkoder | Én liste i `shared/`: `FILE_TOO_LARGE`, `UNSUPPORTED_FORMAT`, `DOCUMENT_UNREADABLE`, `NO_TEXT`, `TEXT_TOO_LONG`, `DEMO_UNKNOWN_DOCUMENT`, `ANALYSIS_BUSY`, `ANALYSIS_TIMEOUT`, `ANALYSIS_FAILED`, `MODEL_NOT_CONFIGURED`, `VALIDATION_FAILED`, `NOT_FOUND`, `STORE_CORRUPT`, `STORE_WRITE_FAILED`, `INTERNAL_ERROR` (bare for uventede serverfeil med status 500, brukt av den globale feilhåndtereren). `message` er på norsk og sier hva brukeren kan gjøre (NFR-4). Bare `ANALYSIS_TIMEOUT`, `ANALYSIS_FAILED` og `MODEL_NOT_CONFIGURED` får setningen om demo-modus (FR-20). En global feilhåndterer gjør alle feil, også Express sine (for eksempel for stor kropp), om til dette formatet. |
 | Tekstnormalisering | To funksjoner i `shared/`. `rensTekst`: Unicode NFC og CRLF/CR til `\n`; brukes på uttrukket tekst før grensesjekk og før teksten sendes til modellen, og på merknader. `sammenligningsnokkel`: `rensTekst` pluss alt hvitt rom (også U+00A0) slått sammen til ett mellomrom og trimmet; brukes av FR-28-verifisering og AD-11-hash. |
 | Opplasting | Filen sendes som rå bytes. Filnavnet sendes `encodeURIComponent`-kodet i en egen header og brukes bare til visning; formatet avgjøres av filinnholdet. |
 | Konfigurasjon | Bare miljøvariabler og CLI-flagg: `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL`, `DEMO_MODE` / `--demo`, `PORT` (standard 3000), `DATA_FILE` (standard `data/plan.json`). `npm start` og `npm run dev` laster `.env` med `--env-file-if-exists=.env`; `npm run demo` leser aldri `.env`. Opptatt port gir en norsk melding om `PORT`, ikke en stack trace. |

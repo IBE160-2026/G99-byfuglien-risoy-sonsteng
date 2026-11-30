@@ -13,3 +13,11 @@
 - [x] 2026-11-28 [ad18-og-sprintplan](997-2026-11-28-18-05-00-ad18-og-sprintplan.md) — eier og frist for testplanen (OQ-9/OQ-10), forslag Lars
 - [x] 2026-11-28 [ad18-og-sprintplan](997-2026-11-28-18-05-00-ad18-og-sprintplan.md) — bekreft sprintdatoer mot innleveringsfristen
 - [ ] 2026-11-28 [ad18-og-sprintplan](997-2026-11-28-18-05-00-ad18-og-sprintplan.md) — avklar om Elias tar serverdelen av Story 3.3 (risiko i Sprint 2)
+- [x] 2026-11-30 [story-1-1-prosjektskjelett](996-2026-11-30-18-27-49-story-1-1-prosjektskjelett.md) — CI-jobben for Story 1.1 må kjøres grønn på GitHub (Node 24 og 26); Node 26 er ikke testet lokalt (grønn i PR #4, 2026-11-30)
+- [x] 2026-11-30 [story-1-1-prosjektskjelett](996-2026-11-30-18-27-49-story-1-1-prosjektskjelett.md) — visuell kontroll av app-skall og fokusring i Edge og Chrome (testet i Chrome og Safari uten feil, 2026-11-30; Edge ikke testet)
+- [x] 2026-11-30 [story-1-1-prosjektskjelett](996-2026-11-30-18-27-49-story-1-1-prosjektskjelett.md) — gruppevedtak om feilkoden `INTERNAL_ERROR` (utenfor spinens 14 koder), eventuelt oppdater spinen (godkjent av Lars, ført inn i spinen som kode 15, 2026-11-30)
+- [x] 2026-11-30 [story-1-1-prosjektskjelett](996-2026-11-30-18-27-49-story-1-1-prosjektskjelett.md) — rett «16 fargetokener» i Story 1.1 (DESIGN.md har 21) (rettet i PR #4)
+- [x] 2026-11-30 [story-1-1-prosjektskjelett](996-2026-11-30-18-27-49-story-1-1-prosjektskjelett.md) — sett Story 1.1 til `review` når koden er committet og CI er grønn (satt rett til `done` etter Lars' godkjenning, 2026-11-30)
+- [x] 2026-11-30 [story-1-1-prosjektskjelett](996-2026-11-30-18-27-49-story-1-1-prosjektskjelett.md) — KI-logg for Story 1.1 må kontrolleres og godkjennes av et gruppemedlem (godkjent av Lars, 2026-11-30)
+- [x] 2026-11-30 [story-1-1-prosjektskjelett](996-2026-11-30-18-27-49-story-1-1-prosjektskjelett.md) — lim inn den ordrette oppstartsprompten for Story 1.1 i KI-loggen (løst 2026-11-30)
+- [ ] 2026-11-30 [story-1-1-prosjektskjelett](996-2026-11-30-18-27-49-story-1-1-prosjektskjelett.md) — visuell kontroll i Edge (bare Chrome og Safari er testet)
