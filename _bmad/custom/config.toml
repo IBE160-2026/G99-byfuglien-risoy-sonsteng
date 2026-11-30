@@ -5,3 +5,10 @@
 #
 # [agents.bmad-agent-pm]
 # description = "Prefers short, bulleted PRDs over narrative drafts."
+
+# G2 – felles BMAD-språk (godkjent av Lars Tellef Risøy 2026-11-30).
+# Dokumenter fra BMAD-workflows skrives på norsk bokmål, som resten av
+# prosjektdokumentasjonen. communication_language er personlig og settes i
+# _bmad/custom/config.user.toml (gitignored).
+[core]
+document_output_language = "Norwegian (bokmål)"

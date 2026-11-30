@@ -1,0 +1,11 @@
+# Team overrides for bmad-build (committed; applies to every developer).
+# Base defaults: .claude/skills/bmad-build/customize.toml (do not edit).
+# Lists append to the default list.
+
+[workflow]
+
+# G4 – TDD fra pensum, godkjent av Lars Tellef Risøy 2026-11-30.
+persistent_facts = [
+  "TDD (prosjektregel G4): Når du skriver spesifikasjonen og overleverer til implementeringen, skal spesifikasjonen kreve test først for hvert akseptansekriterium som kan verifiseres automatisk: skriv eller utvid testen, kjør den og se at den feiler av riktig grunn, implementer til den er grønn, og refaktorer med grønne tester. `npm test`, `npm run typecheck` og `npm run build` skal være grønne til slutt.",
+  "TDD (prosjektregel G4): Spesifikasjonen skal skille mellom kriterier som verifiseres med automatiske tester (Vitest i node, komponenttester i jsdom etter AD-18) og kriterier som krever manuell kontroll (for eksempel synlig fokus, kontrast, projektor, skjermleser, nettleserstikkprøver og kjøring mot ekte språkmodell). Manuelle kriterier listes med hvordan og av hvem de kontrolleres, og markeres aldri som verifisert før kontrollen er gjort og resultatet er notert.",
+]
