@@ -10,7 +10,15 @@ Starte Sprint 1 med Story 1.1: lage et kjørbart prosjektskjelett med lokal serv
 
 ## Prompt (ordrett)
 
-1. Oppstartsprompten for implementeringen (Story 1.1): *[må limes inn ordrett av Elias; den ble kuttet midt i, «… validerer», og resten ble hentet fra akseptansekriteriene i `epics.md`, se sesjonsloggen]*
+1. Oppstartsprompten for implementeringen (Story 1.1):
+
+> Vi har nå merget hele planleggingsgrunnlaget (`PRD`, `UX`, `ARCHITECTURE-SPINE.md`, `epics.md` og `sprint-status.yaml`) inn i `main`, og starter **Sprint 1** av Sambandet v1.
+>
+> Gjør følgende steg for steg:
+> 1. Hent oppdatert `main` (`git checkout main && git pull`) og opprett en ny feature-branch `feat/1-1-prosjektskjelett`.
+> 2. Les `ARCHITECTURE-SPINE.md` (`AD-1` til `AD-18`, inkl. Structural Seed / mappetreet og låste S1-versjoner), `DESIGN.md` (CSS-tokener, farger, typografi og kategorikoder), `_bmad-output/planning-artifacts/epics.md` (**Story 1.1**) og `sprint-status.yaml`.
+> 3. Oppdater status for **Story 1.1** fra `ready-for-dev` til `in-progress` i `sprint-status.yaml`.
+> 4. Implementer **Story 1.1 (Kjørbart prosjektskjelett)** i tråd med akseptansekriteriene (mappestruktur fra Structural Seed, `package.json` med låste S1-versjoner og skript, Express-server på `127.0.0.1:3000` med Host-sjekk, `/api/status` og `{ code, message }`, React app-skall med CSS-tokener fra `DESIGN.md`, `.env.example`, `.gitignore`, GitHub Actions CI for Node 24/26 og Vitest-tester).
 
 2. Commit, push og PR:
 
