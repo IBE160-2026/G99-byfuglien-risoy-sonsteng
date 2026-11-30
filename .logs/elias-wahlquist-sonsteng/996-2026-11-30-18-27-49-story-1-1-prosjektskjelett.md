@@ -35,3 +35,26 @@ Start Sprint 1: hent oppdatert `main`, lag `feat/1-1-prosjektskjelett`, sett Sto
 - Story 1.1-kriteriet sier «16 fargetokener», men DESIGN.md-frontmatter har 21; alle 21 er implementert. Teksten i `epics.md` bør rettes.
 - Story 1.1 settes til `review` i `sprint-status.yaml` når koden er committet og CI er grønn.
 - KI-logg for økten (`docs/ki-logg/2026-11-30-story-1-1-prosjektskjelett.md`) er foreslått, men ikke lagret; må kontrolleres og godkjennes av et gruppemedlem.
+
+## 2026-11-30 kl. 18:55 — Elias
+
+### Oppgave
+Siste oppdateringer på `feat/1-1-prosjektskjelett` før merge av PR #4, etter at Lars godkjente PR-en, `INTERNAL_ERROR` og KI-loggen.
+
+### Plan
+- Før `INTERNAL_ERROR` inn i spinen som 15. feilkode og lukk de løste Story 1.1-punktene i `issues.md`.
+- Lagre KI-loggen med «Kontrollert av: Lars».
+- Sett Story 1.1 til `done` i `sprint-status.yaml`.
+- Kjør typesjekk og tester, commit og push.
+
+### Resultat
+- PR #4 opprettet; CI grønn på Node 24 og 26.
+- `ARCHITECTURE-SPINE.md` (Feilkoder) har nå `INTERNAL_ERROR` for uventede 500-feil; vedtaket er ført i memloggen, AR-20 i `epics.md` sier 15 koder, og kommentaren i `shared/feilkoder.ts` er oppdatert.
+- `docs/ki-logg/2026-11-30-story-1-1-prosjektskjelett.md` lagret, kontrollert av Lars.
+- Story 1.1 satt til `done` (epic-1 står fortsatt `in-progress`).
+- Visuell kontroll gjort i Chrome og Safari uten feil (oppgitt av Elias); Edge er ikke testet.
+- `npm run typecheck` uten feil og `npm test` 7 filer, 59 tester grønne (Node 24.22.3).
+
+### Åpne punkter
+- Den ordrette oppstartsprompten for Story 1.1 mangler i KI-loggen og må limes inn av Elias.
+- Edge er ikke testet visuelt, selv om arkitekturen nevner Edge og Chrome som testede nettlesere.
