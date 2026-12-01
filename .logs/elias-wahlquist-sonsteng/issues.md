@@ -35,3 +35,7 @@
 - [ ] 2026-12-01 [story-3-2-aktivitetsforslag](992-2026-12-01-14-53-38-story-3-2-aktivitetsforslag.md) — feltstatus og kildeutdrag for ekte demo-svar kontrolleres når Lars' testdokumenter er i manifestet
 - [ ] 2026-12-01 [story-3-2-aktivitetsforslag](992-2026-12-01-14-53-38-story-3-2-aktivitetsforslag.md) — KI-logg for Story 3.2 kontrolleres av Sebastian eller Lars
 - [ ] 2026-12-01 [story-3-2-aktivitetsforslag](992-2026-12-01-14-53-38-story-3-2-aktivitetsforslag.md) — push, PR og `bmad-code-review` i fersk økt
+- [ ] 2026-12-01 [story-3-3a-analyse-api](991-2026-12-01-15-14-11-story-3-3a-analyse-api.md) — synkroniser branchen mot `main` når PR #8 og #9 er merget
+- [ ] 2026-12-01 [story-3-3a-analyse-api](991-2026-12-01-15-14-11-story-3-3a-analyse-api.md) — ordlyd [FORELØPIG] for `DEMO_UNKNOWN_DOCUMENT`, `ANALYSIS_BUSY` og `MODEL_NOT_CONFIGURED` godkjennes av Sebastian
+- [ ] 2026-12-01 [story-3-3a-analyse-api](991-2026-12-01-15-14-11-story-3-3a-analyse-api.md) — KI-logg for Story 3.3a kontrolleres av Sebastian eller Lars
+- [ ] 2026-12-01 [story-3-3a-analyse-api](991-2026-12-01-15-14-11-story-3-3a-analyse-api.md) — push, PR og `bmad-code-review` i fersk økt
