@@ -30,3 +30,10 @@
 - [ ] 2026-11-30 [kvalitetsanalyse-og-korrigering](994-2026-11-30-19-50-30-kvalitetsanalyse-og-korrigering.md) — A1 innleveringsfrist og innhold, A2 kapasitet per person avklares i gruppen
 - [ ] 2026-11-30 [kvalitetsanalyse-og-korrigering](994-2026-11-30-19-50-30-kvalitetsanalyse-og-korrigering.md) — G3: beskyttelse av `main` krever administratortilgang til repoet
 - [ ] 2026-11-30 [kvalitetsanalyse-og-korrigering](994-2026-11-30-19-50-30-kvalitetsanalyse-og-korrigering.md) — G5: tag `planning-baseline-v1` etter godkjenning av leveransen og merge
+- [ ] 2026-12-01 [beslutningsgrunnlag-testparametere](992-2026-12-01-19-27-07-beslutningsgrunnlag-testparametere.md) — vurdere antakelsen om 80–150 aktiviteter per tropp per år i beslutningsgrunnlaget (skrevet av KI, uten kilde)
+- [ ] 2026-12-01 [beslutningsgrunnlag-testparametere](992-2026-12-01-19-27-07-beslutningsgrunnlag-testparametere.md) — Elias: kontrollere modell-ID-er, priser og API-egenskaper mot offisiell dokumentasjon før oppsettet i Story 4.1 og 4.4 fastsettes
+- [ ] 2026-12-01 [beslutningsgrunnlag-testparametere](992-2026-12-01-19-27-07-beslutningsgrunnlag-testparametere.md) — etter møtet ons 2.12: føre beslutningene inn i `docs/testplan/testplan.md` (avsnitt 3 og 7), fjerne [FORSLAG]-merkene og opprette PR for `planning/lars-testplan`
+- [ ] 2026-12-01 [beslutningsgrunnlag-testparametere](992-2026-12-01-19-27-07-beslutningsgrunnlag-testparametere.md) — review av PR #8 → #9 → #10 (Elias) i fersk økt med `bmad-code-review`; ikke startet
+- [ ] 2026-12-01 [beslutningsgrunnlag-testparametere](992-2026-12-01-19-27-07-beslutningsgrunnlag-testparametere.md) — Story 1.5 er ikke startet
+- [ ] 2026-12-01 [beslutningsgrunnlag-testparametere](992-2026-12-01-19-27-07-beslutningsgrunnlag-testparametere.md) — visuell kontroll av `npm run demo` i Edge på `main` er ikke gjort (bare API og forside er kontrollert)
+- [ ] 2026-12-01 [beslutningsgrunnlag-testparametere](992-2026-12-01-19-27-07-beslutningsgrunnlag-testparametere.md) — oppdatere ChatGPT-prosjektet: nå fra `main` (testplan, PRD, spinen, DESIGN, Product Brief, AGENTS, CLAUDE); `epics.md` og `EXPERIENCE.md` først etter at PR #11 er merget
