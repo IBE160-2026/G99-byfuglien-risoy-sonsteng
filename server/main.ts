@@ -5,12 +5,16 @@
  */
 import path from 'node:path';
 import { PRODUKTNAVN } from '../shared/produkt';
+import { createDemoAnalysisProvider } from './adapters/demo/index';
 import { createJsonPlanStore } from './adapters/json-store';
+import { createTextExtractor } from './adapters/tekstuttrekk/index';
 import { ConfigError, parseConfig } from './config';
 import { createApp } from './http/app';
 import { describeListenError, LISTEN_HOST, listen, listeningPort } from './http/listen';
 
 const clientDistDir = path.resolve(import.meta.dirname, '../client/dist');
+// Demo answers and manifest only; the demo adapter never reads testdata/eval/ (AD-11).
+const demoDir = path.resolve(import.meta.dirname, '../testdata/demo');
 
 async function main(): Promise<void> {
   let config;
@@ -27,7 +31,12 @@ async function main(): Promise<void> {
 
   const dataFile = path.resolve(config.dataFile);
   const planStore = createJsonPlanStore({ filsti: dataFile });
-  const app = createApp({ demoMode: config.demoMode, planStore, clientDistDir });
+  const analyse = {
+    textExtractor: createTextExtractor(),
+    // The demo adapter is wired only in demo mode (AD-10). Normal mode gets its provider in Story 3.3a.
+    ...(config.demoMode ? { analysisProvider: createDemoAnalysisProvider({ demoDir }) } : {}),
+  };
+  const app = createApp({ demoMode: config.demoMode, planStore, clientDistDir, analyse });
 
   let server;
   try {
