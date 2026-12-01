@@ -2,7 +2,7 @@
 
 - **Deltakere:** Elias Wahlquist Sønsteng
 - **KI-verktøy:** Claude Code (Claude Opus), lokalt på Macen via Claude-prosjektet «Programmering med KI»
-- **Kontrollert av:** Ikke kontrollert ennå (kontrolleres i PR-reviewen)
+- **Kontrollert av:** Lars (muntlig, 2026-12-01; PR #7 merget av Lars)
 
 ## Oppgave
 
