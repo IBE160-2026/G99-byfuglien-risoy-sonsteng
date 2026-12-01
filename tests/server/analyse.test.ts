@@ -225,18 +225,22 @@ describe('sperren: én analyse om gangen (ANALYSIS_BUSY)', () => {
   });
 
   it('frigjøres etter en vellykket analyse og etter hver feil', async () => {
-    const tilfeller: { navn: string; analyse: ReturnType<typeof createAnalyse>; bytes: Uint8Array }[] = [
-      { navn: 'for stor', analyse: createAnalyse({ textExtractor: falskUttrekk(), analysisProvider: falskLeverandor() }), bytes: docxBytes(MAX_FILE_BYTES + 1) },
-      { navn: 'format', analyse: createAnalyse({ textExtractor: falskUttrekk(), analysisProvider: falskLeverandor() }), bytes: PNG },
-      { navn: 'uleselig', analyse: createAnalyse({ textExtractor: falskUttrekk(new DocumentUnreadableError()), analysisProvider: falskLeverandor() }), bytes: docxBytes() },
-      { navn: 'tom', analyse: createAnalyse({ textExtractor: falskUttrekk(' '), analysisProvider: falskLeverandor() }), bytes: docxBytes() },
-      { navn: 'for lang', analyse: createAnalyse({ textExtractor: falskUttrekk('a'.repeat(MAX_TEXT_CHARS + 1)), analysisProvider: falskLeverandor() }), bytes: docxBytes() },
-      { navn: 'strukturfeil', analyse: createAnalyse({ textExtractor: falskUttrekk(), analysisProvider: falskLeverandor('ikke en liste') }), bytes: docxBytes() },
-      { navn: 'leverandørfeil', analyse: createAnalyse({ textExtractor: falskUttrekk(), analysisProvider: { analyser: () => Promise.reject(new Error('uventet')) } }), bytes: docxBytes() },
-      { navn: 'vellykket', analyse: createAnalyse({ textExtractor: falskUttrekk(), analysisProvider: falskLeverandor() }), bytes: docxBytes() },
+    const tilfeller: { navn: string; analyse: ReturnType<typeof createAnalyse>; bytes: Uint8Array; utfall: string }[] = [
+      { navn: 'for stor', analyse: createAnalyse({ textExtractor: falskUttrekk(), analysisProvider: falskLeverandor() }), bytes: docxBytes(MAX_FILE_BYTES + 1), utfall: 'FILE_TOO_LARGE' },
+      { navn: 'format', analyse: createAnalyse({ textExtractor: falskUttrekk(), analysisProvider: falskLeverandor() }), bytes: PNG, utfall: 'UNSUPPORTED_FORMAT' },
+      { navn: 'uleselig', analyse: createAnalyse({ textExtractor: falskUttrekk(new DocumentUnreadableError()), analysisProvider: falskLeverandor() }), bytes: docxBytes(), utfall: 'DocumentUnreadableError' },
+      { navn: 'tom', analyse: createAnalyse({ textExtractor: falskUttrekk(' '), analysisProvider: falskLeverandor() }), bytes: docxBytes(), utfall: 'NO_TEXT' },
+      { navn: 'for lang', analyse: createAnalyse({ textExtractor: falskUttrekk('a'.repeat(MAX_TEXT_CHARS + 1)), analysisProvider: falskLeverandor() }), bytes: docxBytes(), utfall: 'TEXT_TOO_LONG' },
+      { navn: 'strukturfeil', analyse: createAnalyse({ textExtractor: falskUttrekk(), analysisProvider: falskLeverandor('ikke en liste') }), bytes: docxBytes(), utfall: 'AnalysisFailedError' },
+      { navn: 'leverandørfeil', analyse: createAnalyse({ textExtractor: falskUttrekk(), analysisProvider: { analyser: () => Promise.reject(new Error('uventet')) } }), bytes: docxBytes(), utfall: 'Error' },
+      { navn: 'vellykket', analyse: createAnalyse({ textExtractor: falskUttrekk(), analysisProvider: falskLeverandor() }), bytes: docxBytes(), utfall: 'ok' },
     ];
-    for (const { navn, analyse, bytes } of tilfeller) {
-      await analyse.analyser(bytes, signal()).catch(() => undefined);
+    for (const { navn, analyse, bytes, utfall } of tilfeller) {
+      const faktisk = await analyse.analyser(bytes, signal()).then(
+        () => 'ok',
+        (err: unknown) => (err instanceof AnalyseAvvistError ? err.code : (err as Error).name),
+      );
+      expect(faktisk, navn).toBe(utfall);
       expect(analyse.opptatt, navn).toBe(false);
     }
   });

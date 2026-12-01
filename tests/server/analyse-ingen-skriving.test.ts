@@ -125,29 +125,31 @@ describe('analysen skriver aldri til disk (FR-16, C-7)', () => {
   });
 
   it.each([
-    ['vellykket demo-analyse', () => lagDocx()],
-    ['ukjent demo-dokument', () => lagDocx(['FIKTIVT DOKUMENT – ukjent'])],
-    ['for stor fil', () => new Uint8Array(MAX_FILE_BYTES + 1)],
-    ['ukjent format', () => new Uint8Array([0x89, 0x50, 0x4e, 0x47])],
-    ['skadet .docx', () => lagDocx().subarray(0, 200)],
-    ['skannet PDF', () => lagSkannetPdf()],
-    ['for lang tekst', () => lagDocx(['a'.repeat(MAX_TEXT_CHARS + 1)])],
-  ])('%s', async (_navn, lagBytes) => {
+    ['vellykket demo-analyse', 200, () => lagDocx()],
+    ['ukjent demo-dokument', 422, () => lagDocx(['FIKTIVT DOKUMENT – ukjent'])],
+    ['for stor fil', 413, () => new Uint8Array(MAX_FILE_BYTES + 1)],
+    ['ukjent format', 415, () => new Uint8Array([0x89, 0x50, 0x4e, 0x47])],
+    ['skadet .docx', 422, () => lagDocx().subarray(0, 200)],
+    ['skannet PDF', 422, () => lagSkannetPdf()],
+    ['for lang tekst', 413, () => lagDocx(['a'.repeat(MAX_TEXT_CHARS + 1)])],
+  ])('%s', async (_navn, status, lagBytes) => {
     await utenSkriving(async () => {
       const res = await postBytes(demoPort, '/api/analyze', lagBytes());
-      expect(res.status).toBeGreaterThanOrEqual(200);
+      expect(res.status).toBe(status);
     });
   });
 
   it.each([
-    ['MODEL_NOT_CONFIGURED', createModelNotConfiguredProvider()],
-    ['ANALYSIS_FAILED', { analyser: async () => 'ugyldig' } satisfies AnalysisProvider],
-  ])('%s i vanlig modus', async (_navn, analysisProvider) => {
+    ['MODEL_NOT_CONFIGURED', 503, createModelNotConfiguredProvider()],
+    ['ANALYSIS_FAILED', 502, { analyser: async () => 'ugyldig' } satisfies AnalysisProvider],
+  ])('%s i vanlig modus', async (_navn, status, analysisProvider) => {
     const { server, port } = await startTestServer(
       createApp({ demoMode: false, planStore: memoryPlanStore(), analyse: { textExtractor: createTextExtractor(), analysisProvider } }),
     );
     try {
-      await utenSkriving(() => postBytes(port, '/api/analyze', lagDocx()));
+      await utenSkriving(async () => {
+        expect((await postBytes(port, '/api/analyze', lagDocx())).status).toBe(status);
+      });
     } finally {
       await closeServer(server);
     }

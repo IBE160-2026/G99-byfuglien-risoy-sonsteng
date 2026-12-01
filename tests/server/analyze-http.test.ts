@@ -198,6 +198,11 @@ describe('POST /api/analyze i demo-modus', () => {
     expect(utenType.status).toBe(200);
   });
 
+  it('gir UNSUPPORTED_FORMAT for ukjent eller ødelagt Content-Encoding', async () => {
+    feil(await postBytes(port, '/api/analyze', lagDocx(), { headers: { 'Content-Encoding': 'x-ukjent' } }), 415, 'UNSUPPORTED_FORMAT');
+    feil(await postBytes(port, '/api/analyze', lagDocx(), { headers: { 'Content-Encoding': 'gzip' } }), 415, 'UNSUPPORTED_FORMAT');
+  });
+
   it('gir UNSUPPORTED_FORMAT for en tom kropp', async () => {
     feil(await postBytes(port, '/api/analyze', new Uint8Array(0)), 415, 'UNSUPPORTED_FORMAT');
   });

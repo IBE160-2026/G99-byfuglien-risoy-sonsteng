@@ -13,11 +13,19 @@ import { AnalyseAvvistError, type Analyse } from '../core/analyse';
 /** Reads the whole body as a Buffer for every content type, up to MAX_FILE_BYTES. */
 const lesKropp = express.raw({ type: () => true, limit: MAX_FILE_BYTES });
 
-/** Express' «entity.too.large» on this route becomes FILE_TOO_LARGE; the global error handler answers. */
+/**
+ * Express' «entity.too.large» on this route becomes FILE_TOO_LARGE. Other
+ * client errors from the body parser (for example an unsupported or broken
+ * Content-Encoding) mean the document cannot be read: UNSUPPORTED_FORMAT.
+ * The global error handler answers.
+ */
 const lesKroppMedGrense: RequestHandler = (req, res, next) => {
   lesKropp(req, res, (err?: unknown) => {
-    const type = typeof err === 'object' && err !== null ? (err as { type?: unknown }).type : undefined;
-    next(type === 'entity.too.large' ? new AnalyseAvvistError('FILE_TOO_LARGE') : err);
+    if (err === undefined) return next();
+    const { type, status } = typeof err === 'object' && err !== null ? (err as { type?: unknown; status?: unknown }) : {};
+    if (type === 'entity.too.large') return next(new AnalyseAvvistError('FILE_TOO_LARGE'));
+    if (typeof status === 'number' && status >= 400 && status < 500) return next(new AnalyseAvvistError('UNSUPPORTED_FORMAT'));
+    next(err);
   });
 };
 
