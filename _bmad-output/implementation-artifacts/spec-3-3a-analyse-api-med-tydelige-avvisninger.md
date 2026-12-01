@@ -2,7 +2,7 @@
 title: 'Story 3.3a: Analyse-API med tydelige avvisninger'
 type: 'feature'
 created: '2026-12-01'
-status: 'in-review'
+status: 'done'
 route: 'dispatch'
 review_loop_iteration: 0
 baseline_commit: 'd934035ef36df06b5b7e64bdaf50b6e4274a580a'
