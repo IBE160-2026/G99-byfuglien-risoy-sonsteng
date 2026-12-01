@@ -222,3 +222,22 @@ Takk, Elias. Mekanismen er ryddig og følger arkitekturen: porter og adaptere, k
 
 PR #9 og PR #10 reviewes for seg.
 ```
+
+---
+
+## Avslutning 2026-12-01 kl. 20:30 – beslutninger og registrert review
+
+**Beslutninger (Lars Tellef Risøy, etter uavhengig kontroll med ChatGPT):**
+- **D1:** Story 3.1 beholdes uendret, og PR #8 merges ikke før akseptansekriteriene er oppfylt. Lars produserer testdokumentene. Elias oppdaterer specen slik at status og avkryssede oppgaver viser faktisk fremdrift, og dokumenterer at storyen ble startet før det story-spesifikke oppstartsminimumet var oppfylt.
+- **D2:** KI-loggen for tellTegn (`docs/ki-logg/2026-12-01-telltegn-nfc.md`) korrigeres slik at den bare beskriver det som faktisk er dokumentert.
+- P1, P2 og P4 tas med i reviewen. P3 (`epic-3-context.md`) er løftet fra valgfritt til å skulle rettes før merge.
+
+**Registrert i GitHub av Lars (PR #8, `reviewDecision: CHANGES_REQUESTED`):**
+- 2026-12-01T19:27:47Z, COMMENTED: den fullstendige reviewteksten («Code Review gjennomført med BMAD Code Review, Claude Code og ChatGPT som uavhengig kontrollagent …»), med punktene 1 Ferdigstilling av Story 3.1, 2 Manifesttester og robusthet og 3 Dokumentasjon og KI-logger.
+- 2026-12-01T19:29:23Z, CHANGES_REQUESTED: «Request changes – se gjennomgangen i forrige kommentar.»
+
+**Status etter reviewen:**
+- Ingen av rettingene er gjort, og Story 3.1 er ikke ferdig.
+- `sprint-status.yaml` på Elias' branch står fortsatt som `review`. Statusen settes av workflowen, ikke av denne reviewen.
+- Den midlertidige worktreen av `feat/3-1-demo-modus` er fjernet etter kontroll av at den var ren.
+- PR #9 og PR #10 er ikke gjennomgått.
