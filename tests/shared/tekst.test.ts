@@ -22,6 +22,20 @@ describe('tellTegn (AD-12)', () => {
   it('4 998 tegn + CRLF + 1 tegn = MAX_NOTE_CHARS', () => {
     expect(tellTegn(`${'a'.repeat(4998)}\r\nb`)).toBe(MAX_NOTE_CHARS);
   });
+
+  it('teller en enkeltstående CR som 1', () => {
+    expect(tellTegn('\r')).toBe(1);
+  });
+
+  it('teller «e» + kombinerende akutt aksent (U+0301) som 1 etter NFC', () => {
+    expect(tellTegn('e\u0301')).toBe(1);
+    expect(tellTegn('Caf' + 'e\u0301')).toBe(4);
+  });
+
+  it('gir samme antall som kodepunktene i rensTekst(t)', () => {
+    const tekst = 'Mo\u0308te\r\nkl. 18\re\u0301 👍';
+    expect(tellTegn(tekst)).toBe([...rensTekst(tekst)].length);
+  });
 });
 
 describe('rensTekst', () => {

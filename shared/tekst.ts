@@ -14,12 +14,14 @@ export function rensTekst(tekst: string): string {
 }
 
 /**
- * Number of Unicode code points after CRLF/CR has become \n. A line break counts
- * as one character; one emoji such as «👍» counts as one, while some composed
- * emoji count as several. Used by both the counter in the form and validation.
+ * Number of Unicode code points in rensTekst(tekst), i.e. after Unicode NFC and
+ * CRLF/CR to \n (AD-12, Story 1.2). A line break counts as one character, «e» +
+ * combining acute accent (U+0301) counts as one, and one emoji such as «👍» counts
+ * as one, while some composed emoji count as several. Used by the counter in the
+ * form, valider() and storage, so all three apply the same rule.
  */
 export function tellTegn(tekst: string): number {
   let antall = 0;
-  for (const _ of normaliserLinjeskift(tekst)) antall++;
+  for (const _ of rensTekst(tekst)) antall++;
   return antall;
 }
