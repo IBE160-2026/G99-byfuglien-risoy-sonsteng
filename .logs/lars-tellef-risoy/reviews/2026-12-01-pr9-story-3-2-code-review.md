@@ -179,3 +179,35 @@ Takk, Elias. `server/core/forslag.ts` er ryddig og følger AD-7, AD-8 og AD-16 t
 - 3.3a: koble `AnalysisFailedError` til `ANALYSIS_FAILED` med meldingen fra `shared/` (aldri `err.message`), og la testene importere formatgjenkjenningen.
 - 3.4: årsakstekstene under feltene hentes ved å kjøre `valider()` i klienten på forslagsverdiene.
 ```
+
+---
+
+## Avslutning 2026-12-01 kl. 20:48 – ChatGPT-kontroll, beslutninger og registrert review
+
+Rapporten over er versjon 1 og er bevart uendret. Ingen ny full code review er gjort.
+
+**ChatGPT-kontroll:** ChatGPT gikk gjennom reviewen og støtter Request changes.
+
+**Beslutninger (Lars Tellef Risøy):**
+- **D1:** Lars støtter anbefalingen (a): forventet feltstatus for demo-svarene legges i en separat fil i `testdata/demo/` som bare testene leser. Den endelige løsningen avklares med Elias. Punktet er derfor ikke lukket.
+- **P4:** Det er viktig å avklare om et menneske godkjente specen før implementeringen. Eventuelle prosessavvik dokumenteres ut fra det faktiske hendelsesforløpet. Godkjenninger skal ikke konstrueres i ettertid.
+
+**Registrert i GitHub av Lars (PR #9, `reviewDecision: CHANGES_REQUESTED`, 2026-12-01T19:47:56Z):**
+- Reviewteksten («Code Review gjennomført med BMAD Code Review, Claude Code og ChatGPT som uavhengig kontrollagent …») har tre punkter:
+  - **1 Testdekning** (P1, P2 og D1, og kontroll mot testdokumentene)
+  - **2 Kodekvalitet** (P3)
+  - **3 Dokumentasjon og prosess** (status i specen etter N2, prompter i KI-loggen, det faktiske hendelsesforløpet for godkjenningen av specen, og navn i stedet for kallenavn etter P4)
+- Teksten sier også at PR #9 holdes åpen til PR #8 er merget, rettingene er gjort og de resterende AC-ene er verifisert, og at PR #10 reviewes separat.
+- Den registrerte teksten er en omskrevet og forkortet versjon av utkastet over. Innholdet er det samme.
+
+**Læringspunkt til refleksjonsrapporten – mutasjonstest avslørte manglende testdekning:**
+- **Hva:** Alle tester var grønne (281), og storyen var bygget med TDD. Likevel fantes en AC-regel ingen test fanget opp: et felt KI merker som `manglende`, skal tømmes før `valider()` (`server/core/forslag.ts:46-48`).
+- **Hvordan det ble funnet:**
+  - Verification Gap-laget pekte på at den eneste testen (`tests/server/forslag.test.ts:100-111`) bare brukte gyldige verdier.
+  - Reviewen fjernet regelen på prøve i en isolert kopi, slik at `kiVerdi()` returnerte `felt.verdi` uendret. Alle 172 servertester var fortsatt grønne.
+  - Fila ble tilbakestilt, og kopien ble kontrollert ren.
+- **Hvorfor testen ikke fanget det:** testen sjekket resultatet (`{ verdi: '', status: 'manglende' }`). Med gyldige inndata gir to forskjellige mekanismer det samme resultatet: blankingen før `valider()` og blankingen i `lagFelt()`. Regelen gjør bare en forskjell for ugyldige eller motstridende verdier, for eksempel `'15. mars'`, eller en startdato som utløser datoregelen.
+- **Lærdom:**
+  - Grønne tester og TDD viser ikke at hver regel er låst. En test må bruke inndata der regelen faktisk endrer utfallet.
+  - En enkel manuell mutasjon (fjern regelen og se om noe blir rødt) er en billig kontroll ved review av kjerneregler.
+  - Uavhengig review med et eget lag for verifikasjonshull fant noe som byggeøktens egen review med tre reviewere ikke fant.
