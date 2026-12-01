@@ -73,3 +73,44 @@ export const FeilSvar = z.strictObject({
   details: z.unknown().optional(),
 });
 export type FeilSvar = z.infer<typeof FeilSvar>;
+
+/**
+ * Status for one field of a suggestion (FR-17). «ok» and «usikker» come from
+ * the AI, «manglende» and «ugyldig» from valider() (AD-7).
+ */
+export const Feltstatus = z.enum(['ok', 'usikker', 'manglende', 'ugyldig']);
+export type Feltstatus = z.infer<typeof Feltstatus>;
+
+/** One field of a suggestion: the value as text and its status. «manglende» always has an empty value. */
+export const Forslagsfelt = z.strictObject({
+  verdi: z.string(),
+  status: Feltstatus,
+});
+export type Forslagsfelt = z.infer<typeof Forslagsfelt>;
+
+/**
+ * One source excerpt, checked against the document text by plain string
+ * comparison (FR-28). Never «korrekt» or «bekreftet».
+ */
+export const Kildeutdrag = z.strictObject({
+  tekst: z.string().min(1),
+  status: z.enum(['verifisert', 'ikke verifisert']),
+});
+export type Kildeutdrag = z.infer<typeof Kildeutdrag>;
+
+/**
+ * A processed suggestion (AD-16). Only the core makes it, from RaattForslag.
+ * `id` is a temporary sequence number (1, 2, …) in the order of the raw answer;
+ * it is never stored. `merknader` has no AI status: «ok» or «ugyldig».
+ */
+export const Aktivitetsforslag = z.strictObject({
+  id: z.number().int().positive(),
+  tittel: Forslagsfelt,
+  ansvarsomrade: Forslagsfelt,
+  startdato: Forslagsfelt,
+  sluttdato: Forslagsfelt,
+  kategori: Forslagsfelt,
+  merknader: Forslagsfelt,
+  kildeutdrag: z.array(Kildeutdrag),
+});
+export type Aktivitetsforslag = z.infer<typeof Aktivitetsforslag>;
