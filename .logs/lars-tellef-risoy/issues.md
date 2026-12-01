@@ -32,5 +32,4 @@
 - [x] 2026-11-30 [kvalitetsanalyse-og-korrigering](994-2026-11-30-19-50-30-kvalitetsanalyse-og-korrigering.md) — G5: tag `planning-baseline-v1` etter godkjenning av leveransen og merge (løst 2026-12-01: annotert tag på 0143101 pushet og verifisert på origin)
 - [ ] 2026-12-01 [oppstart-og-konsistensretting](993-2026-12-01-18-51-29-oppstart-og-konsistensretting.md) — etterfølgende gjennomgang av PR #6 ved et annet gruppemedlem (prosessavvik, se KI-logg 2026-11-30, tillegg 2026-12-01)
 - [ ] 2026-12-01 [oppstart-og-konsistensretting](993-2026-12-01-18-51-29-oppstart-og-konsistensretting.md) — avklare om Lars tar eierskap til Story 3.7a før kontrollpunktet fre 4.12 (ellers Elias, første prioritet i Sprint 2)
-- [ ] 2026-12-01 [oppstart-og-konsistensretting](993-2026-12-01-18-51-29-oppstart-og-konsistensretting.md) — informere Sebastian om samkjøringen av tellingsregelen i `EXPERIENCE.md` › Felt med etikett (rensTekst: NFC + CRLF/CR → `
-`)
+- [ ] 2026-12-01 [oppstart-og-konsistensretting](993-2026-12-01-18-51-29-oppstart-og-konsistensretting.md) — informere Sebastian om samkjøringen av tellingsregelen i `EXPERIENCE.md` › Felt med etikett (rensTekst: NFC + CRLF/CR → `\n`)
