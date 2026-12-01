@@ -43,4 +43,9 @@ Bygge demo-modus (FR-18, FR-30, C-5) slik at kjerneflyten kan kjøres determinis
 - TDD: hver oppgave fikk test først, og testene feilet før koden fantes. Demo-skripttesten var grønn fra start fordi skriptet allerede var riktig; den ble kontrollert ved å legge inn `--env-file-if-exists=.env` midlertidig og se den feile.
 - Manifesttesten ble kontrollert med et midlertidig kontrolldokument (riktig hash grønn; feil hash og ukjent kildeutdrag røde med melding som nevner dokumentet), som så ble fjernet.
 - Etter review (Node 24.22.3, macOS): `npm test` 19 filer, 225/225 grønne; `npm run typecheck` uten feil; `npm run build` ok.
-- Ikke testet ennå: demo-merket i nettleser med `npm run demo`, og alle kriterier som krever Lars' testdokumenter.
+- Manuell nettlesersjekk (Elias, 2026-12-01): `npm run demo` på http://127.0.0.1:3000 viser demo-merket i toppfeltet med 2 px stiplet ramme, som forventet.
+- Ikke testet ennå: alle kriterier som krever Lars' testdokumenter.
+
+## Gjenstår i Story 3.1
+
+`testdata/demo/manifest.json` og demo-svarene er ikke låst. De fylles inn og hashes så snart Lars har merget minimums-testdokumentene i `main`; da må dekningsmatrisen og de 15 demo-kanttilfellene også kontrolleres.

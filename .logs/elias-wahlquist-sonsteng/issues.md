@@ -27,7 +27,7 @@
 - [x] 2026-11-30 [story-1-2-planstore-og-lagring](995-2026-11-30-19-19-03-story-1-2-planstore-og-lagring.md) — CI for PR-en til Story 1.2 må bli grønn; sett deretter Story 1.2 til `done` etter review (review av Lars, satt til `done` 2026-11-30)
 - [ ] 2026-11-30 [story-1-2-planstore-og-lagring](995-2026-11-30-19-19-03-story-1-2-planstore-og-lagring.md) — Lars og Sebastian: ved start på Story 1.3–1.6, kryssjekk at `shared/`-datamodellen, `valider()` og `GET /api/activities` → `{ aktiviteter: [...] }` fra Story 1.2 samsvarer med deres stories
 - [ ] 2026-12-01 [story-3-1-demo-modus](993-2026-12-01-14-38-11-story-3-1-demo-modus.md) — Lars' testdokumenter og dekningsmatrise mangler; lag demo-svar og lås manifestet når de er merget
-- [ ] 2026-12-01 [story-3-1-demo-modus](993-2026-12-01-14-38-11-story-3-1-demo-modus.md) — manuell kontroll av demo-merket med `npm run demo` i Chrome/Edge
+- [x] 2026-12-01 [story-3-1-demo-modus](993-2026-12-01-14-38-11-story-3-1-demo-modus.md) — manuell kontroll av demo-merket med `npm run demo` i Chrome/Edge (OK, Elias 2026-12-01)
 - [ ] 2026-12-01 [story-3-1-demo-modus](993-2026-12-01-14-38-11-story-3-1-demo-modus.md) — presisering `AnalysisProvider` → `unknown` tas opp i review
 - [ ] 2026-12-01 [story-3-1-demo-modus](993-2026-12-01-14-38-11-story-3-1-demo-modus.md) — KI-logg for Story 3.1 kontrolleres av Sebastian eller Lars
 - [ ] 2026-12-01 [story-3-1-demo-modus](993-2026-12-01-14-38-11-story-3-1-demo-modus.md) — push, PR og `bmad-code-review` i fersk økt
