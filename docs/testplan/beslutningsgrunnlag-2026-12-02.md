@@ -1,6 +1,6 @@
 ---
 status: godkjent som beslutningsgrunnlag 2026-12-01 (ikke endelig vedtatt testmetodikk)
-versjon: 2.1 (revidert etter ChatGPT-kontroll og avsluttende presiseringer 2026-12-01)
+versjon: 2.2 (2026-12-02: spørsmål 1 og 2 besluttet; udokumentert antakelse om aktiviteter per tropp fjernet)
 owner: Lars Tellef Risøy
 created: '2026-12-01'
 gjelder: møte Lars–Elias ons 2.12 (testplanparametere og eval-fasit)
@@ -9,7 +9,7 @@ binds: [OQ-10, NFR-6, SM-3, Story 4.4]
 
 # Beslutningsgrunnlag – møte 2.12 om testparametere og eval-fasit
 
-> Godkjent av Lars 2026-12-01 (med ChatGPT som kontrollagent) som beslutningsgrunnlag til møtet, ikke som endelig vedtatt testmetodikk. Ingenting her er vedtatt. Når møtet har avgjort punktene, føres resultatet inn i `docs/testplan/testplan.md` (avsnitt 3 og 7) og [FORSLAG]-merkene fjernes der. Dokumentet innfører ingen nye krav, ingen obligatoriske terskler og ingen prosentgrenser (PRD §9.2). Alt som står som anbefaling er et forslag til Lars og Elias.
+> Godkjent av Lars 2026-12-01 (med ChatGPT som kontrollagent) som beslutningsgrunnlag til møtet, ikke som endelig vedtatt testmetodikk. Bare spørsmål 1 og 2 i avsnitt 7 er besluttet (Lars, 2026-12-02); resten er ikke vedtatt. Når møtet har avgjort punktene, føres resultatet inn i `docs/testplan/testplan.md` (avsnitt 3 og 7) og [FORSLAG]-merkene fjernes der. Dokumentet innfører ingen nye krav, ingen obligatoriske terskler og ingen prosentgrenser (PRD §9.2). Alt som står som anbefaling er et forslag til Lars og Elias.
 
 ## 0. Hva som allerede er bestemt
 
@@ -25,19 +25,19 @@ binds: [OQ-10, NFR-6, SM-3, Story 4.4]
 
 **Avgjøres i møtet:** testmengden og målemetoden for NFR-6, `--runs`, kandidatmodeller, formatet på eval-fasiten og telleregler. Avsnitt 7 samler spørsmålene.
 
-## 1. NFR-6: testmengde og måling (forslag)
+## 1. NFR-6: testmengde og måling (besluttet 2026-12-02)
 
-**Testmengde:** behold 300 aktiviteter fordelt på 2025–2027, og legg til belastningstilfellene under.
+> Besluttet av Lars 2026-12-02. Gjeldende tekst står i `docs/testplan/testplan.md` avsnitt 3.1 og 3.2.
 
-- Tyngden i 2026 (ca. 150 aktiviteter), så ett kalenderår er tyngre enn det en tropp normalt har.
+**Testmengde:** 300 aktiviteter fordelt på 2025–2027, med belastningstilfellene under.
+
+- Tyngden i 2026 (ca. 150 aktiviteter).
 - Mars 2026 med 20 aktiviteter fordelt som i Story 1.4 (akseptansescenarioet i FR-13).
 - Én dag med minst 8 aktiviteter (dagsoversikten i Story 2.3).
 - Flerdagsaktiviteter over månedsskifte og over årsskiftet 2026/2027.
 - Alle ni kategoriene, og noen merknader nær 5 000 tegn (åpning av en aktivitet med lang tekst).
 
-**Begrunnelse:** NFR-6 handler om at årshjulet skal kunne brukes i et møte (UJ-3). Testen skal derfor ligge over et realistisk år.
-
-> **Antakelse Lars må vurdere:** at en tropp normalt har omtrent 80–150 aktiviteter i året. Tallet har ingen kilde i prosjektet og er skrevet av KI; Lars vurderer det ut fra egen domenekunnskap. Er det for høyt eller for lavt, justeres fordelingen over, men 300 totalt og belastningstilfellene kan stå.
+**Begrunnelse:** NFR-6 handler om at årshjulet skal kunne brukes i et møte (UJ-3). Testmengden er et bevisst valgt belastningsscenario som vurderes å dekke de fleste praktiske brukstilfeller. En tropp kan ha flere enn 150 aktiviteter i året.
 
 **Hva som måles:** tiden **fra brukerhandlingen til visningen er ferdig oppdatert**. Måling starter ved selve handlingen (klikk eller tastetrykk) og slutter når målvisningen er fullstendig tegnet med riktig innhold, altså siste malte ramme som viser det nye innholdet. At hendelsen er behandlet, eller at en første ramme vises, er ikke nok.
 
@@ -268,8 +268,8 @@ Kontrollarbeid regnes **ikke** ut fra kodene alene. De tre nivåene regnes ut fr
 
 | # | Spørsmål | Anbefaling | Avgjøres av |
 |---|---|---|---|
-| 1 | Testmengde for NFR-6 og belastningstilfeller | 300 med tilfellene i avsnitt 1; antakelsen om 80–150 aktiviteter vurderes av Lars | Lars (eier av testplanen), etter samråd med Elias |
-| 2 | Målemetode for NFR-6 | Fra brukerhandling til ferdig oppdatert visning; fem typer (zoom begge veier); 3 målinger per type og nettleser; hver måling under 1 s | Lars |
+| 1 | Testmengde for NFR-6 og belastningstilfeller | **Besluttet 2026-12-02:** 300 aktiviteter (ca. 150 i 2026) med tilfellene i avsnitt 1 | Lars (eier av testplanen), etter samråd med Elias |
+| 2 | Målemetode for NFR-6 | **Besluttet 2026-12-02:** fra brukerhandling til ferdig oppdatert visning; fem typer (zoom begge veier); 3 målinger per type og nettleser; hver måling under 1 s | Lars |
 | 3 | Hvem lager ytelsesgeneratoren, og når | Avklares med Sebastian (Story 1.3 og 2.1) | Gruppen |
 | 4 | `--runs` og standardverdi i koden | 5 / 5 | Lars og Elias |
 | 5 | Kandidatmodeller | Minimum Haiku 5.5 og Sonnet 5.5; Opus 5.5 som referanse | Gruppen |

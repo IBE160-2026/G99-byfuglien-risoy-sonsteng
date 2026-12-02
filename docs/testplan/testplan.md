@@ -1,9 +1,9 @@
 ---
 status: draft
-version: v1
+version: v1.1
 owner: Lars Tellef Risøy
 created: '2026-11-30'
-updated: '2026-11-30'
+updated: '2026-12-02'
 binds: [OQ-9, OQ-10, SM-1, SM-2, SM-3, SM-4, C-5, NFR-6]
 ---
 
@@ -39,12 +39,57 @@ Alle dokumenter er fiktive og merket `FIKTIV` i filnavn og tekst (C-1).
 
 | Parameter | Verdi | Brukes i |
 |---|---|---|
-| Testmengde for NFR-6 (under 1 s) | **[FORSLAG]** 300 aktiviteter fordelt på 2025–2027, inkludert scenariet med 20 aktiviteter i mars 2026 (FR-13) | 1.3, 2.1, 2.4 |
-| Måling av NFR-6 | **[FORSLAG]** Manuell måling i Edge og Chrome med utviklerverktøyenes ytelsesfane på PC, én gang per navigasjonstype; resultatet føres i sjekklisten | 3.10 |
+| Testmengde for NFR-6 (under 1 s) | **Besluttet 2026-12-02:** 300 aktiviteter fordelt på 2025–2027, ca. 150 av dem i 2026, med belastningstilfellene i 3.1 | 1.3, 2.1, 2.4 |
+| Måling av NFR-6 | **Besluttet 2026-12-02:** manuell måling, fem navigasjonstyper × tre målinger × Edge og Chrome = 30 målinger; alle under 1 s (3.2) | 3.10 |
 | Eval-kjøringer per dokument (`--runs`) | **[FORSLAG]** 3 | 4.4 |
 | Kandidatmodeller | Minst 2 (sprintplanens beslutningspunkt) | 4.4 |
 | Nettlesere | Siste Edge og Chrome testes; Firefox og Safari stikkprøves (AD-12) | 3.10 |
 | Skjerm | PC og ekstern skjerm eller storskjerm i 1920 × 1080; ekte projektor hvis tilgjengelig (ellers ført som ikke gjennomført med begrunnelse) | 3.10 |
+
+### 3.1 Testmengde for NFR-6
+
+Besluttet av Lars Tellef Risøy (eier av testplanen) 2026-12-02.
+
+**Begrunnelse:** testmengden er et bevisst valgt belastningsscenario som vurderes å dekke de fleste praktiske brukstilfeller. En tropp kan ha flere enn 150 aktiviteter i året, så scenariet er ikke en øvre grense.
+
+- 300 aktiviteter fordelt på 2025–2027, med ca. 150 i 2026.
+- Mars 2026 med 20 aktiviteter fordelt som i Story 1.4 (akseptansescenarioet i FR-13).
+- Minst én dag med minst 8 aktiviteter (dagsoversikten i Story 2.3).
+- Flerdagsaktiviteter over månedsskifte og over årsskiftet 2026/2027.
+- Alle ni kategoriene, og noen merknader nær 5 000 tegn.
+
+Dataene er syntetiske og fiktive (C-1). Målingen gjøres mot en *kopi* av testplanfilen, angitt med `DATA_FILE`, så originalen ikke endres. I PowerShell: `npm run build`, deretter `$env:DATA_FILE='<sti til kopien>'; npm start`. Hvem som lager testdataene (generator og filplassering), er ikke avgjort.
+
+### 3.2 Måling av NFR-6
+
+Besluttet av Lars Tellef Risøy 2026-12-02.
+
+**Hva som måles:** tiden fra brukerhandlingen (klikk eller tastetrykk) til målvisningen er ferdig oppdatert, det vil si siste malte ramme med det nye innholdet. At hendelsen er behandlet, eller at en første ramme vises, er ikke nok.
+
+| ID | Navigasjonstype | Målingen er ferdig når |
+|---|---|---|
+| N1 | Bytte kalenderår i årsvisningen | årshjulet viser det nye året med antall og kategorier |
+| N2 | Zoome fra årsvisning til månedsvisning | månedsrutenettet med aktivitetene er tegnet |
+| N3 | Zoome fra månedsvisning tilbake til årsvisning | hele årshjulet er tegnet |
+| N4 | Neste og forrige måned, også over årsskiftet | den nye måneden med aktivitetene er tegnet |
+| N5 | Åpne en aktivitet | aktivitetsdetaljene vises med alt innhold |
+
+**Omfang:** tre målinger per navigasjonstype i både Edge og Chrome, totalt 5 × 3 × 2 = 30 målinger.
+
+**Ytelseskrav i testen:** samtlige 30 målinger skal være under 1 s (PRD NFR-6). Høyeste verdi per navigasjonstype rapporteres, ikke gjennomsnittet. Alle målinger føres, også den første etter sidelasting; ingen forkastes.
+
+**Fremgangsmåte:** ytelsesfanen i utviklerverktøyene. Start opptak, utfør handlingen, stopp, og les tiden fra inndatahendelsen til siste ramme med det nye innholdet. Valgfritt: en ekstra kjøring med CPU-struping ×4 som robusthetssjekk; den er ikke et krav.
+
+**Dokumentasjon av testmiljøet** (føres i sjekklisten `docs/tilgjengelighet/sjekkliste-kjerneflyt.md` sammen med resultatene):
+
+- dato og hvem som målte
+- PC-modell, prosessor, minne og operativsystem
+- skjermoppløsning, og om PC-en gikk på nettstrøm
+- nettlesernavn og versjon for både Edge og Chrome
+- Node-versjon, commit og startmåte for appen
+- testdatafilen som ble brukt, og antall aktiviteter
+- for hver måling: navigasjonstype (N1–N5), hva som konkret ble gjort (for eksempel fra og til hvilket år eller hvilken måned, og hvilken aktivitet) og målt tid
+- eventuell CPU-struping
 
 ## 4. C-5: kjørbarhet fra ren klone
 
