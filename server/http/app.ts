@@ -10,6 +10,7 @@ import { createAnalyzeRouter } from './analyze';
 import { notFound } from './api-error';
 import { errorHandler } from './error-handler';
 import { hostCheck } from './host-check';
+import { originCheck } from './origin-check';
 
 export interface AppOptions {
   demoMode: boolean;
@@ -30,7 +31,7 @@ const CLIENT_NOT_BUILT =
 
 /**
  * Builds the Express app without starting it, so tests can listen on a random port.
- * Order (Consistency Conventions › Statiske filer): Host check → /api/* → static files → SPA fallback.
+ * Order (Consistency Conventions › Statiske filer): Host check → /api/* (Origin check first, AD-1) → static files → SPA fallback.
  */
 export function createApp({ demoMode, planStore, clientDistDir, analyse }: AppOptions): express.Express {
   const app = express();
@@ -39,6 +40,8 @@ export function createApp({ demoMode, planStore, clientDistDir, analyse }: AppOp
   app.use(hostCheck);
 
   const api = express.Router();
+  // AD-1 (presisering 2026-12-02): before every route, so no foreign page reaches the analysis or the plan.
+  api.use(originCheck);
   // Before express.json, so an upload is always read as raw bytes whatever its Content-Type.
   if (analyse !== undefined) api.use('/analyze', createAnalyzeRouter(createAnalyse(analyse), demoMode));
   api.use(express.json({ limit: MAX_JSON_BYTES }));
