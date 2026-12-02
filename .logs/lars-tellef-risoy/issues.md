@@ -35,4 +35,9 @@
 - [ ] 2026-12-02 [story-1-5-spesifikasjon](987-2026-12-02-08-22-43-story-1-5-spesifikasjon.md) — ved merge mot `planning/lars-testplan`: behold begge sider i `issues.md`
 - [x] 2026-12-02 [story-1-5-spesifikasjon](987-2026-12-02-08-22-43-story-1-5-spesifikasjon.md) — kontrollere og godkjenne utkastet til KI-logg for Story 1.5 før det lagres i `docs/ki-logg/` (løst 2026-12-02: godkjent av Lars)
 - [ ] 2026-12-02 [story-1-5-spesifikasjon](987-2026-12-02-08-22-43-story-1-5-spesifikasjon.md) — informere Sebastian om sperren av «Avbryt»/Esc under lagring og ny [FORELØPIG] mikrotekst
-- [ ] 2026-12-02 [story-1-5-spesifikasjon](987-2026-12-02-08-22-43-story-1-5-spesifikasjon.md) — gjennomføre del A av Story 1.5 i en ny økt (spesifikasjonen er `ready-for-dev`)
+- [x] 2026-12-02 [story-1-5-spesifikasjon](987-2026-12-02-08-22-43-story-1-5-spesifikasjon.md) — gjennomføre del A av Story 1.5 i en ny økt (spesifikasjonen er `ready-for-dev`) (løst 2026-12-02: del A implementert og kontrollert)
+- [ ] 2026-12-02 [story-1-5-spesifikasjon](987-2026-12-02-08-22-43-story-1-5-spesifikasjon.md) — avgjøre melding ved bekreftet feil på nytt forsøk etter ukjent utfall, og om feltene skal være skrivebeskyttet under lagring (ChatGPT-kontroll anbefalt)
+- [ ] 2026-12-02 [story-1-5-spesifikasjon](987-2026-12-02-08-22-43-story-1-5-spesifikasjon.md) — kontrollere og godkjenne utkastet til KI-logg for implementeringen av del A før det lagres i `docs/ki-logg/`
+- [ ] 2026-12-02 [story-1-5-spesifikasjon](987-2026-12-02-08-22-43-story-1-5-spesifikasjon.md) — Sebastian må se de nye [FORELØPIG] etikettene i datovelgeren
+- [ ] 2026-12-02 [story-1-5-spesifikasjon](987-2026-12-02-08-22-43-story-1-5-spesifikasjon.md) — del B av Story 1.5 (etter 1.3): `LagretMelding` montert, fokus etter «Gå til ‹år›» og «Lukk», manuelle kontroller, deretter steg 4–5, `bmad-code-review` og PR
+- [ ] 2026-12-02 [story-1-5-spesifikasjon](987-2026-12-02-08-22-43-story-1-5-spesifikasjon.md) — Story 2.1: datovelgeren trenger egenskap for å åpne på vist måned fra F2 (UX-DR24)
