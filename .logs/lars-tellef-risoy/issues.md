@@ -71,4 +71,4 @@
 - [x] 2026-12-02 [situasjonsoppdatering-og-merge-pr11](985-2026-12-02-20-18-00-situasjonsoppdatering-og-merge-pr11.md) — kontrollere at CI på main blir grønn for merge-commit bbf94b6 (PR #11) (løst 2026-12-02: begge jobbene success)
 - [ ] 2026-12-02 [situasjonsoppdatering-og-merge-pr11](985-2026-12-02-20-18-00-situasjonsoppdatering-og-merge-pr11.md) — planning/lars-testplan: merge main og løs konflikten i issues.md (ikke blind «behold begge»; følg anbefalingen i sesjonsloggen, gjelder også feat/1-5-opprette-aktivitet)
 - [ ] 2026-12-02 [situasjonsoppdatering-og-merge-pr11](985-2026-12-02-20-18-00-situasjonsoppdatering-og-merge-pr11.md) — ved ny review av PR #8–#10: ta med at sprint-status.yaml sier review mens spesifikasjonene sier in-progress
-- [ ] 2026-12-02 [situasjonsoppdatering-og-merge-pr11](985-2026-12-02-20-18-00-situasjonsoppdatering-og-merge-pr11.md) — utarbeide og kontrollere KI-logg for økten
+- [x] 2026-12-02 [situasjonsoppdatering-og-merge-pr11](985-2026-12-02-20-18-00-situasjonsoppdatering-og-merge-pr11.md) — utarbeide og kontrollere KI-logg for økten (løst 2026-12-02: godkjent av Lars og lagret)

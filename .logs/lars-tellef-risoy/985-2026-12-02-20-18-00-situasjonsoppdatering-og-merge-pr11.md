@@ -52,3 +52,14 @@ Få oversikt ved oppstart av ny arbeidsøkt, kontrollere godkjenningen av spesif
 - Beslutning om eierskap til Story 3.7a (føres allerede i `issues.md`).
 - Konfliktløsningen i `issues.md` etter anbefalingen over.
 - KI-loggen for økten er lagt fram som utkast og venter på godkjenning.
+
+#### Tillegg kl. 20:30 – KI-logg godkjent og arbeidsblokken avsluttet
+- Lars godkjente KI-loggen. Den er lagret i [docs/ki-logg/2026-12-02-godkjenningskontroll-og-merge-pr11.md](../../docs/ki-logg/2026-12-02-godkjenningskontroll-og-merge-pr11.md), og punktet i `issues.md` er lukket. Merknaden i loggen om at loggcommittene ikke er pushet, gjaldt da utkastet ble godkjent.
+- Lars ba om commit og push til `planning/lars-testplan`, inkludert bfeac4c og 9b4c632.
+- Anbefalingen for mergekonfliktene står; ingen merge er gjort. Re-review, implementering og testdokumenter er ikke startet.
+
+Åpne punkter etter tillegget (står i `issues.md` eller over):
+- Re-review av PR #8–#10 i fersk kontekst (neste arbeidsblokk).
+- Beslutning om eierskap til Story 3.7a (kontrollpunkt fre 4.12).
+- Avklare godkjenningskravet og nummeret «G5» med gruppen.
+- Konfliktløsningen i `issues.md` på `planning/lars-testplan` og `feat/1-5-opprette-aktivitet`.
