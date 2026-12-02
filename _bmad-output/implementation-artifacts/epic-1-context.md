@@ -50,4 +50,4 @@ Troppssjefen kan starte appen lokalt, se årshjulet for et valgt kalenderår med
 - 1.3 avhenger av 1.2. 1.4 avhenger av 1.3.
 - 1.5 avhenger av 1.2 og 1.3 (felles tilstand og toppfelt). 1.6 avhenger av 1.5.
 - Feltkomponentene, modalen og modulen for lagringsutfall fra 1.5 gjenbrukes i redigering, sletting og gjennomgang (Epic 2 og 3).
-- Felles filer med eierskap: felles tilstand i `App` og toppfeltet (Sebastian); `shared/dato.ts`, `shared/api.ts` og `shared/feilkoder.ts` (Elias; visningsdato og visningsformat i `valider()` lages i 1.5); modal, meldingsstripe, feltkomponenter og lagringsutfall (Lars).
+- Felles filer med eierskap: felles tilstand i `App` og toppfeltet (Lars fra 2026-12-02, følger Story 1.3); `shared/dato.ts`, `shared/api.ts` og `shared/feilkoder.ts` (Elias; visningsdato og visningsformat i `valider()` lages i 1.5); modal, meldingsstripe, feltkomponenter og lagringsutfall (Lars).
