@@ -78,6 +78,8 @@ Oppstartskontroll etter planleggingsrevisjonen 2026-11-30 og statusen fra Elias 
 
 **Prosessavvik – PR #7.** PR #7 (tellTegn-rettingen, forfatter Elias) ble merget av Lars 2026-12-01 kl. 10:50 uten registrert review i GitHub. Begge CI-kontrollene var grønne. Ved merge sto KI-loggen som «Ikke kontrollert ennå (kontrolleres i PR-reviewen)». Lars opplyser at han godkjente rettingen før merge; hva gjennomgangen omfattet, er ikke dokumentert. Elias har i PR #8 (commit ac36d2d, ikke merget) ført «Kontrollert av: Lars (muntlig, 2026-12-01; PR #7 merget av Lars)» i KI-loggen. Avviket gjelder manglende formell registrering av review i GitHub. Arbeidsregelen gjelder fortsatt. Elias' logg er ikke endret i denne økten.
 
+*Presisering 2026-12-02: Linjen ble endret i PR #8 (commit c594256, ikke merget) til «Ikke formelt kontrollert», med merknad om at Lars godkjente rettingen muntlig før merge.*
+
 **Prosessavvik – PR #1.** En eldre PR fra Lars (opprettet 2026-09-26) ble merget 2026-12-01 uten review. Den la tilbake det opprinnelige prosjektforslaget som `product-brief.md` i rotmappen. Filen er ryddet i denne økten.
 
 **Prosessavvik – PR #6:** se tillegget i `docs/ki-logg/2026-11-30-kvalitetsanalyse-og-korrigering.md`.
