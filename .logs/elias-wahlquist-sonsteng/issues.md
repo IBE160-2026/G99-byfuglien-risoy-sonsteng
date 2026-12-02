@@ -28,14 +28,21 @@
 - [ ] 2026-11-30 [story-1-2-planstore-og-lagring](995-2026-11-30-19-19-03-story-1-2-planstore-og-lagring.md) — Lars og Sebastian: ved start på Story 1.3–1.6, kryssjekk at `shared/`-datamodellen, `valider()` og `GET /api/activities` → `{ aktiviteter: [...] }` fra Story 1.2 samsvarer med deres stories
 - [ ] 2026-12-01 [story-3-1-demo-modus](993-2026-12-01-14-38-11-story-3-1-demo-modus.md) — Lars' testdokumenter og dekningsmatrise mangler; lag demo-svar og lås manifestet når de er merget
 - [x] 2026-12-01 [story-3-1-demo-modus](993-2026-12-01-14-38-11-story-3-1-demo-modus.md) — manuell kontroll av demo-merket med `npm run demo` i Chrome/Edge (OK, Elias 2026-12-01)
-- [ ] 2026-12-01 [story-3-1-demo-modus](993-2026-12-01-14-38-11-story-3-1-demo-modus.md) — presisering `AnalysisProvider` → `unknown` tas opp i review
+- [x] 2026-12-01 [story-3-1-demo-modus](993-2026-12-01-14-38-11-story-3-1-demo-modus.md) — presisering `AnalysisProvider` → `unknown` tas opp i review (godtatt i review av PR #8; `epic-3-context.md` rettet 2026-12-02)
 - [ ] 2026-12-01 [story-3-1-demo-modus](993-2026-12-01-14-38-11-story-3-1-demo-modus.md) — KI-logg for Story 3.1 kontrolleres av Sebastian eller Lars
-- [ ] 2026-12-01 [story-3-1-demo-modus](993-2026-12-01-14-38-11-story-3-1-demo-modus.md) — push, PR og `bmad-code-review` i fersk økt
+- [x] 2026-12-01 [story-3-1-demo-modus](993-2026-12-01-14-38-11-story-3-1-demo-modus.md) — push, PR og `bmad-code-review` i fersk økt (PR #8–#10 opprettet 2026-12-01; code review av Lars, endringer rettet 2026-12-02)
 - [ ] 2026-12-01 [story-3-2-aktivitetsforslag](992-2026-12-01-14-53-38-story-3-2-aktivitetsforslag.md) — synkroniser branchen mot `main` når PR #8 er merget
 - [ ] 2026-12-01 [story-3-2-aktivitetsforslag](992-2026-12-01-14-53-38-story-3-2-aktivitetsforslag.md) — feltstatus og kildeutdrag for ekte demo-svar kontrolleres når Lars' testdokumenter er i manifestet
 - [ ] 2026-12-01 [story-3-2-aktivitetsforslag](992-2026-12-01-14-53-38-story-3-2-aktivitetsforslag.md) — KI-logg for Story 3.2 kontrolleres av Sebastian eller Lars
-- [ ] 2026-12-01 [story-3-2-aktivitetsforslag](992-2026-12-01-14-53-38-story-3-2-aktivitetsforslag.md) — push, PR og `bmad-code-review` i fersk økt
+- [x] 2026-12-01 [story-3-2-aktivitetsforslag](992-2026-12-01-14-53-38-story-3-2-aktivitetsforslag.md) — push, PR og `bmad-code-review` i fersk økt (PR #8–#10 opprettet 2026-12-01; code review av Lars, endringer rettet 2026-12-02)
 - [ ] 2026-12-01 [story-3-3a-analyse-api](991-2026-12-01-15-14-11-story-3-3a-analyse-api.md) — synkroniser branchen mot `main` når PR #8 og #9 er merget
 - [ ] 2026-12-01 [story-3-3a-analyse-api](991-2026-12-01-15-14-11-story-3-3a-analyse-api.md) — ordlyd [FORELØPIG] for `DEMO_UNKNOWN_DOCUMENT`, `ANALYSIS_BUSY` og `MODEL_NOT_CONFIGURED` godkjennes av Sebastian
 - [ ] 2026-12-01 [story-3-3a-analyse-api](991-2026-12-01-15-14-11-story-3-3a-analyse-api.md) — KI-logg for Story 3.3a kontrolleres av Sebastian eller Lars
-- [ ] 2026-12-01 [story-3-3a-analyse-api](991-2026-12-01-15-14-11-story-3-3a-analyse-api.md) — push, PR og `bmad-code-review` i fersk økt
+- [x] 2026-12-01 [story-3-3a-analyse-api](991-2026-12-01-15-14-11-story-3-3a-analyse-api.md) — push, PR og `bmad-code-review` i fersk økt (PR #8–#10 opprettet 2026-12-01; code review av Lars, endringer rettet 2026-12-02)
+- [ ] 2026-12-02 [rettinger-etter-review-pr8-10](990-2026-12-02-13-13-23-rettinger-etter-review-pr8-10.md) — Lars: ny review av PR #8–#10 etter rettingene (Request changes står til han har sett på dem)
+- [ ] 2026-12-02 [rettinger-etter-review-pr8-10](990-2026-12-02-13-13-23-rettinger-etter-review-pr8-10.md) — avtale med Lars formatet for `testdata/demo/forventet-feltstatus.json` (bare testene leser den), og bytt den varige `it.todo` i `forslag-kjede.test.ts` ut med testen
+- [ ] 2026-12-02 [rettinger-etter-review-pr8-10](990-2026-12-02-13-13-23-rettinger-etter-review-pr8-10.md) — gruppen (Lars) tar stilling til forslaget om G5: CHECKPOINT 1 i `bmad-build` regnes aldri som gitt av en oppstartsprompt; godkjenning med hvem og når føres i specen
+- [ ] 2026-12-02 [rettinger-etter-review-pr8-10](990-2026-12-02-13-13-23-rettinger-etter-review-pr8-10.md) — Elias og Lars avklarer om godkjenningsforløpet for 3.1, 3.2 og 3.3a skal kalles prosessavvik i KI-loggene
+- [ ] 2026-12-02 [rettinger-etter-review-pr8-10](990-2026-12-02-13-13-23-rettinger-etter-review-pr8-10.md) — manuell kontroll av Origin-sjekken i nettleseren: `npm run dev` i Chrome, last opp et dokument (forventet: ingen 403)
+- [ ] 2026-12-02 [rettinger-etter-review-pr8-10](990-2026-12-02-13-13-23-rettinger-etter-review-pr8-10.md) — vurder å føre Origin-presiseringen inn i AD-1-teksten i `ARCHITECTURE-SPINE.md` (nå bare i `.memlog.md`)
+- [ ] 2026-12-02 [rettinger-etter-review-pr8-10](990-2026-12-02-13-13-23-rettinger-etter-review-pr8-10.md) — gjennomgå Lars' PR #11 (konsistensretting og prosessavvik)
