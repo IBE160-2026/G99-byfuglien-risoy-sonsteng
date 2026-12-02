@@ -2,7 +2,7 @@
 title: 'Story 3.1: Demo-modus med fiktive testdokumenter og demo-svar'
 type: 'feature'
 created: '2026-12-01'
-status: 'done'
+status: 'in-progress'
 route: 'dispatch'
 review_loop_iteration: 0
 baseline_commit: 'ac36d2d08ab236d7291dd18b3d817bc72e88f383'
@@ -19,7 +19,7 @@ context:
 
 **Approach:** Bygg `sammenligningsnokkel`, `RaattForslag`, portene `AnalysisProvider` og `TextExtractor`, tekstuttrekk med mammoth/unpdf, demo-adapter med SHA-256-oppslag i `testdata/demo/manifest.json`, kobling i `server/main.ts` og demo-merket i toppfeltet. Alt med test først (G4).
 
-**Beslutning (Geiten, 2026-12-01):** Lars' fiktive testdokumenter er ikke merget inn (`testdata/demo/` har bare `.gitkeep`). Da bygges adapter, hash-oppslag, demo-svarmekanisme og automatiske tester mot midlertidige kontrolltekster i testene. Manifestet leveres tomt, men manifesttesten kjører på hver oppføring, slik at det kan låses så snart dokumentene kommer. `product-brief.md` i rotmappen røres ikke.
+**Beslutning (Elias Wahlquist Sønsteng, 2026-12-01):** Lars' fiktive testdokumenter er ikke merget inn (`testdata/demo/` har bare `.gitkeep`). Da bygges adapter, hash-oppslag, demo-svarmekanisme og automatiske tester mot midlertidige kontrolltekster i testene. Manifestet leveres tomt, men manifesttesten kjører på hver oppføring, slik at det kan låses så snart dokumentene kommer. `product-brief.md` i rotmappen røres ikke.
 
 ## Boundaries & Constraints
 
@@ -67,6 +67,8 @@ context:
 - [x] `tests/server/demo-skript.test.ts` -- `package.json`-skriptet `demo` har ingen `--env-file`.
 - [x] `tests/client/DemoMerke.test.tsx` + klient -- merke ved `true`, ikke ved `false`/feil/ugyldig svar, F1 uten merke og lastetekst før svar, ingen lukkeknapp.
 - [x] `server/main.ts`, `server/http/app.ts` -- kobling.
+- [x] `tests/server/demo-manifest.test.ts` + `tests/server/manifest-kontroll.ts` (review av PR #8, 2026-12-02) -- hvert `*_FIKTIV`-dokument i `testdata/` (utenom `eval/`) står i manifestet eller i `UNNTAK` med begrunnelse; ingen demo-svar uten oppføring; kontrollene kjøres også mot et kontrolldokument i midlertidig mappe; `eval/`-vakten skiller ikke mellom store og små bokstaver.
+- [ ] Manifest og demo-svar for Lars' fiktive testdokumenter -- oppføringer og hasher, demo-svar for de 15 kanttilfellene, minst ett tomt svar (FR-19), minst én .docx og én PDF, den skannede PDF-en i `UNNTAK` og kontroll mot dekningsmatrisen (AC1, AC2, AC4/AC5 mot ekte dokumenter). Venter på testdokumentene.
 
 **Acceptance Criteria:** som i Story 3.1 i `epics.md`. Kriteriene om selve dokumentene, dekningsmatrisen og de 15 demo-kanttilfellene venter på Lars' dokumenter.
 
@@ -81,6 +83,13 @@ context:
 - `sammenligningsnokkel` bruker JavaScripts `\s`, som også dekker annet Unicode-mellomrom enn det storyen lister.
 
 ## Spec Change Log
+
+- **2026-12-02, etter code review av PR #8 (Lars Tellef Risøy), godkjent av Elias Wahlquist Sønsteng:**
+  - Status endret fra `done` til `in-progress`. Storyen er ikke ferdig før manifestet og demo-svarene er låst mot Lars' testdokumenter (AC1, AC2, AC4/AC5). Uferdige delleveranser merges ikke (`sprint-plan.md`, Arbeidsregler).
+  - Ny oppgave for dekningstestene i manifesttesten (utført) og ny åpen oppgave for manifest og demo-svar.
+  - «Geiten» (brukernavnet til Elias) erstattet med fullt navn i beslutningen i Intent.
+  - Prosessmerknad: Storyen ble startet før det story-spesifikke oppstartsminimumet i `epics.md` var oppfylt (én .docx, én tekst-PDF, den skannede PDF-en og dekningsmatrisen). Sprintplanen tillater oppstart mot avtalte grensesnitt, men Story 3.1 har et eget minimum.
+  - Sjekkpunkt: Specen ble skrevet og implementert i samme økt 2026-12-01 uten stopp ved CHECKPOINT 1 i `bmad-build`. Den ble ikke godkjent eksplisitt av et menneske før implementeringen. Se KI-loggen `docs/ki-logg/2026-12-01-story-3-1-demo-modus.md`.
 
 ## Review Triage Log
 

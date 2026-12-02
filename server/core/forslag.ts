@@ -4,9 +4,9 @@
  * → verification of each source excerpt against the same cleaned text.
  * Deterministic and pure apart from the provider call; knows only the port.
  */
-import type { Aktivitetsforslag, Feltstatus, Forslagsfelt, Kildeutdrag } from '../../shared/api';
+import type { Aktivitetsforslag, Forslagsfelt, Kildeutdrag } from '../../shared/api';
 import type { Feilkode } from '../../shared/feilkoder';
-import { type RaattFelt, type RaattForslag, RaattSvar } from '../../shared/raaskjema';
+import { type KiStatus, type RaattFelt, type RaattForslag, RaattSvar } from '../../shared/raaskjema';
 import { rensTekst, sammenligningsnokkel } from '../../shared/tekst';
 import { type AktivitetFelter, type Feltfeil, valider } from '../../shared/valider';
 import type { AnalysisProvider } from './ports';
@@ -37,7 +37,7 @@ export function strukturkontroll(svar: unknown): RaattSvar {
  * «manglende» always has an empty value. Otherwise the AI status (ok/usikker)
  * is kept.
  */
-function lagFelt(verdi: string, kiStatus: Feltstatus, feil: Feltfeil | undefined): Forslagsfelt {
+function lagFelt(verdi: string, kiStatus: KiStatus, feil: Feltfeil | undefined): Forslagsfelt {
   const status = feil?.status ?? kiStatus;
   return { verdi: status === 'manglende' ? '' : verdi, status };
 }

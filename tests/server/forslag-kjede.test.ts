@@ -15,6 +15,7 @@ import { Aktivitetsforslag } from '../../shared/api';
 import { RaattSvar } from '../../shared/raaskjema';
 import { rensTekst } from '../../shared/tekst';
 import { KONTROLLTEKST } from './kontrolldokumenter';
+import { formatFraInnhold } from './manifest-kontroll';
 
 const signal = () => new AbortController().signal;
 const tekst = rensTekst(KONTROLLTEKST.join('\r\n'));
@@ -133,21 +134,25 @@ describe('ekte demo-svar i testdata/demo/', () => {
   const demoDir = path.join(testdataDir, 'demo');
   const manifest = DemoManifest.parse(JSON.parse(readFileSync(path.join(demoDir, 'manifest.json'), 'utf8')));
 
-  function formatFraInnhold(bytes: Uint8Array, dokument: string): Dokumentformat {
-    const start = Buffer.from(bytes.subarray(0, 4)).toString('latin1');
-    if (start.startsWith('PK')) return 'docx';
-    if (start === '%PDF') return 'pdf';
-    throw new Error(`«${dokument}» er verken .docx eller PDF ut fra innholdet`);
+  function format(bytes: Uint8Array, dokument: string): Dokumentformat {
+    const f = formatFraInnhold(bytes);
+    if (f === undefined) throw new Error(`«${dokument}» er verken .docx eller PDF ut fra innholdet`);
+    return f;
   }
 
   if (manifest.dokumenter.length === 0) {
     it.todo('FR-30 mot ekte demo-svar: venter på testdokumentene (manifestet er tomt)');
   }
 
+  // Review of PR #9 (P2, D1): kept until the field statuses of the real demo
+  // answers are checked against a test-only file of expected results in
+  // testdata/demo/. It must not disappear when the manifest gets entries.
+  it.todo('feltstatus for ekte demo-svar mot forventede resultater i testdata/demo/ (format avtales med Lars)');
+
   for (const { dokument, svar } of manifest.dokumenter) {
     it(`«${dokument}»: alle kildeutdrag er verifisert, og ingen er forkastet`, async () => {
       const bytes = new Uint8Array(await readFile(path.join(testdataDir, dokument)));
-      const dokumenttekst = rensTekst(await createTextExtractor().trekkUt(bytes, formatFraInnhold(bytes, dokument)));
+      const dokumenttekst = rensTekst(await createTextExtractor().trekkUt(bytes, format(bytes, dokument)));
       const raatt = RaattSvar.parse(JSON.parse(await readFile(path.join(demoDir, svar), 'utf8')));
 
       const forslag = await lagAktivitetsforslag(dokumenttekst, createDemoAnalysisProvider({ demoDir }), signal());

@@ -110,6 +110,28 @@ describe('behandleForslag: felt og feltstatus (FR-17)', () => {
     }
   });
 
+  // Review of PR #9 (P1): with valid values the result is the same whether or
+  // not the AI value is blanked before valider(). These inputs only pass when it is.
+  it('et felt KI oppga som manglende, blankes før valider(), også når verdien er ugyldig', () => {
+    const forslag = behandle({
+      startdato: { verdi: '15. mars', status: 'manglende' },
+      sluttdato: { verdi: '15. mars', status: 'manglende' },
+      kategori: { verdi: 'X', status: 'manglende' },
+    });
+    expect(forslag.startdato).toEqual({ verdi: '', status: 'manglende' });
+    expect(forslag.sluttdato).toEqual({ verdi: '', status: 'manglende' });
+    expect(forslag.kategori).toEqual({ verdi: '', status: 'manglende' });
+  });
+
+  it('en startdato KI oppga som manglende, utløser ikke datoregelen for sluttdatoen', () => {
+    const forslag = behandle({
+      startdato: { verdi: '2026-04-20', status: 'manglende' },
+      sluttdato: { verdi: '2026-04-16', status: 'ok' },
+    });
+    expect(forslag.startdato).toEqual({ verdi: '', status: 'manglende' });
+    expect(forslag.sluttdato).toEqual({ verdi: '2026-04-16', status: 'ok' });
+  });
+
   it('status fra valider() går foran KI-status (ugyldig dato som KI kalte ok eller usikker)', () => {
     expect(behandle({ startdato: { verdi: '2026-02-30', status: 'ok' } }).startdato.status).toBe('ugyldig');
     expect(behandle({ startdato: { verdi: '2026-02-30', status: 'usikker' } }).startdato.status).toBe('ugyldig');

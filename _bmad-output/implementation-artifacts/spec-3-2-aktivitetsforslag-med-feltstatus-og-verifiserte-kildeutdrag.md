@@ -2,7 +2,7 @@
 title: 'Story 3.2: Aktivitetsforslag med feltstatus og verifiserte kildeutdrag'
 type: 'feature'
 created: '2026-12-01'
-status: 'done'
+status: 'in-progress'
 route: 'dispatch'
 review_loop_iteration: 0
 baseline_commit: '42e2dc0d69ac1461b7d2e7ce351fa09604c6ca2e'
@@ -61,8 +61,11 @@ context:
 - [x] `tests/shared/api.test.ts` + `shared/api.ts`, `shared/feilkoder.ts` -- `Aktivitetsforslag` godtar gyldig form og avviser ukjente felt/statuser; `ANALYSIS_FAILED` er gyldig kode.
 - [x] `tests/server/forslag.test.ts` + `server/core/forslag.ts` -- én test per rad i matrisen og per FR-17/FR-28-konsekvens, `valider()` foran KI-status, HTML bevart, flere/ingen utdrag, id-er og determinisme.
 - [x] `tests/server/forslag-kjede.test.ts` -- kjeden med falsk leverandør (samme tekst inn og til verifisering, strukturfeil → `ANALYSIS_FAILED`, leverandørfeil slippes gjennom), og via demo-adapteren med kontrolltekst i midlertidig mappe; for hver oppføring i ekte manifest: alle kildeutdrag *verifisert*, ingen forkastet.
+- [x] `tests/server/forslag.test.ts` (review av PR #9, 2026-12-02) -- KI-*manglende* med ugyldig eller motstridende verdi blankes før `valider()` (`15. mars`, kategori `X`, startdato som ellers ville utløst datoregelen); kontrollert med mutasjon av `kiVerdi()`.
+- [x] `server/core/forslag.ts` -- `lagFelt` tar `kiStatus: KiStatus` (ikke `Feltstatus`), som råskjemaet.
+- [ ] Feltstatus og kildeutdrag for ekte demo-svar -- maskinlesbar fil med forventede resultater i `testdata/demo/` som bare testene leser (format avtales med Lars), og test mot den. En varig `it.todo` holder kravet synlig til da. Venter på testdokumentene.
 
-**Acceptance Criteria:** som i Story 3.2 i `epics.md`. Automatisk: alle. Kriteriet om feltstatus mot dekningsmatrisen for ekte demo-svar venter på Lars' testdokumenter (manifestet er tomt); manifesttesten låser det når de kommer.
+**Acceptance Criteria:** som i Story 3.2 i `epics.md`. Automatisk: alle. Kriteriet om feltstatus mot dekningsmatrisen for ekte demo-svar venter på Lars' testdokumenter (manifestet er tomt); det låses av en egen test mot en fil med forventede resultater (se åpen oppgave), ikke av manifesttesten.
 
 ## Design Notes
 
@@ -86,6 +89,12 @@ context:
 - Usynlige tegn i testene (U+00A0, U+0301) er skrevet som escapes.
 
 ## Spec Change Log
+
+- **2026-12-02, etter code review av PR #9 (Lars Tellef Risøy), godkjent av Elias Wahlquist Sønsteng:**
+  - Status endret fra `done` til `in-progress`. Kriteriet om ekte demo-svar (FR-30 og feltstatus) er ikke oppfylt, og uferdige delleveranser merges ikke.
+  - Nye oppgaver for testen av KI-*manglende* og typen `KiStatus` (utført), og ny åpen oppgave for feltstatus mot forventede resultater.
+  - Rettet påstanden om at manifesttesten låser feltstatusen; den kontrollerer bare kildeutdrag.
+  - Sjekkpunkt: Specen ble skrevet og implementert i samme økt 2026-12-01 uten stopp ved CHECKPOINT 1 i `bmad-build`. Elias godkjente specen, presiseringene og implementasjonen skriftlig kl. 14:55, etter implementeringen. Se KI-loggen `docs/ki-logg/2026-12-01-story-3-2-aktivitetsforslag.md`.
 
 ## Review Triage Log
 
