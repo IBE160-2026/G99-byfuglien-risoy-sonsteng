@@ -30,3 +30,6 @@
 - [ ] 2026-11-30 [kvalitetsanalyse-og-korrigering](994-2026-11-30-19-50-30-kvalitetsanalyse-og-korrigering.md) — A1 innleveringsfrist og innhold, A2 kapasitet per person avklares i gruppen
 - [ ] 2026-11-30 [kvalitetsanalyse-og-korrigering](994-2026-11-30-19-50-30-kvalitetsanalyse-og-korrigering.md) — G3: beskyttelse av `main` krever administratortilgang til repoet
 - [ ] 2026-11-30 [kvalitetsanalyse-og-korrigering](994-2026-11-30-19-50-30-kvalitetsanalyse-og-korrigering.md) — G5: tag `planning-baseline-v1` etter godkjenning av leveransen og merge
+- [ ] 2026-12-02 [story-1-5-spesifikasjon](987-2026-12-02-08-22-43-story-1-5-spesifikasjon.md) — besvare to åpne spørsmål i spesifikasjonen for Story 1.5 og godkjenne den før implementering
+- [ ] 2026-12-02 [story-1-5-spesifikasjon](987-2026-12-02-08-22-43-story-1-5-spesifikasjon.md) — avklare antakelsene mot Story 1.3 med Sebastian; del B venter til 1.3 er merget
+- [ ] 2026-12-02 [story-1-5-spesifikasjon](987-2026-12-02-08-22-43-story-1-5-spesifikasjon.md) — ved merge mot `planning/lars-testplan`: behold begge sider i `issues.md`
