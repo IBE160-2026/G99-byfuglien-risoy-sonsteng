@@ -2,7 +2,7 @@
 title: 'Story 3.3a: Analyse-API med tydelige avvisninger'
 type: 'feature'
 created: '2026-12-01'
-status: 'done'
+status: 'in-progress'
 route: 'dispatch'
 review_loop_iteration: 0
 baseline_commit: 'd934035ef36df06b5b7e64bdaf50b6e4274a580a'
@@ -66,13 +66,17 @@ context:
 - [x] `tests/server/analyse.test.ts` + `server/core/analyse.ts` -- rekkefølge med spioner, grenser, magiske byte, skannet PDF, skadet .docx, rensing før grense og leverandør, sperre (blokkerende leverandør) frigjort etter suksess og hver feil.
 - [x] `tests/server/analyze-http.test.ts` + `server/http/*`, adapter, `main.ts` -- HTTP for hver rad i matrisen, filnavn-header og `Content-Type` ignoreres, planfil og datamappe uendret, `console` uten dokumentinnhold, manglende manifest → `INTERNAL_ERROR` uten innhold i logg, vanlig modus uten `fetch`.
 - [x] `tests/server/analyse-ingen-skriving.test.ts` -- spion på skrivefunksjonene i `node:fs`/`node:fs/promises` under alle utfall.
+- [x] Review av PR #10 (2026-12-02), test først eller kontrollert med mutasjon: 100 000 emoji godtas (kodepunkter), bare hvitt rom over grensen gir `NO_TEXT`, `demoMode: false` i vellykket svar i vanlig modus, kodet filnavn i loggtesten, flere skrivefunksjoner og `fs.promises` i spionen, ny analyse etter 413, planfilen uendret etter `ANALYSIS_FAILED` og `INTERNAL_ERROR`, testene bruker `formatFraInnhold` fra kjernen.
+- [x] `tests/server/origin-check.test.ts` + `server/http/origin-check.ts`, `server/http/app.ts`, `vite.config.ts` -- Origin-sjekk for `/api` (presisering av AD-1 2026-12-02): egen adresse via 127.0.0.1 og localhost godtas, kall uten Origin godtas, fremmed opphav, `null`, feil port og https gir 403 med ren tekst; Vite-proxyen skriver om Origin.
+- [ ] Demo-flyten med Lars' ekte testdokumenter (kjent dokument og dokument uten aktiviteter), sammen med FR-30 og feltstatus fra Story 3.2. Venter på testdokumentene.
+- [ ] Ordlyden [FORELØPIG] for `DEMO_UNKNOWN_DOCUMENT`, `ANALYSIS_BUSY` og `MODEL_NOT_CONFIGURED` godkjennes av Sebastian (manuelt).
 
 **Acceptance Criteria:** som i Story 3.3a i `epics.md`. Alle verifiseres automatisk. Manuelt (ikke del av denne storyen): ordlyd merket [FORELØPIG] godkjennes av Sebastian; ekte testdokumenter venter på Lars' manifest.
 
 ## Design Notes
 
 - HTTP-status (spinen avgjør ikke): 413 for størrelse og tekstgrense, 415 format, 422 uleselig/tom/ukjent demo, 409 opptatt, 502 `ANALYSIS_FAILED`, 503 `MODEL_NOT_CONFIGURED`.
-- Sperren sjekkes før kroppen leses (Geitens rekkefølge, sparer 10 MiB lesing), og settes i kjernen, som er autoriteten. Størrelsen sjekkes både av `express.raw` og i kjernen.
+- Sperren sjekkes før kroppen leses (rekkefølgen i Elias' prompt, sparer 10 MiB lesing), og settes i kjernen, som er autoriteten. Størrelsen sjekkes både av `express.raw` og i kjernen.
 - Express sin «entity.too.large» på analyseruten gjøres om til `FILE_TOO_LARGE` i ruten; den globale feilhåndtereren lager svaret.
 - «Tom tekst» = `sammenligningsnokkel(tekst) === ''`.
 - `AbortSignal` er en ny `AbortController` per kall uten frist; Epic 4 legger til frist.
@@ -92,6 +96,12 @@ context:
 - Røyktest mot `server/main.ts` på port 3123: vanlig modus gir `MODEL_NOT_CONFIGURED` for .docx og `UNSUPPORTED_FORMAT` for tekst/JSON; demo-modus gir `DEMO_UNKNOWN_DOCUMENT` for kontroll-docx (manifestet er tomt). Ingen planfil ble opprettet.
 
 ## Spec Change Log
+
+- **2026-12-02, etter code review av PR #10 (Lars Tellef Risøy), godkjent av Elias Wahlquist Sønsteng:**
+  - Status endret fra `done` til `in-progress`. Demo-kriteriene mot ekte testdokumenter er ikke oppfylt, og uferdige delleveranser merges ikke.
+  - Nye oppgaver for testhullene fra reviewen og Origin-sjekken (utført), og åpne oppgaver for demo-flyten med testdokumentene og ordlyden [FORELØPIG].
+  - Origin-sjekken er en presisering av AD-1 ført i spinens `.memlog.md` (funn D1 i reviewen). Svaret er 403 med ren tekst som vertssjekken, så ingen ny feilkode.
+  - Sjekkpunkt: Specen ble skrevet og implementert i samme økt 2026-12-01 uten stopp ved CHECKPOINT 1 i `bmad-build`. Elias godkjente specen, de sju presiseringene og implementasjonen skriftlig kl. 15:16, etter implementeringen. Se KI-loggen `docs/ki-logg/2026-12-01-story-3-3a-analyse-api.md`.
 
 ## Review Triage Log
 

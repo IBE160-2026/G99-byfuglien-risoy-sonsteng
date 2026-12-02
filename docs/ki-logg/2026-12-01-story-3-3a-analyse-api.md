@@ -25,6 +25,23 @@ Bygge `POST /api/analyze` med pipeline i fast rekkefølge, sperre for én analys
 >
 > Stopp før du pusher eller oppretter PR, og gi meg en oppsummering av spec/valg, hva som er bygget og testresultatene.
 
+Prompt 2 (2026-12-01 kl. 15:16, etter at implementeringen var ferdig):
+
+> Jeg godkjenner specen, de syv presiseringene (HTTP-statuskoder, rekkefølge med sperre først, magic bytes for format, whitespace-only som NO_TEXT, manglende manifest som INTERNAL_ERROR, og [FORELØPIG] ordlyd for Sebastian) og implementasjonen av Story 3.3a.
+>
+> Gjør følgende nå:
+> 1. Kjør `git fetch` og sjekk om PR #8 (`feat/3-1-demo-modus`) og PR #9 (`feat/3-2-aktivitetsforslag-og-kildeutdrag`) allerede er merget til `origin/main`:
+>    - **Hvis begge er merget:** merge `origin/main` inn i `feat/3-3a-analyse-api`, kjør `npm test` og `npm run typecheck`, push og opprett PR mot `main`.
+>    - **Hvis PR #9 fortsatt er åpen:** push `feat/3-3a-analyse-api` og opprett PR med `--base feat/3-2-aktivitetsforslag-og-kildeutdrag` (slik at diffen kun viser Story 3.3a).
+> 2. Ta med i PR-beskrivelsen:
+>    - Oppsummering av analyse-pipelinen i `POST /api/analyze`, testresultatene (337 grønne tester + 1 `todo`, `typecheck` og `build` OK) og de syv presiseringene fra specen.
+>    - At `DEMO_UNKNOWN_DOCUMENT`, `ANALYSIS_BUSY` og `MODEL_NOT_CONFIGURED` i `shared/feilkoder.ts` er `[FORELØPIG]` og venter på godkjenning fra Sebastian.
+>    - At KI-loggen for Story 3.3a venter på kontroll (`Kontrollert av: ...`) fra Sebastian eller Lars.
+>
+> Gi meg lenken til PR-en når den er opprettet!
+
+Promptene ble skrevet av Elias Wahlquist Sønsteng (brukernavn «Geiten» i Claude-prosjektet) og videreformidlet til Claude Code på Macen av prosjektets koordinator-Claude. Koordinatorens egne overleveringstekster er ikke gjengitt her, bortsett fra setningen om godkjenning som er sitert under.
+
 ## Hva KI leverte
 
 - Spec etter BMAD-malen (`_bmad-output/implementation-artifacts/spec-3-3a-…md`) med I/O-matrise og triagelogg.
@@ -35,7 +52,7 @@ Bygge `POST /api/analyze` med pipeline i fast rekkefølge, sperre for én analys
 
 ## Hva vi endret og hvorfor
 
-- Valg som ikke står eksplisitt i storyen, og som KI tok og dokumenterte i specen: HTTP-statusene (409, 413, 415, 422, 502, 503), at sperren sjekkes før kroppen leses (Geitens rekkefølge), at alle innholdstyper leses som rå bytes og ruten monteres før `express.json`, at «tom tekst» betyr tom sammenligningsnøkkel, og ordlyden [FORELØPIG] for `DEMO_UNKNOWN_DOCUMENT` og `ANALYSIS_BUSY`. Manglende demo-manifest gir `INTERNAL_ERROR` uten innhold i loggen.
+- Valg som ikke står eksplisitt i storyen, og som KI tok og dokumenterte i specen: HTTP-statusene (409, 413, 415, 422, 502, 503), at sperren sjekkes før kroppen leses (rekkefølgen i Elias' prompt), at alle innholdstyper leses som rå bytes og ruten monteres før `express.json`, at «tom tekst» betyr tom sammenligningsnøkkel, og ordlyden [FORELØPIG] for `DEMO_UNKNOWN_DOCUMENT` og `ANALYSIS_BUSY` (`MODEL_NOT_CONFIGURED` bruker eksempelteksten fra storyen og er også [FORELØPIG]). Manglende demo-manifest gir `INTERNAL_ERROR` uten innhold i loggen.
 - KI skrev først HTTP-testen for tekstgrensen uten å regne med linjeskiftene mammoth legger til; rettet ved å måle tillegget, så grensen 100 000/100 001 er eksakt.
 - Review med tre uavhengige reviewere ga 17 funn. Fire ble rettet: test av koblingen modus → leverandør i `main.ts`, andre parserfeil (for eksempel ukjent `Content-Encoding`) gir `UNSUPPORTED_FORMAT`, og strammere tester for skrivespionen og frigjort sperre. Ett ble utsatt til `deferred-work.md` (zip-bombe før tekstgrensen). Resten ble avvist med begrunnelse i specens triagelogg.
 
@@ -48,4 +65,18 @@ Bygge `POST /api/analyze` med pipeline i fast rekkefølge, sperre for én analys
 
 ## Kontroll og avvik
 
-`bmad-build` sitt sjekkpunkt for godkjenning av specen ble tolket som gitt gjennom promptens beskjed om å implementere (godkjent av Geiten). Specen bør leses i PR-reviewen, og `bmad-code-review` kjøres i fersk økt, helst av et annet gruppemedlem.
+`bmad-build` sitt sjekkpunkt for godkjenning av specen ble tolket som gitt gjennom promptens beskjed om å implementere. *(Rettet 2026-12-02: Her stod «(godkjent av Geiten)». Den påstanden har ingen kilde i trådhistorikken. Den kom fra koordinator-Claudes overlevering til byggeøkten, ikke fra Elias. Se «Godkjenning av spec (sjekkpunkt)» under.)* Specen bør leses i PR-reviewen, og `bmad-code-review` kjøres i fersk økt, helst av et annet gruppemedlem.
+
+## Godkjenning av spec (sjekkpunkt)
+
+Tilføyd 2026-12-02 etter code review av PR #10, ut fra trådhistorikken i Claude-prosjektet, specen og commitene. Ingen godkjenning er konstruert i ettertid.
+
+- 2026-12-01 kl. 14:57: Prompt 1 ba om `bmad-build` for Story 3.3a og om å stoppe før push og PR, med en oppsummering av «spec/valg». Den ba ikke eksplisitt om å stoppe etter specen.
+- Kl. 14:58: Koordinator-Claude skrev i overleveringen til byggeøkten: «Geiten har godkjent at du tolker «implementer» som godkjenning av specen». Ingen melding fra Elias sier dette (prosjektchatten og trådene for 3.1, 3.2 og 3.3a er gjennomgått 2026-12-02). Sannsynlig opphav er Elias' godkjenning for Story 3.2 kl. 14:55, som koordinatoren generaliserte.
+- Ca. kl. 15:02: Specen ble skrevet (route `dispatch`). Agenten stoppet ikke ved CHECKPOINT 1 og implementerte i samme økt.
+- Kl. 15:15: Oppsummering til Elias med ferdig implementasjon og de sju valgene som ikke står i storyen.
+- Kl. 15:16: Elias godkjente specen, de sju presiseringene (blant annet HTTP-statusene, som binder Story 3.3b og Epic 4) og implementasjonen skriftlig (prompt 2), etter implementeringen.
+- Elias' vurdering (2026-12-02): Arbeidet er gjennomført av ham og godkjent av Lars, og han ser det ikke som et prosessavvik.
+- Code review fra Lars Tellef Risøy (PR #10, 2026-12-01): «Request changes». Om forløpet skal regnes som prosessavvik etter gruppens regler, avklares mellom Elias og Lars.
+- Tiltak: Koordinator-Claude videreformidler ikke godkjenninger Elias ikke har skrevet selv, og byggeøktene stopper etter specen (forslag til felles regel G5).
+
