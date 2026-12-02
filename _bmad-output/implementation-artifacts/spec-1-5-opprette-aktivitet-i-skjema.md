@@ -106,6 +106,21 @@ context:
 - [ ] `shared/dato.ts`, `client/src/aktivitet/` -- erstatt midlertidig «berører år» og tilfør «i dag» fra 1.3
 - [ ] `README.md` -- status: aktiviteter kan opprettes i skjema
 
+**Execution – samordning ved integrasjon (Lars 2026-12-02), test først:**
+- [ ] `client/src/plan/`, `client/src/lagring/lagringsutfall.ts`, `shared/grenser.ts` + tester -- én `hentPlan` med resultatet `{ utfall: 'hentet'; aktiviteter } | { utfall: 'feil'; code?; message? }`, brukt både ved oppstart og etter lagring, og én fristkonstant for klientkall (30 s) i stedet for `HENTE_FRIST_MS` og `LAGRING_FRIST_MS`
+- [ ] `client/src/plan/usePlan.ts`, `client/src/aktivitet/NyAktivitetModal.tsx` + tester -- et svar fra en henting som ble startet før den viste planen ble hentet eller endret, erstatter den ikke (for eksempel en henting fra en lukket modal som svarer etter en nyere lagring); en henting startet etter siste endring brukes
+- [ ] `client/src/arshjul/Arshjul.tsx`, `client/src/App.tsx` + CSS + tester -- hjulets diameter regnes fra plassen som faktisk er igjen under toppfelt og meldingsstripe, fortsatt avgrenset til 720–900 px, og følger at stripen vises, endrer høyde og lukkes
+- [ ] `client/src/App.tsx` + tester -- «Lukk» i meldingsstripen og «Gå til ‹år›» setter fokus på «Ny aktivitet»; stripen står til «Lukk» eller til en ny lagring erstatter den; bare én modal; «Ny aktivitet» virker også mens planen hentes og når hentingen har feilet
+
+**Execution – korrigeringer fra review av del A (2026-12-02), test først:**
+- [ ] `client/src/aktivitet/NyAktivitetModal.tsx` -- den lagrede aktiviteten legges ikke inn to ganger om planen allerede har dens `id`
+- [ ] `client/src/aktivitet/NyAktivitetModal.tsx` -- har et forsøk i skjemaet endt *uavklart*, heter knappen «Lagre likevel» og Enter i et felt sender ikke, også etter en senere bekreftet feil eller et senere *ikke funnet* («et nytt forsøk krever at brukeren bekrefter det»)
+- [ ] `client/src/felles/Meldingsstripe.tsx` -- ingen stripe for `false` eller tom tekst
+- [ ] `client/src/aktivitet/felter/Datovelger.tsx`, `Datofelt.tsx` -- gjentatt Enter fra en holdt tast åpner ikke velgeren igjen og velger ingen dag; piltaster med Alt, Ctrl eller Meta slippes igjennom; piltast fra en dag som ikke er tabulatorstopp flytter fokus også når målet allerede er tabulatorstoppet
+- [ ] `client/src/felles/Modal.tsx` -- Esc fra en holdt tast (`repeat`) eller under tekstkomponering (`isComposing`) lukker ikke modalen
+- [ ] `client/src/felles/Modal.tsx`, `client/src/aktivitet/felter/Datofelt.tsx` -- museklikk på dempet bakgrunn mens datovelgeren er åpen lar aldri fokus havne utenfor modalen (AC13)
+- [ ] `shared/valider.ts`, `client/src/aktivitet/` -- foreløpig mikrotekst som mangler merket, merkes [FORELØPIG] (datoformatårsaken, meldingen om annet år, «Lagre likevel»)
+
 **Acceptance Criteria** (nummerert etter rekkefølgen i `epics.md`; [A] verifiseres i del A, [B] i del B; alle med automatisk test):
 - AC1 [A+B] Given F1, when «Ny aktivitet» velges, then modalen «Ny aktivitet» åpnes med alle seks felt, etiketter, tom dato, «Lagre»/«Avbryt» og fokus i «Tittel» [A]; knappen er primær og står etter årvelgeren [B]
 - AC2 [A] Given kategorifeltet, when det åpnes, then «Velg kategori» og de ni «Ø – Øvelser og oppdrag» … fra `shared/` vises
@@ -147,6 +162,10 @@ Til Epic 2: datovelgeren åpner alltid på inneværende måned. «Fra F2 åpner 
 
 ## Spec Change Log
 
+**2026-12-03 – del B bygges stablet på Story 1.3.** Den fryste teksten sier at del B kobles til «når 1.3 er merget». Story 1.3 er implementert og gjennomgått, men ikke merget til `main` (krever godkjenning fra et annet gruppemedlem og grønn CI). Lars ba 2026-12-02 om at arbeidet fortsetter med Story 1.3 og deretter 1.5 del B, og godkjente grensesnittene mellom dem. Derfor er `feat/1-3-arshjul` merget inn i denne branchen, og «merge `main`» i første del B-oppgave er erstattet av den mergen. 1.5 kan ikke merges til `main` før 1.3. Den fryste teksten er ikke endret; avviket skal bekreftes av Lars.
+
+**2026-12-03 – oppgaver tilføyd før del B.** Samordningen Lars ba om, funn fra tre av fire reviewlag på del A (verification-gap feilet på bruksgrense) og avklaring av det åpne punktet om «Lagre likevel». Valgene er tatt innenfor den utvidede forhåndsgodkjenningen 2026-12-02 og er ikke gjennomlest av Lars. KEEP: alle rader i matrisen og eksisterende tester for del A.
+
 **2026-12-02 – uavhengig kontroll av del A (ChatGPT, videreformidlet av Lars; konklusjon: korrigering, avgrensede feilrettinger). Godkjent av Lars.**
 
 | Funn | Kjent feiltilstand | Endring | Behold |
@@ -159,7 +178,7 @@ Til Epic 2: datovelgeren åpner alltid på inneværende måned. «Fra F2 åpner 
 
 ## Design Notes
 
-**Foreløpige antakelser mot Story 1.3 – ikke avklart med Sebastian** (Lars tar dialogen; endres de, oppdateres denne delen og del B):
+**Grensesnitt mot Story 1.3** – godkjent av Lars 2026-12-02 etter at Story 1.3 ble overført til Lars; Sebastian informeres:
 1. `App` eier planen (hentet én gang) og valgt år.
 2. 1.5-komponentene får `valgtAr`, `aktiviteter` (`null` når planen ikke er hentet), `onPlanEndret(heleListen)` og `onByttAr(ar)`; «i dag» gis inn som `ÅÅÅÅ-MM-DD`. Er `aktiviteter` `null` etter 201, hentes planen før `onPlanEndret`.
 3. 1.3 skriver «berører måned/år» og «i dag» i `shared/dato.ts`; 1.5 skriver tolking, visning og datovelgerens dagberegning. Til da har `LagretMelding` en midlertidig, testet årssjekk i egen modul.
