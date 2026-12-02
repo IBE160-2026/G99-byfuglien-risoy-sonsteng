@@ -90,8 +90,7 @@ context:
 ## Design Notes
 
 - **Avgjort av agenten innenfor Lars' utvidede forhåndsgodkjenning 2026-12-02 (ikke gjennomlest):** plasseringen av «Valgt:» (under hjulet, ikke i sektoren), fokus etter «Til årsvisning», spesifikasjonens lengde (ikke talt) og rekkefølgen: bygger på `feat/1-5-opprette-aktivitet`; kan ikke merges før 1.3 og 1.5.
-- Hjulets tilgjengelighetsmodell fra 1.3 utvides: mockens tekst om piltaster og Enter vurderes som beskrivelse av hjulet.
-
+- Hjulets tastaturmodell fra 1.3 utvides bare med Enter, mellomrom og klikk. Månedene får knapperolle nå som de har en funksjon (Lars' beslutning 6B for Story 1.3).
 - Avvik fra `epics.md`, til `bmad-correct-course`: de tekniske notatene sier `date-fns` internt og navnene `aar`/`ukerIMaaned`; her brukes heltall og kodens `ar`/`maned`. 1.5-lenken «Gå til ‹år›» avløses, i tråd med EXPERIENCE.md › Returregler.
 - Wireframens tom-måned uten rutenett og mockens «Forrige måned (februar 2026)» viker for spine og kriterier.
 - ISO-år = torsdagens år; uken telles fra 1. januar det året. Testes innenfor 0001–9999.
