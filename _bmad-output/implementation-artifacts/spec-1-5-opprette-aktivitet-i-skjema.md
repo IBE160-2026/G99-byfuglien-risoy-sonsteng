@@ -2,9 +2,10 @@
 title: 'Story 1.5: Opprette aktivitet i skjema'
 type: 'feature'
 created: '2026-12-02'
-status: 'ready-for-dev'
+status: 'in-progress'
 route: 'dispatch'
 review_loop_iteration: 0
+baseline_commit: '9dd0fc9f9e243192c80f876df5be063ab3b786f7'
 context:
   - '{project-root}/_bmad-output/implementation-artifacts/epic-1-context.md'
 ---
@@ -28,6 +29,8 @@ context:
 - Mens skrivekallet pågår, er «Avbryt» og Esc utilgjengelige, med synlig status (besluttet av Lars 2026-12-02).
 - Skrivekallet og henting etter ukjent utfall har hver en klientfrist på 30 sekunder (teknisk designbeslutning, Lars 2026-12-02). Utløpt frist er aldri en bekreftet lagringsfeil.
 - Utilgjengelige kontroller har synlig årsak som skjermleser får: `aria-disabled` (kontrollen kan fortsatt få fokus), `aria-describedby` til årsaken, og statusendringer i et vedvarende `role="status"`-område.
+- Ved bekreftet feil etter et tidligere ukjent utfall i samme skjema påstår appen aldri at ingen endringer er lagret (presisering godkjent av Lars 2026-12-02).
+- Alle felt er sperret for redigering mens skrivekallet pågår og mens planen hentes etter ukjent utfall, også når hentingen feiler. Verdiene bevares. Sperren oppheves ved bekreftet lagringsfeil og når hentingen gir *ikke funnet* eller *uavklart* (besluttet av Lars 2026-12-02).
 - Etter del A stopper `bmad-build` i steg 3: del B-oppgavene står uavkrysset, storyen blir stående `in-progress`, og steg 4–5, review-status og PR-merge venter til del B er ferdig.
 
 **Never:**
@@ -48,7 +51,9 @@ context:
 | Annet år | valgt 2026, 12.01–15.01.2027 | Meldingen sier at den ikke vises i 2026; lenke «Gå til 2027» | N/A |
 | Berører valgt år | valgt 2026, 30.12.2026–02.01.2027 | Ingen lenke | N/A |
 | Valideringsfeil fra server | `VALIDATION_FAILED` med `details.felt` | Verdier beholdt; årsak under hvert felt | Uten felttreff: melding øverst |
-| Bekreftet lagringsfeil | `STORE_WRITE_FAILED`, `STORE_CORRUPT`, `NOT_FOUND`, 413 | Verdier beholdt; øverst: «Lagringen mislyktes. Ingen endringer er lagret. Prøv igjen.», ved `STORE_CORRUPT` også serverens melding; meldingen får fokus og leses opp | Nytt «Lagre» prøver igjen |
+| Bekreftet lagringsfeil | `STORE_WRITE_FAILED`, `STORE_CORRUPT`, `NOT_FOUND`, 413; uten tidligere ukjent utfall i skjemaet | Verdier beholdt; øverst: «Lagringen mislyktes. Ingen endringer er lagret. Prøv igjen.», ved `STORE_CORRUPT` også serverens melding; meldingen får fokus og leses opp | Nytt «Lagre» prøver igjen |
+| Bekreftet feil etter ukjent utfall | et tidligere forsøk i samme skjema hadde ukjent utfall; et senere forsøk gir bekreftet feil, også `VALIDATION_FAILED` | Verdier beholdt; øverst, med fokus: «Det siste lagringsforsøket mislyktes. Et tidligere forsøk kan likevel være lagret. Kontroller planen før du prøver igjen.»; ved `STORE_CORRUPT` og ved `VALIDATION_FAILED` uten felttreff også serverens melding; feltårsaker vises under feltene | Aldri «Ingen endringer er lagret»; gjelder også senere forsøk i samme skjema |
+| Sperrede felt | skrivekallet pågår, planen hentes etter ukjent utfall, eller hentingen har feilet | Ingen felt og ingen datovelger kan endre verdier; verdiene vises uendret; feltene kan få fokus og peker på en synlig årsak | Redigerbare igjen ved bekreftet feil, *ikke funnet* og *uavklart* |
 | Ukjent utfall | nettverksbrudd, `INTERNAL_ERROR`, uventet status, uleselig svar | Verdier beholdt; usikkerhetsmelding øverst med fokus; «Lagre» utilgjengelig med synlig årsak; planen hentes én gang etter at kallet er avsluttet | Ingen automatisk gjentakelse; ingen melding om lagret eller mislyktes |
 | Skrivekall uten svar | 30 s | Klienten avbryter ventingen; behandles som ukjent utfall | Aldri «Ingen endringer er lagret» |
 | Henting uten svar | 30 s | Klienten avbryter hentingen; som «Henting feiler» | «Lagre» forblir utilgjengelig |
@@ -82,15 +87,19 @@ context:
 ## Tasks & Acceptance
 
 **Execution – del A (nå):**
-- [ ] `shared/dato.ts`, `tests/shared/dato.test.ts` -- `tolkVisningsdato`, formatering av dato og periode, ukedag (mandag først) og dagforskyvning
-- [ ] `shared/valider.ts`, `tests/shared/valider.test.ts` -- valget `datoformat: 'visning'`; serverens standard uendret; rett kommentaren til «Mangler – »
-- [ ] `shared/grenser.ts` -- klientfrist for lagring og etterfølgende henting, 30 000 ms
-- [ ] `client/src/lagring/lagringsutfall.ts`, `tests/client/lagringsutfall.test.ts` -- klassifisering av svar, frister, henting og sammenligning; gjenbrukbar i 2.5, 2.6 og 3.7b
-- [ ] `client/src/felles/Modal.tsx` + CSS, `tests/client/Modal.test.tsx` -- fokusfelle, Esc (kan sperres), fokusretur, sperret bakgrunn, `role="dialog"`, `aria-modal`, `aria-labelledby`
-- [ ] `client/src/felles/Meldingsstripe.tsx` + CSS -- `aria-live="polite"`, «Lukk», flytter ikke fokus
-- [ ] `client/src/aktivitet/felter/` + `tests/client/aktivitetsfelter.test.tsx` -- tekstfelt, kategori (`<select>` med «Velg kategori»), merknader, feltmelding, datofelt med datovelger
-- [ ] `client/src/aktivitet/NyAktivitetModal.tsx`, `tests/client/NyAktivitetModal.test.tsx` -- skjema, lagring og alle rader i matrisen, med styrte klokker for fristene
-- [ ] `client/src/aktivitet/LagretMelding.tsx`, `tests/client/LagretMelding.test.tsx` -- meldingstekst, «Gå til ‹år›», tittel som ren tekst
+- [x] `shared/dato.ts`, `tests/shared/dato.test.ts` -- `tolkVisningsdato`, formatering av dato og periode, ukedag (mandag først) og dagforskyvning
+- [x] `shared/valider.ts`, `tests/shared/valider.test.ts` -- valget `datoformat: 'visning'`; serverens standard uendret; rett kommentaren til «Mangler – »
+- [x] `shared/grenser.ts` -- klientfrist for lagring og etterfølgende henting, 30 000 ms
+- [x] `client/src/lagring/lagringsutfall.ts`, `tests/client/lagringsutfall.test.ts` -- klassifisering av svar, frister, henting og sammenligning; gjenbrukbar i 2.5, 2.6 og 3.7b
+- [x] `client/src/felles/Modal.tsx` + CSS, `tests/client/Modal.test.tsx` -- fokusfelle, Esc (kan sperres), fokusretur, sperret bakgrunn, `role="dialog"`, `aria-modal`, `aria-labelledby`
+- [x] `client/src/felles/Meldingsstripe.tsx` + CSS -- `aria-live="polite"`, «Lukk», flytter ikke fokus
+- [x] `client/src/aktivitet/felter/` + `tests/client/aktivitetsfelter.test.tsx` -- tekstfelt, kategori (`<select>` med «Velg kategori»), merknader, feltmelding, datofelt med datovelger
+- [x] `client/src/aktivitet/NyAktivitetModal.tsx`, `tests/client/NyAktivitetModal.test.tsx` -- skjema, lagring og alle rader i matrisen, med styrte klokker for fristene
+- [x] `client/src/aktivitet/LagretMelding.tsx`, `tests/client/LagretMelding.test.tsx` -- meldingstekst, «Gå til ‹år›», tittel som ren tekst
+
+**Execution – korrigeringer etter uavhengig kontroll av del A (2026-12-02):**
+- [x] `client/src/aktivitet/NyAktivitetModal.tsx`, `tests/client/NyAktivitetModal.test.tsx` -- radene «Bekreftet feil etter ukjent utfall» og «Sperrede felt», test først
+- [x] `client/src/aktivitet/felter/` + CSS, `tests/client/aktivitetsfelter.test.tsx` -- sperret tilstand for tekstfelt, kategori, merknader, datofelt og datovelger, test først
 
 **Execution – del B (etter at 1.3 er merget):**
 - [ ] `client/src/App.tsx`, `App.css`, `tests/client/App.test.tsx` -- merge `main`; «Ny aktivitet» etter årvelgeren, modal og stripe koblet til tilstanden fra 1.3; fokusretur og årbytte
@@ -108,11 +117,43 @@ context:
 - AC12 [A] Given pågående lagring, when «Lagre» trykkes og Enter sendes gjentatte ganger, then det finnes ett `POST`
 - AC13 [A] Given åpen modal, when brukeren tabulerer eller klikker utenfor, then fokus holdes inne og bakgrunnen nås ikke; «Avbryt»/Esc følger de tre matriseradene; bare én modal
 - AC14 [A] Given skripttekst i tittel, ansvarsområde og merknader, then raden «Ren tekst» gjelder
-- Tilgjengelighet [A] Given en utilgjengelig kontroll («Avbryt» og «Lagre» under lagring, «Lagre» ved ukjent utfall, «Hent planen på nytt» under henting), then `aria-describedby` peker på en synlig årsak
+- Tilgjengelighet [A] Given en utilgjengelig kontroll («Avbryt» og «Lagre» under lagring, «Lagre» ved ukjent utfall, «Hent planen på nytt» under henting, sperrede felt og datovelgerknapper), then `aria-describedby` peker på en synlig årsak
+- Korrigering 1 [A] Given et tidligere forsøk med ukjent utfall, when et senere forsøk gir bekreftet feil, then raden «Bekreftet feil etter ukjent utfall» gjelder; en ordinær bekreftet feil har uendret melding
+- Korrigering 2 [A] Given pågående lagring eller henting etter ukjent utfall, when brukeren prøver å endre et felt med tastatur, mus eller datovelger, then raden «Sperrede felt» gjelder
 
 ## Implementation Notes
 
+**Del A, 2026-12-02:** implementert av underagent og kontrollert i steg 3. `npm test` 399 grønne, `npm run typecheck` og `npm run build` uten feil. Del B er ikke påbegynt; steg 4–5 venter. `App` importerer ennå ikke komponentene, så `npm run build` pakker dem ikke.
+
+Valg der spesifikasjonen ikke sier noe:
+- `VALIDATION_FAILED` fra serveren uten felttreff viser bare serverens melding øverst.
+- *Lagret* avgjøres av nøyaktig én ny `id` med innsendte felt, også om planen ellers er endret.
+- Ved *uavklart* gjør Enter i et felt ingenting; bare «Lagre likevel» prøver igjen.
+- Er planen `null` etter 201, lukkes modalen straks og planen hentes etterpå; feiler hentingen, kalles `onPlanEndret` ikke.
+- Datovelgeren lukkes ved klikk utenfor og når fokus forlater feltet. Etikettene i den er nye [FORELØPIG].
+
+Til del B: hold `LagretMelding` montert (`aktivitet={null}`) så `aria-live` annonserer; koble fokus til «Ny aktivitet» etter «Gå til ‹år›»; hvor fokus går etter «Lukk» er ikke bestemt.
+
+Til Epic 2: datovelgeren åpner alltid på inneværende måned. «Fra F2 åpner datovelgeren på vist måned» (UX-DR24) krever en egen egenskap.
+
+**Korrigeringer, 2026-12-02:** implementert av underagent og kontrollert i steg 3. `npm test` 425 grønne, `npm run typecheck` og `npm run build` uten feil. De nye testene ble også kjørt mot koden før korrigeringen; 19 feilet.
+
+- Den nye feilmeldingen gjelder så lenge skjemaet er åpent, og blir stående når validering stopper et «Lagre».
+- 413 gir ingen servermelding.
+- **Åpent punkt til del B** (Lars 2026-12-02): etter *uavklart* og deretter bekreftet feil heter knappen igjen «Lagre», og Enter prøver på nytt uten «Lagre likevel». Risikoen for duplikat er fortsatt til stede.
+- Serverens melding ved `VALIDATION_FAILED` uten felttreff kan si at planen er uendret. Klienten sender en kropp kontrollert med `AktivitetInput` og forventes ikke å utløse dette.
+- `epics.md` er ikke endret. Presiseringen, også for gjenbruken i 2.5, 2.6 og 3.7b, vurderes samlet ved neste relevante `bmad-correct-course` (Lars 2026-12-02).
+- ChatGPT kontrollerte korrigeringene 2026-12-02: godkjent med merknad (de to punktene over).
+
 ## Spec Change Log
+
+**2026-12-02 – uavhengig kontroll av del A (ChatGPT, videreformidlet av Lars; konklusjon: korrigering, avgrensede feilrettinger). Godkjent av Lars.**
+
+| Funn | Kjent feiltilstand | Endring | Behold |
+|---|---|---|---|
+| Misvisende lagringsmelding | «Ingen endringer er lagret» etter et nytt forsøk, mens det tidligere kallet kan være lagret | Egen melding ved bekreftet feil etter ukjent utfall. Presisering av kriteriet for bekreftet lagringsfeil i `epics.md`, som ellers gjelder ordrett | Ordinær bekreftet feil har uendret melding |
+| Redigering under lagring | Endringer gjort under lagring eller henting forsvant uten varsel ved utfallet *lagret* | Feltene sperres under lagring og henting, også når hentingen feiler | Verdiene bevares; redigering etter bekreftet feil, *ikke funnet* og *uavklart* |
+| Tastaturtilgang til lagringsfeilmeldingen | Ingen: kriteriet er oppfylt | Ingen kodeendring; begrunnelse i «Design Notes» og manuell kontroll i del B | Fokus flyttes til meldingen; intet nytt tabulatorstopp |
 
 ## Review Triage Log
 
@@ -136,6 +177,8 @@ context:
 - Demping bak modalen lages med `color-mix` av `--color-text`; ingen ny fargekode.
 - Datovelgeren får forrige/neste måned som knapper og uke fra mandag. Dagen i dag får fokus ved åpning, uten å være valgt.
 - Feltmeldinger fra «Lagre» står til neste «Lagre»; revalidering ved forlatt felt kommer i 1.6.
+- Sperrede tekstfelt bruker `readonly`; kategori og datovelgerknapp bruker `aria-disabled` og tar ikke imot valg. `disabled` brukes ikke, så fokus og verdier beholdes. En åpen datovelger lukkes når sperren inntrer. Sperren vises også i gråtoner, sammen med den synlige årsaken.
+- Lagringsfeilmeldingen får fokus når den vises, men er ikke et tabulatorstopp. Kriteriet krever at den kan nås med tastatur og skjermleser: fokusflyttingen setter tastaturbrukeren på meldingen, `role="status"` leser den opp, og skjermleserens lesekommandoer når den senere. Et fast tabulatorstopp på tekst uten handling gir et ekstra stopp uten nytte. Kontrolleres manuelt i del B.
 - Hver plan modalen henter etter ukjent utfall, gis videre med `onPlanEndret`, også når utfallet er uavklart.
 
 [FORELØPIG] mikrotekst (Sebastian godkjenner):
@@ -148,8 +191,11 @@ context:
 - «Fikk ikke hentet planen. Kontroller at appen kjører, og velg «Hent planen på nytt».»
 - «Aktiviteten «‹tittel›» er lagret (‹periode›). Den vises ikke i ‹valgt år›.»
 - Årsak for ugyldig visningsdato: «datoen må være en ekte dato skrevet som dd.mm.åååå»
+- «Det siste lagringsforsøket mislyktes. Et tidligere forsøk kan likevel være lagret. Kontroller planen før du prøver igjen.» (ordlyd gitt av Lars 2026-12-02)
+- «Feltene kan ikke endres før lagringen er avklart.»
+- Datovelgeren: «Åpne datovelger for ‹felt›», «Datovelger for ‹felt›», «Forrige måned», «Neste måned»
 
-**Uavhengig kontroll:** ChatGPT kontrollerte utkastet mot de 14 kriteriene 2026-12-02 (konklusjon: korrigering, avgrensede presiseringer). Håndteringen står i `.logs/lars-tellef-risoy/987-2026-12-02-08-22-43-story-1-5-spesifikasjon.md`.
+**Uavhengig kontroll:** ChatGPT kontrollerte utkastet mot de 14 kriteriene 2026-12-02 (konklusjon: korrigering, avgrensede presiseringer). Håndteringen står i `.logs/lars-tellef-risoy/987-2026-12-02-08-22-43-story-1-5-spesifikasjon.md`. Etter implementeringen av del A kontrollerte ChatGPT checkpointet samme dag (konklusjon: korrigering før commit); se «Spec Change Log».
 
 ## Verification
 
@@ -162,3 +208,6 @@ context:
 - Edge og Chrome: synlig fokusring i modal og datovelger; hele flyten med bare tastatur; tabulatorrekkefølge årvelger → «Ny aktivitet»
 - Bakgrunnen kan ikke nås med mus eller tastatur
 - Stikkprøve med Windows Narrator: meldingsstripe, lagringsfeil, «Lagrer …» og årsaken ved utilgjengelige knapper leses opp
+- Edge og Chrome, lagringsfeil med bare tastatur: meldingen får fokus, har synlig fokus og rulles inn i synsfeltet; Tab går videre til «Tittel», og meldingen er fortsatt synlig
+- Windows Narrator: lagringsfeilmeldingen kan leses på nytt med lesekommandoene etter at fokus er flyttet, uten forstyrrende dobbel opplesing
+- Sperrede felt: synlig sperret i gråtoner, verdiene kan ikke endres med tastatur eller mus (også kategorilisten og datovelgeren), og årsaken leses opp
