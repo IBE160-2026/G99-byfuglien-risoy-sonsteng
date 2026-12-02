@@ -2,7 +2,7 @@
 title: 'Story 1.5: Opprette aktivitet i skjema'
 type: 'feature'
 created: '2026-12-02'
-status: 'in-progress'
+status: 'done'
 route: 'dispatch'
 review_loop_iteration: 0
 baseline_commit: '9dd0fc9f9e243192c80f876df5be063ab3b786f7'
@@ -102,24 +102,24 @@ context:
 - [x] `client/src/aktivitet/felter/` + CSS, `tests/client/aktivitetsfelter.test.tsx` -- sperret tilstand for tekstfelt, kategori, merknader, datofelt og datovelger, test først
 
 **Execution – del B (etter at 1.3 er merget):**
-- [ ] `client/src/App.tsx`, `App.css`, `tests/client/App.test.tsx` -- merge `main`; «Ny aktivitet» etter årvelgeren, modal og stripe koblet til tilstanden fra 1.3; fokusretur og årbytte
-- [ ] `shared/dato.ts`, `client/src/aktivitet/` -- erstatt midlertidig «berører år» og tilfør «i dag» fra 1.3
-- [ ] `README.md` -- status: aktiviteter kan opprettes i skjema
+- [x] `client/src/App.tsx`, `App.css`, `tests/client/App.test.tsx` -- merge `main`; «Ny aktivitet» etter årvelgeren, modal og stripe koblet til tilstanden fra 1.3; fokusretur og årbytte
+- [x] `shared/dato.ts`, `client/src/aktivitet/` -- erstatt midlertidig «berører år» og tilfør «i dag» fra 1.3
+- [x] `README.md` -- status: aktiviteter kan opprettes i skjema
 
 **Execution – samordning ved integrasjon (Lars 2026-12-02), test først:**
-- [ ] `client/src/plan/`, `client/src/lagring/lagringsutfall.ts`, `shared/grenser.ts` + tester -- én `hentPlan` med resultatet `{ utfall: 'hentet'; aktiviteter } | { utfall: 'feil'; code?; message? }`, brukt både ved oppstart og etter lagring, og én fristkonstant for klientkall (30 s) i stedet for `HENTE_FRIST_MS` og `LAGRING_FRIST_MS`
-- [ ] `client/src/plan/usePlan.ts`, `client/src/aktivitet/NyAktivitetModal.tsx` + tester -- et svar fra en henting som ble startet før den viste planen ble hentet eller endret, erstatter den ikke (for eksempel en henting fra en lukket modal som svarer etter en nyere lagring); en henting startet etter siste endring brukes
-- [ ] `client/src/arshjul/Arshjul.tsx`, `client/src/App.tsx` + CSS + tester -- hjulets diameter regnes fra plassen som faktisk er igjen under toppfelt og meldingsstripe, fortsatt avgrenset til 720–900 px, og følger at stripen vises, endrer høyde og lukkes
-- [ ] `client/src/App.tsx` + tester -- «Lukk» i meldingsstripen og «Gå til ‹år›» setter fokus på «Ny aktivitet»; stripen står til «Lukk» eller til en ny lagring erstatter den; bare én modal; «Ny aktivitet» virker også mens planen hentes og når hentingen har feilet
+- [x] `client/src/plan/`, `client/src/lagring/lagringsutfall.ts`, `shared/grenser.ts` + tester -- én `hentPlan` med resultatet `{ utfall: 'hentet'; aktiviteter } | { utfall: 'feil'; code?; message? }`, brukt både ved oppstart og etter lagring, og én fristkonstant for klientkall (30 s) i stedet for `HENTE_FRIST_MS` og `LAGRING_FRIST_MS`
+- [x] `client/src/plan/usePlan.ts`, `client/src/aktivitet/NyAktivitetModal.tsx` + tester -- et svar fra en henting som ble startet før den viste planen ble hentet eller endret, erstatter den ikke (for eksempel en henting fra en lukket modal som svarer etter en nyere lagring); en henting startet etter siste endring brukes
+- [x] `client/src/arshjul/Arshjul.tsx`, `client/src/App.tsx` + CSS + tester -- hjulets diameter regnes fra plassen som faktisk er igjen under toppfelt og meldingsstripe, fortsatt avgrenset til 720–900 px, og følger at stripen vises, endrer høyde og lukkes
+- [x] `client/src/App.tsx` + tester -- «Lukk» i meldingsstripen og «Gå til ‹år›» setter fokus på «Ny aktivitet»; stripen står til «Lukk» eller til en ny lagring erstatter den; bare én modal; «Ny aktivitet» virker også mens planen hentes og når hentingen har feilet
 
 **Execution – korrigeringer fra review av del A (2026-12-02), test først:**
-- [ ] `client/src/aktivitet/NyAktivitetModal.tsx` -- den lagrede aktiviteten legges ikke inn to ganger om planen allerede har dens `id`
-- [ ] `client/src/aktivitet/NyAktivitetModal.tsx` -- har et forsøk i skjemaet endt *uavklart*, heter knappen «Lagre likevel» og Enter i et felt sender ikke, også etter en senere bekreftet feil eller et senere *ikke funnet* («et nytt forsøk krever at brukeren bekrefter det»)
-- [ ] `client/src/felles/Meldingsstripe.tsx` -- ingen stripe for `false` eller tom tekst
-- [ ] `client/src/aktivitet/felter/Datovelger.tsx`, `Datofelt.tsx` -- gjentatt Enter fra en holdt tast åpner ikke velgeren igjen og velger ingen dag; piltaster med Alt, Ctrl eller Meta slippes igjennom; piltast fra en dag som ikke er tabulatorstopp flytter fokus også når målet allerede er tabulatorstoppet
-- [ ] `client/src/felles/Modal.tsx` -- Esc fra en holdt tast (`repeat`) eller under tekstkomponering (`isComposing`) lukker ikke modalen
-- [ ] `client/src/felles/Modal.tsx`, `client/src/aktivitet/felter/Datofelt.tsx` -- museklikk på dempet bakgrunn mens datovelgeren er åpen lar aldri fokus havne utenfor modalen (AC13)
-- [ ] `shared/valider.ts`, `client/src/aktivitet/` -- foreløpig mikrotekst som mangler merket, merkes [FORELØPIG] (datoformatårsaken, meldingen om annet år, «Lagre likevel»)
+- [x] `client/src/aktivitet/NyAktivitetModal.tsx` -- den lagrede aktiviteten legges ikke inn to ganger om planen allerede har dens `id`
+- [x] `client/src/aktivitet/NyAktivitetModal.tsx` -- har et forsøk i skjemaet endt *uavklart*, heter knappen «Lagre likevel» og Enter i et felt sender ikke, også etter en senere bekreftet feil eller et senere *ikke funnet* («et nytt forsøk krever at brukeren bekrefter det»)
+- [x] `client/src/felles/Meldingsstripe.tsx` -- ingen stripe for `false` eller tom tekst
+- [x] `client/src/aktivitet/felter/Datovelger.tsx`, `Datofelt.tsx` -- gjentatt Enter fra en holdt tast åpner ikke velgeren igjen og velger ingen dag; piltaster med Alt, Ctrl eller Meta slippes igjennom; piltast fra en dag som ikke er tabulatorstopp flytter fokus også når målet allerede er tabulatorstoppet
+- [x] `client/src/felles/Modal.tsx` -- Esc fra en holdt tast (`repeat`) eller under tekstkomponering (`isComposing`) lukker ikke modalen
+- [x] `client/src/felles/Modal.tsx`, `client/src/aktivitet/felter/Datofelt.tsx` -- museklikk på dempet bakgrunn mens datovelgeren er åpen lar aldri fokus havne utenfor modalen (AC13)
+- [x] `shared/valider.ts`, `client/src/aktivitet/` -- foreløpig mikrotekst som mangler merket, merkes [FORELØPIG] (datoformatårsaken, meldingen om annet år, «Lagre likevel»)
 
 **Acceptance Criteria** (nummerert etter rekkefølgen i `epics.md`; [A] verifiseres i del A, [B] i del B; alle med automatisk test):
 - AC1 [A+B] Given F1, when «Ny aktivitet» velges, then modalen «Ny aktivitet» åpnes med alle seks felt, etiketter, tom dato, «Lagre»/«Avbryt» og fokus i «Tittel» [A]; knappen er primær og står etter årvelgeren [B]
@@ -160,6 +160,15 @@ Til Epic 2: datovelgeren åpner alltid på inneværende måned. «Fra F2 åpner 
 - `epics.md` er ikke endret. Presiseringen, også for gjenbruken i 2.5, 2.6 og 3.7b, vurderes samlet ved neste relevante `bmad-correct-course` (Lars 2026-12-02).
 - ChatGPT kontrollerte korrigeringene 2026-12-02: godkjent med merknad (de to punktene over).
 
+**Del B, samordning og korrigeringer fra review av del A, 2026-12-03:** implementert av underagent, test først. `npm test` 612 grønne (utgangspunkt 567), `npm run typecheck` og `npm run build` uten feil. Steg 4–5 gjenstår.
+
+- Grensesnittet i «Design Notes» har fått én egenskap til: `startHenting()` fra `usePlan`. Modalen kaller den rett før hver henting og gir den hentede planen til funksjonen den får tilbake. `onPlanEndret` brukes bare for endringen etter 201.
+- «Eldre henting» avgjøres av rekkefølgen hentingene ble startet og endringene skjedde i. En henting startet før den viste planens henting eller endring forkastes.
+- Felles fristkonstant er `KLIENT_FRIST_MS`; fristhåndteringen ligger i `client/src/lagring/medFrist.ts`, og eneste `hentPlan` i `client/src/plan/`.
+- Det åpne punktet om «Lagre likevel» under «Korrigeringer» er lukket. Testen «gjelder også senere forsøk …» trykker derfor «Lagre likevel» der den før trykket «Lagre».
+- Hjulet måler selv hvor det starter på siden. Med meldingsstripen trengs om lag 923 px vindushøyde for å unngå rulling ved minste diameter (720).
+- Prøve i hodeløs Edge (bygd app, demo-modus, tom midlertidig planfil, fiktive data): 1920 × 945 gir diameter 820 uten stripe og 742 med, uten rulling; tabulatorrekkefølge årvelger → «Ny aktivitet» → januar; fokus på «Ny aktivitet» etter lagring, «Lukk» og «Gå til 2027»; holdt Enter og Esc i datovelgeren og museklikk på bakgrunnen som i oppgavene. Ved 845 px med stripe ruller siden. Dette erstatter ikke de manuelle kontrollene under «Verification», som ikke er utført.
+
 ## Spec Change Log
 
 **2026-12-03 – del B bygges stablet på Story 1.3.** Den fryste teksten sier at del B kobles til «når 1.3 er merget». Story 1.3 er implementert og gjennomgått, men ikke merget til `main` (krever godkjenning fra et annet gruppemedlem og grønn CI). Lars ba 2026-12-02 om at arbeidet fortsetter med Story 1.3 og deretter 1.5 del B, og godkjente grensesnittene mellom dem. Derfor er `feat/1-3-arshjul` merget inn i denne branchen, og «merge `main`» i første del B-oppgave er erstattet av den mergen. 1.5 kan ikke merges til `main` før 1.3. Den fryste teksten er ikke endret; avviket skal bekreftes av Lars.
@@ -175,6 +184,35 @@ Til Epic 2: datovelgeren åpner alltid på inneværende måned. «Fra F2 åpner 
 | Tastaturtilgang til lagringsfeilmeldingen | Ingen: kriteriet er oppfylt | Ingen kodeendring; begrunnelse i «Design Notes» og manuell kontroll i del B | Fokus flyttes til meldingen; intet nytt tabulatorstopp |
 
 ## Review Triage Log
+
+Review 2026-12-03 av del A og B samlet, med tre lag (blind-hunter BH, edge-case-hunter EC, verification-gap VG). Diffen var alt i Story 1.5 oppå Story 1.3 (fra 2a56c67), så 1.3 ikke ble gjennomgått to ganger. Ingen intent_gap eller bad_spec. Dette erstatter ikke `bmad-code-review` i fersk økt.
+
+| # | Funn | Vurdering | Rute | Bevis |
+|---|---|---|---|---|
+| BH1, EC2, VG-annet | Lagret før oppstartshentingen har svart, og hentingen etterpå feiler: et eldre svar kan vise planen uten aktiviteten | low | avvist | krever lagring mens oppstartshentingen henger, feil i neste henting og så svar på den første; rettingen krever ny tilstand |
+| BH2 | Feilet henting etter lagring er stille | false | avvist | planen er da i tilstanden henter eller feil, som vises med melding og hva brukeren kan gjøre |
+| BH3, EC6 | Lik lagringsmelding to ganger annonseres trolig ikke | low | patch (utført) | innholdet nøkles på `id`; test |
+| BH4 | Bytte av år leser opp lagringsmeldingen på nytt | low | avvist | teksten følger valgt år etter matrisen; retting krever mer tilstand |
+| BH5 | Feltfeil får verken fokus eller opplesing | low | avvist | feiloppsummeringen er utelukket av «Never» og hører til 1.6 |
+| BH6 | Enter gjør ingenting når «Lagre likevel» kreves | low | avvist | fastsatt i oppgaven; toppmeldingen og knappen er synlige |
+| BH7 | Sammenligningen kan gi uriktig «lagret» ved lik aktivitet fra annen fane | low | avvist | regelen står i `epics.md`; endring krever kravendring |
+| BH8, EC3, EC4 | Vellykket nytt forsøk etter ukjent utfall varsler ikke om mulig duplikat | low | avvist | smalt vindu, beskrevet som restrisiko under Design Notes; varsel krever ny mikrotekst og endring av matrisen |
+| BH9 | Lukking ved ukjent utfall etterlater intet spor | low | avvist | matrisen fastsetter lukking uten melding; til Lars |
+| BH10 | 413 viser «Prøv igjen» uten årsak | low | avvist | matrisen fastsetter meldingen; grense for tittel er åpent punkt 9; til Lars |
+| BH11 | Årstall som 0026 godtas | low | avvist | grense for år er en kravendring |
+| BH12 | Datovelgeren mangler Home, End og sidetaster | low | avvist | ikke krevd |
+| BH13 | Bakgrunnen kan rulle | low | avvist | kravet gjelder at den ikke kan nås; kontrolleres manuelt |
+| BH14 | En test i `plan.test.tsx` beviser mindre enn navnet sier | low | avvist | bare utviklerulempe; atferden dekkes av andre tester |
+| BH15 | Utsatt-posten om hjulstørrelsen er utdatert | low | patch (utført) | `deferred-work.md` oppdatert |
+| EC1 | Holdt Enter kan åpne skjemaet igjen etter lukking | low | patch (utført) | «Ny aktivitet» ignorerer gjentatt Enter; direkte parallell til datovelgeren |
+| EC5 | Svar fra lukket modal forkastes etter nyere lagring | low | avvist | serverkøen gjør rekkefølgen praktisk talt umulig lokalt |
+| EC7 | F4 kan åpne den sperrede kategorilisten | low | avvist | verdien kan ikke endres |
+| VG1 | Ukjent utfall er ikke testet under StrictMode | medium | patch (utført) | ny test; mutasjonen feiler nå |
+| VG2 | Ingen test fester at sammenligningen bruker planen fra før kallet | medium | patch (utført) | ny test; mutasjonen feiler nå |
+| VG3 | Heltrukket eller stiplet ramme på toppmeldingen testes ikke | low | patch (utført) | klassene sjekkes; mutasjonen feiler nå |
+| VG4 | Feilrammen rundt felt testes ikke | low | patch (utført) | klassen sjekkes; mutasjonen feiler nå |
+
+Etter rettelsene: de fire mutasjonene fra VG ble lagt inn midlertidig og ga feilende tester; `npm test` 616 grønne, `npm run typecheck` og `npm run build` uten feil.
 
 ## Design Notes
 

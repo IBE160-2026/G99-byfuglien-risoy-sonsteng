@@ -1,7 +1,7 @@
 /**
- * The form «Ny aktivitet» (Story 1.5, part A), with the rows of the I/O matrix.
- * The harness stands in for App until Story 1.3: it owns the plan and the
- * chosen year, opens the modal and shows the message.
+ * The form «Ny aktivitet» (Story 1.5), with the rows of the I/O matrix. The
+ * harness stands in for App: it owns the plan and the chosen year, opens the
+ * modal and shows the message. App.test.tsx covers the real connection.
  */
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { StrictMode, useState } from 'react';
@@ -9,7 +9,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { LagretMelding } from '../../client/src/aktivitet/LagretMelding';
 import { NyAktivitetModal } from '../../client/src/aktivitet/NyAktivitetModal';
 import type { Aktivitet, AktivitetInput } from '../../shared/api';
-import { LAGRING_FRIST_MS } from '../../shared/grenser';
+import { KLIENT_FRIST_MS } from '../../shared/grenser';
 import { aktivitet, innsendt, jsonSvar, kallMed, stubFetch, tekstSvar, utenSvar, utsatt, type FetchMock } from './fakeApi';
 
 const TEKST = {
@@ -42,7 +42,7 @@ afterEach(() => {
 });
 
 function spioner() {
-  return { onPlanEndret: vi.fn(), onLagret: vi.fn(), onLukk: vi.fn(), onByttAr: vi.fn() };
+  return { onPlanEndret: vi.fn(), onLagret: vi.fn(), onLukk: vi.fn(), onByttAr: vi.fn(), startHenting: vi.fn() };
 }
 
 interface ProveProps {
@@ -55,6 +55,10 @@ function Prove({ plan, spion }: ProveProps) {
   const [apen, setApen] = useState(false);
   const [lagret, setLagret] = useState<Aktivitet | null>(null);
   const [ar, setAr] = useState(2026);
+  const oppdater = (liste: Aktivitet[]) => {
+    setAktiviteter(liste);
+    spion.onPlanEndret(liste);
+  };
   return (
     <>
       <button type="button" onClick={() => setApen(true)}>
@@ -73,9 +77,10 @@ function Prove({ plan, spion }: ProveProps) {
         <NyAktivitetModal
           idag="2026-12-02"
           aktiviteter={aktiviteter}
-          onPlanEndret={(liste) => {
-            setAktiviteter(liste);
-            spion.onPlanEndret(liste);
+          onPlanEndret={oppdater}
+          startHenting={() => {
+            spion.startHenting(fetchMock.mock.calls.length);
+            return oppdater;
           }}
           onLagret={(ny) => {
             setApen(false);
@@ -163,6 +168,12 @@ function toppmelding() {
 }
 
 const iToppmeldingen = () => document.activeElement?.classList.contains('ny-aktivitet__melding') === true;
+
+/** The frame of the top message: solid for a confirmed failure, dashed when the outcome is uncertain. */
+const ramme = () =>
+  [...dialog().querySelector('.ny-aktivitet__melding')!.classList].filter((navn) => navn.startsWith('ny-aktivitet__melding--'));
+const FEILRAMME = ['ny-aktivitet__melding--feil'];
+const USIKKER_RAMME = ['ny-aktivitet__melding--usikker'];
 
 /** The reason an unavailable control points to, which must be visible text in a status region. */
 function arsakFor(knapp: HTMLElement) {
@@ -339,6 +350,35 @@ describe('vellykket lagring', () => {
     await act(async () => henting.svar(jsonSvar(200, { aktiviteter: [gammel, aktivitet(9)] })));
     await waitFor(() => expect(spion.onPlanEndret).toHaveBeenCalledExactlyOnceWith([gammel, aktivitet(9)]));
     expect(kallMed(fetchMock, 'GET')).toHaveLength(1);
+    // Marked after the POST, before the GET.
+    expect(spion.startHenting).toHaveBeenCalledExactlyOnceWith(1);
+  });
+
+  it.each([
+    ['før de andre', [aktivitet(9), gammel]],
+    ['etter de andre', [gammel, aktivitet(9)]],
+  ])('legger ikke aktiviteten inn to ganger når planen alt har dens id (%s)', async (_navn, medNy) => {
+    const spion = spioner();
+    const prove = (plan: Aktivitet[]) => (
+      <NyAktivitetModal
+        idag="2026-12-02"
+        aktiviteter={plan}
+        onPlanEndret={spion.onPlanEndret}
+        startHenting={() => spion.onPlanEndret}
+        onLagret={spion.onLagret}
+        onLukk={spion.onLukk}
+      />
+    );
+    const { rerender } = render(prove([gammel]));
+    const skriving = utsatt();
+    fetchMock.mockReturnValueOnce(skriving.lofte);
+    fyllOgLagre();
+    // A fetch brings the activity before the write call is answered.
+    rerender(prove(medNy));
+    await act(async () => skriving.svar(jsonSvar(201, aktivitet(9))));
+    await waitFor(() => expect(spion.onLagret).toHaveBeenCalledExactlyOnceWith(aktivitet(9)));
+    // Still reported as a change, so an older fetch cannot replace the plan.
+    expect(spion.onPlanEndret).toHaveBeenCalledExactlyOnceWith(medNy);
   });
 
   it('ren tekst: skripttekst sendes uendret og vises som tekst i felt og stripe', async () => {
@@ -417,6 +457,7 @@ describe('bekreftet lagringsfeil', () => {
     fetchMock.mockResolvedValueOnce(svar());
     fyllOgLagre();
     await waitFor(() => expect(toppmelding()).toEqual(melding));
+    expect(ramme()).toEqual(FEILRAMME);
     expect(iToppmeldingen()).toBe(true);
     expect(document.activeElement?.closest('[role="status"]')).toBeTruthy();
     expect(verdier()).toEqual(UTFYLT);
@@ -472,6 +513,7 @@ describe('ukjent utfall', () => {
     fetchMock.mockImplementationOnce(() => new Promise(() => undefined));
     fyllOgLagre();
     await waitFor(() => expect(toppmelding()).toEqual([TEKST.usikker]));
+    expect(ramme()).toEqual(USIKKER_RAMME);
     expect(iToppmeldingen()).toBe(true);
     expect(verdier()).toEqual(UTFYLT);
     expect(arsakFor(lagre())).toBe(TEKST.sperret);
@@ -485,6 +527,39 @@ describe('ukjent utfall', () => {
     fireEvent.submit(skjema());
     expect(kallMed(fetchMock, 'POST')).toHaveLength(1);
     expect(kallMed(fetchMock, 'GET')).toHaveLength(1);
+  });
+
+  it('avklares også under StrictMode', async () => {
+    apne([gammel], { streng: true });
+    fetchMock.mockRejectedValueOnce(new TypeError('brudd'));
+    fetchMock.mockResolvedValueOnce(jsonSvar(200, { aktiviteter: [gammel] }));
+    fyllOgLagre();
+    await waitFor(() => expect(toppmelding()).toEqual([TEKST.ikkeFunnet]));
+    erTilgjengelig(lagre());
+  });
+
+  it('sammenligner med planen fra før skrivekallet, ikke den som er kommet siden', async () => {
+    const spion = spioner();
+    const prove = (plan: Aktivitet[] | null) => (
+      <NyAktivitetModal
+        idag="2026-12-02"
+        aktiviteter={plan}
+        onPlanEndret={spion.onPlanEndret}
+        startHenting={() => spion.onPlanEndret}
+        onLagret={spion.onLagret}
+        onLukk={spion.onLukk}
+      />
+    );
+    const { rerender } = render(prove(null));
+    const skriving = utsatt();
+    fetchMock.mockReturnValueOnce(skriving.lofte);
+    fyllOgLagre();
+    const senere = [aktivitet(5, { tittel: 'Fra annen fane' })];
+    rerender(prove(senere));
+    fetchMock.mockResolvedValueOnce(jsonSvar(200, { aktiviteter: senere }));
+    await act(async () => skriving.brudd(new TypeError('brudd')));
+    await waitFor(() => expect(toppmelding()).toEqual([TEKST.uavklart]));
+    expect(screen.getByRole('button', { name: 'Lagre likevel' })).toBeTruthy();
   });
 
   it('henter planen først når skrivekallet er avsluttet', async () => {
@@ -505,7 +580,7 @@ describe('ukjent utfall', () => {
     fetchMock.mockImplementationOnce(utenSvar);
     fetchMock.mockImplementationOnce(() => new Promise(() => undefined));
     fyllOgLagre();
-    await gaFrem(LAGRING_FRIST_MS - 1);
+    await gaFrem(KLIENT_FRIST_MS - 1);
     expect(arsakFor(avbryt())).toBe(TEKST.lagrer);
     expect(kallMed(fetchMock, 'GET')).toHaveLength(0);
     await gaFrem(1);
@@ -522,7 +597,7 @@ describe('ukjent utfall', () => {
     fetchMock.mockRejectedValueOnce(new TypeError('brudd'));
     fetchMock.mockImplementationOnce(utenSvar);
     fyllOgLagre();
-    await gaFrem(LAGRING_FRIST_MS - 1);
+    await gaFrem(KLIENT_FRIST_MS - 1);
     expect(arsakFor(hentKnapp()!)).toBe(TEKST.henter);
     await gaFrem(1);
     expect(kallMed(fetchMock, 'GET')[0]![1]?.signal?.aborted).toBe(true);
@@ -530,7 +605,7 @@ describe('ukjent utfall', () => {
     expect(arsakFor(lagre())).toBe(TEKST.sperret);
     erTilgjengelig(hentKnapp()!);
     expect(screen.queryByText(TEKST.henter)).toBeNull();
-    await gaFrem(10 * LAGRING_FRIST_MS);
+    await gaFrem(10 * KLIENT_FRIST_MS);
     expect(fetchMock).toHaveBeenCalledTimes(2); // nothing is repeated by itself
   });
 
@@ -547,6 +622,7 @@ describe('ukjent utfall', () => {
     fetchMock.mockImplementationOnce(svar);
     fyllOgLagre();
     await waitFor(() => expect(toppmelding()).toEqual([TEKST.usikker, TEKST.hentingFeilet, ...servermelding]));
+    expect(ramme()).toEqual(USIKKER_RAMME);
     expect(verdier()).toEqual(UTFYLT);
     expect(arsakFor(lagre())).toBe(TEKST.sperret);
     expect(spion.onPlanEndret).not.toHaveBeenCalled();
@@ -574,6 +650,7 @@ describe('ukjent utfall', () => {
 
   it('avklart lagret: som vellykket lagring', async () => {
     const { spion, utloser, svarPlan } = await lagreMedUkjentUtfall();
+    expect(spion.startHenting).toHaveBeenCalledExactlyOnceWith(1);
     await svarPlan([gammel, aktivitet(9)]);
     await waitFor(() => expect(lukket()).toBe(true));
     expect(stripe()).toBe('Aktiviteten «Skyteøvelse» er lagret (24.03.2026–25.03.2026).');
@@ -587,6 +664,7 @@ describe('ukjent utfall', () => {
     const { spion, svarPlan } = await lagreMedUkjentUtfall();
     await svarPlan([gammel]);
     await waitFor(() => expect(toppmelding()).toEqual([TEKST.ikkeFunnet]));
+    expect(ramme()).toEqual(USIKKER_RAMME);
     expect(iToppmeldingen()).toBe(true);
     erTilgjengelig(lagre());
     expect(hentKnapp()).toBeNull();
@@ -611,6 +689,7 @@ describe('ukjent utfall', () => {
     const { spion, svarPlan } = await lagreMedUkjentUtfall(plan);
     await svarPlan(etter);
     await waitFor(() => expect(toppmelding()).toEqual([TEKST.uavklart]));
+    expect(ramme()).toEqual(USIKKER_RAMME);
     const likevel = screen.getByRole('button', { name: 'Lagre likevel' });
     erTilgjengelig(likevel);
     expect(screen.queryByRole('button', { name: 'Lagre' })).toBeNull();
@@ -672,6 +751,7 @@ describe('bekreftet feil etter et tidligere ukjent utfall', () => {
     nyttForsok().focus();
     fireEvent.click(nyttForsok());
     await waitFor(() => expect(toppmelding()).toEqual([TEKST.mislyktesEtterUkjent, ...servermelding]));
+    expect(ramme()).toEqual(FEILRAMME);
     expect(iToppmeldingen()).toBe(true);
     expect(document.activeElement?.closest('[role="status"]')).toBeTruthy();
     expect(dialog().textContent).not.toContain('Ingen endringer er lagret');
@@ -708,13 +788,13 @@ describe('bekreftet feil etter et tidligere ukjent utfall', () => {
     await waitFor(() => expect(toppmelding()).toEqual([TEKST.mislyktesEtterUkjent]));
 
     skriv(tittel(), '');
-    fireEvent.click(lagre());
+    fireEvent.click(nyttForsok());
     expect(screen.getByText('! Må rettes: Mangler – tittel er ikke fylt ut')).toBeTruthy();
     expect(toppmelding()).toEqual([TEKST.mislyktesEtterUkjent]);
     skriv(tittel(), 'Skyteøvelse');
 
     fetchMock.mockResolvedValueOnce(skrivefeil());
-    fireEvent.click(lagre());
+    fireEvent.click(nyttForsok());
     await waitFor(() => expect(kallMed(fetchMock, 'POST')).toHaveLength(3));
     await waitFor(() => expect(toppmelding()).toEqual([TEKST.mislyktesEtterUkjent]));
     expect(iToppmeldingen()).toBe(true);
@@ -729,7 +809,7 @@ describe('bekreftet feil etter et tidligere ukjent utfall', () => {
     fetchMock.mockResolvedValueOnce(jsonSvar(200, { aktiviteter: [gammel] }));
     fetchMock.mockResolvedValueOnce(skrivefeil());
     fyllOgLagre();
-    await gaFrem(LAGRING_FRIST_MS);
+    await gaFrem(KLIENT_FRIST_MS);
     fireEvent.click(hentKnapp()!);
     await gaFrem();
     expect(toppmelding()).toEqual([TEKST.ikkeFunnet]);
@@ -745,6 +825,66 @@ describe('bekreftet feil etter et tidligere ukjent utfall', () => {
     fetchMock.mockResolvedValueOnce(skrivefeil());
     fyllOgLagre();
     await waitFor(() => expect(toppmelding()).toEqual([TEKST.mislyktes]));
+  });
+});
+
+describe('«Lagre likevel» etter et uavklart forsøk', () => {
+  const likevel = () => screen.getByRole('button', { name: 'Lagre likevel' });
+
+  /** Only the button confirms: it is the one action, and Enter in a field sends nothing. */
+  function kreverBekreftelse(antallPost: number) {
+    expect(screen.queryByRole('button', { name: 'Lagre' })).toBeNull();
+    expect(likevel().getAttribute('type')).toBe('button');
+    fireEvent.submit(skjema());
+    expect(kallMed(fetchMock, 'POST')).toHaveLength(antallPost);
+  }
+
+  it.each([
+    ['bekreftet feil', skrivefeil],
+    [
+      'VALIDATION_FAILED med felttreff',
+      () =>
+        jsonSvar(400, {
+          code: 'VALIDATION_FAILED',
+          message: 'Må rettes.',
+          details: { felt: { tittel: { status: 'ugyldig', arsak: 'x' } } },
+        }),
+    ],
+  ])('gjelder også etter en senere %s', async (_navn, svar) => {
+    await etterUkjentUtfall('uavklart');
+    const ventende = utsatt();
+    fetchMock.mockReturnValueOnce(ventende.lofte);
+    fireEvent.click(likevel());
+    // The same name while the call is under way.
+    expect(arsakFor(likevel())).toBe(TEKST.lagrer);
+    await act(async () => ventende.svar(svar()));
+    await waitFor(() => expect(toppmelding()).toEqual([TEKST.mislyktesEtterUkjent]));
+    erTilgjengelig(likevel());
+    kreverBekreftelse(2);
+
+    svarLagret();
+    fireEvent.click(likevel());
+    await waitFor(() => expect(lukket()).toBe(true));
+    expect(kallMed(fetchMock, 'POST')).toHaveLength(3);
+  });
+
+  it('gjelder også etter et senere «ikke funnet»', async () => {
+    await etterUkjentUtfall('uavklart');
+    fetchMock.mockRejectedValueOnce(new TypeError('brudd'));
+    // The plan is unchanged since before this attempt.
+    fetchMock.mockResolvedValueOnce(jsonSvar(200, { aktiviteter: [] }));
+    fireEvent.click(likevel());
+    await waitFor(() => expect(toppmelding()).toEqual([TEKST.ikkeFunnet]));
+    erTilgjengelig(likevel());
+    kreverBekreftelse(2);
+  });
+
+  it('gjelder ikke etter bare «ikke funnet», og ikke i et nytt skjema', async () => {
+    const { utloser } = await etterUkjentUtfall('uavklart');
+    esc();
+    fireEvent.click(utloser);
+    erTilgjengelig(lagre());
+    expect(lagre().getAttribute('type')).toBe('submit');
   });
 });
 
@@ -975,7 +1115,7 @@ describe('«Avbryt» og Esc', () => {
     fyllOgLagre();
     esc();
     expect(lukket()).toBe(false);
-    await gaFrem(LAGRING_FRIST_MS);
+    await gaFrem(KLIENT_FRIST_MS);
     erTilgjengelig(avbryt());
     esc();
     expect(lukket()).toBe(true);

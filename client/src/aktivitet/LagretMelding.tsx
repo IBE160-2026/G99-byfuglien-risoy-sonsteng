@@ -1,7 +1,6 @@
 import type { Aktivitet } from '../../../shared/api';
-import { formaterPeriode } from '../../../shared/dato';
+import { bererAr, formaterPeriode } from '../../../shared/dato';
 import { Meldingsstripe } from '../felles/Meldingsstripe';
-import { bererAr } from './bererAr';
 import './LagretMelding.css';
 
 interface LagretMeldingProps {
@@ -20,7 +19,8 @@ interface LagretMeldingProps {
 export function LagretMelding({ aktivitet, valgtAr, onByttAr, onLukk }: LagretMeldingProps) {
   return (
     <Meldingsstripe onLukk={onLukk}>
-      {aktivitet && <Innhold aktivitet={aktivitet} valgtAr={valgtAr} onByttAr={onByttAr} />}
+      {/* Keyed, so a new save is new content to the live region also when the text is the same. */}
+      {aktivitet && <Innhold key={aktivitet.id} aktivitet={aktivitet} valgtAr={valgtAr} onByttAr={onByttAr} />}
     </Meldingsstripe>
   );
 }
@@ -33,13 +33,13 @@ function Innhold({ aktivitet, valgtAr, onByttAr }: { aktivitet: Aktivitet } & Pi
     <>
       <span>
         {`Aktiviteten «${tittel}» er lagret (${formaterPeriode(startdato, sluttdato)}).`}
-        {!vises && ` Den vises ikke i ${valgtAr}.`}
+        {!vises && ` Den vises ikke i ${valgtAr}.` /* [FORELØPIG] */}
       </span>
       {!vises && (
         <>
           {' '}
           <button type="button" className="text-link lagret-melding__lenke" onClick={() => onByttAr(startar)}>
-            {`Gå til ${startar}`}
+            {`Gå til ${startar}` /* [FORELØPIG] */}
           </button>
         </>
       )}

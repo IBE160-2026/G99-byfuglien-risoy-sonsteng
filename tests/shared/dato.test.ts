@@ -82,6 +82,15 @@ describe('bererManed og bererAr', () => {
     expect(bererAr(startdato, sluttdato, ar)).toBe(ventet.length > 0);
   });
 
+  it.each([
+    ['2026-12-31', '2026-12-31', 2026, true],
+    ['2027-01-01', '2027-01-01', 2026, false],
+    ['2025-01-12', '2025-01-15', 2026, false],
+    ['2026-12-30', '2027-01-02', 2028, false],
+  ])('%s–%s berører året %i: %s', (startdato, sluttdato, ar, ventet) => {
+    expect(bererAr(startdato, sluttdato, ar)).toBe(ventet);
+  });
+
   it.each([-1, 10_000, 20_260])('år %i utenfor 0000–9999 berøres aldri', (ar) => {
     expect(bererAr('0000-01-01', '9999-12-31', ar)).toBe(false);
     expect(maneder('0000-01-01', '9999-12-31', ar)).toEqual([]);

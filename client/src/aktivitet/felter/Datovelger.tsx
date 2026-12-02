@@ -63,10 +63,14 @@ export function Datovelger({ navn, idag, onVelg }: DatovelgerProps) {
   const flyttFokus = useRef(true);
   const rutenettRef = useRef<HTMLTableElement>(null);
 
+  function fokuserDag(dato: string) {
+    rutenettRef.current?.querySelector<HTMLElement>(`[data-dato="${dato}"]`)?.focus();
+  }
+
   useEffect(() => {
     if (!flyttFokus.current) return;
     flyttFokus.current = false;
-    rutenettRef.current?.querySelector<HTMLElement>(`[data-dato="${fokusdato}"]`)?.focus();
+    fokuserDag(fokusdato);
   }, [fokusdato]);
 
   const ar = Number(fokusdato.slice(0, 4));
@@ -76,13 +80,22 @@ export function Datovelger({ navn, idag, onVelg }: DatovelgerProps) {
   function vedTast(e: KeyboardEvent, dato: string) {
     const forskyvning = PILER[e.key];
     if (forskyvning !== undefined) {
+      // With these keys the arrows are shortcuts of the browser or the system.
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
       e.preventDefault();
-      flyttFokus.current = true;
-      setFokusdato(leggTilDager(dato, forskyvning));
+      const mal = leggTilDager(dato, forskyvning);
+      // The tab stop may be there already; then nothing is rendered anew.
+      if (mal === fokusdato) {
+        fokuserDag(mal);
+      } else {
+        flyttFokus.current = true;
+        setFokusdato(mal);
+      }
     } else if (e.key === 'Enter') {
       // Also keeps the browser from clicking or submitting afterwards.
       e.preventDefault();
-      onVelg(dato);
+      // A held Enter, for example the one that opened the picker, chooses nothing.
+      if (!e.repeat) onVelg(dato);
     }
   }
 

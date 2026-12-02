@@ -21,6 +21,7 @@ describe('Tekstfelt', () => {
     expect(input.hasAttribute('maxlength')).toBe(false);
     expect(input.getAttribute('aria-invalid')).toBeNull();
     expect(input.getAttribute('aria-describedby')).toBeNull();
+    expect(input.closest('.felt-gruppe__ramme--feil')).toBeNull();
     fireEvent.change(input, { target: { value: 'Ny tittel' } });
     expect(onEndre).toHaveBeenCalledWith('Ny tittel');
     expect(input.value).toBe('Skyteøvelse'); // controlled
@@ -36,6 +37,8 @@ describe('Tekstfelt', () => {
     expect(input.getAttribute('aria-invalid')).toBe('true');
     expect(input.getAttribute('aria-describedby')).toBe(melding.id);
     expect(input.compareDocumentPosition(melding) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    // The error frame surrounds both the control and the message.
+    expect(input.closest('.felt-gruppe__ramme--feil')?.contains(melding)).toBe(true);
   });
 });
 
@@ -415,6 +418,88 @@ describe('Datofelt med datovelger', () => {
     expect(fireEvent.mouseDown(screen.getByRole('grid').querySelector('td')!)).toBe(false);
     expect(fireEvent.mouseDown(dag('3. desember 2026'))).toBe(true);
     expect(velger()).not.toBeNull();
+  });
+
+  it('åpner ikke velgeren igjen og velger ingen dag når Enter holdes nede', () => {
+    const onEndre = vi.fn();
+    render(<ProveDatofelt onEndre={onEndre} />);
+    // The default action of Enter on a button is a click; repeats must not give one.
+    velgerknapp().focus();
+    expect(fireEvent.keyDown(velgerknapp(), { key: 'Enter' })).toBe(true);
+    expect(fireEvent.keyDown(velgerknapp(), { key: 'Enter', repeat: true })).toBe(false);
+    fireEvent.click(velgerknapp());
+    expect(fireEvent.keyDown(document.activeElement!, { key: 'Enter', repeat: true })).toBe(false);
+    expect(onEndre).not.toHaveBeenCalled();
+    expect(velger()).not.toBeNull();
+    trykk('Enter');
+    expect(onEndre).toHaveBeenCalledExactlyOnceWith('02.12.2026');
+  });
+
+  it.each(['altKey', 'ctrlKey', 'metaKey'] as const)('slipper piltaster med %s igjennom', (modifikator) => {
+    render(<ProveDatofelt />);
+    apneVelger();
+    for (const key of ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown']) {
+      expect(fireEvent.keyDown(document.activeElement!, { key, [modifikator]: true }), key).toBe(true);
+      expect(iFokus()).toBe('2. desember 2026');
+    }
+  });
+
+  it('flytter fokus fra en dag uten tabulatorstopp også når målet alt har stoppet', () => {
+    render(<ProveDatofelt />);
+    apneVelger();
+    dag('3. desember 2026').focus();
+    trykk('ArrowLeft');
+    expect(iFokus()).toBe('2. desember 2026');
+    // Nothing is left waiting that could take focus from a month button later.
+    const neste = screen.getByRole('button', { name: 'Neste måned' });
+    neste.focus();
+    fireEvent.click(neste);
+    expect(document.activeElement).toBe(neste);
+  });
+
+  it('i en modal lukker en holdt Esc bare datovelgeren', () => {
+    const onLukk = vi.fn();
+    render(
+      <Modal tittel="Prøve" onLukk={onLukk}>
+        <ProveDatofelt />
+      </Modal>,
+    );
+    apneVelger();
+    trykk('Escape');
+    fireEvent.keyDown(document.activeElement!, { key: 'Escape', repeat: true });
+    expect(velger()).toBeNull();
+    expect(onLukk).not.toHaveBeenCalled();
+  });
+
+  it.each(['2. desember 2026', 'Neste måned'])(
+    'holder fokus i modalen ved museklikk på bakgrunnen med fokus på «%s» i velgeren',
+    (navn) => {
+      render(
+        <Modal tittel="Prøve" onLukk={vi.fn()}>
+          <ProveDatofelt />
+        </Modal>,
+      );
+      apneVelger();
+      screen.getByRole('button', { name: navn }).focus();
+      // The layer prevents the default action, so only the code moves focus.
+      expect(fireEvent.mouseDown(screen.getByRole('dialog').parentElement!)).toBe(false);
+      expect(velger()).toBeNull();
+      expect(document.activeElement).toBe(velgerknapp());
+    },
+  );
+
+  it('flytter ikke fokus som står utenfor velgeren når den lukkes av et klikk utenfor', () => {
+    render(
+      <>
+        <ProveDatofelt />
+        <button type="button">Utenfor</button>
+      </>,
+    );
+    fireEvent.click(velgerknapp());
+    datofelt().focus();
+    fireEvent.mouseDown(screen.getByRole('button', { name: 'Utenfor' }));
+    expect(velger()).toBeNull();
+    expect(document.activeElement).toBe(datofelt());
   });
 
   it('har bare knapper som ikke sender skjemaet', () => {

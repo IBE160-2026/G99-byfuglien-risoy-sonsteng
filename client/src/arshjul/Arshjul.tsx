@@ -6,7 +6,7 @@
  * The wheel is one tab stop with a roving tabindex. The months have no function
  * yet, so they are not buttons; Story 2.1 gives them one.
  */
-import { useRef, useSyncExternalStore, type KeyboardEvent } from 'react';
+import { useLayoutEffect, useRef, useState, type KeyboardEvent, type RefObject } from 'react';
 import type { Aktivitet } from '../../../shared/api';
 import './Arshjul.css';
 
@@ -32,8 +32,10 @@ const MIN_DIAMETER = 720;
 const MAKS_DIAMETER = 900;
 /** Air between the circle and the edge of the drawing, so the focus ring is not clipped. */
 const LUFT = 8;
-/** Height of the top bar (77 px) and the margin above and below main (2 × 16 px), see App.css. */
-const TOPPFELT_OG_MARG = 109;
+/** The padding below the wheel, in main (App.css). */
+const MARG_UNDER = 16;
+/** What stands above the wheel before it is measured: top bar (77 px) and the padding in main (16 px). */
+const STANDARD_OVER = 93;
 
 /** Half the width of a sector line: the focus ring starts outside it. */
 const HALV_LINJE = 1;
@@ -42,17 +44,30 @@ const RINGBREDDE = 3;
 const LUFTRING_UT = HALV_LINJE + RINGBREDDE / 2;
 const FOKUSRING_UT = LUFTRING_UT + RINGBREDDE;
 
-function diameterFor(vindushoyde: number): number {
-  return Math.min(MAKS_DIAMETER, Math.max(MIN_DIAMETER, vindushoyde - TOPPFELT_OG_MARG - 2 * LUFT));
+/** The diameter for the room left in the window when `over` px are taken above the wheel. */
+function diameterFor(vindushoyde: number, over: number): number {
+  return Math.min(MAKS_DIAMETER, Math.max(MIN_DIAMETER, vindushoyde - over - MARG_UNDER - 2 * LUFT));
 }
 
-function abonnerPaVinduet(varsle: () => void): () => void {
-  window.addEventListener('resize', varsle);
-  return () => window.removeEventListener('resize', varsle);
-}
-
-function useDiameter(): number {
-  return useSyncExternalStore(abonnerPaVinduet, () => diameterFor(window.innerHeight));
+/**
+ * Measured from where the wheel actually starts on the page, so the message strip
+ * counts whatever its height. Measured after every rendering (the owner renders
+ * the wheel again when the strip appears, changes or closes) and when the window
+ * changes, which can wrap the text in the strip.
+ */
+function useDiameter(omrade: RefObject<HTMLElement | null>): number {
+  const [diameter, setDiameter] = useState(() => diameterFor(window.innerHeight, STANDARD_OVER));
+  useLayoutEffect(() => {
+    function mal() {
+      const topp = (omrade.current?.getBoundingClientRect().top ?? 0) + window.scrollY;
+      // 0 means that there is no layout to measure.
+      setDiameter(diameterFor(window.innerHeight, topp > 0 ? topp : STANDARD_OVER));
+    }
+    mal();
+    window.addEventListener('resize', mal);
+    return () => window.removeEventListener('resize', mal);
+  });
+  return diameter;
 }
 
 function avrund(tall: number): number {
@@ -119,7 +134,8 @@ export interface ArshjulEgenskaper {
 }
 
 export function Arshjul({ ar, perManed, tabulatormaned, onTabulatormaned }: ArshjulEgenskaper) {
-  const diameter = useDiameter();
+  const omradeRef = useRef<HTMLDivElement>(null);
+  const diameter = useDiameter(omradeRef);
   const elementer = useRef<(SVGGElement | null)[]>([]);
 
   const side = diameter + 2 * LUFT;
@@ -144,7 +160,7 @@ export function Arshjul({ ar, perManed, tabulatormaned, onTabulatormaned }: Arsh
   return (
     // role="application" lets the arrow keys reach the wheel also with a screen reader.
     // The name «Årshjul ‹år›» is [FORELØPIG].
-    <div className="arshjul" role="application" aria-label={`Årshjul ${ar}`}>
+    <div className="arshjul" ref={omradeRef} role="application" aria-label={`Årshjul ${ar}`}>
       <svg className="arshjul__svg" width={side} height={side}>
         <circle className="arshjul__omriss" cx={midten} cy={midten} r={ytre} />
         {MANEDER.map(([kort], indeks) => {

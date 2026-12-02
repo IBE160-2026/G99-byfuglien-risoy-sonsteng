@@ -21,7 +21,8 @@ function tabulatorstopp(rot: HTMLElement): HTMLElement[] {
 /**
  * The one modal dialog (UX-DR9): dimmed and inert background, focus held
  * inside, Esc, and focus back to the element that opened it. A control inside
- * that uses Esc itself calls preventDefault() and stopPropagation().
+ * that uses Esc itself calls preventDefault() and stopPropagation(). Esc from a
+ * held key or during text composition does not close.
  */
 export function Modal({ tittel, onLukk, escSperret = false, initialFokus, children }: ModalProps) {
   const tittelId = useId();
@@ -46,6 +47,8 @@ export function Modal({ tittel, onLukk, escSperret = false, initialFokus, childr
     function vedTast(e: KeyboardEvent) {
       if (e.defaultPrevented) return;
       if (e.key === 'Escape') {
+        // One press closes one thing, and Esc that ends a composition is the keyboard's.
+        if (e.repeat || e.isComposing) return;
         e.preventDefault();
         if (!siste.current.escSperret) siste.current.onLukk();
         return;
@@ -81,7 +84,11 @@ export function Modal({ tittel, onLukk, escSperret = false, initialFokus, childr
       className="modal-lag"
       ref={lagRef}
       onMouseDown={(e) => {
-        if (e.target === e.currentTarget) e.preventDefault();
+        if (e.target !== e.currentTarget) return;
+        e.preventDefault();
+        // Focus that has already been lost is brought back into the dialog.
+        const dialog = dialogRef.current!;
+        if (!dialog.contains(document.activeElement)) (tabulatorstopp(dialog)[0] ?? dialog).focus();
       }}
     >
       <div className="modal" ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby={tittelId} tabIndex={-1}>

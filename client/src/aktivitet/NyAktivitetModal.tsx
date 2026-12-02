@@ -1,14 +1,15 @@
 /**
  * F4 «Ny aktivitet» (Story 1.5): the form in a modal, saving with
- * POST /api/activities, and the handling of every outcome. Part B connects it
- * to the wheel; until then the owner supplies the plan.
+ * POST /api/activities, and the handling of every outcome. The owner holds the
+ * plan.
  */
 import { useEffect, useId, useLayoutEffect, useRef, useState, type FormEvent } from 'react';
 import { Aktivitet, AktivitetInput } from '../../../shared/api';
 import { tolkVisningsdato } from '../../../shared/dato';
 import { FELTNAVN, valider, type AktivitetFelter, type Feltnavn, type Feltstatuser } from '../../../shared/valider';
 import { Modal } from '../felles/Modal';
-import { avklarOppretting, hentPlan, utforSkriving, type BekreftetFeil } from '../lagring/lagringsutfall';
+import { avklarOppretting, utforSkriving, type BekreftetFeil } from '../lagring/lagringsutfall';
+import { hentPlan } from '../plan/hentPlan';
 import { Datofelt } from './felter/Datofelt';
 import { Kategorifelt } from './felter/Kategorifelt';
 import { Merknadsfelt } from './felter/Merknadsfelt';
@@ -90,18 +91,26 @@ interface NyAktivitetModalProps {
   idag: string;
   /** The plan the client has, or null when it has not been fetched. */
   aktiviteter: Aktivitet[] | null;
-  /** The whole plan after a change. May be called after the modal is closed. */
+  /** The whole plan after a change. */
   onPlanEndret: (aktiviteter: Aktivitet[]) => void;
+  /**
+   * Called just before the modal fetches the plan; the fetched plan is given to
+   * the returned function, so the owner can drop an outdated answer. The
+   * function may be called after the modal is closed.
+   */
+  startHenting: () => (aktiviteter: Aktivitet[]) => void;
   /** The activity is saved; the owner closes the modal and shows the message. */
   onLagret: (aktivitet: Aktivitet) => void;
   /** Closed without a confirmed save. */
   onLukk: () => void;
 }
 
-export function NyAktivitetModal({ idag, aktiviteter, onPlanEndret, onLagret, onLukk }: NyAktivitetModalProps) {
+export function NyAktivitetModal({ idag, aktiviteter, onPlanEndret, startHenting, onLagret, onLukk }: NyAktivitetModalProps) {
   const [felter, setFelter] = useState(TOMME_FELTER);
   const [feltfeil, setFeltfeil] = useState<Feltstatuser>({});
   const [fase, setFase] = useState<Fase>({ navn: 'skjema' });
+  /** True once an attempt in this form ended «uavklart»: every later attempt must be confirmed. */
+  const [maBekreftes, setMaBekreftes] = useState(false);
   /** Increased each time the message at the top shall take focus. */
   const [meldingsfokus, setMeldingsfokus] = useState(0);
 
@@ -122,9 +131,9 @@ export function NyAktivitetModal({ idag, aktiviteter, onPlanEndret, onLagret, on
   const harUkjentForsok = useRef(false);
   const montert = useRef(true);
   /** The latest props, for use after a call has been answered. */
-  const siste = useRef({ aktiviteter, onPlanEndret, onLagret });
+  const siste = useRef({ aktiviteter, onPlanEndret, startHenting, onLagret });
   useLayoutEffect(() => {
-    siste.current = { aktiviteter, onPlanEndret, onLagret };
+    siste.current = { aktiviteter, onPlanEndret, startHenting, onLagret };
   });
   useEffect(() => {
     montert.current = true;
@@ -192,14 +201,21 @@ export function NyAktivitetModal({ idag, aktiviteter, onPlanEndret, onLagret, on
   /** The server confirmed the save with the activity. */
   function fullfor(aktivitet: Aktivitet) {
     const plan = siste.current.aktiviteter;
-    if (plan !== null) siste.current.onPlanEndret([...plan, aktivitet]);
+    if (plan !== null) {
+      // A fetch may already have brought the activity; it is still a change.
+      siste.current.onPlanEndret(plan.some((a) => a.id === aktivitet.id) ? plan : [...plan, aktivitet]);
+    }
     siste.current.onLagret(aktivitet);
     // Without a plan to add to, the whole plan is fetched instead.
-    if (plan === null) {
-      void hentPlan().then((henting) => {
-        if (henting.utfall === 'hentet') siste.current.onPlanEndret(henting.aktiviteter);
-      });
-    }
+    if (plan === null) void hentOgGiVidere();
+  }
+
+  /** Fetches the plan and passes it on, also if the modal has been closed meanwhile. */
+  async function hentOgGiVidere() {
+    const motta = siste.current.startHenting();
+    const henting = await hentPlan();
+    if (henting.utfall === 'hentet') motta(henting.aktiviteter);
+    return henting;
   }
 
   function visBekreftetFeil(feil: BekreftetFeil) {
@@ -229,9 +245,7 @@ export function NyAktivitetModal({ idag, aktiviteter, onPlanEndret, onLagret, on
   async function hent() {
     const kall = ukjentKall.current!;
     byttFase({ navn: 'henter' });
-    const henting = await hentPlan();
-    // The plan is passed on even if the modal has been closed meanwhile.
-    if (henting.utfall === 'hentet') siste.current.onPlanEndret(henting.aktiviteter);
+    const henting = await hentOgGiVidere();
     if (!montert.current) return;
 
     if (henting.utfall === 'feil') {
@@ -245,13 +259,14 @@ export function NyAktivitetModal({ idag, aktiviteter, onPlanEndret, onLagret, on
     }
     // «Hent planen på nytt» disappears now; do not lose the focus it may have.
     if (document.activeElement === hentRef.current) fokuserMeldingen();
+    if (avklaring.utfall === 'uavklart') setMaBekreftes(true);
     byttFase({ navn: avklaring.utfall });
   }
 
   function vedInnsending(e: FormEvent) {
     e.preventDefault();
     // After an undecided outcome only «Lagre likevel» itself confirms a new attempt.
-    if (faseNa.current !== 'uavklart') void lagre();
+    if (!maBekreftes && faseNa.current !== 'uavklart') void lagre();
   }
 
   const lagrer = fase.navn === 'lagrer';
@@ -259,7 +274,6 @@ export function NyAktivitetModal({ idag, aktiviteter, onPlanEndret, onLagret, on
   const planMangler = henter || fase.navn === 'henting-feilet';
   /** While saving is unresolved, no field can be changed. */
   const feltsperre = lagrer || planMangler ? feltsperreId : undefined;
-  const uavklart = fase.navn === 'uavklart';
   const melding = toppmelding(fase);
   const usikkert = fase.navn !== 'feilet';
 
@@ -341,11 +355,11 @@ export function NyAktivitetModal({ idag, aktiviteter, onPlanEndret, onLagret, on
           </div>
           <div className="ny-aktivitet__handlinger">
             <button
-              type={uavklart ? 'button' : 'submit'}
+              type={maBekreftes ? 'button' : 'submit'}
               className="button button--primary"
               {...utilgjengelig(lagrer ? lagrerId : planMangler ? sperretId : undefined)}
               onClick={
-                uavklart
+                maBekreftes
                   ? (e) => {
                       e.preventDefault();
                       void lagre();
@@ -353,7 +367,7 @@ export function NyAktivitetModal({ idag, aktiviteter, onPlanEndret, onLagret, on
                   : undefined
               }
             >
-              {uavklart ? 'Lagre likevel' : 'Lagre'}
+              {maBekreftes ? 'Lagre likevel' /* [FORELØPIG] */ : 'Lagre'}
             </button>
             <button
               type="button"

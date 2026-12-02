@@ -167,6 +167,33 @@ describe('Modal', () => {
     expect(screen.getByRole('dialog')).toBeTruthy();
   });
 
+  it.each([
+    ['en holdt tast', { repeat: true }],
+    ['tekstkomponering', { isComposing: true }],
+  ])('lukkes ikke av Esc fra %s', (_navn, valg) => {
+    const onLukk = vi.fn();
+    apne({ onLukk });
+    fireEvent.keyDown(document.activeElement!, { key: 'Escape', ...valg });
+    expect(onLukk).not.toHaveBeenCalled();
+    expect(screen.getByRole('dialog')).toBeTruthy();
+    trykk('Escape');
+    expect(onLukk).toHaveBeenCalledTimes(1);
+  });
+
+  it('henter fokus inn igjen ved museklikk på bakgrunnen når fokus er tapt', () => {
+    apne();
+    (document.activeElement as HTMLElement).blur();
+    fireEvent.mouseDown(screen.getByRole('dialog').parentElement!);
+    expect(document.activeElement).toBe(felt('Første'));
+  });
+
+  it('flytter ikke fokus ved museklikk på bakgrunnen når fokus er i modalen', () => {
+    apne();
+    felt('Andre').focus();
+    fireEvent.mouseDown(screen.getByRole('dialog').parentElement!);
+    expect(document.activeElement).toBe(felt('Andre'));
+  });
+
   it('lar en kontroll inne i modalen bruke Esc selv', () => {
     const onLukk = vi.fn();
     apne({ onLukk });

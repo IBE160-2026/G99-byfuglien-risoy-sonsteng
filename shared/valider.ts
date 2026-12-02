@@ -68,7 +68,7 @@ function validerDato(
   if (datoformat === 'visning') {
     const dato = tolkVisningsdato(verdi);
     if (dato !== undefined) return { dato };
-    return { feil: { status: 'ugyldig', arsak: 'datoen må være en ekte dato skrevet som dd.mm.åååå' } };
+    return { feil: { status: 'ugyldig', arsak: 'datoen må være en ekte dato skrevet som dd.mm.åååå' } }; // [FORELØPIG]
   }
   if (!erGyldigDato(verdi)) return { feil: { status: 'ugyldig', arsak: `${feltnavn} er ikke en gyldig dato` } };
   return { dato: verdi };

@@ -21,17 +21,21 @@ export function Datofelt({ etikett, feltnavn, idag, verdi, onEndre, feil, sperre
   const knappRef = useRef<HTMLButtonElement>(null);
   const sperret = sperretArsakId !== undefined;
 
-  // An open picker closes when the field is locked.
-  useLayoutEffect(() => {
-    if (!sperret) return;
+  /** Closes the picker. Focus inside it goes to the picker button instead of being lost. */
+  function lukk() {
     if (omradeRef.current?.querySelector('.datovelger')?.contains(document.activeElement)) knappRef.current?.focus();
     setApen(false);
+  }
+
+  // An open picker closes when the field is locked.
+  useLayoutEffect(() => {
+    if (sperret) lukk();
   }, [sperret]);
 
   useEffect(() => {
     if (!apen) return;
     function vedMus(e: MouseEvent) {
-      if (e.target instanceof Node && !omradeRef.current?.contains(e.target)) setApen(false);
+      if (e.target instanceof Node && !omradeRef.current?.contains(e.target)) lukk();
     }
     document.addEventListener('mousedown', vedMus);
     return () => document.removeEventListener('mousedown', vedMus);
@@ -98,6 +102,10 @@ export function Datofelt({ etikett, feltnavn, idag, verdi, onEndre, feil, sperre
               aria-expanded={apen}
               aria-disabled={sperret || undefined}
               aria-describedby={sperretArsakId}
+              onKeyDown={(e) => {
+                // A held Enter must not click the button again, for example right after a day was chosen.
+                if (e.key === 'Enter' && e.repeat) e.preventDefault();
+              }}
               onClick={() => {
                 if (!sperret) setApen(!apen);
               }}

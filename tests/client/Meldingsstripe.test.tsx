@@ -18,6 +18,24 @@ describe('Meldingsstripe', () => {
     expect(omrade!.textContent).toContain('Lagret.');
   });
 
+  it.each([
+    ['null', null],
+    ['undefined', undefined],
+    ['false', false],
+    ['true', true],
+    ['tom tekst', ''],
+  ])('viser ingen stripe for %s', (_navn, innhold) => {
+    const { container } = render(<Meldingsstripe onLukk={vi.fn()}>{innhold}</Meldingsstripe>);
+    expect(container.querySelector('.meldingsstripe')).toBeNull();
+    expect(screen.queryByRole('button')).toBeNull();
+    expect(container.querySelector('[aria-live="polite"]')).not.toBeNull();
+  });
+
+  it('viser stripen for tallet 0', () => {
+    const { container } = render(<Meldingsstripe onLukk={vi.fn()}>{0}</Meldingsstripe>);
+    expect(container.querySelector('.meldingsstripe__innhold')?.textContent).toBe('0');
+  });
+
   it('har «Lukk», og flytter ikke fokus', () => {
     const onLukk = vi.fn();
     const annet = document.createElement('button');

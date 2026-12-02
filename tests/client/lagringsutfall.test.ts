@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { avklarOppretting, hentPlan, utforSkriving } from '../../client/src/lagring/lagringsutfall';
+import { avklarOppretting, utforSkriving } from '../../client/src/lagring/lagringsutfall';
 import { Aktivitet } from '../../shared/api';
-import { LAGRING_FRIST_MS } from '../../shared/grenser';
+import { KLIENT_FRIST_MS } from '../../shared/grenser';
 import { aktivitet, innsendt, jsonSvar, stubFetch, tekstSvar, utenSvar, type FetchMock } from './fakeApi';
 
 let fetchMock: FetchMock;
@@ -96,12 +96,12 @@ describe('klassifisering av svar på et skrivekall', () => {
   });
 
   it('avbryter ventingen etter 30 s og gir ukjent utfall', async () => {
-    expect(LAGRING_FRIST_MS).toBe(30_000);
+    expect(KLIENT_FRIST_MS).toBe(30_000);
     vi.useFakeTimers();
     fetchMock.mockImplementationOnce(utenSvar);
     const ferdig = vi.fn();
     void opprett().then(ferdig);
-    await vi.advanceTimersByTimeAsync(LAGRING_FRIST_MS - 1);
+    await vi.advanceTimersByTimeAsync(KLIENT_FRIST_MS - 1);
     expect(ferdig).not.toHaveBeenCalled();
     expect(fetchMock.mock.calls[0]![1]?.signal?.aborted).toBe(false);
     await vi.advanceTimersByTimeAsync(1);
@@ -114,7 +114,7 @@ describe('klassifisering av svar på et skrivekall', () => {
     fetchMock.mockResolvedValueOnce(new Response(new ReadableStream({}), { status: 201 }));
     const ferdig = vi.fn();
     void opprett().then(ferdig);
-    await vi.advanceTimersByTimeAsync(LAGRING_FRIST_MS);
+    await vi.advanceTimersByTimeAsync(KLIENT_FRIST_MS);
     expect(ferdig).toHaveBeenCalledWith({ utfall: 'ukjent' });
   });
 
@@ -123,49 +123,6 @@ describe('klassifisering av svar på et skrivekall', () => {
     fetchMock.mockRejectedValueOnce(new TypeError('Failed to fetch'));
     await opprett();
     expect(vi.getTimerCount()).toBe(0);
-  });
-});
-
-describe('henting av planen', () => {
-  it('henter hele planen med GET uten mellomlager', async () => {
-    fetchMock.mockResolvedValueOnce(jsonSvar(200, { aktiviteter: [aktivitet(1)] }));
-    await expect(hentPlan()).resolves.toEqual({ utfall: 'hentet', aktiviteter: [aktivitet(1)] });
-    const [url, init] = fetchMock.mock.calls[0]!;
-    expect(url).toBe('/api/activities');
-    expect(init?.method ?? 'GET').toBe('GET');
-    expect(init?.cache).toBe('no-store');
-  });
-
-  it('gir serverens melding når den finnes', async () => {
-    fetchMock.mockResolvedValueOnce(jsonSvar(500, { code: 'STORE_CORRUPT', message: 'Planfilen er skadet.' }));
-    await expect(hentPlan()).resolves.toEqual({ utfall: 'feil', message: 'Planfilen er skadet.' });
-  });
-
-  it.each([
-    ['500 uten kropp', () => tekstSvar(500, '')],
-    ['200 med uleselig kropp', () => tekstSvar(200, 'ikke json')],
-    ['200 med feil form', () => jsonSvar(200, { aktiviteter: [{ id: 'x' }] })],
-    ['uventet status med gyldig plan', () => jsonSvar(203, { aktiviteter: [] })],
-  ])('%s er en mislykket henting', async (_navn, svar) => {
-    fetchMock.mockResolvedValueOnce(svar());
-    await expect(hentPlan()).resolves.toEqual({ utfall: 'feil' });
-  });
-
-  it('nettverksbrudd er en mislykket henting', async () => {
-    fetchMock.mockRejectedValueOnce(new TypeError('Failed to fetch'));
-    await expect(hentPlan()).resolves.toEqual({ utfall: 'feil' });
-  });
-
-  it('avbryter hentingen etter 30 s', async () => {
-    vi.useFakeTimers();
-    fetchMock.mockImplementationOnce(utenSvar);
-    const ferdig = vi.fn();
-    void hentPlan().then(ferdig);
-    await vi.advanceTimersByTimeAsync(LAGRING_FRIST_MS - 1);
-    expect(ferdig).not.toHaveBeenCalled();
-    await vi.advanceTimersByTimeAsync(1);
-    expect(ferdig).toHaveBeenCalledWith({ utfall: 'feil' });
-    expect(fetchMock.mock.calls[0]![1]?.signal?.aborted).toBe(true);
   });
 });
 

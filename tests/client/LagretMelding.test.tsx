@@ -1,27 +1,10 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { bererAr } from '../../client/src/aktivitet/bererAr';
 import { LagretMelding } from '../../client/src/aktivitet/LagretMelding';
 import { aktivitet } from './fakeApi';
 
 afterEach(() => {
   cleanup();
-});
-
-describe('bererAr (midlertidig til Story 1.3)', () => {
-  it.each([
-    ['2026-03-24', '2026-03-25', 2026, true],
-    ['2027-01-12', '2027-01-15', 2026, false],
-    ['2025-01-12', '2025-01-15', 2026, false],
-    ['2026-12-30', '2027-01-02', 2026, true],
-    ['2026-12-30', '2027-01-02', 2027, true],
-    ['2026-12-30', '2027-01-02', 2028, false],
-    ['2025-06-01', '2027-06-01', 2026, true],
-    ['2026-12-31', '2026-12-31', 2026, true],
-    ['2027-01-01', '2027-01-01', 2026, false],
-  ])('%s–%s berører %i: %s', (start, slutt, ar, ventet) => {
-    expect(bererAr(start, slutt, ar)).toBe(ventet);
-  });
 });
 
 function vis(endring: Parameters<typeof aktivitet>[1], valgtAr = 2026) {
@@ -82,6 +65,17 @@ describe('LagretMelding', () => {
     const { tekst, container } = vis({ tittel });
     expect(tekst()).toContain(`Aktiviteten «${tittel}» er lagret`);
     expect(container.querySelector('script, b')).toBeNull();
+  });
+
+  it('bytter ut innholdet for en ny aktivitet med lik tekst, så den leses opp igjen', () => {
+    const props = { valgtAr: 2026, onByttAr: vi.fn(), onLukk: vi.fn() };
+    const { container, rerender } = render(<LagretMelding {...props} aktivitet={aktivitet(1)} />);
+    const innhold = () => container.querySelector('.meldingsstripe__innhold > span')!;
+    const forste = innhold();
+    rerender(<LagretMelding {...props} aktivitet={aktivitet(2)} />);
+    expect(innhold().textContent).toBe(forste.textContent);
+    expect(innhold()).not.toBe(forste);
+    expect(forste.isConnected).toBe(false);
   });
 
   it('har et vedvarende område uten melding, og «Lukk» med melding', () => {
