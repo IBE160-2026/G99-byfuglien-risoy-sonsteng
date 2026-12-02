@@ -33,3 +33,11 @@
 - [ ] 2026-12-01 [oppstart-og-konsistensretting](993-2026-12-01-18-51-29-oppstart-og-konsistensretting.md) — etterfølgende gjennomgang av PR #6 ved et annet gruppemedlem (prosessavvik, se KI-logg 2026-11-30, tillegg 2026-12-01)
 - [ ] 2026-12-01 [oppstart-og-konsistensretting](993-2026-12-01-18-51-29-oppstart-og-konsistensretting.md) — avklare om Lars tar eierskap til Story 3.7a før kontrollpunktet fre 4.12 (ellers Elias, første prioritet i Sprint 2)
 - [ ] 2026-12-01 [oppstart-og-konsistensretting](993-2026-12-01-18-51-29-oppstart-og-konsistensretting.md) — informere Sebastian om samkjøringen av tellingsregelen i `EXPERIENCE.md` › Felt med etikett (rensTekst: NFC + CRLF/CR → `\n`)
+- [ ] 2026-12-02 [story-3-7a-spesifikasjon](983-2026-12-02-21-33-37-story-3-7a-spesifikasjon.md) — avklare med Elias og Sebastian: eierskapet til Story 3.7a, API-kontrakten (formen på `details` og suksessvaret) og reviewer
+- [ ] 2026-12-02 [story-3-7a-spesifikasjon](983-2026-12-02-21-33-37-story-3-7a-spesifikasjon.md) — godkjenne spesifikasjonen for Story 3.7a ved CHECKPOINT 1 (dokumenter hvem og faktisk dato); PR senest søn 6.12
+- [ ] 2026-12-02 [story-3-7a-spesifikasjon](983-2026-12-02-21-33-37-story-3-7a-spesifikasjon.md) — avgjøre før commit hvordan `epic-3-context.md` håndteres mot versjonen i PR #8–#10
+- [ ] 2026-12-02 [story-3-7a-spesifikasjon](983-2026-12-02-21-33-37-story-3-7a-spesifikasjon.md) — utarbeide og kontrollere KI-logg for økten før spesifikasjonen committes
+- [ ] 2026-12-02 [story-3-7a-spesifikasjon](983-2026-12-02-21-33-37-story-3-7a-spesifikasjon.md) — Story 3.7b (Sebastian): utvide lagringsutfallsmodulen for fullføringens `details`; 413 gir `VALIDATION_FAILED` uten `details`
+- [ ] 2026-12-02 [story-3-7a-spesifikasjon](983-2026-12-02-21-33-37-story-3-7a-spesifikasjon.md) — Sebastian: godkjenne to nye [FORELØPIG] meldinger for fullføringen
+- [ ] 2026-12-02 [story-3-7a-spesifikasjon](983-2026-12-02-21-33-37-story-3-7a-spesifikasjon.md) — teste at `POST /api/review/commit` avviser fremmed `Origin` når PR #10 er integrert
+- [ ] 2026-12-02 [story-3-7a-spesifikasjon](983-2026-12-02-21-33-37-story-3-7a-spesifikasjon.md) — spørre Sebastian om status for Story 1.3 (ingen branch eller PR på remote 2.12)
