@@ -23,6 +23,23 @@ Bygge den deterministiske behandlingen av råsvar fra `AnalysisProvider` i kjern
 >
 > Stopp før du pusher eller oppretter PR, og gi meg en kort oppsummering av hva som er bygget og testresultatene.
 
+Prompt 2 (2026-12-01 kl. 14:55, etter at implementeringen var ferdig):
+
+> Jeg godkjenner specen, de tre presiseringene (ugyldig felt beholder verdien, rensTekst på merknader, løpenummer som id) og implementasjonen av Story 3.2.
+>
+> Gjør følgende nå:
+> 1. Kjør `git fetch` og sjekk om PR #8 (`feat/3-1-demo-modus`) allerede er merget til `origin/main`:
+>    - **Hvis PR #8 er merget:** merge `origin/main` inn i `feat/3-2-aktivitetsforslag-og-kildeutdrag`, kjør `npm test` og `npm run typecheck`, push og opprett PR mot `main`.
+>    - **Hvis PR #8 fortsatt er åpen:** push `feat/3-2-aktivitetsforslag-og-kildeutdrag` og opprett PR med `--base feat/3-1-demo-modus` (slik at diffen kun viser Story 3.2 og automatisk flyttes til `main` når PR #8 merges).
+> 2. Nevn i PR-beskrivelsen:
+>    - At Story 3.2 er bygget med TDD (281 grønne tester, `typecheck` og `build` OK), inkludert strukturkontroll, feltstatus via `valider()` og verifisering av kildeutdrag mot `sammenligningsnokkel`.
+>    - De tre presiseringene fra specen, og at den ene `todo`-testen på ekte demo-svar lukkes sammen med `manifest.json` når Lars sine testdokumenter er merget.
+>    - At KI-loggen for Story 3.2 venter på kontroll (`Kontrollert av: ...`) fra Sebastian eller Lars.
+>
+> Gi meg lenken til PR-en når den er opprettet!
+
+Promptene ble skrevet av Elias Wahlquist Sønsteng (brukernavn «Geiten» i Claude-prosjektet) og videreformidlet til Claude Code på Macen av prosjektets koordinator-Claude. Koordinatorens egne overleveringstekster er ikke gjengitt her.
+
 ## Hva KI leverte
 
 - Spec etter BMAD-malen (`_bmad-output/implementation-artifacts/spec-3-2-…md`) med I/O-matrise for alle eksemplene i akseptansekriteriene.
@@ -45,3 +62,15 @@ Bygge den deterministiske behandlingen av råsvar fra `AnalysisProvider` i kjern
 ## Kontroll og avvik
 
 `bmad-build` sin sjekkpunkt-godkjenning av specen ble tolket som gitt gjennom promptens eksplisitte beskjed om å implementere. Specen bør leses i PR-reviewen, og `bmad-code-review` kjøres i fersk økt, helst av et annet gruppemedlem.
+
+## Godkjenning av spec (sjekkpunkt)
+
+Tilføyd 2026-12-02 etter code review av PR #9, ut fra trådhistorikken i Claude-prosjektet, specen og commitene. Ingen godkjenning er konstruert i ettertid.
+
+- 2026-12-01 kl. 14:44: Prompt 1 ba om `bmad-build` for Story 3.2 og om å stoppe før push og PR. Den ba ikke eksplisitt om å stoppe etter specen.
+- Ca. kl. 14:47: Specen ble skrevet (route `dispatch`). Agenten stoppet ikke ved CHECKPOINT 1 og implementerte i samme økt. Agenten opplyste selv om tolkningen (avsnittet over og svaret kl. 14:54).
+- Kl. 14:54: Oppsummering til Elias med ferdig implementasjon.
+- Kl. 14:55: Elias godkjente specen, de tre presiseringene og implementasjonen skriftlig (prompt 2), altså etter implementeringen.
+- Elias' vurdering (2026-12-02): Arbeidet er gjennomført av ham og godkjent av Lars, og han ser det ikke som et prosessavvik.
+- Code review fra Lars Tellef Risøy (PR #9, 2026-12-01): «Request changes». Om forløpet skal regnes som prosessavvik etter gruppens regler, avklares mellom Elias og Lars.
+
