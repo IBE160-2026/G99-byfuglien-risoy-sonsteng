@@ -24,6 +24,22 @@ Bygge demo-modus (FR-18, FR-30, C-5) slik at kjerneflyten kan kjøres determinis
 >
 > Stopp før du pusher eller oppretter PR, og gi meg en oppsummering av hva som er implementert, testresultater (`npm test`, `npm run typecheck`, `npm run build`) og eventuelle åpne punkter.
 
+Prompt 2 (2026-12-01 kl. 14:42, etter at implementeringen var ferdig):
+
+> Jeg har sjekket demo-merket visuelt i nettleser med `npm run demo` på `http://127.0.0.1:3000` — merket vises i toppfeltet med 2 px stiplet ramme som forventet.
+>
+> Gjør følgende nå:
+> 1. Noter resultatet av den manuelle nettlesersjekken av demo-merket i KI-loggen og sesjonsloggen for Story 3.1 (og merk tydelig at Story 3.1 gjenstår på å låse `testdata/demo/manifest.json` og demo-svarene så snart Lars har merget minimums-testdokumentene).
+> 2. Commit denne siste loggoppdateringen på `feat/3-1-demo-modus`.
+> 3. Push `feat/3-1-demo-modus` og opprett PR mot `main`. Nevn i PR-beskrivelsen:
+>    - At kjernen i Story 3.1 er klar (225/225 tester grønne, `typecheck` og `build` OK, manuell sjekk av demo-merket gjennomført).
+>    - Presiseringen innenfor AD-16 om at `AnalysisProvider` returnerer `unknown` frem til strukturkontrollen i Story 3.2.
+>    - At manifestet og demo-svarene fylles inn og låses så snart Lars sine testdokumenter er merget inn i `main`, og at KI-loggen venter på kontroll av Sebastian eller Lars.
+>
+> Gi meg lenken til PR-en når den er opprettet!
+
+Promptene ble skrevet av Elias Wahlquist Sønsteng (brukernavn «Geiten» i Claude-prosjektet) og videreformidlet til Claude Code på Macen av prosjektets koordinator-Claude. Koordinatorens egne overleveringstekster er ikke gjengitt her.
+
 ## Hva KI leverte
 
 - Spec etter BMAD-malen (`_bmad-output/implementation-artifacts/spec-3-1-…md`) og `epic-3-context.md`.
@@ -49,3 +65,16 @@ Bygge demo-modus (FR-18, FR-30, C-5) slik at kjerneflyten kan kjøres determinis
 ## Gjenstår i Story 3.1
 
 `testdata/demo/manifest.json` og demo-svarene er ikke låst. De fylles inn og hashes så snart Lars har merget minimums-testdokumentene i `main`; da må dekningsmatrisen og de 15 demo-kanttilfellene også kontrolleres.
+
+## Godkjenning av spec (sjekkpunkt)
+
+Tilføyd 2026-12-02 etter code review av PR #8, ut fra trådhistorikken i Claude-prosjektet, specen og commitene. Ingen godkjenning er konstruert i ettertid.
+
+- 2026-12-01 kl. 14:20: Prompt 1 ba om `bmad-build` for Story 3.1 og om å stoppe før push og PR. Den ba ikke eksplisitt om å stoppe etter specen.
+- Ca. kl. 14:22–14:25: Specen ble skrevet (route `dispatch`). `bmad-build` krever da at agenten stopper ved CHECKPOINT 1 og venter på menneskelig godkjenning. Det skjedde ikke, og implementeringen startet i samme økt.
+- Kl. 14:38: Første melding til Elias etter oppstart, med ferdig implementasjon og testresultater.
+- Kl. 14:42: Prompt 2 godkjente nettlesersjekken, push og PR og presiseringen om `AnalysisProvider` (AD-16). Specen som helhet ble ikke godkjent eksplisitt, verken før eller etter implementeringen.
+- Elias' vurdering (2026-12-02): Arbeidet er gjennomført av ham og godkjent av Lars, og han ser det ikke som et prosessavvik.
+- Code review fra Lars Tellef Risøy (PR #8, 2026-12-01): «Request changes». Om forløpet skal regnes som prosessavvik etter gruppens regler, avklares mellom Elias og Lars.
+- Tiltak: Fra 2026-12-02 stopper agenten etter specen og venter på skriftlig godkjenning. Forslaget om en felles regel (G5) legges fram for gruppen.
+
