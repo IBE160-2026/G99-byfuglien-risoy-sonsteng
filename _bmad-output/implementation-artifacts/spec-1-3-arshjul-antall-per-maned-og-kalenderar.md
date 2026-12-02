@@ -2,9 +2,10 @@
 title: 'Story 1.3: Årshjul med antall aktiviteter per måned og valg av kalenderår'
 type: 'feature'
 created: '2026-12-02'
-status: 'ready-for-dev'
+status: 'done'
 route: 'dispatch'
 review_loop_iteration: 0
+baseline_commit: '58e02ff7ee501173b5d0b3d6d85e50cf6b92ba0d'
 context:
   - '{project-root}/_bmad-output/implementation-artifacts/epic-1-context.md'
 ---
@@ -80,14 +81,14 @@ context:
 ## Tasks & Acceptance
 
 **Execution:**
-- [ ] `shared/dato.ts`, `tests/shared/dato.test.ts` -- `idag(klokke)` (lokal dato som `ÅÅÅÅ-MM-DD`), `bererManed(startdato, sluttdato, ar, maned)`, `bererAr(startdato, sluttdato, ar)`; startårradene testes med `TZ=Europe/Oslo` og `TZ=America/New_York` satt i testen, så en UTC-basert løsning feiler
-- [ ] `shared/grenser.ts` -- `HENTE_FRIST_MS = 30_000`
-- [ ] `client/src/arshjul/aktiviteterPerManed.ts`, `tests/client/aktiviteterPerManed.test.ts` -- tolv lister (januar–desember) med aktivitetene som berører hver måned; 1.4 regner fordelingen av samme lister
-- [ ] `client/src/plan/hentPlan.ts`, `client/src/plan/usePlan.ts`, `tests/client/plan.test.tsx` -- ett kall per `App`-instans (ikke modulglobalt), frist, tilstandene henter/klar/feil, `settAktiviteter(heleListen)`; resultatet er `{ utfall: 'hentet'; aktiviteter } | { utfall: 'feil'; code?; message? }`; opprydding i effekten må ikke gjøre det ene kallet verdiløst
-- [ ] `client/src/arshjul/Arshjul.tsx` + CSS, `tests/client/Arshjul.test.tsx` -- SVG med tolv like sektorer, januar øverst, med klokka; forkortet navn, antall, tom måned, år i sentrum; geometrien regnes i faktiske piksler fra diameteren (ingen skalerende `viewBox` på tekst), og diameteren er vindushøyden minus plassen til toppfelt og marg, avgrenset til 720–900; beholderen har `role="application"` med navn «Årshjul ‹år›» så piltastene når appen også med skjermleser, og hver måned har `role="img"` med tilgjengelig navn («Juli 2026, 0 aktiviteter»), roterende `tabindex`, piltaster (høyre/ned neste, venstre/opp forrige), Home/End; `preventDefault` på disse og mellomrom, taster med Ctrl, Alt eller Meta ignoreres. Fokusring bare ved `:focus-visible`: 3 px `--color-focus` med 3 px `--color-focus-offset`, i et lag over alle sektorer med luft rundt hjulet så ringen ikke klippes; global `outline` slås av for månedselementene; reglene i `Arshjul.css`
-- [ ] `client/src/arshjul/Arvelger.tsx` + CSS, `tests/client/Arvelger.test.tsx` -- `<nav aria-label="Kalenderår">` med ◀, forrige år, valgt år (`aria-current="page"`, ikke knapp), neste år, ▶; ◀/▶ heter «Forrige kalenderår, ‹år›» / «Neste kalenderår, ‹år›»; stabile React-nøkler per posisjon, så fokus blir på samme knapp etter bytte (den viser da neste år i rekken)
-- [ ] `client/src/App.tsx`, `App.css`, `tests/client/App.test.tsx` -- `App({ klokke })`; velgeren i toppfeltet etter produktnavnet; F1 med overskrift, hjul, forklaring og meldinger
-- [ ] `README.md` -- status: årshjulet vises
+- [x] `shared/dato.ts`, `tests/shared/dato.test.ts` -- `idag(klokke)` (lokal dato som `ÅÅÅÅ-MM-DD`), `bererManed(startdato, sluttdato, ar, maned)`, `bererAr(startdato, sluttdato, ar)`; startårradene testes med `TZ=Europe/Oslo` og `TZ=America/New_York` satt i testen, så en UTC-basert løsning feiler
+- [x] `shared/grenser.ts` -- `HENTE_FRIST_MS = 30_000`
+- [x] `client/src/arshjul/aktiviteterPerManed.ts`, `tests/client/aktiviteterPerManed.test.ts` -- tolv lister (januar–desember) med aktivitetene som berører hver måned; 1.4 regner fordelingen av samme lister
+- [x] `client/src/plan/hentPlan.ts`, `client/src/plan/usePlan.ts`, `tests/client/plan.test.tsx` -- ett kall per `App`-instans (ikke modulglobalt), frist, tilstandene henter/klar/feil, `settAktiviteter(heleListen)`; resultatet er `{ utfall: 'hentet'; aktiviteter } | { utfall: 'feil'; code?; message? }`; opprydding i effekten må ikke gjøre det ene kallet verdiløst
+- [x] `client/src/arshjul/Arshjul.tsx` + CSS, `tests/client/Arshjul.test.tsx` -- SVG med tolv like sektorer, januar øverst, med klokka; forkortet navn, antall, tom måned, år i sentrum; geometrien regnes i faktiske piksler fra diameteren (ingen skalerende `viewBox` på tekst), og diameteren er vindushøyden minus plassen til toppfelt og marg, avgrenset til 720–900; beholderen har `role="application"` med navn «Årshjul ‹år›» så piltastene når appen også med skjermleser, og hver måned har `role="img"` med tilgjengelig navn («Juli 2026, 0 aktiviteter»), roterende `tabindex`, piltaster (høyre/ned neste, venstre/opp forrige), Home/End; `preventDefault` på disse og mellomrom, taster med Ctrl, Alt eller Meta ignoreres. Fokusring bare ved `:focus-visible`: 3 px `--color-focus` med 3 px `--color-focus-offset`, i et lag over alle sektorer med luft rundt hjulet så ringen ikke klippes; global `outline` slås av for månedselementene; reglene i `Arshjul.css`
+- [x] `client/src/arshjul/Arvelger.tsx` + CSS, `tests/client/Arvelger.test.tsx` -- `<nav aria-label="Kalenderår">` med ◀, forrige år, valgt år (`aria-current="page"`, ikke knapp), neste år, ▶; ◀/▶ heter «Forrige kalenderår, ‹år›» / «Neste kalenderår, ‹år›»; stabile React-nøkler per posisjon, så fokus blir på samme knapp etter bytte (den viser da neste år i rekken)
+- [x] `client/src/App.tsx`, `App.css`, `tests/client/App.test.tsx` -- `App({ klokke })`; velgeren i toppfeltet etter produktnavnet; F1 med overskrift, hjul, forklaring og meldinger
+- [x] `README.md` -- status: årshjulet vises
 
 **Acceptance Criteria:**
 - Given klokken 28.11.2026, when appen starter, then F1 viser 2026 og det er sendt nøyaktig ett `GET /api/activities` [auto]
@@ -104,9 +105,43 @@ context:
 
 ## Implementation Notes
 
+- AD-5-testen i `tests/shared/dato.test.ts` er endret: `Date` er nå tillatt i `idag()` (klokken og lokale datodeler), ellers ikke i filen.
+- `App` eier også tabulatorstoppets måned (`tabulatormaned` / `onTabulatormaned` til `Arshjul`), for 2.1.
+- Hjulets størrelse: vindushøyde − 125 px (toppfelt 77, marg i `main` 2 × 16, luft rundt sirkelen 2 × 8), avgrenset til 720–900. Den loddrette margen i `.app-main` er derfor endret fra 24 til 16 px; konstanten i `Arshjul.tsx` må følge endringer i toppfelt eller marg.
+- Meldingen om tomt år står i det samme `role="status"`-området som «Henter planen …», så den også leses opp ved bytte av år.
+- «Ingen aktiviteter» står på to linjer, så teksten holder seg innenfor sektoren ved 720 px.
+- Fokusringen er ett lag sist i SVG-en som følger tabulatorstoppet og vises med `:has(.arshjul__maned:focus-visible)`.
+- Prøve i hodeløs Edge (bygd app, fiktiv planfil i midlertidig mappe) 2026-12-03: ved 845, 945 og 1080 px vindushøyde ingen rulling, diameter 720/820/900, toppfelt 77 px, all tekst i hjulet innenfor egen sektor; Tab går toppfelt → januar; piltaster/Home/End/mellomrom ruller ikke; ring ved tastatur, ikke ved museklikk; skadet planfil gir serverens melding uten hjul. Dette erstatter ikke de manuelle kontrollene under «Verification», som ikke er utført.
+
 ## Spec Change Log
 
 ## Review Triage Log
+
+Review 2026-12-03 med tre lag (blind-hunter BH, edge-case-hunter EC, verification-gap VG) på diffen fra `baseline_commit`. Ingen intent_gap eller bad_spec.
+
+| # | Funn | Vurdering | Rute | Bevis |
+|---|---|---|---|---|
+| EC1 | Håndredigert planfil med ugyldige eller omvendte datoer telles feil | low | defer | `json-store.ts` validerer bare form (`z.string()`); stammer fra 1.2 |
+| EC2, BH1 | Tekstkolonnen kollapser i smalt vindu og midtstilt rad klippes | medium | patch (utført) | `App.css`: `min-width: 12em`, `safe center`; teksten står fortsatt ved siden av hjulet |
+| EC3 | `font`-regler nullstiller `tabular-nums` i hjulet | low | patch (utført) | rekkefølgen i `Arshjul.css` var feil; direkte retting |
+| BH2 | Museklikk flytter tabulatorstoppet, og testene fanger ikke fokus | false | avvist | spesifikasjonen sier sist fokuserte måned beholder stoppet; klikk åpner og endrer ingenting synlig |
+| BH3 | Bytte til år med aktiviteter annonseres ikke | low | avvist | EXPERIENCE.md › Annonsering lister ikke årbytte; krever nytt live-område |
+| BH4 | Ingen opplysning om piltastene | low | avvist | spinen krever bare tilgjengelig navn per måned; mockens tekst nevner også Enter og tas med i 2.1 |
+| BH5 | Nabotallene heter bare årstallet | low | avvist | de står i `nav` med navn «Kalenderår»; ny mikrotekst nødvendig |
+| BH6 | Feilårsaker ved henting logges ikke | low | avvist | bare utviklerulempe; krever ny logging i klienten |
+| BH7 | Feilmeldingene kan villede | low | avvist | ordlyden er fastsatt i matrisen og er [FORELØPIG]; tas i UX-godkjenningen |
+| BH8 | `bererManed` kontrollerer ikke månedsnummeret | false | avvist | eneste kaller (`aktiviteterPerManed`) gir 1–12 |
+| BH9 | Velgeren kan nå år -1 og 10000 | low | avvist | krever over 2000 klikk; datofunksjonene teller 0 der |
+| BH10, VG3 | Sektortesten beskytter ikke todelt «Ingen aktiviteter» | low | patch (utført) | test for to `tspan`; faktisk tekstbredde er manuell kontroll |
+| BH11, VG5 | Hjulstørrelsen avhenger av en toppfelthøyde ingen test måler | low | defer | jsdom har ikke layout; manuell kontroll, og 1.5B må ta hensyn til meldingsstripen |
+| BH12 | Månedslistene beregnes på nytt ved hver rendring | low | avvist | liten plan; memoisering gir kompleksitet uten merkbar gevinst |
+| BH13 | Åpent punkt 9 i `epics.md` om piltaster er ikke lukket | low | defer | avgjort av Lars (1A); rettes med `bmad-correct-course` sammen med `DESIGN.md` |
+| BH14 | KI-logg, prøveskript og manuelle kontroller mangler i diffen | low | avvist | prosesskrav, ikke kodefeil; KI-logg utarbeides som utkast ved øktslutt |
+| VG1 | Meldingen om tomt år er ikke bundet til `role="status"` | medium | patch (utført) | mutasjon besto alle tester; testen krever nå samme node |
+| VG2 | Startår i lokal tid er ikke beskyttet i `App` under UTC-CI | medium | patch (utført) | testene setter nå `TZ`; UTC-mutasjon feiler |
+| VG4 | Fokusring og stilark kontrolleres bare som tekst | low | defer | krever nettlesertest; ny avhengighet er utenfor storyen |
+
+Etter rettelsene: `npm test` 319 grønne, `npm run typecheck` og `npm run build` uten feil.
 
 ## Design Notes
 
