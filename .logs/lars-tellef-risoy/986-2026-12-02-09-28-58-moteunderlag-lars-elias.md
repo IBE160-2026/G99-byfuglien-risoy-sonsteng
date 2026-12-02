@@ -29,3 +29,8 @@ Forberede møtet med Elias om testplanparametere, eval-fasit og reviewfunnene i 
 - Gruppen avklarer samlet kapasitet og arbeidsfordeling, blant annet Story 2.6 og 3.7a ved kontrollpunktet 4.12 og reviewer for PR #11.
 - Etter merge av PR #11: `sprint-plan.md` (Gjenstående avklaringer) omtaler fortsatt testmengden for NFR-6 som forslag, i tillegg til `epics.md`.
 - KI-loggen for økten må kontrolleres og godkjennes før den lagres.
+
+#### Tillegg kl. 09:31 – godkjenning, commit og push
+- Lars godkjente commit av møteunderlaget og push. Møteunderlaget er committet i 75603e3 og pushet på `planning/lars-testplan` sammen med loggen.
+- KI-loggen legges fram for Lars til kontroll og er fortsatt ikke lagret.
+- Videre arbeid med testplanen og testdokumentene avventer møtet med Elias.
