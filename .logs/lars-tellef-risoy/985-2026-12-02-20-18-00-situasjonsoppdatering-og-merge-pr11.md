@@ -26,3 +26,29 @@ Få oversikt ved oppstart av ny arbeidsøkt, kontrollere godkjenningen av spesif
 - `planning/lars-testplan`: merge `main` og løs konflikten i `issues.md` (behold begge sider).
 - Ved ny review av PR #8–#10: ta med avviket mellom `sprint-status.yaml` og spesifikasjonsstatus.
 - KI-logg for økten må utarbeides og kontrolleres.
+
+#### Tillegg kl. 20:25 – ChatGPT-kontroll, CI på `main` og mergekonflikter
+- Lars videreformidlet ChatGPT-kontrollen: **GODKJENT MED MERKNAD**; håndteringen av PR #11 er godkjent.
+- CI på `main` for bbf94b6: begge jobbene (Node 24 og 26) er `success`. Treet i bbf94b6 er identisk med treet i fd47fbf.
+- Mergekonflikter, prøvd med `git merge-tree` uten å merge (`origin/main` bbf94b6):
+
+| Branch | Resultat |
+|---|---|
+| `feat/1-5-opprette-aktivitet` (e30c513) | Konflikt i `.logs/lars-tellef-risoy/issues.md`, én blokk |
+| `planning/lars-testplan` (94c44eb og lokal bfeac4c) | Konflikt i samme fil, én blokk |
+| `feat/1-5-opprette-aktivitet` mot `planning/lars-testplan` | Konflikt i samme fil |
+| `feat/3-1`, `feat/3-2` og `feat/3-3a` | Ingen konflikt |
+
+- Å beholde begge sider ukritisk gir dubletter, fordi begge sider har egne versjoner av de samme linjene. Anbefalt løsning når merge gjennomføres:
+  - G5 (tag): versjonen fra `main` (lukket) i begge branchene.
+  - Tre nye punkter fra `main` (PR #6, Story 3.7a, tellingsregelen til Sebastian): beholdes.
+  - `planning/lars-testplan`: «fastsette testplanparametrene» fra branchen (status 2.12); «minimum av testdokumenter» og «informere gruppen» fra `main` (status 1.12); A1 og G3 én gang; øvrige linjer fra branchen beholdes.
+  - `feat/1-5-opprette-aktivitet`: linjene for Story 1.5 fra branchen beholdes.
+- Ingen merge er gjort i de øvrige branchene.
+- Neste prioriterte arbeidsblokk (Lars): avgrenset re-review av PR #8–#10 i fersk kontekst, med utgangspunkt i tidligere funn og Elias' korrigeringer. Ikke startet. Eierskap til Story 3.7a avventer Lars. Testdokumentene holdes utenfor.
+
+Åpne punkter etter tillegget:
+- Re-review av PR #8–#10 (føres allerede i `issues.md`).
+- Beslutning om eierskap til Story 3.7a (føres allerede i `issues.md`).
+- Konfliktløsningen i `issues.md` etter anbefalingen over.
+- KI-loggen for økten er lagt fram som utkast og venter på godkjenning.
