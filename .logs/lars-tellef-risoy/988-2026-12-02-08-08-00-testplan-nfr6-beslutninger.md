@@ -23,3 +23,9 @@ Gå gjennom beslutningsgrunnlaget for testplan og evalueringsmetodikk før møte
 - Avklare om duplikater skal regnes med i «forslag brukeren må avvise».
 - Avgjøre hvem som lager ytelsestestdataene for NFR-6.
 - Etter merge av PR #11: oppdatere `epics.md` (tabellen over åpne punkter, punkt 4).
+
+#### Tillegg kl. 08:11 – godkjenning, commit og push
+- Lars bekreftet at samtlige belastningstilfeller beholdes, og godkjente commit og push.
+- Testplanfilene er committet i d2de0c1 og pushet på `planning/lars-testplan`.
+- Oppdateringen av `epics.md` avventer håndteringen av PR #11. Behovet følges opp i `issues.md`.
+- Øvrige beslutningspunkter avventer møtet med Elias.
