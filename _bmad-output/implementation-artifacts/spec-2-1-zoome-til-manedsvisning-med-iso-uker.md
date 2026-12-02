@@ -1,0 +1,108 @@
+---
+title: 'Story 2.1: Zoome fra årshjulet til månedsvisning med ISO-uker'
+type: 'feature'
+created: '2026-12-02'
+status: 'draft'
+route: 'dispatch'
+review_loop_iteration: 0
+context:
+  - '{project-root}/_bmad-output/implementation-artifacts/epic-2-context.md'
+---
+
+<frozen-after-approval reason="human-owned intent — do not modify unless human renegotiates">
+
+## Intent
+
+**Problem:** Troppssjefen ser bare antall per måned og kan ikke åpne en måned, se norske ukenumre eller bla mellom måneder.
+
+**Approach:** ISO-ukeberegning i `shared/dato.ts` og F2 med rutenett uten aktiviteter, månedsnavigasjon og retur til F1, koblet til årshjulet og «Ny aktivitet».
+
+## Boundaries & Constraints
+
+**Always:**
+- Kriteriene for Story 2.1 i `epics.md` gjelder ordrett.
+- Test først (TDD) for alt som kan verifiseres automatisk: skriv testen, se den feile av riktig grunn, gjør den grønn, refaktorer.
+- ISO-uker regnes i `shared/` med heltall, uten `Date` eller `date-fns`.
+- Ingen router; visningsvalget ligger i `App`. Visningsbytte henter ikke planen og nullstiller ingen annen tilstand.
+- UX-DR24 hører hit: fra F2 åpner begge datovelgerne på vist måned uten forhåndsvalg, også når feltet har tekst. Dagen i dag får fokus hvis den er i måneden, ellers den 1.
+- Lenken til ny aktivitet utenfor vist periode er «Gå til ‹måned år› →» (startdatoens måned) og åpner F2, fra F1 og F2. Den erstatter «Gå til ‹år›» fra 1.5.
+- Valgt måned i F1 vises med kant og panelbakgrunn på sektoren, teksten «Valgt: ‹måned år›» under hjulet og i månedens tilgjengelige navn.
+- Etter «Til årsvisning» står fokus på sist besøkte måned i hjulet.
+- Hjulets størrelsesregel (720–900 px, tekst i faste piksler) gjelder fortsatt, også med teksten under hjulet.
+- Bare CSS-variablene fra `global.css`; ny mikrotekst merkes [FORELØPIG].
+
+**Never:** aktivitetsblokker og «+N flere» (2.2), dagsoversikt (2.3), åpne aktivitet (2.4), «Last opp dokument», animasjon, nye avhengigheter, serverendringer.
+
+## I/O & Edge-Case Matrix
+
+| Scenario | Input / State | Expected Output / Behavior |
+|---|---|---|
+| Uke 1 ved nyttår | 28.12.2025; 29.12.2025; 30.12.2024 | uke/ISO-år 52/2025; 1/2026; 1/2025 |
+| Uke 53 | 31.12.2026; 02.01.2027; 03.01.2027; 04.01.2027 | tre ganger 53/2026; 1/2027 |
+| Forrige ISO-år i januar | 03.01.2021; 04.01.2021; 01.01.2023 | 53/2020; 1/2021; 52/2022 |
+| Vanlig og skuddår | 29.01.2026; 29.02.2032 | 5/2026; 9/2032 |
+| Rader | 12/2025; 1/2026; 3/2026 | 49–52, 1 (01.12.2025–04.01.2026); 1–5 (29.12.2025–01.02.2026); 9–14 (23.02–05.04.2026) |
+| Rader ved årsskifte | 12/2026; 1/2027; 1/2028 | 49–53; 53, 1–4 (fra 28.12.2026); 52, 1–5 |
+| Fire rader | 2/2021 | 5–8 (01.02–28.02.2021) |
+| Tom måned | mars 2026: tom plan, eller bare 01.04.2026 | hele rutenettet og «Ingen aktiviteter er lagt inn i mars 2026.» [FORELØPIG] |
+| Berører måneden | mars 2026: 28.02–01.03.2026 | ingen tom-melding |
+| Annet år etter retur | «Valgt: Januar 2027»; bytt til 2026 | ingen markering i 2026 |
+| Lagret i vist måned | F2 mars 2026: 31.03–02.04.2026 | melding uten lenke |
+| Lagret utenfor | F2 mars 2026: 01.04.2026 | «… Den vises ikke i mars 2026.» [FORELØPIG] og «Gå til april 2026 →» |
+| Lagret over årsskifte | F1 2025: 30.12.2026–02.01.2027 | «Den vises ikke i 2025.» og «Gå til desember 2026 →» |
+| Åpen melding | visningen byttes | blir stående; tilleggssetning og lenke følger vist periode |
+| Lenken velges | F1 eller F2 | F2 for målmåneden, fokus på sidetittelen |
+
+</frozen-after-approval>
+
+## Code Map
+
+[1.3] og [1.5] er implementert på `feat/1-5-opprette-aktivitet` (3f708ba), ikke på `main`.
+
+- `shared/dato.ts` -- [1.5] `ukedag` (0 = mandag), `leggTilDager`, `leggTilManeder`; [1.3] `bererManed(startdato, sluttdato, ar, maned)`, `idag(klokke)`
+- `client/src/App.tsx` -- [1.3] eier plan (`usePlan`), `valgtAr`, `tabulatormaned` og årvelger; [1.5] «Ny aktivitet», modal og meldingsstripe, fokus til «Ny aktivitet» etter «Lukk» og lenken
+- `client/src/arshjul/Arshjul.tsx` -- [1.3] måneder er `role="img"` i en `role="application"`-beholder (ingen knapperolle før 2.1), roterende `tabindex` styrt utenfra, piltaster går rundt, Home/End; mellomrom hindres; størrelsen måles fra hjulets plassering. 2.1 gir månedene `role="button"` og aktivering
+- `client/src/aktivitet/` -- [1.5] `felter/Datovelger.tsx` viser måneden til `fokusdato` (starter på `idag`); `LagretMelding.tsx` tar `valgtAr`, `onByttAr`; `NyAktivitetModal.tsx` tar `idag`
+- `client/src/felles/Modal.tsx` -- [1.5] gir fokus tilbake til utløseren
+- `_bmad-output/planning-artifacts/ux-designs/ux-G99-byfuglien-risoy-sonsteng-2026-11-02/mockups/key-f2-manedsvisning.html` -- tilstand A; dager utenfor måneden skrives «23.2»
+
+## Tasks & Acceptance
+
+**Execution** (test først):
+- [ ] `shared/dato.ts`, `tests/shared/dato.test.ts` -- `isoUke(dato) → { uke, ar }`, `ukerIManed(ar, maned) → { uke, ar, dager }[]` (ISO-år; sju `ÅÅÅÅ-MM-DD`, mandag først); matrisens uker og rader, også med `TZ` = `America/New_York` og `Pacific/Auckland`
+- [ ] `client/src/maned/Manedsrutenett.tsx` + CSS, test i `tests/client/` -- tabell: «Uke», Man–Søn, radoverskrift «Uke N», panelfarge og dempet dato utenfor måneden, tom-melding
+- [ ] `client/src/maned/Manedsnavigasjon.tsx` + CSS, test -- ◀, forrige måned, sidetittel (`h1`, fokuserbar uten tabulatorstopp), neste måned, ▶, «Til årsvisning (‹år›)»; «Forrige måned: Februar 2026», «Neste måned: April 2026»
+- [ ] `client/src/arshjul/Arshjul.tsx`, test -- klikk, Enter, mellomrom (uten rulling) åpner måneden; markert måned; tabulatorstoppet kan settes utenfra
+- [ ] `client/src/App.tsx`, `App.css`, `tests/client/App.test.tsx` -- F1/F2 og sist besøkte måned; i F2 erstatter månedsnavigasjonen årvelgeren, foran «Ny aktivitet»
+- [ ] `client/src/aktivitet/`, tester -- valgfri startmåned for datovelgeren; `LagretMelding` mot vist år eller måned med ny lenke; oppdater 1.5-testene
+- [ ] `README.md` -- status: månedsvisning
+
+**Acceptance Criteria** (utover `epics.md` og matrisen):
+- Given F2, when måneden byttes med ◀, ▶ eller nabonavn, then fokus står på sidetittelen [auto]
+- Given hentet plan, when F2 åpnes, byttes og lukkes, then `fetch` kalles ikke på nytt [auto]
+
+## Implementation Notes
+
+## Spec Change Log
+
+## Review Triage Log
+
+## Design Notes
+
+- **Avgjort av agenten innenfor Lars' utvidede forhåndsgodkjenning 2026-12-02 (ikke gjennomlest):** plasseringen av «Valgt:» (under hjulet, ikke i sektoren), fokus etter «Til årsvisning», spesifikasjonens lengde (ikke talt) og rekkefølgen: bygger på `feat/1-5-opprette-aktivitet`; kan ikke merges før 1.3 og 1.5.
+- Hjulets tilgjengelighetsmodell fra 1.3 utvides: mockens tekst om piltaster og Enter vurderes som beskrivelse av hjulet.
+
+- Avvik fra `epics.md`, til `bmad-correct-course`: de tekniske notatene sier `date-fns` internt og navnene `aar`/`ukerIMaaned`; her brukes heltall og kodens `ar`/`maned`. 1.5-lenken «Gå til ‹år›» avløses, i tråd med EXPERIENCE.md › Returregler.
+- Wireframens tom-måned uten rutenett og mockens «Forrige måned (februar 2026)» viker for spine og kriterier.
+- ISO-år = torsdagens år; uken telles fra 1. januar det året. Testes innenfor 0001–9999.
+
+## Verification
+
+**Commands:**
+- `npm test`, `npm run typecheck`, `npm run build` -- alle grønne
+
+**Manual checks** (story-eier; ikke verifisert før resultat er notert):
+- Edge og Chrome, 1920 × 1080: måneder med 4 og 6 rader; dager utenfor måneden og markeringen i F1 skilles i gråtoner; ingen zoomanimasjon; projektor [VALIDERES]
+- Bare tastatur: F1 → F2 → over årsskiftet → F1; synlig fokus og tabulatorrekkefølge; ingen fokusring etter museklikk
+- Windows Narrator: sidetittel, navigasjonsknapper, kolonne- og radoverskrifter, markert måned
+- NFR-6: visningsbytte under 1 s med testmengden i testplanen (OQ-10, åpen)
