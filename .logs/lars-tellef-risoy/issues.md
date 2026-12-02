@@ -66,4 +66,4 @@
 - [ ] 2026-12-02 [moteunderlag-lars-elias](986-2026-12-02-09-28-58-moteunderlag-lars-elias.md) — Origin-sjekken (D1, PR #10): reprodusere mulig 403 i `npm run dev` og teste løsningen før den godkjennes
 - [ ] 2026-12-02 [moteunderlag-lars-elias](986-2026-12-02-09-28-58-moteunderlag-lars-elias.md) — gruppen avklarer samlet kapasitet og arbeidsfordeling, blant annet Story 2.6 og 3.7a ved kontrollpunktet 4.12 og reviewer for PR #11
 - [ ] 2026-12-02 [moteunderlag-lars-elias](986-2026-12-02-09-28-58-moteunderlag-lars-elias.md) — etter merge av PR #11: `sprint-plan.md` (Gjenstående avklaringer) omtaler fortsatt testmengden for NFR-6 som forslag; rettes sammen med `epics.md`
-- [ ] 2026-12-02 [moteunderlag-lars-elias](986-2026-12-02-09-28-58-moteunderlag-lars-elias.md) — kontrollere og godkjenne KI-loggen for møteforberedelsen før den lagres i `docs/ki-logg/`
+- [x] 2026-12-02 [moteunderlag-lars-elias](986-2026-12-02-09-28-58-moteunderlag-lars-elias.md) — kontrollere og godkjenne KI-loggen for møteforberedelsen før den lagres i `docs/ki-logg/` (løst 2026-12-02: godkjent av Lars og lagret)
