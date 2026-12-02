@@ -145,7 +145,8 @@ describe('analysepipelinen (AD-8)', () => {
   });
 
   it('avviser tom tekst og bare hvitt rom med NO_TEXT, og leverandøren kalles ikke', async () => {
-    for (const tekst of ['', '   ', '\r\n\t \n']) {
+    // Also over the text limit: NO_TEXT comes before TEXT_TOO_LONG (AD-8; review of PR #10, P2).
+    for (const tekst of ['', '   ', '\r\n\t \n', ' '.repeat(MAX_TEXT_CHARS + 1)]) {
       const leverandor = falskLeverandor();
       const analyse = createAnalyse({ textExtractor: falskUttrekk(tekst), analysisProvider: leverandor });
       expect(await avvisning(analyse.analyser(docxBytes(), signal()))).toBe('NO_TEXT');
@@ -162,7 +163,9 @@ describe('analysepipelinen (AD-8)', () => {
     await expect(
       lag(`${'a'.repeat(MAX_TEXT_CHARS - 2)}\r\né`).analyser(docxBytes(), signal()),
     ).resolves.toEqual([]);
-    expect(leverandor.analyser).toHaveBeenCalledTimes(2);
+    // Code points, not UTF-16 units: 100 000 emoji (200 000 units) pass (review of PR #10, P1).
+    await expect(lag('👍'.repeat(MAX_TEXT_CHARS)).analyser(docxBytes(), signal())).resolves.toEqual([]);
+    expect(leverandor.analyser).toHaveBeenCalledTimes(3);
 
     expect(await avvisning(lag('a'.repeat(MAX_TEXT_CHARS + 1)).analyser(docxBytes(), signal()))).toBe(
       'TEXT_TOO_LONG',
@@ -170,7 +173,7 @@ describe('analysepipelinen (AD-8)', () => {
     expect(await avvisning(lag('👍'.repeat(MAX_TEXT_CHARS + 1)).analyser(docxBytes(), signal()))).toBe(
       'TEXT_TOO_LONG',
     );
-    expect(leverandor.analyser).toHaveBeenCalledTimes(2);
+    expect(leverandor.analyser).toHaveBeenCalledTimes(3);
   });
 
   it('slipper feil fra leverandøren og strukturkontrollen gjennom', async () => {

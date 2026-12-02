@@ -26,7 +26,17 @@ const UKJENT_TEKST = ['FIKTIVT DOKUMENT – kun til testing', 'Et annet dokument
 const FILNAVN = 'Hemmelig ordre – FIKTIV.docx';
 
 /** Text from the documents that must never appear in the server log (NFR-2). */
-const HEMMELIGE_BITER = ['Skyteøvelse', 'Rena', 'befal', 'FIKTIVT', 'Ingen aktiviteter', 'Hemmelig ordre', 'Møte'];
+const HEMMELIGE_BITER = [
+  'Skyteøvelse',
+  'Rena',
+  'befal',
+  'FIKTIVT',
+  'Ingen aktiviteter',
+  'Hemmelig ordre',
+  'Møte',
+  // The file name as it is sent in the header (review of PR #10, P4).
+  encodeURIComponent(FILNAVN),
+];
 
 const kontrollsvar = [
   {
@@ -216,6 +226,8 @@ describe('POST /api/analyze i demo-modus', () => {
     over.set(lagDocx());
     feil(await postBytes(port, '/api/analyze', over), 413, 'FILE_TOO_LARGE');
     feil(await postBytes(port, '/api/analyze', over, { chunked: true }), 413, 'FILE_TOO_LARGE');
+    // The server keeps running and takes a new analysis (NFR-2; review of PR #10, P6).
+    expect((await postBytes(port, '/api/analyze', lagDocx())).status).toBe(200);
   });
 
   it('gir DOCUMENT_UNREADABLE for en avkortet .docx, og serveren tar imot en ny analyse etterpå (NFR-2)', async () => {
@@ -292,15 +304,29 @@ describe('POST /api/analyze: sperre og feil fra leverandøren', () => {
     spionerPaLogg();
     const startetServer = await start({ analyser: async () => [{ tittel: 'Skyteøvelse på Rena' }] }, false);
     server = startetServer.server;
+    const forTilstand = await dataTilstand();
     feil(await postBytes(startetServer.port, '/api/analyze', lagDocx()), 502, 'ANALYSIS_FAILED');
+    expect(await dataTilstand()).toBe(forTilstand);
     for (const bit of HEMMELIGE_BITER) expect(loggtekst()).not.toContain(bit);
+  });
+
+  it('gir demoMode: false i et vellykket svar i vanlig modus (AD-10; review of PR #10, P3)', async () => {
+    const startetServer = await start({ analyser: async () => kontrollsvar }, false);
+    server = startetServer.server;
+    const res = await postBytes(startetServer.port, '/api/analyze', lagDocx());
+    expect(res.status, res.body).toBe(200);
+    const svar = AnalyzeResponse.parse(JSON.parse(res.body));
+    expect(svar.demoMode).toBe(false);
+    expect(svar.forslag).toHaveLength(1);
   });
 
   it('gir INTERNAL_ERROR når demo-manifestet mangler, uten dokumentinnhold eller sti i loggen', async () => {
     spionerPaLogg();
     const startetServer = await start(createDemoAnalysisProvider({ demoDir: path.join(mappe, 'finnes-ikke') }), true);
     server = startetServer.server;
+    const forTilstand = await dataTilstand();
     feil(await postBytes(startetServer.port, '/api/analyze', lagDocx()), 500, 'INTERNAL_ERROR');
+    expect(await dataTilstand()).toBe(forTilstand);
     const tekst = loggtekst();
     for (const bit of HEMMELIGE_BITER) expect(tekst).not.toContain(bit);
     expect(tekst).not.toContain(mappe);

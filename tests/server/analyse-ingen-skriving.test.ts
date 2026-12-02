@@ -34,6 +34,23 @@ const { skrivinger, pakkInn } = vi.hoisted(() => {
     'mkdtempSync',
     'mkdirSync',
     'openSync',
+    // Added after the review of PR #10 (P5).
+    'renameSync',
+    'copyFileSync',
+    'write',
+    'writeSync',
+    'writev',
+    'writevSync',
+    'truncate',
+    'truncateSync',
+    'ftruncate',
+    'ftruncateSync',
+    'cp',
+    'cpSync',
+    'symlink',
+    'symlinkSync',
+    'link',
+    'linkSync',
   ] as const;
   const skrivinger = { aktiv: false, kall: [] as string[] };
 
@@ -62,6 +79,8 @@ vi.mock('node:fs/promises', async (importOriginal) => {
 vi.mock('node:fs', async (importOriginal) => {
   const original = await importOriginal<Record<string, unknown>>();
   const innpakket = pakkInn(original, 'fs');
+  // fs.promises reached through node:fs (review of PR #10, P5).
+  innpakket.promises = pakkInn(original.promises as Record<string, unknown>, 'fs.promises');
   return { ...innpakket, default: innpakket };
 });
 
@@ -122,6 +141,17 @@ describe('analysen skriver aldri til disk (FR-16, C-7)', () => {
     await writeFile(path.join(mappe, 'kontroll.txt'), 'x');
     skrivinger.aktiv = false;
     expect(skrivinger.kall).toEqual(['fs/promises.writeFile']);
+  });
+
+  it('spionen fanger også fs.promises via node:fs og synkrone kall som renameSync (kontroll av testen selv)', async () => {
+    const fs = await import('node:fs');
+    const fil = path.join(mappe, 'kontroll2.txt');
+    skrivinger.kall = [];
+    skrivinger.aktiv = true;
+    await fs.promises.writeFile(fil, 'x');
+    fs.renameSync(fil, `${fil}.ny`);
+    skrivinger.aktiv = false;
+    expect(skrivinger.kall).toEqual(['fs.promises.writeFile', 'fs.renameSync']);
   });
 
   it.each([
