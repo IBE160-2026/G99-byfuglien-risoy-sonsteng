@@ -5,6 +5,7 @@
  */
 
 const DATO_MONSTER = /^(\d{4})-(\d{2})-(\d{2})$/;
+const VISNING_MONSTER = /^(\d{2})\.(\d{2})\.(\d{4})$/;
 
 export function erSkuddar(ar: number): boolean {
   return (ar % 4 === 0 && ar % 100 !== 0) || ar % 400 === 0;
@@ -32,4 +33,96 @@ export function erGyldigDato(verdi: string): boolean {
  */
 export function sammenlignDato(a: string, b: string): number {
   return a < b ? -1 : a > b ? 1 : 0;
+}
+
+interface Datodeler {
+  ar: number;
+  maned: number;
+  dag: number;
+}
+
+/** The parts of a valid ÅÅÅÅ-MM-DD date. */
+function delOpp(dato: string): Datodeler {
+  const [ar = 0, maned = 0, dag = 0] = dato.split('-').map(Number);
+  return { ar, maned, dag };
+}
+
+function settSammen({ ar, maned, dag }: Datodeler): string {
+  const to = (tall: number) => String(tall).padStart(2, '0');
+  return `${String(ar).padStart(4, '0')}-${to(maned)}-${to(dag)}`;
+}
+
+/**
+ * The only interpretation of a date typed by the user: exactly dd.mm.åååå and a
+ * real calendar date; whitespace before and after is removed. Returns
+ * ÅÅÅÅ-MM-DD, or undefined for anything else.
+ */
+export function tolkVisningsdato(tekst: string): string | undefined {
+  const treff = VISNING_MONSTER.exec(tekst.trim());
+  if (treff === null) return undefined;
+  const dato = `${treff[3]}-${treff[2]}-${treff[1]}`;
+  return erGyldigDato(dato) ? dato : undefined;
+}
+
+/** A valid date as dd.mm.åååå, for the user interface only. */
+export function formaterDato(dato: string): string {
+  const [ar, maned, dag] = dato.split('-');
+  return `${dag}.${maned}.${ar}`;
+}
+
+/** «24.03.2026» for one day, otherwise «24.03.2026–25.03.2026». */
+export function formaterPeriode(startdato: string, sluttdato: string): string {
+  return startdato === sluttdato ? formaterDato(startdato) : `${formaterDato(startdato)}–${formaterDato(sluttdato)}`;
+}
+
+/*
+ * Day arithmetic on the proleptic Gregorian calendar with whole numbers only:
+ * a date is converted to a day number counted from 1970-01-01 and back
+ * (the «days from civil» algorithm). The internal year starts on 1 March, so
+ * the leap day is the last day of the year.
+ */
+function tilDagnummer({ ar, maned, dag }: Datodeler): number {
+  const y = maned <= 2 ? ar - 1 : ar;
+  const epoke = Math.floor(y / 400);
+  const arIEpoke = y - epoke * 400;
+  const dagIAr = Math.floor((153 * (maned > 2 ? maned - 3 : maned + 9) + 2) / 5) + dag - 1;
+  const dagIEpoke = arIEpoke * 365 + Math.floor(arIEpoke / 4) - Math.floor(arIEpoke / 100) + dagIAr;
+  return epoke * 146_097 + dagIEpoke - 719_468;
+}
+
+function fraDagnummer(dagnummer: number): Datodeler {
+  const z = dagnummer + 719_468;
+  const epoke = Math.floor(z / 146_097);
+  const dagIEpoke = z - epoke * 146_097;
+  const arIEpoke = Math.floor(
+    (dagIEpoke - Math.floor(dagIEpoke / 1460) + Math.floor(dagIEpoke / 36_524) - Math.floor(dagIEpoke / 146_096)) / 365,
+  );
+  const dagIAr = dagIEpoke - (365 * arIEpoke + Math.floor(arIEpoke / 4) - Math.floor(arIEpoke / 100));
+  const m = Math.floor((5 * dagIAr + 2) / 153);
+  const dag = dagIAr - Math.floor((153 * m + 2) / 5) + 1;
+  const maned = m < 10 ? m + 3 : m - 9;
+  return { ar: arIEpoke + epoke * 400 + (maned <= 2 ? 1 : 0), maned, dag };
+}
+
+/** Weekday of a valid date, Monday first: 0 = mandag … 6 = søndag. */
+export function ukedag(dato: string): number {
+  // 1970-01-01 (day number 0) was a Thursday, index 3.
+  return (((tilDagnummer(delOpp(dato)) + 3) % 7) + 7) % 7;
+}
+
+/** The date a number of days after (or, if negative, before) a valid date. */
+export function leggTilDager(dato: string, antall: number): string {
+  return settSammen(fraDagnummer(tilDagnummer(delOpp(dato)) + antall));
+}
+
+/**
+ * The same day a number of months later (or earlier). A day that does not exist
+ * in the new month becomes the last day of that month.
+ */
+export function leggTilManeder(dato: string, antall: number): string {
+  const { ar, maned, dag } = delOpp(dato);
+  const manednummer = ar * 12 + (maned - 1) + antall;
+  const nyttAr = Math.floor(manednummer / 12);
+  const nyManed = manednummer - nyttAr * 12 + 1;
+  return settSammen({ ar: nyttAr, maned: nyManed, dag: Math.min(dag, dagerIManed(nyttAr, nyManed)) });
 }

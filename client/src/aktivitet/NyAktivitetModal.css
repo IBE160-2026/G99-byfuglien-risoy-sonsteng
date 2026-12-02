@@ -1,0 +1,53 @@
+/* The form «Ny aktivitet» (F4). Uses only the tokens from styles/global.css. */
+
+.ny-aktivitet {
+  display: grid;
+  gap: var(--space-gap-lg);
+}
+
+.ny-aktivitet__rad {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  align-items: start;
+  gap: var(--space-gap-lg);
+}
+
+/* Message at the top: a solid frame for a confirmed failure, dashed when the outcome is uncertain. */
+.ny-aktivitet__melding {
+  margin-bottom: var(--space-4);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  font: var(--font-label);
+  overflow-wrap: anywhere;
+}
+
+.ny-aktivitet__melding > p:last-child {
+  margin-bottom: 0;
+}
+
+.ny-aktivitet__melding--feil {
+  background: var(--color-status-blocking-bg);
+  color: var(--color-status-blocking-text);
+  border: 4px solid var(--color-status-blocking-line);
+}
+
+.ny-aktivitet__melding--usikker {
+  background: var(--color-status-uncertain-bg);
+  color: var(--color-status-uncertain-text);
+  border: 1px dashed var(--color-status-uncertain-line);
+}
+
+/* The reasons stand right above the buttons they concern. */
+.ny-aktivitet__arsaker {
+  font: var(--font-label);
+}
+
+.ny-aktivitet__arsaker > p {
+  margin-bottom: var(--space-3);
+}
+
+.ny-aktivitet__handlinger {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-gap);
+}
