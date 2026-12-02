@@ -1,8 +1,9 @@
 /**
  * POST /api/analyze (AD-8, AD-12, AD-17, Story 3.3a). The file comes as raw
  * bytes; Content-Type and the file-name header never decide the format. The
- * lock is checked before the body is read, so a busy server does not read
- * up to 10 MiB in vain; the core sets and releases the lock. Nothing from the
+ * lock is checked before the body is parsed, so a busy server does not buffer
+ * up to 10 MiB in memory in vain (Node still reads and discards the rest of the
+ * body after the 409); the core sets and releases the lock. Nothing from the
  * document (bytes, text, file name) is logged or written to disk.
  */
 import express, { type RequestHandler } from 'express';
