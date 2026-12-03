@@ -160,7 +160,7 @@ Til Epic 2: datovelgeren åpner alltid på inneværende måned. «Fra F2 åpner 
 - `epics.md` er ikke endret. Presiseringen, også for gjenbruken i 2.5, 2.6 og 3.7b, vurderes samlet ved neste relevante `bmad-correct-course` (Lars 2026-12-02).
 - ChatGPT kontrollerte korrigeringene 2026-12-02: godkjent med merknad (de to punktene over).
 
-**Del B, samordning og korrigeringer fra review av del A, 2026-12-03:** implementert av underagent, test først. `npm test` 612 grønne (utgangspunkt 567), `npm run typecheck` og `npm run build` uten feil. Steg 4–5 gjenstår.
+**Del B, samordning og korrigeringer fra review av del A, 2026-12-03:** implementert av underagent, test først. `npm test` 616 grønne (utgangspunkt 567; 612 ved implementeringen og fire til etter review), `npm run typecheck` og `npm run build` uten feil. Steg 4–5 er gjennomført, se «Review Triage Log».
 
 - Grensesnittet i «Design Notes» har fått én egenskap til: `startHenting()` fra `usePlan`. Modalen kaller den rett før hver henting og gir den hentede planen til funksjonen den får tilbake. `onPlanEndret` brukes bare for endringen etter 201.
 - «Eldre henting» avgjøres av rekkefølgen hentingene ble startet og endringene skjedde i. En henting startet før den viste planens henting eller endring forkastes.
@@ -171,7 +171,9 @@ Til Epic 2: datovelgeren åpner alltid på inneværende måned. «Fra F2 åpner 
 
 ## Spec Change Log
 
-**2026-12-03 – del B bygges stablet på Story 1.3.** Den fryste teksten sier at del B kobles til «når 1.3 er merget». Story 1.3 er implementert og gjennomgått, men ikke merget til `main` (krever godkjenning fra et annet gruppemedlem og grønn CI). Lars ba 2026-12-02 om at arbeidet fortsetter med Story 1.3 og deretter 1.5 del B, og godkjente grensesnittene mellom dem. Derfor er `feat/1-3-arshjul` merget inn i denne branchen, og «merge `main`» i første del B-oppgave er erstattet av den mergen. 1.5 kan ikke merges til `main` før 1.3. Den fryste teksten er ikke endret; avviket skal bekreftes av Lars.
+**2026-12-03 – del B bygges stablet på Story 1.3.** Den fryste teksten sier at del B kobles til «når 1.3 er merget». Story 1.3 er implementert og gjennomgått, men ikke merget til `main` (krever godkjenning fra et annet gruppemedlem og grønn CI). Lars ba 2026-12-02 om at arbeidet fortsetter med Story 1.3 og deretter 1.5 del B, og godkjente grensesnittene mellom dem. Derfor er `feat/1-3-arshjul` merget inn i denne branchen, og «merge `main`» i første del B-oppgave er erstattet av den mergen. 1.5 kan ikke merges til `main` før 1.3. Den fryste teksten er ikke endret.
+
+**Godkjent prosessavvik (Lars 2026-12-03):** «Jeg aksepterer at Story 1.5 del B er implementert oppå umerget Story 1.3. Dokumenter dette som et godkjent prosessavvik. Story 1.3 skal fortsatt merges før Story 1.5.» Godkjenningen gjelder stablingen; egenskapen `startHenting` og oppgavene tilføyd før del B er ikke omtalt i den.
 
 **2026-12-03 – oppgaver tilføyd før del B.** Samordningen Lars ba om, funn fra tre av fire reviewlag på del A (verification-gap feilet på bruksgrense) og avklaring av det åpne punktet om «Lagre likevel». Valgene er tatt innenfor den utvidede forhåndsgodkjenningen 2026-12-02 og er ikke gjennomlest av Lars. KEEP: alle rader i matrisen og eksisterende tester for del A.
 
