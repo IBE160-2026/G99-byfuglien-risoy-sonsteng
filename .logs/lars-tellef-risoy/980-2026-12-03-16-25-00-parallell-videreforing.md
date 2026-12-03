@@ -47,3 +47,19 @@ Lars støttet anbefalingene fra forrige oppsummering og ba om reviewfunn, to KI-
 
 ### Åpne punkter
 Ingen nye.
+
+## 2026-12-03 kl. 16:42 — Lars Tellef Risøy
+
+### Oppgave
+Lars godkjente reviewtriagen for 1.6 og begge KI-loggene med presiseringer, godkjente push og stablet PR for 1.6 med Elias som reviewer, ba om tre presiseringer i 1.4-spesifikasjonen og om kontroll av avhengighetene for 2.1. Ingen merge til `main`.
+
+### Plan
+- Lagre KI-loggene i `docs/ki-logg/` med daterte tillegg, føre godkjenningen i spesifikasjonen og her, deretter push og PR.
+
+### Resultat
+- KI-logger lagret: `docs/ki-logg/2026-12-03-story-1-6-feltvalidering.md` og `2026-12-03-parallell-videreforing.md`. Triagen ført i 1.6-spesifikasjonen. Sprintstatus uendret (`review`).
+- Lars' foretrukne rekkefølge er nå 1.4 før 2.1 (erstatter valget tidligere samme dag). Verken `epics.md` eller sprintplanen (`main` og PR #12) oppfører 1.4 som avhengighet for 2.1; `epics.md` sier at 1.4 ikke trengs.
+- Lars håndterer eierskapet med Sebastian og arkitekturavklaringen med Elias.
+
+### Åpne punkter
+- PR for 1.6: manuelle kontroller og review fra Elias før merge, etter #13 og #14.
