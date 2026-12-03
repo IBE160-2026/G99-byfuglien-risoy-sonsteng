@@ -2,7 +2,7 @@
 title: 'Story 1.4: Kategorifordeling og tegnforklaring i årshjulet'
 type: 'feature'
 created: '2026-12-03'
-status: 'draft'
+status: 'ready-for-dev'
 route: 'dispatch'
 review_loop_iteration: 0
 context:
@@ -96,9 +96,12 @@ Linjer og atferd gjelder koden på `feat/1-5-opprette-aktivitet`.
 
 **[FORELØPIG] (Sebastian):** «Tegnforklaring»; «+1 øvrig aktivitet» / «+N øvrige aktiviteter».
 
-**Før implementering (ikke avgjort):**
-- Story 1.4 står hos Sebastian i sprintplanen. Implementering starter ikke før eierskapet er avklart og Sebastian er informert.
-- Branchen må inneholde `feat/1-5-opprette-aktivitet` (som har 1.3 og rettelsen av hjulets måling). Det er en ny stabling på umerget arbeid som må godkjennes, og merge til branchen er ikke utført.
+**Godkjenning 2026-12-03 (Lars Tellef Risøy, ordrett):** «Story 1.4: Jeg godkjenner den presiserte spesifikasjonen og stabling på Story 1.5. Implementering avventer eierskapsavklaringen.»
+
+**Før implementering:**
+- Ikke avgjort: Story 1.4 står hos Sebastian i sprintplanen. Implementering starter ikke før eierskapet er avklart og Sebastian er informert.
+- Stabling på `feat/1-5-opprette-aktivitet` er godkjent; merge til denne branchen er ikke utført. Den usporede kopien av `epic-1-context.md` må flyttes unna før mergen.
+- Rekkefølge: er både 2.1 og 1.4 tilgjengelige, tas 2.1 først (Lars 3.12).
 
 ## Verification
 
