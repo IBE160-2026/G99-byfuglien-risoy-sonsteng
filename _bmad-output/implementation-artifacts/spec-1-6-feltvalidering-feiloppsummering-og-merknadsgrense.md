@@ -90,6 +90,8 @@ context:
 
 ## Spec Change Log
 
+**2026-12-03 – utgangspunkt oppdatert.** `feat/1-5-opprette-aktivitet` (6645425, etter `bmad-code-review` av 1.3 og 1.5) er merget inn før implementering. Det erstatter 3f708ba som utgangspunkt; 620 tester, typecheck og build var grønne.
+
 **2026-12-03 – spesifikasjonen godkjent av Lars (CHECKPOINT 1).** «Jeg godkjenner spesifikasjonen for Story 1.6, inkludert de dokumenterte avvikene.» «Jeg godkjenner at 1.6 og 2.1 kan implementeres oppå umergede avhengigheter, forutsatt separate branches og korrekt merge-rekkefølge.» Godkjenningen avløser merknadene «ikke gjennomlest» og «ikke dekkes av Lars' godkjenning» under Design Notes.
 
 ## Review Triage Log
