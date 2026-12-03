@@ -56,5 +56,20 @@
   evidence: Ingen `beforeunload`-håndtering i klienten; slik også i 1.5. Story 1.6 gjelder «Avbryt» og Esc.
 
 - source_spec: `_bmad-output/implementation-artifacts/spec-1-6-feltvalidering-feiloppsummering-og-merknadsgrense.md`
-  summary: Observert ustabilitet i `tests/client/NyAktivitetModal.test.tsx` (åpent; årsak ikke fastslått).
+  summary: Observert ustabilitet i `tests/client/NyAktivitetModal.test.tsx` (løst 2026-12-03: ubesvarte skrivekall nådde klientfristen i en senere test; se «Review Findings» i spesifikasjonen).
   evidence: Sett én gang 2026-12-03 under retting etter review: to tester som bruker `lagreMedUkjentUtfall` (den nye «Lagre likevel»-testen for holdt Enter og «etter ukjent utfall (etter «ikke funnet»)») fikk to GET-kall der ett var ventet. Ikke gjenskapt i 10 kjøringer av filen eller i full kjøring (742 tester).
+
+## Deferred from: code review (2026-12-03) of spec-1-6-feltvalidering-feiloppsummering-og-merknadsgrense.md
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-6-feltvalidering-feiloppsummering-og-merknadsgrense.md`
+  summary: Enter i et første felt som selv har feil, flytter ikke fokus; skjermleser får kanskje ikke vite at lagringen stoppet (maybe-false; medium hvis det stemmer, ikke verifisert).
+  evidence: `focus()` på elementet som alt har fokus gir ingen hendelse, og oppsummeringen har ingen `aria-live`. Prøves i Windows Narrator: Enter i tomt «Tittel».
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-6-feltvalidering-feiloppsummering-og-merknadsgrense.md`
+  summary: Tillegg til punktet om utfall bak «Forkaste endringene?»: fokus kan gå tilbake til knappen som nå heter «Lagre likevel» (maybe-false; medium, ikke verifisert).
+  evidence: Advarselen står synlig øverst. Skal fokus heller til meldingen, må matriseraden «Fortsette» forhandles på nytt.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-6-feltvalidering-feiloppsummering-og-merknadsgrense.md`
+  summary: I Safari kan datovelgeren lukkes straks etter museklikk på velgerknappen (maybe-false; medium hvis det stemmer, ikke verifisert).
+  evidence: Safari gir ikke knapper fokus ved klikk; fokus går trolig til dialogen, og den utsatte lukkingen kjører etter klikket. Prøves i Safari-stikkprøven (AD-12). Mulig rettelse: gi knappen fokus ved `mousedown`.
+

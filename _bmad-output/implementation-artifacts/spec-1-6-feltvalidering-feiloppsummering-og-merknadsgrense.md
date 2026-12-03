@@ -170,3 +170,36 @@ Arkitektur: ingen avvik identifisert (ikke analysert på nytt).
 - Edge og Chrome med mus: klikkriteriet over, også med åpen datovelger og med kategorilisten
 - Gråtoner: feilrammer og oppsummering forstås
 - Windows Narrator: feltmelding og teller leses ved feltet, ikke per tastetrykk; bekreftelsen leses opp
+
+### Review Findings
+
+`bmad-code-review` 2026-12-03 i en fersk økt som ikke implementerte storyen, av diffen `24d8ba3..19c8a95` uten `_bmad-output` og `.logs`, med fire lag: blind-hunter (BH), edge-case-hunter (EC), verification-gap (VG) og acceptance auditor (AA). Samme gruppemedlem (Lars) står for økten. Ingen `decision-needed`. AA fant ingen klare brudd på akseptansekriteriene, matrisen eller «Never»-listen. Omfangsbekreftelsen i steg 1 og valget «rett alle» i steg 4 er tatt av agenten innenfor Lars' utvidede tekniske selvstendighet; Lars har ikke godkjent triagen ennå.
+
+- [x] [Review][Patch] Ingen test krevde at et gyldig «Lagre» fjerner gamle meldinger og oppsummeringen (medium, VG) [tests/client/NyAktivitetModal.test.tsx]
+- [x] [Review][Patch] Ingen test krevde at oppdateringen som venter på museslippet, bygger på resultatet av «Lagre» (medium, VG) [tests/client/NyAktivitetModal.test.tsx]
+- [x] [Review][Patch] Testen av at serverens sluttdatofeil forsvinner når sluttdato endres, kunne ikke feile (low, BH) [tests/client/feltvisning.test.ts]
+- [x] [Review][Patch] Holdt Enter kunne bruke «Hent planen på nytt» når fokus gikk tilbake dit (low, BH+EC+VG) [client/src/aktivitet/NyAktivitetModal.tsx]
+- [x] [Review][Patch] Holdt Enter kunne åpne kategorilisten etter at fokus var flyttet dit (low, BH+EC+AA) [client/src/aktivitet/NyAktivitetModal.tsx] — lagene antok at skjemaet kunne bli sendt; i hodeløs Edge 158 lagres ingenting, ett Enter-trykk åpner bare listen.
+- [x] [Review][Patch] Testhjelperen `sperrearsak` oppdaget ikke en `aria-describedby` uten mål foran sperreårsaken (low, BH) [tests/client/NyAktivitetModal.test.tsx]
+- [x] [Review][Patch] README sa ikke at spørsmålet før forkasting bare gjelder «Avbryt» og Esc (low, BH) [README.md]
+- [x] [Review][Defer] Enter i et første felt som selv har feil, flytter ikke fokus, så skjermleser får kanskje ikke vite noe [client/src/aktivitet/NyAktivitetModal.tsx] — deferred: maybe-false (medium hvis det stemmer); avgjøres i Windows Narrator.
+- [x] [Review][Defer] Utfall avklart bak «Forkaste endringene?»: fokus går tilbake til elementet fra før, også når det nå er «Lagre likevel» (BH+EC) [client/src/aktivitet/NyAktivitetModal.tsx] — deferred: maybe-false (medium); allerede ført fra bmad-build. En annen fokusregel endrer matriseraden «Fortsette».
+- [x] [Review][Defer] I Safari kan datovelgeren bli lukket straks etter museklikk på velgerknappen, fordi Safari ikke gir knappen fokus (EC) [client/src/aktivitet/felter/Datofelt.tsx] — deferred: maybe-false (medium hvis det stemmer); avgjøres i stikkprøven i Safari (AD-12).
+
+Alle sju rettelsene er gjort. De tre testrettelsene for atferd som allerede virket, feilet mot midlertidige mutasjoner; de to atferdsrettelsene hadde feilende test først og er prøvd i hodeløs Edge 158 (kategorilisten) eller bare automatisk («Hent planen på nytt»).
+
+**Ustabiliteten fra bmad-build er forklart og rettet** (ikke et reviewfunn): et skrivekall en test aldri besvarte, nådde klientfristen på 30 s mens en senere test kjørte, og hentingen etterpå ble talt der. Gjenskapt med en midlertidig to-tests prøve før og etter rettelsen i `tests/client/fakeApi.ts` (`avbrytUbesvarteKall`). Produktkoden er ikke årsaken: modalen kan ikke lukkes mens et skrivekall pågår.
+
+Etter rettelsene: `npm test` 745 grønne (26 filer), `npm run typecheck` og `npm run build` uten feil. Sprintstatus står i `review`: manuelle kontroller og PR-review fra et annet gruppemedlem gjenstår (samme praksis som for 1.3 og 1.5; avviker fra steg 6 i workflowen).
+
+**Rejected**
+
+- low: tømmes alle felt etter ukjent utfall, lukker «Avbryt» uten spørsmål (EC) — samsvarer med matriseraden «Uendret skjema»; advarselen har stått i skjemaet.
+- maybe-false (low): spørsmålet «Forkaste endringene?» leses kanskje ikke opp (BH) — avvist i forrige triage; avgjøres av den manuelle Narrator-kontrollen.
+- low: lenkene i oppsummeringen har `href` uten mål, og midtklikk åpner en ny fane (BH, EC) — avvist i forrige triage; tas med i 2.5/3.5.
+- low: modifikatortast eller annen museknapp slipper køen (BH, EC); holdt Enter gir linjeskift i merknader (EC) — avvist i forrige triage.
+- low: museklikk på etikett og melding kan ikke markere tekst, og klikk på tom ramme i et annet felt flytter ikke fokus (BH) — dokumentert og akseptert følge.
+- low: bekreftelsen og skjemalogikken ligger i `NyAktivitetModal` (BH) — ingen virkning nå; trekkes ut når 2.5 trenger det.
+- low: datofelt med bare mellomrom sier «ikke fylt ut» (BH) — spesifikasjonen krever egen årsak bare for tittel og ansvarsområde.
+- low: testen «sperrede felt som forlates» kan ikke feile (AA, VG) — ingen nåbar sperret tilstand der vernet endrer visningen.
+
