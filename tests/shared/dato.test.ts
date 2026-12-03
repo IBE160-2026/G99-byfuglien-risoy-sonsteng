@@ -1,11 +1,13 @@
 import { readFileSync } from 'node:fs';
-import { bererAr, bererManed, idag } from '../../shared/dato';
 import { describe, expect, it } from 'vitest';
 import {
+  bererAr,
+  bererManed,
   dagerIManed,
   erGyldigDato,
   formaterDato,
   formaterPeriode,
+  idag,
   leggTilDager,
   leggTilManeder,
   sammenlignDato,

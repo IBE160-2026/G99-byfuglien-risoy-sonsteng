@@ -648,6 +648,23 @@ describe('ukjent utfall', () => {
     expect(kallMed(fetchMock, 'POST')).toHaveLength(1);
   });
 
+  it('flytter ikke fokus når et nytt hentesvar kommer mens fokus er et annet sted', async () => {
+    apne();
+    fetchMock.mockRejectedValueOnce(new TypeError('brudd'));
+    fetchMock.mockRejectedValueOnce(new TypeError('brudd'));
+    fyllOgLagre();
+    await waitFor(() => expect(toppmelding()).toEqual([TEKST.usikker, TEKST.hentingFeilet]));
+
+    const henting = utsatt();
+    fetchMock.mockReturnValueOnce(henting.lofte);
+    hentKnapp()!.focus();
+    fireEvent.click(hentKnapp()!);
+    act(() => avbryt().focus());
+    await act(async () => henting.svar(jsonSvar(200, { aktiviteter: [gammel] })));
+    await waitFor(() => expect(toppmelding()).toEqual([TEKST.ikkeFunnet]));
+    expect(document.activeElement).toBe(avbryt());
+  });
+
   it('avklart lagret: som vellykket lagring', async () => {
     const { spion, utloser, svarPlan } = await lagreMedUkjentUtfall();
     expect(spion.startHenting).toHaveBeenCalledExactlyOnceWith(1);

@@ -4,6 +4,8 @@ import { Meldingsstripe } from '../../client/src/felles/Meldingsstripe';
 
 afterEach(() => {
   cleanup();
+  // Also after a failing test, so nothing leaks into the next one.
+  vi.useRealTimers();
 });
 
 describe('Meldingsstripe', () => {
@@ -56,6 +58,5 @@ describe('Meldingsstripe', () => {
     expect(vi.getTimerCount()).toBe(0);
     vi.advanceTimersByTime(10 * 60_000);
     expect(screen.getByText('Lagret.')).toBeTruthy();
-    vi.useRealTimers();
   });
 });

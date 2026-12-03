@@ -161,6 +161,14 @@ Etter rettelsene: `npm test` 319 grønne, `npm run typecheck` og `npm run build`
 - `npm run typecheck` -- ingen feil
 - `npm run build` -- klienten bygges
 
+**Agentutførte nettleserkontroller 2026-12-03** (headless Edge 158 over CDP mot bygget app med fiktive data; ikke menneskelig kontroll):
+- Uten rulling ved `innerHeight` 845, 945 og 1080 (bredde 1920). Ved 1536 × 750 (125 %) er siden 845 px høy og ruller loddrett (foreløpig akseptert).
+- All tekst innenfor egen sektor (målt tekstboks) ved alle fire størrelser og i tomt år; skriftstørrelsene 40/18/28 px er like; knappene i velgeren er 52–76 × 44 px.
+- Tabulatorrekkefølge velger → hjul; piltaster går rundt, Home/End, ingen rulling; fokusringen ligger innenfor tegneflaten på alle tolv; ingen ring ved museklikk; ingen rektangulær ramme.
+- Tilgjengelighetstreet gir `application` «Årshjul 2026» og tolv navngitte måneder. Gråtoner sett på skjermbilde.
+- Skadet planfil og utilgjengelig plan-API gir meldingene, uten hjul. Årbytte 24–34 ms med 2000 fiktive aktiviteter (ikke formell NFR-6-måling).
+- Chrome ble ikke kontrollert: installert versjon (83, fra 2020) lot seg ikke starte.
+
 **Manual checks (av Lars; ikke verifisert før resultat er notert):**
 - Edge og Chrome, maksimert vindu på 1920 × 1080-skjerm ved 100 % skalering (noter `innerHeight`), stikkprøve ved 125 %: tolv like sektorer, januar øverst, sterke linjer, ingen overlapp, hele hjulet synlig uten rulling når vinduet har plass til minst 720 px; tekststørrelsen er lik ved 720 og 900 px
 - Hele fokusringen synlig på alle tolv måneder, ingen rektangulær ramme, ingen ring ved museklikk; tabulatorrekkefølge toppfelt → hjul; piltaster, Home og End ruller ikke siden
@@ -169,3 +177,34 @@ Etter rettelsene: `npm test` 319 grønne, `npm run typecheck` og `npm run build`
 - Lesbarhet på projektor [VALIDERES]
 - Stikkprøve med Windows Narrator: månedenes navn leses ved piltaster
 - Kalenderårbytte under 1 s (NFR-6; testmengden fastsettes i testplanen, formell måling i 3.10)
+
+### Review Findings
+
+`bmad-code-review` 2026-12-03 av PR #13 (`origin/main...56c0dad`) med fire lag: blind-hunter, edge-case-hunter, verification-gap og acceptance auditor. Lagene var underagenter uten øktens kontekst og ble kjørt ett om gangen. Triagen er gjort i samme (komprimerte) økt som implementerte storyen, ikke i en fersk økt. Ingen `decision-needed`, ingen brudd på akseptansekriteriene, ingen endring i produksjonskode.
+
+Lars godkjente rettelsene og triagen 2026-12-03 og aksepterte prosessavviket med triage i samme kontekst. Manuelle kontroller er fortsatt krav før merge.
+
+- [x] [Review][Patch] Testen «når og viser 1999 og 2100» lå på tidsgrensen og feilet av og til (medium) [tests/client/App.test.tsx] — `ga()` slår opp knappene én gang; målt 2,4 s.
+- [x] [Review][Patch] Fokusringen kunne omslutte feil måned eller ligge på sektorlinjene uten at tester feilet (medium) [tests/client/Arshjul.test.tsx]
+- [x] [Review][Patch] Teksttesten sjekket bare vinkel, ikke avstand fra sentrum; navnet lovet mer enn den beviste (low) [tests/client/Arshjul.test.tsx]
+- [x] [Review][Patch] Sektorlinjene ble bare talt (low) [tests/client/Arshjul.test.tsx]
+- [x] [Review][Patch] Ingen test krevde at `STORE_CORRUPT`-meldingen sier hva brukeren skal gjøre (low) [tests/server/activities.test.ts]
+- [x] [Review][Patch] To importlinjer fra samme modul (low) [tests/shared/dato.test.ts]
+- [x] [Review][Defer] Nye filnavn og ikke-domenenavn er på norsk, mot spinens «Språk i kode» og `AGENTS.md` (low) — deferred: gjelder også kode på `main`; avklares med `bmad-correct-course`.
+- [x] [Review][Defer] Ugyldige eller omvendte datoer i håndredigert planfil (low) — deferred: alt ført i `deferred-work.md`.
+- [x] [Review][Defer] Fokusring/stilark og toppfelthøyde testes ikke automatisk (low) — deferred: alt ført; sett rendret i nettleser, se under «Verification».
+
+Hver av de fire nye testkontrollene (ring, tekstradius, linjer, feilmelding) og ringforskyvningen er prøvd mot en midlertidig mutasjon og feilet. Etter rettelsene: `npm test` 320 grønne, `npm run typecheck` og `npm run build` uten feil.
+
+**Rejected**
+
+- low: hjulet tar ikke hensyn til vindusbredde, 200 % zoom eller vannrett rullefelt — skrivebordsapp; rulling er foreløpig akseptert og vurderes manuelt.
+- low: ingen håndtering av `forced-colors`, og ringen krever `:has()` — ikke krevd; gjeldende Edge og Chrome har `:has()`.
+- low: årbytte mellom år med aktiviteter annonseres ikke; velgeren kan nå år utenfor 0000–9999; hentefeil logges ikke; feilmeldingenes råd kan gjenta seg; månedslistene beregnes på nytt — avgjort i forrige triage, uten nye vesentlige funn.
+- low: `aria-current="page"` og kommentaren om `key` — ingen merkbar skade.
+- low: ukjent feilkode fra serveren mister serverens tekst — klient og server leveres samlet.
+- low: tom statusregion kan nå skjermleseren for sent — tas i den manuelle Narrator-kontrollen.
+- false: `usePlan` har en ubrukt `settAktiviteter` — den brukes av Story 1.5.
+- low: klikktesten flytter ikke fokus — kontrollert i nettleser (fokus uten ring).
+- false: størrelsesregelen i notat og kode spriker — de stemmer (109 + 16).
+- low: spesifikasjonen er `done` uten noterte manuelle kontroller — resultatene fra agentens kontroll er nå notert; de menneskelige gjenstår.
