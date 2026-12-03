@@ -103,6 +103,8 @@ context:
 
 **2026-12-03 – spesifikasjonen godkjent av Lars (CHECKPOINT 1).** «Jeg godkjenner spesifikasjonen for Story 1.6, inkludert de dokumenterte avvikene.» «Jeg godkjenner at 1.6 og 2.1 kan implementeres oppå umergede avhengigheter, forutsatt separate branches og korrekt merge-rekkefølge.» Godkjenningen avløser merknadene «ikke gjennomlest» og «ikke dekkes av Lars' godkjenning» under Design Notes.
 
+**2026-12-03 – implementeringen godkjent av Lars.** «Jeg godkjenner den rapporterte implementeringen og de gjennomførte rettelsene for Story 1.6.» «Jeg aksepterer de dokumenterte tekniske valgene og de mindre avviste reviewfunnene.» Den observerte ustabiliteten i testene holdes som åpent punkt. Godkjenningen erstatter ikke `bmad-code-review`, review av PR fra et annet gruppemedlem eller de manuelle kontrollene.
+
 ## Review Triage Log
 
 **2026-12-03, runde 1.** Tre uavhengige reviewlag (Blind Hunter BH, Edge Case Hunter EC, Verification Gap VG) mot diffen fra `24d8ba3`; `_bmad-output` var holdt utenfor diffen, så bare kanttilfellelaget fikk spesifikasjonen, som egen fil. Triage i samme kontekst som styrte implementeringen. Ingen `intent_gap` eller `bad_spec`.
@@ -127,7 +129,7 @@ context:
 | BH10 | Omlasting, lukket fane og tilbakeknapp forkaster skjemaet uten spørsmål | low | utsatt | Fantes i 1.5; storyen gjelder «Avbryt» og Esc |
 | BH11 | Datovelgertest har en reserveklikk som kan skjule feil | low | patch | Bekreftet i testfilen |
 
-Etter rettelsene: `npm test` 742 grønne (26 filer), `npm run typecheck` og `npm run build` uten feil. EC1 og EC4/BH4 er prøvd på nytt i hodeløs Edge og gjenskapes ikke. Underagenten så under rød fase én gang to tester med to GET-kall der ett var ventet; ikke gjenskapt i 10 kjøringer av filen eller i full kjøring. Trolig årsak, ikke bekreftet: kall som hang igjen etter den bevisst feilende testen før dem.
+Etter rettelsene: `npm test` 742 grønne (26 filer), `npm run typecheck` og `npm run build` uten feil. EC1 og EC4/BH4 er prøvd på nytt i hodeløs Edge og gjenskapes ikke. Underagenten så under rød fase én gang to tester med to GET-kall der ett var ventet; ikke gjenskapt i 10 kjøringer av filen eller i full kjøring. Årsaken er ikke fastslått; ført i `deferred-work.md`.
 
 ## Design Notes
 

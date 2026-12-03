@@ -54,3 +54,7 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-1-6-feltvalidering-feiloppsummering-og-merknadsgrense.md`
   summary: Omlasting, lukking av fanen og tilbakeknappen forkaster et endret eller uavklart skjema uten spørsmål (low).
   evidence: Ingen `beforeunload`-håndtering i klienten; slik også i 1.5. Story 1.6 gjelder «Avbryt» og Esc.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-6-feltvalidering-feiloppsummering-og-merknadsgrense.md`
+  summary: Observert ustabilitet i `tests/client/NyAktivitetModal.test.tsx` (åpent; årsak ikke fastslått).
+  evidence: Sett én gang 2026-12-03 under retting etter review: to tester som bruker `lagreMedUkjentUtfall` (den nye «Lagre likevel»-testen for holdt Enter og «etter ukjent utfall (etter «ikke funnet»)») fikk to GET-kall der ett var ventet. Ikke gjenskapt i 10 kjøringer av filen eller i full kjøring (742 tester).
