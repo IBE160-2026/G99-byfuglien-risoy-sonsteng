@@ -171,6 +171,11 @@ Til Epic 2: datovelgeren åpner alltid på inneværende måned. «Fra F2 åpner 
 
 ## Spec Change Log
 
+**2026-12-03 – beslutninger fra Lars etter gjennomgang.**
+- «Jeg godkjenner startHenting og den tekniske samordningen mellom Story 1.3 og 1.5.»
+- «Jeg aksepterer de dokumenterte restrisikoene ved ukjent lagringsutfall. Vi innfører ikke idempotensnøkler eller endrer lagringsarkitekturen nå.»
+- «Rulling ved enkelte skjermstørrelser og skaleringer aksepteres foreløpig, men må vurderes ved manuell kontroll.»
+
 **2026-12-03 – del B bygges stablet på Story 1.3.** Den fryste teksten sier at del B kobles til «når 1.3 er merget». Story 1.3 er implementert og gjennomgått, men ikke merget til `main` (krever godkjenning fra et annet gruppemedlem og grønn CI). Lars ba 2026-12-02 om at arbeidet fortsetter med Story 1.3 og deretter 1.5 del B, og godkjente grensesnittene mellom dem. Derfor er `feat/1-3-arshjul` merget inn i denne branchen, og «merge `main`» i første del B-oppgave er erstattet av den mergen. 1.5 kan ikke merges til `main` før 1.3. Den fryste teksten er ikke endret.
 
 **Godkjent prosessavvik (Lars 2026-12-03):** «Jeg aksepterer at Story 1.5 del B er implementert oppå umerget Story 1.3. Dokumenter dette som et godkjent prosessavvik. Story 1.3 skal fortsatt merges før Story 1.5.» Godkjenningen gjelder stablingen; egenskapen `startHenting` og oppgavene tilføyd før del B er ikke omtalt i den.
