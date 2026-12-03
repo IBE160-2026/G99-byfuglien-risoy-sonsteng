@@ -26,8 +26,12 @@ Få mest mulig reell implementering gjennomført mens Lars var borte, innenfor v
 
 - Lars besluttet 3.12: restrisikoene ved ukjent utfall og rulling (foreløpig) akseptert; `startHenting` og samordningen 1.3/1.5 godkjent; spesifikasjon 1.6 godkjent (`ready-for-dev`); 2.1 støttet, men venter på arkitekturavklaring med Elias; stabling av 1.6 og 2.1 godkjent. Arbeidsrekkefølge: KI-logg, PR 1.3, PR 1.5 stablet, manuelle kontroller og `bmad-code-review`, 1.6, spesifikasjon 1.4, 2.1.
 
+- 3.12: Lars godkjente KI-loggen, aksepterte nattens push og godkjente rettelsesoppgavene fra review av 1.5 del A. Loggen lagret på 1.3-branchen (`56c0dad`) og merget inn i 1.5 (`ebcda43`); godkjenningen notert i 1.5-spesifikasjonen (`af5e723`).
+- Verifisert før push: 319 (1.3) og 616 (1.5) tester, typecheck og build grønne.
+- Pushet og opprettet utkast til PR #13 (1.3 mot `main`) og PR #14 (1.5 mot `feat/1-3-arshjul`). CI grønn på Node 24 og 26 for begge. Ingenting merget.
+- Neste: `bmad-code-review` i fersk kontekst for #13, deretter #14.
+
 ### Åpne punkter
-- Godkjenne KI-loggen for økten (utkast: `C:/IBE160 - Programmering med KI/ki-logg-utkast/2026-12-02-selvstendig-implementeringsokt.md`); deretter kan den lagres i `docs/ki-logg/`.
 - Lese oppgavene tilføyd før del B i 1.5-spesifikasjonen og den nye egenskapen `startHenting`; ikke omfattet av godkjenningen av prosessavviket.
 - Story 1.4 har epic-kontekst, men ingen spesifikasjon.
 - Manuelle kontroller for 1.3 (listen under «Verification» i spesifikasjonen): Edge og Chrome ved 1920 × 1080 og 125 %, fokusring, tastatur, gråtoner, Narrator, projektor, skadet planfil og stoppet server, NFR-6.
