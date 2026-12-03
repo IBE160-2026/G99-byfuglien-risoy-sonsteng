@@ -60,6 +60,7 @@ Lars godkjente reviewtriagen for 1.6 og begge KI-loggene med presiseringer, godk
 - KI-logger lagret: `docs/ki-logg/2026-12-03-story-1-6-feltvalidering.md` og `2026-12-03-parallell-videreforing.md`. Triagen ført i 1.6-spesifikasjonen. Sprintstatus uendret (`review`).
 - Lars' foretrukne rekkefølge er nå 1.4 før 2.1 (erstatter valget tidligere samme dag). Verken `epics.md` eller sprintplanen (`main` og PR #12) oppfører 1.4 som avhengighet for 2.1; `epics.md` sier at 1.4 ikke trengs.
 - Lars håndterer eierskapet med Sebastian og arkitekturavklaringen med Elias.
+- Story 1.6 pushet; PR #17 mot `feat/1-5-opprette-aktivitet` med Elias som reviewer. PR #13 og #14 er ikke endret.
 
 ### Åpne punkter
 - PR for 1.6: manuelle kontroller og review fra Elias før merge, etter #13 og #14.
