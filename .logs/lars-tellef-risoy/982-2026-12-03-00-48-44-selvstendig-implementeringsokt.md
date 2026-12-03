@@ -24,19 +24,18 @@ Få mest mulig reell implementering gjennomført mens Lars var borte, innenfor v
 - KI-loggutkastet bygget på nytt med alle brukerprompter (8) og underagentprompter (18) uten kutt, og med push- og godkjenningsstatus. Ikke godkjent.
 - Pushet i økten: `planning/sprint-reprioritering` (`d9520cf`, 2.12 kl. 21:55, PR #12 som utkast) og `feat/1-5-opprette-aktivitet` (`5d3fb09`, kl. 21:56), etter arbeidsoppdraget, ikke godkjent enkeltvis. Ingen push etter det. Ingen tester kjørt i oppfølgingen.
 
+- Lars besluttet 3.12: restrisikoene ved ukjent utfall og rulling (foreløpig) akseptert; `startHenting` og samordningen 1.3/1.5 godkjent; spesifikasjon 1.6 godkjent (`ready-for-dev`); 2.1 støttet, men venter på arkitekturavklaring med Elias; stabling av 1.6 og 2.1 godkjent. Arbeidsrekkefølge: KI-logg, PR 1.3, PR 1.5 stablet, manuelle kontroller og `bmad-code-review`, 1.6, spesifikasjon 1.4, 2.1.
+
 ### Åpne punkter
 - Godkjenne KI-loggen for økten (utkast: `C:/IBE160 - Programmering med KI/ki-logg-utkast/2026-12-02-selvstendig-implementeringsokt.md`); deretter kan den lagres i `docs/ki-logg/`.
 - Lese oppgavene tilføyd før del B i 1.5-spesifikasjonen og den nye egenskapen `startHenting`; ikke omfattet av godkjenningen av prosessavviket.
-- Godkjenne spesifikasjonen for Story 1.6 (`feat/1-6-feltvalidering`, `34906af`) før implementering, inkludert avvikene i spesifikasjonens avviksliste.
-- Godkjenne spesifikasjonen for Story 2.1 (`feat/2-1-manedsvisning`, `17c8ac7`) før implementering, inkludert avvikene i spesifikasjonens avviksliste.
-- Implementering av 1.6 eller 2.1 før 1.3 og 1.5 er merget krever egen godkjenning av ny stabling.
 - Story 1.4 har epic-kontekst, men ingen spesifikasjon.
 - Manuelle kontroller for 1.3 (listen under «Verification» i spesifikasjonen): Edge og Chrome ved 1920 × 1080 og 125 %, fokusring, tastatur, gråtoner, Narrator, projektor, skadet planfil og stoppet server, NFR-6.
 - Manuelle kontroller for 1.5 (listen under «Verification» i spesifikasjonen): tastatur, fokus i modal og datovelger, lagringsfeil, sperrede felt, bakgrunnen, Narrator.
 - `bmad-code-review` i fersk økt for 1.3 og 1.5, deretter PR (1.5 stablet på 1.3) med et annet gruppemedlem som reviewer.
-- Avgjøre avviste reviewfunn i 1.5: smalt vindu der planen kan vises uten en nylig lagret aktivitet; uriktig «lagret» ved lik aktivitet fra annen fane; intet duplikatvarsel når nytt forsøk lykkes etter ukjent utfall; lukking ved ukjent utfall etterlater intet spor; 413 viser bare «Prøv igjen»; årstall som 0026 godtas.
 - Hjulet ruller ved 125 % skalering (1536 × 750) på grunn av nedre grense 720 px, og med meldingsstripen vist ruller vindu lavere enn om lag 923 px; vurderes i manuell kontroll.
 - Sebastian: informeres om grensesnittene mellom 1.3 og 1.5 og godkjenner [FORELØPIG] mikrotekst i 1.3 og 1.5 del B.
 - `bmad-correct-course`: `DESIGN.md` («Mar») og `epics.md` åpent punkt 9 (piltaster desember–januar); se `deferred-work.md`.
 - Elias: lagringen godtar planfiler med ugyldige eller omvendte datoer (`deferred-work.md`).
 - PR #12 (omprioriteringen) er utkast og venter på review.
+- Avklare med Elias at 2.1 regner ISO-uker med heltall i stedet for `date-fns`, før implementering.
