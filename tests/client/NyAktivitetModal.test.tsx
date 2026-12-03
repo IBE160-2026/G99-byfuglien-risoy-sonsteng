@@ -10,7 +10,18 @@ import { LagretMelding } from '../../client/src/aktivitet/LagretMelding';
 import { NyAktivitetModal } from '../../client/src/aktivitet/NyAktivitetModal';
 import type { Aktivitet, AktivitetInput } from '../../shared/api';
 import { KLIENT_FRIST_MS } from '../../shared/grenser';
-import { aktivitet, innsendt, jsonSvar, kallMed, stubFetch, tekstSvar, utenSvar, utsatt, type FetchMock } from './fakeApi';
+import {
+  aktivitet,
+  avbrytUbesvarteKall,
+  innsendt,
+  jsonSvar,
+  kallMed,
+  stubFetch,
+  tekstSvar,
+  utenSvar,
+  utsatt,
+  type FetchMock,
+} from './fakeApi';
 
 const TEKST = {
   mislyktes: 'Lagringen mislyktes. Ingen endringer er lagret. Prøv igjen.',
@@ -35,9 +46,10 @@ beforeEach(() => {
   fetchMock = stubFetch();
 });
 
-afterEach(() => {
+afterEach(async () => {
   cleanup();
   vi.useRealTimers();
+  await avbrytUbesvarteKall();
   vi.unstubAllGlobals();
 });
 
@@ -902,9 +914,11 @@ const velgerknapper = () =>
   ['startdato', 'sluttdato'].map((navn) => screen.getByRole('button', { name: `Åpne datovelger for ${navn}` }));
 const datovelger = () => dialog().querySelector('[role="grid"]');
 
-/** The visible reason a locked control points to. */
+/** The visible reason a locked control points to. A counter or a field message may be described first. */
 function sperrearsak(kontroll: HTMLElement) {
-  const arsak = document.getElementById(kontroll.getAttribute('aria-describedby')?.split(' ').at(-1) ?? '');
+  const beskrivelser = (kontroll.getAttribute('aria-describedby') ?? '').split(' ').map((id) => document.getElementById(id));
+  expect(beskrivelser).not.toContain(null);
+  const arsak = beskrivelser.at(-1);
   expect(arsak?.closest('[role="status"]')).toBeTruthy();
   expect(arsak?.closest('[hidden], [aria-hidden="true"]')).toBeNull();
   return arsak?.textContent;
@@ -1421,6 +1435,16 @@ describe('«Lagre» med feil og feiloppsummeringen', () => {
     expect(lenker()).toEqual(['Kategori']);
     expect(document.activeElement).toBe(lenke('Kategori'));
   });
+
+  it('et gyldig «Lagre» fjerner meldingene og oppsummeringen, også uten at de rettede feltene forlates', () => {
+    lagreMedFireFeil();
+    fyll();
+    fetchMock.mockReturnValueOnce(utsatt().lofte);
+    fireEvent.click(lagre());
+    expect(kallMed(fetchMock, 'POST')).toHaveLength(1);
+    expect(screen.queryByText(/Må rettes/)).toBeNull();
+    expect(oppsummering()).toBeNull();
+  });
 });
 
 describe('klikk virker første gang', () => {
@@ -1456,9 +1480,22 @@ describe('klikk virker første gang', () => {
     expect(document.activeElement).toBe(avbryt());
   });
 
-  it('en holdt Enter i et tekstfelt sender ikke skjemaet igjen, men gir linjeskift i merknader', () => {
+  it('et museklikk på «Lagre» fra et felt beholder alle meldingene fra «Lagre»', async () => {
     apne();
-    for (const felt of [tittel(), startdato(), ansvar()]) {
+    fokuser(tittel());
+    fireEvent.mouseDown(lagre(), { buttons: 1 });
+    fokuser(lagre());
+    fireEvent.mouseUp(lagre());
+    fireEvent.click(lagre());
+    // The update that waited for the release runs after the click.
+    await etterpa();
+    expect(screen.getAllByText(/Må rettes/)).toHaveLength(5);
+    expect(lenker()).toEqual(['Tittel', 'Startdato', 'Sluttdato', 'Kategori', 'Ansvarsområde']);
+  });
+
+  it('en holdt Enter i et tekstfelt eller kategorilisten sender ikke skjemaet igjen, men gir linjeskift i merknader', () => {
+    apne();
+    for (const felt of [tittel(), startdato(), kategori(), ansvar()]) {
       expect(fireEvent.keyDown(felt, { key: 'Enter', repeat: true })).toBe(false);
       expect(fireEvent.keyDown(felt, { key: 'Enter' })).toBe(true);
     }
@@ -1747,6 +1784,13 @@ describe('«Forkaste endringene?»', () => {
       expect(bekreftelsen()!.textContent).not.toContain('blir ikke lagret');
       fireEvent.click(fortsett());
     }
+  });
+
+  it('en holdt Enter bruker ikke «Hent planen på nytt», som fokus kan gå tilbake til', async () => {
+    const { henting } = await lagreMedUkjentUtfall();
+    await act(async () => henting.brudd(new TypeError('brudd')));
+    expect(fireEvent.keyDown(hentKnapp()!, { key: 'Enter', repeat: true })).toBe(false);
+    expect(fireEvent.keyDown(hentKnapp()!, { key: 'Enter' })).toBe(true);
   });
 
   it('lukkes modalen som ved lagret når utfallet avklares som lagret imens', async () => {

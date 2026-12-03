@@ -89,9 +89,13 @@ function stoppHoldtEnter(e: KeyboardEvent) {
   if (e.key === 'Enter' && e.repeat) e.preventDefault();
 }
 
-/** A held Enter in a text input, for example after a link in the summary, must not send again. */
+/**
+ * A held Enter in a text input or the category list, for example after a link in
+ * the summary, must not send again or open the list. In the notes it still gives
+ * line breaks.
+ */
 function stoppGjentattInnsending(e: KeyboardEvent) {
-  if (e.target instanceof HTMLInputElement) stoppHoldtEnter(e);
+  if (e.target instanceof HTMLInputElement || e.target instanceof HTMLSelectElement) stoppHoldtEnter(e);
 }
 
 /** Unavailable, but still focusable, with a visible reason that screen readers get. */
@@ -534,6 +538,7 @@ export function NyAktivitetModal({ idag, aktiviteter, onPlanEndret, startHenting
                   className="button button--secondary"
                   ref={hentRef}
                   {...utilgjengelig(henter ? henterId : undefined)}
+                  onKeyDown={stoppHoldtEnter}
                   onClick={() => {
                     if (faseNa.current === 'henting-feilet') void hent();
                   }}

@@ -43,13 +43,30 @@ export function utsatt() {
 
 export type FetchMock = Mock<(url: string, init?: RequestInit) => Promise<Response>>;
 
+let avslutt = () => {};
+
 /** Replaces fetch; every call the test has not prepared rejects. */
 export function stubFetch(): FetchMock {
   const fetchMock: FetchMock = vi.fn((_url: string, _init?: RequestInit) =>
     Promise.reject<Response>(new Error('Uventet kall til fetch')),
   );
-  vi.stubGlobal('fetch', fetchMock);
+  const slutt = new Promise<never>((_resolve, reject) => {
+    avslutt = () => reject(new Error('Testen er ferdig'));
+  });
+  slutt.catch(() => undefined);
+  vi.stubGlobal('fetch', (url: string, init?: RequestInit) => Promise.race([fetchMock(url, init), slutt]));
   return fetchMock;
+}
+
+/**
+ * Rejects every call still waiting for an answer, and every later one until the
+ * next stubFetch(). Without this a write the test never answered reaches its
+ * deadline during a later test, and the fetch that follows is counted there.
+ * Needs real timers.
+ */
+export async function avbrytUbesvarteKall(): Promise<void> {
+  avslutt();
+  await new Promise((ferdig) => setTimeout(ferdig, 0));
 }
 
 export function kallMed(fetchMock: FetchMock, metode: 'GET' | 'POST') {

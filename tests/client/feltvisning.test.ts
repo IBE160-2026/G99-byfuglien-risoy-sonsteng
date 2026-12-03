@@ -110,9 +110,13 @@ describe('serverens feltfeil', () => {
     expect(vedLagre(visning, GYLDIG).meldinger).toEqual({});
   });
 
-  it.each(['startdato', 'sluttdato'] as const)('på sluttdato forsvinner når %s endres', (navn) => {
+  // Both new values are valid, so no message from the client can take the server's place.
+  it.each([
+    ['startdato', '10.03.2026'],
+    ['sluttdato', '20.03.2026'],
+  ] as const)('på sluttdato forsvinner når %s endres', (navn, verdi) => {
     const visning = medServerfeil({ sluttdato: SERVER }, GYLDIG);
-    expect(vedForlatt(visning, navn, med({ [navn]: '10.03.2026' })).meldinger.sluttdato).not.toEqual(SERVER);
+    expect(vedForlatt(visning, navn, med({ [navn]: verdi })).meldinger.sluttdato).toBeUndefined();
   });
 
   it('på startdato står når bare sluttdato endres', () => {
