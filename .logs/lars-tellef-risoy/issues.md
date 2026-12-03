@@ -91,3 +91,4 @@
 - [ ] 2026-12-03 [parallell-videreforing](980-2026-12-03-16-25-00-parallell-videreforing.md) — 3.7a: ingen KI-logg foreligger for spesifikasjonsøkten
 - [ ] 2026-12-03 [parallell-videreforing](980-2026-12-03-16-25-00-parallell-videreforing.md) — Sebastian: [FORELØPIG] mikrotekst i 1.4
 - [ ] 2026-12-03 [parallell-videreforing](980-2026-12-03-16-25-00-parallell-videreforing.md) — PR for 1.6: manuelle kontroller og review fra Elias før merge, etter #13 og #14; de tre utsatte reviewfunnene vurderes på nytt hvis de bekreftes
+- [ ] 2026-12-03 [parallell-videreforing](980-2026-12-03-16-25-00-parallell-videreforing.md) — Behandle Elias' reviewfunn på #12–#14 (PR #16): KI-logg til #12, manuelle kontroller til #13 og #14, anbefalte punkter

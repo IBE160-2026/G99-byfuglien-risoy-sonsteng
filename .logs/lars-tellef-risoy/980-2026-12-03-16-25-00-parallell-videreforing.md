@@ -62,5 +62,11 @@ Lars godkjente reviewtriagen for 1.6 og begge KI-loggene med presiseringer, godk
 - Lars håndterer eierskapet med Sebastian og arkitekturavklaringen med Elias.
 - Story 1.6 pushet; PR #17 mot `feat/1-5-opprette-aktivitet` med Elias som reviewer. PR #13 og #14 er ikke endret.
 
+- CI på PR #17 grønn (Node 24 og 26).
+- 1.4-spesifikasjonen presisert (tresifrede tall, overlapp og sektorgrenser, tegnforklaring ved smale vinduer); fortsatt `draft`. Tresifret-vurderingen er et overslag, ikke en nettleserprøve.
+- Elias har reviewet #12–#15 (PR #16): #15 godkjent, #12 «Request changes» (KI-logg mangler), #13 og #14 kommentert med manuelle kontroller som vilkår før godkjenning. Funnene er ikke behandlet i denne økten.
+
 ### Åpne punkter
 - PR for 1.6: manuelle kontroller og review fra Elias før merge, etter #13 og #14.
+- Behandle Elias' reviewfunn på #12–#14; for #12 mangler KI-loggen, og for #13 og #14 de manuelle kontrollene.
+- 1.4: endelig godkjenning av presisert spesifikasjon.
