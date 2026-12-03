@@ -171,6 +171,8 @@ Til Epic 2: datovelgeren åpner alltid på inneværende måned. «Fra F2 åpner 
 
 ## Spec Change Log
 
+**2026-12-03 – rettelsesoppgavene godkjent.** Lars: «Jeg godkjenner også rettelsesoppgavene fra review av Story 1.5 del A.»
+
 **2026-12-03 – beslutninger fra Lars etter gjennomgang.**
 - «Jeg godkjenner startHenting og den tekniske samordningen mellom Story 1.3 og 1.5.»
 - «Jeg aksepterer de dokumenterte restrisikoene ved ukjent lagringsutfall. Vi innfører ikke idempotensnøkler eller endrer lagringsarkitekturen nå.»
