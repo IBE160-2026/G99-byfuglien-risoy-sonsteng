@@ -70,5 +70,6 @@
 - [ ] 2026-12-03 [selvstendig-implementeringsokt](982-2026-12-03-00-48-44-selvstendig-implementeringsokt.md) — Chrome kunne ikke kontrolleres (installert versjon 83 starter ikke); oppdater før manuelle kontroller av #13 og #14
 - [x] 2026-12-03 [selvstendig-implementeringsokt](982-2026-12-03-00-48-44-selvstendig-implementeringsokt.md) — filnavn og identifikatorer på norsk mot spinens «Språk i kode»; avklares med `bmad-correct-course` (løst 2026-12-03: ført til neste avgrensede `bmad-correct-course`)
 - [x] 2026-12-03 [selvstendig-implementeringsokt](982-2026-12-03-00-48-44-selvstendig-implementeringsokt.md) — triagen i `bmad-code-review` 3.12 ble gjort i samme økt som implementerte; det andre medlemmets PR-review bør vite det (løst 2026-12-03: prosessavviket akseptert av Lars)
-- [ ] 2026-12-03 [selvstendig-implementeringsokt](982-2026-12-03-00-48-44-selvstendig-implementeringsokt.md) — be et annet gruppemedlem om review av PR #13, deretter #14
+- [x] 2026-12-03 [selvstendig-implementeringsokt](982-2026-12-03-00-48-44-selvstendig-implementeringsokt.md) — be et annet gruppemedlem om review av PR #13, deretter #14 (løst 2026-12-03: Sebastian bedt om review; selve reviewen følges opp i eget punkt)
 - [ ] 2026-12-03 [selvstendig-implementeringsokt](982-2026-12-03-00-48-44-selvstendig-implementeringsokt.md) — manuelle kontroller for PR #13 og #14 skal være notert før merge
+- [ ] 2026-12-03 [selvstendig-implementeringsokt](982-2026-12-03-00-48-44-selvstendig-implementeringsokt.md) — avvente Sebastians review av PR #13, deretter #14

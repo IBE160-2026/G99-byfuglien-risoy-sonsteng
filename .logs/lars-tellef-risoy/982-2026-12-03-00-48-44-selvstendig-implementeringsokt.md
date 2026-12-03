@@ -38,6 +38,8 @@ Få mest mulig reell implementering gjennomført mens Lars var borte, innenfor v
 
 - 3.12: Lars godkjente KI-loggen, rettelsene og triagen, og aksepterte triage i samme kontekst. Loggen lagret på 1.3 (`dcdfc13`) og merget inn i 1.5 (`fbc45e3`). Språkkonvensjonen ført til neste `bmad-correct-course`. Deretter push, ny CI, PR-ene ut av utkast og review fra Sebastian (#13 før #14).
 
+- 3.12: pushet `dcdfc13` (1.3) og `6645425` (1.5); CI grønn på Node 24 og 26. PR #13 og #14 tatt ut av utkast, Sebastian bedt om review (#13 først). `feat/1-6-feltvalidering` oppdatert fra 1.5, 620 tester, typecheck og build grønne; klar for `bmad-build`. Ingenting merget til `main`.
+
 ### Åpne punkter
 - Chrome kunne ikke kontrolleres: installert versjon (83) starter ikke; oppdater Chrome før de manuelle kontrollene.
 - Filnavn og identifikatorer på norsk mot spinens språkregel; avklares med `bmad-correct-course`.
