@@ -80,3 +80,4 @@
 - [ ] 2026-12-03 [selvstendig-implementeringsokt](982-2026-12-03-00-48-44-selvstendig-implementeringsokt.md) — `bmad-correct-course`: de fire godkjente avvikene i 1.6-spesifikasjonen mot `epics.md` og UX
 - [ ] 2026-12-03 [selvstendig-implementeringsokt](982-2026-12-03-00-48-44-selvstendig-implementeringsokt.md) — utsatt fra review av 1.6: utfall avklart bak «Forkaste endringene?» (prøves i Narrator) og omlasting/lukket fane uten spørsmål
 - [ ] 2026-12-03 [selvstendig-implementeringsokt](982-2026-12-03-00-48-44-selvstendig-implementeringsokt.md) — Sebastian: godkjenne [FORELØPIG] mikrotekst for ukjent utfall og `MODEL_NOT_CONFIGURED`
+- [ ] 2026-12-03 [selvstendig-implementeringsokt](982-2026-12-03-00-48-44-selvstendig-implementeringsokt.md) — observert ustabilitet i `NyAktivitetModal.test.tsx` (to GET-kall der ett var ventet, sett én gang 3.12, ikke gjenskapt); årsak ikke fastslått
