@@ -31,7 +31,15 @@ Få mest mulig reell implementering gjennomført mens Lars var borte, innenfor v
 - Pushet og opprettet utkast til PR #13 (1.3 mot `main`) og PR #14 (1.5 mot `feat/1-3-arshjul`). CI grønn på Node 24 og 26 for begge. Ingenting merget.
 - Neste: `bmad-code-review` i fersk kontekst for #13, deretter #14.
 
+- 3.12, `bmad-code-review` av PR #13 og #14: fire reviewlag per PR. Første forsøk stoppet på bruksgrensen uten resultater; alle ble gjenopptatt ett om gangen. Triagen er gjort i samme økt som implementerte, ikke i fersk økt.
+- PR #13: ingen feil i produksjonskoden; testrettelser (`b96af69`), 320 tester grønne.
+- PR #14: ett alvorlig funn – hele appen ble blank i smale vinduer med lagringsmeldingen vist (React-feil #185, gjenskapt i Edge). Rettet i `4182eb0` etter merge av 1.3 (`7976c59`); 620 tester, typecheck og build grønne; nettlesersveip av 1152 størrelser uten feil.
+- Agentutførte nettleserkontroller i Edge 158 er ført i begge spesifikasjonene. Rettelsene er ikke pushet; de venter på godkjent KI-logg.
+
 ### Åpne punkter
+- PR #14 på GitHub har fortsatt krasjen til `4182eb0` er pushet.
+- Chrome kunne ikke kontrolleres: installert versjon (83) starter ikke; oppdater Chrome før de manuelle kontrollene.
+- Filnavn og identifikatorer på norsk mot spinens språkregel; avklares med `bmad-correct-course`.
 - Lese oppgavene tilføyd før del B i 1.5-spesifikasjonen og den nye egenskapen `startHenting`; ikke omfattet av godkjenningen av prosessavviket.
 - Story 1.4 har epic-kontekst, men ingen spesifikasjon.
 - Manuelle kontroller for 1.3 (listen under «Verification» i spesifikasjonen): Edge og Chrome ved 1920 × 1080 og 125 %, fokusring, tastatur, gråtoner, Narrator, projektor, skadet planfil og stoppet server, NFR-6.
