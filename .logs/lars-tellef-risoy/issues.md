@@ -80,3 +80,11 @@
 - [ ] 2026-12-02 [re-review-pr8-10](984-2026-12-02-21-00-34-re-review-pr8-10.md) — PR #10: Elias følger AD-17 for 403-svaret (Origin- og Host-sjekken) eller begrunner og avklarer et eksplisitt unntak
 - [ ] 2026-12-02 [re-review-pr8-10](984-2026-12-02-21-00-34-re-review-pr8-10.md) — teknisk oppfølging: parallell kjøring av testsuitene for #8–#10 ga 3, 1 og 1 røde tester, sekvensielt grønt; årsak ikke fastslått
 - [ ] 2026-12-02 [re-review-pr8-10](984-2026-12-02-21-00-34-re-review-pr8-10.md) — når formatet for forventet feltstatus avklares: forventet-feltstatus.json i testdata/demo/ gjør manifesttesten i #8 rød
+- [ ] 2026-12-03 [klargjoring-testgrunnlag](981-2026-12-03-10-28-53-klargjoring-testgrunnlag.md) — Elias/Story 3.1: manuelle linjeskift i .docx forsvinner i uttrekket; avgjøres før demo-hasher og eval-fasit låses
+- [ ] 2026-12-03 [klargjoring-testgrunnlag](981-2026-12-03-10-28-53-klargjoring-testgrunnlag.md) — Elias/Story 3.1: dokumentene i manifest eller UNNTAK, demo-svar og tomt svar for TEKNISK-02
+- [ ] 2026-12-03 [klargjoring-testgrunnlag](981-2026-12-03-10-28-53-klargjoring-testgrunnlag.md) — avklare med Elias: årsskifteperioden i TEST-02 mot perioden i Story 3.1
+- [ ] 2026-12-03 [klargjoring-testgrunnlag](981-2026-12-03-10-28-53-klargjoring-testgrunnlag.md) — avklare med Elias: fasitformat, sluttdato før startdato i fasiten og granularitet/matching, før eval-fasitene lages (frist 6.12)
+- [ ] 2026-12-03 [klargjoring-testgrunnlag](981-2026-12-03-10-28-53-klargjoring-testgrunnlag.md) — føre dokumentlisten og brukerkontekst-beslutningen inn i testplanen på planning/lars-testplan
+- [x] 2026-12-03 [klargjoring-testgrunnlag](981-2026-12-03-10-28-53-klargjoring-testgrunnlag.md) — KI-loggen for klargjøringen av testgrunnlaget kontrolleres og lagres (løst 2026-12-03)
+- [x] 2026-12-03 [klargjoring-testgrunnlag](981-2026-12-03-10-28-53-klargjoring-testgrunnlag.md) — Lars: siste visuelle kontroll av testdokumentene (løst 2026-12-03)
+- [ ] 2026-12-03 [klargjoring-testgrunnlag](981-2026-12-03-10-28-53-klargjoring-testgrunnlag.md) — avklare med Elias: kontroll av fiktiv-merking i topptekst (manifesttesten avviser .docx-filene) og tolkningen av akseptansekriteriet i Story 3.1 (Lars støtter separat kontroll; ikke implementert)
