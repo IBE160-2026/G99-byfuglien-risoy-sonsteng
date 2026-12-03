@@ -291,6 +291,8 @@ Etter rettelsene: de fire mutasjonene fra VG ble lagt inn midlertidig og ga feil
 
 `bmad-code-review` 2026-12-03 av PR #14 (`origin/feat/1-3-arshjul...4cfb499`) med fire lag: blind-hunter (BH), edge-case-hunter (EC), verification-gap (VG) og acceptance auditor (AA). Lagene var underagenter uten øktens kontekst og ble kjørt ett om gangen. Triagen er gjort i samme (komprimerte) økt som implementerte storyen, ikke i en fersk økt. Ingen `decision-needed`. AA fant ingen brudd på atferden i akseptansekriteriene.
 
+Lars godkjente rettelsene og triagen 2026-12-03 og aksepterte prosessavviket med triage i samme kontekst. Manuelle kontroller er fortsatt krav før merge.
+
 - [x] [Review][Patch] Hjulets måling kunne veksle uten ende i smale vinduer med meldingsstripen vist, og hele appen ble blank (high, EC) [client/src/styles/global.css] — gjenskapt i Edge ved 1036 × 952 (React-feil #185). Rettet med `scrollbar-gutter: stable`; test og nettlesersveip.
 - [x] [Review][Patch] Ingen test krevde at fokus får stå i fred når et nytt hentesvar kommer (medium, VG) [tests/client/NyAktivitetModal.test.tsx]
 - [x] [Review][Patch] Ingen test krevde at piltastene i datovelgeren ikke ruller (low, VG) [tests/client/aktivitetsfelter.test.tsx]
