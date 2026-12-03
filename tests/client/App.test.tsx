@@ -43,8 +43,12 @@ const status = () => screen.getByRole('status');
 
 /** Picks a year with the arrows. */
 function ga(ar: number): void {
-  while (Number(valgtAr()) > ar) fireEvent.click(forrige());
-  while (Number(valgtAr()) < ar) fireEvent.click(neste());
+  // The picker keeps its elements across years. Looking them up once keeps long walks fast.
+  const bakover = forrige();
+  const framover = neste();
+  const valgt = velger().querySelector('[aria-current="page"]') as Element;
+  while (Number(valgt.textContent) > ar) fireEvent.click(bakover);
+  while (Number(valgt.textContent) < ar) fireEvent.click(framover);
 }
 
 /** Number of activities per month: 1 in the listed months (1–12), else 0. */

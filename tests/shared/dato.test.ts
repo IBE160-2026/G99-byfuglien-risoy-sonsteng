@@ -1,7 +1,6 @@
 import { readFileSync } from 'node:fs';
-import { bererAr, bererManed, idag } from '../../shared/dato';
 import { describe, expect, it } from 'vitest';
-import { dagerIManed, erGyldigDato, sammenlignDato } from '../../shared/dato';
+import { bererAr, bererManed, dagerIManed, erGyldigDato, idag, sammenlignDato } from '../../shared/dato';
 
 /** Runs with process.env.TZ set; Node applies the change to Date at once. */
 function medTidssone<T>(tidssone: string, kjor: () => T): T {

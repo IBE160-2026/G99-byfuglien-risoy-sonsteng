@@ -115,6 +115,11 @@ function vinkel(x: number, y: number, midten: number): number {
 const svg = () => hjulet().querySelector('svg') as SVGSVGElement;
 const midten = () => Number(svg().getAttribute('width')) / 2;
 const diameter = () => Number(svg().querySelector('.arshjul__omriss')?.getAttribute('r')) * 2 + 2;
+const indreRadius = () => diameter() / 10;
+const ytreRadius = () => diameter() / 2 - 1;
+const avstand = (x: number, y: number) => Math.hypot(x - midten(), y - midten());
+/** Signed distance in degrees from `mal` to `grader`, the short way round. */
+const avvik = (grader: number, mal: number) => ((grader - mal + 540) % 360) - 180;
 
 describe('årshjulet: geometri', () => {
   it('har tolv like sektorer med januar fra klokken 12 og månedene med klokka', () => {
@@ -131,22 +136,37 @@ describe('årshjulet: geometri', () => {
     });
   });
 
-  it.each([700, 1200])('har all tekst inne i sin egen sektor (vindushøyde %i px)', (hoyde) => {
+  it.each([700, 1200])('har tekstankrene inne i sin egen sektor (vindushøyde %i px)', (hoyde) => {
     vi.stubGlobal('innerHeight', hoyde);
     render(<Hjul />);
     maneder().forEach((element, i) => {
       for (const tekst of element.querySelectorAll('text, tspan[x]')) {
         if (!tekst.hasAttribute('x')) continue;
-        const grader = vinkel(Number(tekst.getAttribute('x')), Number(tekst.getAttribute('y')), midten());
+        const x = Number(tekst.getAttribute('x'));
+        const y = Number(tekst.getAttribute('y'));
+        const grader = vinkel(x, y, midten());
         expect(grader).toBeGreaterThan(i * 30);
         expect(grader).toBeLessThan((i + 1) * 30);
+        expect(avstand(x, y)).toBeGreaterThan(indreRadius());
+        expect(avstand(x, y)).toBeLessThan(ytreRadius());
       }
     });
   });
 
   it('har tolv sektorlinjer og regner i faktiske piksler uten viewBox', () => {
     render(<Hjul />);
-    expect(svg().querySelectorAll('.arshjul__linje')).toHaveLength(12);
+    const linjer = [...svg().querySelectorAll('.arshjul__linje')];
+    expect(linjer).toHaveLength(12);
+    linjer.forEach((linje, i) => {
+      const tall = (navn: string) => Number(linje.getAttribute(navn));
+      for (const [x, y, radius] of [
+        [tall('x1'), tall('y1'), indreRadius()],
+        [tall('x2'), tall('y2'), ytreRadius()],
+      ] as const) {
+        expect(avvik(vinkel(x, y, midten()), i * 30)).toBeCloseTo(0, 1);
+        expect(avstand(x, y)).toBeCloseTo(radius, 1);
+      }
+    });
     expect(svg().hasAttribute('viewBox')).toBe(false);
     expect(svg().getAttribute('height')).toBe(svg().getAttribute('width'));
   });
@@ -292,6 +312,25 @@ describe('årshjulet: fokusring', () => {
     expect(ringer()).not.toEqual(forJanuar);
     fokuser(1);
     expect(ringer()).toEqual(forJanuar);
+  });
+
+  it('ligger rundt måneden i fokus, like utenfor de rette sidene', () => {
+    render(<Hjul />);
+    for (let nummer = 1; nummer <= 12; nummer++) {
+      fokuser(nummer);
+      for (const bane of ringer()) {
+        const tall = (bane?.match(/-?\d+(\.\d+)?/g) ?? []).map(Number);
+        // M x y A r r 0 0 1 x y …: start and end of the outer arc.
+        const [x0 = 0, y0 = 0] = tall;
+        const [x1 = 0, y1 = 0] = tall.slice(7, 9);
+        const start = avvik(vinkel(x0, y0, midten()), (nummer - 1) * 30);
+        const slutt = avvik(vinkel(x1, y1, midten()), nummer * 30);
+        expect(start).toBeLessThan(0);
+        expect(start).toBeGreaterThan(-3);
+        expect(slutt).toBeGreaterThan(0);
+        expect(slutt).toBeLessThan(3);
+      }
+    }
   });
 
   it('holder seg innenfor tegneflaten på alle tolv månedene', () => {

@@ -194,6 +194,9 @@ describe('GET og POST /api/activities (FR-1, FR-7)', () => {
       expect(feil.code).toBe('STORE_CORRUPT');
       expect(feil.message).toContain(fil);
       expect(feil.message).toMatch(/kunne ikke leses/);
+      // The client shows this message alone, so it must say what to do (NFR-4).
+      expect(feil.message).toMatch(/flytt den eller gi den nytt navn/);
+      expect(feil.message).toMatch(/siden på nytt/);
       expect(readFileSync(fil, 'utf8')).toBe(innhold);
     });
   });
