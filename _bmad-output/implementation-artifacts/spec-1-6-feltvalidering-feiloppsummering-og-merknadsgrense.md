@@ -208,4 +208,3 @@ Etter rettelsene: `npm test` 745 grønne (26 filer), `npm run typecheck` og `npm
 > Jeg godkjenner reviewtriagen for Story 1.6, inkludert rettelsene, de avviste funnene og den begrunnede utsettelsen av de tre funnene som krever manuell verifikasjon. De utsatte funnene skal vurderes på nytt dersom de bekreftes.
 
 Sprintstatus er fortsatt `review`. De manuelle kontrollene og PR-review fra et annet gruppemedlem gjenstår før merge.
-
