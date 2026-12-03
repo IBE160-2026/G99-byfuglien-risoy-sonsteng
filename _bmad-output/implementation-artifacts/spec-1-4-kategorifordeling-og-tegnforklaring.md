@@ -42,6 +42,7 @@ Alle rader gjelder mars 2026.
 | Én aktivitet | U 1 | «1», «U 1» | «Mars 2026, 1 aktivitet: U 1» |
 | Ingen | – | «0», «Ingen aktiviteter», ingen merker | «Mars 2026, 0 aktiviteter» |
 | Over månedsskifte | én P, 30.03–02.04 | «P 1» i både mars og april | P i begge |
+| Tresifrede tall | U 120, M 105, Ø 100 | «325», «U 120», «M 105», «+100 øvrige aktiviteter»; ingen tall forkortes | «Mars 2026, 325 aktiviteter: U 120, M 105, Ø 100» |
 
 </frozen-after-approval>
 
@@ -71,8 +72,11 @@ Linjer og atferd gjelder koden på `feat/1-5-opprette-aktivitet`.
 - Given matriseradene, when de testes, then utfallet er som angitt [automatisk]
 - Given F1 i enhver tilstand, then tegnforklaringen viser alle ni kodene med fulle navn [automatisk]
 - Given samme plan i en ny økt, then koder, sortering og tegnforklaring er like [automatisk]
-- Given 20 aktiviteter fordelt på sju kategorier, when F1 vises ved hjuldiameter 720, 820 og 900 px, then ingen tekst eller pille krysser en sektorlinje, ytterkanten eller sentrum, i noen av de tolv sektorene [agentprøve i hodeløs nettleser, deretter manuelt]
-- Given 1536 px bredde, then tekst, hjul og tegnforklaring står uten vannrett rulling [agentprøve og manuelt]
+- Given datasettet med 20 aktiviteter på sju kategorier og datasettet «Tresifrede tall», lagt i hver av de tolv månedene, when F1 vises ved hjuldiameter 720, 820 og 900 px, then boksene for månedsnavn, antall, hvert merke og hver linje i restindikatoren overlapper ikke hverandre parvis [agentprøve med målte bokser i hodeløs nettleser, deretter manuelt]
+- Given de samme visningene, then alle de samme boksene ligger helt innenfor egen sektor: mellom de to sektorlinjene, innenfor ytterkanten og utenfor sentrum [samme prøve]
+- Given vindusbredde 1920, 1536 og 1366 px, then tekst, hjul og tegnforklaring står uten vannrett rulling og uten overlapp [agentprøve og manuelt]
+- Given vindusbredde 1024 og 800 px, then tegnforklaringen finnes, alle ni radene kan nås med loddrett rulling, ingen tekst er under 16 px eller avkuttet, og den overlapper verken hjul eller tekst [agentprøve og manuelt]
+- Given stilarkene, then ingen regel skjuler tegnforklaringen ved noen bredde [automatisk]
 - Given 1920 × 1080 i Edge og Chrome, gråtoner og projektor, then merker og antall kan leses og skilles [manuelt; projektor **[VALIDERES]**]
 
 ## Implementation Notes
@@ -86,7 +90,8 @@ Linjer og atferd gjelder koden på `feat/1-5-opprette-aktivitet`.
 **Tekniske og visuelle valg (innenfor Lars' utvidede selvstendighet):**
 - Merkene er HTML i en `foreignObject` midt i sektoren, så samme `Kategorimerke` brukes i hjulet, tegnforklaringen og senere flater. Navn og antall forblir SVG-tekst.
 - Et overslag med Segoe UI-mål viser at navn, tosifret antall, to piller («U 14») og «+12 øvrige / aktiviteter» får plass i alle tolv sektorer ved 720 px med minst 3 px margin, når blokkens midtpunkt ligger på 0,75–0,82 av radien (i dag 0,71). Utgangspunkt, ikke fasit: mål de faktiske boksene.
-- Tresifret antall i én kategori i én måned er ikke vurdert; merker forkortes aldri.
+- Samme overslag med tresifrede tall («325», «U 120», «M 105», «+100 øvrige») gir plass ved 720 px med pillene side om side: minste margin 2,4 px med 6 px sideluft i pillen, 1,0 px med mockens 10 px. Pillene under hverandre får ikke plass ved 720 px. Merker og tall forkortes aldri.
+- Tall over 999 er utenfor det som kontrolleres.
 - Tegnforklaringen står til høyre for hjulet. Får ikke alle tre plass i bredden, legges den under teksten til venstre. Den har ingen fokuserbare elementer.
 
 **[FORELØPIG] (Sebastian):** «Tegnforklaring»; «+1 øvrig aktivitet» / «+N øvrige aktiviteter».
@@ -102,7 +107,8 @@ Linjer og atferd gjelder koden på `feat/1-5-opprette-aktivitet`.
 - `npm test`, `npm run typecheck`, `npm run build` -- expected: grønne
 
 **Manual checks (av story-eieren; ikke verifisert før resultatet er notert):**
-- Edge og Chrome ved 1920 × 1080 (100 %) og stikkprøve ved 125 %, med fiktivt datasett på 20 aktiviteter i én måned: ingen overlapp
+- Edge og Chrome ved 1920 × 1080 (100 %) og stikkprøve ved 125 %, med fiktive datasett på 20 aktiviteter og med tresifrede tall i én måned: månedsnavn, antall, merker og restindikator overlapper ikke og krysser ingen sektorgrense
+- Edge ved smalere vindu (1366, 1024 og 800 px): tegnforklaringen er til stede, kan nås og leses
 - CSS-filteret `grayscale(1)`: hver kategori og hvert antall kan leses
 - Fokusringen rundt en måned med merker er hel og synlig
 - Windows Narrator: månedens navn med fordelingen leses ved piltaster
