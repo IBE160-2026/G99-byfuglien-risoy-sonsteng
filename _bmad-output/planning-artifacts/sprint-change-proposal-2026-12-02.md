@@ -79,3 +79,7 @@ Alle gjelder `_bmad-output/implementation-artifacts/sprint-plan.md`.
 | Sebastian | UX-godkjenning av [FORELØPIG] mikrotekst er uendret Sebastians fagansvar. |
 
 **Suksesskriterium:** sprintplanen viser hvem som arbeider med hva, ingen story har to aktive eiere, og ingen krav er endret.
+
+## 6. Tillegg 2026-12-03: reserveregelen for 3.7a
+
+Etter review av PR #12 besluttet Lars 3.12 å beholde reserveregelen fra 2026-11-30, uten å endre sitt nåværende eierskap av 3.7a. Det erstatter punktet i avsnitt 5 om at regelen må bekreftes eller oppheves, og beskrivelsen av kontrollpunktet 4.12 i avsnitt 4. `sprint-plan.md` er oppdatert tilsvarende.

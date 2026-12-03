@@ -63,7 +63,7 @@ Bare Story 1.3 er avtalt overført. Lars kan i tillegg overta ikke-påbegynte st
 |---|---|
 | 1.3 | 2026-12-02 (avtalt) |
 
-**Kontrollpunkt fre 4.12:** er 1.3 og 2.4–2.6 i rute, og hvilke stories utover 1.3 overtar Lars faktisk? Er 2.4–2.6 ikke i rute, avgjøres det om 2.6 flyttes til Elias i Sprint 2, fordi SM-1 (UJ-2) trenger redigering og sletting senest 14.12. 3.7a: er API-kontrakten avklart slik at den kan merges senest tir 8.12 og 3.7b ferdigstilles 10.–11.12? Regelen fra 30.11 om at Elias overtar 3.7a hvis Lars ikke har startet den, må bekreftes eller oppheves av gruppen.
+**Kontrollpunkt fre 4.12:** er 1.3 og 2.4–2.6 i rute, og hvilke stories utover 1.3 overtar Lars faktisk? Er 2.4–2.6 ikke i rute, avgjøres det om 2.6 flyttes til Elias i Sprint 2, fordi SM-1 (UJ-2) trenger redigering og sletting senest 14.12. 3.7a: er API-kontrakten avklart slik at den kan merges senest tir 8.12 og 3.7b ferdigstilles 10.–11.12? Lars eier 3.7a. Reserveregelen fra 30.11 beholdes (Lars 3.12): er 3.7a ikke startet av Lars, eier Elias den og leverer den i Sprint 2, merget senest tir 8.12 slik at 3.7b kan ferdigstilles 10.–11.12.
 
 **Sprintmål 06.12:** appen kjører lokalt fra ren klone. Årshjul og månedsvisning fungerer, og aktiviteter kan opprettes (og helst åpnes, redigeres og slettes). Demo-kjernen og analyse-API-et gjør et testdokument om til behandlede forslag med verifiserte kildeutdrag (testet i `npm test`). Testdokumentene og eval-fasiten er klare.
 
@@ -79,7 +79,7 @@ Bare Story 1.3 er avtalt overført. Lars kan i tillegg overta ikke-påbegynte st
 
 | Person | Stories og oppgaver |
 |---|---|
-| **Elias** | (3.7a går til Elias bare hvis gruppen bekrefter regelen fra 30.11, se kontrollpunktet 4.12) 4.1 → 4.2 → 4.4 → modellvalg senest fre 11.12 → 4.3. 3.8 hvis 4.4 er ferdig før 10.12. Code review av Sebastians PR-er. |
+| **Elias** | 3.7a først hvis Lars ikke har startet den (reserveregelen fra 30.11, merget senest tir 8.12), deretter 4.1 → 4.2 → 4.4 → modellvalg senest fre 11.12 → 4.3. 3.8 hvis 4.4 er ferdig før 10.12. Code review av Sebastians PR-er. |
 | **Sebastian** | 3.3b → 3.4 → 3.5 → 3.6 → **3.7b (mål merget 10.–11.12)**; 3.8 hvis Elias ikke tar den. Code review av Elias' PR-er. |
 | **Lars** (begrenset kapasitet) | Eventuelle rester av Lars' stories fra Sprint 1 og 3.7a, ellers oppgaver ingen andre er avhengige av: tekst til sjekklisten i 3.10, README-utkast til 3.9, materiell til SM-1 og SM-4 (oppgaver, Excel-mal, fasit), avtale med eksterne deltakere. |
 
