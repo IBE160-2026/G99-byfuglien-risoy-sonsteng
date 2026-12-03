@@ -93,6 +93,6 @@
 - [ ] 2026-12-03 [parallell-videreforing](980-2026-12-03-16-25-00-parallell-videreforing.md) — PR for 1.6: manuelle kontroller og review fra Elias før merge, etter #13 og #14; de tre utsatte reviewfunnene vurderes på nytt hvis de bekreftes
 - [ ] 2026-12-03 [parallell-videreforing](980-2026-12-03-16-25-00-parallell-videreforing.md) — Behandle Elias' reviewfunn på #12–#14 (PR #16): KI-logg til #12, manuelle kontroller til #13 og #14, anbefalte punkter
 - [ ] 2026-12-03 [parallell-videreforing](980-2026-12-03-16-25-00-parallell-videreforing.md) — Bekreft om sprint change proposal 2.12 er lest (PR #16 sier ja, dokumentet og #12 sier nei); deretter push av #12 og review av #16
-- [ ] 2026-12-03 [parallell-videreforing](980-2026-12-03-16-25-00-parallell-videreforing.md) — Godkjenn KI-loggen som er lagt ved #12 (lokalt)
+- [x] 2026-12-03 [parallell-videreforing](980-2026-12-03-16-25-00-parallell-videreforing.md) — Godkjenn KI-loggen som er lagt ved #12 (lokalt) (Lars 3.12)
 - [ ] 2026-12-03 [parallell-videreforing](980-2026-12-03-16-25-00-parallell-videreforing.md) — Anbefalte funn i #13 (A1–A2) og #14 (A1–A4) er utsatt til neste økt
-- [ ] 2026-12-03 [parallell-videreforing](980-2026-12-03-16-25-00-parallell-videreforing.md) — Push lokale brancher: 1.4, 2.1, 3.7a, epic-2-klargjoring og #12
+- [x] 2026-12-03 [parallell-videreforing](980-2026-12-03-16-25-00-parallell-videreforing.md) — Push lokale brancher: 1.4, 2.1, 3.7a, epic-2-klargjoring og #12 (Lars 3.12)

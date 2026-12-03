@@ -92,3 +92,11 @@ Lars godkjente reviewtriagen for 1.6 og begge KI-loggene med presiseringer, godk
 4. Anbefalte funn i #13 og #14, først meldingen etter ukjent utfall (#14 A1; kontroller også #17).
 5. Review av #8–#10 når Elias har oppdatert dem.
 6. Implementering: 2.1 eller 1.4 når eierskapet er avklart; 3.7a når kontrakten er avtalt.
+
+## 2026-12-03: godkjenning av push
+
+### Godkjent (Lars)
+- Den allerede godkjente KI-loggen fra 2.12 følger PR #12.
+- Push av de klargjorte lokale branchene og commitene; #12 får korrekt beskrivelse og beholdes som utkast.
+- Forhåndsgodkjenning av administrative endringer holdes atskilt fra gjennomlesing av sprint change proposal. Ingen gjennomlesing eller godkjenning er registrert.
+- Reviewutkastet for #16 beholdes upostet til dette er avklart. Ingen nye PR-er, merger, analyser eller implementering.
