@@ -85,6 +85,8 @@ context:
 
 ## Spec Change Log
 
+**2026-12-03 – Lars støtter spesifikasjonen, med vilkår.** «Jeg støtter spesifikasjonen for Story 2.1, inkludert heltallsberegning av ISO-uker. Arkitekturavviket avklares med Elias før denne løsningen implementeres.» Stabling på umergede avhengigheter er godkjent («forutsatt separate branches og korrekt merge-rekkefølge»). Status står som `draft` til avklaringen med Elias foreligger.
+
 ## Review Triage Log
 
 ## Design Notes
