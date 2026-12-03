@@ -105,9 +105,18 @@ context:
 
 **Avgjort av agenten innenfor Lars' utvidede forhåndsgodkjenning 2026-12-02 (ikke gjennomlest):** fokus ved serverens feltfeil etter ukjent utfall (advarselen beholder fokus, så duplikatvarselet blir sett); egen bekreftelsestekst etter ukjent utfall; spesifikasjonen beholdes samlet selv om den trolig overstiger 1600 token (ikke talt).
 
-**Rekkefølge:** bygger på `feat/1-5-opprette-aktivitet` (3f708ba), som bygger på Story 1.3. Ingen av dem er merget; 1.6 kan ikke merges før dem.
+**Avvik fra `epics.md`, arkitektur og UX** (presiseres ved neste `bmad-correct-course` om spesifikasjonen godkjennes):
 
-**Avvik mellom artefakter:** de to første avgjørelsene over avviker smalt fra ordlyden i 1.6-kriteriene i `epics.md` og presiseres ved neste `bmad-correct-course`. F4-mocken har «velg en kategori», koden «velg en kategori fra listen» (beholdes). Skissens kortere merknadsmelding og teller er erstattet av spinene.
+| # | Spesifikasjonen | Avviker fra |
+|---|---|---|
+| 1 | Serverens feltfeil etter ukjent utfall: advarselen øverst beholder fokus | `epics.md` Story 1.6 (vises som klientfeil, med fokus på første feilfelt); `EXPERIENCE.md` Feiloppsummering og F4 «Lagring stoppet» (fokus til første relevante feil) |
+| 2 | Egen tekst i forkastingsspørsmålet etter ukjent utfall [FORELØPIG] | `epics.md` Story 1.6 og `EXPERIENCE.md` mikrotekst («Endringene du har gjort, blir ikke lagret.») |
+| 3 | Beholder kodens «velg en kategori fra listen» | F4-mocken («velg en kategori») |
+| 4 | Merknadsmelding og teller følger spinene | Skissens kortere tekster |
+
+Arkitektur: ingen avvik identifisert (ikke analysert på nytt).
+
+**Rekkefølge:** bygger på `feat/1-5-opprette-aktivitet`, som bygger på Story 1.3. `epics.md` sier «Avhenger av: Story 1.5», og verken 1.3 eller 1.5 er merget. Implementering før merge er en ny stabling som ikke dekkes av Lars' godkjenning av avviket for 1.5 del B. 1.6 merges etter 1.3 og 1.5.
 
 **[FORELØPIG] (Sebastian):** «Forkast endringene»; «feltet kan ikke bare inneholde mellomrom»; datoårsaken; «N tegn · maks 5 000 tegn» for 1–5 000 tegn; teksten i spørsmål 2.
 
