@@ -683,6 +683,13 @@ describe('F1: stil', () => {
     '',
   );
 
+  it('holder av plass til rullefeltet, så hjulets måling ikke kan veksle uten ende', () => {
+    // Without it, a narrow window with the message strip can loop: the vertical scrollbar narrows
+    // the page, the strip wraps, the wheel shrinks, the scrollbar goes, and so on until React stops.
+    const globale = readFileSync(path.resolve(import.meta.dirname, '../../client/src/styles/global.css'), 'utf8');
+    expect(/^html\s*\{([^}]*)\}/m.exec(globale)?.[1]).toContain('scrollbar-gutter: stable');
+  });
+
   it('har den margen rundt hovedinnholdet som hjulstørrelsen regner med', () => {
     expect(/\.app-main\s*\{([^}]*)\}/.exec(css)?.[1]).toContain('padding: var(--space-3) var(--space-4)');
   });

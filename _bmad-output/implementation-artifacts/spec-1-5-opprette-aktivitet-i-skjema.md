@@ -270,6 +270,15 @@ Etter rettelsene: de fire mutasjonene fra VG ble lagt inn midlertidig og ga feil
 - `npm run typecheck` -- expected: ingen feil
 - `npm run build` -- expected: klienten bygges
 
+**Agentutførte nettleserkontroller 2026-12-03** (headless Edge 158 over CDP mot bygget app med fiktive data; ikke menneskelig kontroll):
+- Tab og Shift+Tab blir i modalen; klikk på årvelgeren bak endrer ikke året. Felter og knapper er minst 44 px høye, bakgrunnen er dempet (55 %).
+- Lagringsfeil med bare tastatur ved høyde 945 og 600: meldingen får fokus, har synlig fokusmarkering og ligger i synsfeltet; Tab går til «Tittel», og meldingen er fortsatt synlig.
+- Ukjent utfall med feilet henting: stiplet ramme; verdiene kan ikke endres med tastatur eller mus; kategorilisten og datovelgeren endrer ingenting; tilgjengelighetstreet gir årsaken på hvert sperret felt; ett POST-kall. Ny henting avklarer uten nytt POST.
+- Lagring, «Lukk» og «Gå til 2027» gir fokus til «Ny aktivitet»; holdt Enter og Esc i datovelgeren virker som spesifisert.
+- Rulling: ingen ved 1920 × 945 og 1080; ved 1920 × 845 med stripen vist er siden 923 px (foreløpig akseptert).
+- Smale vinduer med stripen vist: 1152 størrelser og fire tittellengder uten feil etter rettelsen under.
+- Ikke kontrollert: Chrome (installert versjon fra 2020 lot seg ikke starte), Narrator og vurdering med menneskeøyne.
+
 **Manual checks (del B, av Lars, ikke verifisert før resultatet er notert):**
 - Edge og Chrome: synlig fokusring i modal og datovelger; hele flyten med bare tastatur; tabulatorrekkefølge årvelger → «Ny aktivitet»
 - Bakgrunnen kan ikke nås med mus eller tastatur
@@ -277,3 +286,27 @@ Etter rettelsene: de fire mutasjonene fra VG ble lagt inn midlertidig og ga feil
 - Edge og Chrome, lagringsfeil med bare tastatur: meldingen får fokus, har synlig fokus og rulles inn i synsfeltet; Tab går videre til «Tittel», og meldingen er fortsatt synlig
 - Windows Narrator: lagringsfeilmeldingen kan leses på nytt med lesekommandoene etter at fokus er flyttet, uten forstyrrende dobbel opplesing
 - Sperrede felt: synlig sperret i gråtoner, verdiene kan ikke endres med tastatur eller mus (også kategorilisten og datovelgeren), og årsaken leses opp
+
+### Review Findings
+
+`bmad-code-review` 2026-12-03 av PR #14 (`origin/feat/1-3-arshjul...4cfb499`) med fire lag: blind-hunter (BH), edge-case-hunter (EC), verification-gap (VG) og acceptance auditor (AA). Lagene var underagenter uten øktens kontekst og ble kjørt ett om gangen. Triagen er gjort i samme (komprimerte) økt som implementerte storyen, ikke i en fersk økt. Ingen `decision-needed`. AA fant ingen brudd på atferden i akseptansekriteriene.
+
+- [x] [Review][Patch] Hjulets måling kunne veksle uten ende i smale vinduer med meldingsstripen vist, og hele appen ble blank (high, EC) [client/src/styles/global.css] — gjenskapt i Edge ved 1036 × 952 (React-feil #185). Rettet med `scrollbar-gutter: stable`; test og nettlesersveip.
+- [x] [Review][Patch] Ingen test krevde at fokus får stå i fred når et nytt hentesvar kommer (medium, VG) [tests/client/NyAktivitetModal.test.tsx]
+- [x] [Review][Patch] Ingen test krevde at piltastene i datovelgeren ikke ruller (low, VG) [tests/client/aktivitetsfelter.test.tsx]
+- [x] [Review][Patch] Fokustap uten `relatedTarget` var ikke festet (low, VG) [tests/client/aktivitetsfelter.test.tsx]
+- [x] [Review][Patch] To tester ryddet bare når de besto (low, BH) [tests/client/Meldingsstripe.test.tsx, Modal.test.tsx]
+
+Rettingen av krasjen hadde en feilende test først. De tre testhullene er prøvd mot midlertidige mutasjoner og feilet. Etter rettelsene: `npm test` 620 grønne, `npm run typecheck` og `npm run build` uten feil.
+
+**Rejected**
+
+- low: lagret før oppstartshentingen har svart, og et eldre svar vises etter at neste henting feiler (BH, EC, VG) — avvist i forrige triage; tre lag fant det igjen, men uten nytt om sannsynlighet eller konsekvens.
+- false: feilet henting etter lagring uten plan er stille — planen står da som henter eller feil med melding.
+- low: advarsel og «Lagre likevel»-vern går tapt ved lukking; mulig duplikat etter nytt forsøk; «lagret» ut fra lik aktivitet fra annen fane; planen kan ikke kontrolleres fra modalen — omfattet av aksepterte restrisikoer og matrisen.
+- low: feltfeil får ikke fokus eller oppsummering; skjema forkastes uten spørsmål — Story 1.6.
+- low: årsakstekstene sier «Lagre» når knappen heter «Lagre likevel» — [FORELØPIG] mikrotekst, tas i UX-godkjenningen.
+- low: urimelige årstall; datovelgeren uten Home, End, sidetaster og årsnavigasjon; tallastatur på mobil; kategorilisten på berøringsskjerm; Alt-snarveier i sperret liste — avgjort før, ikke krevd, eller utenfor skrivebordsbruk.
+- low: stripen annonseres ved årbytte; gammel lagringsmelding blir stående (den navngir aktiviteten); bakgrunnen kan rulle; måling bare ved ny rendring og vindusendring.
+- low: modalen lukkes under «henter» og svaret viser at aktiviteten er lagret, uten melding — matrisen fastsetter lukking uten melding.
+
