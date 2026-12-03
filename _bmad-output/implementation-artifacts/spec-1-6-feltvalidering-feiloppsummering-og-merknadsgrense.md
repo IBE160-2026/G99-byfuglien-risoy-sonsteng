@@ -203,3 +203,9 @@ Etter rettelsene: `npm test` 745 grønne (26 filer), `npm run typecheck` og `npm
 - low: datofelt med bare mellomrom sier «ikke fylt ut» (BH) — spesifikasjonen krever egen årsak bare for tittel og ansvarsområde.
 - low: testen «sperrede felt som forlates» kan ikke feile (AA, VG) — ingen nåbar sperret tilstand der vernet endrer visningen.
 
+**Tillegg 2026-12-03 – godkjenning av triagen:** Teksten over beskriver stillingen da reviewen ble avsluttet. Senere samme dag godkjente Lars triagen (ordrett):
+
+> Jeg godkjenner reviewtriagen for Story 1.6, inkludert rettelsene, de avviste funnene og den begrunnede utsettelsen av de tre funnene som krever manuell verifikasjon. De utsatte funnene skal vurderes på nytt dersom de bekreftes.
+
+Sprintstatus er fortsatt `review`. De manuelle kontrollene og PR-review fra et annet gruppemedlem gjenstår før merge.
+
