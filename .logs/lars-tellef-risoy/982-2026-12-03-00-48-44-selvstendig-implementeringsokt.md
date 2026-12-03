@@ -20,12 +20,16 @@ Få mest mulig reell implementering gjennomført mens Lars var borte, innenfor v
 - Tre utkastagenter og ett reviewlag stoppet på bruksgrensen.
 - Story 3.7a, testdokumentene og PR #8–#10 er ikke rørt.
 - Lukkede punkter: eierskap til 3.7a (Lars beholder), antakelsene mot 1.3, «Lagre likevel» etter *uavklart*, og implementeringen av 1.5 del B.
+- Oppfølging samme dag kl. 07:45: Lars aksepterte 1.5 del B oppå umerget 1.3 som prosessavvik; 1.3 merges før 1.5. Testantallet i 1.5-spesifikasjonen rettet til 616 (`89e3e8a`). Samlet avviksliste i utkastene til 1.6 (`34906af`) og 2.1 (`17c8ac7`).
+- KI-loggutkastet bygget på nytt med alle brukerprompter (8) og underagentprompter (18) uten kutt, og med push- og godkjenningsstatus. Ikke godkjent.
+- Pushet i økten: `planning/sprint-reprioritering` (`d9520cf`, 2.12 kl. 21:55, PR #12 som utkast) og `feat/1-5-opprette-aktivitet` (`5d3fb09`, kl. 21:56), etter arbeidsoppdraget, ikke godkjent enkeltvis. Ingen push etter det. Ingen tester kjørt i oppfølgingen.
 
 ### Åpne punkter
 - Godkjenne KI-loggen for økten (utkast: `C:/IBE160 - Programmering med KI/ki-logg-utkast/2026-12-02-selvstendig-implementeringsokt.md`); deretter kan den lagres i `docs/ki-logg/`.
-- Bekrefte at 1.5 del B er bygget oppå umerget 1.3 (den godkjente spesifikasjonen sier «når 1.3 er merget»), med ny egenskap `startHenting` og oppgavene tilføyd uten gjennomlesing; 1.5 kan ikke merges før 1.3.
-- Godkjenne spesifikasjonen for Story 1.6 (`feat/1-6-feltvalidering`, `ceeb9bf`) før implementering, inkludert de to avgjørelsene som avviker smalt fra `epics.md`.
-- Godkjenne spesifikasjonen for Story 2.1 (`feat/2-1-manedsvisning`, `fe0e1b0`) før implementering, inkludert ISO-uker med heltall i stedet for `date-fns` (`epics.md`, tekniske notater).
+- Lese oppgavene tilføyd før del B i 1.5-spesifikasjonen og den nye egenskapen `startHenting`; ikke omfattet av godkjenningen av prosessavviket.
+- Godkjenne spesifikasjonen for Story 1.6 (`feat/1-6-feltvalidering`, `34906af`) før implementering, inkludert avvikene i spesifikasjonens avviksliste.
+- Godkjenne spesifikasjonen for Story 2.1 (`feat/2-1-manedsvisning`, `17c8ac7`) før implementering, inkludert avvikene i spesifikasjonens avviksliste.
+- Implementering av 1.6 eller 2.1 før 1.3 og 1.5 er merget krever egen godkjenning av ny stabling.
 - Story 1.4 har epic-kontekst, men ingen spesifikasjon.
 - Manuelle kontroller for 1.3 (listen under «Verification» i spesifikasjonen): Edge og Chrome ved 1920 × 1080 og 125 %, fokusring, tastatur, gråtoner, Narrator, projektor, skadet planfil og stoppet server, NFR-6.
 - Manuelle kontroller for 1.5 (listen under «Verification» i spesifikasjonen): tastatur, fokus i modal og datovelger, lagringsfeil, sperrede felt, bakgrunnen, Narrator.
