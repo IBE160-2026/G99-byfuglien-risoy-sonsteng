@@ -1,0 +1,40 @@
+/* Calendar year picker (Arvelger.tsx). Uses only the tokens from styles/global.css (AD-15). */
+
+.arvelger {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font: var(--font-label);
+  font-variant-numeric: tabular-nums;
+}
+
+.arvelger__knapp,
+.arvelger__valgt {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--space-target-min);
+  min-height: var(--space-target-min);
+  padding: 0 var(--space-3);
+}
+
+.arvelger__knapp {
+  border: 2px solid transparent;
+  border-radius: var(--radius-full);
+  background: var(--color-background);
+  color: var(--color-text);
+  font: inherit;
+  cursor: pointer;
+}
+
+/* Selected year (UX-DR4): neutral marking, square-ish so it differs from the pill buttons. */
+.arvelger__valgt {
+  margin: 0 var(--space-2);
+  border: 2px solid var(--color-line-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-panel);
+}
+
+.arvelger__skille {
+  color: var(--color-text-muted);
+}
