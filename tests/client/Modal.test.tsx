@@ -203,4 +203,27 @@ describe('Modal', () => {
     trykk('Escape');
     expect(onLukk).not.toHaveBeenCalled();
   });
+
+  it('regner ikke skjulte elementer som tabulatorstopp', () => {
+    render(
+      <Modal tittel="Prøve" onLukk={vi.fn()}>
+        <div hidden>
+          <input aria-label="Skjult først" />
+        </div>
+        <button type="button">Synlig</button>
+        <button type="button">Synlig sist</button>
+        <div hidden>
+          <input aria-label="Skjult sist" />
+        </div>
+      </Modal>,
+    );
+    const synlig = screen.getByRole('button', { name: 'Synlig' });
+    const sist = screen.getByRole('button', { name: 'Synlig sist' });
+    expect(document.activeElement).toBe(synlig);
+    sist.focus();
+    expect(trykk('Tab')).toBe(false);
+    expect(document.activeElement).toBe(synlig);
+    expect(trykk('Tab', { shiftKey: true })).toBe(false);
+    expect(document.activeElement).toBe(sist);
+  });
 });

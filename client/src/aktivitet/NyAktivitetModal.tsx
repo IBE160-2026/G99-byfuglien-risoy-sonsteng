@@ -1,19 +1,23 @@
 /**
- * F4 «Ny aktivitet» (Story 1.5): the form in a modal, saving with
+ * F4 «Ny aktivitet» (Story 1.5 and 1.6): the form in a modal, with field
+ * messages, error summary and «Forkaste endringene?», saving with
  * POST /api/activities, and the handling of every outcome. The owner holds the
  * plan.
  */
-import { useEffect, useId, useLayoutEffect, useRef, useState, type FormEvent } from 'react';
+import { createRef, useEffect, useId, useLayoutEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
 import { Aktivitet, AktivitetInput } from '../../../shared/api';
 import { tolkVisningsdato } from '../../../shared/dato';
 import { FELTNAVN, valider, type AktivitetFelter, type Feltnavn, type Feltstatuser } from '../../../shared/valider';
 import { Modal } from '../felles/Modal';
+import { useEtterMuseslipp } from '../felles/useEtterMuseslipp';
 import { avklarOppretting, utforSkriving, type BekreftetFeil } from '../lagring/lagringsutfall';
 import { hentPlan } from '../plan/hentPlan';
 import { Datofelt } from './felter/Datofelt';
 import { Kategorifelt } from './felter/Kategorifelt';
 import { Merknadsfelt } from './felter/Merknadsfelt';
 import { Tekstfelt } from './felter/Tekstfelt';
+import { Feiloppsummering } from './Feiloppsummering';
+import { erEndret, feilliste, forsteFeil, medServerfeil, TOM_VISNING, vedForlatt, vedLagre } from './feltvisning';
 import './NyAktivitetModal.css';
 
 /* Microcopy marked [FORELØPIG] in the story spec awaits approval (Sebastian). */
@@ -30,6 +34,9 @@ const TEKST = {
   mislyktesEtterUkjent:
     'Det siste lagringsforsøket mislyktes. Et tidligere forsøk kan likevel være lagret. Kontroller planen før du prøver igjen.', // [FORELØPIG]
   feltsperre: 'Feltene kan ikke endres før lagringen er avklart.', // [FORELØPIG]
+  ikkeLagret: 'Endringene du har gjort, blir ikke lagret.',
+  kanskjeLagret:
+    'Et tidligere lagringsforsøk kan likevel være lagret. Det som står i skjemaet, forsvinner. Kontroller planen etterpå.', // [FORELØPIG]
 };
 
 const TOMME_FELTER: AktivitetFelter = {
@@ -72,6 +79,21 @@ function toppmelding(fase: Fase): string[] {
   }
 }
 
+/** While saving is unresolved, the fields are locked and their messages stand. */
+function erSperret(fase: Fase['navn']): boolean {
+  return fase === 'lagrer' || fase === 'henter' || fase === 'henting-feilet';
+}
+
+/** A held Enter must not use a button that focus has just moved to or from. */
+function stoppHoldtEnter(e: KeyboardEvent) {
+  if (e.key === 'Enter' && e.repeat) e.preventDefault();
+}
+
+/** A held Enter in a text input, for example after a link in the summary, must not send again. */
+function stoppGjentattInnsending(e: KeyboardEvent) {
+  if (e.target instanceof HTMLInputElement) stoppHoldtEnter(e);
+}
+
 /** Unavailable, but still focusable, with a visible reason that screen readers get. */
 function utilgjengelig(arsakId: string | undefined) {
   return arsakId === undefined ? {} : { 'aria-disabled': true, 'aria-describedby': arsakId };
@@ -107,7 +129,9 @@ interface NyAktivitetModalProps {
 
 export function NyAktivitetModal({ idag, aktiviteter, onPlanEndret, startHenting, onLagret, onLukk }: NyAktivitetModalProps) {
   const [felter, setFelter] = useState(TOMME_FELTER);
-  const [feltfeil, setFeltfeil] = useState<Feltstatuser>({});
+  const [visning, setVisning] = useState(TOM_VISNING);
+  /** «Forkaste endringene?» is shown in place of the form. */
+  const [bekrefter, setBekrefter] = useState(false);
   const [fase, setFase] = useState<Fase>({ navn: 'skjema' });
   /** True once an attempt in this form ended «uavklart»: every later attempt must be confirmed. */
   const [maBekreftes, setMaBekreftes] = useState(false);
@@ -119,8 +143,27 @@ export function NyAktivitetModal({ idag, aktiviteter, onPlanEndret, startHenting
   const sperretId = `${id}-sperret`;
   const henterId = `${id}-henter`;
   const feltsperreId = `${id}-feltsperre`;
+  const forklaringId = `${id}-forklaring`;
 
-  const tittelRef = useRef<HTMLInputElement>(null);
+  const [kontroller] = useState(() => ({
+    tittel: createRef<HTMLInputElement>(),
+    startdato: createRef<HTMLInputElement>(),
+    sluttdato: createRef<HTMLInputElement>(),
+    kategori: createRef<HTMLSelectElement>(),
+    ansvarsomrade: createRef<HTMLInputElement>(),
+    merknader: createRef<HTMLTextAreaElement>(),
+  }));
+  const oppsummeringRef = useRef<HTMLDivElement>(null);
+  const fortsettRef = useRef<HTMLButtonElement>(null);
+  /** Same as felter, but updated at once, for use after a delay or an answer. */
+  const felterNa = useRef(felter);
+  /** The field to focus after the next rendering; with `hvisBorte` only if that element is removed. */
+  const feltfokus = useRef<{ navn: Feltnavn; hvisBorte?: Element } | null>(null);
+  /** Same as bekrefter, but updated at once. */
+  const bekrefterNa = useRef(false);
+  /** The element that had focus before the confirmation, until focus is back. */
+  const forBekreftelsen = useRef<Element | null>(null);
+  const etterMuseslipp = useEtterMuseslipp();
   const meldingRef = useRef<HTMLDivElement>(null);
   const hentRef = useRef<HTMLButtonElement>(null);
   /** Same as fase.navn, but updated at once, so presses before the next rendering are stopped. */
@@ -141,6 +184,22 @@ export function NyAktivitetModal({ idag, aktiviteter, onPlanEndret, startHenting
       montert.current = false;
     };
   }, []);
+  useLayoutEffect(() => {
+    const onsket = feltfokus.current;
+    feltfokus.current = null;
+    if (onsket && !onsket.hvisBorte?.isConnected) kontroller[onsket.navn].current?.focus();
+  }, [visning]);
+  useLayoutEffect(() => {
+    if (bekrefter) {
+      fortsettRef.current?.focus();
+      return;
+    }
+    const forrige = forBekreftelsen.current;
+    if (forrige === null) return;
+    forBekreftelsen.current = null;
+    if (forrige instanceof HTMLElement && forrige.isConnected) forrige.focus();
+    else kontroller.tittel.current?.focus();
+  }, [bekrefter]);
   // In the same commit as the message is shown.
   useLayoutEffect(() => {
     if (meldingsfokus > 0) meldingRef.current?.focus();
@@ -153,20 +212,59 @@ export function NyAktivitetModal({ idag, aktiviteter, onPlanEndret, startHenting
 
   const fokuserMeldingen = () => setMeldingsfokus((n) => n + 1);
 
-  const endre = (navn: Feltnavn) => (verdi: string) => setFelter((forrige) => ({ ...forrige, [navn]: verdi }));
+  const endre = (navn: Feltnavn) => (verdi: string) => {
+    felterNa.current = { ...felterNa.current, [navn]: verdi };
+    setFelter(felterNa.current);
+  };
 
+  const forlatt = (navn: Feltnavn) => (neste: Element | null) => {
+    // Esc from a field to the confirmation is not leaving it.
+    if (bekrefterNa.current) return;
+    if (erSperret(faseNa.current)) return;
+    const oppdater = () => {
+      if (erSperret(faseNa.current)) return;
+      // Focus on a link that now disappears goes back to the field that was left.
+      const aktiv = document.activeElement;
+      if (aktiv && oppsummeringRef.current?.contains(aktiv)) feltfokus.current = { navn, hvisBorte: aktiv };
+      const verdier = felterNa.current;
+      setVisning((forrige) => vedForlatt(forrige, navn, verdier));
+    };
+    // Messages move the content, so they wait for a press to end. When focus is
+    // on its way into the summary, it must arrive before the summary changes.
+    etterMuseslipp(oppdater, neste !== null && oppsummeringRef.current?.contains(neste) === true);
+  };
+
+  function visBekreftelsen(vis: boolean) {
+    bekrefterNa.current = vis;
+    setBekrefter(vis);
+  }
+
+  /** «Avbryt» and Esc. */
   function lukk() {
     // Not while the write call is under way.
-    if (faseNa.current !== 'lagrer') onLukk();
+    if (faseNa.current === 'lagrer') return;
+    // In the confirmation, Esc is the safe choice.
+    if (bekrefterNa.current) {
+      visBekreftelsen(false);
+    } else if (erEndret(felterNa.current, TOMME_FELTER)) {
+      forBekreftelsen.current = document.activeElement;
+      visBekreftelsen(true);
+    } else {
+      onLukk();
+    }
   }
 
   async function lagre() {
     const na = faseNa.current;
-    if (na === 'lagrer' || na === 'henter' || na === 'henting-feilet') return;
+    if (erSperret(na)) return;
 
+    const felter = felterNa.current;
     const resultat = valider(felter, { datoformat: 'visning' });
-    setFeltfeil(resultat.feltstatus);
+    const nyVisning = vedLagre(visning, felter);
+    setVisning(nyVisning);
     if (!resultat.gyldig) {
+      const forste = forsteFeil(nyVisning.meldinger);
+      if (forste) feltfokus.current = { navn: forste };
       // The warnings after an unknown outcome stay; an ordinary failure does not.
       if (na === 'feilet' && !harUkjentForsok.current) byttFase({ navn: 'skjema' });
       return;
@@ -223,7 +321,11 @@ export function NyAktivitetModal({ idag, aktiviteter, onPlanEndret, startHenting
     const validering = feil.code === 'VALIDATION_FAILED' && feil.status !== 413;
     const underFeltene = validering ? serverfeil(feil.felt) : {};
     const harFelttreff = Object.keys(underFeltene).length > 0;
-    if (harFelttreff) setFeltfeil(underFeltene);
+    if (harFelttreff) {
+      setVisning(medServerfeil(underFeltene, felterNa.current));
+      // After an unknown outcome the warning at the top takes the focus instead.
+      if (!harUkjentForsok.current) feltfokus.current = { navn: forsteFeil(underFeltene)! };
+    }
 
     const servermelding = feil.message ? [feil.message] : [];
     const planfil = feil.code === 'STORE_CORRUPT' ? servermelding : [];
@@ -276,123 +378,173 @@ export function NyAktivitetModal({ idag, aktiviteter, onPlanEndret, startHenting
   const feltsperre = lagrer || planMangler ? feltsperreId : undefined;
   const melding = toppmelding(fase);
   const usikkert = fase.navn !== 'feilet';
+  const meldinger = visning.meldinger;
 
   return (
-    <Modal tittel="Ny aktivitet" onLukk={lukk} escSperret={lagrer} initialFokus={tittelRef}>
-      <div role="status">
-        {melding.length > 0 && (
-          <div
-            className={`ny-aktivitet__melding ny-aktivitet__melding--${usikkert ? 'usikker' : 'feil'}`}
-            ref={meldingRef}
-            tabIndex={-1}
-          >
-            {melding.map((avsnitt) => (
-              <p key={avsnitt}>{avsnitt}</p>
-            ))}
-          </div>
-        )}
-      </div>
-
-      <form className="ny-aktivitet" noValidate onSubmit={vedInnsending}>
-        <Tekstfelt
-          etikett="Tittel (obligatorisk)"
-          ref={tittelRef}
-          verdi={felter.tittel}
-          onEndre={endre('tittel')}
-          feil={feltfeil.tittel}
-          sperretArsakId={feltsperre}
-        />
-        <div className="ny-aktivitet__rad">
-          <Datofelt
-            etikett="Startdato (obligatorisk)"
-            feltnavn="startdato"
-            idag={idag}
-            verdi={felter.startdato}
-            onEndre={endre('startdato')}
-            feil={feltfeil.startdato}
-            sperretArsakId={feltsperre}
-          />
-          <Datofelt
-            etikett="Sluttdato (obligatorisk)"
-            feltnavn="sluttdato"
-            idag={idag}
-            verdi={felter.sluttdato}
-            onEndre={endre('sluttdato')}
-            feil={feltfeil.sluttdato}
-            sperretArsakId={feltsperre}
-          />
-        </div>
-        <div className="ny-aktivitet__rad">
-          <Kategorifelt
-            etikett="Kategori (obligatorisk)"
-            verdi={felter.kategori}
-            onEndre={endre('kategori')}
-            feil={feltfeil.kategori}
-            sperretArsakId={feltsperre}
-          />
-          <Tekstfelt
-            etikett="Ansvarsområde (obligatorisk)"
-            verdi={felter.ansvarsomrade}
-            onEndre={endre('ansvarsomrade')}
-            feil={feltfeil.ansvarsomrade}
-            sperretArsakId={feltsperre}
-          />
-        </div>
-        <Merknadsfelt
-          etikett="Merknader (valgfritt)"
-          verdi={felter.merknader}
-          onEndre={endre('merknader')}
-          feil={feltfeil.merknader}
-          sperretArsakId={feltsperre}
-        />
-
-        <div>
-          <div className="ny-aktivitet__arsaker" role="status">
-            {lagrer && <p id={lagrerId}>{TEKST.lagrer}</p>}
-            {planMangler && <p id={sperretId}>{TEKST.sperret}</p>}
-            {henter && <p id={henterId}>{TEKST.henter}</p>}
-            {feltsperre && <p id={feltsperreId}>{TEKST.feltsperre}</p>}
-          </div>
+    <Modal
+      tittel={bekrefter ? 'Forkaste endringene?' : 'Ny aktivitet'}
+      onLukk={lukk}
+      escSperret={lagrer}
+      initialFokus={kontroller.tittel}
+    >
+      {bekrefter && (
+        <>
+          <p id={forklaringId}>{harUkjentForsok.current ? TEKST.kanskjeLagret : TEKST.ikkeLagret}</p>
           <div className="ny-aktivitet__handlinger">
             <button
-              type={maBekreftes ? 'button' : 'submit'}
-              className="button button--primary"
-              {...utilgjengelig(lagrer ? lagrerId : planMangler ? sperretId : undefined)}
-              onClick={
-                maBekreftes
-                  ? (e) => {
-                      e.preventDefault();
-                      void lagre();
-                    }
-                  : undefined
-              }
-            >
-              {maBekreftes ? 'Lagre likevel' /* [FORELØPIG] */ : 'Lagre'}
-            </button>
-            <button
               type="button"
-              className="button button--secondary"
-              {...utilgjengelig(lagrer ? lagrerId : undefined)}
-              onClick={lukk}
+              className="button button--primary"
+              ref={fortsettRef}
+              aria-describedby={forklaringId}
+              onKeyDown={stoppHoldtEnter}
+              onClick={() => visBekreftelsen(false)}
             >
-              Avbryt
+              Fortsett redigeringen
             </button>
-            {planMangler && (
+            <button type="button" className="button button--secondary" onKeyDown={stoppHoldtEnter} onClick={onLukk}>
+              {'Forkast endringene' /* [FORELØPIG] */}
+            </button>
+          </div>
+        </>
+      )}
+      {/* The form stays mounted behind the confirmation. No class here: a display rule would override hidden. */}
+      <div hidden={bekrefter}>
+        <div role="status">
+          {melding.length > 0 && (
+            <div
+              className={`ny-aktivitet__melding ny-aktivitet__melding--${usikkert ? 'usikker' : 'feil'}`}
+              ref={meldingRef}
+              tabIndex={-1}
+            >
+              {melding.map((avsnitt) => (
+                <p key={avsnitt}>{avsnitt}</p>
+              ))}
+            </div>
+          )}
+        </div>
+
+        {visning.oppsummering && (
+          <Feiloppsummering
+            ref={oppsummeringRef}
+            feil={feilliste(meldinger)}
+            onVelg={(navn) => kontroller[navn].current?.focus()}
+          />
+        )}
+
+        <form className="ny-aktivitet" noValidate onSubmit={vedInnsending} onKeyDown={stoppGjentattInnsending}>
+          <Tekstfelt
+            etikett="Tittel (obligatorisk)"
+            ref={kontroller.tittel}
+            verdi={felter.tittel}
+            onEndre={endre('tittel')}
+            onForlat={forlatt('tittel')}
+            feil={meldinger.tittel}
+            sperretArsakId={feltsperre}
+          />
+          <div className="ny-aktivitet__rad">
+            <Datofelt
+              etikett="Startdato (obligatorisk)"
+              feltnavn="startdato"
+              idag={idag}
+              ref={kontroller.startdato}
+              verdi={felter.startdato}
+              onEndre={endre('startdato')}
+              onForlat={forlatt('startdato')}
+              feil={meldinger.startdato}
+              sperretArsakId={feltsperre}
+            />
+            <Datofelt
+              etikett="Sluttdato (obligatorisk)"
+              feltnavn="sluttdato"
+              idag={idag}
+              ref={kontroller.sluttdato}
+              verdi={felter.sluttdato}
+              onEndre={endre('sluttdato')}
+              onForlat={forlatt('sluttdato')}
+              feil={meldinger.sluttdato}
+              sperretArsakId={feltsperre}
+            />
+          </div>
+          <div className="ny-aktivitet__rad">
+            <Kategorifelt
+              etikett="Kategori (obligatorisk)"
+              ref={kontroller.kategori}
+              verdi={felter.kategori}
+              onEndre={endre('kategori')}
+              onForlat={forlatt('kategori')}
+              feil={meldinger.kategori}
+              sperretArsakId={feltsperre}
+            />
+            <Tekstfelt
+              etikett="Ansvarsområde (obligatorisk)"
+              ref={kontroller.ansvarsomrade}
+              verdi={felter.ansvarsomrade}
+              onEndre={endre('ansvarsomrade')}
+              onForlat={forlatt('ansvarsomrade')}
+              feil={meldinger.ansvarsomrade}
+              sperretArsakId={feltsperre}
+            />
+          </div>
+          <Merknadsfelt
+            etikett="Merknader (valgfritt)"
+            ref={kontroller.merknader}
+            verdi={felter.merknader}
+            onEndre={endre('merknader')}
+            onForlat={forlatt('merknader')}
+            feil={meldinger.merknader}
+            sperretArsakId={feltsperre}
+          />
+
+          <div>
+            <div className="ny-aktivitet__arsaker" role="status">
+              {lagrer && <p id={lagrerId}>{TEKST.lagrer}</p>}
+              {planMangler && <p id={sperretId}>{TEKST.sperret}</p>}
+              {henter && <p id={henterId}>{TEKST.henter}</p>}
+              {feltsperre && <p id={feltsperreId}>{TEKST.feltsperre}</p>}
+            </div>
+            <div className="ny-aktivitet__handlinger">
+              <button
+                type={maBekreftes ? 'button' : 'submit'}
+                className="button button--primary"
+                {...utilgjengelig(lagrer ? lagrerId : planMangler ? sperretId : undefined)}
+                onKeyDown={stoppHoldtEnter}
+                onClick={
+                  maBekreftes
+                    ? (e) => {
+                        e.preventDefault();
+                        void lagre();
+                      }
+                    : undefined
+                }
+              >
+                {maBekreftes ? 'Lagre likevel' /* [FORELØPIG] */ : 'Lagre'}
+              </button>
               <button
                 type="button"
                 className="button button--secondary"
-                ref={hentRef}
-                {...utilgjengelig(henter ? henterId : undefined)}
-                onClick={() => {
-                  if (faseNa.current === 'henting-feilet') void hent();
-                }}
+                {...utilgjengelig(lagrer ? lagrerId : undefined)}
+                onKeyDown={stoppHoldtEnter}
+                onClick={lukk}
               >
-                Hent planen på nytt
+                Avbryt
               </button>
-            )}
+              {planMangler && (
+                <button
+                  type="button"
+                  className="button button--secondary"
+                  ref={hentRef}
+                  {...utilgjengelig(henter ? henterId : undefined)}
+                  onClick={() => {
+                    if (faseNa.current === 'henting-feilet') void hent();
+                  }}
+                >
+                  Hent planen på nytt
+                </button>
+              )}
+            </div>
           </div>
-        </div>
-      </form>
+        </form>
+      </div>
     </Modal>
   );
 }

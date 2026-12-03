@@ -44,3 +44,13 @@
   summary: Filnavn og ikke-domeneidentifikatorer er på norsk, mens arkitekturspinen («Språk i kode») og `AGENTS.md` sier engelsk (low).
   evidence: For eksempel `client/src/arshjul/`, `hentPlan.ts`, `statustekst`; samme mønster i `shared/dato.ts` på `main`. Konvensjonen eller koden avklares med `bmad-correct-course`; ingen omdøping i PR #13.
 
+
+## Deferred from: bmad-build review (2026-12-03) of spec-1-6-feltvalidering-feiloppsummering-og-merknadsgrense.md
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-6-feltvalidering-feiloppsummering-og-merknadsgrense.md`
+  summary: Avklares lagringsutfallet mens «Forkaste endringene?» står, får meldingen øverst ikke fokus, og den blir kanskje ikke lest opp når skjemaet vises igjen (maybe-false; medium hvis det stemmer, ikke verifisert).
+  evidence: Fokus kan ikke settes på skjult innhold. Avgjøres ved å prøve i Windows Narrator: «Avbryt» under henting, vent på svaret, «Fortsett redigeringen».
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-6-feltvalidering-feiloppsummering-og-merknadsgrense.md`
+  summary: Omlasting, lukking av fanen og tilbakeknappen forkaster et endret eller uavklart skjema uten spørsmål (low).
+  evidence: Ingen `beforeunload`-håndtering i klienten; slik også i 1.5. Story 1.6 gjelder «Avbryt» og Esc.

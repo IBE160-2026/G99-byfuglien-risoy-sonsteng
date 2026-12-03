@@ -2,8 +2,9 @@
 title: 'Story 1.6: Feltvalidering, feiloppsummering og merknadsgrense i skjemaet'
 type: 'feature'
 created: '2026-12-02'
-status: 'ready-for-dev'
+status: 'done'
 route: 'dispatch'
+baseline_commit: '24d8ba3dcaa541a487ad7c89589e2c2b87a67517'
 review_loop_iteration: 0
 context:
   - '{project-root}/_bmad-output/implementation-artifacts/epic-1-context.md'
@@ -70,14 +71,14 @@ context:
 ## Tasks & Acceptance
 
 **Execution:**
-- [ ] `shared/valider.ts`, `tests/shared/valider.test.ts` -- egen årsak for bare mellomrom i tittel og ansvarsområde; eksporter `formaterAntall`
-- [ ] `client/src/aktivitet/feltvisning.ts`, `tests/client/feltvisning.test.ts` -- rene funksjoner: skjemarekkefølge og navn, synlige meldinger, oppsummering og første feil, tellertekst (CRLF, emoji), «endret»
-- [ ] `client/src/aktivitet/felter/`, `tests/client/aktivitetsfelter.test.tsx` -- melding om forlatt felt, `ref` til kontrollen, teller i `Merknadsfelt`
-- [ ] `client/src/aktivitet/Feiloppsummering.tsx` + CSS, `tests/client/Feiloppsummering.test.tsx` -- tittel og lenker
-- [ ] `client/src/felles/Modal.tsx`, `tests/client/Modal.test.tsx` -- skjulte elementer er ikke tabulatorstopp
-- [ ] `client/src/aktivitet/NyAktivitetModal.tsx` + CSS, `tests/client/NyAktivitetModal.test.tsx` -- koble sammen, bekreftelsen og alle matriserader
-- [ ] `tests/client/App.test.tsx` -- fokus går til «Ny aktivitet» i toppfeltet etter direkte lukking og forkasting
-- [ ] `README.md` -- status
+- [x] `shared/valider.ts`, `tests/shared/valider.test.ts` -- egen årsak for bare mellomrom i tittel og ansvarsområde; eksporter `formaterAntall`
+- [x] `client/src/aktivitet/feltvisning.ts`, `tests/client/feltvisning.test.ts` -- rene funksjoner: skjemarekkefølge og navn, synlige meldinger, oppsummering og første feil, tellertekst (CRLF, emoji), «endret»
+- [x] `client/src/aktivitet/felter/`, `tests/client/aktivitetsfelter.test.tsx` -- melding om forlatt felt, `ref` til kontrollen, teller i `Merknadsfelt`
+- [x] `client/src/aktivitet/Feiloppsummering.tsx` + CSS, `tests/client/Feiloppsummering.test.tsx` -- tittel og lenker
+- [x] `client/src/felles/Modal.tsx`, `tests/client/Modal.test.tsx` -- skjulte elementer er ikke tabulatorstopp
+- [x] `client/src/aktivitet/NyAktivitetModal.tsx` + CSS, `tests/client/NyAktivitetModal.test.tsx` -- koble sammen, bekreftelsen og alle matriserader
+- [x] `tests/client/App.test.tsx` -- fokus går til «Ny aktivitet» i toppfeltet etter direkte lukking og forkasting
+- [x] `README.md` -- status
 
 **Acceptance Criteria:**
 - Given kriteriene i Story 1.6, when matriseradene testes, then utfallet er som angitt [automatisk]
@@ -88,6 +89,14 @@ context:
 
 ## Implementation Notes
 
+**2026-12-03:** implementert av underagent, test først. `npm test` 728 grønne før review og 742 etter (utgangspunkt 620), `npm run typecheck` og `npm run build` uten feil.
+
+- Ny fil utenfor oppgavelisten: `client/src/felles/useEtterMuseslipp.ts`. Meldinger ved forlatt felt og lukking av datovelgeren venter til museknappen er sluppet; slippet leses av `mouseup`, bevegelse uten knapp nede, valg i nedtrekksliste, tastetrykk, `pointercancel`, `contextmenu` eller `dragend`. Tre eksisterende datovelgertester slipper derfor museknappen før de venter lukking.
+- En holdt Enter sender ikke fra et tekstfelt og bruker ikke «Avbryt», «Fortsett redigeringen» eller «Forkast endringene».
+- Står en feil fra serveren fortsatt (uendret verdi) ved «Lagre», vises den og oppsummeringen også mens kallet pågår; kallet sendes når `valider()` godtar skjemaet.
+- Etter review: en holdt Enter bruker heller ikke «Lagre»/«Lagre likevel». Et museklikk på etikett, melding, teller eller ramme flytter ikke fokus ut av feltet; følgen er at meldings- og tellertekst ikke kan markeres med mus.
+- Agentprøve i hodeløs Edge (bygd app, demo-modus, midlertidig planfil, fiktive data, museklikk og tastatur over CDP): klikk på «Lagre», «Avbryt», lenke og annet felt virket første gang, også med åpen datovelger; fokus til feltet da eneste lenke forsvant; Tab i bekreftelsen nådde bare de to knappene. Nedtrekkslistens egen liste med mus, Chrome, skjermleser og gråtoner er ikke prøvd. Erstatter ikke de manuelle kontrollene under «Verification».
+
 ## Spec Change Log
 
 **2026-12-03 – utgangspunkt oppdatert.** `feat/1-5-opprette-aktivitet` (6645425, etter `bmad-code-review` av 1.3 og 1.5) er merget inn før implementering. Det erstatter 3f708ba som utgangspunkt; 620 tester, typecheck og build var grønne.
@@ -95,6 +104,30 @@ context:
 **2026-12-03 – spesifikasjonen godkjent av Lars (CHECKPOINT 1).** «Jeg godkjenner spesifikasjonen for Story 1.6, inkludert de dokumenterte avvikene.» «Jeg godkjenner at 1.6 og 2.1 kan implementeres oppå umergede avhengigheter, forutsatt separate branches og korrekt merge-rekkefølge.» Godkjenningen avløser merknadene «ikke gjennomlest» og «ikke dekkes av Lars' godkjenning» under Design Notes.
 
 ## Review Triage Log
+
+**2026-12-03, runde 1.** Tre uavhengige reviewlag (Blind Hunter BH, Edge Case Hunter EC, Verification Gap VG) mot diffen fra `24d8ba3`; `_bmad-output` var holdt utenfor diffen, så bare kanttilfellelaget fikk spesifikasjonen, som egen fil. Triage i samme kontekst som styrte implementeringen. Ingen `intent_gap` eller `bad_spec`.
+
+| # | Funn | Dom | Rute | Grunnlag |
+|---|---|---|---|---|
+| VG1 | Ingen test låser at utsatte oppdateringer venter forbi `mouseup` til klikket er behandlet | medium | patch | Testene sjekket bare før slipp og etter tidsavbrudd; klikk-virker-første-gang kunne regrere ubemerket |
+| VG2 | `change` fra nedtrekksliste, `pointercancel`, `contextmenu`, `dragend` og «`change` i tekstfelt slipper ikke» er utestet | low | patch | Bekreftet ved søk i testene; direkte testtillegg (gruppert med BH3) |
+| BH3 | Samme slippveier, og avmontering med ventende oppgave, er utestet | low | patch | Gruppert med VG2 |
+| EC1 | Esc på «Lagre», så holdt Enter på «Fortsett redigeringen»: fokus går til «Lagre» og tastegjentakelsen lagrer | medium | patch | Gjenskapt i hodeløs Edge: én aktivitet lagret uten bevisst trykk |
+| EC2 | Holdt Enter som flytter fokus til «Merknader» setter inn linjeskift | low | forkastet | Gjenskapt (3 linjeskift sist i teksten), men krever at Enter holdes inne, linjeskiftene er synlige, og rettelsen krever ny tilstand som skiller det fra tillatt holdt Enter i feltet (gruppert med BH1) |
+| BH1 | Samme som EC2 | low | forkastet | Se EC2 |
+| EC3 | Modifikatortast mens museknappen er nede slipper køen | low | forkastet | Stemmer med koden (`keydown` slipper alltid), men krever tastetrykk midt i et klikk; rettelsen er en ny vakt (gruppert med BH2) |
+| BH2 | Modifikatortast eller sekundærknapp slipper køen mens primærknappen er nede | low | forkastet | Se EC3; sekundærknapp samtidig med primær er enda sjeldnere |
+| EC4 | Trykk på feltets egen etikett teller som at feltet forlates | medium | patch | Gjenskapt i Edge: «Må rettes» vises og datovelgeren lukkes mens brukeren er i feltet (gruppert med BH4) |
+| BH4 | Samme for etikett, melding og teller | medium | patch | Se EC4 |
+| BH5 | Utfall som avklares mens bekreftelsen står, blir kanskje ikke lest opp | maybe-false (medium, ikke verifisert) | utsatt | Meldingsfokus virker ikke på skjult innhold; om skjermleser leser statusregionen når den vises igjen, må prøves i Narrator. Matrisen sier at fokus går tilbake til elementet fra før |
+| BH6 | Serverens feltfeil etter ukjent utfall formidles ikke aktivt til skjermleser | low | forkastet | Følger godkjent avvik 1 og «ingen `aria-live`»; krever serverfeil etter ukjent utfall, som delt `valider()` i praksis ikke gir |
+| BH7 | Oppsummeringen kan si «må rettes» mens kallet pågår | low | forkastet | Bare når serveren avviser det `valider()` godtar; samsvarer med matriseraden «meldingen står til verdien endres» |
+| BH8 | Lenkene i oppsummeringen har `href` uten mål | low | forkastet | Vanlig klikk og tastatur virker; bare midtklikk merker det, og rettelsen utvider komponentens grensesnitt. Kan vurderes ved gjenbruk i 2.5/3.5 |
+| BH9 | Spørsmålet «Forkaste endringene?» leses kanskje ikke opp | maybe-false (low) | forkastet | Forklaringen og knappenavnene knyttes til fokus; avgjøres av den manuelle Narrator-kontrollen «bekreftelsen leses opp» |
+| BH10 | Omlasting, lukket fane og tilbakeknapp forkaster skjemaet uten spørsmål | low | utsatt | Fantes i 1.5; storyen gjelder «Avbryt» og Esc |
+| BH11 | Datovelgertest har en reserveklikk som kan skjule feil | low | patch | Bekreftet i testfilen |
+
+Etter rettelsene: `npm test` 742 grønne (26 filer), `npm run typecheck` og `npm run build` uten feil. EC1 og EC4/BH4 er prøvd på nytt i hodeløs Edge og gjenskapes ikke. Underagenten så under rød fase én gang to tester med to GET-kall der ett var ventet; ikke gjenskapt i 10 kjøringer av filen eller i full kjøring. Trolig årsak, ikke bekreftet: kall som hang igjen etter den bevisst feilende testen før dem.
 
 ## Design Notes
 

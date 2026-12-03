@@ -2,9 +2,9 @@ import type { Ref } from 'react';
 import type { Feltegenskaper } from './Feltegenskaper';
 import { Feltramme } from './Feltramme';
 
-export function Tekstfelt({ etikett, verdi, onEndre, feil, sperretArsakId, ref }: Feltegenskaper & { ref?: Ref<HTMLInputElement> }) {
+export function Tekstfelt({ etikett, verdi, onEndre, feil, sperretArsakId, onForlat, ref }: Feltegenskaper & { ref?: Ref<HTMLInputElement> }) {
   return (
-    <Feltramme etikett={etikett} feil={feil} sperretArsakId={sperretArsakId}>
+    <Feltramme etikett={etikett} feil={feil} sperretArsakId={sperretArsakId} onForlat={onForlat}>
       {(attributter) => (
         <input
           {...attributter}
