@@ -36,8 +36,9 @@ Få mest mulig reell implementering gjennomført mens Lars var borte, innenfor v
 - PR #14: ett alvorlig funn – hele appen ble blank i smale vinduer med lagringsmeldingen vist (React-feil #185, gjenskapt i Edge). Rettet i `4182eb0` etter merge av 1.3 (`7976c59`); 620 tester, typecheck og build grønne; nettlesersveip av 1152 størrelser uten feil.
 - Agentutførte nettleserkontroller i Edge 158 er ført i begge spesifikasjonene. Rettelsene er ikke pushet; de venter på godkjent KI-logg.
 
+- 3.12: Lars godkjente KI-loggen, rettelsene og triagen, og aksepterte triage i samme kontekst. Loggen lagret på 1.3 (`dcdfc13`) og merget inn i 1.5 (`fbc45e3`). Språkkonvensjonen ført til neste `bmad-correct-course`. Deretter push, ny CI, PR-ene ut av utkast og review fra Sebastian (#13 før #14).
+
 ### Åpne punkter
-- PR #14 på GitHub har fortsatt krasjen til `4182eb0` er pushet.
 - Chrome kunne ikke kontrolleres: installert versjon (83) starter ikke; oppdater Chrome før de manuelle kontrollene.
 - Filnavn og identifikatorer på norsk mot spinens språkregel; avklares med `bmad-correct-course`.
 - Lese oppgavene tilføyd før del B i 1.5-spesifikasjonen og den nye egenskapen `startHenting`; ikke omfattet av godkjenningen av prosessavviket.
