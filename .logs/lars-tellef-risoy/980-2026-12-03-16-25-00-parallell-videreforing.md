@@ -1,0 +1,32 @@
+# Parallell videreføring: review av 1.6 og klargjøring
+
+## 2026-12-03 kl. 16:25 — Lars Tellef Risøy
+
+### Oppgave
+Lars ba om oppstart av parallell implementering (Elias tar egne PR-er, Story 3.1–3.3a og Epic 4): ferdigstille 1.6, klargjøre ferdige stories, spesifisere 1.4 uten å implementere, klargjøre 2.1–2.6 og forberede 3.7a uten å låse API-kontrakten. Testplan og eval-fasit holdt utenfor. Ingen push eller merge uten klarsignal.
+
+### Plan
+- Status for git, PR-er, worktrees og andre økter; deretter oppgavene i oppgitt rekkefølge.
+- `bmad-code-review` for 1.6 med fire uavhengige reviewlag; spesifikasjonen for 1.4 med `bmad-build` til CHECKPOINT 1.
+
+### Resultat
+- **1.6** (`feat/1-6-feltvalidering`): fire reviewlag, ingen funn som krevde beslutning, sju rettet, tre utsatt, resten avvist med begrunnelse i spesifikasjonen. Triagen er gjort av agenten og ikke godkjent av Lars. Rettelser `ab8b2cb`, `45eedd6`. Sprintstatus står i `review`.
+- Den ustabile testen i `NyAktivitetModal.test.tsx` hadde en årsak i testoppsettet: et ubesvart skrivekall nådde fristen under en senere test. Rettet i `fakeApi.ts`.
+- Verifisert etter rettelsene: `npm test` 745 bestått, `npm run typecheck` og `npm run build` uten feil. Tre midlertidige mutasjoner gjorde de nye testene røde. Holdt Enter på «Kategori» prøvd i hodeløs Edge 158 (agentprøve, ikke manuell kontroll).
+- Samlet sjekkliste for manuell kontroll av 1.3, 1.5 og 1.6: `_bmad-output/implementation-artifacts/manuell-kontroll-epic-1.md` (`b7bfc6a`).
+- **1.4** (`feat/1-4-kategorifordeling`): spesifikasjonsutkast `spec-1-4-kategorifordeling-og-tegnforklaring.md` (`f1b8a0b`), status `draft`, om lag 2 000 tokens (anslag, over grensen 1 600). CHECKPOINT 1 ikke godkjent. Utgangspunktet 710 tester er ikke kjørt i dette worktreet: sletting og merge av 1.5 inn i branchen ble stoppet av verktøyets sikkerhetskontroller, og merge er ikke utført.
+- **2.1–2.6** (`planning/epic-2-klargjoring`, ny fra `origin/main`): `klargjoring-epic-2.md` (`3534add`).
+- **3.7a** (`feat/3-7a-atomisk-fullforing`): spesifikasjonsutkast og epic-kontekst committet, og `forslag-3-7a-api-kontrakt.md` (`6a3c763`). `npm test` der: 177 bestått.
+- PR-er kontrollert 3.12 ettermiddag: ingen ny review på #13–#15; ingen nye commits på #8–#10.
+- Løst fra tidligere: review av 1.6 i ny økt, og den observerte ustabiliteten.
+
+### Åpne punkter
+- Godkjenne triagen i `bmad-code-review` av 1.6 (utført av agent).
+- Utsatt fra reviewen: Enter i et ugyldig første felt kan være stille i Narrator; Safari kan lukke datovelgeren rett etter museklikk (`deferred-work.md`).
+- Testlekkasjen finnes trolig også på `feat/1-5-opprette-aktivitet` (PR #14); ikke undersøkt eller rettet der.
+- «henting feiler (nettverksbrudd)» feilet én gang under belastning (5,5 s, trolig testtidsgrensen); ikke forklart.
+- 1.4: CHECKPOINT 1, eierskap (Sebastian), og godkjenning av ny stabling på 1.5.
+- Kontrollpunkt 4.12: sprintplanen sier at 2.3 kan gli uten å blokkere, men 2.4 ferdigstilles først etter 2.3. Overtakelse av 2.1 og avtalen `åpneAktivitet` bør tas der.
+- 3.7a: sende kontraktforslaget til Elias og Sebastian; svar trengs 4.12.
+- 3.7a: ingen KI-logg foreligger for spesifikasjonsøkten.
+- Sebastian: [FORELØPIG] mikrotekst i 1.4.
