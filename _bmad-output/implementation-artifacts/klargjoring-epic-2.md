@@ -77,3 +77,7 @@ type ApneAktivitet = (id: string, utloser: HTMLElement) => void;
 4. Uttrekket fra `NyAktivitetModal` først når PR-en for 1.6 er reviewet, så reviewen ikke må gjøres om.
 
 Alt dette krever godkjent spesifikasjon for den aktuelle storyen og bygger på umergede brancher.
+
+## Tillegg 2026-12-03: Lars' rekkefølge
+
+Lars foretrekker nå Story 1.4 før 2.1, siden begge berører årshjulet og `App.tsx`. Det erstatter anbefalingen om 2.1 først under «Forslag til kontrollpunktet». Til orientering: verken `epics.md` eller sprintplanen oppfører 1.4 som avhengighet for 2.1; `epics.md` sier uttrykkelig at 1.4 ikke trengs. Eierskapet til begge er fortsatt ikke avklart.
