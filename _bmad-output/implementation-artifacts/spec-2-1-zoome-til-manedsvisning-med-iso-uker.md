@@ -26,7 +26,7 @@ context:
 - Ingen router; visningsvalget ligger i `App`. Visningsbytte henter ikke planen og nullstiller ingen annen tilstand.
 - UX-DR24 hører hit: fra F2 åpner begge datovelgerne på vist måned uten forhåndsvalg, også når feltet har tekst. Dagen i dag får fokus hvis den er i måneden, ellers den 1.
 - Lenken til ny aktivitet utenfor vist periode er «Gå til ‹måned år› →» (startdatoens måned) og åpner F2, fra F1 og F2. Den erstatter «Gå til ‹år›» fra 1.5.
-- Valgt måned i F1 vises med kant og panelbakgrunn på sektoren, teksten «Valgt: ‹måned år›» under hjulet og i månedens tilgjengelige navn.
+- Valgt måned i F1 vises med 2 px sterk kant og panelbakgrunn på sektoren (aldri oransje), teksten «Valgt: ‹måned år›» under hjulet og i månedens tilgjengelige navn.
 - Etter «Til årsvisning» står fokus på sist besøkte måned i hjulet.
 - Hjulets størrelsesregel (720–900 px, tekst i faste piksler) gjelder fortsatt, også med teksten under hjulet.
 - Bare CSS-variablene fra `global.css`; ny mikrotekst merkes [FORELØPIG].
@@ -89,11 +89,24 @@ context:
 
 ## Design Notes
 
-- **Avgjort av agenten innenfor Lars' utvidede forhåndsgodkjenning 2026-12-02 (ikke gjennomlest):** plasseringen av «Valgt:» (under hjulet, ikke i sektoren), fokus etter «Til årsvisning», spesifikasjonens lengde (ikke talt) og rekkefølgen: bygger på `feat/1-5-opprette-aktivitet`; kan ikke merges før 1.3 og 1.5.
+- **Avgjort av agenten innenfor Lars' utvidede forhåndsgodkjenning 2026-12-02 (ikke gjennomlest):** plasseringen av «Valgt:» (under hjulet, ikke i sektoren), fokus etter «Til årsvisning», spesifikasjonens lengde (ikke talt) og rekkefølgen under.
 - Hjulets tastaturmodell fra 1.3 utvides bare med Enter, mellomrom og klikk. Månedene får knapperolle nå som de har en funksjon (Lars' beslutning 6B for Story 1.3).
-- Avvik fra `epics.md`, til `bmad-correct-course`: de tekniske notatene sier `date-fns` internt og navnene `aar`/`ukerIMaaned`; her brukes heltall og kodens `ar`/`maned`. 1.5-lenken «Gå til ‹år›» avløses, i tråd med EXPERIENCE.md › Returregler.
-- Wireframens tom-måned uten rutenett og mockens «Forrige måned (februar 2026)» viker for spine og kriterier.
 - ISO-år = torsdagens år; uken telles fra 1. januar det året. Testes innenfor 0001–9999.
+
+**Avvik fra `epics.md`, arkitektur og UX** (til `bmad-correct-course` om spesifikasjonen godkjennes):
+
+| # | Spesifikasjonen | Avviker fra |
+|---|---|---|
+| 1 | ISO-uker regnes med heltall, uten `date-fns` | `epics.md` Story 2.1, tekniske notater; arkitekturspinens teknologiliste (`date-fns` 4.4.0, allerede i `package.json`). AD-5 (omregning bare i `shared/`) følges |
+| 2 | `isoUke` gir `{ uke, ar }`; funksjonen heter `ukerIManed` | `epics.md`, tekniske notater (`aar`, `ukerIMaaned`) |
+| 3 | Tom måned viser hele rutenettet | Wireframen (tom måned uten rutenett); `epics.md` og spinen følges |
+| 4 | «Forrige måned: Februar 2026» | Mocken («Forrige måned (februar 2026)»); `epics.md` følges |
+
+Tolkning, ikke registrert som avvik: «Valgt: ‹måned år›» står under hjulet. `DESIGN.md` krever nøytral markering med tekst; plasseringen er ikke funnet fastsatt der (tekstsøk, ikke full gjennomgang).
+
+Endrer levert atferd: lenken «Gå til ‹år›» fra Story 1.5 erstattes av «Gå til ‹måned år› →», som `epics.md` Story 2.1 og `EXPERIENCE.md` › Returregler sier.
+
+**Rekkefølge:** bygger på `feat/1-5-opprette-aktivitet`. `epics.md` krever Story 1.3 for oppstart og merget 1.5 før ferdigstilling; ingen av dem er merget. Implementering før 1.3 er merget er en ny stabling som ikke dekkes av Lars' godkjenning av avviket for 1.5 del B. 2.1 merges etter 1.3 og 1.5.
 
 ## Verification
 
