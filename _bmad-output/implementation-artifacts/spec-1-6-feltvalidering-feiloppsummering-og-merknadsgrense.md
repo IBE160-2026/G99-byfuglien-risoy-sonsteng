@@ -2,7 +2,7 @@
 title: 'Story 1.6: Feltvalidering, feiloppsummering og merknadsgrense i skjemaet'
 type: 'feature'
 created: '2026-12-02'
-status: 'draft'
+status: 'ready-for-dev'
 route: 'dispatch'
 review_loop_iteration: 0
 context:
@@ -89,6 +89,8 @@ context:
 ## Implementation Notes
 
 ## Spec Change Log
+
+**2026-12-03 – spesifikasjonen godkjent av Lars (CHECKPOINT 1).** «Jeg godkjenner spesifikasjonen for Story 1.6, inkludert de dokumenterte avvikene.» «Jeg godkjenner at 1.6 og 2.1 kan implementeres oppå umergede avhengigheter, forutsatt separate branches og korrekt merge-rekkefølge.» Godkjenningen avløser merknadene «ikke gjennomlest» og «ikke dekkes av Lars' godkjenning» under Design Notes.
 
 ## Review Triage Log
 
