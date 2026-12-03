@@ -30,3 +30,20 @@ Lars ba om oppstart av parallell implementering (Elias tar egne PR-er, Story 3.1
 - 3.7a: sende kontraktforslaget til Elias og Sebastian; svar trengs 4.12.
 - 3.7a: ingen KI-logg foreligger for spesifikasjonsøkten.
 - Sebastian: [FORELØPIG] mikrotekst i 1.4.
+
+## 2026-12-03 kl. 16:24 — Lars Tellef Risøy
+
+### Oppgave
+Lars støttet anbefalingene fra forrige oppsummering og ba om reviewfunn, to KI-logger, 1.4-spesifikasjonen og manuelle kontroller samlet, uten nye analyser, tester, reviews, push, merge eller godkjenninger.
+
+### Plan
+- Dokumentere den mulige testlekkasjen overfor reviewer på PR #14 uten å endre PR-en.
+- Sette sammen eksisterende dokumenter.
+
+### Resultat
+- Lars' valg: alternativ A for begge svarene i 3.7a-kontrakten (Lars koordinerer med Elias og Sebastian); 2.1 før 1.4 hvis eierskapet avklares; 1.4-spesifikasjonen beholdes hel; PR #14 endres ikke; 1.6 blir stående i `review`. Ingen spesifikasjoner er endret eller godkjent.
+- Kommentar til reviewer på PR #14: https://github.com/IBE160-2026/G99-byfuglien-risoy-sonsteng/pull/14#issuecomment-7383069497
+- Samlet underlag utenfor repoet: `ki-logg-utkast/2026-12-03-samlet-til-lars.md`.
+
+### Åpne punkter
+Ingen nye.
