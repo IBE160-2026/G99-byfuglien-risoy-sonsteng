@@ -80,6 +80,8 @@ Gjennomføre overleveringen etter Lars' avsluttende visuelle kontroll og godkjen
 - Denne loggen og punktene i `issues.md` er flyttet hit fra testdata-worktreet. Push og PR utføres etter at loggen er committet.
 - Lars støtter separat kontroll av fiktiv-merking; ikke implementert.
 - Lukket: kontroll og lagring av KI-loggen, og Lars' siste visuelle kontroll.
+- Etter loggcommiten: begge branchene pushet, og PR #15 (`planning/lars-testdata` → `main`, reviewer `eliaswsonsteng`) opprettet. PR-en inneholder bare `testdata/` og KI-loggen, CI er grønn på Node 24 og 26, og den er ikke merget.
+- De ukommitterte kopiene av sesjonsloggen og `issues.md` i testdata-worktreet er fjernet etter at overføringen var verifisert mot origin.
 
 ### Åpne punkter
 - Alle avklaringene med Elias står åpne: fiktiv-merking i topptekst, linjeskift i .docx, manifest og demo-svar, årsskifteperioden, datofeilen og fasitformat/granularitet/matching.
