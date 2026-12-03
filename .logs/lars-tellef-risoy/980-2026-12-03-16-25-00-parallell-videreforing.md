@@ -70,3 +70,25 @@ Lars godkjente reviewtriagen for 1.6 og begge KI-loggene med presiseringer, godk
 - PR for 1.6: manuelle kontroller og review fra Elias før merge, etter #13 og #14.
 - Behandle Elias' reviewfunn på #12–#14; for #12 mangler KI-loggen, og for #13 og #14 de manuelle kontrollene.
 - 1.4: endelig godkjenning av presisert spesifikasjon.
+
+## 2026-12-03: avslutning og overlevering
+
+### Beslutninger (Lars)
+- 1.4: presisert spesifikasjon og stabling på 1.5 godkjent; implementering avventer eierskap.
+- 2.1 prioriteres før 1.4 dersom begge er tilgjengelige.
+- Merge #15 med merge-commit; klargjør KI-logg til #12 og behold reserveregelen for 3.7a; kort review av #16.
+- Anbefalte kodeforbedringer i #13 og #14 utsettes til neste økt. Ingen andre merger.
+
+### Utført
+- #15 merget (`cbae060`); CI på `main` grønn.
+- 1.4-spesifikasjonen satt til `ready-for-dev` (lokalt, `feat/1-4-kategorifordeling`).
+- #12: to lokale commits (reserveregelen; uendret kopi av godkjent KI-logg fra 2.12). Ikke pushet.
+- #16: reviewutkast i [reviews/](reviews/2026-12-03-pr16-review-dokumentasjon.md). Ikke postet.
+
+### Neste økt, i prioritert rekkefølge
+1. Avklare om sprint change proposal er lest (#12/#16); deretter push av #12, ta den ut av utkast og poste review av #16.
+2. Manuelle kontroller for #13, #14 og #17 (`manuell-kontroll-epic-1.md`); #13 merges først.
+3. Kontrollpunktet 4.12: eierskap 2.1 og 1.4 (Sebastian), ISO-uker og API-kontrakt for 3.7a (Elias, Sebastian), `åpneAktivitet`.
+4. Anbefalte funn i #13 og #14, først meldingen etter ukjent utfall (#14 A1; kontroller også #17).
+5. Review av #8–#10 når Elias har oppdatert dem.
+6. Implementering: 2.1 eller 1.4 når eierskapet er avklart; 3.7a når kontrakten er avtalt.
