@@ -59,29 +59,33 @@ context:
 
 ## Code Map
 
-2.1 er ikke implementert; stiene under `client/src/maned/` følger spec-2-1.
+Sammenlignet 2026-12-05 med `integrasjon/natt-2026-12-04` (ebeb9c8, lokal). 2.1 er implementert på `feat/2-1-manedsvisning` (62a687c, status `review`, ikke i `main`); `epic-2-context.md` ligger der.
 
-- `shared/dato.ts` -- `ukerIManed` (2.1), `bererManed`, `leggTilDager`, `ukedag`, `formaterPeriode`
-- `shared/kategorier.ts` -- `KATEGORIER` (kode og navn); `shared/api.ts` -- `Aktivitet`
-- `client/src/maned/Manedsrutenett.tsx` -- tabellen fra 2.1 (radoverskrift «Uke N», tom-melding)
-- `client/src/maned/Manedsnavigasjon.tsx` -- sidetittelen; får `data-fokusmaal="maned"`
+- `shared/dato.ts` -- `ukerIManed(ar, maned)` → `Ukerad[]` `{ uke, ar, dager }` (`ar` er ISO-året), `bererManed`, `manedFor`, `sammenlignDato`, `leggTilDager`, `ukedag` (0 = mandag), `formaterPeriode`
+- `shared/kategorier.ts` -- `KATEGORIER`, `erKategorikode`; `shared/api.ts` -- `Aktivitet` (`kategori` og datoene er bare `z.string()`)
+- `client/src/maned/Manedsrutenett.tsx` + CSS -- egenskaper `{ ar, maned, aktiviteter }`; tabell med radoverskrift «Uke N», `<time>` per celle og tom-melding. Fast cellehøyde (radhøyden med blokker er overlatt til 2.2) og `overflow: hidden` på tabellen (kan klippe fokusringen). De fulle ukedagsnavnene ligger i den lokale `UKEDAGER`
+- `client/src/maned/Manedsnavigasjon.tsx` -- sidetittelen (`h1`, `tabIndex={-1}`, tar fokus ved månedsbytte); mangler `data-fokusmaal="maned"`
+- `client/src/felles/manednavn.ts` -- `manedsnavn`, `manedOgAr`, `manedstittel`; ukedagsnavn har ingen felles hjelper
+- `client/src/felles/Kategorimerke.tsx` (1.4, ikke på 2.1-branchen) -- pille med kode uten klammer; se «Til CHECKPOINT 1»
 - `client/src/arshjul/aktiviteterPerManed.ts` -- mønster for ren beregning med `bererManed`
-- `client/src/App.tsx` -- eier plan og visningsvalg
-- `tests/client/planeksempler.ts` -- testdata
-- `ux-designs/…/mockups/key-f2-manedsvisning.html` -- tilstand A, 20 aktiviteter
+- `client/src/App.tsx` -- eier planen (`usePlan`: `plan`, `settAktiviteter`, `startHenting`) og `vistManed`; `Manedsrutenett` tegnes bare når planen er hentet. «Åpen aktivitet» finnes ikke ennå
+- `client/src/styles/global.css` -- `--font-month-cell-activity`, `--radius-md`
+- `tests/client/planeksempler.ts` (`aktivitet`, `fordelt`), `tests/client/Manedsrutenett.test.tsx`; `docs/testplan/planfiler/FIKTIV-20-aktiviteter-sju-kategorier.json` (1.4) har én aktivitet per dag og gir ingen «+N flere»
+- `_bmad-output/planning-artifacts/ux-designs/ux-G99-byfuglien-risoy-sonsteng-2026-11-02/mockups/key-f2-manedsvisning.html` -- tilstand A, 20 aktiviteter
 
 ## Tasks & Acceptance
 
 **Execution** (test først):
 - [ ] `client/src/maned/beregnManedsrutenett.ts`, `tests/client/beregnManedsrutenett.test.ts` -- `(aktiviteter, ar, maned)` → per ukerad blokksegmenter (aktivitet, første/siste dag, `fortsFra`, `fortsTil`) og per dag alle aktiviteter i rekkefølge, synlige blokker og `flere`; matrisen, rekkefølgen, og egenskapstest på generert plan med 20 aktiviteter: «synlige + N = antall» og «hver aktivitet som berører måneden er blokk eller telt på minst én dag i måneden»; uavhengig av inndataenes rekkefølge
 - [ ] `client/src/maned/Aktivitetsblokk.tsx` + CSS, test -- tekst, merker, tilgjengelig navn, ren tekst, `onApneAktivitet(id, knappen)`
-- [ ] `client/src/maned/Manedsrutenett.tsx` + CSS, test -- blokker spenner over dagene sine; DOM i startdagens celle; «+N flere» med `onApneDag(dato, knappen)`; tabulatorrekkefølge
+- [ ] `client/src/felles/ukedagnavn.ts`, `client/src/maned/Manedsrutenett.tsx` -- flytt de fulle ukedagsnavnene til en felles hjelper (brukes av «+N flere» her og overskriften i 2.3); månedsnavn fra `manednavn.ts`
+- [ ] `client/src/maned/Manedsrutenett.tsx` + CSS, `tests/client/Manedsrutenett.test.tsx` -- utvid 2.1-tabellen: blokker spenner over dagene sine; DOM i startdagens celle; «+N flere» med `onApneDag(dato, knappen)`; tabulatorrekkefølge; radhøyde og filkommentar oppdateres
 - [ ] `client/src/aktivitet/apneAktivitet.ts`, `client/src/App.tsx`, `tests/client/App.test.tsx` -- typen; `App` setter fokus på `utloser` (Safari) og lagrer `id`
 - [ ] `client/src/maned/Manedsnavigasjon.tsx` -- `data-fokusmaal="maned"`
 - [ ] `README.md` -- status
 
 **Acceptance Criteria** (utover `epics.md` og matrisen):
-- Given ny aktivitet lagres fra F2, when planen oppdateres, then den vises i rutenettet uten omlasting [auto]
+- Given ny aktivitet lagres fra F2, when planen oppdateres, then den vises i rutenettet uten omlasting [auto] (koblingen finnes i `App` via `settAktiviteter`; testen mangler)
 - Given en aktivitet med flere blokker, when telling gjøres, then den teller som én (per dag og i planen) [auto]
 
 ## Implementation Notes
@@ -89,6 +93,13 @@ context:
 ## Spec Change Log
 
 **2026-12-04 – anbefalte løsninger godkjent av Lars Tellef Risøy.** «Jeg godkjenner alle anbefalte løsninger og dokumenterte avvik for 2.2–2.6 som er presentert i beslutningsoversikten.» «Disse beslutningene godkjenner de presenterte løsningene, men erstatter ikke obligatorisk menneskelig spesifikasjonsgjennomgang der denne gjenstår.» Stablingen 2.1 → 2.2 → 2.3 → 2.4 → 2.5 → 2.6 på separate brancher er godkjent. **CHECKPOINT 1 for spesifikasjonen gjenstår; status er `draft`.**
+
+**2026-12-05 – avstemt mot koden (KI-agent).** Code Map, oppgaver og utdaterte utsagn er sammenlignet med `integrasjon/natt-2026-12-04` (ebeb9c8). Frosne blokker og vedtak er ikke endret. **CHECKPOINT 1 gjenstår; status er `draft`.**
+
+## Til CHECKPOINT 1
+
+1. **Grunnlaget for 2.x-kjeden.** `feat/2-1-manedsvisning` mangler 1.4, 1.6 og 3.7a, og ingen av dem er i `main`. 2.5 krever 1.6, og 2.5/2.6 bygger på kode fra 3.7a. Den godkjente stablingen 2.1 → 2.6 dekker ikke dette. **Anbefaling:** start 2.2 fra `main` når PR #13, #14, #17 og #20–#22 er merget. Skjer ikke det i tide, merges de manglende story-branchene inn (merge, ikke rebase) etter Lars' godkjenning, og det oppgis i PR-en.
+2. **Kategorikoden i blokken.** `epics.md` 2.2 lister UX-DR11 (kategorimerke som pille), mens akseptansekriteriet, `DESIGN.md` og den frosne blokken sier «Tittel [Kode]». `Kategorimerke` fra 1.4 viser koden uten klammer. **Anbefaling:** ren tekst «[Ø]» i blokken (og «[K]» i radene i 2.3); pillen brukes ikke.
 
 ## Review Triage Log
 
@@ -99,7 +110,7 @@ context:
 
 - Regelen for sen start (avklart 4.12) er enkel per dag: blokker som alt har plass, beholder den; ledige plasser fylles i rekkefølgen. Da får hver aktivitet høyst én sammenhengende blokk per rad.
 - Mocken skriver datoer i blokkene og «forts. neste uke →»; `epics.md` («Tittel [Kode]», «forts. →») følges.
-- Bygger på umerget 2.1: krever egen godkjenning av stablingen; merges etter 2.1.
+- Bygger på umerget 2.1 (stablingen godkjent 4.12); merges etter 2.1.
 
 ## Verification
 

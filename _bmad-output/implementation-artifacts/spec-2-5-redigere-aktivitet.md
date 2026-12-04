@@ -58,22 +58,27 @@ context:
 
 ## Code Map
 
-Gjelder `feat/1-6-feltvalidering` (cb7f3bd) med ventede rettelser, pluss 2.4.
+Sammenlignet 2026-12-05 med `integrasjon/natt-2026-12-04` (ebeb9c8, lokal): 1.3–1.6, 1.4, 2.1 og 3.7a; ingen av dem er i `main`. Forutsetter 2.4 (ikke implementert).
 
-- `server/core/aktiviteter.ts` -- byggingen/valideringen i `opprettAktivitet` gjenbrukes; ny `oppdaterAktivitet` og kjernefeil for ukjent `id`. Story 3.7a trekker ut samme del: samordnes
-- `server/http/activities.ts` -- ny rute; `strukturdetaljer` gjenbrukes. `server/http/error-handler.ts` -- 404 (Elias endrer `fromCoreError` i 3.3a). `shared/api.ts` -- bare statuskodene i filhodet
-- `client/src/aktivitet/NyAktivitetModal.tsx` -- skjema, forkasting, faser og meldinger ligger samlet med `<Modal>`; må skilles
-- `client/src/aktivitet/Feiloppsummering.tsx` -- lenkemål `#‹feltnavn›` mot genererte id-er; kontrolleres i uttrekket
-- `client/src/aktivitet/feltvisning.ts` (`erEndret(felter, start)`), `client/src/lagring/lagringsutfall.ts`, `shared/dato.ts` (`formaterDato`)
+- `server/core/aktiviteter.ts` -- `byggAktivitet(input, lagId)` er trukket ut i 3.7a (`rensTekst`, `valider()`, kaster `ValideringsFeil`, lagrer ingenting). Ny `oppdaterAktivitet(store, id, input)`: `byggAktivitet(input, () => id)`, så erstatning i `store.endre`; ny kjernefeil for ukjent `id`. `core/fullforing.ts` trenger ingen endring
+- `server/http/activities.ts` -- ny rute; `erObjekt`, `strukturdetaljer` og `valideringsfeil` ligger nå i `server/http/validering.ts`. Kroppskontrollen i `POST` deles, ikke kopieres
+- `server/http/error-handler.ts` -- `fromCoreError` oversetter den nye feilen; `notFound(melding)` finnes i `api-error.ts`. `feat/3-3a-analyse-api` (ikke i `main`) endrer samme funksjon
+- `shared/api.ts` -- skjemaene rekker; bare statuskodene i filhodet suppleres
+- `client/src/aktivitet/NyAktivitetModal.tsx` -- `<Modal>`, skjema, `Fase`, tekster (`TEKST`), forkasting og ukjent utfall i én komponent. Advarselen etter ukjent utfall finnes (`mislyktesEtterUkjent`, `kanskjeLagret`, `varsletFelt`). `ikkeFunnet` og `uavklart` er formulert for oppretting, og av serverens meldinger om lagringsfeil vises bare den for `STORE_CORRUPT` (redigering: også `NOT_FOUND`)
+- `client/src/aktivitet/Feiloppsummering.tsx` -- `href="#‹feltnavn›"` treffer ingen id, men klikket håndteres av `onVelg`; behold det i uttrekket
+- `client/src/aktivitet/felter/`, `feltvisning.ts` (`erEndret(felter, start)`, `TOM_VISNING`, `medServerfeil`), `shared/dato.ts` (`formaterDato`)
+- `client/src/lagring/lagringsutfall.ts` -- `utforSkriving` støtter `PUT`; `avklarOppretting` og den lokale `likeFelt` er mønsteret
+- `client/src/felles/Modal.tsx` -- `initialFokus` leses bare ved åpning; bytte mellom F3 og F4 flytter fokus selv
+- `tests/client/fakeApi.ts` (`kallMed` tar bare `GET`/`POST`), `tests/server/activities.test.ts`, `tests/server/helpers.ts`
 
 ## Tasks & Acceptance
 
 **Execution** (test først):
-- [ ] Refaktorering uten endret atferd: `client/src/aktivitet/AktivitetSkjema.tsx` trekkes ut av `NyAktivitetModal.tsx` (`<Modal>` utenfor); 1.5- og 1.6-testene grønne uten endrede forventninger
-- [ ] `server/core/aktiviteter.ts`, `server/http/activities.ts`, `error-handler.ts`, `tests/server/activities.test.ts` -- `PUT`; matrisens serverrader; simulert skrivefeil; samtidige skrivinger; samme etter omstart
-- [ ] `client/src/lagring/lagringsutfall.ts`, test -- `avklarRedigering(forrige, etter, id, innsendt)`
-- [ ] `client/src/aktivitet/`, tester -- «Rediger» i F3, redigeringsmodus, «Endringene er lagret.» (aria-live), forkasting, feil og ukjent utfall
-- [ ] `client/src/App.tsx`, `App.test.tsx` -- planen oppdateres med svaret; reservefokus; FR-11-scenariet
+- [ ] Refaktorering uten endret atferd: `client/src/aktivitet/AktivitetSkjema.tsx` trekkes ut av `NyAktivitetModal.tsx` (`<Modal>` utenfor; startverdier, kall, avklaring og modusavhengige tekster gis utenfra); 1.5- og 1.6-testene grønne uten endrede forventninger
+- [ ] `server/core/aktiviteter.ts`, `server/http/activities.ts`, `error-handler.ts`, `shared/api.ts` (filhode), `tests/server/activities.test.ts` -- `PUT` på `byggAktivitet` og `validering.ts`; matrisens serverrader; simulert skrivefeil; samtidige skrivinger; samme etter omstart
+- [ ] `client/src/lagring/lagringsutfall.ts`, test -- `avklarRedigering(forrige, etter, id, innsendt)`; gjenbruker `likeFelt`
+- [ ] `client/src/aktivitet/`, tester -- «Rediger» i F3, redigeringsmodus (redigeringstekster for *ikke funnet* og *uavklart* [FORELØPIG]), «Endringene er lagret.» (aria-live), forkasting, feil og ukjent utfall; `useApenAktivitet` (2.4) lukker ikke på forsvunnet `id` mens F4 er åpen
+- [ ] `client/src/App.tsx`, `App.test.tsx` -- planen oppdateres med svaret (`settAktiviteter`); reservefokus; FR-11-scenariet
 - [ ] `README.md` -- status
 
 **Acceptance Criteria:** `epics.md` Story 2.5; matrisen over.
@@ -83,6 +88,14 @@ Gjelder `feat/1-6-feltvalidering` (cb7f3bd) med ventede rettelser, pluss 2.4.
 ## Spec Change Log
 
 **2026-12-04 – anbefalte løsninger godkjent av Lars Tellef Risøy.** «Jeg godkjenner alle anbefalte løsninger og dokumenterte avvik for 2.2–2.6 som er presentert i beslutningsoversikten.» «Disse beslutningene godkjenner de presenterte løsningene, men erstatter ikke obligatorisk menneskelig spesifikasjonsgjennomgang der denne gjenstår.» Stablingen 2.1 → 2.2 → 2.3 → 2.4 → 2.5 → 2.6 på separate brancher er godkjent. **CHECKPOINT 1 for spesifikasjonen gjenstår; status er `draft`.**
+
+**2026-12-05 – avstemt mot koden (KI-agent).** Code Map, oppgaver og utdaterte utsagn er sammenlignet med `integrasjon/natt-2026-12-04` (ebeb9c8). Frosne blokker og vedtak er ikke endret. **CHECKPOINT 1 gjenstår; status er `draft`.**
+
+## Til CHECKPOINT 1
+
+1. **Grunnlaget:** 2.5 krever 1.6 og 3.7a, som ikke ligger på `feat/2-1-manedsvisning` (spec-2-2, punkt 1).
+2. **Datovelgeren ved redigering.** `Datofelt` åpner på inneværende måned eller `startmaned`, aldri på datoen i feltet. UX-DR24 (i kravlisten for 2.5) gir «fra F2 … på vist måned», uten egen regel for redigering. **Anbefaling:** send vist måned som `startmaned`, som ved ny aktivitet; `Datofelt` endres ikke.
+3. **Origin.** Koden har ingen Origin-kontroll (PR #10 er ikke i `main`). `PUT` i `api`-routeren dekkes når den kommer. **Anbefaling:** som for 3.7a: `it.todo` nå, og Origin-testen verifiseres før storyen settes til `done`.
 
 ## Review Triage Log
 

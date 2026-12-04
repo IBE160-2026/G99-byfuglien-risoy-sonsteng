@@ -55,21 +55,25 @@ context:
 
 ## Code Map
 
-Gjelder `feat/1-6-feltvalidering` (cb7f3bd), pluss 2.4 (og 2.5 for «Rediger»).
+Sammenlignet 2026-12-05 med `integrasjon/natt-2026-12-04` (ebeb9c8, lokal): 1.3–1.6, 1.4, 2.1 og 3.7a; ingen av dem er i `main`. Forutsetter 2.4 (og 2.5 for «Rediger»), som ikke er implementert.
 
-- `server/core/aktiviteter.ts`, `server/http/activities.ts`, `error-handler.ts` -- som `PUT` i 2.5; kjernefeilen for ukjent `id` deles (lages av den som kommer først)
-- `client/src/lagring/lagringsutfall.ts` -- `utforSkriving` godtar tom kropp (`z.undefined()`); ny `avklarSletting`
-- `client/src/App.tsx`, `client/src/aktivitet/LagretMelding.tsx` -- stripen holder i dag bare en lagret aktivitet; må også bære slettemeldingene, og en ny melding erstatter den forrige
-- `client/src/felles/Modal.tsx` -- `initialFokus` leses bare ved åpning; F5 flytter fokus selv
-- `wireframes/flow-f5-sletting-2026-11-09` (ikke gjennomgått for dette utkastet)
+- `server/core/aktiviteter.ts` -- ny `slettAktivitet(store, id)` på `store.endre`; kjernefeilen for ukjent `id` deles med `PUT` (lages av den som kommer først). `byggAktivitet` (3.7a) trengs ikke
+- `server/http/activities.ts`, `error-handler.ts` (`fromCoreError`), `api-error.ts` (`notFound(melding)`) -- som `PUT` i 2.5; `shared/api.ts`: 204 i filhodet
+- `server/adapters/json-store.ts` -- `endre` skriver ikke når funksjonen kaster; uleselig fil gir `StoreCorruptError` før den kalles. Ingen endring
+- `client/src/lagring/lagringsutfall.ts` -- `utforSkriving` støtter `DELETE` og tom kropp (`z.undefined()`); `NOT_FOUND` kommer som `bekreftet-feil`. Ny `avklarSletting`
+- `client/src/App.tsx`, `aktivitet/LagretMelding.tsx`, `felles/Meldingsstripe.tsx` -- `App` holder `lagret: Aktivitet | null`, og `LagretMelding` legger teksten i `Meldingsstripe`. Slettemeldingene må inn i samme stripe (én live-region), og en ny melding erstatter den forrige
+- `client/src/felles/Modal.tsx` -- `escSperret` finnes; `initialFokus` leses bare ved åpning, så F5 flytter fokus selv; ved lukking gir `Modal` fokus til utløseren om den er tilkoblet, så eieren må alltid sette målet etter sletting
+- `client/src/aktivitet/NyAktivitetModal.tsx` -- lokale `utilgjengelig` og `stoppHoldtEnter`; fasene for ukjent utfall ligger i komponenten. `hentPlan()` og `startHenting()` er felles
+- `tests/client/fakeApi.ts` (`kallMed` tar bare `GET`/`POST`), `tests/server/activities.test.ts`
+- `_bmad-output/planning-artifacts/ux-designs/ux-G99-byfuglien-risoy-sonsteng-2026-11-02/wireframes/flow-f5-sletting-2026-11-09.forhandsvisning.png` (ikke gjennomgått for dette utkastet)
 
 ## Tasks & Acceptance
 
 **Execution** (test først):
-- [ ] `server/core/aktiviteter.ts`, `server/http/activities.ts`, `error-handler.ts`, `shared/api.ts` (filhode), `tests/server/activities.test.ts` -- `DELETE`; serverraden; omstart
+- [ ] `server/core/aktiviteter.ts`, `server/http/activities.ts`, `error-handler.ts`, `shared/api.ts` (filhode), `tests/server/activities.test.ts` -- `slettAktivitet` og `DELETE`; serverraden; omstart
 - [ ] `client/src/lagring/lagringsutfall.ts`, test -- `avklarSletting(forrige, etter, id)`
-- [ ] `client/src/aktivitet/Slettebekreftelse.tsx`, `AktivitetModal.tsx`, tester -- «Slett» i F3, F5 med feil og ukjent utfall, dobbelttrykk og holdt Enter
-- [ ] `client/src/App.tsx`, meldingsstripen, `App.test.tsx` -- planen oppdateres, melding, reservefokus, FR-11
+- [ ] `client/src/aktivitet/Slettebekreftelse.tsx`, `AktivitetModal.tsx`, tester -- «Slett» i F3, F5 med feil og ukjent utfall, dobbelttrykk og holdt Enter; `escSperret` under kallet; `utilgjengelig` og `stoppHoldtEnter` flyttes til `client/src/felles/` om det ikke er gjort; `useApenAktivitet` (2.4) lukker ikke på forsvunnet `id` mens F5 er åpen (F5 styrer returen)
+- [ ] `client/src/App.tsx`, `aktivitet/LagretMelding.tsx` / `felles/Meldingsstripe.tsx`, `App.test.tsx` -- planen oppdateres, melding, reservefokus, FR-11
 - [ ] `README.md` -- status
 
 **Acceptance Criteria:** `epics.md` Story 2.6; matrisen over.
@@ -79,6 +83,14 @@ Gjelder `feat/1-6-feltvalidering` (cb7f3bd), pluss 2.4 (og 2.5 for «Rediger»).
 ## Spec Change Log
 
 **2026-12-04 – anbefalte løsninger godkjent av Lars Tellef Risøy.** «Jeg godkjenner alle anbefalte løsninger og dokumenterte avvik for 2.2–2.6 som er presentert i beslutningsoversikten.» «Disse beslutningene godkjenner de presenterte løsningene, men erstatter ikke obligatorisk menneskelig spesifikasjonsgjennomgang der denne gjenstår.» Stablingen 2.1 → 2.2 → 2.3 → 2.4 → 2.5 → 2.6 på separate brancher er godkjent. **CHECKPOINT 1 for spesifikasjonen gjenstår; status er `draft`.**
+
+**2026-12-05 – avstemt mot koden (KI-agent).** Code Map, oppgaver og utdaterte utsagn er sammenlignet med `integrasjon/natt-2026-12-04` (ebeb9c8). Frosne blokker og vedtak er ikke endret. **CHECKPOINT 1 gjenstår; status er `draft`.**
+
+## Til CHECKPOINT 1
+
+1. **Grunnlaget:** koden fra 3.7a ligger ikke på `feat/2-1-manedsvisning` (spec-2-2, punkt 1).
+2. **«Aktiviteten er ikke slettet» etter at F5 er lukket.** Lagringsmeldingene fra 1.5 sier ingenting om planen, fordi et tidligere kall, også fra et lukket skjema, kan bli utført (Lars 4.12). Den frosne blokken sier at ingen senere melding etter ukjent utfall hevder at aktiviteten ikke er slettet. Ligger tilstanden bare i F5, glemmes den ved lukking. **Anbefaling:** `App` husker `id`-er med ukjent sletteutfall så lenge appen kjører, og F5 bruker da teksten om det tidligere forsøket; ordlyden beholdes. Omlasting nullstiller (restrisiko).
+3. **Origin.** Koden har ingen Origin-kontroll (PR #10 er ikke i `main`). `DELETE` i `api`-routeren dekkes når den kommer. **Anbefaling:** som for 3.7a: `it.todo` nå, og Origin-testen verifiseres før storyen settes til `done`.
 
 ## Review Triage Log
 

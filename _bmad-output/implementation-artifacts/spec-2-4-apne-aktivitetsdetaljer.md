@@ -53,21 +53,25 @@ context:
 
 ## Code Map
 
-Gjelder `feat/1-6-feltvalidering` (cb7f3bd) med ventede rettelser av lagringsmelding og fokus.
+Sammenlignet 2026-12-05 med `integrasjon/natt-2026-12-04` (ebeb9c8, lokal): 1.6 med rettelsene av lagringsmelding og fokus (d3394eb), 1.4 og 2.1; ingen av dem er i `main`. 2.2 og 2.3 er ikke implementert.
 
-- `client/src/App.tsx` -- eier planen (`usePlan`) og skjemaet; får åpen aktivitet `{ id, utloser, visning }`
-- `client/src/felles/Modal.tsx` -- husker fokusert element ved åpning og gir fokus tilbake bare hvis det er tilkoblet; reservemålet må settes av eieren etter lukking (layout-effekt)
-- `shared/dato.ts` (`formaterDato`), `shared/kategorier.ts` (`KATEGORIER`)
-- Mocks: F3 har ingen HTML-mock; `wireframes/flow-f2-f3-manedsvisning-v3-2026-11-03` (ikke gjennomgått for dette utkastet)
+- `client/src/App.tsx` -- eier planen (`usePlan`), `vistManed`, `skjemaApent` og lagret-meldingen; får åpen aktivitet `{ id, utloser, visning }` (2.2 innfører `id`)
+- `client/src/felles/Modal.tsx` -- `tittel`, `onLukk`, `escSperret`, `initialFokus`. Husker fokusert element ved åpning og gir fokus tilbake bare hvis det er tilkoblet; reservemålet settes av eieren etter lukking (layout-effekt). Uten `initialFokus` får første kontroll fokus, og dialogelementet kan ikke pekes ut utenfra: fokus på selve dialogen krever en liten utvidelse
+- `client/src/felles/Modal.css` -- modallaget ruller; bryting av lange ord må innholdet selv sørge for
+- `shared/dato.ts` (`formaterDato`, `erGyldigDato`; `formaterDato` gir meningsløs tekst for en ugyldig verdi), `shared/kategorier.ts` (`KATEGORIER`, `erKategorikode`; «kode – navn» som i `felter/Kategorifelt.tsx`)
+- `client/src/felles/Kategorimerke.tsx` (1.4) -- trengs ikke; F3 viser «kode – navn» som tekst
+- `client/src/aktivitet/NyAktivitetModal.tsx` -- har den lokale `stoppHoldtEnter`; `App.tsx` stopper holdt Enter på «Ny aktivitet»
+- Mocks: F3 har ingen HTML-mock; `_bmad-output/planning-artifacts/ux-designs/ux-G99-byfuglien-risoy-sonsteng-2026-11-02/wireframes/flow-f2-f3-manedsvisning-v3-2026-11-03.forhandsvisning.png` (ikke gjennomgått for dette utkastet)
 
 ## Tasks & Acceptance
 
 **Execution** (test først):
-- [ ] `client/src/aktivitet/Aktivitetsdetaljer.tsx` + CSS, `tests/client/Aktivitetsdetaljer.test.tsx` -- ren lesevisning (aktivitet inn, `onLukk`); definisjonsliste; matrisens format-, tekst- og verdirader
-- [ ] `client/src/aktivitet/AktivitetModal.tsx`, test -- den felles modalen med `visning`; tittel og innledende fokus
+- [ ] `client/src/aktivitet/Aktivitetsdetaljer.tsx` + CSS, `tests/client/Aktivitetsdetaljer.test.tsx` -- ren lesevisning (aktivitet inn, `onLukk`); definisjonsliste; matrisens format-, tekst- og verdirader (`formaterDato` bare når `erGyldigDato`, kategorinavn bare når `erKategorikode`)
+- [ ] `client/src/felles/Modal.tsx`, `tests/client/Modal.test.tsx` -- innledende fokus kan settes på selve dialogen; øvrig atferd uendret
+- [ ] `client/src/aktivitet/AktivitetModal.tsx`, test -- den felles modalen på `felles/Modal` med `visning`; tittel og innledende fokus
 - [ ] `client/src/aktivitet/useApenAktivitet.ts`, test med to falske utløsere og fokusmål -- `ApneAktivitet`, lukking, reservefokus, `id` borte
 - [ ] `client/src/App.tsx`, `tests/client/App.test.tsx` -- koble hooken og modalen; gi `apneAktivitet` til F2
-- [ ] Etter 2.2/2.3: koble blokker og rader; tester for klikk, Enter, mellomrom, rad, flerukesaktivitet fra begge blokkene, `fetch` ikke kalt
+- [ ] Etter 2.2/2.3: koble blokker og rader; tester for klikk, Enter, mellomrom, rad, flerukesaktivitet fra begge blokkene, `fetch` ikke kalt; holdt Enter på «Lukk» åpner ikke på nytt (flytt `stoppHoldtEnter` til `client/src/felles/` og bruk den på blokker og rader)
 
 **Acceptance Criteria:** `epics.md` Story 2.4; matrisen over.
 
@@ -76,6 +80,8 @@ Gjelder `feat/1-6-feltvalidering` (cb7f3bd) med ventede rettelser av lagringsmel
 ## Spec Change Log
 
 **2026-12-04 – anbefalte løsninger godkjent av Lars Tellef Risøy.** «Jeg godkjenner alle anbefalte løsninger og dokumenterte avvik for 2.2–2.6 som er presentert i beslutningsoversikten.» «Disse beslutningene godkjenner de presenterte løsningene, men erstatter ikke obligatorisk menneskelig spesifikasjonsgjennomgang der denne gjenstår.» Stablingen 2.1 → 2.2 → 2.3 → 2.4 → 2.5 → 2.6 på separate brancher er godkjent. **CHECKPOINT 1 for spesifikasjonen gjenstår; status er `draft`.**
+
+**2026-12-05 – avstemt mot koden (KI-agent).** Code Map, oppgaver og utdaterte utsagn er sammenlignet med `integrasjon/natt-2026-12-04` (ebeb9c8). Frosne blokker og vedtak er ikke endret. **CHECKPOINT 1 gjenstår; status er `draft`.**
 
 ## Review Triage Log
 

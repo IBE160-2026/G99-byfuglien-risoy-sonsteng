@@ -53,23 +53,25 @@ context:
 
 ## Code Map
 
-2.1 og 2.2 er ikke implementert; stiene følger spesifikasjonene deres.
+Sammenlignet 2026-12-05 med `integrasjon/natt-2026-12-04` (ebeb9c8, lokal). 2.1 er implementert (`feat/2-1-manedsvisning`, status `review`, ikke i `main`); 2.2 er ikke implementert, og det som er merket (2.2), følger spec-2-2.
 
-- `client/src/maned/beregnManedsrutenett.ts` -- alle aktiviteter per dag, sortert
-- `client/src/maned/Manedsrutenett.tsx` -- `onApneDag(dato, utloser)` fra 2.2
-- `client/src/maned/Manedsnavigasjon.tsx` -- `data-fokusmaal="maned"`
-- `client/src/aktivitet/apneAktivitet.ts` -- `ApneAktivitet`
-- `shared/dato.ts` -- `ukedag` (0 = mandag), `formaterDato`; `formaterPeriode` har ikke mellomrom rundt tankestreken
-- `shared/kategorier.ts` -- fullt kategorinavn
-- `client/src/felles/Modal.tsx` -- bruker `preventDefault` på Esc
-- `client/src/aktivitet/felter/Datovelger.tsx` -- har månedsnavn; gjenbruk én felles liste (se hva 2.1 har trukket ut)
+- `client/src/maned/beregnManedsrutenett.ts` (2.2) -- alle aktiviteter per dag, sortert
+- `client/src/maned/Manedsrutenett.tsx` -- tabellen fra 2.1; `onApneDag(dato, utloser)` (2.2)
+- `client/src/maned/Manedsnavigasjon.tsx` -- sidetittelen i toppfeltet; `data-fokusmaal="maned"` (2.2)
+- `client/src/App.tsx` -- ingen egen F2-komponent; `Manedsrutenett` beholder instansen ved månedsbytte, så åpen dato må nullstilles uttrykkelig
+- `client/src/aktivitet/apneAktivitet.ts` (2.2) -- `ApneAktivitet`
+- `shared/dato.ts` -- `ukedag` (0 = mandag), `manedFor`, `formaterDato`; `formaterPeriode` har ikke mellomrom rundt tankestreken
+- `client/src/felles/manednavn.ts` (2.1) -- `manedsnavn`, `manedOgAr` (datovelgeren bruker samme liste); `client/src/felles/ukedagnavn.ts` (2.2) -- ukedagsnavn, med stor forbokstav i overskriften
+- `shared/kategorier.ts` -- `KATEGORIER` (fullt kategorinavn)
+- `client/src/felles/Modal.tsx` -- lytter på `document` og bruker `preventDefault` på Esc, men ikke ved holdt tast (`repeat`) eller tekstkomposisjon; bakgrunnen får `inert`. En `document`-lytter registrert før modalen åpnes, kjører før modalens: listens Esc-lytter må komme etter (f.eks. på `window`) og se bort fra `defaultPrevented`, `repeat`, `isComposing` og tilfellet der listen er `inert`
+- `tests/client/planeksempler.ts`; planfilen `FIKTIV-20-aktiviteter-sju-kategorier.json` har én aktivitet per dag og dekker ikke FR-13-scenariet
 
 ## Tasks & Acceptance
 
 **Execution** (test først):
-- [ ] `client/src/maned/dagsoversiktTekst.ts`, `tests/client/dagsoversiktTekst.test.ts` -- overskrift (alle sju ukedager, 1/3/5) og radtekst
+- [ ] `client/src/maned/dagsoversiktTekst.ts`, `tests/client/dagsoversiktTekst.test.ts` -- overskrift (alle sju ukedager, 1/3/5) og radtekst; navn fra `felles/ukedagnavn.ts` og `felles/manednavn.ts`, datoer med `formaterDato`
 - [ ] `client/src/maned/Dagsoversikt.tsx` + CSS, `tests/client/Dagsoversikt.test.tsx` -- overskrift, rader, «Lukk», ren tekst, radvalg
-- [ ] `client/src/maned/` (F2-komponenten fra 2.1/2.2), test -- åpen dato, bytte dag, Esc, fokusretur og reservefokus, lukking ved visningsbytte, planendring
+- [ ] `client/src/maned/Manedsvisning.tsx` (ny; samler `Manedsrutenett` og `Dagsoversikt`), `client/src/App.tsx`, `tests/client/Manedsvisning.test.tsx` -- åpen dato, bytte dag, Esc (også enkelt og holdt Esc i en åpen modal), fokusretur og reservefokus, lukking ved visningsbytte, planendring
 - [ ] `client/src/App.tsx`, `tests/client/App.test.tsx` -- koble `ApneAktivitet`; FR-13-scenariet fra F1
 - [ ] `tests/client/planeksempler.ts` -- fiktiv 20-aktiviteters mars 2026 som gir tallene i matrisen
 - [ ] `README.md` -- status
@@ -84,13 +86,15 @@ context:
 
 **2026-12-04 – anbefalte løsninger godkjent av Lars Tellef Risøy.** «Jeg godkjenner alle anbefalte løsninger og dokumenterte avvik for 2.2–2.6 som er presentert i beslutningsoversikten.» «Disse beslutningene godkjenner de presenterte løsningene, men erstatter ikke obligatorisk menneskelig spesifikasjonsgjennomgang der denne gjenstår.» Stablingen 2.1 → 2.2 → 2.3 → 2.4 → 2.5 → 2.6 på separate brancher er godkjent. **CHECKPOINT 1 for spesifikasjonen gjenstår; status er `draft`.**
 
+**2026-12-05 – avstemt mot koden (KI-agent).** Code Map, oppgaver og utdaterte utsagn er sammenlignet med `integrasjon/natt-2026-12-04` (ebeb9c8). Frosne blokker og vedtak er ikke endret. **CHECKPOINT 1 gjenstår; status er `draft`.**
+
 ## Review Triage Log
 
 ## Design Notes
 
 - Mocken har hjelpeteksten «Velg en aktivitet for å se detaljene» og en annen radrekkefølge. Teksten utelates (står ikke i `epics.md` eller spinene, og F3 kommer først i 2.4); rekkefølgen følger rutenettet.
 - Radvalg gir ikke synlig resultat før 2.4 (samme forhold som for blokkene i spec-2-2).
-- Bygger på umerget 2.2: krever godkjenning av stablingen; merges etter 2.2.
+- Bygger på umerget 2.2 (stablingen godkjent 4.12); merges etter 2.2.
 
 ## Verification
 
