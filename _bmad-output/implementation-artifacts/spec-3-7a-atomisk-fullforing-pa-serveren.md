@@ -2,7 +2,7 @@
 title: 'Story 3.7a: Atomisk fullføring på serveren'
 type: 'feature'
 created: '2026-12-02'
-status: 'in-progress'
+status: 'in-review'
 route: 'dispatch'
 review_loop_iteration: 0
 baseline_commit: '3bc11cd025260440091c7e175715b367a2ecf611'
@@ -70,17 +70,17 @@ context:
 **Execution** (TDD, G4; i denne rekkefølgen, med grønt `npm test` etter hvert steg):
 
 Refaktorering uten endret atferd, hver for seg:
-- [ ] R1 `tests/server/activities.test.ts` -- karakteriseringstester for det som flyttes: NFD-merknad lagres som NFC via `POST`; `arsak` for ukjent felt, manglende felt og feil type. Grønne mot uendret kode, og vist røde med en midlertidig mutasjon
-- [ ] R2 `server/core/aktiviteter.ts` -- trekk ut funksjonen som bygger og kontrollerer én aktivitet
-- [ ] R3 `server/http/validering.ts`, `server/http/activities.ts` -- flytt `strukturdetaljer` til felles bruk
+- [x] R1 `tests/server/activities.test.ts` -- karakteriseringstester for det som flyttes: NFD-merknad lagres som NFC via `POST`; `arsak` for ukjent felt, manglende felt og feil type. Grønne mot uendret kode, og vist røde med en midlertidig mutasjon
+- [x] R2 `server/core/aktiviteter.ts` -- trekk ut funksjonen som bygger og kontrollerer én aktivitet
+- [x] R3 `server/http/validering.ts`, `server/http/activities.ts` -- flytt `strukturdetaljer` til felles bruk
 
 Ny atferd i `tests/server/review.test.ts`: skriv testen, se den feile av oppgitt grunn, implementer, refaktorer med grønne tester:
-- [ ] N1 AC3, radene Gyldig fullføring og Merknader -- rødt: 404. `shared/api.ts` (skjemaer, statuskoder i doc-kommentar), `server/core/fullforing.ts`, `server/http/review.ts`, `server/http/app.ts`; bare gyldig vei
-- [ ] N2 AC1, Strukturfeil og Feil konvolutt -- rødt: svaret er ikke 400 med indeks og felt
-- [ ] N3 AC2, Verdifeil -- rødt: ikke alle ugyldige aktiviteter pekes ut med indeks. Samle feil; meldinger
-- [ ] N4 AC5, Tom liste -- rødt: planfilen skrives. Tidlig retur
-- [ ] N5 AC3, Samtidige skrivinger: hold første skriving tilbake til alle kall har nådd `endre()` -- ventet grønt (M1)
-- [ ] N6 AC4, de øvrige radene -- ventet grønt (M2–M5)
+- [x] N1 AC3, radene Gyldig fullføring og Merknader -- rødt: 404. `shared/api.ts` (skjemaer, statuskoder i doc-kommentar), `server/core/fullforing.ts`, `server/http/review.ts`, `server/http/app.ts`; bare gyldig vei
+- [x] N2 AC1, Strukturfeil og Feil konvolutt -- rødt: svaret er ikke 400 med indeks og felt
+- [x] N3 AC2, Verdifeil -- rødt: ikke alle ugyldige aktiviteter pekes ut med indeks. Samle feil; meldinger
+- [x] N4 AC5, Tom liste -- rødt: planfilen skrives. Tidlig retur
+- [x] N5 AC3, Samtidige skrivinger: hold første skriving tilbake til alle kall har nådd `endre()` -- ventet grønt (M1)
+- [x] N6 AC4, de øvrige radene -- ventet grønt (M2–M5)
 - [ ] N7 `it.todo` for fremmed `Origin`; er PR #10 merget før denne PR-en, merges `main` og testen skrives
 
 Er en test grønn før ny kode, vises den rød med en midlertidig mutasjon, som tilbakestilles og noteres i «Implementation Notes»:
@@ -101,11 +101,68 @@ Er en test grønn før ny kode, vises den rød med en midlertidig mutasjon, som 
 
 ## Implementation Notes
 
+**Implementert 2026-12-04 (KI-agent).** Rekkefølgen under «Tasks & Acceptance» er fulgt, med grønn `npm test` etter hvert steg. Ingenting er committet av implementøren.
+
+**Rødt før ny kode:**
+- N1: 404 i stedet for 200 (2 tester).
+- N2: 500 `INTERNAL_ERROR` i stedet for 400 (16 tester).
+- N3: `details` hadde enkeltaktivitetens form uten indeks (2 tester).
+- N4: planfilen ble opprettet, og `writeFile` ble kalt (2 tester).
+
+**Midlertidige mutasjoner, alle tilbakestilt:**
+- R1: `rensTekst` erstattet med bare linjeskiftbytte i `server/core/aktiviteter.ts`, og de tre `arsak`-tekstene endret i `server/http/activities.ts` → 7 røde i `activities.test.ts`, blant dem NFD-testen og testene for ukjent felt, manglende felt og feil type.
+- M1: ny plan bygget av `list()` hentet før `endre()` → samtidighetstesten rød fordi aktiviteter gikk tapt (3 røde i alt).
+- M2: ruten svelget lagringsfeil og svarte suksess → 6 røde: feil før `rename` (2), korrupt fil (2), feil etter lagring og pågående skriving som avvises.
+- M3: alle feil gjort om til `STORE_WRITE_FAILED` → 3 røde: korrupt fil (2) og feil etter lagring.
+- M4: svaret bygget av `list()` etter `endre()` → 3 røde, blant dem «lesing ville feilet etter lagring».
+- M5: svar uten å vente på `endre()` → 8 røde, blant dem begge testene for pågående skriving.
+
+**Ren karakterisering uten mutasjon:** 413, ugyldig JSON og kroppene `null`, tekst og tall. De tre siste avvises av `express.json()` på samme vei som ugyldig JSON og får derfor feilhåndtererens melding uten `details`.
+
+**Valg under implementeringen:**
+- `erObjekt` er flyttet til `server/http/validering.ts` sammen med `strukturdetaljer`.
+- Kjernen samler verdifeilene i `FullforingsFeil` (`server/core/fullforing.ts`); ruten oversetter bare den.
+- Et element som ikke er objekt, får `{ indeks, felt: {} }`.
+- Samtidighetstesten har en tidsgrense på 2 s på den tilbakeholdte skrivingen, så mutasjon M1 gir tapte aktiviteter i stedet for en test som henger.
+
+**N7 – Origin ikke verifisert:** PR #10 var åpen 2026-12-04 (`gh pr view 10`), og `origin/main` (cbae060) har ingen `originCheck`. Testen står som `it.todo` i `tests/server/review.test.ts`. Den må skrives og være grønn før storyen ferdigstilles.
+
+**Verifisert:** `npm test` 214 grønne og 1 todo (utgangspunkt 177), `npm run typecheck` uten feil, `npm run build` grønn. CI er ikke kjørt.
+
+**Etter review 2026-12-04:** tre `patch`-funn rettet (konvolutten avledes av `CommitRequest`, doc-kommentaren, rekkefølgen i samtidighetstesten). `npm test` 214 grønne og 1 todo, `npm run typecheck` uten feil, `npm run build` grønn. Den nye rekkefølgekontrollen er ikke prøvd med en mutasjon. Én tidligere kjøring ga 2 feil mens andre testkjøringer pågikk samtidig på maskinen; hvilke tester ble ikke registrert, og to påfølgende kjøringer var grønne.
+
+**Origin prøvd lokalt (ikke en del av branchen):** diffen er lagt oppå `feat/3-3a-analyse-api` (5f7192e, PR #10) med `main` merget inn, i en midlertidig worktree. Med en midlertidig test ga `POST /api/review/commit` 403 uten planfil for fremmed `Origin` (JSON og `text/plain`) og for `null`, og 200 med lagring for appens eget `Origin`. Eneste konflikt var importblokken i `app.ts`. N7 står fortsatt åpen: testen skal inn i branchen etter at #10 er merget. Storyen er derfor ikke ferdig, og status er ikke satt videre.
+
 ## Spec Change Log
 
 **2026-12-04 – godkjent ved CHECKPOINT 1 av Lars Tellef Risøy.** «Story 3.7a ved CHECKPOINT 1, med API-alternativ A/A og øvrige foreslåtte løsninger. Origin-testen må verifiseres før ferdigstilling. Meldinger om bekreftet mislykket lagring skal bare beskrive det aktuelle forsøket. Koordiner konkrete grensesnittkonflikter ved behov.» Endret ved godkjenningen: de åpne spørsmålene er lukket med A/A og fjernet, og de to meldingene hevder ikke lenger noe om planen utover dette forsøket. Ingen bekreftelse fra Elias eller Sebastian er registrert.
 
 ## Review Triage Log
+
+Review 2026-12-04, tre lag (BH = Blind Hunter, EC = Edge Case Hunter, VG = Verification Gap). VG hadde ingen gap-funn.
+
+| # | Lag | Funn | Vurdering | Rute | Grunnlag |
+|---|-----|------|-----------|------|----------|
+| 1 | BH | Feilsvaret har ingen øvre grense (300 000 tomme elementer gir ca. 145 MB) | low | avvist | Reelt, men nås bare med en håndlaget forespørsel fra lokal maskin; fiksen krever ny grense eller avkorting |
+| 2 | EC | Samme som 1 | low | avvist | Samme grunnlag |
+| 3 | BH | `__proto__` som ukjent felt gir tom `felt` | low | defer | Reelt; feilen ligger i `strukturdetaljer`, som fantes for `POST /api/activities` før storyen |
+| 4 | EC | Samme som 3 | low | defer | Samme innslag |
+| 5 | BH | «Rett feltene» vises for elementer uten felt å rette | low | avvist | Krever en feilprogrammert klient; fiksen krever ny meldingsgren |
+| 6 | BH | Antallet i meldingen teller ikke verdifeil når det også finnes strukturfeil | low | avvist | Reelt, men krever strukturfeil, som den planlagte klienten ikke sender; rekkefølgen følger matrisen |
+| 7 | EC | Samme som 6 | low | avvist | Samme grunnlag |
+| 8 | BH | Meldingen alene navngir ikke aktiviteter eller felt | false | avvist | `details` gir indeks og felt; ingen klient bruker ruten før 3.7b, som viser dem |
+| 9 | BH | `CommitRequest` brukes ikke; `Konvolutt` gjentar formen | low | patch | Rettet: konvolutten avledes av `CommitRequest` |
+| 10 | VG | Samme som 9 | low | patch | Samme rettelse |
+| 11 | BH | Doc-kommentaren om manglende `details` stemmer ikke for kropper som ikke sendes som JSON | low | patch | Rettet i kommentaren |
+| 12 | BH | Filhodet i `shared/api.ts` sier at planen er uendret ved `INTERNAL_ERROR` | medium | defer | Linjen fantes før storyen; Elias' fellesfil |
+| 13 | VG | Samme som 12 | medium | defer | Samme innslag |
+| 14 | BH | Feilhåndtererens meldinger («planen er uendret», 413) passer ikke for fullføringen | medium | defer | `error-handler.ts` er eksisterende og utenfor intensjonen; klientens tekst bestemmes i 3.7b |
+| 15 | EC | «Prøv igjen» etter `INTERNAL_ERROR` kan gi dobbel lagring | medium | defer | Samme innslag; 3.7b må behandle utfallet som ukjent |
+| 16 | VG | Samme som 15 | medium | defer | Samme innslag |
+| 17 | BH | Samtidighetstesten sorterer titlene og ser ikke rekkefølgen per kall | low | patch | Rettet: hvert kalls aktiviteter kontrolleres samlet og i rekkefølge |
+| 18 | BH | Ingen test av at feltverdier ikke logges | false | avvist | `error-handler.ts` logger bare feilnavn og kode, og `review.ts` logger ingenting |
+| 19 | BH | Origin-beskyttelsen er bare `it.todo` | medium | defer | Krever PR #10 i `main`; sporet som N7 og føres som sperre for ferdigstilling |
+| 20 | VG | Samme som 19 | medium | defer | Samme innslag |
 
 ## Design Notes
 
