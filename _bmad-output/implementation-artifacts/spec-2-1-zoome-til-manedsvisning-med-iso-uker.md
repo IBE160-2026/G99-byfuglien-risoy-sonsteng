@@ -2,7 +2,7 @@
 title: 'Story 2.1: Zoome fra årshjulet til månedsvisning med ISO-uker'
 type: 'feature'
 created: '2026-12-02'
-status: 'in-progress'
+status: 'done'
 route: 'dispatch'
 review_loop_iteration: 0
 baseline_commit: 'ae63e94ac9540e71afe4585419a8911e537a2f89'
@@ -70,19 +70,29 @@ context:
 ## Tasks & Acceptance
 
 **Execution** (test først):
-- [ ] `shared/dato.ts`, `tests/shared/dato.test.ts` -- `isoUke(dato) → { uke, ar }`, `ukerIManed(ar, maned) → { uke, ar, dager }[]` (ISO-år; sju `ÅÅÅÅ-MM-DD`, mandag først); matrisens uker og rader, også med `TZ` = `America/New_York` og `Pacific/Auckland`
-- [ ] `client/src/maned/Manedsrutenett.tsx` + CSS, test i `tests/client/` -- tabell: «Uke», Man–Søn, radoverskrift «Uke N», panelfarge og dempet dato utenfor måneden, tom-melding
-- [ ] `client/src/maned/Manedsnavigasjon.tsx` + CSS, test -- ◀, forrige måned, sidetittel (`h1`, fokuserbar uten tabulatorstopp), neste måned, ▶, «Til årsvisning (‹år›)»; «Forrige måned: Februar 2026», «Neste måned: April 2026»
-- [ ] `client/src/arshjul/Arshjul.tsx`, test -- klikk, Enter, mellomrom (uten rulling) åpner måneden; markert måned; tabulatorstoppet kan settes utenfra
-- [ ] `client/src/App.tsx`, `App.css`, `tests/client/App.test.tsx` -- F1/F2 og sist besøkte måned; i F2 erstatter månedsnavigasjonen årvelgeren, foran «Ny aktivitet»
-- [ ] `client/src/aktivitet/`, tester -- valgfri startmåned for datovelgeren; `LagretMelding` mot vist år eller måned med ny lenke; oppdater 1.5-testene
-- [ ] `README.md` -- status: månedsvisning
+- [x] `shared/dato.ts`, `tests/shared/dato.test.ts` -- `isoUke(dato) → { uke, ar }`, `ukerIManed(ar, maned) → { uke, ar, dager }[]` (ISO-år; sju `ÅÅÅÅ-MM-DD`, mandag først); matrisens uker og rader, også med `TZ` = `America/New_York` og `Pacific/Auckland`
+- [x] `client/src/maned/Manedsrutenett.tsx` + CSS, test i `tests/client/` -- tabell: «Uke», Man–Søn, radoverskrift «Uke N», panelfarge og dempet dato utenfor måneden, tom-melding
+- [x] `client/src/maned/Manedsnavigasjon.tsx` + CSS, test -- ◀, forrige måned, sidetittel (`h1`, fokuserbar uten tabulatorstopp), neste måned, ▶, «Til årsvisning (‹år›)»; «Forrige måned: Februar 2026», «Neste måned: April 2026»
+- [x] `client/src/arshjul/Arshjul.tsx`, test -- klikk, Enter, mellomrom (uten rulling) åpner måneden; markert måned; tabulatorstoppet kan settes utenfra
+- [x] `client/src/App.tsx`, `App.css`, `tests/client/App.test.tsx` -- F1/F2 og sist besøkte måned; i F2 erstatter månedsnavigasjonen årvelgeren, foran «Ny aktivitet»
+- [x] `client/src/aktivitet/`, tester -- valgfri startmåned for datovelgeren; `LagretMelding` mot vist år eller måned med ny lenke; oppdater 1.5-testene
+- [x] `README.md` -- status: månedsvisning
 
 **Acceptance Criteria** (utover `epics.md` og matrisen):
 - Given F2, when måneden byttes med ◀, ▶ eller nabonavn, then fokus står på sidetittelen [auto]
 - Given hentet plan, when F2 åpnes, byttes og lukkes, then `fetch` kalles ikke på nytt [auto]
 
 ## Implementation Notes
+
+Valg tatt under implementeringen der spesifikasjonen ikke sier noe (ikke gjennomlest av et gruppemedlem):
+
+- F2 uten hentet plan (nås bare via lenken i meldingen) viser månedsnavigasjonen og «Henter planen …» eller feilmeldingen, men ikke rutenett eller tom-melding, som hjulet i F1. «Til årsvisning» gir da fokus til «Ny aktivitet», og et hjul som kommer senere tar ikke fokus.
+- Valgt måned har tilgjengelig navn «Valgt: Mars 2026, 1 aktivitet». Kanten tegnes 4 px innenfor sektoren, ellers faller den sammen med sektorlinjene.
+- Ny mikrotekst uten vedtak [FORELØPIG]: «Valgt: » foran månedens navn og navnet «Måned» på månedsnavigasjonen. Rutenettet har sidetittelens tekst som navn.
+- Toppfeltet kan brytes over to linjer i smale vinduer.
+- `shared/dato.ts` har i tillegg `flyttManed`, `manedFor`, `forsteDagIManed` og typen `Maned`; månedsnavn til brukertekst ligger i `client/src/felles/manednavn.ts`.
+
+**Etter review 2026-12-04:** `patch`-funnene er rettet (status-områdene monteres tomme, `aria-current` på månedstittelen, faste minstebredder i månedsnavigasjonen fra 1440 px, datovelgeren bygger på `ukerIManed`, tester og tekster). Endelig: `npm test` 799 grønne, `npm run typecheck` uten feil, `npm run build` grønn. Målt i hodeløs Edge på en statisk kopi av toppfeltet: én linje ved 1366, 1439, 1440 og 1920 px; under 1440 px flytter knappene etter månedsnavnet seg fortsatt med navnets bredde. De manuelle kontrollene under «Verification» er ikke gjort; i Narrator-kontrollen tas også med: dager utenfor måneden («23.2»), og en åpen lagret-melding mens man blar mellom måneder.
 
 ## Spec Change Log
 
@@ -91,6 +101,34 @@ context:
 **2026-12-04 – godkjent ved CHECKPOINT 1 av Lars Tellef Risøy.** «Story 2.1 ved CHECKPOINT 1, inkludert spesifikasjonen, samtlige dokumenterte avvik, heltallsbasert ISO-ukeberegning, fokushåndtering og stabling på 1.5. Dokumenter nødvendige presiseringer gjennom bmad-correct-course. Ingen ny forhåndsbekreftelse fra Elias er nødvendig innenfor vedtatt arkitektur.» Godkjenningen erstatter vilkåret om arkitekturavklaring 2026-12-03. Kontrollert: `date-fns` står i arkitekturspinens teknologitabell, ikke i noen AD-regel; AD-5 følges. Elias informeres; ingen bekreftelse fra Elias er registrert.
 
 ## Review Triage Log
+
+Review 2026-12-04, tre lag (BH = Blind Hunter, EC = Edge Case Hunter, VG = Verification Gap). Ingen `high` eller `medium`; ingen `intent_gap` eller `bad_spec`.
+
+| # | Lag | Funn | Vurdering | Rute | Grunnlag |
+|---|-----|------|-----------|------|----------|
+| 1 | EC | Månedsnavigasjonen har ingen grense: år −1 og 10000 kan åpnes | low | avvist | Reelt ved ytterårene 0000 og 9999; nås ikke i vanlig bruk, og fiksen krever nye grenser og vakter |
+| 2 | EC | `ukerIManed` gir ugyldige datostrenger i januar år 0000 og desember 9999 | low | avvist | Samme grunnlag |
+| 3 | EC | Datovelgeren viser søppeldatoer med startmåned i år 10000 | low | avvist | Samme grunnlag |
+| 4 | EC | `ukerIManed` lover «ÅÅÅÅ-MM-DD», men bryter formatet ved årsgrensene | low | avvist | Samme grunnlag; spesifikasjonen tester 0001–9999 |
+| 5 | BH | Månedsrutenettet er feil ved ytterårene, nåbart fra en lagret aktivitet | low | avvist | Samme grunnlag |
+| 6 | VG | Datovelgeren bygger «10000-0101» i år 10000 | low | avvist | Samme grunnlag |
+| 7 | EC | F2 uten plan monterer status-området med teksten i | low | patch | Rettet: området monteres tomt |
+| 8 | EC | F1 monterer status-området med tekst etter retur fra F2 | low | patch | Samme rettelse |
+| 9 | BH | Samme som forrige (F1 etter retur) | low | patch | Samme rettelse |
+| 10 | BH | Samme feil i F2 uten plan | low | patch | Samme rettelse |
+| 11 | VG | Samme feil i F1 etter retur | low | patch | Samme rettelse |
+| 12 | VG | Samme feil i F2 uten plan | low | patch | Samme rettelse |
+| 13 | VG | Ingen test feiler om status-området for tom måned fylles ved første tegning | low | patch | Test lagt til |
+| 14 | BH | Åpen lagret-melding endrer live-teksten ved hvert månedsbytte | maybe-false | avvist | Atferden følger matrisen; om Narrator forstyrrer, avgjøres bare ved manuell kontroll (lagt til i sjekklisten). Ville vært low |
+| 15 | BH | Dager utenfor måneden («23.2») er uklare for skjermleser | maybe-false | avvist | Skrivemåten følger mocken; opplesningen må kontrolleres i Narrator (manuell kontroll). Ville vært low |
+| 16 | BH | Månedstittelen mangler `aria-current`, som mocken har | low | patch | Lagt til |
+| 17 | BH | Navigasjonsknappene flytter seg etter hvert månedsbytte | low | patch | Fast minstebredde |
+| 18 | BH | Hjul og rutenett flytter seg når betinget tekst vises | low | avvist | Reelt, men kosmetisk; å reservere plass koster hjulstørrelse eller plassen til seks uker |
+| 19 | BH | Kommentaren om radhøyden lover mer enn stilen holder | low | patch | Omskrevet |
+| 20 | BH | `ukerIManeden` i datovelgeren dupliserer `ukerIManed` | low | patch | Datovelgeren bruker den delte funksjonen |
+| 21 | BH | Månedene i hjulet har ingen hover-markering | low | avvist | `DESIGN.md` fastsetter ingen (tekstsøk); en ny stil er et UX-valg utover storyen |
+| 22 | BH | Manglende tester: datovelger etter retur, F2 med lastefeil tilbake til F1 | low | patch | Tester lagt til |
+| 23 | BH | README-statusen er tung å lese | low | patch | Omskrevet |
 
 ## Design Notes
 

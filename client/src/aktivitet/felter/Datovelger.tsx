@@ -1,21 +1,15 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
-import { dagerIManed, leggTilDager, leggTilManeder, ukedag } from '../../../../shared/dato';
+import {
+  bererManed,
+  forsteDagIManed,
+  leggTilDager,
+  leggTilManeder,
+  manedFor,
+  ukerIManed,
+  type Maned,
+} from '../../../../shared/dato';
+import { manedsnavn, manedstittel } from '../../felles/manednavn';
 import './Datovelger.css';
-
-const MANEDER = [
-  'januar',
-  'februar',
-  'mars',
-  'april',
-  'mai',
-  'juni',
-  'juli',
-  'august',
-  'september',
-  'oktober',
-  'november',
-  'desember',
-];
 
 const UKEDAGER = [
   ['Ma', 'mandag'],
@@ -34,32 +28,36 @@ interface DatovelgerProps {
   navn: string;
   /** Today as ÅÅÅÅ-MM-DD. */
   idag: string;
+  /** The month the picker opens on; the month of today without it. */
+  startmaned?: Maned;
   onVelg: (dato: string) => void;
 }
 
-/** The weeks of the month of a date, Monday first; null for days outside the month. */
-function ukerIManeden(dato: string): (string | null)[][] {
-  const forste = `${dato.slice(0, 8)}01`;
-  const antall = dagerIManed(Number(dato.slice(0, 4)), Number(dato.slice(5, 7)));
-  const celler: (string | null)[] = Array.from({ length: ukedag(forste) }, () => null);
-  for (let i = 0; i < antall; i++) celler.push(leggTilDager(forste, i));
-  while (celler.length % 7 !== 0) celler.push(null);
-  return Array.from({ length: celler.length / 7 }, (_, uke) => celler.slice(uke * 7, uke * 7 + 7));
+/** The rows of the picker: the weeks of the month, with null for the days outside it. */
+function dagrader({ ar, maned }: Maned): (string | null)[][] {
+  return ukerIManed(ar, maned).map(({ dager }) => dager.map((dato) => (bererManed(dato, dato, ar, maned) ? dato : null)));
+}
+
+/** The day that has focus when the picker opens: today if it is in the month shown, otherwise the 1st. */
+function forsteFokus(idag: string, startmaned: Maned | undefined): string {
+  if (startmaned === undefined || bererManed(idag, idag, startmaned.ar, startmaned.maned)) return idag;
+  return forsteDagIManed(startmaned.ar, startmaned.maned);
 }
 
 /**
- * The date picker. It always opens on the current month with no date selected;
- * today has focus. Arrow keys move between days and Enter chooses. Esc is
- * handled by the date field.
+ * The date picker. It opens on the current month, or on the start month it is
+ * given (the month shown in the month view, UX-DR24), with no date selected;
+ * today has focus if it is in that month, otherwise the 1st. Arrow keys move
+ * between days and Enter chooses. Esc is handled by the date field.
  *
  * [FORELØPIG] microcopy, awaiting approval (Sebastian): «Forrige måned»,
  * «Neste måned», and «Datovelger for …» / «Åpne datovelger for …» from the
  * date field.
  */
-export function Datovelger({ navn, idag, onVelg }: DatovelgerProps) {
+export function Datovelger({ navn, idag, startmaned, onVelg }: DatovelgerProps) {
   const overskriftId = useId();
   /** The one day that is a tab stop; it also decides which month is shown. */
-  const [fokusdato, setFokusdato] = useState(idag);
+  const [fokusdato, setFokusdato] = useState(() => forsteFokus(idag, startmaned));
   const flyttFokus = useRef(true);
   const rutenettRef = useRef<HTMLTableElement>(null);
 
@@ -73,9 +71,10 @@ export function Datovelger({ navn, idag, onVelg }: DatovelgerProps) {
     fokuserDag(fokusdato);
   }, [fokusdato]);
 
-  const ar = Number(fokusdato.slice(0, 4));
-  const maned = MANEDER[Number(fokusdato.slice(5, 7)) - 1]!;
-  const overskrift = `${maned.charAt(0).toUpperCase()}${maned.slice(1)} ${ar}`;
+  const vist = manedFor(fokusdato);
+  const ar = vist.ar;
+  const maned = manedsnavn(vist.maned);
+  const overskrift = manedstittel(vist);
 
   function vedTast(e: KeyboardEvent, dato: string) {
     const forskyvning = PILER[e.key];
@@ -141,7 +140,7 @@ export function Datovelger({ navn, idag, onVelg }: DatovelgerProps) {
           </tr>
         </thead>
         <tbody>
-          {ukerIManeden(fokusdato).map((uke, ukenr) => (
+          {dagrader(vist).map((uke, ukenr) => (
             <tr key={ukenr}>
               {uke.map((dato, i) => (
                 <td key={dato ?? `tom-${i}`}>

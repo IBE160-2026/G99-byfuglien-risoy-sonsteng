@@ -54,7 +54,7 @@ afterEach(async () => {
 });
 
 function spioner() {
-  return { onPlanEndret: vi.fn(), onLagret: vi.fn(), onLukk: vi.fn(), onByttAr: vi.fn(), startHenting: vi.fn() };
+  return { onPlanEndret: vi.fn(), onLagret: vi.fn(), onLukk: vi.fn(), onApneManed: vi.fn(), startHenting: vi.fn() };
 }
 
 interface ProveProps {
@@ -78,10 +78,10 @@ function Prove({ plan, spion }: ProveProps) {
       </button>
       <LagretMelding
         aktivitet={lagret}
-        valgtAr={ar}
-        onByttAr={(nytt) => {
-          setAr(nytt);
-          spion.onByttAr(nytt);
+        vist={{ ar }}
+        onApneManed={(ny) => {
+          setAr(ny.ar);
+          spion.onApneManed(ny);
         }}
         onLukk={() => setLagret(null)}
       />
@@ -323,14 +323,14 @@ describe('vellykket lagring', () => {
     await waitFor(() => expect(stripe()).toBe('Aktiviteten «Skytedag» er lagret (24.03.2026).'));
   });
 
-  it('annet år: meldingen sier at den ikke vises, og lenken bytter år', async () => {
+  it('annet år: meldingen sier at den ikke vises, og lenken går til startmåneden', async () => {
     const { spion } = apne();
     svarLagret();
     fyllOgLagre({ tittel: 'Vinterøvelse 2027', startdato: '12.01.2027', sluttdato: '15.01.2027' });
     await waitFor(() => expect(stripe()).toContain('(12.01.2027–15.01.2027). Den vises ikke i 2026.'));
-    fireEvent.click(screen.getByRole('button', { name: 'Gå til 2027' }));
-    expect(spion.onByttAr).toHaveBeenCalledWith(2027);
-    expect(screen.queryByRole('button', { name: 'Gå til 2027' })).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Gå til januar 2027 →' }));
+    expect(spion.onApneManed).toHaveBeenCalledWith({ ar: 2027, maned: 1 });
+    expect(screen.queryByRole('button', { name: /Gå til/ })).toBeNull();
   });
 
   it('en aktivitet som berører valgt år, gir ingen lenke', async () => {

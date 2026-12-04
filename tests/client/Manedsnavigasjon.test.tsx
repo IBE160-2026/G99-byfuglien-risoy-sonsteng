@@ -1,0 +1,150 @@
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+import { useState } from 'react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { Manedsnavigasjon } from '../../client/src/maned/Manedsnavigasjon';
+import type { Maned } from '../../shared/dato';
+
+afterEach(() => {
+  cleanup();
+});
+
+function Navigasjon({ start, onByttManed, onTilArsvisning }: { start: Maned; onByttManed?: (m: Maned) => void; onTilArsvisning?: () => void }) {
+  const [vist, setVist] = useState(start);
+  return (
+    <Manedsnavigasjon
+      ar={vist.ar}
+      maned={vist.maned}
+      onByttManed={(ny) => {
+        setVist(ny);
+        onByttManed?.(ny);
+      }}
+      onTilArsvisning={onTilArsvisning ?? (() => {})}
+    />
+  );
+}
+
+const nav = () => screen.getByRole('navigation', { name: 'Måned' });
+const tittel = () => screen.getByRole('heading', { level: 1 });
+const knapp = (name: string) => screen.getByRole('button', { name });
+/** The month navigation in reading order: the accessible name of each part that is not a separator. */
+const deler = () =>
+  [...nav().children]
+    .filter((el) => el.getAttribute('aria-hidden') !== 'true')
+    .map((el) => el.getAttribute('aria-label') ?? el.textContent);
+
+describe('månedsnavigasjonen', () => {
+  it('har formen «◀ Februar 2026 | Mars 2026 | April 2026 ▶» og «Til årsvisning (2026)»', () => {
+    render(<Navigasjon start={{ ar: 2026, maned: 3 }} />);
+    expect(nav().textContent).toBe('◀Februar 2026|Mars 2026|April 2026▶');
+    expect(deler()).toEqual([
+      'Forrige måned: Februar 2026',
+      'Februar 2026',
+      'Mars 2026',
+      'April 2026',
+      'Neste måned: April 2026',
+    ]);
+    expect(tittel().textContent).toBe('Mars 2026');
+    expect(tittel().getAttribute('aria-current')).toBe('page');
+    expect(nav().querySelectorAll('[aria-current]')).toHaveLength(1);
+    expect(nav().contains(tittel())).toBe(true);
+    const til = knapp('Til årsvisning (2026)');
+    expect(nav().contains(til)).toBe(false);
+    expect(nav().compareDocumentPosition(til) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(screen.getAllByRole('button').every((b) => b.getAttribute('type') === 'button')).toBe(true);
+  });
+
+  it('gir sidetittelen fokus uten å gjøre den til et tabulatorstopp', () => {
+    render(<Navigasjon start={{ ar: 2026, maned: 3 }} />);
+    expect(tittel().getAttribute('tabindex')).toBe('-1');
+    expect(document.activeElement).toBe(tittel());
+  });
+
+  it.each([
+    ['◀', 'Forrige måned: Februar 2026', 'Februar 2026'],
+    ['forrige måneds navn', 'Februar 2026', 'Februar 2026'],
+    ['neste måneds navn', 'April 2026', 'April 2026'],
+    ['▶', 'Neste måned: April 2026', 'April 2026'],
+  ])('%s bytter måned, og fokus står på sidetittelen', (_navn, valg, ventet) => {
+    render(<Navigasjon start={{ ar: 2026, maned: 3 }} />);
+    act(() => knapp(valg).focus());
+    fireEvent.click(knapp(valg));
+    expect(tittel().textContent).toBe(ventet);
+    expect(document.activeElement).toBe(tittel());
+  });
+
+  it('går over årsskiftet og tilbake, med fokus på sidetittelen etter hvert bytte', () => {
+    const onByttManed = vi.fn();
+    render(<Navigasjon start={{ ar: 2026, maned: 12 }} onByttManed={onByttManed} />);
+    fireEvent.click(knapp('Neste måned: Januar 2027'));
+    expect(onByttManed).toHaveBeenLastCalledWith({ ar: 2027, maned: 1 });
+    expect(nav().textContent).toBe('◀Desember 2026|Januar 2027|Februar 2027▶');
+    expect(knapp('Til årsvisning (2027)')).toBeTruthy();
+    expect(document.activeElement).toBe(tittel());
+    act(() => knapp('Forrige måned: Desember 2026').focus());
+    fireEvent.click(knapp('Forrige måned: Desember 2026'));
+    expect(onByttManed).toHaveBeenLastCalledWith({ ar: 2026, maned: 12 });
+    expect(tittel().textContent).toBe('Desember 2026');
+    expect(knapp('Til årsvisning (2026)')).toBeTruthy();
+    expect(document.activeElement).toBe(tittel());
+  });
+
+  it('flytter ikke fokus ved en ny rendring av samme måned', () => {
+    const props = { onByttManed: () => {}, onTilArsvisning: () => {} };
+    const { rerender } = render(<Manedsnavigasjon ar={2026} maned={3} {...props} />);
+    const til = knapp('Til årsvisning (2026)');
+    act(() => til.focus());
+    rerender(<Manedsnavigasjon ar={2026} maned={3} {...props} />);
+    expect(document.activeElement).toBe(til);
+  });
+
+  it('melder «Til årsvisning»', () => {
+    const onTilArsvisning = vi.fn();
+    render(<Navigasjon start={{ ar: 2026, maned: 3 }} onTilArsvisning={onTilArsvisning} />);
+    fireEvent.click(knapp('Til årsvisning (2026)'));
+    expect(onTilArsvisning).toHaveBeenCalledTimes(1);
+  });
+
+  it('skjuler pilene og skilletegnene for skjermleser', () => {
+    render(<Navigasjon start={{ ar: 2026, maned: 3 }} />);
+    const skjult = [...nav().querySelectorAll('[aria-hidden="true"]')].map((el) => el.textContent);
+    expect(skjult).toEqual(['◀', '|', '|', '▶']);
+    expect(within(nav()).getAllByRole('button')).toHaveLength(4);
+  });
+});
+
+describe('månedsnavigasjonen: stil', () => {
+  const css = readFileSync(path.resolve(import.meta.dirname, '../../client/src/maned/Manedsnavigasjon.css'), 'utf8').replace(
+    /\/\*[\s\S]*?\*\//g,
+    '',
+  );
+
+  it('gir de tre månedsplassene en fast minste bredde i brede vinduer, så det som følger ikke flytter seg', () => {
+    render(<Navigasjon start={{ ar: 2026, maned: 5 }} />);
+    for (const navn of ['April 2026', 'Juni 2026']) {
+      expect(knapp(navn).classList.contains('manedsnavigasjon__nabo')).toBe(true);
+    }
+    const bred = /@media \(min-width: (\d+)px\) \{((?:[^{}]*\{[^}]*\})*)\s*\}/.exec(css);
+    // Not at 1366 px, where the bar would not fit on one line, but on a 1920 px screen.
+    expect(Number(bred?.[1])).toBeGreaterThan(1366);
+    expect(Number(bred?.[1])).toBeLessThanOrEqual(1920);
+    for (const velger of [/\.manedsnavigasjon__nabo\s*\{([^}]*)\}/, /\.manedsnavigasjon__tittel\s*\{([^}]*)\}/]) {
+      expect(velger.exec(bred?.[2] ?? '')?.[1]).toMatch(/min-width: [\d.]+em/);
+    }
+    expect(css.replace(bred?.[0] ?? '', '')).not.toMatch(/min-width: [\d.]+em/);
+  });
+
+  it('har klikkmål på minst 44 px', () => {
+    const regel = /\.manedsnavigasjon__knapp\s*\{([^}]*)\}/.exec(css)?.[1] ?? '';
+    expect(regel).toContain('min-width: var(--space-target-min)');
+    expect(regel).toContain('min-height: var(--space-target-min)');
+  });
+
+  it('bruker bare farger og typografi fra global.css, aldri fokusfargen, og ingen animasjon', () => {
+    expect(css).not.toMatch(/#[0-9a-f]{3,8}\b|\brgba?\(|\bhsla?\(/i);
+    expect(css).not.toMatch(/font-size|font-family|font-weight/);
+    expect(css).not.toContain('--color-focus');
+    expect(css).not.toMatch(/animation|transition/);
+  });
+});
