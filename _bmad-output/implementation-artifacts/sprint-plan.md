@@ -9,7 +9,7 @@ inputs:
   - '_bmad-output/planning-artifacts/architecture/architecture-G99-byfuglien-risoy-sonsteng-2026-11-22/ARCHITECTURE-SPINE.md (status: final, AD-1–AD-18)'
   - '_bmad-output/planning-artifacts/sprint-change-proposal-2026-11-30.md (godkjent av Lars Tellef Risøy)'
   - 'docs/testplan/testplan.md (v1, eier Lars Tellef Risøy)'
-  - '_bmad-output/planning-artifacts/sprint-change-proposal-2026-12-02.md (administrative endringer forhåndsgodkjent av Lars Tellef Risøy)'
+  - '_bmad-output/planning-artifacts/sprint-change-proposal-2026-12-02.md (administrative endringer forhåndsgodkjent av Lars Tellef Risøy 2026-12-02; lest og godkjent 2026-12-04)'
 ---
 
 # Sprintplan – Sambandet v1

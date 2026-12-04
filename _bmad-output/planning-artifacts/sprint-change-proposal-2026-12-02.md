@@ -3,7 +3,7 @@ workflow: bmad-correct-course
 mode: batch
 created: '2026-12-02'
 status: approved
-approved_by: 'Forhåndsgodkjent av Lars Tellef Risøy 2026-12-02 i arbeidsoppdraget, avgrenset til nødvendige administrative planendringer som direkte følger av omprioriteringen. Dokumentet er ikke gjennomlest av Lars.'
+approved_by: 'Forhåndsgodkjent av Lars Tellef Risøy 2026-12-02 i arbeidsoppdraget, avgrenset til nødvendige administrative planendringer som direkte følger av omprioriteringen. Lest og godkjent av Lars Tellef Risøy 2026-12-04 (avsnitt 7).'
 trigger: 'Avtalt omprioritering av arbeidsfordelingen (Lars Tellef Risøy, 2026-12-02)'
 ---
 
@@ -83,3 +83,7 @@ Alle gjelder `_bmad-output/implementation-artifacts/sprint-plan.md`.
 ## 6. Tillegg 2026-12-03: reserveregelen for 3.7a
 
 Etter review av PR #12 besluttet Lars 3.12 å beholde reserveregelen fra 2026-11-30, uten å endre sitt nåværende eierskap av 3.7a. Det erstatter punktet i avsnitt 5 om at regelen må bekreftes eller oppheves, og beskrivelsen av kontrollpunktet 4.12 i avsnitt 4. `sprint-plan.md` er oppdatert tilsvarende.
+
+## 7. Tillegg 2026-12-04: gjennomlesing og godkjenning
+
+Lars Tellef Risøy har 2026-12-04 lest dette dokumentet og godkjent det: «Jeg godkjenner sprint-change-proposal-2026-12-02.md etter gjennomlesing. Registrer godkjenningen med faktisk dato.» Før denne datoen forelå bare forhåndsgodkjenningen fra 2026-12-02; ingen tidligere gjennomlesing er registrert her. Godkjenningen er Lars' egen, ikke et gruppevedtak. Senere endringer i arbeidsfordelingen (2026-12-04) føres i et eget endringsforslag.
