@@ -10,12 +10,23 @@ import { LagretMelding } from '../../client/src/aktivitet/LagretMelding';
 import { NyAktivitetModal } from '../../client/src/aktivitet/NyAktivitetModal';
 import type { Aktivitet, AktivitetInput } from '../../shared/api';
 import { KLIENT_FRIST_MS } from '../../shared/grenser';
-import { aktivitet, innsendt, jsonSvar, kallMed, stubFetch, tekstSvar, utenSvar, utsatt, type FetchMock } from './fakeApi';
+import {
+  aktivitet,
+  avbrytUbesvarteKall,
+  innsendt,
+  jsonSvar,
+  kallMed,
+  stubFetch,
+  tekstSvar,
+  utenSvar,
+  utsatt,
+  type FetchMock,
+} from './fakeApi';
 
 const TEKST = {
-  mislyktes: 'Lagringen mislyktes. Ingen endringer er lagret. Prøv igjen.',
+  mislyktes: 'Lagringsforsøket mislyktes. Prøv igjen.',
   lagrer: 'Lagrer … «Avbryt» og «Lagre» er utilgjengelige til appen har svart.',
-  usikker: 'Fikk ikke svar fra appen. Aktiviteten kan være lagret. Kontroller planen før du prøver igjen.',
+  usikker: 'Aktiviteten kan være lagret. Kontroller planen før du prøver igjen.',
   sperret: 'Lagre er utilgjengelig til planen er hentet på nytt.',
   henter: 'Henter planen …',
   ikkeFunnet:
@@ -35,9 +46,10 @@ beforeEach(() => {
   fetchMock = stubFetch();
 });
 
-afterEach(() => {
+afterEach(async () => {
   cleanup();
   vi.useRealTimers();
+  await avbrytUbesvarteKall();
   vi.unstubAllGlobals();
 });
 
@@ -835,13 +847,15 @@ describe('bekreftet feil etter et tidligere ukjent utfall', () => {
     expect(toppmelding()).toEqual([TEKST.mislyktesEtterUkjent]);
   });
 
-  it('en ny åpning av skjemaet gir den ordinære meldingen igjen', async () => {
+  it('en ny åpning av skjemaet gir en melding som bare gjelder det nye forsøket', async () => {
     const { utloser } = await etterUkjentUtfall();
     esc();
     fireEvent.click(utloser);
     fetchMock.mockResolvedValueOnce(skrivefeil());
     fyllOgLagre();
     await waitFor(() => expect(toppmelding()).toEqual([TEKST.mislyktes]));
+    // The earlier attempt may be saved: nothing may claim the opposite.
+    expect(dialog().textContent).not.toMatch(/ingen endringer|ikke lagret|uendret/i);
   });
 });
 

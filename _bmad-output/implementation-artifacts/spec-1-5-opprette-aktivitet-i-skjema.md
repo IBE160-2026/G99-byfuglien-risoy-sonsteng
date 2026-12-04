@@ -51,7 +51,7 @@ context:
 | Annet år | valgt 2026, 12.01–15.01.2027 | Meldingen sier at den ikke vises i 2026; lenke «Gå til 2027» | N/A |
 | Berører valgt år | valgt 2026, 30.12.2026–02.01.2027 | Ingen lenke | N/A |
 | Valideringsfeil fra server | `VALIDATION_FAILED` med `details.felt` | Verdier beholdt; årsak under hvert felt | Uten felttreff: melding øverst |
-| Bekreftet lagringsfeil | `STORE_WRITE_FAILED`, `STORE_CORRUPT`, `NOT_FOUND`, 413; uten tidligere ukjent utfall i skjemaet | Verdier beholdt; øverst: «Lagringen mislyktes. Ingen endringer er lagret. Prøv igjen.», ved `STORE_CORRUPT` også serverens melding; meldingen får fokus og leses opp | Nytt «Lagre» prøver igjen |
+| Bekreftet lagringsfeil | `STORE_WRITE_FAILED`, `STORE_CORRUPT`, `NOT_FOUND`, 413; uten tidligere ukjent utfall i skjemaet | Verdier beholdt; øverst: «Lagringsforsøket mislyktes. Prøv igjen.» [FORELØPIG], ved `STORE_CORRUPT` også serverens melding; meldingen får fokus og leses opp | Nytt «Lagre» prøver igjen |
 | Bekreftet feil etter ukjent utfall | et tidligere forsøk i samme skjema hadde ukjent utfall; et senere forsøk gir bekreftet feil, også `VALIDATION_FAILED` | Verdier beholdt; øverst, med fokus: «Det siste lagringsforsøket mislyktes. Et tidligere forsøk kan likevel være lagret. Kontroller planen før du prøver igjen.»; ved `STORE_CORRUPT` og ved `VALIDATION_FAILED` uten felttreff også serverens melding; feltårsaker vises under feltene | Aldri «Ingen endringer er lagret»; gjelder også senere forsøk i samme skjema |
 | Sperrede felt | skrivekallet pågår, planen hentes etter ukjent utfall, eller hentingen har feilet | Ingen felt og ingen datovelger kan endre verdier; verdiene vises uendret; feltene kan få fokus og peker på en synlig årsak | Redigerbare igjen ved bekreftet feil, *ikke funnet* og *uavklart* |
 | Ukjent utfall | nettverksbrudd, `INTERNAL_ERROR`, uventet status, uleselig svar | Verdier beholdt; usikkerhetsmelding øverst med fokus; «Lagre» utilgjengelig med synlig årsak; planen hentes én gang etter at kallet er avsluttet | Ingen automatisk gjentakelse; ingen melding om lagret eller mislyktes |
@@ -171,6 +171,8 @@ Til Epic 2: datovelgeren åpner alltid på inneværende måned. «Fra F2 åpner 
 
 ## Spec Change Log
 
+**2026-12-04 – lagringsmeldinger endret etter review av PR #14 (Lars; Elias A1, Sebastian punkt 3).** «Rett misvisende informasjon om lagringsutfall på tvers av modalinstanser. Ved bekreftet mislykket forsøk: «Lagringsforsøket mislyktes. Prøv igjen.» Ved ukjent utfall: «Aktiviteten kan være lagret. Kontroller planen før du prøver igjen.» Ved en ny bekreftet feil etter tidligere ukjent utfall skal advarselen om det tidligere forsøket beholdes.» Et nytt skjema påstår dermed ikke lenger noe om planen. Meldingen etter tidligere ukjent utfall i samme skjema, henting på nytt, sperrene og «Lagre likevel» er uendret; ingen automatisk gjentakelse. Radene «Bekreftet lagringsfeil» og «Ukjent utfall» i den fryste matrisen er oppdatert på denne beslutningen. Ordlyden i `epics.md` 1.5 («Ingen endringer er lagret») og `EXPERIENCE.md` rettes gjennom `bmad-correct-course`. Sebastian fastsetter endelig ordlyd. Kjent feiltilstand: et skjema åpnet på nytt etter ukjent utfall sa «Ingen endringer er lagret».
+
 **2026-12-03 – rettelsesoppgavene godkjent.** Lars: «Jeg godkjenner også rettelsesoppgavene fra review av Story 1.5 del A.»
 
 **2026-12-03 – beslutninger fra Lars etter gjennomgang.**
@@ -249,7 +251,7 @@ Etter rettelsene: de fire mutasjonene fra VG ble lagt inn midlertidig og ga feil
 
 [FORELØPIG] mikrotekst (Sebastian godkjenner):
 - «Lagrer … «Avbryt» og «Lagre» er utilgjengelige til appen har svart.»
-- «Fikk ikke svar fra appen. Aktiviteten kan være lagret. Kontroller planen før du prøver igjen.»
+- «Aktiviteten kan være lagret. Kontroller planen før du prøver igjen.»
 - «Lagre er utilgjengelig til planen er hentet på nytt.»
 - «Henter planen …»
 - «Aktiviteten finnes ikke i planen nå. Kontroller planen før du lagrer på nytt: et kall uten svar kan bli lagret senere.»
