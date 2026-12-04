@@ -2,9 +2,10 @@
 title: 'Story 2.1: Zoome fra årshjulet til månedsvisning med ISO-uker'
 type: 'feature'
 created: '2026-12-02'
-status: 'ready-for-dev'
+status: 'in-progress'
 route: 'dispatch'
 review_loop_iteration: 0
+baseline_commit: 'ae63e94ac9540e71afe4585419a8911e537a2f89'
 context:
   - '{project-root}/_bmad-output/implementation-artifacts/epic-2-context.md'
 ---
