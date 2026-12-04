@@ -2,9 +2,10 @@
 title: 'Story 1.4: Kategorifordeling og tegnforklaring i årshjulet'
 type: 'feature'
 created: '2026-12-03'
-status: 'ready-for-dev'
+status: 'in-progress'
 route: 'dispatch'
 review_loop_iteration: 0
+baseline_commit: '48a11d1affcecca9f515cceeee7ff0cc1a140bb5'
 context:
   - '{project-root}/_bmad-output/implementation-artifacts/epic-1-context.md'
 ---
