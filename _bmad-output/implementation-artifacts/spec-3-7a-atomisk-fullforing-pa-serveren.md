@@ -2,7 +2,7 @@
 title: 'Story 3.7a: Atomisk fullføring på serveren'
 type: 'feature'
 created: '2026-12-02'
-status: 'draft'
+status: 'ready-for-dev'
 route: 'dispatch'
 review_loop_iteration: 0
 context:
@@ -53,12 +53,6 @@ context:
 
 </frozen-after-approval>
 
-## Open Questions
-
-- API-kontrakten. **Lars' foreløpige valg 2026-12-02 er A på begge; avventer Elias og Sebastian.** Spesifikasjonen låses ikke før det er avklart.
-  - `details` ved `VALIDATION_FAILED`: **A** `{ aktiviteter: [{ indeks, felt }] }` (typet; klienten gjenbruker feltvisningen) / B objekt med indeks som nøkkel (tekstnøkler som må sorteres) / C flate nøkler som `aktiviteter.1.sluttdato` i dagens `{ felt }` (klienten må tolke strenger)
-  - Suksessvaret: **A** `200` med `{ aktiviteter }` (samme form som `GET`; passer tom liste) / B `201` med samme kropp (som enkeltoppretting) / C kroppen som ren liste (kan ikke utvides)
-
 ## Code Map
 
 - `server/core/aktiviteter.ts` -- reglene ligger i `opprettAktivitet`, med `ValideringsFeil`. Byggingen trekkes ut og gjenbrukes.
@@ -108,11 +102,13 @@ Er en test grønn før ny kode, vises den rød med en midlertidig mutasjon, som 
 
 ## Spec Change Log
 
+**2026-12-04 – godkjent ved CHECKPOINT 1 av Lars Tellef Risøy.** «Story 3.7a ved CHECKPOINT 1, med API-alternativ A/A og øvrige foreslåtte løsninger. Origin-testen må verifiseres før ferdigstilling. Meldinger om bekreftet mislykket lagring skal bare beskrive det aktuelle forsøket. Koordiner konkrete grensesnittkonflikter ved behov.» Endret ved godkjenningen: de åpne spørsmålene er lukket med A/A og fjernet, og de to meldingene hevder ikke lenger noe om planen utover dette forsøket. Ingen bekreftelse fra Elias eller Sebastian er registrert.
+
 ## Review Triage Log
 
 ## Design Notes
 
-**Foreløpig kontrakt (A):**
+**Godkjent kontrakt (A på begge, Lars 2026-12-04):** `details` er `{ aktiviteter: [{ indeks, felt }] }`; suksess er `200 { aktiviteter }`.
 
 ```json
 200 { "aktiviteter": [ { "id": "…", "tittel": "…" } ] }
@@ -126,9 +122,9 @@ Er en test grønn før ny kode, vises den rød med en midlertidig mutasjon, som 
 
 **`PlanStore`:** `endre()` oppfyller det tekniske notatet om en operasjon for mange aktiviteter; porten utvides ikke.
 
-**Meldinger [FORELØPIG, Sebastian godkjenner]:**
-- Felt må rettes: «Ingen aktiviteter ble lagret, og planen er uendret. Aktiviteter med felt som må rettes: {n} av {m}. Rett feltene og prøv igjen.»
-- Feil konvolutt: «Forespørselen hadde feil form. Ingen aktiviteter ble lagret, og planen er uendret. Prøv igjen.» (ber ikke om omlasting, som ville slettet gjennomgangen)
+**Meldinger [FORELØPIG, Sebastian godkjenner]** – beskriver bare det aktuelle forsøket (Lars 2026-12-04):
+- Felt må rettes: «Ingen aktiviteter ble lagret i dette forsøket. Aktiviteter med felt som må rettes: {n} av {m}. Rett feltene og prøv igjen.»
+- Feil konvolutt: «Forespørselen hadde feil form. Ingen aktiviteter ble lagret i dette forsøket. Prøv igjen.» (ber ikke om omlasting, som ville slettet gjennomgangen)
 
 **1 MB-grensen beholdes** (Lars 2026-12-02). Beregnet plass: om lag 1 370 aktiviteter med 500 tegn merknad, 50 i verste fall. Overskridelse gir 413 før noe lagres.
 

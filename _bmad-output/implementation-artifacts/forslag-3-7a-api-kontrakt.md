@@ -34,6 +34,10 @@ Til Elias (arkitektur) og Sebastian (3.7b). Fra Lars, utarbeidet av KI-agent 202
 - **Elias:** filhodet i `shared/api.ts` sier at planen er uendret også ved `INTERNAL_ERROR`. Det holder ikke for en feil etter at planen er skrevet (spinen, «Tapt svar»). 3.7a endrer ikke linjen.
 - Grensen på 1 MB per forespørsel beholdes (beregnet: om lag 1 370 aktiviteter med 500 tegn merknad, 50 i verste fall).
 
+## Beslutning
+
+2026-12-04: Lars Tellef Risøy har godkjent alternativ A for begge (CHECKPOINT 1 for Story 3.7a). Forhåndsbekreftelse fra Elias og Sebastian er ikke lenger en forutsetning; de informeres, og konkrete konflikter koordineres.
+
 ## Svar
 
 - Elias: `details` … / suksessvar …
