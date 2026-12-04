@@ -135,6 +135,15 @@ describe('månedsnavigasjonen: stil', () => {
     expect(css.replace(bred?.[0] ?? '', '')).not.toMatch(/min-width: [\d.]+em/);
   });
 
+  it('holder fokusringen rundt sidetittelen klar av skilletegnene', () => {
+    const tokens = readFileSync(path.resolve(import.meta.dirname, '../../client/src/styles/global.css'), 'utf8');
+    const px = (navn: string) => Number(new RegExp(`--${navn}: ([0-9]+)px`).exec(tokens)?.[1]);
+    const ring = /:focus-visible\s*\{[^}]*outline: (\d+)px[^}]*outline-offset: (\d+)px/.exec(tokens);
+    const gap = /\.manedsnavigasjon\s*\{[^}]*gap: var\(--(space-\d)\)/.exec(css)?.[1] ?? '';
+    const marg = /\.manedsnavigasjon__tittel\s*\{[^}]*margin: 0 var\(--(space-\d)\)/.exec(css)?.[1] ?? '';
+    expect(px(gap) + px(marg)).toBeGreaterThanOrEqual(Number(ring?.[1]) + Number(ring?.[2]));
+  });
+
   it('har klikkmål på minst 44 px', () => {
     const regel = /\.manedsnavigasjon__knapp\s*\{([^}]*)\}/.exec(css)?.[1] ?? '';
     expect(regel).toContain('min-width: var(--space-target-min)');

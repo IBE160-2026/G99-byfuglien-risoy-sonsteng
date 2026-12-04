@@ -94,6 +94,8 @@ Valg tatt under implementeringen der spesifikasjonen ikke sier noe (ikke gjennom
 
 **Etter review 2026-12-04:** `patch`-funnene er rettet (status-områdene monteres tomme, `aria-current` på månedstittelen, faste minstebredder i månedsnavigasjonen fra 1440 px, datovelgeren bygger på `ukerIManed`, tester og tekster). Endelig: `npm test` 799 grønne, `npm run typecheck` uten feil, `npm run build` grønn. Målt i hodeløs Edge på en statisk kopi av toppfeltet: én linje ved 1366, 1439, 1440 og 1920 px; under 1440 px flytter knappene etter månedsnavnet seg fortsatt med navnets bredde. De manuelle kontrollene under «Verification» er ikke gjort; i Narrator-kontrollen tas også med: dager utenfor måneden («23.2»), og en åpen lagret-melding mens man blar mellom måneder.
 
+**Etter integrasjonsprøve 2026-12-05 (agent, hodeløs Edge):** fokusringen rundt sidetittelen dekket skilletegnene; tittelen har fått 4 px sidemarg. Test først. `npm test` 800 grønne, `npm run typecheck` og `npm run build` grønne. Rettelsen er ikke målt på nytt i nettleser; den dekkes av manuell kontroll G3.
+
 ## Spec Change Log
 
 **2026-12-03 – Lars støtter spesifikasjonen, med vilkår.** «Jeg støtter spesifikasjonen for Story 2.1, inkludert heltallsberegning av ISO-uker. Arkitekturavviket avklares med Elias før denne løsningen implementeres.» Stabling på umergede avhengigheter er godkjent («forutsatt separate branches og korrekt merge-rekkefølge»). Status står som `draft` til avklaringen med Elias foreligger.

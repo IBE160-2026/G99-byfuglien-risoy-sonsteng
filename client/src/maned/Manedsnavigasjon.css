@@ -28,7 +28,8 @@
 /* The page title; its typography comes from .page-title in styles/global.css. */
 .manedsnavigasjon__tittel {
   text-align: center;
-  margin: 0;
+  /* With the gap, room for the focus ring, so it does not cover the separators. */
+  margin: 0 var(--space-1);
   padding: 0 var(--space-2);
   border-radius: var(--radius-md);
   white-space: nowrap;
