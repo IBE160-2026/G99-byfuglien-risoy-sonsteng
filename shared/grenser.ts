@@ -8,3 +8,9 @@ export const MAX_JSON_BYTES = 1024 * 1024;
 
 /** Maximum length of the notes field, in code points counted with tellTegn() (FR-6). */
 export const MAX_NOTE_CHARS = 5_000;
+
+/**
+ * Client deadline for every call to the API: fetching the plan and write calls,
+ * 30 s. For a write call an expired deadline is never a confirmed failure.
+ */
+export const KLIENT_FRIST_MS = 30_000;
