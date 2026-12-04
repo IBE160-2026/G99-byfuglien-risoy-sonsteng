@@ -2,9 +2,10 @@
 title: 'Story 3.7a: Atomisk fullføring på serveren'
 type: 'feature'
 created: '2026-12-02'
-status: 'ready-for-dev'
+status: 'in-progress'
 route: 'dispatch'
 review_loop_iteration: 0
+baseline_commit: '3bc11cd025260440091c7e175715b367a2ecf611'
 context:
   - '{project-root}/_bmad-output/implementation-artifacts/epic-3-context.md'
 ---
