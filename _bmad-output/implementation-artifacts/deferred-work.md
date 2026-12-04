@@ -90,3 +90,6 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-1-5-opprette-aktivitet-i-skjema.md`
   summary: Låste tekstfelt bruker `readonly`, ikke `aria-disabled` som spesifikasjonens ordlyd.
   evidence: Review PR #14 (Elias, U4). Valget er begrunnet i Design Notes. Ansvar: Lars; presiseres ved `bmad-correct-course`.
+- source_spec: `_bmad-output/implementation-artifacts/spec-2-1-zoome-til-manedsvisning-med-iso-uker.md`
+  summary: Enkelte lange tester passerer tidvis fristen på 5 s når maskinen er belastet (`App` «1999 og 2100», `Arvelger` «ingen grense», servertesten med 20 samtidige `POST`).
+  evidence: Observert 4.12 i flere fulle kjøringer, også på utgangspunktet uten 2.1; grønt ved ny kjøring og med lengre frist. Kan gjøre CI rød. Eier: Lars (klienttestene).

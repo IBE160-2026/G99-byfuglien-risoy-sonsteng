@@ -37,7 +37,16 @@ const FULLT = [
   'Desember',
 ];
 
-function Hjul({ ar = 2026, aktiviteter = [], start = 1 }: { ar?: number; aktiviteter?: Aktivitet[]; start?: number }) {
+interface HjulProps {
+  ar?: number;
+  aktiviteter?: Aktivitet[];
+  start?: number;
+  valgtManed?: number;
+  taFokus?: boolean;
+  onApneManed?: (maned: number) => void;
+}
+
+function Hjul({ ar = 2026, aktiviteter = [], start = 1, valgtManed, taFokus, onApneManed = () => {} }: HjulProps) {
   const [tabulatormaned, setTabulatormaned] = useState(start);
   return (
     <Arshjul
@@ -45,12 +54,15 @@ function Hjul({ ar = 2026, aktiviteter = [], start = 1 }: { ar?: number; aktivit
       perManed={aktiviteterPerManed(aktiviteter, ar)}
       tabulatormaned={tabulatormaned}
       onTabulatormaned={setTabulatormaned}
+      onApneManed={onApneManed}
+      valgtManed={valgtManed}
+      taFokus={taFokus}
     />
   );
 }
 
 const hjulet = () => screen.getByRole('application');
-const maneder = () => within(hjulet()).getAllByRole('img');
+const maneder = () => within(hjulet()).getAllByRole('button');
 const maned = (nummer: number) => maneder()[nummer - 1] as HTMLElement;
 const tabulatorstopp = () => [...hjulet().querySelectorAll('[tabindex="0"]')];
 
@@ -90,8 +102,8 @@ describe('årshjulet: innhold', () => {
         (fullt, i) => `${fullt} 2026, ${i === 2 ? '1 aktivitet: U 1' : i === 3 ? '2 aktiviteter: U 2' : '0 aktiviteter'}`,
       ),
     );
-    expect(screen.getByRole('img', { name: 'Mars 2026, 1 aktivitet: U 1' })).toBe(maned(3));
-    expect(screen.getByRole('img', { name: 'Juli 2026, 0 aktiviteter' })).toBe(maned(7));
+    expect(screen.getByRole('button', { name: 'Mars 2026, 1 aktivitet: U 1' })).toBe(maned(3));
+    expect(screen.getByRole('button', { name: 'Juli 2026, 0 aktiviteter' })).toBe(maned(7));
   });
 
   it('viser «0» og «Ingen aktiviteter» i en tom måned, og bare der', () => {
@@ -111,7 +123,7 @@ describe('årshjulet: innhold', () => {
 
   it('viser bare året i sentrum', () => {
     render(<Hjul aktiviteter={[aktivitet('2026-01-01', '2026-12-31')]} />);
-    const utenforManedene = [...hjulet().querySelectorAll('text')].filter((t) => t.closest('[role="img"]') === null);
+    const utenforManedene = [...hjulet().querySelectorAll('text')].filter((t) => t.closest('[role="button"]') === null);
     expect(utenforManedene.map((t) => t.textContent)).toEqual(['2026']);
   });
 });
@@ -392,9 +404,24 @@ describe('årshjulet: tastatur', () => {
     expect(maneder().map((m) => m.getAttribute('tabindex'))).toEqual(['0', ...Array.from({ length: 11 }, () => '-1')]);
   });
 
-  it('kan få tabulatorstoppets måned utenfra', () => {
-    render(<Hjul start={8} />);
+  it('kan få tabulatorstoppets måned utenfra, også etter første visning', () => {
+    const props = { ar: 2026, perManed: aktiviteterPerManed([], 2026), onTabulatormaned: () => {}, onApneManed: () => {} };
+    const { rerender } = render(<Arshjul {...props} tabulatormaned={8} />);
     expect(tabulatorstopp()).toEqual([maned(8)]);
+    rerender(<Arshjul {...props} tabulatormaned={2} />);
+    expect(tabulatorstopp()).toEqual([maned(2)]);
+  });
+
+  it('tar fokus på måneden med tabulatorstoppet ved visning når det bes om det', () => {
+    render(<Hjul start={5} taFokus />);
+    expect(document.activeElement).toBe(maned(5));
+  });
+
+  it('tar ikke fokus ved vanlig visning, og ikke igjen ved en senere rendring', () => {
+    const { rerender } = render(<Hjul start={5} />);
+    expect(document.activeElement).toBe(document.body);
+    rerender(<Hjul start={5} taFokus />);
+    expect(document.activeElement).toBe(document.body);
   });
 
   it.each([
@@ -441,31 +468,119 @@ describe('årshjulet: tastatur', () => {
     }
   });
 
-  it('hindrer rulling med mellomrom, men lar andre taster være i fred', () => {
-    render(<Hjul />);
+  it('lar andre taster være i fred', () => {
+    const onApneManed = vi.fn();
+    render(<Hjul onApneManed={onApneManed} />);
     fokuser(3);
-    expect(tast(' ')).toBe(false);
     expect(tast('Tab')).toBe(true);
-    expect(tast('Enter')).toBe(true);
     expect(tast('PageDown')).toBe(true);
+    expect(tast('a')).toBe(true);
     expect(document.activeElement).toBe(maned(3));
+    expect(onApneManed).not.toHaveBeenCalled();
+  });
+});
+
+describe('årshjulet: åpne en måned', () => {
+  it('har tolv månedsknapper', () => {
+    render(<Hjul />);
+    expect(within(hjulet()).getAllByRole('button')).toHaveLength(12);
+    expect(screen.queryAllByRole('link')).toHaveLength(0);
   });
 
-  it('har ingen knapper; klikk, Enter og mellomrom endrer ingenting', () => {
-    const onTabulatormaned = vi.fn();
-    render(
-      <Arshjul ar={2026} perManed={aktiviteterPerManed([], 2026)} tabulatormaned={1} onTabulatormaned={onTabulatormaned} />,
-    );
-    expect(screen.queryAllByRole('button')).toHaveLength(0);
-    expect(screen.queryAllByRole('link')).toHaveLength(0);
-    const for_ = hjulet().innerHTML;
+  it('åpner måneden som klikkes, også på teksten i sektoren', () => {
+    const onApneManed = vi.fn();
+    render(<Hjul onApneManed={onApneManed} />);
     fireEvent.click(maned(3));
-    fireEvent.keyDown(maned(3), { key: 'Enter' });
-    fireEvent.keyUp(maned(3), { key: 'Enter' });
-    fireEvent.keyDown(maned(3), { key: ' ' });
-    fireEvent.keyUp(maned(3), { key: ' ' });
-    expect(hjulet().innerHTML).toBe(for_);
-    expect(onTabulatormaned).not.toHaveBeenCalled();
+    expect(onApneManed).toHaveBeenLastCalledWith(3);
+    fireEvent.click(maned(11).querySelector('.arshjul__antall')!);
+    expect(onApneManed).toHaveBeenLastCalledWith(11);
+    expect(onApneManed).toHaveBeenCalledTimes(2);
+  });
+
+  it.each([
+    ['Enter', 'Enter'],
+    ['mellomrom', ' '],
+  ])('%s åpner måneden i fokus, uten standardhandlingen (rulling)', (_navn, key) => {
+    const onApneManed = vi.fn();
+    render(<Hjul onApneManed={onApneManed} />);
+    fokuser(3);
+    tast('ArrowRight');
+    expect(tast(key)).toBe(false);
+    expect(onApneManed).toHaveBeenCalledExactlyOnceWith(4);
+  });
+
+  it.each(['Enter', ' '])('en holdt «%s» åpner ingenting, og ruller ikke siden', (key) => {
+    const onApneManed = vi.fn();
+    render(<Hjul onApneManed={onApneManed} />);
+    fokuser(3);
+    expect(tast(key, { repeat: true })).toBe(false);
+    expect(onApneManed).not.toHaveBeenCalled();
+  });
+
+  it.each(['ctrlKey', 'altKey', 'metaKey'] as const)('Enter og mellomrom med %s åpner ingenting', (modifikator) => {
+    const onApneManed = vi.fn();
+    render(<Hjul onApneManed={onApneManed} />);
+    fokuser(3);
+    for (const key of ['Enter', ' ']) expect(tast(key, { [modifikator]: true })).toBe(true);
+    expect(onApneManed).not.toHaveBeenCalled();
+  });
+
+  it('Home, End og piltastene flytter bare fokus', () => {
+    const onApneManed = vi.fn();
+    render(<Hjul onApneManed={onApneManed} />);
+    fokuser(3);
+    for (const key of ['Home', 'End', 'ArrowRight', 'ArrowLeft', 'ArrowUp', 'ArrowDown']) tast(key);
+    expect(onApneManed).not.toHaveBeenCalled();
+  });
+});
+
+describe('årshjulet: valgt måned', () => {
+  const merket = () => [...hjulet().querySelectorAll('.arshjul__valgt')];
+  const valgttekst = () => screen.queryByText(/^Valgt: /);
+
+  it('har ingen markering uten valgt måned', () => {
+    render(<Hjul />);
+    expect(merket()).toEqual([]);
+    expect(valgttekst()).toBeNull();
+    expect(maneder().some((m) => m.getAttribute('aria-label')?.includes('Valgt'))).toBe(false);
+  });
+
+  it('markerer sektoren, skriver «Valgt: ‹måned år›» under hjulet og i månedens navn', () => {
+    render(<Hjul ar={2027} valgtManed={1} />);
+    expect(merket()).toHaveLength(1);
+    expect(maned(1).contains(merket()[0]!)).toBe(true);
+    // Drawn under the month's text, so the text stays readable.
+    expect(merket()[0]!.compareDocumentPosition(maned(1).querySelector('text')!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(maned(1).getAttribute('aria-label')).toBe('Valgt: Januar 2027, 0 aktiviteter');
+    expect(maned(2).getAttribute('aria-label')).toBe('Februar 2027, 0 aktiviteter');
+    const tekst = valgttekst()!;
+    expect(tekst.textContent).toBe('Valgt: Januar 2027');
+    expect(hjulet().querySelector('svg')!.compareDocumentPosition(tekst) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(tekst.closest('svg')).toBeNull();
+  });
+
+  it('beholder tabulatorstoppet uavhengig av markeringen', () => {
+    render(<Hjul valgtManed={3} start={3} />);
+    fokuser(4);
+    expect(tabulatorstopp()).toEqual([maned(4)]);
+    expect(maned(3).contains(merket()[0]!)).toBe(true);
+  });
+
+  // 93 px above the wheel, and the text under it takes 31 px.
+  it.each([
+    [1000, 844],
+    [1200, 900],
+    [700, 720],
+  ])('regner med teksten under hjulet: vindushøyde %i px gir diameteren %i px', (hoyde, ventet) => {
+    vi.stubGlobal('innerHeight', hoyde);
+    vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function (this: Element) {
+      return {
+        top: this.classList.contains('arshjul') ? 93 : 0,
+        height: this.classList.contains('arshjul__valgttekst') ? 31 : 0,
+      } as DOMRect;
+    });
+    render(<Hjul valgtManed={3} />);
+    expect(diameter()).toBe(ventet);
   });
 });
 
@@ -541,13 +656,21 @@ describe('årshjulet: fokusring', () => {
     expect(css.match(/var\(--color-focus\)/g)).toHaveLength(1);
   });
 
+  it('viser valgt måned med 2 px sterk kant og panelbakgrunn, og månedene som klikkbare', () => {
+    const valgt = regler(/^\.arshjul__valgt$/);
+    expect(valgt).toContain('fill: var(--color-panel)');
+    expect(valgt).toContain('stroke: var(--color-line-strong)');
+    expect(valgt).toContain('stroke-width: 2px');
+    expect(regler(/^\.arshjul__maned$/)).toContain('cursor: pointer');
+  });
+
   it('slår av den globale rammen for månedselementene', () => {
     const avslatt = regler(/\.arshjul__maned:focus-visible$/);
     expect(avslatt).toContain('outline: none');
     expect(avslatt).toContain('box-shadow: none');
   });
 
-  it.each(['arshjul__ar', 'arshjul__navn', 'arshjul__antall', 'arshjul__ingen', 'arshjul__ovrige'])(
+  it.each(['arshjul__ar', 'arshjul__navn', 'arshjul__antall', 'arshjul__ingen', 'arshjul__ovrige', 'arshjul__valgttekst'])(
     'har tabulære tall på .%s, også etter font-kortformen',
     (klasse) => {
       // These rules are single classes, so the last declaration wins; «font» resets the numerals.

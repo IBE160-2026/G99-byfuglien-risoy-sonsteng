@@ -35,7 +35,7 @@ const NOVEMBER_2026 = () => new Date(2026, 10, 28, 12, 0);
 
 const hjulet = () => screen.getByRole('application');
 const ingenHjul = () => expect(screen.queryByRole('application')).toBeNull();
-const maneder = () => within(hjulet()).getAllByRole('img');
+const maneder = () => within(hjulet()).getAllByRole('button');
 const antall = () => maneder().map((m) => Number(m.querySelectorAll('text')[1]?.textContent));
 const velger = () => screen.getByRole('navigation', { name: 'Kalenderår' });
 const valgtAr = () => velger().querySelector('[aria-current="page"]')?.textContent;
@@ -212,8 +212,8 @@ describe('F1: månedstall', () => {
 
   it('bøyer entall i det tilgjengelige navnet, og viser «0» og «Ingen aktiviteter» i tomme måneder', async () => {
     await start([aktivitet('2026-03-15')]);
-    expect(screen.getByRole('img', { name: 'Mars 2026, 1 aktivitet: U 1' })).toBeTruthy();
-    const juli = screen.getByRole('img', { name: 'Juli 2026, 0 aktiviteter' });
+    expect(screen.getByRole('button', { name: 'Mars 2026, 1 aktivitet: U 1' })).toBeTruthy();
+    const juli = screen.getByRole('button', { name: 'Juli 2026, 0 aktiviteter' });
     expect(juli.textContent).toContain('0');
     expect(juli.textContent).toContain('Ingen aktiviteter');
   });
@@ -239,7 +239,7 @@ describe('F1: månedstall', () => {
     expect(kolonne.contains(forklaring)).toBe(true);
     expect(kolonne.contains(hjulet())).toBe(false);
     expect(kolonne.parentElement?.contains(hjulet())).toBe(true);
-    const sentrum = [...hjulet().querySelectorAll('text')].filter((t) => t.closest('[role="img"]') === null);
+    const sentrum = [...hjulet().querySelectorAll('text')].filter((t) => t.closest('[role="button"]') === null);
     expect(sentrum.map((t) => t.textContent)).toEqual(['2026']);
   });
 });
@@ -269,7 +269,8 @@ describe('F1: tegnforklaring', () => {
     const rad = document.querySelector('.arsvisning') as HTMLElement;
     const hjulramme = rad.querySelector(':scope > .arsvisning__hjul') as HTMLElement;
     const tegnramme = rad.querySelector(':scope > .arsvisning__tegnforklaring') as HTMLElement;
-    expect(hjulet().parentElement).toBe(hjulramme);
+    // Inside the frame stands the wheel's own wrapper, which also holds the text «Valgt: …» (Story 2.1).
+    expect(hjulet().parentElement?.parentElement).toBe(hjulramme);
     expect(forklaringen().parentElement).toBe(tegnramme);
   });
 
@@ -347,20 +348,6 @@ describe('F1: kalenderår', () => {
     expect(maneder().map((m) => m.getAttribute('tabindex'))).toEqual(
       i(3).map((verdi) => (verdi === 1 ? '0' : '-1')),
     );
-  });
-
-  it('har ingen knapper i hjulet; klikk, Enter og mellomrom endrer ingenting', async () => {
-    await start();
-    expect(within(hjulet()).queryAllByRole('button')).toHaveLength(0);
-    const for_ = document.body.innerHTML;
-    const mars = maneder()[2] as HTMLElement;
-    fireEvent.click(mars);
-    fireEvent.keyDown(mars, { key: 'Enter' });
-    fireEvent.keyUp(mars, { key: 'Enter' });
-    fireEvent.keyDown(mars, { key: ' ' });
-    fireEvent.keyUp(mars, { key: ' ' });
-    expect(document.body.innerHTML).toBe(for_);
-    expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 });
 
@@ -460,11 +447,20 @@ describe('F1: planen kunne ikke hentes', () => {
   });
 });
 
+const sidetittel = () => screen.getByRole('heading', { level: 1 });
+const manedsnavigasjon = () => screen.queryByRole('navigation', { name: 'Måned' });
+const rutenett = () => screen.queryByRole('table');
+const ukerader = () => within(rutenett()!).getAllByRole('rowheader').map((th) => th.textContent);
+const maned = (nummer: number) => maneder()[nummer - 1] as HTMLElement;
+const tilArsvisning = (ar: number) => fireEvent.click(screen.getByRole('button', { name: `Til årsvisning (${ar})` }));
+const valgttekst = () => screen.queryByText(/^Valgt: /)?.textContent ?? null;
+const tabulatorstopp = () => [...hjulet().querySelectorAll('[tabindex="0"]')];
+
 const nyKnapp = () => within(screen.getByRole('banner')).getByRole('button', { name: 'Ny aktivitet' });
 const skjemaet = () => screen.queryByRole('dialog', { name: 'Ny aktivitet' });
 const stripe = () => document.querySelector('.meldingsstripe__innhold')?.textContent ?? null;
 const lukkStripen = () => screen.getByRole('button', { name: 'Lukk' });
-const knapp = (name: string) => screen.getByRole('button', { name });
+const knapp = (name: string | RegExp) => screen.getByRole('button', { name });
 
 interface Utfylling {
   tittel?: string;
@@ -509,6 +505,363 @@ async function startMedLagring(aktiviteter: Aktivitet[] = EKSEMPLER) {
     Promise.resolve(init?.method === 'POST' ? lagretSvar(init) : planSvar(aktiviteter)),
   );
 }
+
+describe('F2: åpne måneden fra årshjulet', () => {
+  it.each([
+    ['klikk', (m: HTMLElement) => fireEvent.click(m)],
+    ['Enter', (m: HTMLElement) => fireEvent.keyDown(m, { key: 'Enter' })],
+    ['mellomrom', (m: HTMLElement) => fireEvent.keyDown(m, { key: ' ' })],
+  ])('%s på mars viser mars 2026 direkte, med fokus på sidetittelen', async (_navn, apne) => {
+    await start();
+    act(() => maned(3).focus());
+    act(() => {
+      apne(maned(3));
+    });
+    ingenHjul();
+    expect(sidetittel().textContent).toBe('Mars 2026');
+    expect(document.activeElement).toBe(sidetittel());
+    expect(ukerader()).toEqual(['Uke 9', 'Uke 10', 'Uke 11', 'Uke 12', 'Uke 13', 'Uke 14']);
+    expect(screen.getByRole('main').contains(rutenett())).toBe(true);
+    expect(screen.queryByText(FORKLARING)).toBeNull();
+  });
+
+  it('har månedsnavigasjonen i stedet for årvelgeren, foran «Ny aktivitet» og hovedinnholdet', async () => {
+    await start();
+    expect(manedsnavigasjon()).toBeNull();
+    fireEvent.click(maned(3));
+    expect(screen.queryByRole('navigation', { name: 'Kalenderår' })).toBeNull();
+    const header = screen.getByRole('banner');
+    const rekkefolge = [...header.querySelectorAll('button')].map((b) => b.getAttribute('aria-label') ?? b.textContent);
+    expect(rekkefolge).toEqual([
+      'Forrige måned: Februar 2026',
+      'Februar 2026',
+      'April 2026',
+      'Neste måned: April 2026',
+      'Til årsvisning (2026)',
+      'Ny aktivitet',
+    ]);
+    expect(header.contains(sidetittel())).toBe(true);
+    expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
+    // «Ny aktivitet» is still the only primary button.
+    expect([...document.querySelectorAll('.button--primary')]).toEqual([nyKnapp()]);
+  });
+
+  it('sier når måneden er tom, og ikke når noe berører den', async () => {
+    await start([aktivitet('2026-04-01')]);
+    fireEvent.click(maned(3));
+    expect(status().textContent).toBe('Ingen aktiviteter er lagt inn i mars 2026.');
+    expect(ukerader()).toHaveLength(6);
+    fireEvent.click(knapp('April 2026'));
+    expect(status().textContent).toBe('');
+  });
+
+  it('bytter måned over årsskiftet og tilbake, med fokus på sidetittelen', async () => {
+    await start();
+    fireEvent.click(maned(12));
+    fireEvent.click(knapp('Neste måned: Januar 2027'));
+    expect(sidetittel().textContent).toBe('Januar 2027');
+    expect(document.activeElement).toBe(sidetittel());
+    expect(ukerader()).toEqual(['Uke 53', 'Uke 1', 'Uke 2', 'Uke 3', 'Uke 4']);
+    expect(knapp('Til årsvisning (2027)')).toBeTruthy();
+    fireEvent.click(knapp('Forrige måned: Desember 2026'));
+    expect(sidetittel().textContent).toBe('Desember 2026');
+    expect(document.activeElement).toBe(sidetittel());
+  });
+});
+
+describe('F2: til årsvisningen', () => {
+  /** From March 2026 to January 2027 and back to the year view. */
+  async function turRetur() {
+    await start();
+    fireEvent.click(maned(3));
+    for (let i = 0; i < 10; i++) fireEvent.click(knapp(/^Neste måned/));
+    expect(sidetittel().textContent).toBe('Januar 2027');
+    tilArsvisning(2027);
+  }
+
+  it('viser kalenderåret til måneden, med sist besøkte måned markert og i fokus', async () => {
+    await turRetur();
+    expect(rutenett()).toBeNull();
+    expect(manedsnavigasjon()).toBeNull();
+    expect(sidetittel().textContent).toBe('Årshjulet');
+    expect(valgtAr()).toBe('2027');
+    expect(screen.getByRole('application', { name: 'Årshjul 2027' })).toBeTruthy();
+    expect(valgttekst()).toBe('Valgt: Januar 2027');
+    expect(maned(1).getAttribute('aria-label')).toBe('Valgt: Januar 2027, 2 aktiviteter: U 2');
+    expect(maned(1).querySelector('.arshjul__valgt')).not.toBeNull();
+    expect(tabulatorstopp()).toEqual([maned(1)]);
+    expect(document.activeElement).toBe(maned(1));
+  });
+
+  it('flytter tabulatorstoppet til sist besøkte måned, ikke den som ble åpnet', async () => {
+    await start();
+    fireEvent.click(maned(3));
+    fireEvent.click(knapp('April 2026'));
+    tilArsvisning(2026);
+    expect(tabulatorstopp()).toEqual([maned(4)]);
+    expect(document.activeElement).toBe(maned(4));
+    expect(valgttekst()).toBe('Valgt: April 2026');
+  });
+
+  it('en holdt Enter fra «Til årsvisning» åpner ikke måneden igjen', async () => {
+    await start();
+    fireEvent.click(maned(3));
+    tilArsvisning(2026);
+    fireEvent.keyDown(document.activeElement!, { key: 'Enter', repeat: true });
+    expect(manedsnavigasjon()).toBeNull();
+    expect(document.activeElement).toBe(maned(3));
+  });
+
+  it('har ingen markering i et annet år, og den kommer tilbake i året til måneden', async () => {
+    await turRetur();
+    ga(2026);
+    expect(valgttekst()).toBeNull();
+    expect(hjulet().querySelector('.arshjul__valgt')).toBeNull();
+    expect(maneder().some((m) => m.getAttribute('aria-label')?.startsWith('Valgt'))).toBe(false);
+    ga(2027);
+    expect(valgttekst()).toBe('Valgt: Januar 2027');
+  });
+
+  it('har ingen markering før en måned er besøkt', async () => {
+    await start();
+    expect(valgttekst()).toBeNull();
+    expect(document.activeElement).toBe(document.body);
+  });
+
+  it('henter ikke planen på nytt når måneder åpnes, byttes og lukkes', async () => {
+    await turRetur();
+    fireEvent.click(maned(1));
+    tilArsvisning(2027);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+});
+
+/**
+ * True if the status region that `handling` brings into the page gets its text
+ * after it is there. Text it already has when it appears leaves no change inside it.
+ */
+function fyllesEtterVisning(handling: () => void): boolean {
+  const endringer: MutationRecord[] = [];
+  const observator = new MutationObserver((nye) => endringer.push(...nye));
+  observator.observe(document.body, { childList: true, subtree: true });
+  handling();
+  endringer.push(...observator.takeRecords());
+  observator.disconnect();
+  return endringer.some((endring) => endring.target === status() && endring.addedNodes.length > 0);
+}
+
+describe('F1: status-området etter retur fra F2', () => {
+  it('kommer tomt inn i siden og får teksten etterpå', async () => {
+    await start([]);
+    fireEvent.click(maned(3));
+    expect(fyllesEtterVisning(() => tilArsvisning(2026))).toBe(true);
+    expect(status().textContent).toBe('Ingen aktiviteter er lagt inn i 2026');
+  });
+});
+
+describe('F2: «Ny aktivitet»', () => {
+  async function apneMars(aktiviteter: Aktivitet[] = EKSEMPLER, klokke: () => Date = NOVEMBER_2026) {
+    await start(aktiviteter, klokke);
+    fetchMock.mockImplementation((_url, init) =>
+      Promise.resolve(init?.method === 'POST' ? lagretSvar(init) : planSvar(aktiviteter)),
+    );
+    fireEvent.click(maned(3));
+  }
+
+  it('åpner skjemaet med «Tittel» i fokus og ingen dato utfylt; begge datovelgerne åpner på mars 2026', async () => {
+    await apneMars();
+    fireEvent.click(nyKnapp());
+    const felt = (etikett: RegExp) => within(skjemaet()!).getByLabelText<HTMLInputElement>(etikett);
+    expect(document.activeElement).toBe(felt(/^Tittel/));
+    expect(felt(/^Startdato/).value).toBe('');
+    expect(felt(/^Sluttdato/).value).toBe('');
+    for (const navn of ['startdato', 'sluttdato']) {
+      // Also when the field holds text.
+      fireEvent.change(felt(new RegExp(`^${navn}`, 'i')), { target: { value: '24.12.2026' } });
+      fireEvent.click(knapp(`Åpne datovelger for ${navn}`));
+      const velgeren = screen.getByRole('group', { name: `Datovelger for ${navn}` });
+      expect(within(velgeren).getByText('Mars 2026')).toBeTruthy();
+      expect(velgeren.querySelector('[aria-selected="true"], [aria-pressed="true"]')).toBeNull();
+      expect(document.activeElement?.getAttribute('aria-label')).toBe('1. mars 2026');
+      fireEvent.click(knapp(`Åpne datovelger for ${navn}`));
+    }
+  });
+
+  it('etter retur til årsvisningen åpner datovelgerne på måneden i dag igjen', async () => {
+    await apneMars();
+    tilArsvisning(2026);
+    fireEvent.click(nyKnapp());
+    for (const navn of ['startdato', 'sluttdato']) {
+      fireEvent.click(knapp(`Åpne datovelger for ${navn}`));
+      const velgeren = screen.getByRole('group', { name: `Datovelger for ${navn}` });
+      expect(within(velgeren).getByText('November 2026')).toBeTruthy();
+      expect(document.activeElement?.getAttribute('aria-label')).toBe('28. november 2026');
+      fireEvent.click(knapp(`Åpne datovelger for ${navn}`));
+    }
+  });
+
+  it('gir dagen i dag fokus i datovelgeren når den er i vist måned', async () => {
+    await apneMars(EKSEMPLER, () => new Date(2026, 2, 18, 12, 0));
+    fireEvent.click(nyKnapp());
+    fireEvent.click(knapp('Åpne datovelger for startdato'));
+    expect(document.activeElement?.getAttribute('aria-label')).toBe('18. mars 2026');
+  });
+
+  it.each([
+    ['«Avbryt»', () => fireEvent.click(knapp('Avbryt'))],
+    ['Esc', () => fireEvent.keyDown(document.activeElement!, { key: 'Escape' })],
+  ])('%s: brukeren er fortsatt i mars 2026 med fokus på «Ny aktivitet»', async (_navn, lukk) => {
+    await apneMars();
+    fireEvent.click(nyKnapp());
+    lukk();
+    expect(sidetittel().textContent).toBe('Mars 2026');
+    expect(document.activeElement).toBe(nyKnapp());
+    expect(stripe()).toBeNull();
+  });
+
+  it.each([
+    ['24.03.2026', '25.03.2026'],
+    ['31.03.2026', '02.04.2026'],
+  ])('lagret %s–%s: brukeren blir i mars, med melding uten lenke', async (startdato, sluttdato) => {
+    await apneMars();
+    await lagreNy({ startdato, sluttdato });
+    expect(sidetittel().textContent).toBe('Mars 2026');
+    expect(document.activeElement).toBe(nyKnapp());
+    expect(stripe()).toBe(`Aktiviteten «Skyteøvelse» er lagret (${startdato}–${sluttdato}).`);
+  });
+
+  it.each([
+    ['01.04.2026', '01.04.2026', '01.04.2026', 'Gå til april 2026 →', 'April 2026'],
+    ['05.01.2027', '06.01.2027', '05.01.2027–06.01.2027', 'Gå til januar 2027 →', 'Januar 2027'],
+  ])('lagret %s–%s: «Den vises ikke i mars 2026.» og lenken til startmåneden', async (startdato, sluttdato, periode, lenke, tittel) => {
+    await apneMars();
+    await lagreNy({ startdato, sluttdato });
+    expect(sidetittel().textContent).toBe('Mars 2026');
+    expect(stripe()).toBe(`Aktiviteten «Skyteøvelse» er lagret (${periode}). Den vises ikke i mars 2026. ${lenke}`);
+    knapp(lenke).focus();
+    fireEvent.click(knapp(lenke));
+    expect(sidetittel().textContent).toBe(tittel);
+    expect(document.activeElement).toBe(sidetittel());
+    expect(stripe()).toBe(`Aktiviteten «Skyteøvelse» er lagret (${periode}).`);
+    // The new activity is there without a new fetch.
+    expect(status().textContent).toBe('');
+    expect(kall('GET')).toHaveLength(1);
+  });
+
+  it('F1 i 2025: lagring over et senere årsskifte gir lenken til desember 2026', async () => {
+    await startMedLagring();
+    ga(2025);
+    await lagreNy({ startdato: '30.12.2026', sluttdato: '02.01.2027' });
+    expect(stripe()).toContain('Den vises ikke i 2025.');
+    fireEvent.click(knapp('Gå til desember 2026 →'));
+    expect(sidetittel().textContent).toBe('Desember 2026');
+    expect(document.activeElement).toBe(sidetittel());
+    tilArsvisning(2026);
+    expect(valgtAr()).toBe('2026');
+    expect(document.activeElement).toBe(maned(12));
+  });
+
+  it('en åpen melding blir stående når visningen byttes; tillegget og lenken følger vist periode', async () => {
+    await startMedLagring();
+    await lagreNy({ startdato: '01.04.2026', sluttdato: '01.04.2026' });
+    const lagretTekst = 'Aktiviteten «Skyteøvelse» er lagret (01.04.2026).';
+    expect(stripe()).toBe(lagretTekst);
+    fireEvent.click(maned(3));
+    expect(stripe()).toBe(`${lagretTekst} Den vises ikke i mars 2026. Gå til april 2026 →`);
+    fireEvent.click(knapp('April 2026'));
+    expect(stripe()).toBe(lagretTekst);
+    tilArsvisning(2026);
+    expect(stripe()).toBe(lagretTekst);
+    ga(2027);
+    expect(stripe()).toBe(`${lagretTekst} Den vises ikke i 2027. Gå til april 2026 →`);
+    expect(kall('GET')).toHaveLength(1);
+  });
+
+  it('«Lukk» i meldingen virker i månedsvisningen og gir fokus til «Ny aktivitet»', async () => {
+    await apneMars();
+    await lagreNy();
+    fireEvent.click(lukkStripen());
+    expect(stripe()).toBeNull();
+    expect(document.activeElement).toBe(nyKnapp());
+    expect(sidetittel().textContent).toBe('Mars 2026');
+  });
+});
+
+describe('F2 uten hentet plan (åpnet fra meldingen)', () => {
+  /** Saves while the first fetch is unanswered, so is the one after it, and opens the month from the message. */
+  async function apneUtenPlan() {
+    const oppstart = utsatt<Response>();
+    const etterpa = utsatt<Response>();
+    const hentinger = [oppstart.lofte, etterpa.lofte];
+    fetchMock.mockImplementation((_url, init) =>
+      init?.method === 'POST' ? Promise.resolve(lagretSvar(init)) : hentinger.shift()!,
+    );
+    render(<App klokke={NOVEMBER_2026} />);
+    await lagreNy({ startdato: '12.01.2027', sluttdato: '12.01.2027' });
+    fireEvent.click(knapp('Gå til januar 2027 →'));
+    return { etterpa };
+  }
+
+  it('viser «Henter planen …» uten rutenett og tom-melding, og rutenettet når planen kommer', async () => {
+    const { etterpa } = await apneUtenPlan();
+    expect(sidetittel().textContent).toBe('Januar 2027');
+    expect(rutenett()).toBeNull();
+    expect(status().textContent).toBe('Henter planen …');
+    await act(async () => etterpa.los(planSvar([aktivitet('2027-01-12')])));
+    expect(ukerader()).toHaveLength(5);
+    expect(status().textContent).toBe('');
+    expect(document.activeElement).toBe(sidetittel());
+  });
+
+  /** Saves after the first fetch has failed, as every later one does. */
+  async function lagreEtterFeil() {
+    fetchMock.mockImplementation((_url, init) =>
+      init?.method === 'POST' ? Promise.resolve(lagretSvar(init)) : Promise.reject(new TypeError('Failed to fetch')),
+    );
+    render(<App klokke={NOVEMBER_2026} />);
+    await screen.findByRole('alert');
+    await lagreNy({ startdato: '12.01.2027', sluttdato: '12.01.2027' });
+  }
+
+  it('viser feilmeldingen når planen ikke kunne hentes', async () => {
+    await lagreEtterFeil();
+    fireEvent.click(knapp('Gå til januar 2027 →'));
+    expect(rutenett()).toBeNull();
+    expect(screen.getByRole('alert').textContent).toBe(KUNNE_IKKE_HENTES);
+  });
+
+  it('har status-området tomt når visningen kommer inn, og setter «Henter planen …» inn etterpå', async () => {
+    fetchMock.mockImplementation((_url, init) =>
+      init?.method === 'POST' ? Promise.resolve(lagretSvar(init)) : new Promise<Response>(() => {}),
+    );
+    render(<App klokke={NOVEMBER_2026} />);
+    await lagreNy({ startdato: '12.01.2027', sluttdato: '12.01.2027' });
+    expect(fyllesEtterVisning(() => fireEvent.click(knapp('Gå til januar 2027 →')))).toBe(true);
+    expect(status().textContent).toBe('Henter planen …');
+  });
+
+  it('gir fokus til «Ny aktivitet» ved retur uten hjul også når hentingen har feilet', async () => {
+    await lagreEtterFeil();
+    fireEvent.click(knapp('Gå til januar 2027 →'));
+    tilArsvisning(2027);
+    ingenHjul();
+    expect(screen.getByRole('alert').textContent).toBe(KUNNE_IKKE_HENTES);
+    expect(document.activeElement).toBe(nyKnapp());
+  });
+
+  it('gir fokus til «Ny aktivitet» ved retur uten hjul, og et hjul som kommer senere tar ikke fokus', async () => {
+    const { etterpa } = await apneUtenPlan();
+    tilArsvisning(2027);
+    ingenHjul();
+    expect(document.activeElement).toBe(nyKnapp());
+    const lukk = lukkStripen();
+    act(() => lukk.focus());
+    await act(async () => etterpa.los(planSvar([])));
+    expect(hjulet()).toBeTruthy();
+    expect(document.activeElement).toBe(lukk);
+    expect(valgttekst()).toBe('Valgt: Januar 2027');
+  });
+});
 
 describe('F1: «Ny aktivitet»', () => {
   it('er primærknappen etter årvelgeren i toppfeltet, og den eneste i flaten', async () => {
@@ -598,24 +951,25 @@ describe('F1: etter lagring', () => {
     expect(kall('POST')).toHaveLength(1);
   });
 
-  it('annet år: «Gå til 2027» bytter hjulet, januar viser aktiviteten, og fokus går til «Ny aktivitet»', async () => {
+  it('annet år: «Gå til januar 2027 →» åpner månedsvisningen med fokus på sidetittelen', async () => {
     await startMedLagring();
     const forTall = antall();
     await lagreNy({ tittel: 'Vinterøvelse 2027', startdato: '12.01.2027', sluttdato: '15.01.2027' });
     expect(antall()).toEqual(forTall);
     expect(stripe()).toContain('(12.01.2027–15.01.2027). Den vises ikke i 2026.');
 
-    const lenke = knapp('Gå til 2027');
+    const lenke = knapp('Gå til januar 2027 →');
     lenke.focus();
     fireEvent.click(lenke);
-    expect(valgtAr()).toBe('2027');
-    expect(screen.getByRole('application', { name: 'Årshjul 2027' })).toBeTruthy();
-    expect(antall()[0]).toBe(3);
-    expect(document.activeElement).toBe(nyKnapp());
-    expect(screen.queryByRole('button', { name: 'Gå til 2027' })).toBeNull();
+    ingenHjul();
+    expect(sidetittel().textContent).toBe('Januar 2027');
+    expect(document.activeElement).toBe(sidetittel());
+    expect(screen.queryByRole('button', { name: /^Gå til januar/ })).toBeNull();
     // The message stays until «Lukk» or a new save.
     expect(stripe()).toBe('Aktiviteten «Vinterøvelse 2027» er lagret (12.01.2027–15.01.2027).');
     expect(fetchMock).toHaveBeenCalledTimes(2);
+    tilArsvisning(2027);
+    expect(antall()[0]).toBe(3);
   });
 
   it('«Lukk» fjerner meldingen og gir fokus til «Ny aktivitet»', async () => {
@@ -654,9 +1008,10 @@ describe('F1: etter lagring', () => {
     expect(diameter()).toBe(875);
     await lagreNy({ tittel: 'Vinterøvelse 2027', startdato: '12.01.2027', sluttdato: '15.01.2027' });
     expect(diameter()).toBe(797);
-    // Without the link the strip gets lower.
+    // Without the link the strip gets lower. The link opens the month; the wheel comes back after it.
     stripehoyde = 60;
-    fireEvent.click(knapp('Gå til 2027'));
+    fireEvent.click(knapp('Gå til januar 2027 →'));
+    tilArsvisning(2027);
     expect(diameter()).toBe(815);
     // A narrower window wraps the text.
     stripehoyde = 120;

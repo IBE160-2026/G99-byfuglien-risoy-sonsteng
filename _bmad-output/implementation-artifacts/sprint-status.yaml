@@ -44,8 +44,8 @@ development_status:
   1-6-feltvalidering-feiloppsummering-og-merknadsgrense-i-skjemaet: review
   epic-1-retrospective: optional
 
-  epic-2: backlog
-  2-1-zoome-fra-årshjulet-til-månedsvisning-med-iso-uker: backlog
+  epic-2: in-progress
+  2-1-zoome-fra-årshjulet-til-månedsvisning-med-iso-uker: review
   2-2-aktiviteter-i-månedsrutenettet-også-over-måneds-og-årsskifte: backlog
   2-3-dagsoversikt-for-dager-med-mange-aktiviteter: backlog
   2-4-åpne-aktivitetsdetaljer: backlog

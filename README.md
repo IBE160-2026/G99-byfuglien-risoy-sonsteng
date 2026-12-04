@@ -6,7 +6,7 @@ Sambandet er et lokalt, KI-assistert årshjul: troppssjefen ser og vedlikeholder
 
 Repoet inneholder gruppens applikasjon og dokumentasjon av utvikling, testing og kvalitetssikring med KI.
 
-> **Status:** prosjektskjelett (Story 1.1), varig lagring av aktiviteter via API-et (Story 1.2), årshjulet (Story 1.3), kategorifordeling og tegnforklaring (Story 1.4) og skjemaet «Ny aktivitet» med feltvalidering (Story 1.5 og 1.6): appen viser antall aktiviteter per måned for et valgt kalenderår, med inntil to kategorimerker for de største kategoriene i hver måned, «+N øvrige aktiviteter» for resten og en tegnforklaring for kategorikodene, man kan bla mellom år, og nye aktiviteter kan opprettes i et skjema som viser feil ved forlatt felt og i en feiloppsummering, teller tegnene i merknadene og spør før «Avbryt» eller Esc forkaster endringer. Redigering, sletting og dokumentanalyse kommer i senere stories.
+> **Status:** prosjektskjelett (Story 1.1), varig lagring av aktiviteter via API-et (Story 1.2), årshjulet (Story 1.3), kategorifordeling og tegnforklaring (Story 1.4), skjemaet «Ny aktivitet» med feltvalidering (Story 1.5 og 1.6) og månedsvisningen (Story 2.1). Appen viser antall aktiviteter per måned for et valgt kalenderår, med inntil to kategorimerker for de største kategoriene i hver måned, «+N øvrige aktiviteter» for resten og en tegnforklaring for kategorikodene, og man kan bla mellom år. Man kan åpne en måned med norske ukenumre (ISO 8601) og bla mellom månedene. Nye aktiviteter kan opprettes i et skjema som viser feil ved forlatt felt og i en feiloppsummering, teller tegnene i merknadene og spør før «Avbryt» eller Esc forkaster endringer. Visning av aktiviteter i rutenettet, redigering, sletting og dokumentanalyse kommer i senere stories.
 
 ## Krav
 

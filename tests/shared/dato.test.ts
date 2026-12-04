@@ -5,14 +5,19 @@ import {
   bererManed,
   dagerIManed,
   erGyldigDato,
+  flyttManed,
   formaterDato,
   formaterPeriode,
+  forsteDagIManed,
   idag,
+  isoUke,
   leggTilDager,
   leggTilManeder,
+  manedFor,
   sammenlignDato,
   tolkVisningsdato,
   ukedag,
+  ukerIManed,
 } from '../../shared/dato';
 
 /** Runs with process.env.TZ set; Node applies the change to Date at once. */
@@ -223,6 +228,133 @@ describe('dagforskyvning', () => {
     ['2027-01-15', -1, '2026-12-15'],
   ])('leggTilManeder(%s, %i) = %s (dagen begrenses til månedens lengde)', (dato, antall, ventet) => {
     expect(leggTilManeder(dato, antall)).toBe(ventet);
+  });
+});
+
+/** Week numbers, the ISO year of each week and the first and last day of a month's rows. */
+function rader(ar: number, maned: number) {
+  const uker = ukerIManed(ar, maned);
+  return {
+    uker: uker.map((u) => u.uke),
+    ar: uker.map((u) => u.ar),
+    forste: uker[0]?.dager[0],
+    siste: uker.at(-1)?.dager[6],
+  };
+}
+
+const UKER = [
+  // Week 1 at New Year.
+  ['2025-12-28', 52, 2025],
+  ['2025-12-29', 1, 2026],
+  ['2024-12-30', 1, 2025],
+  // Week 53.
+  ['2026-12-31', 53, 2026],
+  ['2027-01-02', 53, 2026],
+  ['2027-01-03', 53, 2026],
+  ['2027-01-04', 1, 2027],
+  // The previous ISO year in January.
+  ['2021-01-03', 53, 2020],
+  ['2021-01-04', 1, 2021],
+  ['2023-01-01', 52, 2022],
+  // Ordinary and leap year.
+  ['2026-01-29', 5, 2026],
+  ['2032-02-29', 9, 2032],
+  // The limits of the tested range.
+  ['0001-01-01', 1, 1],
+  ['9999-12-31', 52, 9999],
+] as const;
+
+const RADER = [
+  [2025, 12, [49, 50, 51, 52, 1], [2025, 2025, 2025, 2025, 2026], '2025-12-01', '2026-01-04'],
+  [2026, 1, [1, 2, 3, 4, 5], [2026, 2026, 2026, 2026, 2026], '2025-12-29', '2026-02-01'],
+  [2026, 3, [9, 10, 11, 12, 13, 14], [2026, 2026, 2026, 2026, 2026, 2026], '2026-02-23', '2026-04-05'],
+  [2026, 12, [49, 50, 51, 52, 53], [2026, 2026, 2026, 2026, 2026], '2026-11-30', '2027-01-03'],
+  [2027, 1, [53, 1, 2, 3, 4], [2026, 2027, 2027, 2027, 2027], '2026-12-28', '2027-01-31'],
+  [2028, 1, [52, 1, 2, 3, 4, 5], [2027, 2028, 2028, 2028, 2028, 2028], '2027-12-27', '2028-02-06'],
+  [2021, 2, [5, 6, 7, 8], [2021, 2021, 2021, 2021], '2021-02-01', '2021-02-28'],
+] as const;
+
+describe.each(['Europe/Oslo', 'America/New_York', 'Pacific/Auckland'])('ISO 8601-uker (TZ=%s)', (tidssone) => {
+  it.each(UKER)('%s er uke %i i ISO-året %i', (dato, uke, ar) => {
+    medTidssone(tidssone, () => expect(isoUke(dato)).toEqual({ uke, ar }));
+  });
+
+  it.each(RADER)('måneden %i-%i har ukeradene %j', (ar, maned, uker, isoar, forste, siste) => {
+    medTidssone(tidssone, () => expect(rader(ar, maned)).toEqual({ uker, ar: isoar, forste, siste }));
+  });
+
+  it('gir sju sammenhengende datoer per rad, mandag først', () => {
+    medTidssone(tidssone, () => {
+      expect(ukerIManed(2026, 3)[0]).toEqual({
+        uke: 9,
+        ar: 2026,
+        dager: ['2026-02-23', '2026-02-24', '2026-02-25', '2026-02-26', '2026-02-27', '2026-02-28', '2026-03-01'],
+      });
+    });
+  });
+});
+
+describe('ISO-uker gjennom årene 0001–9999', () => {
+  it('har 4. januar i uke 1 og 28. desember i årets siste uke (52 eller 53) hvert år', () => {
+    for (let ar = 1; ar <= 9999; ar++) {
+      const aret = String(ar).padStart(4, '0');
+      expect(isoUke(`${aret}-01-04`)).toEqual({ uke: 1, ar });
+      const siste = isoUke(`${aret}-12-28`);
+      expect(siste.ar).toBe(ar);
+      expect([52, 53]).toContain(siste.uke);
+    }
+  });
+
+  it('har rader som dekker hver dag i måneden én gang, og samme ukenummer som isoUke for alle sju dager', () => {
+    for (const ar of [1, 4, 100, 400, 1582, 1900, 1999, 2000, 2020, 2026, 2100, 9998]) {
+      for (let maned = 1; maned <= 12; maned++) {
+        const uker = ukerIManed(ar, maned);
+        const dager = uker.flatMap((u) => u.dager);
+        const forste = forsteDagIManed(ar, maned);
+        const iManeden = dager.filter((dato) => dato.slice(0, 7) === forste.slice(0, 7));
+        expect(iManeden).toHaveLength(dagerIManed(ar, maned));
+        dager.forEach((dato, i) => {
+          expect(ukedag(dato)).toBe(i % 7);
+          if (i > 0) expect(dato).toBe(leggTilDager(dager[i - 1]!, 1));
+        });
+        for (const uke of uker) {
+          // Every row touches the month.
+          expect(uke.dager.some((dato) => iManeden.includes(dato))).toBe(true);
+          for (const dato of uke.dager) {
+            if (dato >= '0001') expect(isoUke(dato)).toEqual({ uke: uke.uke, ar: uke.ar });
+          }
+        }
+      }
+    }
+  });
+});
+
+describe('månedsregning', () => {
+  it.each([
+    ['2026-03-24', 2026, 3],
+    ['2026-12-30', 2026, 12],
+    ['0999-01-01', 999, 1],
+  ])('manedFor(%s) = %i-%i', (dato, ar, maned) => {
+    expect(manedFor(dato)).toEqual({ ar, maned });
+  });
+
+  it.each([
+    [2026, 3, 1, 2026, 4],
+    [2026, 3, -1, 2026, 2],
+    [2026, 12, 1, 2027, 1],
+    [2027, 1, -1, 2026, 12],
+    [2026, 1, -13, 2024, 12],
+    [2026, 5, 0, 2026, 5],
+  ])('flyttManed(%i-%i, %i) = %i-%i', (ar, maned, antall, nyttAr, nyManed) => {
+    expect(flyttManed({ ar, maned }, antall)).toEqual({ ar: nyttAr, maned: nyManed });
+  });
+
+  it.each([
+    [2026, 3, '2026-03-01'],
+    [2027, 12, '2027-12-01'],
+    [999, 1, '0999-01-01'],
+  ])('forsteDagIManed(%i, %i) = %s', (ar, maned, ventet) => {
+    expect(forsteDagIManed(ar, maned)).toBe(ventet);
   });
 });
 

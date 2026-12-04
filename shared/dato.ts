@@ -137,10 +137,15 @@ function fraDagnummer(dagnummer: number): Datodeler {
   return { ar: arIEpoke + epoke * 400 + (maned <= 2 ? 1 : 0), maned, dag };
 }
 
+/** Weekday of a day number, Monday first. */
+function ukedagFor(dagnummer: number): number {
+  // 1970-01-01 (day number 0) was a Thursday, index 3.
+  return (((dagnummer + 3) % 7) + 7) % 7;
+}
+
 /** Weekday of a valid date, Monday first: 0 = mandag … 6 = søndag. */
 export function ukedag(dato: string): number {
-  // 1970-01-01 (day number 0) was a Thursday, index 3.
-  return (((tilDagnummer(delOpp(dato)) + 3) % 7) + 7) % 7;
+  return ukedagFor(tilDagnummer(delOpp(dato)));
 }
 
 /** The date a number of days after (or, if negative, before) a valid date. */
@@ -154,8 +159,68 @@ export function leggTilDager(dato: string, antall: number): string {
  */
 export function leggTilManeder(dato: string, antall: number): string {
   const { ar, maned, dag } = delOpp(dato);
+  const ny = flyttManed({ ar, maned }, antall);
+  return settSammen({ ...ny, dag: Math.min(dag, dagerIManed(ny.ar, ny.maned)) });
+}
+
+/** A calendar month: the year and the month 1–12. */
+export interface Maned {
+  ar: number;
+  maned: number;
+}
+
+/** The month a number of months later (or earlier), also across New Year. */
+export function flyttManed({ ar, maned }: Maned, antall: number): Maned {
   const manednummer = ar * 12 + (maned - 1) + antall;
   const nyttAr = Math.floor(manednummer / 12);
-  const nyManed = manednummer - nyttAr * 12 + 1;
-  return settSammen({ ar: nyttAr, maned: nyManed, dag: Math.min(dag, dagerIManed(nyttAr, nyManed)) });
+  return { ar: nyttAr, maned: manednummer - nyttAr * 12 + 1 };
+}
+
+/** The month a valid date is in. */
+export function manedFor(dato: string): Maned {
+  const { ar, maned } = delOpp(dato);
+  return { ar, maned };
+}
+
+/** The first day of a month as ÅÅÅÅ-MM-DD. */
+export function forsteDagIManed(ar: number, maned: number): string {
+  return settSammen({ ar, maned, dag: 1 });
+}
+
+/** An ISO 8601 week: its number and the ISO year it belongs to. */
+export interface IsoUke {
+  uke: number;
+  ar: number;
+}
+
+/*
+ * ISO 8601 weeks start on Monday. A week belongs to the year of its Thursday,
+ * and week 1 is the week with the first Thursday of that year.
+ */
+function isoUkeFor(dagnummer: number): IsoUke {
+  const torsdag = dagnummer - ukedagFor(dagnummer) + 3;
+  const { ar } = fraDagnummer(torsdag);
+  return { uke: Math.floor((torsdag - tilDagnummer({ ar, maned: 1, dag: 1 })) / 7) + 1, ar };
+}
+
+/** The ISO 8601 week of a valid date. The ISO year can differ from the calendar year. */
+export function isoUke(dato: string): IsoUke {
+  return isoUkeFor(tilDagnummer(delOpp(dato)));
+}
+
+/** A row in a month grid: the week and its seven dates, Monday first. */
+export interface Ukerad extends IsoUke {
+  dager: string[];
+}
+
+/** Every ISO week that has a day in the month (1–12), in order. */
+export function ukerIManed(ar: number, maned: number): Ukerad[] {
+  const forste = tilDagnummer({ ar, maned, dag: 1 });
+  const siste = forste + dagerIManed(ar, maned) - 1;
+  const uker: Ukerad[] = [];
+  for (let mandag = forste - ukedagFor(forste); mandag <= siste; mandag += 7) {
+    const dager = Array.from({ length: 7 }, (_, i) => settSammen(fraDagnummer(mandag + i)));
+    uker.push({ ...isoUkeFor(mandag), dager });
+  }
+  return uker;
 }
