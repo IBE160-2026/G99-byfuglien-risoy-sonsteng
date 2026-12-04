@@ -96,3 +96,12 @@
 - [x] 2026-12-03 [parallell-videreforing](980-2026-12-03-16-25-00-parallell-videreforing.md) — Godkjenn KI-loggen som er lagt ved #12 (lokalt) (Lars 3.12)
 - [ ] 2026-12-03 [parallell-videreforing](980-2026-12-03-16-25-00-parallell-videreforing.md) — Anbefalte funn i #13 (A1–A2) og #14 (A1–A4) er utsatt til neste økt
 - [x] 2026-12-03 [parallell-videreforing](980-2026-12-03-16-25-00-parallell-videreforing.md) — Push lokale brancher: 1.4, 2.1, 3.7a, epic-2-klargjoring og #12 (Lars 3.12)
+- [ ] 2026-12-02 [story-3-7a-spesifikasjon](983-2026-12-02-21-33-37-story-3-7a-spesifikasjon.md) — avklare med Elias og Sebastian: eierskapet til Story 3.7a, API-kontrakten (formen på `details` og suksessvaret) og reviewer (status 2026-12-02: Lars har foreløpig valgt alternativ A for begge)
+- [ ] 2026-12-02 [story-3-7a-spesifikasjon](983-2026-12-02-21-33-37-story-3-7a-spesifikasjon.md) — godkjenne spesifikasjonen for Story 3.7a ved CHECKPOINT 1 (dokumenter hvem og faktisk dato); PR senest søn 6.12
+- [x] 2026-12-02 [story-3-7a-spesifikasjon](983-2026-12-02-21-33-37-story-3-7a-spesifikasjon.md) — avgjøre før commit hvordan `epic-3-context.md` håndteres mot versjonen i PR #8–#10 (løst 2026-12-02: Lars valgte Elias' versjon; byte-identisk kopi fra 6f04bae)
+- [ ] 2026-12-02 [story-3-7a-spesifikasjon](983-2026-12-02-21-33-37-story-3-7a-spesifikasjon.md) — utarbeide og kontrollere KI-logg for økten før spesifikasjonen committes
+- [ ] 2026-12-02 [story-3-7a-spesifikasjon](983-2026-12-02-21-33-37-story-3-7a-spesifikasjon.md) — Story 3.7b (Sebastian): utvide lagringsutfallsmodulen for fullføringens `details`; 413 gir `VALIDATION_FAILED` uten `details`
+- [ ] 2026-12-02 [story-3-7a-spesifikasjon](983-2026-12-02-21-33-37-story-3-7a-spesifikasjon.md) — Sebastian: godkjenne to nye [FORELØPIG] meldinger for fullføringen
+- [ ] 2026-12-02 [story-3-7a-spesifikasjon](983-2026-12-02-21-33-37-story-3-7a-spesifikasjon.md) — teste at `POST /api/review/commit` avviser fremmed `Origin` når PR #10 er integrert
+- [ ] 2026-12-02 [story-3-7a-spesifikasjon](983-2026-12-02-21-33-37-story-3-7a-spesifikasjon.md) — spørre Sebastian om status for Story 1.3 (ingen branch eller PR på remote 2.12)
+- [ ] 2026-12-02 [story-3-7a-spesifikasjon](983-2026-12-02-21-33-37-story-3-7a-spesifikasjon.md) — Elias: toppkommentaren i `shared/api.ts` sier at planen er uendret også ved `INTERNAL_ERROR`, som ikke gjelder etter vellykket lagring

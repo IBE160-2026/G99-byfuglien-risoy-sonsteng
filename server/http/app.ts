@@ -8,6 +8,7 @@ import { createActivitiesRouter } from './activities';
 import { notFound } from './api-error';
 import { errorHandler } from './error-handler';
 import { hostCheck } from './host-check';
+import { createReviewRouter } from './review';
 
 export interface AppOptions {
   demoMode: boolean;
@@ -37,6 +38,7 @@ export function createApp({ demoMode, planStore, clientDistDir }: AppOptions): e
     res.json(svar);
   });
   api.use('/activities', createActivitiesRouter(planStore));
+  api.use('/review', createReviewRouter(planStore));
   api.use((_req, _res, next) => {
     next(notFound('Denne adressen finnes ikke i appens API. Last siden på nytt og prøv igjen.'));
   });
