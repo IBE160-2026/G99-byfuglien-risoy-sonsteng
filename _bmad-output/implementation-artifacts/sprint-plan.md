@@ -152,4 +152,4 @@ Prioriteringen kutter ikke vedtatte krav. Nivå 1 kan bare reduseres med et PRD-
 - **A2:** kapasitet per person per uke.
 - **G3:** beskyttelse av `main` (PR, godkjenning fra et annet medlem, grønn CI) er ønsket praksis, men krever administratortilgang til repoet, som Lars ikke har. Registrert som gjenstående tiltak.
 - Testplanparametrene (testmengde for NFR-6, `--runs`) står som forslag til Lars har fastsatt dem.
-- `tellTegn` i `shared/tekst.ts` tilpasses `rensTekst`-regelen før Story 1.6 ferdigstilles (Elias; Story 1.2 ble merget før presiseringen).
+- `tellTegn` i `shared/tekst.ts` tilpasses `rensTekst`-regelen før Story 1.6 ferdigstilles (Elias; Story 1.2 ble merget før presiseringen). **Løst 2026-12-01 i PR #7.**
