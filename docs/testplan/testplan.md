@@ -1,9 +1,9 @@
 ---
 status: draft
-version: v1.1
+version: v1.2
 owner: Lars Tellef Risøy
 created: '2026-11-30'
-updated: '2026-12-02'
+updated: '2026-12-04'
 binds: [OQ-9, OQ-10, SM-1, SM-2, SM-3, SM-4, C-5, NFR-6]
 ---
 
@@ -39,10 +39,10 @@ Alle dokumenter er fiktive og merket `FIKTIV` i filnavn og tekst (C-1).
 
 | Parameter | Verdi | Brukes i |
 |---|---|---|
-| Testmengde for NFR-6 (under 1 s) | **Besluttet 2026-12-02:** 300 aktiviteter fordelt på 2025–2027, ca. 150 av dem i 2026, med belastningstilfellene i 3.1 | 1.3, 2.1, 2.4 |
+| Testmengde for NFR-6 (under 1 s) | **Besluttet 2026-12-02, bekreftet 2026-12-04:** 300 aktiviteter fordelt på 2025–2027, ca. 150 av dem i 2026, med belastningstilfellene i 3.1 | 1.3, 2.1, 2.4 |
 | Måling av NFR-6 | **Besluttet 2026-12-02:** manuell måling, fem navigasjonstyper × tre målinger × Edge og Chrome = 30 målinger; alle under 1 s (3.2) | 3.10 |
-| Eval-kjøringer per dokument (`--runs`) | **[FORSLAG]** 3 | 4.4 |
-| Kandidatmodeller | Minst 2 (sprintplanens beslutningspunkt) | 4.4 |
+| Eval-kjøringer per dokument (`--runs`) | **Besluttet 2026-12-04:** 5 per dokument per modell; 3 er dokumentert minimum ved tidsnød | 4.4 |
+| Kandidatmodeller | **Besluttet 2026-12-04:** minst 2; samme analyseinstruksjoner og sammenlignbare innstillinger; `effort` medium der det støttes og samsvarer med planlagt bruk | 4.4 |
 | Nettlesere | Siste Edge og Chrome testes; Firefox og Safari stikkprøves (AD-12) | 3.10 |
 | Skjerm | PC og ekstern skjerm eller storskjerm i 1920 × 1080; ekte projektor hvis tilgjengelig (ellers ført som ikke gjennomført med begrunnelse) | 3.10 |
 
@@ -115,10 +115,45 @@ Besluttet av Lars Tellef Risøy 2026-12-02.
 
 ## 7. SM-3: KI-uttrekk mot fasit
 
-- 3–4 SM-3-dokumenter, `--runs` ganger hver, med hver kandidatmodell (`npm run eval`, Story 4.4).
+- Evalueringsgrunnlaget er TEST-01–TEST-04 (besluttet 2026-12-04), `--runs` ganger hver, med hver kandidatmodell (`npm run eval`, Story 4.4).
 - Rapporten viser det PRD §9.2 krever, og i tillegg andelen forslag med *manglende* ansvarsområde (oppfølging av faglærerens tilbakemelding 4.3).
 - **Hypotese (ikke terskel):** vi forventer at brukeren må rette høyst ett felt per forslag i et flertall av forslagene. Resultatet vurderes manuelt med feil, variasjon, begrensninger og konsekvenser for kontrollarbeidet.
 - Vurderingen skrives av Lars 13.–14.12 på grunnlag av rapportene i `eval-rapporter/`.
+
+### 7.1 Metode
+
+Besluttet av Lars Tellef Risøy (eier av testplanen) 2026-12-04, med ChatGPT som beslutningsstøtte. Lars eier faglig fasit; Elias eier evalueringsverktøyet og kan gjøre nødvendige tekniske tilpasninger. Forslaget til JSON-format i [beslutningsgrunnlag-2026-12-02.md](beslutningsgrunnlag-2026-12-02.md) avsnitt 4 er godkjent som utgangspunkt.
+
+**Sammenlignbarhet**
+
+- Alle kandidatmodeller får samme analyseinstruksjoner og sammenlignbare innstillinger, og skåres mot samme låste fasit.
+- Feilede kjøringer rapporteres separat.
+
+**Hva fasiten inneholder**
+
+- Planrelevante aktiviteter tas med uavhengig av hvilken tropp de gjelder.
+- Gjentatte omtaler av samme aktivitet samles; selvstendige oppgaver holdes atskilt.
+- Konkrete frister er med.
+- Manglende eller motstridende opplysninger beholdes slik de står.
+- Generell orientering og scenariohendelser uten en faktisk planoppgave utelates.
+
+**Hva som måles:** gjenfunne og manglende aktiviteter, falske positive, duplikater, feltkorrekthet og feltstatus, falsk sikkerhet, kildeutdrag, behov for korrigering, responstid og kostnad.
+
+**Matching**
+
+- Bygger på meningsinnholdet, med høyst ett hovedtreff per fasitaktivitet.
+- Duplikater registreres separat. Det beste duplikatet velges ikke automatisk.
+- Tvetydige treff vurderes manuelt.
+- Falsk sikkerhet vurderes også i duplikater og falske positive.
+
+Dette erstatter regelen i beslutningsgrunnlaget avsnitt 5.2 punkt 4 om å vurdere duplikatet med flest riktige felt. Verktøyets tekniske løsning for matching avgjør Elias innenfor Story 4.4.
+
+### 7.2 Dokumenter, hasher og atskillelse
+
+- De realistiske testdokumentene beholdes med faktiske datoer og motsetninger.
+- Dokumentets hash (filen) og hashen av normalisert uttrukket tekst holdes atskilt. Teksthasher og kildeankre låses først når tekstuttrekket er stabilt; linjeskiftproblemet i .docx-uttrekket følges opp av Elias (`testdata/README.md` avsnitt 2).
+- Testdokumenter, demo-svar og faglig fasit holdes adskilt.
+- Eval-fasiten skal være ferdig innen 6.12. Den er ikke laget eller godkjent ennå.
 
 ## 8. SM-2: verifikasjon av MVP-kravene
 
