@@ -1,0 +1,89 @@
+---
+title: 'Story 3.9: Sensorens vei: README og demo fra ren klone'
+type: 'chore'
+created: '2026-12-04'
+status: 'draft'
+route: 'dispatch'
+review_loop_iteration: 0
+context:
+  - '{project-root}/_bmad-output/implementation-artifacts/epic-3-context.md'
+---
+
+<frozen-after-approval reason="human-owned intent — do not modify unless human renegotiates">
+
+## Intent
+
+**Problem:** README beskriver bare skjelettet og lagringen. En person utenfor gruppen kan ikke gjennomføre kjerneflyten i demo-modus ved å følge den.
+
+**Approach:** Utvid README for sensorens vei, kontroller at hemmeligheter og planfil holdes utenfor Git, og lag dokumentet der C-5-gjennomføringen føres.
+
+## Boundaries & Constraints
+
+**Always:**
+- Akseptansekriteriene for Story 3.9 i `epics.md` gjelder ordrett. README på bokmål.
+- README beskriver bare det som faktisk er verifisert på branchen. Det som venter på 3.1–3.7b, merkes [VENTER PÅ ‹story›] og fjernes før storyen ferdigstilles.
+- Alle testdokumenter omtales som fiktive; ekte dokumenter fra Forsvaret skal ikke lastes opp (C-1).
+- Støttede dokumenter hentes fra `testdata/README.md` og `testdata/demo/manifest.json`, ikke fra hukommelsen.
+- C-5 føres først når en person utenfor gruppen har gjennomført den. Intern prøve føres adskilt og kalles ikke C-5.
+
+**Never:** nye automatiske tester (teknisk notat i `epics.md`), produktkode, demo-svar, manifest eller eval-fasit, valg av `ANTHROPIC_MODEL`, ekte verdier i `.env.example`.
+
+## I/O & Edge-Case Matrix
+
+| Scenario | Input / State | Expected Output / Behavior |
+|----------|--------------|----------------------------|
+| Ren klone | Node 24 eller 26, ingen `.env` | `npm ci`, `npm run demo` gir appen på `http://127.0.0.1:3000` |
+| Opptatt port | 3000 i bruk | README viser `PORT` med eksempel for PowerShell og POSIX-skall |
+| Støttet dokument | dokument i manifestet | opplasting → gjennomgang → godkjenn minst ett → fullfør → synlig i årshjulet |
+| Annet dokument | ikke i manifestet | README forklarer: melding uten forslag |
+| Skadet planfil | `STORE_CORRUPT` | README: hvor filen ligger, ta kopi, flytt eller gi nytt navn |
+| To faner | endring i én | vises i den andre først etter omlasting |
+
+</frozen-after-approval>
+
+## Open Questions
+
+- **Q1. Skrive README nå, før 3.7b?** — A: ja, utkast på egen branch med [VENTER PÅ …]-merker, draft-PR som ikke merges før 3.7b (AC tillater utkast) / B: bare oppdatere det som alt er merget. **Anbefalt: A.**
+- **Q2. Hvordan kontrolleres Git-historikken?** — A: dokumenterte `git`-kommandoer med resultat i C-5-dokumentet, uten nytt verktøy / B: eksternt skanneverktøy (ny avhengighet). **Anbefalt: A.** Begrensning: mønstersøk finner bare kjente nøkkelformer.
+
+## Dependencies
+
+- Oppstart av utkast: ingen. Ferdigstilling: 3.7b merget (`epics.md`); demo-svar og manifest fra 3.1 (Elias; manifestet er tomt på `origin/feat/3-1-demo-modus` 4.12); ekstern deltaker 12.–13.12.
+- Kan gjøres før merge: forutsetninger, kommandoer, nettlesere, `.env`, lagring, faner, C-1, C-5-malen, kontroll av `.gitignore` og historikk. Kan ikke: liste over støttede demo-dokumenter, klikkstien i UI, C-5-gjennomføring.
+- Overlapp: README endres også av andre stories (statuslinjen m.m.); den som merger sist, integrerer.
+
+## Code Map
+
+- `README.md` -- har alt Node 24/26, `npm ci`, `npm run demo`, nettlesere, konfigurasjonstabell, lagring, `STORE_CORRUPT` og faner; mangler demo-flyten, støttede dokumenter, C-1, PC/projektor og ikke mobil
+- `.env.example` -- viser variabelnavn uten verdier; `.gitignore` -- har `.env`, `.env.*` og `data/`
+- `testdata/README.md`, `testdata/demo/manifest.json` -- dokumentliste og støtte
+- `docs/testplan/testplan.md` §4 -- C-5; `docs/etterproving/c5-demo-fra-ren-klone.md` -- ny
+
+## Tasks & Acceptance
+
+**Execution** (ingen automatiske tester; hver påstand i README verifiseres med kommando eller merkes):
+- [ ] `README.md` -- demo-flyten, støttede dokumenter, C-1, PC/projektor/ikke mobil, vanlig modus krever nøkkel og modell; status oppdatert
+- [ ] `docs/etterproving/c5-demo-fra-ren-klone.md` -- mal: dato, person (rolle, utenfor gruppen), Node, OS, nettleser, steg med bestått/ikke bestått, avvik, rettinger; egne felt for intern prøve; adskilt fra SM-1
+- [ ] Kontroll: `git check-ignore -v .env data/plan.json`; `git log --all --diff-filter=A --name-only -- .env data/`; mønstersøk i hele historikken (`git log --all -G"sk-ant-"`); resultat noteres
+- [ ] Ren klone i midlertidig mappe: `npm ci`, `npm run typecheck`, `npm test`, `npm run build`, start i demo-modus og `GET /api/status`
+
+**Acceptance Criteria:** `epics.md` Story 3.9 (tre Given-blokker).
+
+## Implementation Notes
+
+## Spec Change Log
+
+## Review Triage Log
+
+## Verification
+
+**Kommandoer (automatiserbart, av agent):** kontrollene over; `npm test`, `npm run typecheck`, `npm run build` grønne.
+
+**Manuelle kontroller** (ikke verifisert før resultat er notert):
+- Intern C-5-prøve på Windows med Edge etter 3.7b (Lars)
+- Ekstern C-5 av person utenfor gruppen uten gruppens nøkler, 12.–13.12 (Lars)
+- README lest mot AC-listen (reviewer)
+
+## Avvik
+
+Ingen kjente avvik fra `epics.md`, PRD eller arkitektur.
