@@ -750,6 +750,13 @@ async function etterUkjentUtfall(resultat: 'ikke funnet' | 'uavklart' = 'ikke fu
   return { ...oppsett, nyttForsok };
 }
 
+/** What a screen reader gets as the description of a control. */
+const beskrivelse = (el: Element) =>
+  (el.getAttribute('aria-describedby') ?? '')
+    .split(' ')
+    .map((id) => document.getElementById(id)?.textContent ?? '')
+    .join(' | ');
+
 const skrivefeil = () => jsonSvar(500, { code: 'STORE_WRITE_FAILED', message: 'Skrivefeil. Ingenting er lagret.' });
 
 describe('bekreftet feil etter et tidligere ukjent utfall', () => {
@@ -782,7 +789,7 @@ describe('bekreftet feil etter et tidligere ukjent utfall', () => {
     expect(kallMed(fetchMock, 'GET')).toHaveLength(1);
   });
 
-  it('VALIDATION_FAILED med felttreff: meldingen øverst med fokus og årsaken under feltet', async () => {
+  it('VALIDATION_FAILED med felttreff: fokus til feltet, med årsaken under og advarselen i beskrivelsen', async () => {
     const { nyttForsok } = await etterUkjentUtfall('uavklart');
     fetchMock.mockResolvedValueOnce(
       jsonSvar(400, {
@@ -793,9 +800,10 @@ describe('bekreftet feil etter et tidligere ukjent utfall', () => {
     );
     fireEvent.click(nyttForsok());
     const underFeltet = await screen.findByText('! Må rettes: Ugyldig – serverens årsak for tittel');
-    expect(tittel().getAttribute('aria-describedby')).toBe(underFeltet.id);
+    expect(document.activeElement).toBe(tittel());
+    expect(tittel().getAttribute('aria-describedby')!.split(' ')).toContain(underFeltet.id);
+    expect(beskrivelse(tittel())).toBe(`${TEKST.mislyktesEtterUkjent} | ${underFeltet.textContent}`);
     expect(toppmelding()).toEqual([TEKST.mislyktesEtterUkjent]);
-    expect(iToppmeldingen()).toBe(true);
     expect(dialog().textContent).not.toContain('Planen er uendret');
     expect(verdier()).toEqual(UTFYLT);
   });
@@ -1599,17 +1607,34 @@ describe('serverens feltfeil', () => {
     expect(oppsummering()).toBeNull();
   });
 
-  it('etter ukjent utfall beholder advarselen øverst fokus, med oppsummering og meldinger under', async () => {
+  it('etter ukjent utfall får første feilfelt fokus, med advarselen øverst, oppsummering og meldinger', async () => {
     const { nyttForsok } = await etterUkjentUtfall();
-    fetchMock.mockResolvedValueOnce(serverfeilSvar('kategori'));
+    fetchMock.mockResolvedValueOnce(serverfeilSvar('ansvarsomrade', 'kategori'));
     nyttForsok().focus();
     fireEvent.click(nyttForsok());
-    await waitFor(() => expect(lenker()).toEqual(['Kategori']));
+    await waitFor(() => expect(lenker()).toEqual(['Kategori', 'Ansvarsområde']));
+    expect(document.activeElement).toBe(kategori());
     expect(meldingUnder(kategori())).toBe(fraServeren('kategori'));
     expect(toppmelding()).toEqual([TEKST.mislyktesEtterUkjent]);
-    expect(iToppmeldingen()).toBe(true);
     const topp = dialog().querySelector('.ny-aktivitet__melding')!;
+    expect(topp.closest('[role="status"]')).toBeTruthy();
     expect(topp.compareDocumentPosition(oppsummering()!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    // Only the focused field repeats the warning for screen readers.
+    expect(beskrivelse(kategori())).toContain(TEKST.mislyktesEtterUkjent);
+    expect(beskrivelse(ansvar())).not.toContain(TEKST.mislyktesEtterUkjent);
+  });
+
+  it('en ny serverfeil etter ukjent utfall beholder advarselen og flytter fokus igjen', async () => {
+    const { nyttForsok } = await etterUkjentUtfall();
+    fetchMock.mockResolvedValueOnce(serverfeilSvar('kategori'));
+    fireEvent.click(nyttForsok());
+    await waitFor(() => expect(document.activeElement).toBe(kategori()));
+    fetchMock.mockResolvedValueOnce(serverfeilSvar('tittel'));
+    fireEvent.click(nyttForsok());
+    await waitFor(() => expect(document.activeElement).toBe(tittel()));
+    expect(toppmelding()).toEqual([TEKST.mislyktesEtterUkjent]);
+    expect(beskrivelse(tittel())).toContain(TEKST.mislyktesEtterUkjent);
+    expect(beskrivelse(kategori())).not.toContain(TEKST.mislyktesEtterUkjent);
   });
 
   it('klientfeil etter ukjent utfall gir første felt fokus, og toppmeldingen blir stående', async () => {

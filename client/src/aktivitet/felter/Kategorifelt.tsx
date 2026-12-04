@@ -13,10 +13,10 @@ function stoppValg(e: KeyboardEvent) {
 }
 
 /** Native drop-down with the fixed categories from shared/; no free text. */
-export function Kategorifelt({ etikett, verdi, onEndre, feil, sperretArsakId, onForlat, ref }: Feltegenskaper & { ref?: Ref<HTMLSelectElement> }) {
+export function Kategorifelt({ etikett, verdi, onEndre, feil, sperretArsakId, varselId, onForlat, ref }: Feltegenskaper & { ref?: Ref<HTMLSelectElement> }) {
   const sperret = sperretArsakId !== undefined;
   return (
-    <Feltramme etikett={etikett} feil={feil} sperretArsakId={sperretArsakId} onForlat={onForlat}>
+    <Feltramme etikett={etikett} feil={feil} varselId={varselId} sperretArsakId={sperretArsakId} onForlat={onForlat}>
       {(attributter) => (
         <select
           {...attributter}

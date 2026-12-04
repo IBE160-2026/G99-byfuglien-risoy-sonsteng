@@ -17,6 +17,8 @@ interface FeltrammeProps {
   /** The id of the visible reason while the field is locked. */
   sperretArsakId?: string;
   /** See Feltegenskaper. */
+  varselId?: string;
+  /** See Feltegenskaper. */
   onForlat?: (neste: Element | null) => void;
   /** A counter below the control; it describes the field and is not announced by itself. */
   teller?: string;
@@ -26,11 +28,11 @@ interface FeltrammeProps {
 }
 
 /** Label above, control, and the field message right under the control. */
-export function Feltramme({ etikett, feil, sperretArsakId, onForlat, teller, children, under }: FeltrammeProps) {
+export function Feltramme({ etikett, feil, sperretArsakId, varselId, onForlat, teller, children, under }: FeltrammeProps) {
   const id = useId();
   const meldingId = `${id}-melding`;
   const tellerId = `${id}-teller`;
-  const beskrivelser = [teller !== undefined && tellerId, feil && meldingId, sperretArsakId].filter(Boolean).join(' ');
+  const beskrivelser = [varselId, teller !== undefined && tellerId, feil && meldingId, sperretArsakId].filter(Boolean).join(' ');
 
   function vedFokusUt(e: FocusEvent<HTMLDivElement>) {
     const neste = e.relatedTarget;

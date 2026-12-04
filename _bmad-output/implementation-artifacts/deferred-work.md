@@ -72,4 +72,21 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-1-6-feltvalidering-feiloppsummering-og-merknadsgrense.md`
   summary: I Safari kan datovelgeren lukkes straks etter museklikk på velgerknappen (maybe-false; medium hvis det stemmer, ikke verifisert).
   evidence: Safari gir ikke knapper fokus ved klikk; fokus går trolig til dialogen, og den utsatte lukkingen kjører etter klikket. Prøves i Safari-stikkprøven (AD-12). Mulig rettelse: gi knappen fokus ved `mousedown`.
-
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-3-arshjul-antall-per-maned-og-kalenderar.md`
+  summary: Klikk på en måned med mus flytter hjulets tabulatorstopp, og testen med `fireEvent.click` fanger det ikke.
+  evidence: Review PR #13 (Elias, A2). Ikke et AC-brudd; ingen synlig ring. Ansvar: Lars. Oppfølging: manuell kontroll E3; avgjøres sammen med Story 2.1, som gjør månedene aktiverbare.
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-5-opprette-aktivitet-i-skjema.md`
+  summary: Meldingsstripens `aria-live` omfatter også knappene, så de kan leses opp i hver kunngjøring.
+  evidence: Review PR #14 (Elias, A2; Sebastian, punkt 4). Ikke-blokkerende til bekreftet i Narrator (Lars 4.12: ingen spekulativ rettelse). Ansvar: Lars. Oppfølging: manuell kontroll D3b.
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-5-opprette-aktivitet-i-skjema.md`
+  summary: Ukedagsnavn, månedsoverskrift og dagknappenes etikett i datovelgeren er ikke merket [FORELØPIG].
+  evidence: Review PR #14 (Elias, A4). Bare merking av mikrotekst. Ansvar: Sebastian, i samlet gjennomgang av mikrotekst i 1.3–1.6.
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-5-opprette-aktivitet-i-skjema.md`
+  summary: 413 viser «Lagringsforsøket mislyktes. Prøv igjen.» uten årsak, og et nytt forsøk gir samme svar.
+  evidence: Review PR #14 (Elias, U1). Hører til åpent punkt 9 (grense for tittel). Ansvar: Lars, ved avklaring av punkt 9.
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-5-opprette-aktivitet-i-skjema.md`
+  summary: Datoinntasting godtar bare `dd.mm.åååå`, og datovelgeren mangler Home/End/PageUp/PageDown.
+  evidence: Review PR #14 (Elias, U3). AC krever bare piltaster, Enter og Esc. Ansvar: Lars; senere forbedring.
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-5-opprette-aktivitet-i-skjema.md`
+  summary: Låste tekstfelt bruker `readonly`, ikke `aria-disabled` som spesifikasjonens ordlyd.
+  evidence: Review PR #14 (Elias, U4). Valget er begrunnet i Design Notes. Ansvar: Lars; presiseres ved `bmad-correct-course`.

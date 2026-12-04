@@ -18,7 +18,7 @@ interface DatofeltProps extends Feltegenskaper {
  * A date typed as dd.mm.åååå or chosen in the date picker. The value is the
  * text as typed; valider() with the display format interprets it.
  */
-export function Datofelt({ etikett, feltnavn, idag, verdi, onEndre, feil, sperretArsakId, onForlat, ref }: DatofeltProps) {
+export function Datofelt({ etikett, feltnavn, idag, verdi, onEndre, feil, sperretArsakId, varselId, onForlat, ref }: DatofeltProps) {
   const [apen, setApen] = useState(false);
   const omradeRef = useRef<HTMLDivElement>(null);
   const knappRef = useRef<HTMLButtonElement>(null);
@@ -71,6 +71,7 @@ export function Datofelt({ etikett, feltnavn, idag, verdi, onEndre, feil, sperre
         etikett={etikett}
         feil={feil}
         sperretArsakId={sperretArsakId}
+        varselId={varselId}
         onForlat={onForlat}
         under={
           apen && (

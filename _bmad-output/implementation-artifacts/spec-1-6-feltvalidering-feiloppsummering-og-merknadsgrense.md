@@ -27,7 +27,7 @@ context:
 - `valider()`, `tellTegn()`, `rensTekst()` og `MAX_NOTE_CHARS` fra `shared/`; ingen egne regler i `client/`, ingen `maxlength`, teksten skrives aldri om eller forkortes.
 - «Lagre» blir aldri utilgjengelig på grunn av feltfeil.
 - 1.5-reglene om sperre, lagringsutfall, «Lagre likevel» og ett skrivekall gjelder. 1.6 erstatter at feltmeldinger står til neste «Lagre», og at «Avbryt»/Esc alltid lukker direkte.
-- Gir serveren feltfeil etter et tidligere ukjent utfall, beholder advarselen øverst fokus; oppsummering og feltmeldinger vises under.
+- Gir serveren feltfeil etter et tidligere ukjent utfall, går fokus til første feilfelt og oppsummeringen og feltmeldingene vises; advarselen om det tidligere forsøket blir stående øverst og inngår i feltets beskrivelse for skjermleser. Ny feil nullstiller ikke usikkerheten.
 - «Avbryt»/Esc i et endret skjema etter ukjent utfall (også under henting og senere i samme skjema) spør, med teksten «Et tidligere lagringsforsøk kan likevel være lagret. Det som står i skjemaet, forsvinner. Kontroller planen etterpå.» [FORELØPIG] i stedet for «Endringene du har gjort, blir ikke lagret.»
 - Komponentene kan gjenbrukes (2.5, 3.5). Bare CSS-variabler; ren tekst; bokmål; ny mikrotekst merkes [FORELØPIG].
 
@@ -46,7 +46,7 @@ context:
 | Retting | felt rettes og forlates | Melding og lenke fjernes; uten feil fjernes oppsummeringen | Så lenge den vises, legges nye feil til; er den borte, kommer den først ved neste «Lagre» |
 | Teller | tom; 5 000; 5 001; 5 120 tegn | «0 tegn · maks 5 000 tegn»; «5 000 tegn · …»; «1 tegn over grensen · …»; «120 tegn over grensen · …» | Over grensen: *ugyldig* ved forlatt felt og «Lagre» |
 | For lang merknad | 6 000 tegn limes inn | Beholdt uendret; lagring blokkert | Aldri forkortet |
-| Serverens feltfeil etter ukjent utfall | `VALIDATION_FAILED` med felttreff | Feltmeldinger og oppsummering; advarselen øverst har fokus | N/A |
+| Serverens feltfeil etter ukjent utfall | `VALIDATION_FAILED` med felttreff | Fokus til første feilfelt; feltmeldinger og oppsummering; advarselen står øverst og beskriver fokusert felt | N/A |
 | Forkaste etter ukjent utfall | «Avbryt»/Esc i endret skjema | Bekreftelsen med teksten om tidligere lagringsforsøk | Aldri «blir ikke lagret» |
 | Serverens feltfeil | `VALIDATION_FAILED` med felttreff, uten tidligere ukjent utfall | Feltmeldinger og oppsummering fra `details`; fokus til første felt i skjemarekkefølge | Meldingen står til verdien (for sluttdato også startdato) endres; uten felttreff som i 1.5 |
 | Uendret skjema | «Avbryt»/Esc | Lukkes direkte; fokus til «Ny aktivitet» | N/A |
@@ -99,6 +99,8 @@ context:
 
 ## Spec Change Log
 
+**2026-12-04 – fokus ved serverens feltfeil etter ukjent utfall (Lars; Sebastians kommentar på PR #17).** «Følg eksisterende EXPERIENCE.md og epics.md ved serverens feltfeil etter tidligere ukjent lagringsutfall: Flytt fokus til første relevante feilfelt. Vis feiloppsummeringen. Behold advarselen om tidligere ukjent lagringsutfall og gjør den tilgjengelig for skjermleser. Ikke nullstill tidligere usikkerhet som følge av en ny valideringsfeil.» Beslutningen opphever avvik 1 og valget i «Design Notes» om at advarselen beholder fokus; den fryste regelen og matriseraden er endret tilsvarende. Reviewfunn BH6 (avvist) er dermed imøtekommet. Kjent feiltilstand: fokus ble stående på advarselen. KEEP: advarselen, «Lagre likevel»-kravet og teksten i forkastingsspørsmålet (Sebastian fastsetter endelig ordlyd; den antyder ikke at en tidligere lagring reverseres). Lagringsmeldingene fra 1.5 er endret samme dag (se 1.5-spesifikasjonen).
+
 **2026-12-03 – utgangspunkt oppdatert.** `feat/1-5-opprette-aktivitet` (6645425, etter `bmad-code-review` av 1.3 og 1.5) er merget inn før implementering. Det erstatter 3f708ba som utgangspunkt; 620 tester, typecheck og build var grønne.
 
 **2026-12-03 – spesifikasjonen godkjent av Lars (CHECKPOINT 1).** «Jeg godkjenner spesifikasjonen for Story 1.6, inkludert de dokumenterte avvikene.» «Jeg godkjenner at 1.6 og 2.1 kan implementeres oppå umergede avhengigheter, forutsatt separate branches og korrekt merge-rekkefølge.» Godkjenningen avløser merknadene «ikke gjennomlest» og «ikke dekkes av Lars' godkjenning» under Design Notes.
@@ -142,13 +144,13 @@ Etter rettelsene: `npm test` 742 grønne (26 filer), `npm run typecheck` og `npm
 - Oppsummeringen står over skjemaet, under en eventuell toppmelding: `role="group"` navngitt av tittelen, understrekede lenker uten pil, ingen `aria-live`.
 - Ved klientfeil etter ukjent utfall får første felt fokus, og toppmeldingen blir stående.
 
-**Avgjort av agenten innenfor Lars' utvidede forhåndsgodkjenning 2026-12-02 (ikke gjennomlest):** fokus ved serverens feltfeil etter ukjent utfall (advarselen beholder fokus, så duplikatvarselet blir sett); egen bekreftelsestekst etter ukjent utfall; spesifikasjonen beholdes samlet selv om den trolig overstiger 1600 token (ikke talt).
+**Avgjort av agenten innenfor Lars' utvidede forhåndsgodkjenning 2026-12-02 (ikke gjennomlest):** fokus ved serverens feltfeil etter ukjent utfall (advarselen beholdt fokus; opphevet av Lars 2026-12-04, se «Spec Change Log»); egen bekreftelsestekst etter ukjent utfall; spesifikasjonen beholdes samlet selv om den trolig overstiger 1600 token (ikke talt).
 
 **Avvik fra `epics.md`, arkitektur og UX** (presiseres ved neste `bmad-correct-course` om spesifikasjonen godkjennes):
 
 | # | Spesifikasjonen | Avviker fra |
 |---|---|---|
-| 1 | Serverens feltfeil etter ukjent utfall: advarselen øverst beholder fokus | `epics.md` Story 1.6 (vises som klientfeil, med fokus på første feilfelt); `EXPERIENCE.md` Feiloppsummering og F4 «Lagring stoppet» (fokus til første relevante feil) |
+| 1 | ~~Serverens feltfeil etter ukjent utfall: advarselen øverst beholder fokus~~ Opphevet 2026-12-04: `epics.md` og `EXPERIENCE.md` følges | – |
 | 2 | Egen tekst i forkastingsspørsmålet etter ukjent utfall [FORELØPIG] | `epics.md` Story 1.6 og `EXPERIENCE.md` mikrotekst («Endringene du har gjort, blir ikke lagret.») |
 | 3 | Beholder kodens «velg en kategori fra listen» | F4-mocken («velg en kategori») |
 | 4 | Merknadsmelding og teller følger spinene | Skissens kortere tekster |

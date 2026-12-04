@@ -1,6 +1,6 @@
 # Manuell kontroll: Story 1.3, 1.5 og 1.6
 
-Samlet sjekkliste over de manuelle kontrollene under «Verification» i de tre spesifikasjonene, så de kan tas i én gjennomgang. Spesifikasjonene gjelder ved motstrid. Ingenting her er kontrollert før resultatet er notert. Agentutførte nettleserprøver teller ikke.
+Samlet sjekkliste over de manuelle kontrollene under «Verification» i de tre spesifikasjonene, så de kan tas i én gjennomgang. Spesifikasjonene gjelder ved motstrid. Sebastians vilkår for godkjenning (kommentarer 4.12 på PR #13, #14 og #17): Edge og Chrome, fokusring, Narrator, skalering og projektor; for PR #17 særlig del C, D4–D7 og E2. Ingenting her er kontrollert før resultatet er notert. Agentutførte nettleserprøver teller ikke.
 
 ## Oppsett
 
@@ -40,6 +40,9 @@ npm run demo
 | B3 | Stopp serveren, fyll ut og «Lagre» (bare tastatur) | Meldingen øverst får fokus med synlig markering og er i synsfeltet; Tab går til «Tittel» | | |
 | B4 | I samme tilstand: prøv å endre felter, kategorilisten og datovelgeren | Ingenting kan endres; synlig sperret også i gråtoner | | |
 | B5 | Start serveren, «Hent planen på nytt» | Avklaring uten ny lagring | | |
+| B6 | Gjør planfilen skrivebeskyttet (`Set-ItemProperty $env:DATA_FILE IsReadOnly $true`) og «Lagre»; opphev etterpå (oppskriften er ikke prøvd) | «Lagringsforsøket mislyktes. Prøv igjen.»; ingen påstand om at ingenting er lagret | | |
+| B7 | Gi ukjent utfall, lukk skjemaet, start serveren, åpne «Ny aktivitet» på nytt | Nytt skjema uten gammel melding; en senere bekreftet feil sier bare noe om det nye forsøket | | |
+| B8 | 125 % skalering, med meldingsstripen vist | Rulling vurderes (foreløpig akseptert) | | |
 
 ## C. Feltvalidering og forkasting (1.6)
 
@@ -60,6 +63,7 @@ npm run demo
 | D1 | Piltaster i hjulet | Månedens navn og antall leses | |
 | D2 | Lagre en aktivitet; deretter lagring med stoppet server | Meldingsstripe, lagringsfeil, «Lagrer …» og årsaken ved utilgjengelige knapper leses | |
 | D3 | Les lagringsfeilen på nytt etter at fokus er flyttet | Mulig, uten forstyrrende dobbel opplesing | |
+| D3b | Meldingsstripen etter lagring, også med «Gå til ‹år›» (review PR #14, A2 og Sebastians punkt 4) | Teksten leses; knappenavnene gjentas ikke unødvendig | |
 | D4 | Forlat et tomt felt; skriv i merknader | Feltmelding og teller leses ved feltet, ikke per tastetrykk | |
 | D5 | «Avbryt» i endret skjema | Spørsmålet eller konsekvensen og knappen leses | |
 | D6 | Utsatt funn: trykk Enter i et tomt «Tittel» | Brukeren får vite at lagringen stoppet. Stille = funnet bekreftes | |
@@ -70,6 +74,7 @@ npm run demo
 | # | Gjør | Forventet | Resultat |
 |---|---|---|---|
 | E1 | Projektor eller storskjerm [VALIDERES] | Hjul og skjema lesbare | |
+| E3 | Klikk en måned i hjulet med mus, deretter Tab og Shift+Tab (review PR #13, A2) | Klikket flytter tabulatorstoppet uten synlig ring; vurder om det er akseptabelt | |
 | E2 | Utsatt funn, Safari på Mac (AD-12), hvis tilgjengelig: sett fokus i «Startdato», klikk velgerknappen med mus | Datovelgeren blir stående åpen. Lukkes den straks, bekreftes funnet | |
 
 ## Avvik funnet

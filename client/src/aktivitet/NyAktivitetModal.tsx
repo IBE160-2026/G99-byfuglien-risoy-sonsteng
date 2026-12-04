@@ -140,6 +140,8 @@ export function NyAktivitetModal({ idag, aktiviteter, onPlanEndret, startHenting
   const [fase, setFase] = useState<Fase>({ navn: 'skjema' });
   /** True once an attempt in this form ended «uavklart»: every later attempt must be confirmed. */
   const [maBekreftes, setMaBekreftes] = useState(false);
+  /** The field that got focus from the server's details while the warning about an earlier attempt stands. */
+  const [varsletFelt, setVarsletFelt] = useState<Feltnavn | null>(null);
   /** Increased each time the message at the top shall take focus. */
   const [meldingsfokus, setMeldingsfokus] = useState(0);
 
@@ -148,6 +150,7 @@ export function NyAktivitetModal({ idag, aktiviteter, onPlanEndret, startHenting
   const sperretId = `${id}-sperret`;
   const henterId = `${id}-henter`;
   const feltsperreId = `${id}-feltsperre`;
+  const meldingId = `${id}-melding`;
   const forklaringId = `${id}-forklaring`;
 
   const [kontroller] = useState(() => ({
@@ -263,6 +266,7 @@ export function NyAktivitetModal({ idag, aktiviteter, onPlanEndret, startHenting
     const na = faseNa.current;
     if (erSperret(na)) return;
 
+    setVarsletFelt(null);
     const felter = felterNa.current;
     const resultat = valider(felter, { datoformat: 'visning' });
     const nyVisning = vedLagre(visning, felter);
@@ -328,8 +332,9 @@ export function NyAktivitetModal({ idag, aktiviteter, onPlanEndret, startHenting
     const harFelttreff = Object.keys(underFeltene).length > 0;
     if (harFelttreff) {
       setVisning(medServerfeil(underFeltene, felterNa.current));
-      // After an unknown outcome the warning at the top takes the focus instead.
-      if (!harUkjentForsok.current) feltfokus.current = { navn: forsteFeil(underFeltene)! };
+      feltfokus.current = { navn: forsteFeil(underFeltene)! };
+      // The focus leaves the warning about an earlier attempt, so the field repeats it.
+      if (harUkjentForsok.current) setVarsletFelt(feltfokus.current.navn);
     }
 
     const servermelding = feil.message ? [feil.message] : [];
@@ -345,7 +350,7 @@ export function NyAktivitetModal({ idag, aktiviteter, onPlanEndret, startHenting
       melding = validering ? servermelding : [TEKST.mislyktes, ...planfil];
     }
     byttFase({ navn: 'feilet', melding });
-    fokuserMeldingen();
+    if (!harFelttreff) fokuserMeldingen();
   }
 
   /** Fetches the plan once after an unknown outcome and compares. Never writes. */
@@ -384,6 +389,7 @@ export function NyAktivitetModal({ idag, aktiviteter, onPlanEndret, startHenting
   const melding = toppmelding(fase);
   const usikkert = fase.navn !== 'feilet';
   const meldinger = visning.meldinger;
+  const varsel = (navn: Feltnavn) => (fase.navn === 'feilet' && varsletFelt === navn ? meldingId : undefined);
 
   return (
     <Modal
@@ -418,6 +424,7 @@ export function NyAktivitetModal({ idag, aktiviteter, onPlanEndret, startHenting
           {melding.length > 0 && (
             <div
               className={`ny-aktivitet__melding ny-aktivitet__melding--${usikkert ? 'usikker' : 'feil'}`}
+              id={meldingId}
               ref={meldingRef}
               tabIndex={-1}
             >
@@ -444,6 +451,7 @@ export function NyAktivitetModal({ idag, aktiviteter, onPlanEndret, startHenting
             onEndre={endre('tittel')}
             onForlat={forlatt('tittel')}
             feil={meldinger.tittel}
+            varselId={varsel('tittel')}
             sperretArsakId={feltsperre}
           />
           <div className="ny-aktivitet__rad">
@@ -456,6 +464,7 @@ export function NyAktivitetModal({ idag, aktiviteter, onPlanEndret, startHenting
               onEndre={endre('startdato')}
               onForlat={forlatt('startdato')}
               feil={meldinger.startdato}
+              varselId={varsel('startdato')}
               sperretArsakId={feltsperre}
             />
             <Datofelt
@@ -467,6 +476,7 @@ export function NyAktivitetModal({ idag, aktiviteter, onPlanEndret, startHenting
               onEndre={endre('sluttdato')}
               onForlat={forlatt('sluttdato')}
               feil={meldinger.sluttdato}
+              varselId={varsel('sluttdato')}
               sperretArsakId={feltsperre}
             />
           </div>
@@ -478,6 +488,7 @@ export function NyAktivitetModal({ idag, aktiviteter, onPlanEndret, startHenting
               onEndre={endre('kategori')}
               onForlat={forlatt('kategori')}
               feil={meldinger.kategori}
+              varselId={varsel('kategori')}
               sperretArsakId={feltsperre}
             />
             <Tekstfelt
@@ -487,6 +498,7 @@ export function NyAktivitetModal({ idag, aktiviteter, onPlanEndret, startHenting
               onEndre={endre('ansvarsomrade')}
               onForlat={forlatt('ansvarsomrade')}
               feil={meldinger.ansvarsomrade}
+              varselId={varsel('ansvarsomrade')}
               sperretArsakId={feltsperre}
             />
           </div>
@@ -497,6 +509,7 @@ export function NyAktivitetModal({ idag, aktiviteter, onPlanEndret, startHenting
             onEndre={endre('merknader')}
             onForlat={forlatt('merknader')}
             feil={meldinger.merknader}
+            varselId={varsel('merknader')}
             sperretArsakId={feltsperre}
           />
 
