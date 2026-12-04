@@ -1,6 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import type { Aktivitet } from '../../shared/api';
 import { bererAr, idag } from '../../shared/dato';
 import { PRODUKTNAVN } from '../../shared/produkt';
+import { LagretMelding } from './aktivitet/LagretMelding';
+import { NyAktivitetModal } from './aktivitet/NyAktivitetModal';
 import { aktiviteterPerManed } from './arshjul/aktiviteterPerManed';
 import { Arshjul } from './arshjul/Arshjul';
 import { Arvelger } from './arshjul/Arvelger';
@@ -30,17 +33,23 @@ export interface AppEgenskaper {
 }
 
 /**
- * App shell: top bar, then main content (DESIGN.md › Layout & Spacing). App owns
- * the plan and the selected calendar year, so they survive changes of view.
- * Later stories add actions to the top bar, the review indicator / message strip
- * between the two, and the views F2–F8 in main. DOM order gives the tab order
- * top bar → main content (UX-DR39).
+ * App shell: top bar, message strip, then main content (DESIGN.md › Layout &
+ * Spacing). App owns the plan and the selected calendar year, so they survive
+ * changes of view. Later stories add actions to the top bar, the review
+ * indicator under it, and the views F2–F8 in main. DOM order gives the tab order
+ * calendar year picker → «Ny aktivitet» → main content (UX-DR39).
  */
 export function App({ klokke }: AppEgenskaper) {
   // Set once at startup; after that only the picker changes it.
   const [valgtAr, setValgtAr] = useState(() => Number(idag(klokke).slice(0, 4)));
   const [tabulatormaned, setTabulatormaned] = useState(1);
-  const { plan } = usePlan();
+  const { plan, settAktiviteter, startHenting } = usePlan();
+  const [skjemaApent, setSkjemaApent] = useState(false);
+  /** The activity the message strip is about; it stays until «Lukk» or a new save. */
+  const [lagret, setLagret] = useState<Aktivitet | null>(null);
+  const nyAktivitetRef = useRef<HTMLButtonElement>(null);
+  /** For controls in the strip that disappear when used. */
+  const fokuserNyAktivitet = () => nyAktivitetRef.current?.focus();
 
   // A status region must exist before its text, or a screen reader may not read it.
   const [montert, setMontert] = useState(false);
@@ -53,7 +62,36 @@ export function App({ klokke }: AppEgenskaper) {
       <header className="app-header">
         <span className="app-header__product">{PRODUKTNAVN}</span>
         <Arvelger valgtAr={valgtAr} onByttAr={setValgtAr} />
+        <button
+          type="button"
+          className="button button--primary"
+          ref={nyAktivitetRef}
+          onKeyDown={(e) => {
+            // Focus comes here from the form and the message strip; a held Enter must not open the form.
+            if (e.key === 'Enter' && e.repeat) e.preventDefault();
+          }}
+          onClick={() => {
+            // The modal returns focus to the element that has it now.
+            fokuserNyAktivitet();
+            setSkjemaApent(true);
+          }}
+        >
+          Ny aktivitet
+        </button>
       </header>
+      {/* Always rendered, so its live region announces a new message. */}
+      <LagretMelding
+        aktivitet={lagret}
+        valgtAr={valgtAr}
+        onByttAr={(ar) => {
+          fokuserNyAktivitet();
+          setValgtAr(ar);
+        }}
+        onLukk={() => {
+          fokuserNyAktivitet();
+          setLagret(null);
+        }}
+      />
       <main className="app-main">
         {/* F1: heading, explanation and messages stand beside the wheel, which needs the height. */}
         <div className="arsvisning">
@@ -87,6 +125,19 @@ export function App({ klokke }: AppEgenskaper) {
           )}
         </div>
       </main>
+      {skjemaApent && (
+        <NyAktivitetModal
+          idag={idag(klokke)}
+          aktiviteter={plan.status === 'klar' ? plan.aktiviteter : null}
+          onPlanEndret={settAktiviteter}
+          startHenting={startHenting}
+          onLagret={(aktivitet) => {
+            setSkjemaApent(false);
+            setLagret(aktivitet);
+          }}
+          onLukk={() => setSkjemaApent(false)}
+        />
+      )}
     </div>
   );
 }

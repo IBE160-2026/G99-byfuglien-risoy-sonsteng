@@ -1,4 +1,4 @@
-import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { StrictMode } from 'react';
@@ -6,7 +6,7 @@ import { renderToString } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { App } from '../../client/src/App';
 import type { Aktivitet } from '../../shared/api';
-import { HENTE_FRIST_MS } from '../../shared/grenser';
+import { KLIENT_FRIST_MS } from '../../shared/grenser';
 import { aktivitet, EKSEMPLER, jsonSvar, planSvar, utsatt } from './planeksempler';
 
 const fetchMock = vi.fn<typeof fetch>();
@@ -21,6 +21,7 @@ afterEach(() => {
   cleanup();
   vi.useRealTimers();
   vi.unstubAllGlobals();
+  vi.restoreAllMocks();
 });
 
 const FORKLARING =
@@ -162,7 +163,7 @@ describe('F1: oppstart', () => {
         <App klokke={NOVEMBER_2026} />
       </StrictMode>,
     );
-    await vent(HENTE_FRIST_MS);
+    await vent(KLIENT_FRIST_MS);
     expect(screen.getByRole('alert').textContent).toBe(KUNNE_IKKE_HENTES);
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
@@ -314,7 +315,7 @@ describe('F1: mens planen hentes', () => {
     vi.useFakeTimers();
     fetchMock.mockReturnValue(new Promise<Response>(() => {}));
     render(<App klokke={NOVEMBER_2026} />);
-    await vent(HENTE_FRIST_MS - 1);
+    await vent(KLIENT_FRIST_MS - 1);
     expect(status().textContent).toBe('Henter planen …');
     ingenHjul();
     expect(screen.queryByRole('alert')).toBeNull();
@@ -352,7 +353,7 @@ describe('F1: planen kunne ikke hentes', () => {
     expect(status().textContent).toBe('');
     expect(screen.queryByText(FORKLARING)).toBeNull();
     velgerenVirker();
-    await vent(10 * HENTE_FRIST_MS);
+    await vent(10 * KLIENT_FRIST_MS);
     expect(screen.getByRole('alert').textContent).toBe(melding);
     ingenHjul();
     expect(fetchMock).toHaveBeenCalledTimes(1);
@@ -375,7 +376,7 @@ describe('F1: planen kunne ikke hentes', () => {
     ['nettverksfeil', () => Promise.reject(new TypeError('Failed to fetch')), 0],
     ['uleselig svar', () => Promise.resolve(new Response('<html>', { status: 502 })), 0],
     ['uventet form', () => Promise.resolve(jsonSvar(200, { noe: 'annet' })), 0],
-    ['intet svar innen 30 s', () => new Promise<Response>(() => {}), HENTE_FRIST_MS],
+    ['intet svar innen 30 s', () => new Promise<Response>(() => {}), KLIENT_FRIST_MS],
   ])('viser en norsk melding med hva brukeren kan gjøre ved %s', async (_navn, svar, ms) => {
     await startMedFeil(svar, ms);
     await stoppet(KUNNE_IKKE_HENTES);
@@ -383,10 +384,296 @@ describe('F1: planen kunne ikke hentes', () => {
 
   it('forkaster et svar som kommer etter fristen', async () => {
     const svar = utsatt<Response>();
-    await startMedFeil(() => svar.lofte, HENTE_FRIST_MS);
+    await startMedFeil(() => svar.lofte, KLIENT_FRIST_MS);
     svar.los(planSvar(EKSEMPLER));
     await vent();
     await stoppet(KUNNE_IKKE_HENTES);
+  });
+});
+
+const nyKnapp = () => within(screen.getByRole('banner')).getByRole('button', { name: 'Ny aktivitet' });
+const skjemaet = () => screen.queryByRole('dialog', { name: 'Ny aktivitet' });
+const stripe = () => document.querySelector('.meldingsstripe__innhold')?.textContent ?? null;
+const lukkStripen = () => screen.getByRole('button', { name: 'Lukk' });
+const knapp = (name: string) => screen.getByRole('button', { name });
+
+interface Utfylling {
+  tittel?: string;
+  startdato?: string;
+  sluttdato?: string;
+}
+
+/** Fills in the open form and chooses «Lagre». */
+function fyllOgLagre({ tittel = 'Skyteøvelse', startdato = '24.03.2026', sluttdato = '25.03.2026' }: Utfylling = {}) {
+  const skriv = (etikett: RegExp, verdi: string) =>
+    fireEvent.change(within(skjemaet()!).getByLabelText(etikett), { target: { value: verdi } });
+  skriv(/^Tittel/, tittel);
+  skriv(/^Startdato/, startdato);
+  skriv(/^Sluttdato/, sluttdato);
+  skriv(/^Kategori/, 'Ø');
+  skriv(/^Ansvarsområde/, '2. lag');
+  fireEvent.click(knapp('Lagre'));
+}
+
+/** Opens the form and saves; ready when the modal is closed. */
+async function lagreNy(utfylling?: Utfylling): Promise<void> {
+  fireEvent.click(nyKnapp());
+  fyllOgLagre(utfylling);
+  await waitFor(() => expect(skjemaet()).toBeNull());
+}
+
+let lagretNummer = 0;
+
+/** The server's answer to a write call: what was sent, with an id. */
+function lagretSvar(init: RequestInit | undefined): Response {
+  lagretNummer += 1;
+  const id = `10000000-0000-4000-8000-${String(lagretNummer).padStart(12, '0')}`;
+  return jsonSvar(201, { id, ...(JSON.parse(String(init?.body)) as object) });
+}
+
+const kall = (metode: 'GET' | 'POST') => fetchMock.mock.calls.filter(([, init]) => (init?.method ?? 'GET') === metode);
+
+/** Starts with a plan, and lets the server save what is sent. */
+async function startMedLagring(aktiviteter: Aktivitet[] = EKSEMPLER) {
+  await start(aktiviteter);
+  fetchMock.mockImplementation((_url, init) =>
+    Promise.resolve(init?.method === 'POST' ? lagretSvar(init) : planSvar(aktiviteter)),
+  );
+}
+
+describe('F1: «Ny aktivitet»', () => {
+  it('er primærknappen etter årvelgeren i toppfeltet, og den eneste i flaten', async () => {
+    await start();
+    expect(velger().compareDocumentPosition(nyKnapp()) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(velger().contains(nyKnapp())).toBe(false);
+    expect(nyKnapp().getAttribute('type')).toBe('button');
+    expect([...document.querySelectorAll('.button--primary')]).toEqual([nyKnapp()]);
+    expect(nyKnapp().tabIndex).toBe(0);
+  });
+
+  it('åpner skjemaet med fokus i «Tittel» over en sperret bakgrunn; bare én modal', async () => {
+    await start();
+    expect(skjemaet()).toBeNull();
+    fireEvent.click(nyKnapp());
+    expect(document.activeElement).toBe(within(skjemaet()!).getByLabelText(/^Tittel/));
+    expect(nyKnapp().closest('[inert]')).not.toBeNull();
+    fireEvent.click(nyKnapp());
+    expect(screen.getAllByRole('dialog')).toHaveLength(1);
+  });
+
+  it('åpner ikke skjemaet når en holdt Enter har flyttet fokus til knappen', async () => {
+    await start();
+    // The default action of Enter on a button is a click; repeats must not give one.
+    expect(fireEvent.keyDown(nyKnapp(), { key: 'Enter', repeat: true })).toBe(false);
+    expect(fireEvent.keyDown(nyKnapp(), { key: 'Enter' })).toBe(true);
+  });
+
+  it.each([
+    ['«Avbryt»', () => fireEvent.click(knapp('Avbryt'))],
+    ['Esc', () => fireEvent.keyDown(document.activeElement!, { key: 'Escape' })],
+  ])('%s lukker uten kall og melding, med uendret plan og fokus på «Ny aktivitet»', async (_navn, lukk) => {
+    await start();
+    const forTall = antall();
+    // Also when the press itself did not give the button focus.
+    fireEvent.click(nyKnapp());
+    lukk();
+    expect(skjemaet()).toBeNull();
+    expect(document.activeElement).toBe(nyKnapp());
+    expect(stripe()).toBeNull();
+    expect(antall()).toEqual(forTall);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it('gir datovelgeren «i dag» fra klokken, uansett valgt år', async () => {
+    await start();
+    ga(2030);
+    fireEvent.click(nyKnapp());
+    fireEvent.click(knapp('Åpne datovelger for startdato'));
+    expect(screen.getByText('November 2026')).toBeTruthy();
+    expect(knapp('28. november 2026').getAttribute('aria-current')).toBe('date');
+  });
+});
+
+describe('F1: etter lagring', () => {
+  it('blir i samme år med melding under toppfeltet, fokus på «Ny aktivitet» og mars +1 uten ny henting', async () => {
+    await startMedLagring();
+    const levende = document.querySelector('[aria-live="polite"]')!;
+    expect(levende.textContent).toBe('');
+    expect(antall()[2]).toBe(2);
+    await lagreNy();
+
+    expect(valgtAr()).toBe('2026');
+    expect(stripe()).toBe('Aktiviteten «Skyteøvelse» er lagret (24.03.2026–25.03.2026).');
+    // The same live region as before the message, between the top bar and main.
+    expect(document.querySelector('.meldingsstripe')?.parentElement).toBe(levende);
+    expect(screen.getByRole('banner').compareDocumentPosition(levende)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+    expect(levende.compareDocumentPosition(screen.getByRole('main'))).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+    expect(levende.closest('[inert]')).toBeNull();
+    expect(document.activeElement).toBe(nyKnapp());
+    expect(antall()[2]).toBe(3);
+    expect(kall('GET')).toHaveLength(1);
+    expect(kall('POST')).toHaveLength(1);
+  });
+
+  it('annet år: «Gå til 2027» bytter hjulet, januar viser aktiviteten, og fokus går til «Ny aktivitet»', async () => {
+    await startMedLagring();
+    const forTall = antall();
+    await lagreNy({ tittel: 'Vinterøvelse 2027', startdato: '12.01.2027', sluttdato: '15.01.2027' });
+    expect(antall()).toEqual(forTall);
+    expect(stripe()).toContain('(12.01.2027–15.01.2027). Den vises ikke i 2026.');
+
+    const lenke = knapp('Gå til 2027');
+    lenke.focus();
+    fireEvent.click(lenke);
+    expect(valgtAr()).toBe('2027');
+    expect(screen.getByRole('application', { name: 'Årshjul 2027' })).toBeTruthy();
+    expect(antall()[0]).toBe(3);
+    expect(document.activeElement).toBe(nyKnapp());
+    expect(screen.queryByRole('button', { name: 'Gå til 2027' })).toBeNull();
+    // The message stays until «Lukk» or a new save.
+    expect(stripe()).toBe('Aktiviteten «Vinterøvelse 2027» er lagret (12.01.2027–15.01.2027).');
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
+  it('«Lukk» fjerner meldingen og gir fokus til «Ny aktivitet»', async () => {
+    await startMedLagring();
+    await lagreNy();
+    lukkStripen().focus();
+    fireEvent.click(lukkStripen());
+    expect(stripe()).toBeNull();
+    expect(document.activeElement).toBe(nyKnapp());
+  });
+
+  it('meldingen står til en ny lagring erstatter den', async () => {
+    await startMedLagring();
+    await lagreNy();
+    const forste = stripe();
+    ga(2027);
+    ga(2026);
+    fireEvent.click(nyKnapp());
+    fireEvent.click(knapp('Avbryt'));
+    expect(stripe()).toBe(forste);
+    await lagreNy({ tittel: 'Skytedag', sluttdato: '24.03.2026' });
+    expect(document.querySelectorAll('.meldingsstripe')).toHaveLength(1);
+    expect(stripe()).toBe('Aktiviteten «Skytedag» er lagret (24.03.2026).');
+    expect(antall()[2]).toBe(4);
+  });
+
+  it('gir hjulet plassen som er igjen når meldingsstripen vises, endrer høyde og lukkes', async () => {
+    let stripehoyde = 78;
+    vi.stubGlobal('innerHeight', 1000);
+    vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function (this: Element) {
+      const over = 93 + (document.querySelector('.meldingsstripe') ? stripehoyde : 0);
+      return { top: this.classList.contains('arshjul') ? over : 0 } as DOMRect;
+    });
+    const diameter = () => Number(hjulet().querySelector('.arshjul__omriss')?.getAttribute('r')) * 2 + 2;
+    await startMedLagring();
+    expect(diameter()).toBe(875);
+    await lagreNy({ tittel: 'Vinterøvelse 2027', startdato: '12.01.2027', sluttdato: '15.01.2027' });
+    expect(diameter()).toBe(797);
+    // Without the link the strip gets lower.
+    stripehoyde = 60;
+    fireEvent.click(knapp('Gå til 2027'));
+    expect(diameter()).toBe(815);
+    // A narrower window wraps the text.
+    stripehoyde = 120;
+    act(() => {
+      window.dispatchEvent(new Event('resize'));
+    });
+    expect(diameter()).toBe(755);
+    fireEvent.click(lukkStripen());
+    expect(diameter()).toBe(875);
+  });
+});
+
+describe('F1: «Ny aktivitet» uten hentet plan', () => {
+  const NY = [aktivitet('2026-03-24', '2026-03-25')];
+
+  /** The first GET is `oppstart`; the next ones are the answers in `senere`. */
+  function server(oppstart: Promise<Response>, ...senere: Promise<Response>[]) {
+    const hentinger = [oppstart, ...senere];
+    fetchMock.mockImplementation((_url, init) =>
+      init?.method === 'POST' ? Promise.resolve(lagretSvar(init)) : hentinger.shift()!,
+    );
+    return render(<App klokke={NOVEMBER_2026} />);
+  }
+
+  it('virker mens planen hentes; planen hentes etter lagringen, og et eldre svar erstatter den ikke', async () => {
+    const oppstart = utsatt<Response>();
+    const etterpa = utsatt<Response>();
+    server(oppstart.lofte, etterpa.lofte);
+    await lagreNy();
+    expect(stripe()).toContain('er lagret');
+    expect(document.activeElement).toBe(nyKnapp());
+    ingenHjul();
+    expect(kall('GET')).toHaveLength(2);
+    await act(async () => etterpa.los(planSvar(NY)));
+    await waitFor(() => expect(antall()).toEqual(i(3)));
+    await act(async () => oppstart.los(planSvar([])));
+    expect(antall()).toEqual(i(3));
+  });
+
+  it('virker når hentingen har feilet; en vellykket henting etter lagringen viser hjulet', async () => {
+    server(Promise.reject(new TypeError('Failed to fetch')), Promise.resolve(planSvar(NY)));
+    await screen.findByRole('alert');
+    await lagreNy();
+    await screen.findByRole('application');
+    expect(antall()).toEqual(i(3));
+    expect(screen.queryByRole('alert')).toBeNull();
+    expect(kall('GET')).toHaveLength(2);
+  });
+
+  it('beholder feiltilstanden når også hentingen etter lagringen feiler', async () => {
+    vi.useFakeTimers();
+    server(Promise.reject(new TypeError('Failed to fetch')), Promise.resolve(new Response('<html>', { status: 502 })));
+    await vent();
+    fireEvent.click(nyKnapp());
+    fyllOgLagre();
+    await vent();
+    expect(skjemaet()).toBeNull();
+    expect(stripe()).toContain('er lagret');
+    expect(screen.getByRole('alert').textContent).toBe(KUNNE_IKKE_HENTES);
+    ingenHjul();
+    expect(kall('GET')).toHaveLength(2);
+  });
+});
+
+describe('F1: eldre hentinger', () => {
+  /** Saves with an unknown outcome; the following GET is answered by the test. */
+  async function ukjentUtfall(henting: Promise<Response>) {
+    fetchMock.mockRejectedValueOnce(new TypeError('brudd'));
+    fetchMock.mockReturnValueOnce(henting);
+    fireEvent.click(nyKnapp());
+    fyllOgLagre({ tittel: 'Usikker øvelse' });
+    await waitFor(() => expect(kall('GET')).toHaveLength(2));
+  }
+
+  it('en henting fra en lukket modal som svarer etter en nyere lagring, erstatter ikke planen', async () => {
+    await startMedLagring([]);
+    const gammelHenting = utsatt<Response>();
+    await ukjentUtfall(gammelHenting.lofte);
+    fireEvent.click(knapp('Avbryt'));
+    await lagreNy();
+    expect(antall()).toEqual(i(3));
+    await act(async () => gammelHenting.los(planSvar([])));
+    expect(antall()).toEqual(i(3));
+  });
+
+  it('en henting fra en lukket modal brukes når ingenting nyere har skjedd', async () => {
+    await startMedLagring([]);
+    const henting = utsatt<Response>();
+    await ukjentUtfall(henting.lofte);
+    fireEvent.click(knapp('Avbryt'));
+    await act(async () => henting.los(planSvar([aktivitet('2026-07-01')])));
+    expect(antall()).toEqual(i(7));
+    expect(stripe()).toBeNull();
+  });
+
+  it('en henting startet etter siste lagring brukes', async () => {
+    await startMedLagring([]);
+    await lagreNy();
+    await ukjentUtfall(Promise.resolve(planSvar([aktivitet('2026-07-01')])));
+    await waitFor(() => expect(antall()).toEqual(i(7)));
   });
 });
 
@@ -395,6 +682,13 @@ describe('F1: stil', () => {
     /\/\*[\s\S]*?\*\//g,
     '',
   );
+
+  it('holder av plass til rullefeltet, så hjulets måling ikke kan veksle uten ende', () => {
+    // Without it, a narrow window with the message strip can loop: the vertical scrollbar narrows
+    // the page, the strip wraps, the wheel shrinks, the scrollbar goes, and so on until React stops.
+    const globale = readFileSync(path.resolve(import.meta.dirname, '../../client/src/styles/global.css'), 'utf8');
+    expect(/^html\s*\{([^}]*)\}/m.exec(globale)?.[1]).toContain('scrollbar-gutter: stable');
+  });
 
   it('har den margen rundt hovedinnholdet som hjulstørrelsen regner med', () => {
     expect(/\.app-main\s*\{([^}]*)\}/.exec(css)?.[1]).toContain('padding: var(--space-3) var(--space-4)');
