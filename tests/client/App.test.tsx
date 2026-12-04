@@ -44,8 +44,12 @@ const status = () => screen.getByRole('status');
 
 /** Picks a year with the arrows. */
 function ga(ar: number): void {
-  while (Number(valgtAr()) > ar) fireEvent.click(forrige());
-  while (Number(valgtAr()) < ar) fireEvent.click(neste());
+  // The picker keeps its elements across years. Looking them up once keeps long walks fast.
+  const bakover = forrige();
+  const framover = neste();
+  const valgt = velger().querySelector('[aria-current="page"]') as Element;
+  while (Number(valgt.textContent) > ar) fireEvent.click(bakover);
+  while (Number(valgt.textContent) < ar) fireEvent.click(framover);
 }
 
 /** Number of activities per month: 1 in the listed months (1–12), else 0. */
@@ -678,6 +682,13 @@ describe('F1: stil', () => {
     /\/\*[\s\S]*?\*\//g,
     '',
   );
+
+  it('holder av plass til rullefeltet, så hjulets måling ikke kan veksle uten ende', () => {
+    // Without it, a narrow window with the message strip can loop: the vertical scrollbar narrows
+    // the page, the strip wraps, the wheel shrinks, the scrollbar goes, and so on until React stops.
+    const globale = readFileSync(path.resolve(import.meta.dirname, '../../client/src/styles/global.css'), 'utf8');
+    expect(/^html\s*\{([^}]*)\}/m.exec(globale)?.[1]).toContain('scrollbar-gutter: stable');
+  });
 
   it('har den margen rundt hovedinnholdet som hjulstørrelsen regner med', () => {
     expect(/\.app-main\s*\{([^}]*)\}/.exec(css)?.[1]).toContain('padding: var(--space-3) var(--space-4)');

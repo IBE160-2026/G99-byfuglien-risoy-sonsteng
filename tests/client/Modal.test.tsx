@@ -5,6 +5,8 @@ import { Modal } from '../../client/src/felles/Modal';
 
 afterEach(() => {
   cleanup();
+  // Also after a failing test: remove elements a test added beside the modal.
+  document.body.replaceChildren();
 });
 
 interface ProveProps {

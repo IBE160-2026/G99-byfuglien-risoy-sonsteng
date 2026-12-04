@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { useState } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { Datofelt } from '../../client/src/aktivitet/felter/Datofelt';
@@ -323,6 +323,18 @@ describe('Datofelt med datovelger', () => {
     expect(screen.getByText('Januar 2027')).toBeTruthy();
   });
 
+  it('hindrer at piltastene også ruller laget bak velgeren', () => {
+    render(<ProveDatofelt />);
+    apneVelger();
+    for (const key of ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown']) {
+      let ikkeHindret = true;
+      act(() => {
+        ikkeHindret = fireEvent.keyDown(document.activeElement!, { key });
+      });
+      expect(ikkeHindret, key).toBe(false);
+    }
+  });
+
   it('velger med Enter, lukker velgeren og gir fokus til datovelgerknappen', () => {
     const onEndre = vi.fn();
     render(<ProveDatofelt onEndre={onEndre} />);
@@ -406,6 +418,9 @@ describe('Datofelt med datovelger', () => {
     fireEvent.mouseDown(utenfor);
     expect(velger()).toBeNull();
     apneVelger();
+    // Some browsers give no target when a button is pressed with the mouse.
+    fireEvent.focusOut(document.activeElement!, { relatedTarget: null });
+    expect(velger()).not.toBeNull();
     fireEvent.focusOut(document.activeElement!, { relatedTarget: utenfor });
     expect(velger()).toBeNull();
   });
