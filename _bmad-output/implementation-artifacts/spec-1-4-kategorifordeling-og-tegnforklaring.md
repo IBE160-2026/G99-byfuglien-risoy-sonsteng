@@ -2,7 +2,7 @@
 title: 'Story 1.4: Kategorifordeling og tegnforklaring i årshjulet'
 type: 'feature'
 created: '2026-12-03'
-status: 'in-progress'
+status: 'done'
 route: 'dispatch'
 review_loop_iteration: 0
 baseline_commit: '48a11d1affcecca9f515cceeee7ff0cc1a140bb5'
@@ -62,12 +62,12 @@ Linjer og atferd gjelder koden på `feat/1-5-opprette-aktivitet`.
 ## Tasks & Acceptance
 
 **Execution:**
-- [ ] `client/src/arshjul/kategorifordeling.ts`, `tests/client/kategorifordeling.test.ts` -- sortert fordeling, to største og N; alle matriseradene
-- [ ] `client/src/felles/Kategorimerke.tsx` + CSS, `tests/client/Kategorimerke.test.tsx` -- pille med kode og valgfritt antall; kan gjenbrukes (UX-DR11)
-- [ ] `client/src/arshjul/Tegnforklaring.tsx` + CSS, `tests/client/Tegnforklaring.test.tsx` -- overskriften «Tegnforklaring» og ni koder med fulle navn i listens rekkefølge
-- [ ] `client/src/arshjul/Arshjul.tsx` + CSS, `tests/client/Arshjul.test.tsx` -- merker, restindikator på to linjer, tilgjengelig navn, tom måned
-- [ ] `client/src/App.tsx`, `App.css`, `tests/client/App.test.tsx` -- tegnforklaringen vises alltid, også under henting, ved feil og i tomt år
-- [ ] `README.md` -- status
+- [x] `client/src/arshjul/kategorifordeling.ts`, `tests/client/kategorifordeling.test.ts` -- sortert fordeling, to største og N; alle matriseradene
+- [x] `client/src/felles/Kategorimerke.tsx` + CSS, `tests/client/Kategorimerke.test.tsx` -- pille med kode og valgfritt antall; kan gjenbrukes (UX-DR11)
+- [x] `client/src/arshjul/Tegnforklaring.tsx` + CSS, `tests/client/Tegnforklaring.test.tsx` -- overskriften «Tegnforklaring» og ni koder med fulle navn i listens rekkefølge
+- [x] `client/src/arshjul/Arshjul.tsx` + CSS, `tests/client/Arshjul.test.tsx` -- merker, restindikator på to linjer, tilgjengelig navn, tom måned
+- [x] `client/src/App.tsx`, `App.css`, `tests/client/App.test.tsx` -- tegnforklaringen vises alltid, også under henting, ved feil og i tomt år
+- [x] `README.md` -- status
 
 **Acceptance Criteria:**
 - Given matriseradene, when de testes, then utfallet er som angitt [automatisk]
@@ -82,9 +82,37 @@ Linjer og atferd gjelder koden på `feat/1-5-opprette-aktivitet`.
 
 ## Implementation Notes
 
+**Implementert 2026-12-04 (KI-agent), test først.** Eierskapet er avklart: Lars har overtatt Story 1.4, og Sebastian har bekreftet at den ikke var påbegynt (opplyst av Lars 4.12). Det erstatter punktet «Ikke avgjort» under «Før implementering»; `feat/1-5-opprette-aktivitet` er merget inn i branchen. Sprintplanen oppdateres i eget endringsforslag (PR #19).
+
+**Agentprøve i hodeløs Edge** (ikke den manuelle kontrollen): datasettene «20 på sju kategorier», «tresifrede tall» i alle tolv måneder og et blandet sett. Minste margin til sektorlinje / ytterkant: 2,3 / 2,9 px ved 720 px, 12,5 / 13,4 px ved 820 px, 20,7 / 21,8 px ved 900 px (målt på nytt etter reviewrettelsene). Ingen bokser overlapper parvis, ingen tekst under 16 px, ingen avkuttede merker. Ved 1920, 1536 og 1366 px: ingen vannrett rulling eller overlapp. Ved 1024 og 800 px: alle ni rader nås med loddrett rulling; vannrett rulling gjenstår fordi tekstkolonne og hjul er bredere enn vinduet. Margene ved 720 px er små og bare målt med Segoe UI. Chrome er ikke prøvd.
+
+**Etter review 2026-12-04:** `patch`-funnene er rettet (ingen tom hjulkolonne under henting og ved feil, tester av linjeavstander og rutenettkobling, `overflow: visible` på merkeflaten, hjulspesifikk avstand flyttet til hjulets stilark, fiktive planfiler i `docs/testplan/planfiler/`). Den nye linjetesten fant 0,4 px overlapp, så linjeavstandene i sektoren er justert. Bruddpunktene er målt: 1440 × 900 trenger 1374 av 1377 px, 1580 px trenger 1499 av 1517 px; ingen vannrett rulling ved 1440 × 900, 1579 × 1000 eller 1580 × 1000, med og uten meldingsstripe. Marginen ved 1440 × 900 er 3 px og bare målt med Segoe UI.
+
 ## Spec Change Log
 
 ## Review Triage Log
+
+Review 2026-12-04, tre lag (BH = Blind Hunter, EC = Edge Case Hunter, VG = Verification Gap). Ingen `high`; ingen `intent_gap` eller `bad_spec`.
+
+| # | Lag | Funn | Vurdering | Rute | Grunnlag |
+|---|-----|------|-----------|------|----------|
+| 1 | VG | Ingen test holder linjene i sektoren fra hverandre eller merkeflaten større enn null | medium | patch | Forhåndsverifisert; test lagt til |
+| 2 | VG | Rutenettkoblingen i F1 er bare delvis kontrollert | low | patch | Forhåndsverifisert; tester lagt til |
+| 3 | VG | Tom hjulkolonne under henting og ved feil | low | patch | Kolonnen fjernes uten hjul |
+| 4 | BH | Samme som forrige | low | patch | Samme rettelse |
+| 5 | EC | Samme som forrige | low | patch | Samme rettelse |
+| 6 | BH | Bruddpunktene 1580 og 1440×900 er ikke målt i kantene | maybe-false | patch | Avgjøres ved måling, som er gjort sammen med rettelsene; se Implementation Notes |
+| 7 | BH | Stilarktesten kontrollerer ikke bruddpunktene | low | patch | Test utvidet |
+| 8 | BH | «Får plass i sektoren» har ingen regresjonsvern | medium | patch | Samme test som funn 1 |
+| 9 | BH | Merkene kan kappes i den faste merkeflaten | low | patch | `overflow: visible` |
+| 10 | BH | Ingen måte å laste datasettene til den manuelle kontrollen | low | patch | Fiktive planfiler i `docs/testplan/data/` |
+| 11 | BH | Kodene i hjulet er ikke koblet til navnene for skjermleser | low | avvist | Det tilgjengelige navnet følger kriteriet; en ny kobling er et UX-valg (tas i Narrator-kontrollen) |
+| 12 | BH | Visuell rekkefølge avviker fra leserekkefølgen i smale vinduer; tegnforklaringen er ikke klebrig | low | avvist | Plasseringen er godkjent i spesifikasjonen; tegnforklaringen har ingen fokuserbare elementer |
+| 13 | BH | Synlighetstesten for tegnforklaringen er smal og skjør | low | avvist | Ubetydelig; en bedre test krever layout i nettleser |
+| 14 | BH | Det delte merket arver en hjulspesifikk avstand | low | patch | Flyttet til hjulets stilark |
+| 15 | BH | Konstantblokk, filhode og README | low | patch | Rettet |
+| 16 | EC | Stor minste skriftstørrelse i nettleseren gir overlapp | low | avvist | Krever uvanlig innstilling; fiksen krever måling og skalering |
+| 17 | EC | Femsifrede antall får ikke plass | low | avvist | Urealistisk datamengde; tall over 999 er utenfor spesifikasjonens kontroll |
 
 ## Design Notes
 
