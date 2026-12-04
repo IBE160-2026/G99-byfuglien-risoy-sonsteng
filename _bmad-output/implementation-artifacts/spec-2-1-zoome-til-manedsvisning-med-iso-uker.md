@@ -2,7 +2,7 @@
 title: 'Story 2.1: Zoome fra årshjulet til månedsvisning med ISO-uker'
 type: 'feature'
 created: '2026-12-02'
-status: 'draft'
+status: 'ready-for-dev'
 route: 'dispatch'
 review_loop_iteration: 0
 context:
@@ -86,6 +86,8 @@ context:
 ## Spec Change Log
 
 **2026-12-03 – Lars støtter spesifikasjonen, med vilkår.** «Jeg støtter spesifikasjonen for Story 2.1, inkludert heltallsberegning av ISO-uker. Arkitekturavviket avklares med Elias før denne løsningen implementeres.» Stabling på umergede avhengigheter er godkjent («forutsatt separate branches og korrekt merge-rekkefølge»). Status står som `draft` til avklaringen med Elias foreligger.
+
+**2026-12-04 – godkjent ved CHECKPOINT 1 av Lars Tellef Risøy.** «Story 2.1 ved CHECKPOINT 1, inkludert spesifikasjonen, samtlige dokumenterte avvik, heltallsbasert ISO-ukeberegning, fokushåndtering og stabling på 1.5. Dokumenter nødvendige presiseringer gjennom bmad-correct-course. Ingen ny forhåndsbekreftelse fra Elias er nødvendig innenfor vedtatt arkitektur.» Godkjenningen erstatter vilkåret om arkitekturavklaring 2026-12-03. Kontrollert: `date-fns` står i arkitekturspinens teknologitabell, ikke i noen AD-regel; AD-5 følges. Elias informeres; ingen bekreftelse fra Elias er registrert.
 
 ## Review Triage Log
 
