@@ -18,9 +18,10 @@ import './NyAktivitetModal.css';
 
 /* Microcopy marked [FORELØPIG] in the story spec awaits approval (Sebastian). */
 const TEKST = {
-  mislyktes: 'Lagringen mislyktes. Ingen endringer er lagret. Prøv igjen.',
+  // Says nothing about the plan: an earlier call, also from a closed form, may still be saved. (Lars 2026-12-04)
+  mislyktes: 'Lagringsforsøket mislyktes. Prøv igjen.', // [FORELØPIG]
   lagrer: 'Lagrer … «Avbryt» og «Lagre» er utilgjengelige til appen har svart.', // [FORELØPIG]
-  usikker: 'Fikk ikke svar fra appen. Aktiviteten kan være lagret. Kontroller planen før du prøver igjen.', // [FORELØPIG]
+  usikker: 'Aktiviteten kan være lagret. Kontroller planen før du prøver igjen.', // [FORELØPIG]
   sperret: 'Lagre er utilgjengelig til planen er hentet på nytt.', // [FORELØPIG]
   henter: 'Henter planen …', // [FORELØPIG]
   ikkeFunnet:
