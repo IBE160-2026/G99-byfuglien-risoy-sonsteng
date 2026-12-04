@@ -229,13 +229,20 @@ describe('sperrede felt', () => {
 
 const IDAG = '2026-12-02'; // a Wednesday
 
-function ProveDatofelt({ start = '', onEndre }: { start?: string; onEndre?: (v: string) => void }) {
+interface ProveDatofeltProps {
+  start?: string;
+  onEndre?: (v: string) => void;
+  startmaned?: { ar: number; maned: number };
+}
+
+function ProveDatofelt({ start = '', onEndre, startmaned }: ProveDatofeltProps) {
   const [verdi, setVerdi] = useState(start);
   return (
     <Datofelt
       etikett="Startdato (obligatorisk)"
       feltnavn="startdato"
       idag={IDAG}
+      startmaned={startmaned}
       verdi={verdi}
       onEndre={(v) => {
         setVerdi(v);
@@ -288,6 +295,42 @@ describe('Datofelt med datovelger', () => {
       expect(datofelt().value).toBe(tekst);
     },
   );
+
+  it.each(['', '24.12.2026', 'tull'])(
+    'med startmåned åpner den på måneden uten forhåndsvalgt dato, med fokus på den 1. (feltet har «%s»)',
+    (tekst) => {
+      render(<ProveDatofelt start={tekst} startmaned={{ ar: 2026, maned: 3 }} />);
+      apneVelger();
+      expect(screen.getByText('Mars 2026')).toBeTruthy();
+      expect(velger()!.querySelector('[aria-selected="true"], [aria-pressed="true"]')).toBeNull();
+      expect(iFokus()).toBe('1. mars 2026');
+      expect(velger()!.querySelector('[aria-current="date"]')).toBeNull();
+      expect(datofelt().value).toBe(tekst);
+    },
+  );
+
+  it('med startmåneden til «i dag» får dagen i dag fokus', () => {
+    render(<ProveDatofelt startmaned={{ ar: 2026, maned: 12 }} />);
+    apneVelger();
+    expect(iFokus()).toBe('2. desember 2026');
+    expect(dag('2. desember 2026').getAttribute('aria-current')).toBe('date');
+  });
+
+  it('med startmåned samme månedsnummer et annet år får den 1. fokus', () => {
+    render(<ProveDatofelt startmaned={{ ar: 2027, maned: 12 }} />);
+    apneVelger();
+    expect(iFokus()).toBe('1. desember 2027');
+  });
+
+  it('åpner på startmåneden igjen etter at brukeren har bladd og lukket', () => {
+    render(<ProveDatofelt startmaned={{ ar: 2026, maned: 3 }} />);
+    apneVelger();
+    fireEvent.click(screen.getByRole('button', { name: 'Neste måned' }));
+    expect(screen.getByText('April 2026')).toBeTruthy();
+    fireEvent.click(velgerknapp());
+    apneVelger();
+    expect(screen.getByText('Mars 2026')).toBeTruthy();
+  });
 
   it('viser uken fra mandag, med datoene under riktig ukedag', () => {
     render(<ProveDatofelt />);
