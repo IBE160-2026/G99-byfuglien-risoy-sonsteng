@@ -1,4 +1,5 @@
 import type { RequestHandler } from 'express';
+import { forbidden } from './api-error';
 
 /**
  * AD-1, presisering 2026-12-02: reject (403) every /api request whose Origin
@@ -7,7 +8,7 @@ import type { RequestHandler } from 'express';
  * (for example text/plain) needs no CORS preflight and carries this server's
  * own Host, so the Host check alone does not stop a foreign web page.
  * Requests without Origin (curl, tests, same-origin GET) are accepted. The
- * answer is the same plain-text 403 as the Host check; no new error code.
+ * answer is { code, message } like every other error (AD-17); no new error code.
  */
 export const originCheck: RequestHandler = (req, res, next) => {
   const origin = req.headers.origin;
@@ -21,5 +22,6 @@ export const originCheck: RequestHandler = (req, res, next) => {
     next();
     return;
   }
-  res.status(403).type('text/plain; charset=utf-8').send('Forbudt: ukjent opphav.');
+  // [FORELØPIG] wording.
+  next(forbidden('Forespørselen ble avvist fordi den kom fra en annen nettside. Åpne appen på adressen terminalen viser, og prøv igjen.'));
 };

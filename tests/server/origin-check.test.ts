@@ -1,6 +1,6 @@
 /**
  * Presisering av AD-1 (2026-12-02, review of PR #10, D1): /api rejects (403,
- * the same plain-text answer as the Host check) requests whose Origin header
+ * as { code, message } after AD-17, like the Host check) requests whose Origin header
  * is not this server's own address. A simple POST (text/plain) from a foreign
  * web page needs no preflight and passes the Host check, so without this a
  * foreign page could start analyses. Requests without Origin (curl, tests,
@@ -12,6 +12,7 @@ import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import type { AnalysisProvider } from '../../server/core/ports';
 import { createTextExtractor } from '../../server/adapters/tekstuttrekk/index';
 import { createApp } from '../../server/http/app';
+import { FeilSvar } from '../../shared/api';
 import viteConfig from '../../vite.config';
 import { closeServer, memoryPlanStore, postBytes, startTestServer } from './helpers';
 import { lagDocx } from './kontrolldokumenter';
@@ -68,7 +69,11 @@ describe('Origin-sjekk for /api (AD-1)', () => {
     leverandor.analyser.mockClear();
     const res = await analyser(lagOrigin(port));
     expect(res.status).toBe(403);
-    expect(res.body).toBe('Forbudt: ukjent opphav.');
+    expect(res.headers['content-type']).toMatch(/application\/json/);
+    expect(FeilSvar.parse(JSON.parse(res.body))).toEqual({
+      code: 'VALIDATION_FAILED',
+      message: expect.stringContaining('en annen nettside'),
+    });
     expect(leverandor.analyser).not.toHaveBeenCalled();
   });
 
@@ -80,36 +85,51 @@ describe('Origin-sjekk for /api (AD-1)', () => {
   });
 });
 
-describe('Vite-proxyen i npm run dev skriver om Origin til serverens adresse', () => {
+describe('Vite-proxyen i npm run dev skriver bare om utviklingsserverens egen Origin', () => {
+  const MAL = 'http://127.0.0.1:3000';
+
+  beforeAll(() => {
+    vi.stubEnv('PORT', '3000');
+  });
+
+  afterAll(() => {
+    vi.unstubAllEnvs();
+  });
+
   function proxyReqHandler() {
     const config = typeof viteConfig === 'function' ? viteConfig({ command: 'serve', mode: 'test' }) : viteConfig;
     const api = (config as { server: { proxy: Record<string, { target: string; configure: (p: EventEmitter) => void }> } })
       .server.proxy['/api']!;
     const proxy = new EventEmitter();
     api.configure(proxy);
-    return { target: api.target, emit: (req: unknown) => proxy.emit('proxyReq', req) };
-  }
-
-  function falskReq(origin?: string) {
-    const headers = new Map<string, string>(origin === undefined ? [] : [['origin', origin]]);
-    return {
-      headers,
-      getHeader: (navn: string) => headers.get(navn.toLowerCase()),
-      setHeader: (navn: string, verdi: string) => headers.set(navn.toLowerCase(), verdi),
+    /** What the proxy sends on, given the Origin the browser sent to port 5173. */
+    return (origin?: string) => {
+      const headers = new Map<string, string>(origin === undefined ? [] : [['origin', origin]]);
+      const proxyReq = {
+        getHeader: (navn: string) => headers.get(navn.toLowerCase()),
+        setHeader: (navn: string, verdi: string) => headers.set(navn.toLowerCase(), verdi),
+      };
+      proxy.emit('proxyReq', proxyReq, { headers: origin === undefined ? {} : { origin } });
+      return headers.get('origin');
     };
   }
 
-  it('erstatter Origin fra utviklingsserveren med målet for proxyen', () => {
-    const { target, emit } = proxyReqHandler();
-    const req = falskReq('http://127.0.0.1:5173');
-    emit(req);
-    expect(req.headers.get('origin')).toBe(target);
+  it.each(['http://127.0.0.1:5173', 'http://localhost:5173'])('skriver om %s til serverens adresse', (origin) => {
+    expect(proxyReqHandler()(origin)).toBe(MAL);
+  });
+
+  it.each([
+    'https://evil.example',
+    'null',
+    'http://evil.localhost:8999',
+    'http://127.0.0.1:5174',
+    'https://127.0.0.1:5173',
+    'http://127.0.0.1:5173.evil.example',
+  ])('sender %s uendret videre, så serveren avviser den', (origin) => {
+    expect(proxyReqHandler()(origin)).toBe(origin);
   });
 
   it('legger ikke til Origin når nettleseren ikke sendte den', () => {
-    const { emit } = proxyReqHandler();
-    const req = falskReq();
-    emit(req);
-    expect(req.headers.has('origin')).toBe(false);
+    expect(proxyReqHandler()()).toBeUndefined();
   });
 });

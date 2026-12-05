@@ -5,8 +5,10 @@
  * - 200 OK, 201 Created (POST /api/activities)
  * - 400 VALIDATION_FAILED: missing or invalid field, unknown field, wrong type or invalid JSON
  * - 413 VALIDATION_FAILED: request body larger than MAX_JSON_BYTES
+ * - 403 VALIDATION_FAILED: wrong Host or Origin (AD-1)
  * - 404 NOT_FOUND
- * - 500 STORE_CORRUPT, STORE_WRITE_FAILED and INTERNAL_ERROR (the plan is unchanged)
+ * - 500 STORE_CORRUPT and STORE_WRITE_FAILED (the plan is unchanged)
+ * - 500 INTERNAL_ERROR: unknown outcome; a change may have been saved
  *
  * POST /api/analyze (Story 3.3a; the plan is never changed):
  * - 200 AnalyzeResponse
