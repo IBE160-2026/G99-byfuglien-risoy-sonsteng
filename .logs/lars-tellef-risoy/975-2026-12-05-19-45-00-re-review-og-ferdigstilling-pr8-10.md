@@ -92,3 +92,19 @@ Dokumentere at Elias og Sebastian har godkjent utsettelsen av ordlydsgodkjenning
 ### Åpne punkter
 - PR #10 venter på Approve og merge.
 - KI-loggen mangler tillegg for handlingene etter commit og fletting (push, merge av #8 og #9, utsettelsen).
+
+## 2026-12-05 — correct course for ordlydsutsettelsen og KI-loggtillegg (Lars T Risøy)
+
+### Oppgave
+Legge fram KI-loggtillegget for godkjenning og kontrollere utsettelsen mot AGENTS.md og `bmad-correct-course`, uten commit eller push.
+
+### Plan
+- Vurder beslutningsnivå, følg sjekklisten avgrenset, og skriv KI-loggutkastet utenfor repoet.
+
+### Resultat
+- Tillegg til sprint change proposal 2026-12-05 og én henvisning i spec 3.3a; ukommittert da loggen ble skrevet.
+- KI-loggutkast venter på kontroll. Tester ikke kjørt.
+
+### Åpne punkter
+- Correct course-tillegget og KI-loggtillegget er godkjent av Lars 2026-12-05, med klarsignal til commit og push på #10.
+- KI-logg og sesjonslogg for sluttføringen (denne pushen, Approve, merge og status) føres samlet i den avsluttende status-PR-en.
