@@ -50,8 +50,9 @@
 - [x] 2026-12-05 [ferdigstilling-pr8-10](989-2026-12-05-10-35-00-ferdigstilling-pr8-10.md) — bekreft `VALIDATION_FAILED` for 403 fra vert- og Origin-sjekken (bekreftet av Elias; løst 2026-12-05)
 - [ ] 2026-12-05 [ferdigstilling-pr8-10](989-2026-12-05-10-35-00-ferdigstilling-pr8-10.md) — stikkprøve av demo-svarene mot testdokumentene
 - [x] 2026-12-05 [ferdigstilling-pr8-10](989-2026-12-05-10-35-00-ferdigstilling-pr8-10.md) — KI-logg for 5.12 kontrolleres, med rettelsen av røyktesten fra 2.12 (godkjent av Elias; løst 2026-12-05)
-- [ ] 2026-12-05 [ferdigstilling-pr8-10](989-2026-12-05-10-35-00-ferdigstilling-pr8-10.md) — PR #16: godkjenne utkastet til datert tillegg, deretter lagre og pushe
-- [ ] 2026-12-05 [ferdigstilling-pr8-10](989-2026-12-05-10-35-00-ferdigstilling-pr8-10.md) — PR #12: poste ny review (anbefalt Approve)
+- [x] 2026-12-05 [ferdigstilling-pr8-10](989-2026-12-05-10-35-00-ferdigstilling-pr8-10.md) — PR #16: godkjenne utkastet til datert tillegg, deretter lagre og pushe (løst 2026-12-05)
+- [x] 2026-12-05 [ferdigstilling-pr8-10](989-2026-12-05-10-35-00-ferdigstilling-pr8-10.md) — PR #12: poste ny review (anbefalt Approve) (løst 2026-12-05)
 - [ ] 2026-12-05 [ferdigstilling-pr8-10](989-2026-12-05-10-35-00-ferdigstilling-pr8-10.md) — arkitekturspinen: merk `date-fns` som ubrukt til ISO-uker
 - [x] 2026-12-05 [ferdigstilling-pr8-10](989-2026-12-05-10-35-00-ferdigstilling-pr8-10.md) — bekreft AD-11-presiseringen om `forventet-feltstatus.json` (bekreftet av Elias; løst 2026-12-05)
 - [ ] 2026-12-05 [ferdigstilling-pr8-10](989-2026-12-05-10-35-00-ferdigstilling-pr8-10.md) — send statusmelding til Lars og varsle Sebastian om re-review av #8–#10
+- [ ] 2026-12-05 [ferdigstilling-pr8-10](989-2026-12-05-10-35-00-ferdigstilling-pr8-10.md) — PR #16: ny review og godkjenning etter det daterte tillegget
