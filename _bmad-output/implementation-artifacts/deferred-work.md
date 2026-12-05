@@ -104,6 +104,7 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-2-3-dagsoversikt.md`
   summary: FR-13-scenariet i testene avviker én dag fra F2-mocken for «Førstehjelpskurs».
   evidence: Rekkefølgen start, slutt, tittel gir ellers sen start 19.03 og bare tre aktiviteter uten blokk; presiseres i `epics.md` eller mocken ved neste correct-course.
+
 ## Deferred from: manuell kontroll (2026-12-05) of spec-1-5-opprette-aktivitet-i-skjema.md
 
 - source_spec: `_bmad-output/implementation-artifacts/spec-1-5-opprette-aktivitet-i-skjema.md`
