@@ -579,6 +579,78 @@ describe('F5: ukjent utfall', () => {
     expect(deletes()).toHaveLength(2);
   });
 
+  // Two fetches for the same activity overlap: one from a closed F5, one from the new F5 (review PR #29, M1).
+  describe('overlappende planhentinger for samme aktivitet', () => {
+    const endret = { ...mote, tittel: 'Flyttet møte' };
+
+    async function toHentinger() {
+      apneBekreftelsen();
+      const eldst = await ukjentMedUtsattPlan();
+      fireEvent.click(knapp('Avbryt'));
+      const nyest = utsatt();
+      fetchMock.mockReturnValueOnce(nyest.lofte);
+      fireEvent.click(knapp('Slett'));
+      expect(gets()).toHaveLength(2);
+      return { eldst, nyest };
+    }
+
+    const kreverBekreftelse = () => {
+      expect(handlinger()).toEqual(['Avbryt', 'Slett likevel']);
+      expect(primar()).toEqual(['Avbryt']);
+      expect(deletes()).toHaveLength(1);
+    };
+
+    it('eldre «uavklart» før nyere «ikke funnet»: bekreftelsen kreves', async () => {
+      const { eldst, nyest } = await toHentinger();
+      await act(async () => eldst.svar(planSvar(endret, annen)));
+      await act(async () => nyest.svar(planSvar(mote, annen)));
+      await waitFor(() => expect(avsnittene()).toEqual([TEKST.ikkeFunnet]));
+      kreverBekreftelse();
+    });
+
+    it('nyere «uavklart» før eldre «ikke funnet»: det eldre svaret senker ikke kravet', async () => {
+      const { eldst, nyest } = await toHentinger();
+      await act(async () => nyest.svar(planSvar(endret, annen)));
+      await act(async () => eldst.svar(planSvar(mote, annen)));
+      await waitFor(() => expect(avsnittene()).toEqual([TEKST.uavklart]));
+      kreverBekreftelse();
+    });
+
+    it('eldre «uavklart» etter at nyere «ikke funnet» er vist: første trykk sender ikke, men ber om bekreftelse', async () => {
+      const { eldst, nyest } = await toHentinger();
+      await act(async () => nyest.svar(planSvar(mote, annen)));
+      await waitFor(() => expect(handlinger()).toEqual(['Avbryt', 'Prøv igjen']));
+      await act(async () => eldst.svar(planSvar(endret, annen)));
+      if (handlinger().includes('Prøv igjen')) slett('Prøv igjen');
+      await waitFor(() => expect(avsnittene()).toEqual([TEKST.uavklart]));
+      kreverBekreftelse();
+      expect(document.activeElement).toBe(melding());
+      fetchMock.mockResolvedValueOnce(ok());
+      slett('Slett likevel');
+      await waitFor(() => expect(finnDialog()).toBeNull());
+      expect(deletes()).toHaveLength(2);
+    });
+
+    it.each([
+      ['en bekreftet feil', (kall: ReturnType<typeof utsatt>) => kall.svar(feilsvar(500, 'STORE_WRITE_FAILED'))],
+      ['et ukjent utfall', (kall: ReturnType<typeof utsatt>) => kall.brudd(new TypeError('brudd'))],
+    ])('eldre «uavklart» mens et nytt DELETE pågår: kravet består etter %s', async (_navn, avslutt) => {
+      const { eldst, nyest } = await toHentinger();
+      await act(async () => nyest.svar(planSvar(mote, annen)));
+      await waitFor(() => expect(handlinger()).toEqual(['Avbryt', 'Prøv igjen']));
+      const sletting = utsatt();
+      fetchMock.mockReturnValueOnce(sletting.lofte);
+      fetchMock.mockResolvedValueOnce(planSvar(mote, annen));
+      slett('Prøv igjen');
+      await act(async () => eldst.svar(planSvar(endret, annen)));
+      await act(async () => avslutt(sletting));
+      await waitFor(() => expect(handlinger()).toEqual(['Avbryt', 'Slett likevel']));
+      expect(primar()).toEqual(['Avbryt']);
+      expect(minne.get(mote.id)?.uavklart ?? true).toBe(true);
+      expect(deletes()).toHaveLength(2);
+    });
+  });
+
   it('et gammelt GET-svar mens et nytt DELETE pågår, går ikke tapt når slettingen lykkes', async () => {
     apneBekreftelsen();
     const gammel = await ukjentMedUtsattPlan();

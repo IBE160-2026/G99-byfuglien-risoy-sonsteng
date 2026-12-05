@@ -187,8 +187,17 @@ export function Slettebekreftelse(egenskaper: SlettebekreftelseEgenskaper) {
 
   const fokuserMeldingen = () => setMeldingsfokus((n) => n + 1);
 
+  /**
+   * A fetch from an earlier, closed F5 for the activity can answer «uavklart»
+   * after this one has read the memory; that demand holds here too.
+   */
+  function krevesBekreftelse(aktivitetId: string): boolean {
+    if (siste.current.ukjenteSlettinger.get(aktivitetId)?.uavklart) maBekreftes.current = true;
+    return maBekreftes.current;
+  }
+
   /** The buttons for the next attempt, after one that did not delete. */
-  const nesteForsok = () => setForsok(maBekreftes.current ? 'likevel' : 'igjen');
+  const nesteForsok = () => setForsok(krevesBekreftelse(siste.current.aktivitet.id) ? 'likevel' : 'igjen');
 
   /** «Avbryt» and Esc. */
   function lukk() {
@@ -212,6 +221,13 @@ export function Slettebekreftelse(egenskaper: SlettebekreftelseEgenskaper) {
     const na = faseNa.current;
     if (na === 'sletter' || na === 'henter' || na === 'henting-feilet') return;
     const { aktivitet: sendt, aktiviteter: forrige } = siste.current;
+    // The demand came after the buttons were shown: this press sends nothing.
+    if (krevesBekreftelse(sendt.id) && forsok !== 'likevel') {
+      byttFase({ navn: 'uavklart' });
+      setForsok('likevel');
+      fokuserMeldingen();
+      return;
+    }
     byttFase({ navn: 'sletter' });
 
     const utfall = await utforSkriving({
@@ -223,7 +239,7 @@ export function Slettebekreftelse(egenskaper: SlettebekreftelseEgenskaper) {
     if (utfall.utfall === 'lagret') {
       fjern(sendt, erSlettet(sendt));
     } else if (utfall.utfall === 'ukjent') {
-      const uavklart = maBekreftes.current;
+      const uavklart = krevesBekreftelse(sendt.id);
       ukjentKall.current = { forrige, sendt, uavklart };
       siste.current.ukjenteSlettinger.set(sendt.id, ukjentKall.current);
       fokuserMeldingen();
