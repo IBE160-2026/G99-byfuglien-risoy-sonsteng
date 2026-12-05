@@ -68,9 +68,13 @@ context:
 - [x] `tests/client/DemoMerke.test.tsx` + klient -- merke ved `true`, ikke ved `false`/feil/ugyldig svar, F1 uten merke og lastetekst før svar, ingen lukkeknapp.
 - [x] `server/main.ts`, `server/http/app.ts` -- kobling.
 - [x] `tests/server/demo-manifest.test.ts` + `tests/server/manifest-kontroll.ts` (review av PR #8, 2026-12-02) -- hvert `*_FIKTIV`-dokument i `testdata/` (utenom `eval/`) står i manifestet eller i `UNNTAK` med begrunnelse; ingen demo-svar uten oppføring; kontrollene kjøres også mot et kontrolldokument i midlertidig mappe; `eval/`-vakten skiller ikke mellom store og små bokstaver.
-- [ ] Manifest og demo-svar for Lars' fiktive testdokumenter -- oppføringer og hasher, demo-svar for de 15 kanttilfellene, minst ett tomt svar (FR-19), minst én .docx og én PDF, den skannede PDF-en i `UNNTAK` og kontroll mot dekningsmatrisen (AC1, AC2, AC4/AC5 mot ekte dokumenter). Venter på testdokumentene.
+- [x] Manifest og demo-svar for Lars' fiktive testdokumenter -- oppføringer og hasher, demo-svar for de 15 kanttilfellene, minst ett tomt svar (FR-19), minst én .docx og én PDF, den skannede PDF-en i `UNNTAK` og kontroll mot dekningsmatrisen (AC1, AC2, AC4/AC5 mot ekte dokumenter). Utført 2026-12-05 (se Spec Change Log).
+- [x] `tests/server/tekstuttrekk.test.ts` + adapter -- manuelle linje-, side- og spalteskift i .docx gir linjeskift; ingenting annet endres.
+- [x] `tests/server/merkekontroll.ts` -- fiktiv-merking i hver topptekst (.docx) og på hver PDF-side, adskilt fra appens uttrekk.
+- [x] `tests/server/manifest-kontroll.ts` (re-review 2026-12-02, N8-2 til N8-4) -- feilnavngitte dokumenter avvises, etterlatte filer ignoreres, negative tester for avvisningsgrenene.
+- [x] `tests/server/demo-kanttilfeller.test.ts` -- én test per demo-kanttilfelle mot de ekte demo-svarene.
 
-**Acceptance Criteria:** som i Story 3.1 i `epics.md`. Kriteriene om selve dokumentene, dekningsmatrisen og de 15 demo-kanttilfellene venter på Lars' dokumenter.
+**Acceptance Criteria:** som i Story 3.1 i `epics.md`. Dokumentene, dekningsmatrisen og demo-kanttilfellene er verifisert 2026-12-05, med avvikene i Spec Change Log.
 
 ## Implementation Notes
 
@@ -90,6 +94,13 @@ context:
   - «Geiten» (brukernavnet til Elias) erstattet med fullt navn i beslutningen i Intent.
   - Prosessmerknad: Storyen ble startet før det story-spesifikke oppstartsminimumet i `epics.md` var oppfylt (én .docx, én tekst-PDF, den skannede PDF-en og dekningsmatrisen). Sprintplanen tillater oppstart mot avtalte grensesnitt, men Story 3.1 har et eget minimum.
   - Sjekkpunkt: Specen ble skrevet og implementert i samme økt 2026-12-01 uten stopp ved CHECKPOINT 1 i `bmad-build`. Den ble ikke godkjent eksplisitt av et menneske før implementeringen. Se KI-loggen `docs/ki-logg/2026-12-01-story-3-1-demo-modus.md`.
+
+- **2026-12-05, ferdigstilling mot testdokumentene på `main` (cbae060):**
+  - **Avvik fra AC (årsskiftet):** akseptansekriteriet oppgir 30.12.2026–02.01.2027. TEST-02 har 28.12.2026–08.01.2027, som beholdes (Lars 2026-12-03 og 2026-12-04). Demo-svaret følger dokumentet. Teksten i `epics.md` er ikke endret; det skjer eventuelt via `bmad-correct-course`.
+  - **Presisering av C-1/AC (merking):** gjennomgående topptekst teller som merking i teksten når den kontrolleres særskilt (godkjent av Elias Wahlquist Sønsteng 2026-12-03).
+  - **Tekstuttrekk:** `mammoth.extractRawText` droppet manuelle linjeskift. Adapteren går nå gjennom dokumenttreet med samme regler pluss linjeskift for brudd (besluttet av Lars: rettes i uttrekket, ikke i dokumentene). TEST-01 og TEST-03 har ny teksthash.
+  - **Demo-svar:** 48 forslag i fire dokumenter og ett tomt svar, skrevet av KI-agenten fra dokumentteksten. De er ikke eval-fasit og er ikke kontrollert av et menneske ennå.
+  - **Test først:** linjeskifttestene og dekningstesten i manifestet var røde før endringen. Merkekontrollen, de nye negative testene og kanttilfelletestene ble skrevet i samme steg som koden og svarene.
 
 ## Review Triage Log
 
@@ -133,4 +144,5 @@ context:
 
 **Manual checks:**
 - `npm run demo` i nettleser: merket i toppfeltet, stiplet 2 px ramme (Elias, før PR).
+- Innholdet i demo-svarene mot dokumentene: stikkprøve av et menneske (ikke gjort).
 - Ingen midlertidige filer: kontrollert ved kodeinspeksjon (bare buffer-API).

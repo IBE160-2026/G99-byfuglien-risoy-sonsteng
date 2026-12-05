@@ -70,8 +70,34 @@ function escapeXml(tekst: string): string {
 
 /** A minimal .docx with one paragraph per line. */
 export function lagDocx(avsnitt: readonly string[] = KONTROLLTEKST): Uint8Array {
-  const body = avsnitt.map((a) => `<w:p><w:r><w:t xml:space="preserve">${escapeXml(a)}</w:t></w:r></w:p>`).join('');
+  return lagDocxMedKropp(
+    avsnitt.map((a) => `<w:p><w:r><w:t xml:space="preserve">${escapeXml(a)}</w:t></w:r></w:p>`).join(''),
+  );
+}
+
+/** A minimal .docx with the given WordprocessingML as the body, for breaks, tabs and tables. */
+export function lagDocxMedKropp(body: string, topptekster: readonly string[] = [KONTROLLTEKST[0]]): Uint8Array {
+  const W = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"';
+  const R = 'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"';
+  const referanser = topptekster.map((_, i) => `<w:headerReference w:type="default" r:id="rIdH${i + 1}"/>`).join('');
   return zip([
+    ...topptekster.map((tekst, i) => ({
+      name: `word/header${i + 1}.xml`,
+      data: Buffer.from(`<w:hdr ${W}><w:p><w:r><w:t>${escapeXml(tekst)}</w:t></w:r></w:p></w:hdr>`),
+    })),
+    {
+      name: 'word/_rels/document.xml.rels',
+      data: Buffer.from(
+        '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+          topptekster
+            .map(
+              (_, i) =>
+                `<Relationship Id="rIdH${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/header" Target="header${i + 1}.xml"/>`,
+            )
+            .join('') +
+          '</Relationships>',
+      ),
+    },
     {
       name: '[Content_Types].xml',
       data: Buffer.from(
@@ -96,8 +122,8 @@ export function lagDocx(avsnitt: readonly string[] = KONTROLLTEKST): Uint8Array 
       name: 'word/document.xml',
       data: Buffer.from(
         '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
-          '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">' +
-          `<w:body>${body}</w:body></w:document>`,
+          `<w:document ${W} ${R}>` +
+          `<w:body>${body}<w:sectPr>${referanser}</w:sectPr></w:body></w:document>`,
       ),
     },
   ]);
