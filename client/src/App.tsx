@@ -80,6 +80,8 @@ export function App({ klokke }: AppEgenskaper) {
   const [lagret, setLagret] = useState<Aktivitet | null>(null);
   /** The open activity, shown in the one modal for F3–F5. */
   const aktivitetsmodal = useApenAktivitet(plan.status === 'klar' ? plan.aktiviteter : null);
+  /** As it is in the plan now, so the message follows a later edit of the activity. */
+  const meldt = lagret && ((plan.status === 'klar' && plan.aktiviteter.find((a) => a.id === lagret.id)) || lagret);
   const nyAktivitetRef = useRef<HTMLButtonElement>(null);
   /** For controls in the strip that disappear when used. */
   const fokuserNyAktivitet = () => nyAktivitetRef.current?.focus();
@@ -129,7 +131,7 @@ export function App({ klokke }: AppEgenskaper) {
       </header>
       {/* Always rendered, so its live region announces a new message. */}
       <LagretMelding
-        aktivitet={lagret}
+        aktivitet={meldt}
         vist={vistManed ?? { ar: valgtAr }}
         // The link disappears when used; the month view puts the focus on its title.
         onApneManed={setVistManed}
@@ -199,7 +201,19 @@ export function App({ klokke }: AppEgenskaper) {
           onLukk={() => setSkjemaApent(false)}
         />
       )}
-      {aktivitetsmodal.apen && <AktivitetModal {...aktivitetsmodal.apen} onLukk={aktivitetsmodal.lukk} />}
+      {/* An activity is only open when the plan is fetched. */}
+      {aktivitetsmodal.apen && plan.status === 'klar' && (
+        <AktivitetModal
+          {...aktivitetsmodal.apen}
+          onVisning={aktivitetsmodal.byttVisning}
+          onLukk={aktivitetsmodal.lukk}
+          idag={idag(klokke)}
+          startmaned={vistManed ?? undefined}
+          aktiviteter={plan.aktiviteter}
+          onPlanEndret={settAktiviteter}
+          startHenting={startHenting}
+        />
+      )}
     </div>
   );
 }

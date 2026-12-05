@@ -15,7 +15,7 @@ interface ModalProps {
 
 function tabulatorstopp(rot: HTMLElement): HTMLElement[] {
   const kandidater = rot.querySelectorAll<HTMLElement>('a[href], button, input, select, textarea, [tabindex]');
-  return [...kandidater].filter((el) => el.tabIndex >= 0 && !el.matches(':disabled'));
+  return [...kandidater].filter((el) => el.tabIndex >= 0 && !el.matches(':disabled') && !el.closest('[hidden]'));
 }
 
 /**

@@ -13,7 +13,18 @@ const kurs: Aktivitet = { ...aktivitet('2026-03-18'), tittel: 'Førstehjelpskurs
 
 function vis() {
   const onLukk = vi.fn();
-  render(<AktivitetModal aktivitet={kurs} visning="detaljer" onLukk={onLukk} />);
+  render(
+    <AktivitetModal
+      aktivitet={kurs}
+      visning="detaljer"
+      onVisning={() => {}}
+      onLukk={onLukk}
+      idag="2026-03-02"
+      aktiviteter={[kurs]}
+      onPlanEndret={() => {}}
+      startHenting={() => () => {}}
+    />,
+  );
   return { onLukk, dialog: screen.getByRole('dialog') };
 }
 
@@ -31,13 +42,14 @@ describe('den felles aktivitetsmodalen', () => {
     expect(document.activeElement).toBe(dialog);
   });
 
-  it('holder fokus inne med «Lukk» som eneste tabulatorstopp', () => {
+  it('holder fokus inne med «Rediger» først og «Lukk» sist', () => {
     const { dialog } = vis();
+    const rediger = screen.getByRole('button', { name: 'Rediger' });
     const lukk = screen.getByRole('button', { name: 'Lukk' });
     expect(fireEvent.keyDown(dialog, { key: 'Tab', shiftKey: true })).toBe(false);
     expect(document.activeElement).toBe(lukk);
     expect(fireEvent.keyDown(lukk, { key: 'Tab' })).toBe(false);
-    expect(document.activeElement).toBe(lukk);
+    expect(document.activeElement).toBe(rediger);
   });
 
   it.each([

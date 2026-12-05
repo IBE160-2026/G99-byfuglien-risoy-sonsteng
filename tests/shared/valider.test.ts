@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { MAX_NOTE_CHARS } from '../../shared/grenser';
-import { valider, type AktivitetFelter } from '../../shared/valider';
+import { formaterAntall, valider, type AktivitetFelter } from '../../shared/valider';
 
 const gyldig: AktivitetFelter = {
   tittel: 'Skyteøvelse',
@@ -137,5 +137,31 @@ describe('valider() med datoformat «visning» (klienten)', () => {
   it('standardformatet er uendret ÅÅÅÅ-MM-DD (serveren)', () => {
     expect(valider(visning).feltstatus.startdato).toEqual({ status: 'ugyldig', arsak: 'startdato er ikke en gyldig dato' });
     expect(valider(gyldig).gyldig).toBe(true);
+  });
+});
+
+describe('bare mellomrom (Story 1.6)', () => {
+  it.each([' ', '\t', '\n', ' \t\r\n '])('tittel og ansvarsområde «%j» får egen årsak', (tekst) => {
+    const arsak = 'feltet kan ikke bare inneholde mellomrom';
+    const { feltstatus } = med({ tittel: tekst, ansvarsomrade: tekst });
+    expect(feltstatus.tittel).toEqual({ status: 'manglende', arsak });
+    expect(feltstatus.ansvarsomrade).toEqual({ status: 'manglende', arsak });
+  });
+
+  it('et helt tomt felt har fortsatt årsaken «ikke fylt ut»', () => {
+    const { feltstatus } = med({ tittel: '', ansvarsomrade: '' });
+    expect(feltstatus.tittel).toEqual({ status: 'manglende', arsak: 'tittel er ikke fylt ut' });
+    expect(feltstatus.ansvarsomrade).toEqual({ status: 'manglende', arsak: 'ansvarsområde er ikke fylt ut' });
+  });
+});
+
+describe('formaterAntall', () => {
+  it.each([
+    [0, '0'],
+    [120, '120'],
+    [5000, '5 000'],
+    [1234567, '1 234 567'],
+  ])('%i skrives «%s»', (antall, tekst) => {
+    expect(formaterAntall(antall)).toBe(tekst);
   });
 });
