@@ -94,3 +94,10 @@
   summary: Windows Narrator leste ikke meldingsstripen etter lagring (D2, tilgjengelighetsavvik; medium). Story 1.5 krever at meldingen annonseres via `aria-live` (`epics.md`).
   evidence: Manuell kontroll av Lars 2026-12-05 i Edge på `d3394eb`, gjentatt test: Narrator leste starten av nettsiden, med årshjulet og «Ny aktivitet», men ikke stripen. D3b (knappenavn i stripen) er ikke særskilt bekreftet. Årsaken er ikke undersøkt. Lars: ingen kodeendring nå; vurderes sammen med de øvrige tilgjengelighetsfunnene før endelig godkjenning. Ansvar: Lars.
   status: Rettet 2026-12-06 under mandat B9 (meldingen settes inn to animasjonsrammer etter at bakgrunnen er aktiv igjen; se specens Spec Change Log). Gjenstår: Narrator-kontroll i Edge og Chrome (D2 og D3b).
+
+## Deferred from: code review of spec-2-1-zoome-til-manedsvisning-med-iso-uker.md (2026-12-06)
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-2-1-zoome-til-manedsvisning-med-iso-uker.md`
+  summary: De fire avvikene i 2.1 (heltalls-ISO-uker uten `date-fns`, `isoUke` gir `{ uke, ar }`, `ukerIManed`, tomt rutenett i tom måned) er godkjent av Lars 2026-12-04, men ikke ført i `epics.md` og arkitekturen (low).
+  evidence: `epics.md` og senere stories nevner fortsatt `aar` og `ukerIMaaned`; rettes med `bmad-correct-course` før 2.2 bygger på funksjonene. Elias er bare informert; ingen bekreftelse registrert.
+

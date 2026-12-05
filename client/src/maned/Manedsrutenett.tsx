@@ -3,10 +3,10 @@
  * the month, Monday first, with the days outside the month marked. Story 2.2 puts
  * the activities in it; until then they only decide whether the month is empty.
  */
-import { useEffect, useState } from 'react';
 import type { Aktivitet } from '../../../shared/api';
 import { bererManed, manedFor, ukerIManed } from '../../../shared/dato';
 import { manedOgAr, manedstittel } from '../felles/manednavn';
+import { Statusomrade } from '../felles/Statusomrade';
 import './Manedsrutenett.css';
 
 /** Column heading, and the full name a screen reader may use for it. */
@@ -32,17 +32,12 @@ export function Manedsrutenett({ ar, maned, aktiviteter }: ManedsrutenettEgenska
   // Only activities that touch the calendar month count, not those in the neighbouring months' days (M6-1).
   const tom = !aktiviteter.some((a) => bererManed(a.startdato, a.sluttdato, ar, maned));
 
-  // A status region must exist before its text, or a screen reader may not read it.
-  const [montert, setMontert] = useState(false);
-  useEffect(() => {
-    setMontert(true);
-  }, []);
-
   return (
     <div>
-      <p className="manedsrutenett__status" role="status">
-        {montert && tom ? `Ingen aktiviteter er lagt inn i ${manedOgAr({ ar, maned })}.` /* [FORELØPIG] */ : ''}
-      </p>
+      <Statusomrade
+        className="manedsrutenett__status"
+        tekst={tom ? `Ingen aktiviteter er lagt inn i ${manedOgAr({ ar, maned })}.` /* [FORELØPIG] */ : ''}
+      />
       <table className="manedsrutenett tabular-nums" aria-label={manedstittel({ ar, maned })}>
         <thead>
           <tr>
