@@ -50,9 +50,26 @@ export function App({ klokke }: AppEgenskaper) {
   const [skjemaApent, setSkjemaApent] = useState(false);
   /** The activity the message strip is about; it stays until «Lukk» or a new save. */
   const [lagret, setLagret] = useState<Aktivitet | null>(null);
+  /** A saved activity whose message waits for the background to be active again (D2). */
+  const [ventendeMelding, setVentendeMelding] = useState<Aktivitet | null>(null);
   const nyAktivitetRef = useRef<HTMLButtonElement>(null);
   /** For controls in the strip that disappear when used. */
   const fokuserNyAktivitet = () => nyAktivitetRef.current?.focus();
+
+  // D2: the form closes and the background stops being inert in one commit. Text
+  // put into the live region in that same frame meets a region that is new to the
+  // accessibility tree, and Narrator did not read it. The message therefore comes
+  // two animation frames later, when the region is back in the tree.
+  useEffect(() => {
+    if (ventendeMelding === null || skjemaApent) return;
+    let ramme = requestAnimationFrame(() => {
+      ramme = requestAnimationFrame(() => {
+        setLagret(ventendeMelding);
+        setVentendeMelding(null);
+      });
+    });
+    return () => cancelAnimationFrame(ramme);
+  }, [ventendeMelding, skjemaApent]);
 
   // A status region must exist before its text, or a screen reader may not read it.
   const [montert, setMontert] = useState(false);
@@ -137,7 +154,7 @@ export function App({ klokke }: AppEgenskaper) {
           startHenting={startHenting}
           onLagret={(aktivitet) => {
             setSkjemaApent(false);
-            setLagret(aktivitet);
+            setVentendeMelding(aktivitet);
           }}
           onLukk={() => setSkjemaApent(false)}
         />
