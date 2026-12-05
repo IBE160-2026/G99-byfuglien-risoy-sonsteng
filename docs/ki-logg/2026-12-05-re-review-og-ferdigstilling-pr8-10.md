@@ -254,3 +254,126 @@ Målrettet re-review av PR #9 og #10, kvalitetsporter for #8–10, nettleserkont
 - Begge flettingene ga ventet konflikt i `sprint-status.yaml`; den øverste branchens `in-progress` ble beholdt.
 - Kontrollert: ren git-status, ingen konfliktmarkører, ingen endring i kode eller testdata mot origin, ren prøvemerge mot `main` (`da388ed`). `npm test`, `typecheck` og `build` er ikke kjørt.
 - Ikke pushet da tillegget ble skrevet.
+
+## Tillegg 2026-12-05: push, merge av PR #8 og #9 og utsettelse av ordlydsgodkjenningen
+
+- **Kontrollert av:** Lars Tellef Risøy (2026-12-05)
+- **KI-verktøy:** Claude Code (Claude Sonnet 5.5). ChatGPT-bruken er beskrevet øverst i loggen.
+- Tillegget dekker gjennomførte handlinger fram til det ble skrevet. Approve og merge av PR #10 dokumenteres senere, sammen med den avsluttende status-PR-en.
+
+**Prompt 9 (ordrett, limt inn):**
+
+> Jeg godkjenner commitene, flettingene og tillegget til KI-loggen.
+>
+> Behold Elias' KI-logg uendret, inkludert eksisterende etterstilte mellomrom.
+>
+> Innarbeid det godkjente KI-loggtillegget på #10 og commit.
+>
+> Jeg gir klarsignal til push av #8, #9 og #10 i denne rekkefølgen. Kontroller først at origin ikke har endret seg. Ingen force-push.
+>
+> Kontroller deretter CI, mergebarhet, head-commit og at prosjektets obligatoriske testkrav er oppfylt.
+>
+> B1 blokkerer ikke #8 eller #9.
+>
+> Etter merge skal storyene ferdigstilles gjennom avslutningssteget i bmad-code-review med eksisterende reviewfunn. Ikke gjenta fullstendig review.
+>
+> Presenter kun pushresultater, CI-status og eventuelle reelle blokkeringer.
+>
+> Stopp før Approve og merge.
+
+**Prompt 10 (ordrett, limt inn):**
+
+> Jeg har godkjent PR #8 på GitHub.
+>
+> Kontroller at godkjenningen er registrert, at head fortsatt er cf1be2f, at CI er grønn og at mergekravene er oppfylt.
+>
+> Jeg gir klarsignal til følgende:
+>
+> 1. Merge PR #8 med merge-commit, ikke squash eller rebase.
+> 2. Sett PR #9 sin base til main.
+> 3. Flett oppdatert origin/main inn i #9-branchen. Bevar begge utviklingsløpenes endringer ved eventuelle konflikter.
+> 4. Push #9 uten force-push og kontroller CI mot main.
+> 5. Kontroller at PR #10 fortsatt har korrekt base og avhengigheter.
+>
+> Ikke slett branchene ennå.
+>
+> Dokumenter gjennomførte handlinger i den løpende loggen.
+>
+> Presenter kort resultat, commit-ID-er, CI og eventuelle blokkeringer.
+>
+> Stopp før Approve og merge av #9. Ingen ny omfattende code review.
+
+**Prompt 11 (ordrett, limt inn):**
+
+> Jeg har godkjent PR #9 på GitHub.
+>
+> Kontroller at godkjenningen er registrert på 47d7136, at CI er grønn og at mergekravene er oppfylt.
+>
+> Jeg gir klarsignal til å:
+>
+> 1. Merge PR #9 med merge-commit, ikke squash eller rebase.
+> 2. Sette PR #10 sin base til main.
+> 3. Flette oppdatert origin/main inn i #10-branchen, inkludert den eksisterende lokale loggcommiten d57e746.
+> 4. Push #10 uten force-push og kontroller CI mot main.
+> 5. Kontrollere at PR #32 fortsatt har korrekt base og avhengigheter.
+>
+> Ikke slett branchene.
+>
+> Dokumenter handlingene i den løpende loggen.
+>
+> Presenter kort resultat, commit-ID-er, CI og reelle blokkeringer. Ingen ny omfattende review.
+>
+> Stopp før Approve og merge av #10. B1 må fortsatt avklares.
+
+**Prompt 12 (ordrett, limt inn):**
+
+> Elias og Sebastian har godkjent utsettelse av ordlydsgodkjenningen til Story 3.3b.
+>
+> Dokumenter beslutningen med henvisning til den faktiske godkjenningen. Oppdater specen for 3.3a, relevante oppfølgingspunkter og deferred-work.md. Sørg for at oppgaven overføres til Story 3.3b og ikke forsvinner.
+>
+> Inkluder eksisterende lokal loggcommit 0b821b2.
+>
+> Jeg gir klarsignal til commit og push av disse dokumentendringene på #10. Kontroller origin, head, CI og mergebarhet.
+>
+> Ingen endringer på PR #32. Ingen nye omfattende analyser eller reviews.
+>
+> Stopp før Approve og merge av #10.
+
+**Prompt 13 (ordrett, limt inn):**
+
+> Presenter det siste KI-loggtillegget i sin helhet for menneskelig godkjenning.
+>
+> Kontroller samtidig at overføringen av ordlydsgodkjenningen til Story 3.3b er håndtert i samsvar med AGENTS.md og bmad-correct-course. Gjennomfør kun eventuell nødvendig, avgrenset prosessoppfølging.
+>
+> Behold dokumentasjonen av den faktiske kilden til Elias' og Sebastians godkjenning. Ikke konstruer skriftlige godkjenninger.
+>
+> KI-loggtillegget skal dekke gjennomførte handlinger, ikke fremtidig Approve og merge. Disse dokumenteres senere i forbindelse med den avsluttende status-PR-en.
+>
+> Ingen ny teknisk review eller omfattende analyse.
+>
+> Stopp før commit, push, Approve og merge.
+
+**Hva KI leverte:**
+
+- Prompt 9: committet det godkjente KI-loggtillegget (`c0b37d5`) og sesjonsloggen (`3dccbf2`). Pushet `cf1be2f` (#8), `a1f136e` (#9) og `3dccbf2` (#10) uten force. CI grønn på Node 24 og 26 for alle tre.
+- Prompt 10: kontrollerte Lars' godkjenning av #8 (19:00 UTC på `cf1be2f`) og merget med merge-commit `9ce4e96`. Satte basen til #9 til `main`, flettet inn `main` uten konflikter (`47d7136`) og pushet. CI mot `main` grønn (run 47557200097).
+- Prompt 11: kontrollerte Lars' godkjenning av #9 (19:06 UTC på `47d7136`) og merget med merge-commit `4eabf4b`. Satte basen til #10 til `main`, flettet inn `main` uten konflikter (`05697b8`) og pushet. CI mot `main` grønn, 428 tester (run 47557801273). Fant at PR #32 har konflikt i `sprint-status.yaml` og Elias' `issues.md`; branchen ble ikke endret.
+- Prompt 12: dokumenterte utsettelsen av ordlydsgodkjenningen til Story 3.3b (`c6dbce5`) og pushet med sesjonsloggen (`1c5af02`). CI mot `main` grønn, 428 tester (run 47558696959).
+- Prompt 13: vurderte håndteringen mot AGENTS.md og `bmad-correct-course`, leste `checklist.md` og skrev et tillegg til sprint change proposal 2026-12-05. Skrev dette utkastet. Ingen commit eller push.
+
+**Hva vi endret og hvorfor:**
+
+- Utsettelsen flytter en forpliktelse mellom to stories. KI dokumenterte den først (prompt 12) uten å vurdere beslutningsnivå eller bruke `bmad-correct-course`. Vurderingen i prompt 13 er at den bør behandles som vesentlig endring, og correct course er derfor ført i etterkant, etter at `c6dbce5` var pushet.
+- KI la i `epics.md` til kravet «vedtatt ordlyd er innarbeidet i koden». Det går ut over den meddelte godkjenningen av utsettelsen og inngår i endringsforslaget til godkjenning.
+- Kilden for Elias' og Sebastians godkjenning er Lars' melding (prompt 12). KI fant ingen skriftlig godkjenning fra dem på GitHub, og ingen er konstruert.
+
+**Testing:**
+
+- CI (`npm ci`, `typecheck`, `test`, `build`) på Node 24 og 26 for pushede heads, som over. Ingen tester kjørt lokalt etter prompt 8.
+- Ingen kode eller testdata er endret i commitene fra prompt 9 til 12, utover det flettingene tok inn fra underliggende brancher og `main`.
+
+**Kontroll og avvik:**
+
+- Approve av #8 og #9 ble gitt av Lars på GitHub. KI har ikke godkjent noen PR.
+- Brancher er ikke slettet. PR #32 er ikke endret.
+- `sprint-status.yaml` er ikke endret etter den manuelle redigeringen som er beskrevet over.
