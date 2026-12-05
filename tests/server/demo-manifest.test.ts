@@ -199,10 +199,10 @@ describe('kontrollene i manifesttesten virker (kontrolldokument i midlertidig ma
     for (const n of navn) await rm(path.join(tmp, n));
   });
 
-  it('ser bort fra .DS_Store og Thumbs.db blant demo-svarene', async () => {
+  it('ser bort fra .DS_Store, Thumbs.db og forventet feltstatus blant demo-svarene', async () => {
     const mappe = path.join(tmp, 'bare-stoy');
     await mkdir(mappe);
-    for (const n of ['.DS_Store', 'Thumbs.db', 'manifest.json']) await writeFile(path.join(mappe, n), '');
+    for (const n of ['.DS_Store', 'Thumbs.db', 'manifest.json', 'forventet-feltstatus.json']) await writeFile(path.join(mappe, n), '');
     expect(await svarUtenOppforing(mappe, { dokumenter: [] })).toEqual([]);
   });
 

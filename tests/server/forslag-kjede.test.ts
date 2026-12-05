@@ -7,6 +7,7 @@ import { readFile, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { z } from 'zod';
 import { createDemoAnalysisProvider, DemoManifest, demoHash } from '../../server/adapters/demo/index';
 import { createTextExtractor } from '../../server/adapters/tekstuttrekk/index';
 import { AnalysisFailedError, lagAktivitetsforslag } from '../../server/core/forslag';
@@ -16,6 +17,21 @@ import { RaattSvar } from '../../shared/raaskjema';
 import { rensTekst } from '../../shared/tekst';
 import { KONTROLLTEKST } from './kontrolldokumenter';
 import { formatFraInnhold } from './manifest-kontroll';
+
+const FELT = ['tittel', 'ansvarsomrade', 'startdato', 'sluttdato', 'kategori', 'merknader'] as const;
+const Status = z.enum(['ok', 'usikker', 'manglende', 'ugyldig']);
+
+/** testdata/demo/forventet-feltstatus.json: per suggestion, the fields that are not «ok». */
+const ForventetFeltstatus = z.strictObject({
+  formatversjon: z.literal(1),
+  standardstatus: z.literal('ok'),
+  dokumenter: z.array(
+    z.strictObject({
+      svar: z.string(),
+      forslag: z.array(z.strictObject({ tittel: z.string(), unntak: z.partialRecord(z.enum(FELT), Status) })),
+    }),
+  ),
+});
 
 const signal = () => new AbortController().signal;
 const tekst = rensTekst(KONTROLLTEKST.join('\r\n'));
@@ -126,13 +142,23 @@ describe('lagAktivitetsforslag via demo-adapteren', () => {
 
 /**
  * The real demo answers in testdata/demo/ (AD-11, FR-30): every source excerpt
- * is verified and none is discarded. One test per manifest entry; the manifest
- * is empty until the test plan owner's documents arrive.
+ * is verified and none is discarded, and the field statuses after the core's
+ * processing match testdata/demo/forventet-feltstatus.json. Only the tests read
+ * that file.
  */
 describe('ekte demo-svar i testdata/demo/', () => {
   const testdataDir = path.resolve(import.meta.dirname, '../../testdata');
   const demoDir = path.join(testdataDir, 'demo');
   const manifest = DemoManifest.parse(JSON.parse(readFileSync(path.join(demoDir, 'manifest.json'), 'utf8')));
+  const forventet = ForventetFeltstatus.parse(
+    JSON.parse(readFileSync(path.join(demoDir, 'forventet-feltstatus.json'), 'utf8')),
+  );
+
+  async function analyser(dokument: string) {
+    const bytes = new Uint8Array(await readFile(path.join(testdataDir, dokument)));
+    const dokumenttekst = rensTekst(await createTextExtractor().trekkUt(bytes, format(bytes, dokument)));
+    return lagAktivitetsforslag(dokumenttekst, createDemoAnalysisProvider({ demoDir }), signal());
+  }
 
   function format(bytes: Uint8Array, dokument: string): Dokumentformat {
     const f = formatFraInnhold(bytes);
@@ -140,28 +166,36 @@ describe('ekte demo-svar i testdata/demo/', () => {
     return f;
   }
 
-  if (manifest.dokumenter.length === 0) {
-    it.todo('FR-30 mot ekte demo-svar: venter på testdokumentene (manifestet er tomt)');
-  }
-
-  // Review of PR #9 (P2, D1): kept until the field statuses of the real demo
-  // answers are checked against a test-only file of expected results in
-  // testdata/demo/. It must not disappear when the manifest gets entries.
-  it.todo('feltstatus for ekte demo-svar mot forventede resultater i testdata/demo/ (format avtales med Lars)');
+  it('har dokumenter i manifestet, og forventet feltstatus for hvert demo-svar', () => {
+    expect(manifest.dokumenter.length).toBeGreaterThan(0);
+    expect(forventet.dokumenter.map((d) => d.svar).sort()).toEqual(manifest.dokumenter.map((d) => d.svar).sort());
+  });
 
   for (const { dokument, svar } of manifest.dokumenter) {
     it(`«${dokument}»: alle kildeutdrag er verifisert, og ingen er forkastet`, async () => {
-      const bytes = new Uint8Array(await readFile(path.join(testdataDir, dokument)));
-      const dokumenttekst = rensTekst(await createTextExtractor().trekkUt(bytes, format(bytes, dokument)));
       const raatt = RaattSvar.parse(JSON.parse(await readFile(path.join(demoDir, svar), 'utf8')));
 
-      const forslag = await lagAktivitetsforslag(dokumenttekst, createDemoAnalysisProvider({ demoDir }), signal());
+      const forslag = await analyser(dokument);
 
       expect(forslag).toHaveLength(raatt.length);
       for (const [i, f] of forslag.entries()) {
         expect(f.kildeutdrag, `forslag ${i + 1}: forkastet utdrag`).toHaveLength(raatt[i]!.kildeutdrag.length);
         for (const u of f.kildeutdrag) expect(u.status, `forslag ${i + 1}: «${u.tekst}»`).toBe('verifisert');
       }
+    });
+
+    it(`«${dokument}»: feltstatusene er de forventede`, async () => {
+      const fasit = forventet.dokumenter.find((d) => d.svar === svar)!;
+      const faktisk = (await analyser(dokument)).map((f) => ({
+        tittel: f.tittel.verdi,
+        status: Object.fromEntries(FELT.map((felt) => [felt, f[felt].status])),
+      }));
+      expect(faktisk).toEqual(
+        fasit.forslag.map(({ tittel, unntak }) => ({
+          tittel,
+          status: Object.fromEntries(FELT.map((felt) => [felt, unntak[felt] ?? forventet.standardstatus])),
+        })),
+      );
     });
   }
 });
