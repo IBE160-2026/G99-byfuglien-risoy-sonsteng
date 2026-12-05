@@ -26,3 +26,6 @@
 - [x] 2026-11-30 [story-1-2-planstore-og-lagring](995-2026-11-30-19-19-03-story-1-2-planstore-og-lagring.md) — KI-logg for Story 1.2 må kontrolleres og godkjennes av Sebastian eller Lars (godkjent av Lars, 2026-11-30)
 - [x] 2026-11-30 [story-1-2-planstore-og-lagring](995-2026-11-30-19-19-03-story-1-2-planstore-og-lagring.md) — CI for PR-en til Story 1.2 må bli grønn; sett deretter Story 1.2 til `done` etter review (review av Lars, satt til `done` 2026-11-30)
 - [ ] 2026-11-30 [story-1-2-planstore-og-lagring](995-2026-11-30-19-19-03-story-1-2-planstore-og-lagring.md) — Lars og Sebastian: ved start på Story 1.3–1.6, kryssjekk at `shared/`-datamodellen, `valider()` og `GET /api/activities` → `{ aktiviteter: [...] }` fra Story 1.2 samsvarer med deres stories
+- [ ] 2026-12-03 [review-pr-12-13-14-15](993-2026-12-03-16-25-00-review-pr-12-13-14-15.md) — før topptekst-presiseringen av fiktiv-merking (AC 3.1/C-1) inn i specen og KI-loggen for Story 3.1 når PR #8 oppdateres
+- [ ] 2026-12-03 [review-pr-12-13-14-15](993-2026-12-03-16-25-00-review-pr-12-13-14-15.md) — integrer toppfeltet (årvelger 1.3 + demo-merke 3.1) manuelt når Epic 1- og Epic 3-kjeden merges
+- [ ] 2026-12-03 [review-pr-12-13-14-15](993-2026-12-03-16-25-00-review-pr-12-13-14-15.md) — Approve PR #13 og #14 når Lars har notert de manuelle kontrollene
