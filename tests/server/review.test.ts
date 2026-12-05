@@ -16,7 +16,7 @@ import { MAX_JSON_BYTES } from '../../shared/grenser';
 import { createJsonPlanStore, type Filsystem } from '../../server/adapters/json-store';
 import { StoreCorruptError, type PlanStore } from '../../server/core/plan-store';
 import { createApp } from '../../server/http/app';
-import { closeServer, rawRequest, startTestServer } from './helpers';
+import { closeServer, postBytes, rawRequest, startTestServer } from './helpers';
 
 const gyldig: AktivitetInput = {
   tittel: 'Skyteøvelse',
@@ -397,8 +397,34 @@ describe('POST /api/review/commit (FR-25, FR-26, NFR-1)', () => {
     });
   });
 
-  // Written when PR #10 (originCheck on the api router, AD-1) is merged into main.
-  it.todo('avviser en forespørsel med fremmed Origin uten å lagre noe');
+  // AD-1, presisering 2026-12-02: originCheck on the api router covers this route.
+  describe('Origin (AD-1)', () => {
+    function fraOpphav(origin: string, contentType = 'application/json') {
+      const body = new TextEncoder().encode(JSON.stringify({ aktiviteter: [gyldig] }));
+      return postBytes(port, '/api/review/commit', body, { headers: { 'Content-Type': contentType, Origin: origin } });
+    }
+
+    it.each([
+      ['fremmed Origin', 'https://evil.example', 'application/json'],
+      ['fremmed Origin som text/plain (uten preflight)', 'https://evil.example', 'text/plain'],
+      ['Origin: null (sandkasse eller file://)', 'null', 'application/json'],
+    ])('avviser en forespørsel med %s uten å lagre noe', async (_navn, origin, contentType) => {
+      const kall = { list: 0, endre: 0 };
+      await start({ omslutt: tell(kall) });
+
+      const res = await fraOpphav(origin, contentType);
+      expect(res.status, res.body).toBe(403);
+      expect(FeilSvar.parse(JSON.parse(res.body)).code).toBe('VALIDATION_FAILED');
+      expect(kall).toEqual({ list: 0, endre: 0 });
+      expect(existsSync(fil)).toBe(false);
+    });
+
+    it('lagrer en forespørsel fra appens egen Origin', async () => {
+      const res = await fraOpphav(`http://127.0.0.1:${port}`);
+      expect(res.status, res.body).toBe(200);
+      expect((await hentPlan()).map((a) => a.tittel)).toEqual([gyldig.tittel]);
+    });
+  });
 
   describe('tom liste (AC5)', () => {
     it('svarer med tom liste og oppretter ikke planfilen', async () => {

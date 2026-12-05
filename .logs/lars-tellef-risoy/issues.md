@@ -42,3 +42,10 @@
 - [ ] 2026-12-02 [story-3-7a-spesifikasjon](983-2026-12-02-21-33-37-story-3-7a-spesifikasjon.md) — teste at `POST /api/review/commit` avviser fremmed `Origin` når PR #10 er integrert
 - [ ] 2026-12-02 [story-3-7a-spesifikasjon](983-2026-12-02-21-33-37-story-3-7a-spesifikasjon.md) — spørre Sebastian om status for Story 1.3 (ingen branch eller PR på remote 2.12)
 - [ ] 2026-12-02 [story-3-7a-spesifikasjon](983-2026-12-02-21-33-37-story-3-7a-spesifikasjon.md) — Elias: toppkommentaren i `shared/api.ts` sier at planen er uendret også ved `INTERNAL_ERROR`, som ikke gjelder etter vellykket lagring
+- [x] 2026-12-05 [re-review-og-ferdigstilling-pr8-10](975-2026-12-05-19-45-00-re-review-og-ferdigstilling-pr8-10.md) — Utsettelse av ordlydsgodkjenningen til Story 3.3b forankres med Elias og Sebastian. (løst 2026-12-05: godkjent av Elias og Sebastian; oppgaven følger Story 3.3b)
+- [ ] 2026-12-05 [re-review-og-ferdigstilling-pr8-10](975-2026-12-05-19-45-00-re-review-og-ferdigstilling-pr8-10.md) — Elias orienteres om presiseringen av AD-11 (kildefeil i eval-fasiten).
+- [ ] 2026-12-05 [re-review-og-ferdigstilling-pr8-10](975-2026-12-05-19-45-00-re-review-og-ferdigstilling-pr8-10.md) — TEST-04-perioden føres i eval-fasiten, uavhengig av demo-svarene.
+- [ ] 2026-12-05 [re-review-og-ferdigstilling-pr8-10](975-2026-12-05-19-45-00-re-review-og-ferdigstilling-pr8-10.md) — Presiseringen i testplanen og `epics.md` bevares ved fletting av PR #18 og #19.
+- [ ] 2026-12-05 [re-review-og-ferdigstilling-pr8-10](975-2026-12-05-19-45-00-re-review-og-ferdigstilling-pr8-10.md) — Story 3.1, 3.2 og 3.3a settes til `done` gjennom workflowen når kvalitetsportene er oppfylt.
+- [x] 2026-12-05 [re-review-og-ferdigstilling-pr8-10](975-2026-12-05-19-45-00-re-review-og-ferdigstilling-pr8-10.md) — KI-loggtillegg for push, merge av #8/#9 og utsettelsen av ordlydsgodkjenningen. (løst 2026-12-05)
+- [ ] 2026-12-05 [re-review-og-ferdigstilling-pr8-10](975-2026-12-05-19-45-00-re-review-og-ferdigstilling-pr8-10.md) — Avsluttende status-PR etter merge av #10: story-status gjennom `bmad-code-review`, og KI-logg og sesjonslogg for sluttføringen.

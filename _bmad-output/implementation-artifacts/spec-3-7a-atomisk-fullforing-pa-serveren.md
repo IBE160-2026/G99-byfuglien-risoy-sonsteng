@@ -81,7 +81,7 @@ Ny atferd i `tests/server/review.test.ts`: skriv testen, se den feile av oppgitt
 - [x] N4 AC5, Tom liste -- rødt: planfilen skrives. Tidlig retur
 - [x] N5 AC3, Samtidige skrivinger: hold første skriving tilbake til alle kall har nådd `endre()` -- ventet grønt (M1)
 - [x] N6 AC4, de øvrige radene -- ventet grønt (M2–M5)
-- [ ] N7 `it.todo` for fremmed `Origin`; er PR #10 merget før denne PR-en, merges `main` og testen skrives
+- [x] N7 `it.todo` for fremmed `Origin`; er PR #10 merget før denne PR-en, merges `main` og testen skrives (2026-12-06: `main` 090fc21 merget inn; testen skrevet, se N7 under)
 
 Er en test grønn før ny kode, vises den rød med en midlertidig mutasjon, som tilbakestilles og noteres i «Implementation Notes»:
 - M1: ny plan bygges av en `list()` hentet før `endre()` → samtidige skrivinger taper aktiviteter
@@ -125,7 +125,9 @@ Er en test grønn før ny kode, vises den rød med en midlertidig mutasjon, som 
 - Et element som ikke er objekt, får `{ indeks, felt: {} }`.
 - Samtidighetstesten har en tidsgrense på 2 s på den tilbakeholdte skrivingen, så mutasjon M1 gir tapte aktiviteter i stedet for en test som henger.
 
-**N7 – Origin ikke verifisert:** PR #10 var åpen 2026-12-04 (`gh pr view 10`), og `origin/main` (cbae060) har ingen `originCheck`. Testen står som `it.todo` i `tests/server/review.test.ts`. Den må skrives og være grønn før storyen ferdigstilles.
+**N7 – lukket 2026-12-06:** `main` (090fc21, med PR #10) er merget inn; eneste kodekonflikt var importblokken i `app.ts`, som ventet. `it.todo` er erstattet av fire tester i `tests/server/review.test.ts` › «Origin (AD-1)»: 403 `VALIDATION_FAILED` uten kall til lagringen og uten planfil for fremmed `Origin` (JSON og `text/plain`) og for `Origin: null`, og 200 med lagring for appens eget `Origin`. Mutasjonsprøve: med `api.use(originCheck)` fjernet feiler de tre avvisningstestene. `npm test` 469 grønne, typecheck og build uten feil.
+
+**N7 – Origin ikke verifisert (historikk):** PR #10 var åpen 2026-12-04 (`gh pr view 10`), og `origin/main` (cbae060) har ingen `originCheck`. Testen står som `it.todo` i `tests/server/review.test.ts`. Den må skrives og være grønn før storyen ferdigstilles.
 
 **Verifisert:** `npm test` 214 grønne og 1 todo (utgangspunkt 177), `npm run typecheck` uten feil, `npm run build` grønn. CI er ikke kjørt.
 
