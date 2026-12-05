@@ -2,7 +2,7 @@
 title: 'Story 1.4: Kategorifordeling og tegnforklaring i årshjulet'
 type: 'feature'
 created: '2026-12-03'
-status: 'done'
+status: 'in-progress'
 route: 'dispatch'
 review_loop_iteration: 0
 baseline_commit: '48a11d1affcecca9f515cceeee7ff0cc1a140bb5'
@@ -113,6 +113,27 @@ Review 2026-12-04, tre lag (BH = Blind Hunter, EC = Edge Case Hunter, VG = Verif
 | 15 | BH | Konstantblokk, filhode og README | low | patch | Rettet |
 | 16 | EC | Stor minste skriftstørrelse i nettleseren gir overlapp | low | avvist | Krever uvanlig innstilling; fiksen krever måling og skalering |
 | 17 | EC | Femsifrede antall får ikke plass | low | avvist | Urealistisk datamengde; tall over 999 er utenfor spesifikasjonens kontroll |
+
+### Review Findings
+
+Review 2026-12-06 (`bmad-code-review`, diffen `origin/feat/1-5-opprette-aktivitet...HEAD` for PR #22, uten mergen av 1.5/main og uten den 2930 linjer lange `FIKTIV-tresifrede-tall.json`). Fire lag kjørt som parallelle underagenter: BH (Blind Hunter), EC (Edge Case Hunter), VG (Verification Gap), AA (Acceptance Auditor). Reviewen er en ny runde; tidligere funn (M1 m.fl.) er ikke gjenåpnet. Ingen `high`; ingen kodeendring er funnet nødvendig.
+
+- [ ] [Review][Decision] Tegnforklaringen står under teksten, ikke «ved siden av hjulet», under 1580 px (og under 1440 × 900) — `epics.md` Story 1.4 og UX-DR14 sier «ved siden av hjulet»; spesifikasjonen (godkjent av Lars 2026-12-03, Design Notes) tillater å legge den under teksten til venstre når bredden ikke rekker. Motsetning mellom artefakter: enten godtas fallbacken og AC-ordlyden presiseres med `bmad-correct-course`, eller layouten endres. Avgjøres ikke i reviewen (AA, low; gjelder 1536 og 1366 px, som er blant de kontrollerte bredden i spesifikasjonen). [`client/src/App.css:64-82`]
+
+**Rejected** (verifisert; ingen patch):
+
+| Lag | Funn | Vurdering | Begrunnelse |
+|---|---|---|---|
+| BH, EC, VG, AA | Aktivitet med kategori utenfor de ni kodene telles i månedens antall, men ikke i merker, rest eller tilgjengelig navn | duplikat (medium) | Dekket av den samlede utsatte oppgaven «validering av planfilen ved lesing» (kategorier utenfor listen; M1 lukket av Sebastian). Ikke gjenåpnet; fiksen hører hjemme på lagringsnivå, ikke i visningen. |
+| BH | `FIKTIV-tresifrede-tall.json` mangler | false | Filen er sporet i git (`docs/testplan/planfiler/`) og er bare utelatt fra review-diffen som er sendt til lagene. |
+| BH, EC | Merkene kan flyte ut av sektoren (`MERKEFLATE` 150 px, firesifrede tall, forstørret tekst, Safari/Chrome) | false / utenfor omfang | `MERKEFLATE` er beholderen, ikke merkenes bredde; spesifikasjonen angir målte marginer (2,3 / 2,9 px ved 720 px, Segoe UI). Tall over 999 og forstørret tekst er utenfor det som kontrolleres (triage-rad 16–17); Chrome er en oppført manuell kontroll. |
+| BH | Tilgjengelig navn har bare bokstavkoder | false | Navnet følger kriteriet ordrett; triage-rad 11 (2026-12-04). |
+| VG, BH, EC | Layout, bruddpunkter og fokusring verifiseres bare som CSS-kildetekst og manuelt | duplikat (low) | Allerede ført i `deferred-work.md` (1.3: «selve layouten testes bare manuelt»; stilark-kobling). Ingen nettlesertest-infrastruktur i v1. |
+| AA | Vannrett rulling ved 1024 og 800 px | duplikat (low) | Ført i `deferred-work.md` (1.3, rulling ved enkelte skjermstørrelser) og i Implementation Notes; kriteriet krever bare loddrett nåbarhet. |
+| AA, BH | Datasettene er ikke testet ved 720/820/900 px i automatiserte tester | low, ikke verdt rettelse | Kriteriet er «agentprøve med målte bokser, deretter manuelt»; måling er notert i Implementation Notes. jsdom har ingen layout. |
+| EC | `:has()`-fallback, mediekursens bruddpunkter, test som leser første `@media`-blokk | low, ikke verdt rettelse | Moderne Edge/Chrome støtter `:has()`; ytterligere guards øker kompleksiteten uten merkbar nytte. |
+| BH | «Ny økt»-testene tester bare rekkefølgeuavhengighet; legend-markup; ni `filter`-kjøringer per måned; `testplan.md` ikke oppdatert; README-påstander | low / false | README-påstandene er sjekket: `server/main.ts` bruker `config.dataFile` også i demo-modus, og `--demo` leser ikke `.env`. Øvrig er kosmetikk eller ubetydelig ytelse. |
+| AA | Triage-rad 10 sier `docs/testplan/data/`, filene ligger i `planfiler/` | low | Rettelsen er en endring av spesifikasjonen under review; avvist. |
 
 ## Design Notes
 
