@@ -15,6 +15,9 @@ describe('shared/api', () => {
     });
     expect(FeilSvar.parse({ code: 'VALIDATION_FAILED', message: 'Feil.', details: [1] }).details).toEqual([1]);
     expect(() => FeilSvar.parse({ code: 'UKJENT', message: 'x' })).toThrow();
+    // Story 3.1: codes for unreadable documents and unknown demo documents (spine › Feilkoder).
+    expect(FeilSvar.parse({ code: 'DOCUMENT_UNREADABLE', message: 'x' }).code).toBe('DOCUMENT_UNREADABLE');
+    expect(FeilSvar.parse({ code: 'DEMO_UNKNOWN_DOCUMENT', message: 'x' }).code).toBe('DEMO_UNKNOWN_DOCUMENT');
     expect(() => FeilSvar.parse({ code: 'NOT_FOUND', message: '' })).toThrow();
   });
 });

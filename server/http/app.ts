@@ -4,10 +4,18 @@ import express from 'express';
 import type { StatusSvar } from '../../shared/api';
 import { MAX_JSON_BYTES } from '../../shared/grenser';
 import type { PlanStore } from '../core/plan-store';
+import type { AnalysisProvider, TextExtractor } from '../core/ports';
 import { createActivitiesRouter } from './activities';
 import { notFound } from './api-error';
 import { errorHandler } from './error-handler';
 import { hostCheck } from './host-check';
+
+/** Ports for document analysis, wired by server/main.ts (AD-8). Used by POST /api/analyze from Story 3.3a. */
+export interface AnalyseAdaptere {
+  textExtractor: TextExtractor;
+  /** The demo adapter in demo mode. Not wired in normal mode until Story 3.3a. */
+  analysisProvider?: AnalysisProvider;
+}
 
 export interface AppOptions {
   demoMode: boolean;
@@ -15,6 +23,8 @@ export interface AppOptions {
   planStore: PlanStore;
   /** Folder with the built client (client/dist). Omitted in tests that only use the API. */
   clientDistDir?: string;
+  /** Document analysis; not used by any route yet (Story 3.3a). */
+  analyse?: AnalyseAdaptere;
 }
 
 const CLIENT_NOT_BUILT =

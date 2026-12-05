@@ -1,4 +1,5 @@
 import { PRODUKTNAVN } from '../../shared/produkt';
+import { DemoMerke, useDemoModus } from './DemoMerke';
 import './App.css';
 
 /**
@@ -8,10 +9,13 @@ import './App.css';
  * DOM order gives the tab order top bar → main content (UX-DR39).
  */
 export function App() {
+  // Shown only when the server reports demoMode: true (AD-10).
+  const demoModus = useDemoModus();
   return (
     <div className="app">
       <header className="app-header">
         <span className="app-header__product">{PRODUKTNAVN}</span>
+        {demoModus && <DemoMerke />}
       </header>
       <main className="app-main">
         <section className="panel">
