@@ -7,6 +7,7 @@ import path from 'node:path';
 import { PRODUKTNAVN } from '../shared/produkt';
 import { createDemoAnalysisProvider } from './adapters/demo/index';
 import { createJsonPlanStore } from './adapters/json-store';
+import { createModelNotConfiguredProvider } from './adapters/model-not-configured';
 import { createTextExtractor } from './adapters/tekstuttrekk/index';
 import { ConfigError, parseConfig } from './config';
 import { createApp } from './http/app';
@@ -33,8 +34,8 @@ async function main(): Promise<void> {
   const planStore = createJsonPlanStore({ filsti: dataFile });
   const analyse = {
     textExtractor: createTextExtractor(),
-    // The demo adapter is wired only in demo mode (AD-10). Normal mode gets its provider in Story 3.3a.
-    ...(config.demoMode ? { analysisProvider: createDemoAnalysisProvider({ demoDir }) } : {}),
+    // The demo adapter only in demo mode (AD-10). Normal mode gives MODEL_NOT_CONFIGURED until Epic 4.
+    analysisProvider: config.demoMode ? createDemoAnalysisProvider({ demoDir }) : createModelNotConfiguredProvider(),
   };
   const app = createApp({ demoMode: config.demoMode, planStore, clientDistDir, analyse });
 

@@ -8,7 +8,7 @@ import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { demoHash, type DemoManifest } from '../../server/adapters/demo/index';
 import { createTextExtractor } from '../../server/adapters/tekstuttrekk/index';
-import type { Dokumentformat } from '../../server/core/ports';
+import { formatFraInnhold } from '../../server/core/analyse';
 import { RaattSvar } from '../../shared/raaskjema';
 import { rensTekst, sammenligningsnokkel } from '../../shared/tekst';
 import { merkefeil } from './merkekontroll';
@@ -26,13 +26,8 @@ export function erEvalSti(sti: string): boolean {
   return sti.split('/')[0]?.toLowerCase() === 'eval';
 }
 
-/** The file format from the first bytes, the same rule as the server. */
-export function formatFraInnhold(bytes: Uint8Array): Dokumentformat | undefined {
-  const start = Buffer.from(bytes.subarray(0, 4)).toString('latin1');
-  if (start.startsWith('PK')) return 'docx';
-  if (start === '%PDF') return 'pdf';
-  return undefined;
-}
+/** The file format from the first bytes: the server's own rule (review of PR #10, P7). */
+export { formatFraInnhold };
 
 /** Every `*_FIKTIV.docx|pdf` under `testdataDir`, outside eval/, as sorted paths with forward slashes. */
 export async function finnFiktiveDokumenter(testdataDir: string): Promise<string[]> {
