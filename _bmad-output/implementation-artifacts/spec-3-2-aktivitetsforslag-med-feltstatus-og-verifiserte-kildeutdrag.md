@@ -63,9 +63,9 @@ context:
 - [x] `tests/server/forslag-kjede.test.ts` -- kjeden med falsk leverandør (samme tekst inn og til verifisering, strukturfeil → `ANALYSIS_FAILED`, leverandørfeil slippes gjennom), og via demo-adapteren med kontrolltekst i midlertidig mappe; for hver oppføring i ekte manifest: alle kildeutdrag *verifisert*, ingen forkastet.
 - [x] `tests/server/forslag.test.ts` (review av PR #9, 2026-12-02) -- KI-*manglende* med ugyldig eller motstridende verdi blankes før `valider()` (`15. mars`, kategori `X`, startdato som ellers ville utløst datoregelen); kontrollert med mutasjon av `kiVerdi()`.
 - [x] `server/core/forslag.ts` -- `lagFelt` tar `kiStatus: KiStatus` (ikke `Feltstatus`), som råskjemaet.
-- [x] Feltstatus og kildeutdrag for ekte demo-svar -- maskinlesbar fil med forventede resultater i `testdata/demo/` som bare testene leser (format avtales med Lars), og test mot den. Utført 2026-12-05 med `testdata/demo/forventet-feltstatus.json`; formatet er foreslått til Lars og ikke bekreftet ennå.
+- [x] Feltstatus og kildeutdrag for ekte demo-svar -- maskinlesbar fil med forventede resultater i `testdata/demo/` som bare testene leser (format avtales med Lars), og test mot den. Utført 2026-12-05 med `testdata/demo/forventet-feltstatus.json`; formatet er godkjent av Lars Tellef Risøy 2026-12-05.
 
-**Acceptance Criteria:** som i Story 3.2 i `epics.md`. Automatisk: alle. Kriteriet om feltstatus mot dekningsmatrisen for ekte demo-svar venter på Lars' testdokumenter (manifestet er tomt); det låses av en egen test mot en fil med forventede resultater (se åpen oppgave), ikke av manifesttesten.
+**Acceptance Criteria:** som i Story 3.2 i `epics.md`. Automatisk: alle. Kriteriet om feltstatus for ekte demo-svar er verifisert 2026-12-05 av testen mot `testdata/demo/forventet-feltstatus.json`, ikke av manifesttesten.
 
 ## Design Notes
 
@@ -97,6 +97,10 @@ context:
   - Sjekkpunkt: Specen ble skrevet og implementert i samme økt 2026-12-01 uten stopp ved CHECKPOINT 1 i `bmad-build`. Elias godkjente specen, presiseringene og implementasjonen skriftlig kl. 14:55, etter implementeringen. Se KI-loggen `docs/ki-logg/2026-12-01-story-3-2-aktivitetsforslag.md`.
 
 - **2026-12-05, forventet feltstatus:** `testdata/demo/forventet-feltstatus.json` (`formatversjon` 1) har per demo-svar forslagenes titler i rekkefølge og bare feltene som ikke er `ok`. Forventningene er skrevet ut fra hva hvert demo-tilfelle skal vise, ikke generert fra kjernen. Manifestkontrollen ser bort fra filen (N9-1). `it.todo` er byttet ut med en test per dokument. Presisering av AD-11 ført i arkitekturens `.memlog.md`. Formatet venter på Lars' bekreftelse.
+- **2026-12-05, format godkjent:** Lars Tellef Risøy har godkjent formatet for `forventet-feltstatus.json` (kommentar i PR #9). Elias Wahlquist Sønsteng har bekreftet presiseringen av AD-11; bekreftelsen står i arkitekturens `.memlog.md` (PR #10).
+- **2026-12-05, menneskelig stikkprøve (A1):** Lars Tellef Risøy har med KI-støtte i ChatGPT godkjent 18 kontrollpunkter: K1–K17 (alle 13 forslag med forventet feltstatus ulik `ok` og ett vanlig forslag fra hvert av de fire dokumentene) og det tomme svaret for TEKNISK-02. Ingen mergeblokkerende avvik. Mindre merknader gjelder bevaring av tidsinformasjon i K7 og K17. K12 og K13 er tilsiktede kanttilfeller. K9 støtter presiseringen av årsskiftekriteriet. Begrensning: Kontrollen bygger på et arbeidsark med kildeutdrag; de fullstendige originaldokumentene er ikke kontrollert selvstendig, og enkelte felt kunne derfor ikke verifiseres fullt ut. Stikkprøven er ikke en evaluering av SM-3, og øvrige forslag er ikke kontrollert.
+- **2026-12-05, CHECKPOINT 1:** Lars Tellef Risøy har besluttet at den manglende gjennomføringen før implementering føres som prosessavvik. Ingen ny implementering kreves. Se tillegget i KI-loggen.
+- **2026-12-05, status (manuell redigering):** `sprint-status.yaml` er redigert manuelt til `in-progress`, etter regelen i statussteget i `bmad-code-review` (`step-04-present.md`) om uløste punkter. Workflowen er ikke kjørt, verken på nytt eller for dette steget. Det avviker fra regelen i AGENTS.md om at statusene settes av workflowene. `done` settes gjennom workflowen når kvalitetsportene er oppfylt.
 
 ## Review Triage Log
 
