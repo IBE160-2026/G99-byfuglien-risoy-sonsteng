@@ -79,6 +79,11 @@ Kjørt 2026-12-03 med tekstuttrekket og analysepipelinen fra `origin/feat/3-3a-a
 
 Merkingen er funnet øverst på hver side, og ikke andre steder, i Words eksport av .docx-filene og i PDF-ene. Den skannede PDF-en er kontrollert visuelt.
 
+### Rettet 2026-12-05 (Story 3.1)
+
+- **Merkekontrollen** er bygget slik forslaget over beskriver, i `tests/server/merkekontroll.ts`, uten ny avhengighet (presiseringen av akseptansekriteriet ble godkjent av Elias 2026-12-03). Den skannede PDF-en står i `UNNTAK` i manifesttesten.
+- **Manuelle linjeskift (punkt 1 under)** gir nå linjeskift i uttrekket. En test sammenligner med `mammoth.extractRawText` for hver .docx her: bare linjeskift er lagt til. Teksten og hashene for TEST-01 og TEST-03 er derfor endret fra målingene 3.12 (TEKNISK-02 har ingen manuelle linjeskift). Teksthashene står i `testdata/demo/manifest.json`.
+
 ### Kjente egenskaper ved tekstuttrekket
 
 Disse påvirker kildeutdrag i demo-svarene, kildeankre i eval-fasiten og hva språkmodellen får se. Dokumentenes layout er ikke endret for å omgå dem.
@@ -99,24 +104,24 @@ Tre ting holdes adskilt: **dokumentdekning** (hva dokumentteksten gir), **demo-s
 
 | # | Kanttilfelle | Dokumentdekning | Hvor (eksempler) | Demo-svar | Testet |
 |---|---|---|---|---|---|
-| 1 | Komplett forslag | I teksten | TEST-01: Adm.bef kontrollerer kursmateriell tirsdag 9. februar | Ikke laget | Nei |
-| 2 | Éndagsaktivitet | I teksten | TEST-01: backbrief 08.02; TEST-03: instruktør- og koordineringsmøte 06.12.2027 | Ikke laget | Nei |
-| 3 | Frist med én dato | I teksten | TEST-02: erfaringer innen 18.12.2026; TEST-03: dagsprogram innen 19.11.2027 | Ikke laget | Nei |
-| 4 | Flerdagsaktivitet over årsskiftet (30.12.2026–02.01.2027) | **Delvis** | TEST-02: samlet erfaringsarbeid **28.12.2026–08.01.2027** (se avvik A) | Ikke laget | Nei |
-| 5 | Manglende ansvarsområde | I teksten | TEST-02: gjennomgang av materiellregnskap uke 2, «Ansvarlig fastsettes senere»; TEST-01: samtalerunde om trivsel | Ikke laget | Nei |
-| 6 | Usikker kategori | Grunnlag | TEST-01: faglig erfaringsutveksling med erfaringsgjennomgang og faglig påfyll | Ikke laget | Nei |
-| 7 | Manglende sluttdato | I teksten | TEST-01: individuell oppfølging av rekrutter påbegynnes 16. februar | Ikke laget | Nei |
-| 8 | Usikker sluttdato | I teksten | TEST-01: oppfølgende materiellgjennomgang fra 22. februar, «forventes ferdig 3. mars» | Ikke laget | Nei |
-| 9 | Ukeangivelse uten dag → manglende dato | I teksten | TEST-01: O-møte uke 5; TEST-02: uke 47 og uke 2, 2027; TEST-04: halvårssamtaler uke 23 | Ikke laget | Nei |
-| 10 | Sluttdato før startdato slik dokumentet angir den | I teksten | TEST-04: rydd og vask av arbeidsrom **02.–01.06.2027** (bevisst feil) | Ikke laget | Nei |
-| 11 | Merknad over flere avsnitt | Grunnlag | TEST-03: troppenes oppdrag (3.3.5); TEST-04: telling i fase 2 | Ikke laget | Nei |
-| 12 | Merknad over `MAX_NOTE_CHARS` (5 000) | Demo-svar | Besluttet: ordrene utvides ikke kunstig | Ikke laget | Nei |
-| 13 | Forslag uten kildeutdrag | Demo-svar | – | Ikke laget | Nei |
-| 14 | Forslag med flere kildeutdrag | Grunnlag | TEST-04: hovedtelling TR1 står i pkt. 3.2, 3.3.3 og 3.4; TEST-01: backbrief i 3.2 og 3.3.2 | Ikke laget | Nei |
-| 15 | Kildeutdrag som bare avviker i mellomrom eller linjeskift | Grunnlag | TEST-02: linjeskift i spaltene | Ikke laget | Nei |
-| – | Tomt demo-svar (FR-19) | I teksten | TEKNISK-02 | Ikke laget | Nei |
+| 1 | Komplett forslag | I teksten | TEST-01: Adm.bef kontrollerer kursmateriell tirsdag 9. februar | `test-01-frostlys.json`: «Adm.bef kontrollerer kursmateriell» | Ja |
+| 2 | Éndagsaktivitet | I teksten | TEST-01: backbrief 08.02; TEST-03: instruktør- og koordineringsmøte 06.12.2027 | `test-03-vinterutdanning.json`: «Instruktør- og koordineringsmøte» | Ja |
+| 3 | Frist med én dato | I teksten | TEST-02: erfaringer innen 18.12.2026; TEST-03: dagsprogram innen 19.11.2027 | `test-02-vinterbro.json`: «Send erfaringer til NK KP» | Ja |
+| 4 | Flerdagsaktivitet over årsskiftet (28.12.2026–08.01.2027) | I teksten | TEST-02: samlet erfaringsarbeid **28.12.2026–08.01.2027** | `test-02-vinterbro.json`: «Samlet erfaringsarbeid», 28.12.2026–08.01.2027 | Ja |
+| 5 | Manglende ansvarsområde | I teksten | TEST-02: gjennomgang av materiellregnskap uke 2, «Ansvarlig fastsettes senere»; TEST-01: samtalerunde om trivsel | `test-02-vinterbro.json`: «Administrativ gjennomgang av materiellregnskap» | Ja |
+| 6 | Usikker kategori | Grunnlag | TEST-01: faglig erfaringsutveksling med erfaringsgjennomgang og faglig påfyll | `test-01-frostlys.json`: «Faglig erfaringsutveksling» | Ja |
+| 7 | Manglende sluttdato | I teksten | TEST-01: individuell oppfølging av rekrutter påbegynnes 16. februar | `test-01-frostlys.json`: «Individuell oppfølging av rekrutter …» | Ja |
+| 8 | Usikker sluttdato | I teksten | TEST-01: oppfølgende materiellgjennomgang fra 22. februar, «forventes ferdig 3. mars» | `test-01-frostlys.json`: «Oppfølgende gjennomgang av kursmateriell» | Ja |
+| 9 | Ukeangivelse uten dag → manglende dato | I teksten | TEST-01: O-møte uke 5; TEST-02: uke 47 og uke 2, 2027; TEST-04: halvårssamtaler uke 23 | `test-01-frostlys.json`: «O-møte for øvelse FROSTLYS» | Ja |
+| 10 | Sluttdato før startdato slik dokumentet angir den | I teksten | TEST-04: rydd og vask av arbeidsrom **02.–01.06.2027** (bevisst feil) | `test-04-materiellkontroll.json`: «Rydd og vask av arbeidsrom» | Ja |
+| 11 | Merknad over flere avsnitt | Grunnlag | TEST-03: troppenes oppdrag (3.3.5); TEST-04: telling i fase 2 | `test-03-vinterutdanning.json`: «Troppenes oppdrag ved vinterutdanningen» | Ja |
+| 12 | Merknad over `MAX_NOTE_CHARS` (5 000) | Demo-svar | Besluttet: ordrene utvides ikke kunstig | `test-03-vinterutdanning.json`: «Planlegge gjenstående MÅ-utdanning» | Ja |
+| 13 | Forslag uten kildeutdrag | Demo-svar | – | `test-03-vinterutdanning.json`: «Personlig klargjøring» | Ja |
+| 14 | Forslag med flere kildeutdrag | Grunnlag | TEST-04: hovedtelling TR1 står i pkt. 3.2, 3.3.3 og 3.4; TEST-01: backbrief i 3.2 og 3.3.2 | `test-04-materiellkontroll.json`: «Hovedtelling TR1» (tre utdrag) | Ja |
+| 15 | Kildeutdrag som bare avviker i mellomrom eller linjeskift | Grunnlag | TEST-02: linjeskift i spaltene | `test-02-vinterbro.json`: «Samlet erfaringsarbeid» (utdrag over linjeskift i spaltene) | Ja |
+| – | Tomt demo-svar (FR-19) | I teksten | TEKNISK-02 | `teknisk-02-uten-aktiviteter.json`: tom liste | Ja |
 
-Ingen av de 15 tilfellene er verifisert med demo-svar. «Ikke laget» gjelder `origin/feat/3-1-demo-modus` til og med `c594256` (tomt manifest).
+Oppdatert 2026-12-05 (Story 3.1, PR #8): alle 15 tilfellene og det tomme svaret har demo-svar og en egen test i `tests/server/demo-kanttilfeller.test.ts`. «Testet» gjelder råsvaret mot dokumentteksten; feltstatusen etter kjernens behandling testes i Story 3.2. Tilfelle 4 samsvarer med akseptansekriteriet etter presiseringen 2026-12-05 (avvik A under). Tilfelle 12 og 13 er konstruert bare i demo-svaret.
 
 ### Annen variasjon i ordrene
 
@@ -127,10 +132,10 @@ Ingen av de 15 tilfellene er verifisert med demo-svar. «Ikke laget» gjelder `o
 - Uoverensstemmelse mellom hovedtekst og vedlegg (TEST-03): hovedteksten legger fellesleksjonene om kaldvær, ernæring og væskeinntak til onsdag formiddag, dagsprogrammet til tirsdag ettermiddag.
 - Kategorien «Annet» har ingen egen konstruert aktivitet.
 
-### Avvik som må avklares
+### Avklarte avvik
 
-- **A – årsskifteperioden:** Story 3.1 oppgir 30.12.2026–02.01.2027. TEST-02 har 28.12.2026–08.01.2027, og perioden beholdes (Lars 2026-12-03). Et demo-svar med datoene fra kriteriet vil ikke stemme med kildeutdraget. **Lars anbefaler gruppen** å presisere akseptansekriteriet så det samsvarer med perioden i dokumentet; det sentrale er å teste en aktivitet over årsskiftet. Ikke vedtatt, og `epics.md` er ikke endret (endring går via `bmad-correct-course`).
-- **B – sluttdato før startdato og eval-fasiten:** Story 3.1 sier at demo-kanttilfellene som gir *ugyldig*, ikke hører til eval-fasiten. **Lars' faglige vurdering (2026-12-03)** er at aktiviteten i TEST-04 bør inngå i fasiten: kunstige feil som introduseres i demo-svaret må skilles fra feil som faktisk står i kildedokumentet, og de siste er relevante for evalueringen av KI-uttrekket. Avklares med Elias før fasitformatet låses.
+- **A – årsskifteperioden (avklart 2026-12-05):** Story 3.1 oppga tidligere 30.12.2026–02.01.2027, mens TEST-02 har 28.12.2026–08.01.2027. Dokumentet beholdes, og akseptansekriteriet er samordnet med det gjennom `bmad-correct-course` (godkjent av Lars Tellef Risøy).
+- **B – feil i kildedokumentene og eval-fasiten (avklart 2026-12-05, godkjent av Lars Tellef Risøy):** Feil som faktisk står i originaldokumentet, inngår i eval-fasiten der de er relevante for evalueringen. Det gjelder den ugyldige datoperioden i TEST-04 (tilfelle 10). Kanttilfeller som er kunstig introdusert i demo-svarene (tilfelle 12 og 13), hører ikke til fasiten. Fasiten skrives fra dokumentene alene; demo-svarene brukes aldri som fasit.
 
 ## 4. Valg bak testgrunnlaget
 
