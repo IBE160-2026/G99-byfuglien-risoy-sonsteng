@@ -178,6 +178,16 @@ describe('PUT /api/activities/:id (FR-4)', () => {
     expect(readFileSync(fil)).toEqual(foer);
   });
 
+  // Accepted for v1 (spine «Samtidige faner», AD-3): no locking and no version check.
+  it('to redigeringer av samme aktivitet fra samme utgangspunkt: siste lagring vinner, uten varsel', async () => {
+    const lagret = await opprett();
+    const forste = await put(lagret.id, { ...gyldig, tittel: 'Endret i fane A' });
+    // Fane B loaded the activity before A saved, and changes another field.
+    const andre = await put(lagret.id, { ...gyldig, ansvarsomrade: 'Endret i fane B' });
+    expect([forste.status, andre.status]).toEqual([200, 200]);
+    expect(await hent()).toEqual([{ ...gyldig, id: lagret.id, ansvarsomrade: 'Endret i fane B' }]);
+  });
+
   it('samtidige skrivinger går gjennom køen: ingen går tapt', async () => {
     const lagrede: Aktivitet[] = [];
     for (let i = 0; i < 10; i++) lagrede.push(await opprett({ ...gyldig, tittel: `Aktivitet ${i}` }));
