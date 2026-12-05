@@ -3,6 +3,7 @@ import { createServer, type Server } from 'node:net';
 import path from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import { describeListenError } from '../../server/http/listen';
+import { lagDocx } from './kontrolldokumenter';
 
 const repoRoot = path.resolve(import.meta.dirname, '../..');
 
@@ -89,6 +90,11 @@ describe('server startup', () => {
     const port = Number(/127\.0\.0\.1:(\d+)/.exec(text)?.[1]);
     const res = await fetch(`http://127.0.0.1:${port}/api/status`);
     expect(await res.json()).toEqual({ demoMode: true });
+
+    // Story 3.3a: main.ts wires the demo adapter, which does not know this control text.
+    const analyse = await fetch(`http://127.0.0.1:${port}/api/analyze`, { method: 'POST', body: Buffer.from(lagDocx()) });
+    expect(analyse.status).toBe(422);
+    expect(((await analyse.json()) as { code: string }).code).toBe('DEMO_UNKNOWN_DOCUMENT');
   }, 20_000);
 
   it('prints normal mode without flags and starts without an API key', async () => {
@@ -99,6 +105,12 @@ describe('server startup', () => {
 
     expect(text).toContain('vanlig modus');
     expect(text).not.toContain('DEMO-MODUS');
+
+    // Story 3.3a: main.ts wires the provider that gives MODEL_NOT_CONFIGURED, never the demo adapter.
+    const port = Number(/127\.0\.0\.1:(\d+)/.exec(text)?.[1]);
+    const analyse = await fetch(`http://127.0.0.1:${port}/api/analyze`, { method: 'POST', body: Buffer.from(lagDocx()) });
+    expect(analyse.status).toBe(503);
+    expect(((await analyse.json()) as { code: string }).code).toBe('MODEL_NOT_CONFIGURED');
   }, 20_000);
 
   it('exits with a Norwegian message for an invalid PORT', async () => {
