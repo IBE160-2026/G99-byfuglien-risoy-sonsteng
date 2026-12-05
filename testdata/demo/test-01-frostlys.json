@@ -1,0 +1,310 @@
+[
+  {
+    "tittel": {
+      "verdi": "Adm.bef kontrollerer kursmateriell",
+      "status": "ok"
+    },
+    "ansvarsomrade": {
+      "verdi": "Adm.bef",
+      "status": "ok"
+    },
+    "startdato": {
+      "verdi": "2027-02-09",
+      "status": "ok"
+    },
+    "sluttdato": {
+      "verdi": "2027-02-09",
+      "status": "ok"
+    },
+    "kategori": {
+      "verdi": "L",
+      "status": "ok"
+    },
+    "merknader": "Planene gjennomgås og kursmateriellet klargjøres.",
+    "kildeutdrag": [
+      "Adm.bef gjennomfører kontroll av kursmateriell tirsdag 9. februar."
+    ]
+  },
+  {
+    "tittel": {
+      "verdi": "Backbrief av EXREG FROSTLYS",
+      "status": "ok"
+    },
+    "ansvarsomrade": {
+      "verdi": "Tropp Alfa",
+      "status": "ok"
+    },
+    "startdato": {
+      "verdi": "2027-02-08",
+      "status": "ok"
+    },
+    "sluttdato": {
+      "verdi": "2027-02-08",
+      "status": "ok"
+    },
+    "kategori": {
+      "verdi": "M",
+      "status": "ok"
+    },
+    "merknader": "Kl. 0900. Tropp Alfa stiller med planutkast til kursledelsen.",
+    "kildeutdrag": [
+      "Backbrief av EXREG gjennomføres DTG 080900AFEB27.",
+      "(2) Gjennomfør backbrief mandag 8. februar."
+    ]
+  },
+  {
+    "tittel": {
+      "verdi": "O-møte for øvelse FROSTLYS",
+      "status": "ok"
+    },
+    "ansvarsomrade": {
+      "verdi": "Tropp Alfa",
+      "status": "ok"
+    },
+    "startdato": {
+      "verdi": "",
+      "status": "manglende"
+    },
+    "sluttdato": {
+      "verdi": "",
+      "status": "manglende"
+    },
+    "kategori": {
+      "verdi": "M",
+      "status": "ok"
+    },
+    "merknader": "Uke 5. Nærmere tidspunkt fastsettes senere.",
+    "kildeutdrag": [
+      "Steget innledes i uke 5 med O-møte i regi av tropp Alfa."
+    ]
+  },
+  {
+    "tittel": {
+      "verdi": "Øvelse FROSTLYS",
+      "status": "ok"
+    },
+    "ansvarsomrade": {
+      "verdi": "Tropp Alfa",
+      "status": "ok"
+    },
+    "startdato": {
+      "verdi": "2027-02-10",
+      "status": "ok"
+    },
+    "sluttdato": {
+      "verdi": "2027-02-12",
+      "status": "ok"
+    },
+    "kategori": {
+      "verdi": "Ø",
+      "status": "ok"
+    },
+    "merknader": "Nordglimt, 10.02 kl. 0900 til 12.02 kl. 1500.",
+    "kildeutdrag": [
+      "Øvelsen foregår fra DTG 100900AFEB27 til DTG 121500AFEB27 i uke 6 ved Nordglimt."
+    ]
+  },
+  {
+    "tittel": {
+      "verdi": "Samarbeidstrening i troppsrammen",
+      "status": "ok"
+    },
+    "ansvarsomrade": {
+      "verdi": "Tropp Alfa",
+      "status": "ok"
+    },
+    "startdato": {
+      "verdi": "2027-02-11",
+      "status": "ok"
+    },
+    "sluttdato": {
+      "verdi": "2027-02-12",
+      "status": "ok"
+    },
+    "kategori": {
+      "verdi": "U",
+      "status": "ok"
+    },
+    "kildeutdrag": [
+      "Fra 11.02.2027 til 12.02.2027 er det satt av tid til samarbeidstrening i troppsrammen."
+    ]
+  },
+  {
+    "tittel": {
+      "verdi": "Faglig erfaringsutveksling",
+      "status": "ok"
+    },
+    "ansvarsomrade": {
+      "verdi": "",
+      "status": "manglende"
+    },
+    "startdato": {
+      "verdi": "2027-02-11",
+      "status": "usikker"
+    },
+    "sluttdato": {
+      "verdi": "2027-02-11",
+      "status": "usikker"
+    },
+    "kategori": {
+      "verdi": "U",
+      "status": "usikker"
+    },
+    "merknader": "Tentativ dato. Endelig dato bekreftes senere.",
+    "kildeutdrag": [
+      "Det planlegges i tillegg en faglig erfaringsutveksling med erfaringsgjennomgang og faglig påfyll tentativt 11. februar."
+    ]
+  },
+  {
+    "tittel": {
+      "verdi": "Sosial samling for rekruttene",
+      "status": "ok"
+    },
+    "ansvarsomrade": {
+      "verdi": "Adjutant",
+      "status": "ok"
+    },
+    "startdato": {
+      "verdi": "2027-02-11",
+      "status": "ok"
+    },
+    "sluttdato": {
+      "verdi": "2027-02-11",
+      "status": "ok"
+    },
+    "kategori": {
+      "verdi": "P",
+      "status": "ok"
+    },
+    "kildeutdrag": [
+      "(3) Arranger sosial samling for rekruttene 11.02.2027."
+    ]
+  },
+  {
+    "tittel": {
+      "verdi": "Individuell oppfølging av rekrutter med behov for tilrettelegging",
+      "status": "ok"
+    },
+    "ansvarsomrade": {
+      "verdi": "Tropp Alfa",
+      "status": "ok"
+    },
+    "startdato": {
+      "verdi": "2027-02-16",
+      "status": "ok"
+    },
+    "sluttdato": {
+      "verdi": "",
+      "status": "manglende"
+    },
+    "kategori": {
+      "verdi": "P",
+      "status": "ok"
+    },
+    "kildeutdrag": [
+      "Tropp Alfa påbegynner individuell oppfølging av rekrutter med behov for tilrettelegging 16. februar."
+    ]
+  },
+  {
+    "tittel": {
+      "verdi": "Oppfølgende gjennomgang av kursmateriell",
+      "status": "ok"
+    },
+    "ansvarsomrade": {
+      "verdi": "Adm.bef",
+      "status": "ok"
+    },
+    "startdato": {
+      "verdi": "2027-02-22",
+      "status": "ok"
+    },
+    "sluttdato": {
+      "verdi": "2027-03-03",
+      "status": "usikker"
+    },
+    "kategori": {
+      "verdi": "L",
+      "status": "ok"
+    },
+    "kildeutdrag": [
+      "Adm.bef påbegynner oppfølgende gjennomgang av kursmateriell 22. februar (uke 8). Gjennomgangen forventes ferdig 3. mars (uke 9)."
+    ]
+  },
+  {
+    "tittel": {
+      "verdi": "Samtalerunde om trivsel",
+      "status": "ok"
+    },
+    "ansvarsomrade": {
+      "verdi": "",
+      "status": "manglende"
+    },
+    "startdato": {
+      "verdi": "",
+      "status": "manglende"
+    },
+    "sluttdato": {
+      "verdi": "",
+      "status": "manglende"
+    },
+    "kategori": {
+      "verdi": "P",
+      "status": "usikker"
+    },
+    "merknader": "Kl. 0900. Dokumentet oppgir verken dato eller ansvarlig.",
+    "kildeutdrag": [
+      "Det gjennomføres en samtalerunde om trivsel kl. 0900."
+    ]
+  },
+  {
+    "tittel": {
+      "verdi": "Lever oversikt over kursmateriell",
+      "status": "ok"
+    },
+    "ansvarsomrade": {
+      "verdi": "Adm.bef",
+      "status": "ok"
+    },
+    "startdato": {
+      "verdi": "2027-02-08",
+      "status": "ok"
+    },
+    "sluttdato": {
+      "verdi": "2027-02-08",
+      "status": "ok"
+    },
+    "kategori": {
+      "verdi": "F",
+      "status": "ok"
+    },
+    "merknader": "Frist kl. 1600.",
+    "kildeutdrag": [
+      "(2) Lever oversikt over kursmateriell NLT 081600AFEB27."
+    ]
+  },
+  {
+    "tittel": {
+      "verdi": "Lever økonomioversikt",
+      "status": "ok"
+    },
+    "ansvarsomrade": {
+      "verdi": "Adjutant",
+      "status": "ok"
+    },
+    "startdato": {
+      "verdi": "2027-02-19",
+      "status": "ok"
+    },
+    "sluttdato": {
+      "verdi": "2027-02-19",
+      "status": "ok"
+    },
+    "kategori": {
+      "verdi": "F",
+      "status": "ok"
+    },
+    "kildeutdrag": [
+      "Økonomioversikt leveres av adjutant innen 19. februar 2027."
+    ]
+  }
+]
