@@ -656,7 +656,7 @@ So that endringer som ikke står i noe dokument, kommer inn i planen og vises i 
 
 **Given** at serveren svarer `STORE_WRITE_FAILED` eller `STORE_CORRUPT`, eller avviser kroppen som for stor (413) – svar som betyr at ingenting er lagret (bekreftet lagringsfeil)
 **When** brukeren har valgt «Lagre»
-**Then** øverst i modalen vises «Lagringen mislyktes. Ingen endringer er lagret. Prøv igjen.», og ved `STORE_CORRUPT` i tillegg serverens melding om planfilen
+**Then** øverst i modalen vises «Lagringsforsøket mislyktes. Prøv igjen.» [FORELØPIG], og ved `STORE_CORRUPT` i tillegg serverens melding om planfilen
 **And** alle verdiene i skjemaet er beholdt, meldingen kan nås med tastatur og skjermleser, og ingen melding om vellykket lagring vises (NFR-1)
 **And** et nytt trykk på «Lagre» prøver igjen
 
@@ -666,7 +666,7 @@ So that endringer som ikke står i noe dokument, kommer inn i planen og vises i 
 **And** øverst i modalen står at det er usikkert om aktiviteten ble lagret, og hva brukeren kan gjøre (for eksempel «Fikk ikke svar fra appen. Aktiviteten kan være lagret. Kontroller planen før du prøver igjen.» [FORELØPIG]), og «Lagre» er utilgjengelig med synlig årsak til planen er hentet på nytt
 **And** klienten henter planen én gang straks og ellers når brukeren velger «Hent planen på nytt»; svarer ikke serveren, beholdes tilstanden med beskjed om å kontrollere at appen kjører
 **And** når planen er hentet, sammenlignes den med planen klienten hadde før kallet: *lagret* (nøyaktig én ny `id` med de innsendte feltene) behandles som vellykket lagring; *ikke funnet* (ingen slik aktivitet, og planen ellers uendret) gjør «Lagre» tilgjengelig igjen med beskjed om at aktiviteten ikke finnes i planen; *uavklart* (alle andre tilfeller, for eksempel endringer fra en annen fane) ber brukeren kontrollere årshjulet selv, og et nytt forsøk krever at brukeren bekrefter det (for eksempel «Lagre likevel» [FORELØPIG])
-**And** planen hentes først når skrivekallet er avsluttet (svar eller brudd), og *ikke funnet* vises aldri som bekreftet mislykket lagring: teksten «Ingen endringer er lagret» brukes bare for bekreftede feilsvar fra serveren
+**And** planen hentes først når skrivekallet er avsluttet (svar eller brudd), og *ikke funnet* vises aldri som bekreftet mislykket lagring: meldingen om at lagringsforsøket mislyktes brukes bare for bekreftede feilsvar fra serveren, og den sier bare noe om det aktuelle forsøket
 
 **Given** at en lagring pågår
 **When** brukeren trykker «Lagre» på nytt før svaret er kommet
@@ -854,7 +854,7 @@ So that jeg kan svare på «hva skjer i mars?» i planleggingsmøtet uten å gå
 **And** appens tilstand (valgt år, meldingsstripe og annen tilstand på øverste nivå) nullstilles ikke av visningsbyttet
 
 **Tekniske notater:**
-- `shared/dato.ts` (eksisterende dato-hjelpere fra Epic 1) utvides med `isoUke(dato) → { uke, aar }` og `ukerIMaaned(aar, maaned) → { uke, aar, dager: string[7] }[]` (mandag først, datoer som `ÅÅÅÅ-MM-DD`). date-fns brukes internt, men inn og ut er strenger (AD-5); omregning skjer bare her.
+- `shared/dato.ts` (eksisterende dato-hjelpere fra Epic 1) utvides med `isoUke(dato) → { uke, ar }` og `ukerIManed(ar, maned) → { uke, ar, dager: string[7] }[]` (mandag først, datoer som `ÅÅÅÅ-MM-DD`). ISO-uker regnes med heltall, uten `Date` eller `date-fns` (godkjent av Lars 2026-12-04); inn og ut er strenger (AD-5), og omregning skjer bare her.
 - Vitest i `tests/`: de fire FR-10-eksemplene; radene for desember 2025, januar 2026, mars 2026 (9–14), desember 2026, januar 2027 og februar 2021 (4 rader); samme resultat når testen kjøres med `TZ=America/New_York` og `TZ=Pacific/Auckland` (ingen dag forskyves).
 - Visningsvalg (`F1`/`F2`, vist år og måned, sist besøkte måned) ligger i tilstanden på øverste nivå i `client/` – ingen router som nullstiller tilstand (AD-2). Visningen beregnes fra planen som allerede er hentet (NFR-6, Capability Map).
 - Hjulets tastaturmodell fra Story 1.3 utvides bare med Enter/Space og klikk; Home/End og piltaster er uendret.
@@ -925,7 +925,7 @@ So that jeg ser hva som skjer hvilke dager, også for øvelser som går over fle
 **And** hver blokk og knapp har synlig fokusring ved tastaturfokus og klikkmål på minst 44 px
 
 **Tekniske notater:**
-- Ren funksjon i `client/` (f.eks. `beregnManedsrutenett(aktiviteter, aar, maaned)`) som bruker `ukerIMaaned` fra Story 2.1 og hjelperen fra Epic 1 for om en aktivitet berører en måned. Utdata per ukerad: blokksegmenter (aktivitet, første og siste dag i raden, `fortsFra`, `fortsTil`) og per dag synlige blokker og `flere`.
+- Ren funksjon i `client/` (f.eks. `beregnManedsrutenett(aktiviteter, ar, maned)`) som bruker `ukerIManed` fra Story 2.1 og hjelperen fra Epic 1 for om en aktivitet berører en måned. Utdata per ukerad: blokksegmenter (aktivitet, første og siste dag i raden, `fortsFra`, `fortsTil`) og per dag synlige blokker og `flere`.
 - Deterministisk rekkefølge: startdato, deretter sluttdato, deretter tittel, deretter `id`. Bare to plasser per dag vises; en flerdagsblokk som ikke får plass på en dag, telles i dagens «+N flere».
 - «+N flere» vises bare i dager innenfor måneden; aktiviteter som ikke får plass på dager utenfor måneden, er alltid nåbare fra en dag i måneden (siste AC).
 - Vitest (uten DOM): FR-11-eksemplene 29.09–02.10 og 30.12.2026–02.01.2027 i begge måneder; Vinterøvelse 02.03–13.03; 16.02–03.03; M6-1 (01.04–02.04 ikke i mars); 0, 2, 3 og 5 aktiviteter samme dag; egenskapstest «synlige + N = antall som berører dagen» og «hver aktivitet nåbar» på generert plan med 20 aktiviteter i én måned.
