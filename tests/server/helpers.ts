@@ -26,11 +26,12 @@ export function closeServer(server: Server): Promise<void> {
  */
 export function rawRequest(
   port: number,
-  options: { method?: string; path: string; host?: string | null; body?: string; contentType?: string },
+  options: { method?: string; path: string; host?: string | null; body?: string; contentType?: string; origin?: string },
 ): Promise<RawResponse> {
   return new Promise((resolve, reject) => {
     const headers: Record<string, string> = {};
     if (options.host !== null) headers.Host = options.host ?? `127.0.0.1:${port}`;
+    if (options.origin !== undefined) headers.Origin = options.origin;
     if (options.body !== undefined) {
       headers['Content-Type'] = options.contentType ?? 'application/json';
       headers['Content-Length'] = String(Buffer.byteLength(options.body));
@@ -70,4 +71,34 @@ export function memoryPlanStore(start: Aktivitet[] = []): PlanStore {
       return resultat;
     },
   };
+}
+
+/**
+ * POST of raw bytes, like an upload to /api/analyze. Sends Content-Length
+ * unless `chunked` is true; `headers` may set Content-Type and the file name.
+ */
+export function postBytes(
+  port: number,
+  path: string,
+  bytes: Uint8Array,
+  options: { headers?: Record<string, string>; chunked?: boolean } = {},
+): Promise<RawResponse> {
+  return new Promise((resolve, reject) => {
+    const headers: Record<string, string> = { Host: `127.0.0.1:${port}`, ...options.headers };
+    if (!options.chunked) headers['Content-Length'] = String(bytes.byteLength);
+    const req = httpRequest({ host: '127.0.0.1', port, method: 'POST', path, headers, setHost: false }, (res) => {
+      const chunks: Buffer[] = [];
+      res.on('data', (chunk: Buffer) => chunks.push(chunk));
+      res.on('end', () =>
+        resolve({ status: res.statusCode ?? 0, headers: res.headers, body: Buffer.concat(chunks).toString('utf8') }),
+      );
+      res.on('error', reject);
+    });
+    // The server may answer before it has read the whole body (for example
+    // ANALYSIS_BUSY or FILE_TOO_LARGE); a broken pipe after that is not a test failure.
+    req.on('error', (err: NodeJS.ErrnoException) => {
+      if (err.code !== 'EPIPE' && err.code !== 'ECONNRESET') reject(err);
+    });
+    req.end(Buffer.from(bytes.buffer, bytes.byteOffset, bytes.byteLength));
+  });
 }

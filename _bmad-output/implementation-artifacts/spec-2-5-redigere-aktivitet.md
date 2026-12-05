@@ -95,6 +95,7 @@ Sammenlignet 2026-12-05 med `integrasjon/natt-2026-12-04` (ebeb9c8, lokal): 1.3�
 - Fokusretur: en blokk som er borte fra DOM slås opp på nytt (`data-aktivitetsblokk`), så en aktivitet flyttet innen vist måned gir fokus til den nye blokken. En rad i dagsoversikten som er borte, gir overskriften, som i matrisen.
 - Ny mikrotekst [FORELØPIG]: modaltittelen «Aktivitetsdetaljer › Rediger» (etter wireframen for F4), redigeringstekstene for *ikke funnet* og *uavklart* (`RedigerAktivitet.tsx`) og serverens `NOT_FOUND`-melding ved `PUT` (`error-handler.ts`).
 - Origin-testen står som `it.todo` i `tests/server/activities-put.test.ts` (CHECKPOINT 1, punkt 3).
+- **Lukket 2026-12-06:** `main` (090fc21, PR #10) er nå med via 1.3 → 1.5 → 2.1 → 2.4. `it.todo` er erstattet av fire tester i `tests/server/activities-put.test.ts` › «Origin (AD-1)»: 403 `VALIDATION_FAILED` og uendret planfil for fremmed `Origin` (JSON og `text/plain`) og `Origin: null`; 200 og lagret endring for appens eget `Origin`. `rawRequest` i `tests/server/helpers.ts` har fått valgfri `origin`. Mutasjonsprøve: uten `originCheck` feiler de tre avvisningstestene.
 
 ## Spec Change Log
 

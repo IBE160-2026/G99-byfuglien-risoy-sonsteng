@@ -203,6 +203,37 @@ describe('PUT /api/activities/:id (FR-4)', () => {
     expect(plan.slice(0, 10).map((a) => [a.id, a.tittel])).toEqual(lagrede.map((a, i) => [a.id, `Endret ${i}`]));
   });
 
-  // The app has no Origin check yet (PR #10 is not in this branch). Verify before Story 2.5 is set to done.
-  it.todo('PUT fra en fremmed Origin avvises uten å endre planen');
+  // AD-1, presisering 2026-12-02: originCheck on the api router covers PUT too (PR #10 is in main).
+  describe('Origin (AD-1)', () => {
+    it.each([
+      ['fremmed Origin', 'https://evil.example', 'application/json'],
+      ['fremmed Origin som text/plain (uten preflight)', 'https://evil.example', 'text/plain'],
+      ['Origin: null (sandkasse eller file://)', 'null', 'application/json'],
+    ])('PUT fra %s avvises uten å endre planen', async (_navn, origin, contentType) => {
+      const lagret = await opprett();
+      const planfilFor = readFileSync(fil, 'utf8');
+      const res = await rawRequest(port, {
+        method: 'PUT',
+        path: `/api/activities/${lagret.id}`,
+        body: JSON.stringify({ ...gyldig, tittel: 'Endret' }),
+        contentType,
+        origin,
+      });
+      expect(res.status, res.body).toBe(403);
+      expect(FeilSvar.parse(JSON.parse(res.body)).code).toBe('VALIDATION_FAILED');
+      expect(readFileSync(fil, 'utf8')).toBe(planfilFor);
+    });
+
+    it('PUT fra appens egen Origin lagrer endringen', async () => {
+      const lagret = await opprett();
+      const res = await rawRequest(port, {
+        method: 'PUT',
+        path: `/api/activities/${lagret.id}`,
+        body: JSON.stringify({ ...gyldig, tittel: 'Endret' }),
+        origin: `http://127.0.0.1:${port}`,
+      });
+      expect(res.status, res.body).toBe(200);
+      expect((await hent()).map((a) => a.tittel)).toEqual(['Endret']);
+    });
+  });
 });

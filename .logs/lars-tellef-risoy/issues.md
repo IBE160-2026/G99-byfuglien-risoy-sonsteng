@@ -144,3 +144,10 @@
 - [ ] 2026-12-05 [reviewfunn-og-integrasjon](976-2026-12-05-18-45-00-reviewfunn-og-integrasjon.md) — H1 og H3 ved 125 % skalering
 - [ ] 2026-12-05 [reviewfunn-og-integrasjon](976-2026-12-05-18-45-00-reviewfunn-og-integrasjon.md) — Chrome-verifikasjon av de manuelle kontrollene (installert versjon 83 må oppdateres)
 - [ ] 2026-12-05 [reviewfunn-og-integrasjon](976-2026-12-05-18-45-00-reviewfunn-og-integrasjon.md) — Føre resultatene av de manuelle kontrollene inn i spesifikasjonene før stories ferdigstilles
+- [x] 2026-12-05 [re-review-og-ferdigstilling-pr8-10](975-2026-12-05-19-45-00-re-review-og-ferdigstilling-pr8-10.md) — Utsettelse av ordlydsgodkjenningen til Story 3.3b forankres med Elias og Sebastian. (løst 2026-12-05: godkjent av Elias og Sebastian; oppgaven følger Story 3.3b)
+- [ ] 2026-12-05 [re-review-og-ferdigstilling-pr8-10](975-2026-12-05-19-45-00-re-review-og-ferdigstilling-pr8-10.md) — Elias orienteres om presiseringen av AD-11 (kildefeil i eval-fasiten).
+- [ ] 2026-12-05 [re-review-og-ferdigstilling-pr8-10](975-2026-12-05-19-45-00-re-review-og-ferdigstilling-pr8-10.md) — TEST-04-perioden føres i eval-fasiten, uavhengig av demo-svarene.
+- [ ] 2026-12-05 [re-review-og-ferdigstilling-pr8-10](975-2026-12-05-19-45-00-re-review-og-ferdigstilling-pr8-10.md) — Presiseringen i testplanen og `epics.md` bevares ved fletting av PR #18 og #19.
+- [ ] 2026-12-05 [re-review-og-ferdigstilling-pr8-10](975-2026-12-05-19-45-00-re-review-og-ferdigstilling-pr8-10.md) — Story 3.1, 3.2 og 3.3a settes til `done` gjennom workflowen når kvalitetsportene er oppfylt.
+- [x] 2026-12-05 [re-review-og-ferdigstilling-pr8-10](975-2026-12-05-19-45-00-re-review-og-ferdigstilling-pr8-10.md) — KI-loggtillegg for push, merge av #8/#9 og utsettelsen av ordlydsgodkjenningen. (løst 2026-12-05)
+- [ ] 2026-12-05 [re-review-og-ferdigstilling-pr8-10](975-2026-12-05-19-45-00-re-review-og-ferdigstilling-pr8-10.md) — Avsluttende status-PR etter merge av #10: story-status gjennom `bmad-code-review`, og KI-logg og sesjonslogg for sluttføringen.

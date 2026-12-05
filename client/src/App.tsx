@@ -10,6 +10,7 @@ import { useApenAktivitet } from './aktivitet/useApenAktivitet';
 import { aktiviteterPerManed } from './arshjul/aktiviteterPerManed';
 import { Arshjul } from './arshjul/Arshjul';
 import { Arvelger } from './arshjul/Arvelger';
+import { DemoMerke, useDemoModus } from './DemoMerke';
 import { Manedsnavigasjon } from './maned/Manedsnavigasjon';
 import { Manedsvisning } from './maned/Manedsvisning';
 import { usePlan, type Plantilstand } from './plan/usePlan';
@@ -50,6 +51,9 @@ function Statusomrade({ tekst }: { tekst: string }) {
   );
 }
 
+/** What the message strip can be about. */
+type Stripemelding = { lagret: Aktivitet } | { slettet: Slettemelding };
+
 export interface AppEgenskaper {
   /** Read to find today's date; the system clock unless a test injects another. */
   klokke?: () => Date;
@@ -66,6 +70,8 @@ export interface AppEgenskaper {
  * content (UX-DR39).
  */
 export function App({ klokke }: AppEgenskaper) {
+  // Shown only when the server reports demoMode: true (AD-10).
+  const demoModus = useDemoModus();
   // Set once at startup; after that only the picker changes it.
   const [valgtAr, setValgtAr] = useState(() => Number(idag(klokke).slice(0, 4)));
   const [tabulatormaned, setTabulatormaned] = useState(1);
@@ -78,7 +84,7 @@ export function App({ klokke }: AppEgenskaper) {
   const { plan, settAktiviteter, startHenting } = usePlan();
   const [skjemaApent, setSkjemaApent] = useState(false);
   /** What the message strip is about; it stays until «Lukk» or a new message. */
-  const [stripe, setStripe] = useState<{ lagret: Aktivitet } | { slettet: Slettemelding } | null>(null);
+  const [stripe, setStripe] = useState<Stripemelding | null>(null);
   const lagret = stripe && 'lagret' in stripe ? stripe.lagret : null;
   /** Deletions with unknown outcome, kept while the app runs (Slettebekreftelse.tsx). */
   const [ukjenteSlettinger] = useState(() => new Map<string, UkjentSletting>());
@@ -86,6 +92,8 @@ export function App({ klokke }: AppEgenskaper) {
   const aktivitetsmodal = useApenAktivitet(plan.status === 'klar' ? plan.aktiviteter : null);
   /** As it is in the plan now, so the message follows a later edit of the activity. */
   const meldt = lagret && ((plan.status === 'klar' && plan.aktiviteter.find((a) => a.id === lagret.id)) || lagret);
+  /** A message that waits for the background to be active again (D2). */
+  const [ventendeStripe, setVentendeStripe] = useState<Stripemelding | null>(null);
   const nyAktivitetRef = useRef<HTMLButtonElement>(null);
   /** For controls in the strip that disappear when used. */
   const fokuserNyAktivitet = () => nyAktivitetRef.current?.focus();
@@ -101,6 +109,21 @@ export function App({ klokke }: AppEgenskaper) {
     setFokusTilHjulet(harHjul);
     if (!harHjul) fokuserNyAktivitet();
   }
+
+  // D2: the form closes and the background stops being inert in one commit. Text
+  // put into the live region in that same frame meets a region that is new to the
+  // accessibility tree, and Narrator did not read it. The message therefore comes
+  // two animation frames later, when the region is back in the tree.
+  useEffect(() => {
+    if (ventendeStripe === null || skjemaApent) return;
+    let ramme = requestAnimationFrame(() => {
+      ramme = requestAnimationFrame(() => {
+        setStripe(ventendeStripe);
+        setVentendeStripe(null);
+      });
+    });
+    return () => cancelAnimationFrame(ramme);
+  }, [ventendeStripe, skjemaApent]);
 
   return (
     <div className="app">
@@ -132,6 +155,7 @@ export function App({ klokke }: AppEgenskaper) {
         >
           Ny aktivitet
         </button>
+        {demoModus && <DemoMerke />}
       </header>
       {/* Always rendered, so its live region announces a new message. */}
       <LagretMelding
@@ -201,7 +225,7 @@ export function App({ klokke }: AppEgenskaper) {
           startHenting={startHenting}
           onLagret={(aktivitet) => {
             setSkjemaApent(false);
-            setStripe({ lagret: aktivitet });
+            setVentendeStripe({ lagret: aktivitet });
           }}
           onLukk={() => setSkjemaApent(false)}
         />
