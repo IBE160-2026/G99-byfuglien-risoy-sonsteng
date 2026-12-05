@@ -39,9 +39,18 @@ export interface ManedsrutenettEgenskaper {
   onApneAktivitet: ApneAktivitet;
   /** «+N flere» was chosen for a day; `utloser` is the button. */
   onApneDag: (dato: string, utloser: HTMLElement) => void;
+  /** The date whose day overview is open, if any. */
+  apenDato?: string | null;
 }
 
-export function Manedsrutenett({ ar, maned, aktiviteter, onApneAktivitet, onApneDag }: ManedsrutenettEgenskaper) {
+export function Manedsrutenett({
+  ar,
+  maned,
+  aktiviteter,
+  onApneAktivitet,
+  onApneDag,
+  apenDato,
+}: ManedsrutenettEgenskaper) {
   // Only activities that touch the calendar month count, not those in the neighbouring months' days (M6-1).
   const tom = !aktiviteter.some((a) => bererManed(a.startdato, a.sluttdato, ar, maned));
 
@@ -102,6 +111,11 @@ export function Manedsrutenett({ ar, maned, aktiviteter, onApneAktivitet, onApne
                         type="button"
                         className="manedsrutenett__flere"
                         aria-label={flereNavn(dagen)}
+                        aria-expanded={dato === apenDato}
+                        onKeyDown={(e) => {
+                          // Focus comes back here from the day overview; a held Enter must not open it again.
+                          if (e.key === 'Enter' && e.repeat) e.preventDefault();
+                        }}
                         onClick={(e) => onApneDag(dato, e.currentTarget)}
                       >
                         {`+${flere} flere`}

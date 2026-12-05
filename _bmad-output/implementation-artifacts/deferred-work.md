@@ -58,3 +58,9 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-2-2-aktiviteter-i-manedsrutenettet.md`
   summary: Aktiviteter med ugyldig eller omvendt periode i en håndredigert planfil telles i årshjulet, men vises ikke i rutenettet.
   evidence: `json-store` kontrollerer bare at datoene er strenger.
+
+## Deferred from: bmad-build (2026-12-05) of spec-2-3-dagsoversikt.md
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-2-3-dagsoversikt.md`
+  summary: FR-13-scenariet i testene avviker én dag fra F2-mocken for «Førstehjelpskurs».
+  evidence: Rekkefølgen start, slutt, tittel gir ellers sen start 19.03 og bare tre aktiviteter uten blokk; presiseres i `epics.md` eller mocken ved neste correct-course.

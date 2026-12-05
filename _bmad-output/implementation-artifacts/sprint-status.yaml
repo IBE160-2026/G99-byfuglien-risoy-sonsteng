@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 11-28-2026 17:58
-last_updated: 12-05-2026 09:42
+last_updated: 12-05-2026 09:55
 project: G99-byfuglien-risoy-sonsteng
 project_key: NOKEY
 tracking_system: file-system
@@ -47,7 +47,7 @@ development_status:
   epic-2: in-progress
   2-1-zoome-fra-årshjulet-til-månedsvisning-med-iso-uker: review
   2-2-aktiviteter-i-månedsrutenettet-også-over-måneds-og-årsskifte: review
-  2-3-dagsoversikt-for-dager-med-mange-aktiviteter: backlog
+  2-3-dagsoversikt-for-dager-med-mange-aktiviteter: review
   2-4-åpne-aktivitetsdetaljer: backlog
   2-5-redigere-aktivitet: backlog
   2-6-slette-aktivitet-med-bekreftelse: backlog
