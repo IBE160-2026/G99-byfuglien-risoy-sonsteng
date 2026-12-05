@@ -43,3 +43,15 @@ export class DemoUnknownDocumentError extends Error {
     super('Dokumentet er ikke et kjent testdokument for demo-modus.');
   }
 }
+
+/**
+ * Normal mode without a configured language model (FR-20, AD-9); translated
+ * to MODEL_NOT_CONFIGURED. Epic 4 throws it when ANTHROPIC_MODEL is missing.
+ */
+export class ModelNotConfiguredError extends Error {
+  override name = 'ModelNotConfiguredError';
+
+  constructor() {
+    super('Språkmodellen er ikke satt opp.');
+  }
+}

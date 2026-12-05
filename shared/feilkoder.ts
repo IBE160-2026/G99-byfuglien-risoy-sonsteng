@@ -16,9 +16,63 @@ export const FEILKODER = [
   'DEMO_UNKNOWN_DOCUMENT',
   // The answer from the AnalysisProvider failed the structure check against RaattSvar (AD-16, FR-20).
   'ANALYSIS_FAILED',
+  // Story 3.3a: rejections in the analysis pipeline (AD-8, AD-12).
+  // The uploaded file is larger than MAX_FILE_BYTES.
+  'FILE_TOO_LARGE',
+  // The content starts with neither `PK` (.docx) nor `%PDF` (PDF); the file name is ignored.
+  'UNSUPPORTED_FORMAT',
+  // The cleaned text is empty, for example a scanned PDF without a text layer.
+  'NO_TEXT',
+  // The cleaned text has more than MAX_TEXT_CHARS code points.
+  'TEXT_TOO_LONG',
+  // Another analysis is running; the server runs one at a time.
+  'ANALYSIS_BUSY',
+  // Normal mode without a configured language model (FR-20; Epic 4 adds the model).
+  'MODEL_NOT_CONFIGURED',
   // Used only by the global error handler for unexpected server errors,
   // so every error keeps the { code, message } shape.
   'INTERNAL_ERROR',
 ] as const;
 
 export type Feilkode = (typeof FEILKODER)[number];
+
+/** The error codes the analysis (POST /api/analyze) can answer with, apart from INTERNAL_ERROR. */
+export type Analysefeilkode = Extract<
+  Feilkode,
+  | 'FILE_TOO_LARGE'
+  | 'UNSUPPORTED_FORMAT'
+  | 'DOCUMENT_UNREADABLE'
+  | 'NO_TEXT'
+  | 'TEXT_TOO_LONG'
+  | 'DEMO_UNKNOWN_DOCUMENT'
+  | 'ANALYSIS_BUSY'
+  | 'ANALYSIS_FAILED'
+  | 'MODEL_NOT_CONFIGURED'
+>;
+
+const FOR_STORT = 'Dokumentet er for stort til å behandles. Velg et mindre dokument.';
+const KAN_IKKE_LESES =
+  'Dokumentet kan ikke leses. Skannede PDF-er og bilder støttes ikke. Bruk .docx eller tekstbasert PDF.';
+const DEMO_SETNING = 'Demo-modus finnes for støttede testdokumenter.';
+
+/**
+ * One Norwegian message per analysis code (NFR-4, Story 3.3a). The server
+ * sends it as `message`, and the client uses the same text when it checks
+ * the file itself. Only ANALYSIS_FAILED and MODEL_NOT_CONFIGURED (and from
+ * Epic 4 ANALYSIS_TIMEOUT) end with the sentence about demo mode (FR-20).
+ */
+export const ANALYSEMELDINGER: Readonly<Record<Analysefeilkode, string>> = {
+  FILE_TOO_LARGE: FOR_STORT,
+  TEXT_TOO_LONG: FOR_STORT,
+  UNSUPPORTED_FORMAT: KAN_IKKE_LESES,
+  DOCUMENT_UNREADABLE: KAN_IKKE_LESES,
+  NO_TEXT: KAN_IKKE_LESES,
+  // [FORELØPIG] wording.
+  DEMO_UNKNOWN_DOCUMENT:
+    'Dokumentet er ikke et støttet testdokument i demo-modus. Ingen forslag er laget, og planen er uendret. Velg et av testdokumentene som er beskrevet i README.',
+  // [FORELØPIG] wording.
+  ANALYSIS_BUSY: 'En annen analyse pågår allerede. Vent til den er ferdig, og prøv igjen. Planen er uendret.',
+  ANALYSIS_FAILED: `Analysen kunne ikke gjennomføres. Språkmodellen svarte ikke eller ga et ugyldig svar. Planen er uendret. ${DEMO_SETNING}`,
+  // [FORELØPIG, godkjennes av Sebastian] Same text in Story 4.1 and 4.2.
+  MODEL_NOT_CONFIGURED: `Analysen kunne ikke gjennomføres fordi språkmodellen ikke er satt opp. Se README for hvordan du setter modell og API-nøkkel. Planen er uendret. ${DEMO_SETNING}`,
+};

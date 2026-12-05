@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { Aktivitetsforslag, FeilSvar, StatusSvar } from '../../shared/api';
+import { Aktivitetsforslag, AnalyzeResponse, FeilSvar, FILNAVN_HEADER, StatusSvar } from '../../shared/api';
 
 describe('shared/api', () => {
   it('StatusSvar accepts { demoMode } and rejects unknown fields', () => {
@@ -55,6 +55,18 @@ describe('shared/api', () => {
       expect(() => Aktivitetsforslag.parse({ ...gyldig, id: 0 })).toThrow();
       const { merknader: _, ...utenMerknader } = gyldig;
       expect(() => Aktivitetsforslag.parse(utenMerknader)).toThrow();
+    });
+  });
+  describe('AnalyzeResponse (AD-17, Story 3.3a)', () => {
+    it('accepts { demoMode, forslag } and an empty list, rejects unknown fields', () => {
+      expect(AnalyzeResponse.parse({ demoMode: true, forslag: [] })).toEqual({ demoMode: true, forslag: [] });
+      expect(() => AnalyzeResponse.parse({ demoMode: true })).toThrow();
+      expect(() => AnalyzeResponse.parse({ demoMode: false, forslag: [], ekstra: 1 })).toThrow();
+      expect(() => AnalyzeResponse.parse({ demoMode: false, forslag: [{ id: 1 }] })).toThrow();
+    });
+
+    it('has a header name for the file name (lower case, display only)', () => {
+      expect(FILNAVN_HEADER).toMatch(/^x-[a-z-]+$/);
     });
   });
 });
