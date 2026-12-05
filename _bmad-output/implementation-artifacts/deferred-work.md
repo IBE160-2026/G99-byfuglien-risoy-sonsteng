@@ -105,3 +105,9 @@
   summary: Windows Narrator leste ikke meldingsstripen etter lagring (D2, tilgjengelighetsavvik; medium). Story 1.5 krever at meldingen annonseres via `aria-live` (`epics.md`).
   evidence: Manuell kontroll av Lars 2026-12-05 i Edge på `d3394eb`, gjentatt test: Narrator leste starten av nettsiden, med årshjulet og «Ny aktivitet», men ikke stripen. D3b (knappenavn i stripen) er ikke særskilt bekreftet. Årsaken er ikke undersøkt. Lars: ingen kodeendring nå; vurderes sammen med de øvrige tilgjengelighetsfunnene før endelig godkjenning. Ansvar: Lars.
   status: Rettet 2026-12-06 under mandat B9 (meldingen settes inn to animasjonsrammer etter at bakgrunnen er aktiv igjen; se specens Spec Change Log). Gjenstår: Narrator-kontroll i Edge og Chrome (D2 og D3b).
+
+## Deferred from: code review of spec-2-2-aktiviteter-i-manedsrutenettet.md (2026-12-06)
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-2-2-aktiviteter-i-manedsrutenettet.md`
+  summary: Den samlede KI-loggen `docs/ki-logg/2026-12-05-implementering-2-2-til-2-6.md` sier «ucommittet» og «ingenting pushet» og dekker flere stories enn 2.2 (low, dokumentasjon).
+  evidence: Funn fra Blind Hunter og Acceptance Auditor; commitene b3fd1f7 og 16bf8d4 er pushet. Må rettes av gruppemedlemmet som kontrollerer KI-loggen før landing.
