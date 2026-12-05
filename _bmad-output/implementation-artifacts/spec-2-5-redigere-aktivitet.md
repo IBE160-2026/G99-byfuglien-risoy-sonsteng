@@ -2,7 +2,7 @@
 title: 'Story 2.5: Redigere aktivitet'
 type: 'feature'
 created: '2026-12-04'
-status: 'done'
+status: 'in-progress'
 baseline_commit: '62a687cc5f97fca668955766617e71a6605efdc6'
 route: 'dispatch'
 review_loop_iteration: 0
@@ -137,6 +137,16 @@ Blind Hunter, Edge Case Hunter og Verification Gap, 2026-12-05 (KI-review i bygg
 | Klienten viser fortsatt en aktivitet serveren sier er borte (Blind) | low | reject | Skjemaverdiene skal beholdes; serverens melding ber om omlasting. |
 | Like id-er i håndredigert fil overskrives samlet (Edge) | low | reject | Appen lager unike id-er; lagerets ansvar. |
 | Manglende avvisningsveier i PUT-testene; klassenavn og sporing (Blind) | low | reject | Mellomvaren deles med POST og er testet der; navnebytte gir bare støy. |
+
+### Review Findings
+
+`bmad-code-review` i fersk økt 2026-12-06 (KI-agent, mandat B11); Blind Hunter, Edge Case Hunter, Verification Gap og Acceptance Auditor på 2.5-diffen (8547adb^..4353552 pluss Origin-testene fra 085fd73; `origin/feat/2-4-aktivitetsdetaljer...HEAD` rommer også 1.6, 1.5 og main, som ikke er denne storyens). Verification Gap: ingen funn. Patcher: ingen. Statusen er satt til `in-progress` fordi to beslutninger gjenstår.
+
+- [ ] [Review][Decision] «Endringene er lagret.» kan ligge utenfor synlig område i et vindu på 1366×600 med lang merknad når fokus går til «Rediger» (bekreftet i automatisert nettlesertest 2026-12-05/06; samme punkt som det utsatte i `deferred-work.md`). Alternativer: (a) la fokus gå til meldingen eller dialogen i stedet for «Rediger», (b) flytte meldingen ned mot knappene, (c) beholde og dokumentere. UX-valg; Sebastian. [client/src/aktivitet/AktivitetModal.tsx]
+- [ ] [Review][Decision] Knappen heter «Lagre likevel» også når aktiviteten er borte fra planen etter ukjent utfall, mens den er utilgjengelig og ber om kontroll (spec: «Lagre er utilgjengelig med synlig årsak», og «oppfordres det ikke til nytt forsøk»). Testen «borte i planen etter ukjent utfall» festner etiketten. Alternativ: vis «Lagre» når `borte`. Mikrotekst [FORELØPIG]; story-eier eller Sebastian. [client/src/aktivitet/AktivitetSkjema.tsx:578]
+- [x] [Review][Defer] «Avbryt» lukker uten «Forkaste endringene?» når alle felt er tilbakestilt til startverdiene etter ukjent utfall, selv om det tidligere forsøket kan være lagret [client/src/aktivitet/AktivitetSkjema.tsx:314] — deferred: samme regel som i 1.5 (`erEndret` mot startverdier), ikke innført av 2.5; felt kan ikke tilbakestilles mens de er sperret.
+
+**Rejected:** (false) `postBytes` i `tests/server/helpers.ts` og dobbel `activities-put.test.ts`/`it.todo` i diffen: artefakter av diffavgrensningen (main-merge og to commits), ikke levert som 2.5-endring. (false) Avbryt uten aktivitet lukker modalen uten melding: matrisen krever det. (false) Fokusreserve i `AktivitetModal` mangler: elementene finnes alltid når effekten kjører. (false) Planen forlater `klar`: `usePlan` gjør det aldri. (false) NOT_FOUND uten melding: serveren sender alltid melding. (low) Dobbelte id-er i håndredigert fil, ukjent kategori i lagret fil, fokus til første blokk for flerukers aktivitet, fokusretur til blokk framfor dagsoversikt ved flytting innen måneden (dokumentert valg i Implementation Notes), meldingsstripen følger redigering mens bakgrunnen er inert, `AktivitetSkjema` er stor, klassenavn `ny-aktivitet__*`, modaltittel med «›», testgjentakelser, README-linje, testplan og KI-logg (utenfor reviewen): ikke verdt endring. (design) 404-/uavklart-/ikke-funnet-reglene og `avklarRedigering`: følger matrisen i den frosne blokken. (spec) Motsigende Origin-notater i specen: rettelsen er å redigere specen.
 
 ## Design Notes
 
