@@ -621,7 +621,10 @@ describe('F5: ukjent utfall', () => {
       await act(async () => nyest.svar(planSvar(mote, annen)));
       await waitFor(() => expect(handlinger()).toEqual(['Avbryt', 'Prøv igjen']));
       await act(async () => eldst.svar(planSvar(endret, annen)));
-      if (handlinger().includes('Prøv igjen')) slett('Prøv igjen');
+      // The late answer changes nothing on screen; the demand is met by the first press.
+      expect(handlinger()).toEqual(['Avbryt', 'Prøv igjen']);
+      slett('Prøv igjen');
+      expect(deletes()).toHaveLength(1);
       await waitFor(() => expect(avsnittene()).toEqual([TEKST.uavklart]));
       kreverBekreftelse();
       expect(document.activeElement).toBe(melding());
@@ -646,7 +649,7 @@ describe('F5: ukjent utfall', () => {
       await act(async () => avslutt(sletting));
       await waitFor(() => expect(handlinger()).toEqual(['Avbryt', 'Slett likevel']));
       expect(primar()).toEqual(['Avbryt']);
-      expect(minne.get(mote.id)?.uavklart ?? true).toBe(true);
+      expect(minne.get(mote.id)?.uavklart).toBe(true);
       expect(deletes()).toHaveLength(2);
     });
   });

@@ -2,7 +2,7 @@
 title: 'Story 2.6: Slette aktivitet med bekreftelse'
 type: 'feature'
 created: '2026-12-04'
-status: 'done'
+status: 'review'
 baseline_commit: '62a687cc5f97fca668955766617e71a6605efdc6'
 route: 'dispatch'
 review_loop_iteration: 0
@@ -136,6 +136,16 @@ Blind Hunter, Edge Case Hunter og Verification Gap, 2026-12-05 (KI-review i bygg
 | NOT_FOUND fra ukjent adresse tolkes som at aktiviteten er borte (Blind) | low | reject | Klient og server startes fra samme bygg. |
 | Like id-er i håndredigert fil slettes samlet (Blind) | low | reject | Appen lager unike id-er. |
 | Minnet om ukjent utfall går tapt ved omlasting; duplisering og klassenavn; sporing (Blind) | low | reject | Akseptert restrisiko; opprydding senere. |
+
+### Review Findings
+
+`bmad-code-review` i fersk økt 2026-12-06 (KI-agent, mandat B11); Blind Hunter, Edge Case Hunter, Verification Gap og Acceptance Auditor på 2.6s egne commits (2f6d377, 21e39e7, b3130e9); merge-innholdet fra 1.5, 1.6, 2.2–2.5 og main er ikke reviewet. Sletteappløpet (21e39e7), Origin-testene for DELETE og D2 for `onSlettet` ble funnet i orden. Statusen settes ikke til `done`: det krever godkjenning fra et annet gruppemedlem, manuelle kontroller (Narrator, Edge, Chrome) og KI-logg.
+
+- [x] [Review][Patch] D2 gjaldt bare `onSlettet`: `onSlettetEtterLukking` satte stripen direkte, også mens en annen aktivitets modal er åpen og bakgrunnen er inert, og en eldre ventende melding kunne overskrive en nyere [client/src/App.tsx:245]. Rettet: begge går via `ventendeStripe`, som også venter mens en aktivitetsmodal er åpen. Ny App-test først (feilet): «et sent svar om sletting mens en annen aktivitets modal er åpen»; den eldre testen «Avbryt under hentingen» venter nå på meldingen (`waitFor`).
+- [x] [Review][Patch] Svak verifikasjon i sletteappløpet: en betinget `if` før første trykk og `minne.get(...)?.uavklart ?? true` kunne bestå uten å prøve vernet [tests/client/Slettebekreftelse.test.tsx]. Rettet: deterministisk forventning og ingen `?? true`.
+- [x] [Review][Patch] 404-teksten til `PUT` (etter at `FinnesIkkeFeil` fikk `handling`) var ikke festnet; sletteteksten hadde også bestått testen [tests/server/activities-put.test.ts]. Rettet: to forventninger på den redigeringsspesifikke teksten.
+
+**Rejected:** (false) DELETE som svarer etter at F5 er avmontert og utdatert `slettet`-flagg: «Avbryt»/Esc er sperret mens DELETE pågår, og `onSlettet` kalles bare montert. (low) Hvert `NOT_FOUND` tolkes som slettet (klient og server er samme bygg; vedtatt i matrisen), serverens egen `DELETE`-tekst brukes ikke i klienten (matrisen fastsetter klientteksten), `handling` i `FinnesIkkeFeil`, kopiert avklaringslogikk i stedet for delt hook, `visDato` eksportert fra komponentfil, tittelen «Aktivitetsdetaljer › Slett», `aria-describedby` byttes mot årsaken mens knappen er utilgjengelig, minne om ukjent utfall nullstilles ikke ved senere redigering (gir bare en ekstra bekreftelse), sen `uavklart` viser først feil knapper til første trykk (ingenting sendes uten bekreftelse), fokus etter mislykket gjenhenting, id-format og sikkerhetskopi av planfilen, Origin for `localhost`, `slettDenApne` ved like tekster, spesifikasjonens motstridende Origin-notat (rettelsen er å redigere specen). (utenfor reviewen) testplan og KI-logg.
 
 ## Design Notes
 

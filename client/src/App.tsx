@@ -114,8 +114,10 @@ export function App({ klokke }: AppEgenskaper) {
   // put into the live region in that same frame meets a region that is new to the
   // accessibility tree, and Narrator did not read it. The message therefore comes
   // two animation frames later, when the region is back in the tree.
+  const aktivitetsmodalApen = aktivitetsmodal.apen !== null;
   useEffect(() => {
-    if (ventendeStripe === null || skjemaApent) return;
+    // Also while another activity's modal is open: the strip is inert behind it.
+    if (ventendeStripe === null || skjemaApent || aktivitetsmodalApen) return;
     let ramme = requestAnimationFrame(() => {
       ramme = requestAnimationFrame(() => {
         setStripe(ventendeStripe);
@@ -123,7 +125,7 @@ export function App({ klokke }: AppEgenskaper) {
       });
     });
     return () => cancelAnimationFrame(ramme);
-  }, [ventendeStripe, skjemaApent]);
+  }, [ventendeStripe, skjemaApent, aktivitetsmodalApen]);
 
   return (
     <div className="app">
@@ -242,7 +244,8 @@ export function App({ klokke }: AppEgenskaper) {
             aktivitetsmodal.lukkEtterSletting();
           }}
           // An open modal for the deleted activity closes by itself (useApenAktivitet.ts).
-          onSlettetEtterLukking={(slettet) => setStripe({ slettet })}
+          // Another modal may be open, so this message waits too (D2).
+          onSlettetEtterLukking={(slettet) => setVentendeStripe({ slettet })}
           ukjenteSlettinger={ukjenteSlettinger}
           idag={idag(klokke)}
           startmaned={vistManed ?? undefined}

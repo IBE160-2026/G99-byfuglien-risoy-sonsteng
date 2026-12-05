@@ -1670,9 +1670,47 @@ describe('F5: sletting fra visningene (Story 2.6)', () => {
     fireEvent.click(knapp('Avbryt'));
     await act(async () => henting.los(planSvar([])));
     expect(modalen()).toBeNull();
-    expect(stripe()).toBe('Skytedag er slettet.');
+    // The message comes two animation frames later (D2).
+    await waitFor(() => expect(stripe()).toBe('Skytedag er slettet.'));
     expect(blokk('Skytedag')).toBeUndefined();
     expect(document.activeElement).toBe(sidetittel());
+  });
+
+  // D2 for the late answer: the message is not put into a region that is inert behind another modal.
+  it('et sent svar om sletting mens en annen aktivitets modal er åpen: meldingen venter til bakgrunnen er aktiv (D2)', async () => {
+    const [alfa, bravo] = dag('Alfa', 'Bravo') as [Aktivitet, Aktivitet];
+    await startMedSletting([alfa, bravo]);
+    const levende = document.querySelector('[aria-live="polite"]')!;
+    fireEvent.click(maned(3));
+    fireEvent.click(blokk('Alfa')!);
+    const henting = utsatt<Response>();
+    fetchMock.mockRejectedValueOnce(new TypeError('brudd'));
+    fetchMock.mockReturnValueOnce(henting.lofte);
+    fireEvent.click(knapp('Slett'));
+    fireEvent.click(knapp('Slett aktiviteten'));
+    await waitFor(() => expect(kallene('GET')).toHaveLength(2));
+    fireEvent.click(knapp('Avbryt'));
+    fireEvent.click(lukkDetaljene());
+    fireEvent.click(blokk('Bravo')!);
+    expect(modalen()).not.toBeNull();
+    const inertVed: boolean[] = [];
+    const observator = new MutationObserver(() => {
+      if (levende.textContent !== '') inertVed.push(levende.closest('[inert]') !== null);
+    });
+    observator.observe(levende, { subtree: true, childList: true, characterData: true });
+    try {
+      await act(async () => henting.los(planSvar([bravo])));
+      // The activity is gone, but its modal is not the open one and the background is inert.
+      expect(modalen()).not.toBeNull();
+      await act(async () => new Promise((los) => setTimeout(los, 50)));
+      expect(stripe()).toBeNull();
+      fireEvent.click(lukkDetaljene());
+      await waitFor(() => expect(stripe()).toBe('Alfa er slettet.'));
+    } finally {
+      observator.disconnect();
+    }
+    expect(inertVed).not.toContain(true);
+    expect(inertVed.length).toBeGreaterThan(0);
   });
 
   it('App husker ukjent sletteutfall: et nytt F5 hevder ikke at aktiviteten ikke er slettet', async () => {
