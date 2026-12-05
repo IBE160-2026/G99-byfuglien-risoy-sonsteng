@@ -134,3 +134,10 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-2-5-redigere-aktivitet.md`
   summary: «Endringene er lagret.» kan være utenfor synlig område når fokus går til «Rediger».
   evidence: Uverifisert; prøves i lavt vindu med lang merknad.
+
+## Deferred from: PR review (2026-12-05) of spec-2-5-redigere-aktivitet.md
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-2-5-redigere-aktivitet.md`
+  summary: Redigeres samme aktivitet i to faner, vinner siste lagring og overskriver den første uten varsel (medium; restrisiko akseptert for v1 av Lars 2026-12-05).
+  evidence: Review PR #28 (Sebastian, M1). `oppdaterAktivitet` erstatter alle felt. Spinen («Samtidige faner»: ingen låsing eller synkronisering i v1) og spesifikasjonens «Never» utelukker versjons- og konfliktkontroll. Dekket av test i `tests/server/activities-put.test.ts`. Restrisikoen dokumenteres i README under Story 3.9.
+
