@@ -40,6 +40,11 @@ Få mest mulig reell implementering gjennomført mens Lars var borte, innenfor v
 
 - 3.12: pushet `dcdfc13` (1.3) og `6645425` (1.5); CI grønn på Node 24 og 26. PR #13 og #14 tatt ut av utkast, Sebastian bedt om review (#13 først). `feat/1-6-feltvalidering` oppdatert fra 1.5, 620 tester, typecheck og build grønne; klar for `bmad-build`. Ingenting merget til `main`.
 
+- 3.12 ettermiddag, `bmad-build` for Story 1.6 på `feat/1-6-feltvalidering` (utgangspunkt `24d8ba3`): implementert av underagent med test først, review i tre lag (Blind Hunter, Edge Case Hunter, Verification Gap). Rettet etter review: holdt Enter kunne lagre uten bevisst trykk, museklikk på etikett/melding/teller talte som forlatt felt, svake og manglende tester. To funn utsatt (`deferred-work.md`), resten forkastet med begrunnelse i spesifikasjonens «Review Triage Log».
+- Verifisert: 742 tester (utgangspunkt 620), typecheck og build grønne; begge atferdsfeilene gjenskapt før og kontrollert etter rettelsen i hodeløs Edge. Lokal commit `45d72ea`, sprintstatus `review`. Ikke pushet.
+- Lukket punkt: `tellTegn`-tilpasningen før 1.6 (verifisert i `shared/tekst.ts`, PR #7).
+- 3.12: Lars godkjente implementeringen og rettelsene for 1.6 og aksepterte de tekniske valgene og de avviste funnene. Status kontrollert: spesifikasjon `done` (bmad-build fullført), sprintstatus `review`. Full KI-logg lagt fram for endelig godkjenning; push og stablet PR deretter, så Story 1.4.
+
 ### Åpne punkter
 - Chrome kunne ikke kontrolleres: installert versjon (83) starter ikke; oppdater Chrome før de manuelle kontrollene.
 - Filnavn og identifikatorer på norsk mot spinens språkregel; avklares med `bmad-correct-course`.
@@ -54,3 +59,10 @@ Få mest mulig reell implementering gjennomført mens Lars var borte, innenfor v
 - Elias: lagringen godtar planfiler med ugyldige eller omvendte datoer (`deferred-work.md`).
 - PR #12 (omprioriteringen) er utkast og venter på review.
 - Avklare med Elias at 2.1 regner ISO-uker med heltall i stedet for `date-fns`, før implementering.
+- Manuelle kontroller for 1.6 (listen under «Verification» i spesifikasjonen): tastatur og mus i Edge og Chrome, også kategorilistens egen liste med mus, gråtoner og Narrator.
+- KI-loggen for 1.6 skal godkjennes; push og PR for `feat/1-6-feltvalidering` venter på klarsignal, og 1.6 merges etter 1.3 og 1.5.
+- `bmad-code-review` av 1.6 i fersk økt, helst av et annet gruppemedlem.
+- Sebastian: godkjenne [FORELØPIG] mikrotekst i 1.6 (listen under «Design Notes»).
+- `bmad-correct-course`: de fire godkjente avvikene i 1.6-spesifikasjonen mot `epics.md` og UX.
+- Utsatt fra review av 1.6: utfall avklart bak «Forkaste endringene?» (prøves i Narrator) og omlasting/lukket fane uten spørsmål.
+- Observert ustabilitet i `NyAktivitetModal.test.tsx` (to GET-kall der ett var ventet, sett én gang 3.12, ikke gjenskapt); årsak ikke fastslått.
