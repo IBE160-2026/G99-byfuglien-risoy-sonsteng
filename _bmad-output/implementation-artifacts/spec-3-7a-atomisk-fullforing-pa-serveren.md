@@ -166,6 +166,37 @@ Review 2026-12-04, tre lag (BH = Blind Hunter, EC = Edge Case Hunter, VG = Verif
 | 19 | BH | Origin-beskyttelsen er bare `it.todo` | medium | defer | Krever PR #10 i `main`; sporet som N7 og føres som sperre for ferdigstilling |
 | 20 | VG | Samme som 19 | medium | defer | Samme innslag |
 
+### Review Findings
+
+Review 2026-12-05 (andre runde, fersk økt), `bmad-code-review` mot `origin/main...HEAD` (bare `server/`, `shared/`, `tests/`; main-mergen er ikke reviewet på nytt). Fire lag som egne underagenter: Blind Hunter (BH), Edge Case Hunter (EC), Verification Gap (VG) og Acceptance Auditor (AA). VG fant ingen gap; AA fant ingen brudd på AC1–AC5, matrisen eller «Never»-listen. 0 `decision-needed`, 0 `patch`, 3 `defer`, 15 avvist.
+
+- [x] [Review][Defer] Ingen idempotens eller gjenopptakelsesregel etter ukjent utfall (`INTERNAL_ERROR`, dobbeltklikk, nytt forsøk gir dobbel lagring) [server/http/review.ts] — deferred: føres allerede som triage nr. 15/16 og i `deferred-work.md` (3.7b må behandle utfallet som ukjent). Funnet av BH, EC og BH-påstanden «én operasjon eller ingen».
+- [x] [Review][Defer] `strukturdetaljer` mister feltnavnet `__proto__` [server/http/validering.ts] — deferred: føres allerede som triage nr. 3/4 og i `deferred-work.md`; fantes før storyen. Funnet av EC.
+- [x] [Review][Defer] Filhodet i `shared/api.ts` sier at planen er uendret også ved `INTERNAL_ERROR`, mens doc-kommentaren til `CommitRequest` sier «ukjent utfall» [shared/api.ts] — deferred: føres allerede som triage nr. 12/13 og i `deferred-work.md` (Elias). Funnet av AA.
+
+Ingen nye punkter er ført i `deferred-work.md`; de tre over fantes der fra før.
+
+**Avvist**
+- Ingen øvre grense for antall aktiviteter (BH, EC): som triage nr. 1; bare nådd med en håndlaget forespørsel, og fiksen krever en ny grense.
+- Element som ikke er objekt gir `felt: {}` uten årsak (BH): som triage nr. 5; spec-matrisen bestemmer formen.
+- Meldingens antall og strukturfeil før verdifeil (BH, EC, AA): som triage nr. 6/7; matrisen krever at strukturfeil meldes først.
+- To veier bygger `details` (BH): falsk. `valideringsfeil` bruker visningsnavnene bare i meldingen; `felt` er `feltstatus` begge steder og testes med eksakte `arsak`-tekster.
+- Kjernen mangler egne enhetstester (BH): lav; alle grenene dekkes gjennom HTTP og mutasjonene M1–M5.
+- Tester med reelle tidsavbrudd (BH, EC): falsk. Samtidighetstesten kontrollerer `alleFremmeUnderSkrivingen` etterpå, og `vent(50)`-testen ble rød under M5 (8 røde).
+- Manglende testplan, README og API-dokumentasjon (BH): ingen AC krever dem; README hører til 3.9.
+- 200 i stedet for 201 (BH): kontrakten er godkjent (A/A, Lars 2026-12-04).
+- Kommentarplassering og lang importlinje (BH): kosmetisk.
+- Ugyldig kategori gir status `manglende` (BH): falsk. Det er `valider()` i `shared/`, uendret og utenfor storyen.
+- 415 mangler i doc-kommentaren (EC): falsk. Prøvd med `Content-Type: application/json; charset=utf-16`: svaret var 400, ikke 415. Midlertidig test og doc-endring er forkastet.
+- Tom liste mot korrupt planfil gir 200 uten lesing (EC): matrisen og AC5 krever tom liste og ingen skriving; fiksen ville endre kravet.
+- `[FORELØPIG]` bare som kodekommentar (AA): stemmer med specens bruk av merket.
+- `CommitRequest` er ikke håndhevet som type (AA): rettet i første review (nr. 9/10); `Konvolutt` avledes av det.
+- `PlanStore` fikk ikke en ny operasjon, slik `epics.md` antyder (AA): valgt og begrunnet i specen (`endre()`, «Never»-listen).
+
+**Kontroller etter review (ingen kodeendring):** `npm run typecheck` uten feil, `npm test` 469 grønne i 29 filer, `npm run build` grønn. CI på PR #20 var grønn (Node 24 og 26) ved review; PR-godkjenning fra et annet gruppemedlem og kontrollert KI-logg gjenstår.
+
+**Status:** statusen i `sprint-status.yaml` er ikke endret (`in-progress`) og specens status står på `in-review`. Reviewen ga ingen åpne funn, men «ferdig» etter arbeidsreglene krever også godkjenning fra et annet gruppemedlem og kontrollert KI-logg, og denne reviewen er gjort av en KI-agent. Gruppen setter videre status når disse er på plass.
+
 ## Design Notes
 
 **Godkjent kontrakt (A på begge, Lars 2026-12-04):** `details` er `{ aktiviteter: [{ indeks, felt }] }`; suksess er `200 { aktiviteter }`.
