@@ -246,6 +246,7 @@ export function Arshjul({
       </div>
       {valgtManed !== undefined && (
         <p className="arshjul__valgttekst" ref={valgttekstRef}>
+          {/* «Valgt: » in front of the name is [FORELØPIG]. */}
           {`Valgt: ${manedstittel({ ar, maned: valgtManed })}`}
         </p>
       )}

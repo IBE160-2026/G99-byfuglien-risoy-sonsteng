@@ -10,11 +10,11 @@
  * of its first day, which gives the tab order week by week, Monday to Sunday,
  * a day's blocks before its «+N flere».
  */
-import { useEffect, useState } from 'react';
 import type { Aktivitet } from '../../../shared/api';
 import { bererManed, manedFor, ukedag } from '../../../shared/dato';
 import type { ApneAktivitet } from '../aktivitet/apneAktivitet';
 import { manedOgAr, manedsnavn, manedstittel } from '../felles/manednavn';
+import { Statusomrade } from '../felles/Statusomrade';
 import { UKEDAGNAVN, ukedagsnavn } from '../felles/ukedagnavn';
 import { Aktivitetsblokk } from './Aktivitetsblokk';
 import { beregnManedsrutenett, type Dagberegning } from './beregnManedsrutenett';
@@ -45,17 +45,12 @@ export function Manedsrutenett({ ar, maned, aktiviteter, onApneAktivitet, onApne
   // Only activities that touch the calendar month count, not those in the neighbouring months' days (M6-1).
   const tom = !aktiviteter.some((a) => bererManed(a.startdato, a.sluttdato, ar, maned));
 
-  // A status region must exist before its text, or a screen reader may not read it.
-  const [montert, setMontert] = useState(false);
-  useEffect(() => {
-    setMontert(true);
-  }, []);
-
   return (
     <div>
-      <p className="manedsrutenett__status" role="status">
-        {montert && tom ? `Ingen aktiviteter er lagt inn i ${manedOgAr({ ar, maned })}.` /* [FORELØPIG] */ : ''}
-      </p>
+      <Statusomrade
+        className="manedsrutenett__status"
+        tekst={tom ? `Ingen aktiviteter er lagt inn i ${manedOgAr({ ar, maned })}.` /* [FORELØPIG] */ : ''}
+      />
       <table className="manedsrutenett tabular-nums" role="table" aria-label={manedstittel({ ar, maned })}>
         <thead role="rowgroup">
           <tr role="row">

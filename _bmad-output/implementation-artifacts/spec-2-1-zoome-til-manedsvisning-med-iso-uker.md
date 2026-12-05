@@ -2,7 +2,7 @@
 title: 'Story 2.1: Zoome fra årshjulet til månedsvisning med ISO-uker'
 type: 'feature'
 created: '2026-12-02'
-status: 'done'
+status: 'review'
 route: 'dispatch'
 review_loop_iteration: 0
 baseline_commit: 'ae63e94ac9540e71afe4585419a8911e537a2f89'
@@ -131,6 +131,22 @@ Review 2026-12-04, tre lag (BH = Blind Hunter, EC = Edge Case Hunter, VG = Verif
 | 21 | BH | Månedene i hjulet har ingen hover-markering | low | avvist | `DESIGN.md` fastsetter ingen (tekstsøk); en ny stil er et UX-valg utover storyen |
 | 22 | BH | Manglende tester: datovelger etter retur, F2 med lastefeil tilbake til F1 | low | patch | Tester lagt til |
 | 23 | BH | README-statusen er tung å lese | low | patch | Omskrevet |
+
+### Review Findings
+
+Code review 2026-12-06 (andre runde; `bmad-code-review`, fire lag som underagenter: Blind Hunter, Edge Case Hunter, Verification Gap, Acceptance Auditor; diff `origin/feat/1-5-opprette-aktivitet...HEAD`, 27 filer, ca. 3000 linjer). Verification Gap: ingen funn. Acceptance Auditor: ingen brudd på kriteriene eller matrisen.
+
+- [ ] [Review][Decision] Faste `em`-minstebredder i `Manedsnavigasjon.css` (9em, 8.5em fra 1440 px) er ikke CSS-variabler — «Farger, typografi og avstander bare via CSS-variablene i global.css» (AGENTS.md; spesifikasjonens «Bare CSS-variablene fra global.css»). Valg: godta `em` for tekstbredde, eller innføre token i `global.css` (UX-valg). [client/src/maned/Manedsnavigasjon.css:47-53]
+- [x] [Review][Patch] Statusområdet («montert først, tekst etterpå») var kopiert i `App.tsx` og `Manedsrutenett.tsx`; flyttet til `client/src/felles/Statusomrade.tsx` og gjenbrukt [client/src/felles/Statusomrade.tsx]
+- [x] [Review][Patch] Den synlige «Valgt: ‹måned år›»-teksten under hjulet manglet [FORELØPIG]-merke i koden [client/src/arshjul/Arshjul.tsx]
+- [x] [Review][Patch] Spesifikasjonens `status` sto som `done` mens `sprint-status.yaml` har `review`, og manuelle kontroller og godkjenning fra annet gruppemedlem mangler; satt til `review`
+- [x] [Review][Defer] Fire dokumenterte avvik fra `epics.md`/arkitektur (heltalls-ISO-uker uten `date-fns`, `{ uke, ar }`, `ukerIManed`, tomt rutenett) er ikke ført gjennom `bmad-correct-course`; senere stories og `epics.md` nevner fortsatt `aar`/`ukerIMaaned` — deferred: godkjent av Lars 2026-12-04, men correct-course gjenstår; endrer planleggingsartefakter
+- [x] [Review][Defer] Ingen bekreftelse fra Elias om arkitekturavviket (`date-fns`) er registrert — deferred: Lars har godkjent uten ny forhåndsbekreftelse; Elias skal bare informeres
+- [x] [Review][Defer] NFR-6 («under 1 s», OQ-10) og manuelle kontroller G3 (Edge/Chrome, tastatur, Narrator) er ikke gjort — deferred: allerede oppført under «Verification» som manuelle kontroller; story-eier utfører dem
+
+**Avvist (14):** år utenfor 0001–9999 via navigasjonen (samme grunnlag som forrige runde, #1–#6: nås ikke i bruk, fiksen krever vakter); `fokusTilHjulet` nullstilles aldri (uten virkning i dag, `usePlan` forlater aldri `klar`); Shift+Enter/Shift+Space åpner måneden (negligibelt); første diameter uten «Valgt:»-høyde (rettes før første tegning; bare uten layout-effekter); `tilArsvisning` overstyrer år og fokus (tilsiktet, matrisen «Annet år etter retur»); dobbel tabulatorstopp og dobbel opplesning av «Valgt:» (påkrevd av `epics.md`/UX-DR); `h1` i toppfeltet i F2 (spesifikasjonen: sidetittel i månedsnavigasjonen); `<time>` og «23.2» for skjermleser (samme som #15 forrige runde, manuell Narrator-kontroll); rutenetthøyde tunet for 1920 × 960 (manuell kontroll, [VALIDERES]); CSS-kildetester er skjøre (negligibelt); 0001–9999-løkken er rask (dato.test.ts 0,8 s); fristen på 5 s er allerede i `deferred-work.md`; mellomrom på keydown (påkrevd av spesifikasjonen: «uten rulling»); norske identifikatorer (allerede i `deferred-work.md`); utdatert hash i Code Map, README-lengde, pil i lenketekst (kosmetisk, endrer spesifikasjon).
+
+**Etter review 2026-12-06:** `npm run typecheck` grønn; `npm test` 1052 grønne (40 filer; `dato.test.ts` alene 0,8 s), `npm run build` grønn.
 
 ## Design Notes
 
