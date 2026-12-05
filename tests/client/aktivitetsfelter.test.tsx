@@ -337,6 +337,15 @@ describe('Datofelt med datovelger', () => {
     apneVelger();
     const rader = within(screen.getByRole('grid')).getAllByRole('row');
     expect([...rader[0]!.querySelectorAll('th')].map((th) => th.textContent)).toEqual(['Ma', 'Ti', 'On', 'To', 'Fr', 'Lø', 'Sø']);
+    expect([...rader[0]!.querySelectorAll('th')].map((th) => th.getAttribute('abbr'))).toEqual([
+      'mandag',
+      'tirsdag',
+      'onsdag',
+      'torsdag',
+      'fredag',
+      'lørdag',
+      'søndag',
+    ]);
     expect([...rader[1]!.querySelectorAll('td')].map((td) => td.textContent)).toEqual(['', '1', '2', '3', '4', '5', '6']);
     expect(within(screen.getByRole('grid')).getAllByRole('button')).toHaveLength(31);
     expect(rader.every((rad) => rad.children.length === 7)).toBe(true);
