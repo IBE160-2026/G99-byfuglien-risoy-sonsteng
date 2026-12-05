@@ -64,6 +64,11 @@
 - [ ] 2026-12-05 [story-4-1](988-2026-12-05-17-20-03-story-4-1-spec.md) — Story 4.4: vurder `stop_reason` for mislykkede kjøringer
 - [ ] 2026-12-05 [story-4-1](988-2026-12-05-17-20-03-story-4-1-spec.md) — PR #32 (Story 4.1): bytt base til `main` når #8–#10 er merget; ikke merge før dem
 - [ ] 2026-12-05 [story-4-1](988-2026-12-05-17-20-03-story-4-1-spec.md) — ordlyden i tillegget til KI-loggen for 4.1 kontrolleres (Elias eller i PR-reviewen)
-- [ ] 2026-12-05 [story-4-2-spec](987-2026-12-05-17-56-16-story-4-2-spec.md) — CHECKPOINT 1 for specen til Story 4.2 venter på Elias, med valget mellom å beholde hel spec eller splitte
+- [x] 2026-12-05 [story-4-2-spec](987-2026-12-05-17-56-16-story-4-2-spec.md) — CHECKPOINT 1 for specen til Story 4.2 venter på Elias, med valget mellom å beholde hel spec eller splitte (løst 2026-12-05: godkjent med hel spec)
 - [ ] 2026-12-05 [story-4-2-spec](987-2026-12-05-17-56-16-story-4-2-spec.md) — F6-kriteriene i Story 4.2 tas i egen PR etter Story 3.3b; storyen står `in-progress` til da, og Sebastian bør få vite det
 - [ ] 2026-12-05 [story-4-2-spec](987-2026-12-05-17-56-16-story-4-2-spec.md) — Sebastian godkjenner endelig ordlyd for `ANALYSIS_TIMEOUT`
+- [ ] 2026-12-05 [story-4-2-spec](987-2026-12-05-17-56-16-story-4-2-spec.md) — KI-loggen for Story 4.2 venter på kontroll og godkjenning
+- [ ] 2026-12-05 [story-4-2-spec](987-2026-12-05-17-56-16-story-4-2-spec.md) — Story 4.2: manuell kontroll mot ekte modell (tidsbruk mot fristen, og feil nøkkel) er ikke utført
+- [ ] 2026-12-05 [story-4-2-spec](987-2026-12-05-17-56-16-story-4-2-spec.md) — `bmad-code-review` av Story 4.2 i fersk økt, helst av Lars eller Sebastian
+- [ ] 2026-12-05 [story-4-2-spec](987-2026-12-05-17-56-16-story-4-2-spec.md) — Frakobling fra klienten avbryter ikke analysen (`deferred-work.md`); vurderes med F6 i Story 3.3b
+- [ ] 2026-12-05 [story-4-2-spec](987-2026-12-05-17-56-16-story-4-2-spec.md) — Til Sebastians vurdering av `ANALYSIS_TIMEOUT`-teksten: mens et tekstuttrekk henger, gir «Prøv igjen» `ANALYSIS_BUSY`
