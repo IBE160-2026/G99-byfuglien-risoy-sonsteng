@@ -1,7 +1,7 @@
 ---
 status: draft
 created: '2026-11-28'
-updated: '2026-12-04'
+updated: '2026-12-05'
 workflow: 'bmad-sprint-planning'
 inputs:
   - '_bmad-output/planning-artifacts/epics.md (4 epics, 28 stories etter sprint change proposal 2026-11-30)'
@@ -10,7 +10,7 @@ inputs:
   - '_bmad-output/planning-artifacts/sprint-change-proposal-2026-11-30.md (godkjent av Lars Tellef Risøy)'
   - 'docs/testplan/testplan.md (v1, eier Lars Tellef Risøy)'
   - '_bmad-output/planning-artifacts/sprint-change-proposal-2026-12-02.md (administrative endringer forhåndsgodkjent av Lars Tellef Risøy 2026-12-02; lest og godkjent 2026-12-04)'
-  - '_bmad-output/planning-artifacts/sprint-change-proposal-2026-12-04.md (fordelingen besluttet av Lars Tellef Risøy 2026-12-04; dokumentet ikke gjennomlest)'
+  - '_bmad-output/planning-artifacts/sprint-change-proposal-2026-12-04.md (godkjent av Lars Tellef Risøy 2026-12-05 med endret reviewordning)'
 ---
 
 # Sprintplan – Sambandet v1
@@ -29,7 +29,7 @@ Lars Tellef Risøy eier testplanen (`docs/testplan/testplan.md`, OQ-9/OQ-10).
 
 - Felles arbeidsregler står i `AGENTS.md` › Arbeidsregler for gruppen (story-syklus, Git, beslutningsnivåer).
 - Én branch per story, små commits, og PR med `bmad-code-review` i egen økt, helst av et annet gruppemedlem, før merge til `main`.
-- **Review 7.–12.12:** Elias og Sebastian tar hverandres code reviews. Lars har begrenset kapasitet og skal ikke være en forutsetning for andres merger i denne perioden.
+- **Review (fra 2026-12-05):** Alle gruppemedlemmer kan reviewe alle andres leveranser gjennom resten av prosjektet. Reviews fordeles fortløpende etter kapasitet, kompetanse og kritisk sti, uten dobbeltarbeid eller unødvendig venting på bestemte reviewere. Kravene til uavhengig review og godkjenning beholdes.
 - **Avtalte grensesnitt:** en story kan startes mot avtalte signaturer eller falske `/api`-svar i formen fra `shared/api.ts`, og ferdigstilles når avhengighetene er merget. Uferdige delleveranser merges ikke; deling skjer bare som formell oppdeling i selvstendig testbare stories (`bmad-correct-course`).
 - `npm test` og CI skal være grønne på `main` hele tiden. Ingen API-nøkkel i Git (C-4).
 - **Oppdelte stories (3.3a, 3.3b, 3.7a, 3.7b):** oppgi hele nøkkelen fra `sprint-status.yaml` (for eksempel `3-3a-analyse-api-med-tydelige-avvisninger`) når `bmad-build` startes. Workflowen finner ellers storyen ved å sammenligne de to første delene av nøkkelen som tall, og kan da ikke oppdatere statusen.
@@ -45,9 +45,10 @@ Denne tabellen gjelder foran fordelingen i sprinttabellene lenger nede, som vise
 | **Sebastian** | Story 3.3b–3.6 og 3.7b, primæransvar for 3.8, UX og mikrotekster. |
 
 - Sebastian har bekreftet at 1.4 og 2.1–2.3 ikke var påbegynt da Lars overtok dem (opplyst av Lars 4.12).
-- Reserveregelen fra 30.11 for 3.7a beholdes, men Elias overtar ikke pågående arbeid uten koordinering. Mål: PR senest 6.12, merget senest 8.12.
+- Reserveregelen fra 30.11 for 3.7a beholdes, men Elias overtar ikke pågående arbeid uten koordinering. Mål: PR senest 6.12, merget senest 8.12. 3.7a kan ikke ferdigstilles før Origin-kontrollen i PR #10 er i `main`, altså #8 → #9 → #10; Elias følger opp disse. 7.12 er et ønsket koordineringsmål for dem, ikke en avtalt frist.
 - 3.8 kan omfordeles etter behov og koordinering.
-- Alle kan reviewe hverandres leveranser etter kapasitet. 7.–12.12 reviewer Elias og Sebastian primært hverandres arbeid.
+- Alle gruppemedlemmer kan reviewe alle andres leveranser gjennom resten av prosjektet. Reviews fordeles fortløpende etter kapasitet, kompetanse og kritisk sti, uten dobbeltarbeid eller unødvendig venting på bestemte reviewere. Kravene til uavhengig review og godkjenning beholdes. *(2026-12-05)*
+- **Epic 2:** 2.2–2.4 reviewes hver for seg på stablede brancher, men lander samlet på `main` (2.4 inn i 2.3, 2.3 inn i 2.2, så 2.2-PR-en til `main`), så ingen uferdig delleveranse merges. 2.5 og 2.6 merges deretter hver for seg; 2.5 forutsetter også 1.6.
 - **Merge-rekkefølge:** Lars #13 → #14 → #17. Elias #8 → #9 → #10. Lars' kjede prioriteres når kvalitetsportene er oppfylt, men Elias' kjede venter ikke unødig hvis den blir klar først. Den som merger sist, integrerer begge endringssettene mot oppdatert `main` (særlig `App`, `shared/api.ts`, `shared/valider.ts`, `shared/grenser.ts` og `sprint-status.yaml`): både demo-merket og årvelgeren, både klientfristen og dokumentgrensene, og siste gyldige dokumenterte status for hver story beholdes.
 
 ## Avhengigheter for oppstart og ferdigstilling
@@ -101,8 +102,8 @@ Bare Story 1.3 er avtalt overført. Lars kan i tillegg overta ikke-påbegynte st
 
 | Person | Stories og oppgaver |
 |---|---|
-| **Elias** | 3.7a først hvis Lars ikke har startet den (reserveregelen fra 30.11, merget senest tir 8.12), deretter 4.1 → 4.2 → 4.4 → modellvalg senest fre 11.12 → 4.3. 3.8 hvis 4.4 er ferdig før 10.12. Code review av Sebastians PR-er. |
-| **Sebastian** | 3.3b → 3.4 → 3.5 → 3.6 → **3.7b (mål merget 10.–11.12)**; 3.8 hvis Elias ikke tar den. Code review av Elias' PR-er. |
+| **Elias** | 3.7a først hvis Lars ikke har startet den (reserveregelen fra 30.11, merget senest tir 8.12), deretter 4.1 → 4.2 → 4.4 → modellvalg senest fre 11.12 → 4.3. 3.8 hvis 4.4 er ferdig før 10.12. |
+| **Sebastian** | 3.3b → 3.4 → 3.5 → 3.6 → **3.7b (mål merget 10.–11.12)**; 3.8 hvis Elias ikke tar den. |
 | **Lars** (begrenset kapasitet) | Eventuelle rester av Lars' stories fra Sprint 1 og 3.7a, ellers oppgaver ingen andre er avhengige av: tekst til sjekklisten i 3.10, README-utkast til 3.9, materiell til SM-1 og SM-4 (oppgaver, Excel-mal, fasit), avtale med eksterne deltakere. |
 
 **Kontrollpunkt ons 9.12:** omprioritering etter prioriteringen ved tidsnød under.

@@ -2,8 +2,8 @@
 workflow: bmad-correct-course
 mode: batch
 created: '2026-12-04'
-status: proposed
-approved_by: 'Beslutningene i avsnitt 1 er tatt av Lars Tellef Risøy 2026-12-04. Dokumentet er utarbeidet av KI-agent etterpå og er ikke gjennomlest eller godkjent. Ingen gruppevedtak er registrert.'
+status: approved
+approved_by: 'Lars Tellef Risøy 2026-12-05 etter gjennomlesing av beslutningsgrunnlaget, med E2–E4 og endret reviewordning (E1). Dokumentet er utarbeidet av KI-agent. Ingen gruppevedtak er registrert.'
 trigger: 'Ny arbeidsfordeling, godkjente tekniske avklaringer og reviewfunn (Lars Tellef Risøy, 2026-12-04)'
 ---
 
@@ -20,6 +20,14 @@ Lars har 4.12 gjennomgått status, arbeidsfordeling, tekniske løsninger og revi
 5. **Fokus (review av PR #17):** `epics.md` og `EXPERIENCE.md` følges ved serverens feltfeil etter ukjent utfall; advarselen beholdes.
 6. **Felles grensesnitt for Epic 2:** `type ApneAktivitet = (id: string, utloser: HTMLElement) => void`. `App` eier åpen aktivitet og modaltilstanden; én modal for F3–F5.
 
+Tillegg besluttet senere 4.12 og 5.12:
+
+7. **Epic 2 (4.12 og 5.12):** løsningene i spesifikasjonene for 2.2–2.6 og stablingen 2.1 → 2.6 er godkjent; spesifikasjonene for 2.2–2.6, 3.9 og 3.10 ble godkjent ved CHECKPOINT 1 5.12. 2.2–2.4 lander samlet på `main`.
+8. **Elias (5.12):** følger opp PR #8–#10, demo-manifestet og Origin-sikkerheten. Testdokumentene beholdes.
+9. **Origin-testen i 3.7a (5.12):** sperrer ferdigstillingen av 3.7a, men ikke annet arbeid. Origin-testene skal være verifisert før berørte stories ferdigstilles.
+10. **Skjermleser (5.12):** det kombinerte navnet i 1.4/2.1 beholdes foreløpig, og Sebastian informeres.
+11. **Reviewordning (5.12):** den faste fordelingen for 7.–12.12 er fjernet. Alle gruppemedlemmer kan reviewe alle andres leveranser gjennom resten av prosjektet. Reviews fordeles fortløpende etter kapasitet, kompetanse og kritisk sti, uten dobbeltarbeid eller unødvendig venting på bestemte reviewere. Kravene til uavhengig review og godkjenning beholdes.
+
 ## 2. Konsekvensanalyse
 
 | Område | Påvirkning |
@@ -35,7 +43,7 @@ Lars har 4.12 gjennomgått status, arbeidsfordeling, tekniske løsninger og revi
 
 ## 3. Anbefalt tilnærming
 
-Direkte justering. Omfang: moderat (omfordeling og presiseringer). Risiko: Lars' kjede er lang og må reviewes av andre; reviewkapasiteten 7.–12.12 ligger primært mellom Elias og Sebastian.
+Direkte justering. Omfang: moderat (omfordeling og presiseringer). Risiko: Lars' kjede er lang og må reviewes av andre. 3.7a (mål merget 8.12) avhenger av #8 → #9 → #10; 7.12 er et ønsket koordineringsmål for Elias, ikke en avtalt frist.
 
 ## 4. Gjennomførte endringer i denne branchen
 
@@ -50,7 +58,7 @@ Direkte justering. Omfang: moderat (omfordeling og presiseringer). Risiko: Lars'
 
 | Hva | Hvem avgjør | Merknad |
 |---|---|---|
-| `epics.md` 2.5 og `EXPERIENCE.md`: samme meldingstekst som i 1.5 for redigering | Lars (spesifikasjonen for 2.5), Sebastian (ordlyd) | Åpent spørsmål i spesifikasjonsutkastet for 2.5 |
+| `epics.md` 2.5 og `EXPERIENCE.md`: samme meldingstekst som i 1.5 for redigering | Besluttet av Lars 4.12; Sebastian fastsetter ordlyd | Spesifikasjonen for 2.5 er godkjent med teksten; `epics.md` 2.5 endres ved neste correct-course [FORELØPIG] |
 | `EXPERIENCE.md` F4: ny tekst for bekreftet feil og ukjent utfall | Sebastian | [FORELØPIG] i koden |
 | Arkitekturspinen: `date-fns` i teknologitabellen | Elias | Fjerne eller merke som ubrukt til ISO-uker |
 | 2.1: tom måned viser hele rutenettet; «Forrige måned: Februar 2026» | Sebastian | Godkjente avvik fra wireframe og mock |
@@ -64,6 +72,6 @@ Direkte justering. Omfang: moderat (omfordeling og presiseringer). Risiko: Lars'
 
 | Hvem | Hva |
 |---|---|
-| Lars | Lese og eventuelt godkjenne dette dokumentet; informere gruppen. |
+| Lars | Informere gruppen, også om reviewordningen. |
 | Elias | Informeres om ISO-uker, kontrakten for 3.7a og punktene i avsnitt 5. |
 | Sebastian | Informeres om kontrakten for 3.7a og `ApneAktivitet`; fastsetter ordlyd. |
