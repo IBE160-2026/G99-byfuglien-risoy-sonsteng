@@ -1481,6 +1481,11 @@ So that jeg enten kommer til gjennomgangen eller vet hva jeg kan gjøre, uten at
 **And** ingen forslag vises, ingen gjennomgang blir aktiv, og planen er uendret
 **And** ingen melding viser bare en teknisk kode
 
+**Given** de foreløpige meldingstekstene overført fra Story 3.3a (utsettelse godkjent av Elias og Sebastian 2026-12-05)
+**When** Story 3.3b ferdigstilles
+**Then** Sebastian har godkjent eller endret ordlyden for `DEMO_UNKNOWN_DOCUMENT`, `ANALYSIS_BUSY`, `MODEL_NOT_CONFIGURED` og de to 403-meldingene (`server/http/host-check.ts`, `server/http/origin-check.ts`) (manuelt, resultatet noteres i storyen)
+**And** vedtatt ordlyd er innarbeidet i koden
+
 **Given** F6 i en avsluttet tilstand (resultat eller feil)
 **When** brukeren velger «Lukk» eller trykker Esc
 **Then** F6 lukkes, brukeren er i F1 eller F2 der opplastingen startet, og fokus står på «Last opp dokument»
@@ -2193,7 +2198,7 @@ So that gruppen har et etterprøvbart grunnlag for SM-3 og for å velge modell.
 | 2 | Konkret modell (`ANTHROPIC_MODEL`) velges etter `npm run eval`. Story 4.4 leverer bare måleverktøyet; modellen låses ved beslutningspunktet etter Story 4.4 i sprintplanen (Sprint 2). Antall dokumenter er nå samkjørt: 3–4 med fasit i `testdata/eval/` (spinen oppdatert 2026-11-28). | 4.1, 4.4 | Gruppen |
 | 3 | **Avklart 2026-11-22:** UX Finalize er gjennomført; telleren viser «· maks 5 000 tegn» (Story 1.6). | 1.6, 3.5 | – |
 | 4 | Testplan v1 finnes (`docs/testplan/testplan.md`). Testmengde for NFR-6 og `--runs` står som [FORSLAG] til eieren har fastsatt dem. | 1.3, 2.1, 2.4, 3.10, 4.4 | Lars |
-| 5 | Demo-merket og setningen om demo-modus er godkjent (2026-11-22). Meldinger uten vedtatt tekst er fortsatt [FORELØPIG]: bl.a. `DEMO_UNKNOWN_DOCUMENT`, `ANALYSIS_BUSY`, `ANALYSIS_TIMEOUT`, den samordnede `MODEL_NOT_CONFIGURED`, ukjent lagringsutfall (1.5, 2.5, 2.6, 3.7b) og tom måned. | 1.x–4.2 | Sebastian |
+| 5 | Demo-merket og setningen om demo-modus er godkjent (2026-11-22). Meldinger uten vedtatt tekst er fortsatt [FORELØPIG]: bl.a. `DEMO_UNKNOWN_DOCUMENT`, `ANALYSIS_BUSY`, `ANALYSIS_TIMEOUT`, den samordnede `MODEL_NOT_CONFIGURED`, ukjent lagringsutfall (1.5, 2.5, 2.6, 3.7b) og tom måned. Godkjenningen for `DEMO_UNKNOWN_DOCUMENT`, `ANALYSIS_BUSY`, `MODEL_NOT_CONFIGURED` og 403-meldingene er flyttet fra 3.3a til 3.3b (2026-12-05). | 1.x–4.2 | Sebastian |
 | 10 | **Avklart 2026-11-30 (godkjent av Lars):** egen melding ved nøkkelfeil implementeres ikke i v1; nøkkelfeil gir `ANALYSIS_FAILED` med den generelle meldingen, som endelig UX tillater. Ingen ny feilkode. | 3.3a, 4.1 | – |
 | 12 | **Løst 2026-12-01 i PR #7:** `tellTegn(t)` teller nå kodepunkter i `rensTekst(t)`, med tester. Opprinnelig punkt: Story 1.2 ble merget (PR #5) før presiseringen av `tellTegn` 2026-11-30, og `tellTegn` i `shared/tekst.ts` teller fortsatt før NFC. Serveren påvirkes ikke (merknader normaliseres med `rensTekst` før validering), men telleren i klienten gjør det. Oppfølging: `tellTegn` tilpasses til å telle kodepunkter i `rensTekst(t)`, med tester, før Story 1.6 ferdigstilles. | 1.2, 1.6 | Elias |
 | 11 | Innleveringsfrist (dato, klokkeslett og innhold, inkludert refleksjonsrapport) og hvert medlems kapasitet er ikke avklart (A1, A2). Sprintplanen er en målplan til dette er avklart. | Alle | Gruppen |
