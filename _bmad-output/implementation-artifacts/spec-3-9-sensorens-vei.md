@@ -79,6 +79,8 @@ context:
 
 **2026-12-05 – godkjent ved CHECKPOINT 1 av Lars Tellef Risøy**, inkludert B1–B7, med presiseringene: «Utnytt godkjent stabling og faktiske avhengigheter. Ikke vent på merge av urelaterte stories.» «Avklar merge- og ferdigstillingsrekkefølgen for 2.2–2.4 slik at vi ikke bryter sprintplanens regel om uferdige delleveranser. Dette skal ikke blokkere implementering på stablede brancher.» «Gjenbruk nødvendig felleskode fra 3.7a i 2.5 uten konkurrerende implementeringer.» «Behold korrekt håndtering av tidligere ukjent lagrings- og sletteutfall.» «Origin-testene skal være verifisert før de berørte storyene ferdigstilles.»
 
+**2026-12-06 – demo-manifestnotatet oppdatert (KI-agent, mandat B16 fra Lars 2026-12-05).** `main` (090fc21, PR #8–#10) er merget inn. Manifestet har nå 5 dokumenter: TEKNISK-02_Orientering_uten_aktiviteter_FIKTIV.docx, TEST-01_EXREG_FROSTLYS_FIKTIV.docx, TEST-02_OPORD_VINTERBRO_27_FIKTIV.pdf, TEST-03_OPO_Vinterutdanning_U49_2027_FIKTIV.docx, TEST-04_ADM_Materiellkontroll_mai_2027_FIKTIV.pdf. README-plassholderen «[VENTER PÅ 3.1 …]» er erstattet med listen. TEKNISK-01 (skannet PDF uten tekst) har ikke demo-svar; hvilken melding den gir, er ikke kontrollert her. Manifesthashene for TEST-01–04 er de samme som teksthashene i eval-fasitutkastet. Fortsatt `draft`: 3.7b er ikke merget, og den eksterne C-5-prøven er ikke gjennomført.
+
 **2026-12-05 (dag) – avhengigheten til demo-manifestet oppdatert (KI-agent).** Ikke godkjent; status er `draft`.
 
 ## Review Triage Log

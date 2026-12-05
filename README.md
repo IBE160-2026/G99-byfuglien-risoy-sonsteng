@@ -74,7 +74,15 @@ Alle dokumentene er fiktive og har `FIKTIV` i filnavnet. [testdata/README.md](te
 | `TEKNISK-01_Skannet_oppslag_FIKTIV.pdf` | Skannet PDF uten tekstlag; skal avvises uten forslag [VENTER PÅ 3.3a] |
 | `TEKNISK-02_Orientering_uten_aktiviteter_FIKTIV.docx` | Orientering uten aktiviteter; skal gi melding og ingen forslag [VENTER PÅ 3.1] |
 
-**Støttede dokumenter i demo-modus** (de som har demo-svar i `testdata/demo/manifest.json`): [VENTER PÅ 3.1: manifestet finnes ikke på denne versjonen, så ingen dokumenter har demo-svar ennå]
+**Støttede dokumenter i demo-modus** (de som har demo-svar i `testdata/demo/manifest.json`; alle ligger i `testdata/`):
+
+- `TEKNISK-02_Orientering_uten_aktiviteter_FIKTIV.docx`
+- `TEST-01_EXREG_FROSTLYS_FIKTIV.docx`
+- `TEST-02_OPORD_VINTERBRO_27_FIKTIV.pdf`
+- `TEST-03_OPO_Vinterutdanning_U49_2027_FIKTIV.docx`
+- `TEST-04_ADM_Materiellkontroll_mai_2027_FIKTIV.pdf`
+
+Andre dokumenter gir en melding uten forslag i demo-modus.
 
 ### Fra dokument til årshjul
 

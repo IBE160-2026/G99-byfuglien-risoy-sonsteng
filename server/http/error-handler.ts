@@ -1,7 +1,11 @@
 import type { ErrorRequestHandler } from 'express';
 import type { FeilSvar } from '../../shared/api';
+import { ANALYSEMELDINGER, type Analysefeilkode } from '../../shared/feilkoder';
 import { MAX_JSON_BYTES } from '../../shared/grenser';
 import { ValideringsFeil } from '../core/aktiviteter';
+import { AnalyseAvvistError } from '../core/analyse';
+import { AnalysisFailedError } from '../core/forslag';
+import { DemoUnknownDocumentError, DocumentUnreadableError, ModelNotConfiguredError } from '../core/ports';
 import { StoreCorruptError, StoreWriteError } from '../core/plan-store';
 import { ApiError } from './api-error';
 import { valideringsfeil } from './validering';
@@ -16,8 +20,37 @@ function bodyParserError(err: unknown): { type?: unknown; status?: unknown } | u
   return typeof err === 'object' && err !== null && 'type' in err ? (err as { type?: unknown; status?: unknown }) : undefined;
 }
 
+/** HTTP status per analysis code; the list is also in the top comment of shared/api.ts. */
+const ANALYSESTATUS: Readonly<Record<Analysefeilkode, number>> = {
+  ANALYSIS_BUSY: 409,
+  FILE_TOO_LARGE: 413,
+  TEXT_TOO_LONG: 413,
+  UNSUPPORTED_FORMAT: 415,
+  DOCUMENT_UNREADABLE: 422,
+  NO_TEXT: 422,
+  DEMO_UNKNOWN_DOCUMENT: 422,
+  ANALYSIS_FAILED: 502,
+  MODEL_NOT_CONFIGURED: 503,
+};
+
+function analysefeil(code: Analysefeilkode): ApiError {
+  return new ApiError(ANALYSESTATUS[code], code, ANALYSEMELDINGER[code]);
+}
+
+/** Errors from the analysis pipeline and its adapters (Story 3.3a), with the shared message for each code. */
+function fromAnalyseError(err: unknown): ApiError | undefined {
+  if (err instanceof AnalyseAvvistError) return analysefeil(err.code);
+  if (err instanceof DocumentUnreadableError) return analysefeil('DOCUMENT_UNREADABLE');
+  if (err instanceof DemoUnknownDocumentError) return analysefeil('DEMO_UNKNOWN_DOCUMENT');
+  if (err instanceof AnalysisFailedError) return analysefeil('ANALYSIS_FAILED');
+  if (err instanceof ModelNotConfiguredError) return analysefeil('MODEL_NOT_CONFIGURED');
+  return undefined;
+}
+
 /** Errors from the core become API errors with Norwegian messages (NFR-4). */
 function fromCoreError(err: unknown): ApiError | undefined {
+  const analyse = fromAnalyseError(err);
+  if (analyse) return analyse;
   if (err instanceof ValideringsFeil) {
     return valideringsfeil({ felt: { ...err.feltstatus } });
   }
