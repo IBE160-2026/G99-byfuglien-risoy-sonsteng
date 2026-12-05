@@ -56,5 +56,9 @@
 - [x] 2026-12-05 [ferdigstilling-pr8-10](989-2026-12-05-10-35-00-ferdigstilling-pr8-10.md) — bekreft AD-11-presiseringen om `forventet-feltstatus.json` (bekreftet av Elias; løst 2026-12-05)
 - [ ] 2026-12-05 [ferdigstilling-pr8-10](989-2026-12-05-10-35-00-ferdigstilling-pr8-10.md) — send statusmelding til Lars og varsle Sebastian om re-review av #8–#10
 - [ ] 2026-12-05 [ferdigstilling-pr8-10](989-2026-12-05-10-35-00-ferdigstilling-pr8-10.md) — PR #16: ny review og godkjenning etter det daterte tillegget
-- [ ] 2026-12-05 [story-4-1-spec](988-2026-12-05-17-20-03-story-4-1-spec.md) — CHECKPOINT 1 for specen til Story 4.1: godkjenne eller endre (ca. 2400 tokens; beholde hel spec eller splitte)
+- [x] 2026-12-05 [story-4-1-spec](988-2026-12-05-17-20-03-story-4-1-spec.md) — CHECKPOINT 1 for specen til Story 4.1: godkjenne eller endre (ca. 2400 tokens; beholde hel spec eller splitte) (godkjent av Elias, hel spec beholdt; løst 2026-12-05)
 - [ ] 2026-12-05 [story-4-1-spec](988-2026-12-05-17-20-03-story-4-1-spec.md) — samordne README-avsnittet «Vanlig modus med språkmodellen» med Lars' utkast til Story 3.9 (PR #30)
+- [ ] 2026-12-05 [story-4-1](988-2026-12-05-17-20-03-story-4-1-spec.md) — KI-logg for Story 4.1 kontrolleres og godkjennes av Elias før den lagres
+- [ ] 2026-12-05 [story-4-1](988-2026-12-05-17-20-03-story-4-1-spec.md) — manuell kontroll mot ekte språkmodell med egen `.env`; noter dato, modell, instruksjonsversjon og utfall (F7-delen venter på opplasting i grensesnittet)
+- [ ] 2026-12-05 [story-4-1](988-2026-12-05-17-20-03-story-4-1-spec.md) — `bmad-code-review` av Story 4.1 i fersk økt, helst av Lars eller Sebastian
+- [ ] 2026-12-05 [story-4-1](988-2026-12-05-17-20-03-story-4-1-spec.md) — Story 4.4: vurder `stop_reason` for mislykkede kjøringer
