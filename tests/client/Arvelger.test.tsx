@@ -32,6 +32,9 @@ const neste = () => within(velger()).getByRole('button', { name: /^Neste kalende
 const synlig = () =>
   [...velger().children].filter((e) => e.getAttribute('aria-hidden') !== 'true').map((e) => e.textContent);
 
+/** For tests that click through many years: they take seconds, and passed the default 5 s on a loaded machine. */
+const LANG_FRIST_MS = 20_000;
+
 describe('kalenderårvelgeren', () => {
   it('viser ◀, forrige år, valgt år, neste år og ▶', () => {
     render(<Velger />);
@@ -86,7 +89,7 @@ describe('kalenderårvelgeren', () => {
     expect(valgtAr()?.textContent).toBe('1999');
     for (let i = 0; i < 101; i++) fireEvent.click(neste());
     expect(valgtAr()?.textContent).toBe('2100');
-  });
+  }, LANG_FRIST_MS);
 });
 
 const css = readFileSync(path.resolve(import.meta.dirname, '../../client/src/arshjul/Arvelger.css'), 'utf8').replace(
