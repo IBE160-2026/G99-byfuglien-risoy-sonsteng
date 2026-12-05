@@ -1,0 +1,89 @@
+/* Year wheel (Arshjul.tsx). Uses only the tokens from styles/global.css (AD-15). */
+
+.arshjul__svg {
+  display: block;
+  cursor: default;
+}
+
+.arshjul__omriss,
+.arshjul__sentrum {
+  fill: var(--color-background);
+  stroke: var(--color-line-strong);
+  stroke-width: 2px;
+}
+
+.arshjul__linje {
+  stroke: var(--color-line-strong);
+  stroke-width: 2px;
+}
+
+/* Paints nothing: it gives each month the whole sector as its area. */
+.arshjul__sektor {
+  fill: transparent;
+}
+
+.arshjul__ar,
+.arshjul__navn,
+.arshjul__antall,
+.arshjul__ingen {
+  fill: var(--color-text);
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.arshjul__ar {
+  font: var(--font-year-in-wheel);
+}
+
+.arshjul__navn {
+  font: var(--font-label);
+}
+
+.arshjul__antall {
+  font: var(--font-wheel-count);
+}
+
+.arshjul__ingen {
+  font: var(--font-metadata);
+  fill: var(--color-text-muted);
+}
+
+/* After the font rules: the font shorthand resets the numerals. */
+.arshjul__ar,
+.arshjul__navn,
+.arshjul__antall,
+.arshjul__ingen {
+  font-variant-numeric: tabular-nums;
+}
+
+/* The global focus style would draw a rectangle around the sector; the ring below replaces it. */
+.arshjul__maned:focus,
+.arshjul__maned:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+/* Focus ring (UX-DR3): 3 px focus colour with 3 px white offset around the
+   month in focus, keyboard focus only. The layer follows the tab stop, which
+   is always the focused month. */
+.arshjul__fokuslag {
+  display: none;
+}
+
+.arshjul__svg:has(.arshjul__maned:focus-visible) .arshjul__fokuslag {
+  display: inline;
+}
+
+.arshjul__fokusring {
+  fill: none;
+  stroke-width: 3px;
+  pointer-events: none;
+}
+
+.arshjul__fokusring--luft {
+  stroke: var(--color-focus-offset);
+}
+
+.arshjul__fokusring--farge {
+  stroke: var(--color-focus);
+}
