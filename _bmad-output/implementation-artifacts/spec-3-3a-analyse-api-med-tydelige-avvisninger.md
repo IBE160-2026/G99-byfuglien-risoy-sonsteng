@@ -70,9 +70,9 @@ context:
 - [x] `tests/server/origin-check.test.ts` + `server/http/origin-check.ts`, `server/http/app.ts`, `vite.config.ts` -- Origin-sjekk for `/api` (presisering av AD-1 2026-12-02): egen adresse via 127.0.0.1 og localhost godtas, kall uten Origin godtas, fremmed opphav, `null`, feil port og https gir 403 med ren tekst; Vite-proxyen skriver om Origin.
 - [x] Demo-flyten med Lars' ekte testdokumenter (kjent dokument og dokument uten aktiviteter), sammen med FR-30 og feltstatus fra Story 3.2 -- `tests/server/analyze-demo-dokumenter.test.ts`.
 - [x] Re-review av PR #10 (2026-12-02): Vite-proxyen skriver bare om utviklingsserverens egen Origin; fremmed og `null` går uendret gjennom. Vert- og Origin-sjekken svarer `{ code, message }` (AD-17) med eksisterende kode.
-- [ ] Ordlyden [FORELØPIG] for `DEMO_UNKNOWN_DOCUMENT`, `ANALYSIS_BUSY` og `MODEL_NOT_CONFIGURED` godkjennes av Sebastian (manuelt).
+- [ ] Ordlyden [FORELØPIG] for `DEMO_UNKNOWN_DOCUMENT`, `ANALYSIS_BUSY`, `MODEL_NOT_CONFIGURED` og de to 403-meldingene (`server/http/host-check.ts`, `server/http/origin-check.ts`) godkjennes av Sebastian (manuelt). Utsettelse til Story 3.3b er foreslått av Lars Tellef Risøy 2026-12-05 og er ikke forankret ennå.
 
-**Acceptance Criteria:** som i Story 3.3a i `epics.md`. Alle verifiseres automatisk. Manuelt (ikke del av denne storyen): ordlyd merket [FORELØPIG] godkjennes av Sebastian; ekte testdokumenter venter på Lars' manifest.
+**Acceptance Criteria:** som i Story 3.3a i `epics.md`. Alle verifiseres automatisk. Manuelt (ikke del av denne storyen): ordlyd merket [FORELØPIG] godkjennes av Sebastian. Demo-flyten med de ekte testdokumentene er verifisert 2026-12-05 (`tests/server/analyze-demo-dokumenter.test.ts`).
 
 ## Design Notes
 
@@ -109,6 +109,9 @@ context:
   - 403 med ren tekst er fjernet. Vert- og Origin-sjekken svarer `{ code: 'VALIDATION_FAILED', message }` etter AD-17, uten ny kode og uten unntak. Valget av kode er foreslått av KI-agenten og bekreftet av Elias Wahlquist Sønsteng 2026-12-05. Meldingene er [FORELØPIG].
   - Kommentaren i `shared/api.ts` sa at planen er uendret ved `INTERNAL_ERROR`; utfallet er ukjent (spinen, «Tapt svar»).
   - Oppfølging til senere stories er ført i `deferred-work.md`.
+- **2026-12-05, nettleserkontroll av Origin-sjekken (C1):** `npm run dev` på `e19df81`, headless Edge 158, `POST /api/analyze` med ugyldig innhold. Egen app på `127.0.0.1:5173` og `localhost:5173` slapp gjennom (415 `UNSUPPORTED_FORMAT`). Fremmede sider på port 8999 ga 403 gjennom proxyen og direkte mot serveren. `null`-opphav ga 403 `VALIDATION_FAILED` ved skjema-POST fra en `data:`-side; `fetch` derfra stoppet i nettleseren uten status. Ikke prøvd i andre nettlesere eller i en synlig, manuell økt. Utført av Claude Code, godkjent av Lars Tellef Risøy.
+- **2026-12-05, CHECKPOINT 1:** Lars Tellef Risøy har besluttet at den manglende gjennomføringen før implementering føres som prosessavvik. Ingen ny implementering kreves. Se tillegget i KI-loggen.
+- **2026-12-05, status (manuell redigering):** `sprint-status.yaml` er redigert manuelt til `in-progress`, etter regelen i statussteget i `bmad-code-review` (`step-04-present.md`) om uløste punkter. Workflowen er ikke kjørt, verken på nytt eller for dette steget. Det avviker fra regelen i AGENTS.md om at statusene settes av workflowene. `done` settes gjennom workflowen når kvalitetsportene er oppfylt.
 
 ## Review Triage Log
 
