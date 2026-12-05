@@ -46,3 +46,15 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-2-1-zoome-til-manedsvisning-med-iso-uker.md`
   summary: Enkelte lange tester passerer tidvis fristen på 5 s når maskinen er belastet (`App` «1999 og 2100», `Arvelger` «ingen grense», servertesten med 20 samtidige `POST`).
   evidence: Observert 4.12 i flere fulle kjøringer, også på utgangspunktet uten 2.1; grønt ved ny kjøring og med lengre frist. Kan gjøre CI rød. Eier: Lars (klienttestene).
+
+## Deferred from: bmad-build (2026-12-05) of spec-2-2-aktiviteter-i-manedsrutenettet.md
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-2-2-aktiviteter-i-manedsrutenettet.md`
+  summary: Layout for blokker over flere dager (bredde, linjer, z-rekkefølge) har ingen utført test.
+  evidence: jsdom gjør ingen layout; må kontrolleres manuelt i Edge og Chrome før 2.2 settes til `done`. Eier: Lars.
+- source_spec: `_bmad-output/implementation-artifacts/spec-2-2-aktiviteter-i-manedsrutenettet.md`
+  summary: Skjermleser i tabellnavigasjon kan oppfatte dag 2 og utover av en flerdagsaktivitet som ledig.
+  evidence: Uverifisert (middels hvis det stemmer): prøves med Narrator; ved funn avgjør Sebastian og Lars tekst eller struktur.
+- source_spec: `_bmad-output/implementation-artifacts/spec-2-2-aktiviteter-i-manedsrutenettet.md`
+  summary: Aktiviteter med ugyldig eller omvendt periode i en håndredigert planfil telles i årshjulet, men vises ikke i rutenettet.
+  evidence: `json-store` kontrollerer bare at datoene er strenger.

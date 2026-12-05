@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { Aktivitet } from '../../shared/api';
 import { bererAr, idag, type Maned } from '../../shared/dato';
 import { PRODUKTNAVN } from '../../shared/produkt';
+import type { ApneAktivitet } from './aktivitet/apneAktivitet';
 import { LagretMelding } from './aktivitet/LagretMelding';
 import { NyAktivitetModal } from './aktivitet/NyAktivitetModal';
 import { aktiviteterPerManed } from './arshjul/aktiviteterPerManed';
@@ -57,9 +58,10 @@ export interface AppEgenskaper {
  * Spacing). There is no router: App holds the choice between the year view (F1)
  * and the month view (F2), and owns the plan, the selected calendar year and the
  * month last visited, so they survive changes of view and nothing is fetched
- * again. Later stories add actions to the top bar, the review indicator under
- * it, and more views in main. DOM order gives the tab order calendar year picker
- * or month navigation → «Ny aktivitet» → main content (UX-DR39).
+ * again. It also owns the open activity. Later stories add actions to the top
+ * bar, the review indicator under it, and more views in main. DOM order gives
+ * the tab order calendar year picker or month navigation → «Ny aktivitet» → main
+ * content (UX-DR39).
  */
 export function App({ klokke }: AppEgenskaper) {
   // Set once at startup; after that only the picker changes it.
@@ -75,9 +77,17 @@ export function App({ klokke }: AppEgenskaper) {
   const [skjemaApent, setSkjemaApent] = useState(false);
   /** The activity the message strip is about; it stays until «Lukk» or a new save. */
   const [lagret, setLagret] = useState<Aktivitet | null>(null);
+  /** The id of the activity last opened. Nothing shows it until Story 2.4. */
+  const [, setApenAktivitet] = useState<string | null>(null);
   const nyAktivitetRef = useRef<HTMLButtonElement>(null);
   /** For controls in the strip that disappear when used. */
   const fokuserNyAktivitet = () => nyAktivitetRef.current?.focus();
+
+  const apneAktivitet: ApneAktivitet = (id, utloser) => {
+    // Safari does not give a button focus when it is clicked.
+    utloser.focus();
+    setApenAktivitet(id);
+  };
 
   /** To the year view of the shown month's year, with that month marked and in focus (FR-10). */
   function tilArsvisning(fra: Maned) {
@@ -137,7 +147,14 @@ export function App({ klokke }: AppEgenskaper) {
         {vistManed ? (
           // F2. Like the wheel, the grid is never shown without a fetched plan: it would look empty.
           plan.status === 'klar' ? (
-            <Manedsrutenett ar={vistManed.ar} maned={vistManed.maned} aktiviteter={plan.aktiviteter} />
+            <Manedsrutenett
+              ar={vistManed.ar}
+              maned={vistManed.maned}
+              aktiviteter={plan.aktiviteter}
+              onApneAktivitet={apneAktivitet}
+              // The day overview comes in Story 2.3; until then the button only keeps the focus.
+              onApneDag={(_dato, utloser) => utloser.focus()}
+            />
           ) : (
             <div className="manedsvisning-uten-plan">
               <Statusomrade tekst={plan.status === 'henter' ? HENTER_PLANEN : ''} />

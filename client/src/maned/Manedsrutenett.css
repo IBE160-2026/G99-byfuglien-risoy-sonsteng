@@ -4,15 +4,24 @@
   margin: 0;
 }
 
+/* Nothing here clips: the focus ring of a button at the edge must show. */
 .manedsrutenett {
+  display: block;
   width: 100%;
-  table-layout: fixed;
-  /* Separate borders, so the outer corners can be round. */
-  border-collapse: separate;
-  border-spacing: 0;
   border: 1px solid var(--color-line-hairline);
   border-radius: var(--radius-lg);
-  overflow: hidden;
+}
+
+.manedsrutenett thead,
+.manedsrutenett tbody {
+  display: block;
+}
+
+/* A week is a grid: «Uke» and seven equal days. Its rows are the dates, the two
+   lines of blocks and «+N flere»; what is left of the height goes to the last. */
+.manedsrutenett tr {
+  display: grid;
+  grid-template-columns: calc(2 * var(--space-target-min) + var(--space-3)) repeat(7, minmax(0, 1fr));
 }
 
 .manedsrutenett th {
@@ -23,17 +32,17 @@
   font-variant-numeric: tabular-nums;
 }
 
-.manedsrutenett__ukekolonne {
-  width: calc(2 * var(--space-target-min) + var(--space-3));
+.manedsrutenett tbody tr {
+  grid-template-rows: auto auto auto 1fr;
+  /* An empty week. Chosen so that six weeks with the empty-month text fit at
+     1920 x 960 in headless Edge; a week with blocks grows with them. */
+  min-height: calc(2.75 * var(--space-target-min));
+  border-top: 1px solid var(--color-line-hairline);
 }
 
 .manedsrutenett tbody th {
+  grid-row: 1 / -1;
   white-space: nowrap;
-}
-
-.manedsrutenett tbody th,
-.manedsrutenett td {
-  border-top: 1px solid var(--color-line-hairline);
 }
 
 .manedsrutenett th + th,
@@ -41,14 +50,44 @@
   border-left: 1px solid var(--color-line-hairline);
 }
 
-/* The height is chosen so that six weeks with the empty-month text fit at 1920 x 960
-   in headless Edge. Story 2.2 decides the row heights with activity blocks. */
+/* A day takes the rows of its week, so a line of blocks has one height across the days. */
 .manedsrutenett__dag {
-  height: calc(2.75 * var(--space-target-min));
-  padding: var(--space-2) var(--space-3);
-  vertical-align: top;
+  display: grid;
+  grid-row: 1 / -1;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: subgrid;
+  min-width: 0;
+  padding: 0;
   font: var(--font-label);
   font-variant-numeric: tabular-nums;
+}
+
+.manedsrutenett__dato {
+  grid-row: 1;
+  padding: var(--space-2) var(--space-3);
+}
+
+.manedsrutenett__flere {
+  grid-row: 4;
+  justify-self: start;
+  align-self: start;
+  min-width: var(--space-target-min);
+  min-height: var(--space-target-min);
+  margin: 0 var(--space-1) var(--space-1);
+  padding: 0 var(--space-2);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-text);
+  font: var(--font-month-cell-activity);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* The ring reaches over the gap to the block above, which has z-index 1. */
+.manedsrutenett__flere:focus-visible {
+  position: relative;
+  z-index: 2;
 }
 
 /* Days outside the month: panel background and a muted, lighter date. */
@@ -57,4 +96,9 @@
   color: var(--color-text-muted);
   font: var(--font-body);
   font-variant-numeric: tabular-nums;
+}
+
+/* The corner day follows the round corner of the table. */
+.manedsrutenett tbody tr:last-child td:last-child {
+  border-bottom-right-radius: calc(var(--radius-lg) - 1px);
 }
