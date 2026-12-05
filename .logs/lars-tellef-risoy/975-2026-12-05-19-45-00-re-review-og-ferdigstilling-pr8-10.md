@@ -55,3 +55,22 @@ Pushe PR #8–10, og etter Lars' godkjenning merge #8, flytte #9 til `main` og k
 - PR #9 venter på Approve og merge. Deretter flyttes #10 til `main`.
 - Ordlydsutsettelsen (B1) må forankres før #10 merges.
 - Storyene ferdigstilles gjennom avslutningssteget i `bmad-code-review` etter merge, med eksisterende funn.
+
+## 2026-12-05 — merge av PR #9 og flytting av #10 til main (Lars T Risøy)
+
+### Oppgave
+Etter Lars' godkjenning merge #9, flytte #10 til `main` med grønn CI og kontrollere PR #32. Ingen brancher slettes.
+
+### Plan
+- Kontroller godkjenning, head og CI. Merge-commit. Flett `main` inn i #10, push uten force.
+
+### Resultat
+- PR #9: godkjent av Lars 19:06 UTC på `47d7136`, merget 19:07 UTC med merge-commit `4eabf4b`.
+- PR #10: base satt til `main`, `main` flettet inn uten konflikter (`05697b8`, med loggcommiten `d57e746`), pushet uten force. CI-run 47557801273 mot `main` grønn på Node 24 og 26, 428 tester.
+- PR #32: base er fortsatt `feat/3-3a-analyse-api`. Prøvemerge viser konflikt i `sprint-status.yaml` og Elias' `issues.md`. Branchen er ikke endret.
+- #10 er ikke godkjent eller merget. Ingen brancher slettet.
+
+### Åpne punkter
+- B1 (ordlydsutsettelsen) forankres og føres før #10 merges.
+- PR #32 må få inn endringene fra #10, og senere `main` som base; konflikt i `sprint-status.yaml` og `issues.md`.
+- Storyene ferdigstilles gjennom avslutningssteget i `bmad-code-review` etter merge.
