@@ -25,3 +25,13 @@ export function tellTegn(tekst: string): number {
   for (const _ of rensTekst(tekst)) antall++;
   return antall;
 }
+
+/**
+ * Comparison key for FR-28 verification and the AD-11 demo hash: rensTekst(tekst)
+ * with all whitespace (spaces, tabs, line breaks, U+00A0 and other Unicode
+ * whitespace) collapsed to one space and trimmed. Case and punctuation are kept.
+ * Never used on text that is shown or stored.
+ */
+export function sammenligningsnokkel(tekst: string): string {
+  return rensTekst(tekst).replace(/\s+/g, ' ').trim();
+}
