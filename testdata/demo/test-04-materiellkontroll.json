@@ -1,0 +1,312 @@
+[
+  {
+    "tittel": {
+      "verdi": "Administrativt koordineringsmøte",
+      "status": "ok"
+    },
+    "ansvarsomrade": {
+      "verdi": "Adm.bef",
+      "status": "ok"
+    },
+    "startdato": {
+      "verdi": "2027-04-19",
+      "status": "ok"
+    },
+    "sluttdato": {
+      "verdi": "2027-04-19",
+      "status": "ok"
+    },
+    "kategori": {
+      "verdi": "M",
+      "status": "ok"
+    },
+    "merknader": "Kl. 1000.",
+    "kildeutdrag": [
+      "Fasen forberedes gjennom et administrativt koordineringsmøte mandag 19.04.2027.",
+      "• Gjennomfør administrativt koordineringsmøte 19.04 kl. 1000 og støtt troppene under egenkontrollen."
+    ]
+  },
+  {
+    "tittel": {
+      "verdi": "Egenkontroll TR1",
+      "status": "ok"
+    },
+    "ansvarsomrade": {
+      "verdi": "TR1",
+      "status": "ok"
+    },
+    "startdato": {
+      "verdi": "2027-04-26",
+      "status": "ok"
+    },
+    "sluttdato": {
+      "verdi": "2027-04-30",
+      "status": "ok"
+    },
+    "kategori": {
+      "verdi": "L",
+      "status": "ok"
+    },
+    "kildeutdrag": [
+      "• Gjennomfør intern egenkontroll 26.–30.04.2027."
+    ]
+  },
+  {
+    "tittel": {
+      "verdi": "Egenkontroll TR2",
+      "status": "ok"
+    },
+    "ansvarsomrade": {
+      "verdi": "TR2",
+      "status": "ok"
+    },
+    "startdato": {
+      "verdi": "2027-05-03",
+      "status": "ok"
+    },
+    "sluttdato": {
+      "verdi": "2027-05-07",
+      "status": "ok"
+    },
+    "kategori": {
+      "verdi": "L",
+      "status": "ok"
+    },
+    "kildeutdrag": [
+      "• Gjennomfør intern egenkontroll 03.–07.05.2027."
+    ]
+  },
+  {
+    "tittel": {
+      "verdi": "Egenkontroll TR3 ved behov",
+      "status": "ok"
+    },
+    "ansvarsomrade": {
+      "verdi": "TR3",
+      "status": "ok"
+    },
+    "startdato": {
+      "verdi": "",
+      "status": "manglende"
+    },
+    "sluttdato": {
+      "verdi": "",
+      "status": "manglende"
+    },
+    "kategori": {
+      "verdi": "L",
+      "status": "ok"
+    },
+    "merknader": "Uke 18.",
+    "kildeutdrag": [
+      "• Gjennomfør egenkontroll i uke 18 ved behov."
+    ]
+  },
+  {
+    "tittel": {
+      "verdi": "Hovedtelling TR1",
+      "status": "ok"
+    },
+    "ansvarsomrade": {
+      "verdi": "TR1",
+      "status": "ok"
+    },
+    "startdato": {
+      "verdi": "2027-05-10",
+      "status": "ok"
+    },
+    "sluttdato": {
+      "verdi": "2027-05-12",
+      "status": "ok"
+    },
+    "kategori": {
+      "verdi": "L",
+      "status": "ok"
+    },
+    "merknader": "Start 10.05 kl. 0900.",
+    "kildeutdrag": [
+      "TR1 telles 10.–12. mai",
+      "• Still klar til hovedtelling 10.05 kl. 0900. Telling gjennomføres frem til 12.05.",
+      "• 10.–12.05 – Hovedtelling TR1. NLT 14.05 tellelister TR1."
+    ]
+  },
+  {
+    "tittel": {
+      "verdi": "Hovedtelling TR2",
+      "status": "ok"
+    },
+    "ansvarsomrade": {
+      "verdi": "TR2",
+      "status": "ok"
+    },
+    "startdato": {
+      "verdi": "2027-05-18",
+      "status": "ok"
+    },
+    "sluttdato": {
+      "verdi": "2027-05-20",
+      "status": "ok"
+    },
+    "kategori": {
+      "verdi": "L",
+      "status": "ok"
+    },
+    "kildeutdrag": [
+      "• Still klar til hovedtelling 18.05 kl. 0900. Telling gjennomføres frem til 20.05."
+    ]
+  },
+  {
+    "tittel": {
+      "verdi": "Hovedtelling TR3",
+      "status": "ok"
+    },
+    "ansvarsomrade": {
+      "verdi": "TR3",
+      "status": "ok"
+    },
+    "startdato": {
+      "verdi": "2027-05-24",
+      "status": "ok"
+    },
+    "sluttdato": {
+      "verdi": "2027-05-26",
+      "status": "ok"
+    },
+    "kategori": {
+      "verdi": "L",
+      "status": "ok"
+    },
+    "kildeutdrag": [
+      "• Still klar til hovedtelling 24.05 kl. 0900. Telling gjennomføres frem til 26.05.2027."
+    ]
+  },
+  {
+    "tittel": {
+      "verdi": "Telling av felles undervisningsmateriell",
+      "status": "ok"
+    },
+    "ansvarsomrade": {
+      "verdi": "Adm.bef",
+      "status": "ok"
+    },
+    "startdato": {
+      "verdi": "2027-05-27",
+      "status": "ok"
+    },
+    "sluttdato": {
+      "verdi": "2027-05-27",
+      "status": "ok"
+    },
+    "kategori": {
+      "verdi": "L",
+      "status": "ok"
+    },
+    "kildeutdrag": [
+      "Felles undervisningsmateriell i Lønnvik undervisningsbygg telles 27. mai."
+    ]
+  },
+  {
+    "tittel": {
+      "verdi": "Rydd og vask av arbeidsrom",
+      "status": "ok"
+    },
+    "ansvarsomrade": {
+      "verdi": "Troppene",
+      "status": "ok"
+    },
+    "startdato": {
+      "verdi": "2027-06-02",
+      "status": "ok"
+    },
+    "sluttdato": {
+      "verdi": "2027-06-01",
+      "status": "ok"
+    },
+    "kategori": {
+      "verdi": "L",
+      "status": "ok"
+    },
+    "kildeutdrag": [
+      "Troppene sørger selv for rydd og vask av egne arbeidsrom 02.–01.06.2027."
+    ]
+  },
+  {
+    "tittel": {
+      "verdi": "Felles AAR opptellingsforretning",
+      "status": "ok"
+    },
+    "ansvarsomrade": {
+      "verdi": "Adm.bef",
+      "status": "ok"
+    },
+    "startdato": {
+      "verdi": "2027-06-08",
+      "status": "ok"
+    },
+    "sluttdato": {
+      "verdi": "2027-06-08",
+      "status": "ok"
+    },
+    "kategori": {
+      "verdi": "E",
+      "status": "ok"
+    },
+    "merknader": "Kl. 1300, møterom Nordgløtt.",
+    "kildeutdrag": [
+      "Felles AAR gjennomføres tirsdag 08.06.2027.",
+      "• 081300 JUN 27 – AAR opptellingsforretning, møterom Nordgløtt."
+    ]
+  },
+  {
+    "tittel": {
+      "verdi": "Halvårssamtaler med ansatte",
+      "status": "ok"
+    },
+    "ansvarsomrade": {
+      "verdi": "Troppene",
+      "status": "ok"
+    },
+    "startdato": {
+      "verdi": "",
+      "status": "manglende"
+    },
+    "sluttdato": {
+      "verdi": "",
+      "status": "manglende"
+    },
+    "kategori": {
+      "verdi": "P",
+      "status": "ok"
+    },
+    "merknader": "Uke 23.",
+    "kildeutdrag": [
+      "• Troppene gjennomfører planlagte halvårssamtaler med ansatte i uke 23. Tidspunkt koordineres internt."
+    ]
+  },
+  {
+    "tittel": {
+      "verdi": "Godkjenne arbeidstid",
+      "status": "ok"
+    },
+    "ansvarsomrade": {
+      "verdi": "Linjeleder",
+      "status": "ok"
+    },
+    "startdato": {
+      "verdi": "2027-06-11",
+      "status": "ok"
+    },
+    "sluttdato": {
+      "verdi": "2027-06-11",
+      "status": "ok"
+    },
+    "kategori": {
+      "verdi": "F",
+      "status": "ok"
+    },
+    "merknader": "Frist 11.06.2027.",
+    "kildeutdrag": [
+      "• Alle ansatte fører gjenstående arbeidstid innen 09.06.2027. Linjeleder godkjenner innen 11.06.2027."
+    ]
+  }
+]

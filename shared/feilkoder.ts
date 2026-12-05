@@ -10,6 +10,10 @@ export const FEILKODER = [
   'STORE_CORRUPT',
   // Writing or renaming the plan file failed; the plan is unchanged (AD-3).
   'STORE_WRITE_FAILED',
+  // The document (.docx or PDF) could not be read by the text extractor (AD-8).
+  'DOCUMENT_UNREADABLE',
+  // Demo mode: the text is not a known test document in testdata/demo/manifest.json (AD-11, FR-18).
+  'DEMO_UNKNOWN_DOCUMENT',
   // Used only by the global error handler for unexpected server errors,
   // so every error keeps the { code, message } shape.
   'INTERNAL_ERROR',

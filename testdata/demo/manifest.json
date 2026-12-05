@@ -1,0 +1,29 @@
+{
+  "dokumenter": [
+    {
+      "dokument": "TEKNISK-02_Orientering_uten_aktiviteter_FIKTIV.docx",
+      "sha256": "20a8b72b53d29a7620d81a901880a33cc3f7b4bf0b54d383bbe85a669ede876f",
+      "svar": "teknisk-02-uten-aktiviteter.json"
+    },
+    {
+      "dokument": "TEST-01_EXREG_FROSTLYS_FIKTIV.docx",
+      "sha256": "808dc97a7fcc9dfa2e1583c1c73b597c4578270ae645dc660a4eac2fca3f1b65",
+      "svar": "test-01-frostlys.json"
+    },
+    {
+      "dokument": "TEST-02_OPORD_VINTERBRO_27_FIKTIV.pdf",
+      "sha256": "29aced468a1065600bdb805810d265fea2749f425374872642328a5179eae0f1",
+      "svar": "test-02-vinterbro.json"
+    },
+    {
+      "dokument": "TEST-03_OPO_Vinterutdanning_U49_2027_FIKTIV.docx",
+      "sha256": "0d726f3cf402c6f36121a36199db6505f69b13bd8f6689bcb65bb4bd1d294f0a",
+      "svar": "test-03-vinterutdanning.json"
+    },
+    {
+      "dokument": "TEST-04_ADM_Materiellkontroll_mai_2027_FIKTIV.pdf",
+      "sha256": "b0df9866c270c626c53d0052c8fb3cf9d407ee163f19da247d889ee3730f5af9",
+      "svar": "test-04-materiellkontroll.json"
+    }
+  ]
+}
