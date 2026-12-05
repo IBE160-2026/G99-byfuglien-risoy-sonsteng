@@ -208,3 +208,14 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-2-5-redigere-aktivitet.md`
   summary: «Avbryt» lukker uten «Forkaste endringene?» når alle felt er tilbakestilt til startverdiene etter ukjent utfall, selv om det tidligere forsøket kan være lagret (low).
   evidence: Edge Case Hunter. Samme `erEndret`-regel som i 1.5 (`AktivitetSkjema.lukk`); ikke innført av 2.5.
+## Deferred from: code review of spec-2-2-aktiviteter-i-manedsrutenettet.md (2026-12-06)
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-2-2-aktiviteter-i-manedsrutenettet.md`
+  summary: Den samlede KI-loggen `docs/ki-logg/2026-12-05-implementering-2-2-til-2-6.md` sier «ucommittet» og «ingenting pushet» og dekker flere stories enn 2.2 (low, dokumentasjon).
+  evidence: Funn fra Blind Hunter og Acceptance Auditor; commitene b3fd1f7 og 16bf8d4 er pushet. Må rettes av gruppemedlemmet som kontrollerer KI-loggen før landing.
+## Deferred from: code review of spec-2-1-zoome-til-manedsvisning-med-iso-uker.md (2026-12-06)
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-2-1-zoome-til-manedsvisning-med-iso-uker.md`
+  summary: De fire avvikene i 2.1 (heltalls-ISO-uker uten `date-fns`, `isoUke` gir `{ uke, ar }`, `ukerIManed`, tomt rutenett i tom måned) er godkjent av Lars 2026-12-04, men ikke ført i `epics.md` og arkitekturen (low).
+  evidence: `epics.md` og senere stories nevner fortsatt `aar` og `ukerIMaaned`; rettes med `bmad-correct-course` før 2.2 bygger på funksjonene. Elias er bare informert; ingen bekreftelse registrert.
+
