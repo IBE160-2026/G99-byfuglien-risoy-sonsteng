@@ -2,7 +2,7 @@
 title: 'Story 2.3: Dagsoversikt for dager med mange aktiviteter'
 type: 'feature'
 created: '2026-12-04'
-status: 'done'
+status: 'in-progress'
 baseline_commit: '62a687cc5f97fca668955766617e71a6605efdc6'
 route: 'dispatch'
 review_loop_iteration: 0
@@ -80,6 +80,32 @@ Sammenlignet 2026-12-05 med `integrasjon/natt-2026-12-04` (ebeb9c8, lokal). 2.1 
 **Acceptance Criteria** (utover `epics.md` og matrisen):
 - Given dagsoversikten, when den åpnes, byttes og lukkes, then `fetch` kalles ikke [auto]
 - Given åpen liste, when brukeren tabulerer, then fokus går videre ut av listen (ingen felle) [auto]
+
+### Review Findings
+
+`bmad-code-review` 2026-12-06 (Blind Hunter, Edge Case Hunter, Verification Gap, Acceptance Auditor; diff `origin/feat/2-2-aktiviteter-i-manedsrutenettet...HEAD`, forhåndsgodkjent av Lars under mandat B11). Ingen funn krever kodeendring.
+
+- [ ] [Review][Decision] Radens tilgjengelige navn «tittel, kategorinavn, periode» inneholder ikke den synlige koden «[U]» og skilletegnet (WCAG 2.5.3 «label in name»; low–medium) (Blind, Acceptance Auditor). Samme beslutning som for blokkene i 2.2; avgjøres samlet av Sebastian (UX) og Lars. Navnet er [FORELØPIG] og er ikke endret her.
+- [x] [Review][Patch] Manglende blank linje før neste `##`-overskrift i `deferred-work.md` [deferred-work.md] (Verification Gap, Edge, Acceptance Auditor, Blind). Rettet.
+- [x] [Review][Patch] Frontmatter sa `status: 'done'` mens `sprint-status.yaml` sa `review` og manuelle kontroller ikke er gjort [spec-2-3 frontmatter] (alle lag). Rettet; status følger workflowen (`in-progress` til beslutningen over er tatt).
+- [x] [Review][Defer] FR-13-testmengden avviker én dag fra F2-mocken, og «16 blokker» telles som 16 aktiviteter med blokk — deferred: allerede ført i `deferred-work.md` (2.3, bmad-build); krever `bmad-correct-course` (Blind, Acceptance Auditor). Ingen ny oppføring.
+- [x] [Review][Defer] Omvendt periode vises i listen mens rutenettet ikke viser aktiviteten (Edge) — deferred: samme rot som den eksisterende oppføringen for 2.2 (ugyldig eller omvendt periode).
+
+**Avvist (`false`/lav verdi):**
+
+- Fokus går til `body` når «+N flere» forsvinner fordi dagen faller til høyst to mens listen er åpen (Edge): `low` — krever at aktiviteter slettes mens listen er åpen (2.6); allerede avvist i byggeøktens triage («fokus faller …»).
+- «Lukk» finner ikke igjen en gjenopprettet «+N flere» (Edge): `low` — samme som over; ville gitt ny oppslagslogikk.
+- Like `id`-er i håndredigert fil gir like nøkler i listen (Edge): `low` — avvist også i 2.2; lageret lager unike id-er.
+- Holdt mellomrom på «+N flere» (Edge): `low` — mellomrom utløser klikk først ved slipp, så holdt tast gjentar ikke.
+- Tab-testen beviser ikke at fokus forlater listen (Acceptance Auditor): `low` — jsdom tabulerer ikke; fraværet av `preventDefault` og ingen fokusfelle i koden er det som kan prøves automatisk.
+- `aria-expanded` og vern mot holdt Enter er utover spesifikasjonen (Acceptance Auditor, Blind): `low` — begge er oppgitt i Implementation Notes og triage-loggen og endrer ikke F2 ellers.
+- Datoskrivemåten i raden og blokkene er ulik (Blind): `false` — matrisen krever «dd.mm.åååå – dd.mm.åååå» i raden.
+- Esc flytter fokus til «+N flere» (Blind): `false` — avklart av Lars 2026-12-04.
+- Ingen synlig kobling mellom åpen liste og dag; antallet kunngjøres ikke ved planendring (Blind): `low` — rammen fra mocken er avvist i byggeøktens triage (spinene går foran mockene); planen endres ikke fra listen i 2.3.
+- Avviste funn som hviler på 2.4s returregel er ikke sporet (Blind): `low` — regelen står i spec-2-4 og 2.4 reviewes i samme omgang.
+- Utdatert prosesstekst i spesifikasjonen («ikke committet», baseline) og tester som leser CSS-tekst (Blind, Edge, Acceptance Auditor, Verification Gap): avvist — rettingen ville være å endre spesifikasjonen; CSS-testene er den eneste automatiske kontrollen av statiske mål.
+
+Etter `bmad-code-review` 2026-12-06: ingen kodeendring; `npm run typecheck`, `npm test` (1386 grønne) og `npm run build` grønne. Manuelle kontroller er ikke gjort.
 
 ## Implementation Notes
 

@@ -2,7 +2,7 @@
 title: 'Story 2.4: Åpne aktivitetsdetaljer'
 type: 'feature'
 created: '2026-12-04'
-status: 'done'
+status: 'review'
 baseline_commit: '62a687cc5f97fca668955766617e71a6605efdc6'
 route: 'dispatch'
 review_loop_iteration: 0
@@ -75,6 +75,30 @@ Sammenlignet 2026-12-05 med `integrasjon/natt-2026-12-04` (ebeb9c8, lokal): 1.6 
 - [x] Etter 2.2/2.3: koble blokker og rader; tester for klikk, Enter, mellomrom, rad, flerukesaktivitet fra begge blokkene, `fetch` ikke kalt; holdt Enter på «Lukk» åpner ikke på nytt (`client/src/felles/stoppHoldtEnter.ts`, se Design Notes; bruk den på blokker og rader)
 
 **Acceptance Criteria:** `epics.md` Story 2.4; matrisen over.
+
+### Review Findings
+
+`bmad-code-review` 2026-12-06 (Blind Hunter, Edge Case Hunter, Verification Gap, Acceptance Auditor; diff `origin/feat/2-3-dagsoversikt...HEAD`, forhåndsgodkjent av Lars under mandat B11). Ingen beslutningspunkter, og ingen funn av høy eller middels alvorlighet.
+
+- [x] [Review][Patch] Appens test «en holdt Enter fra «Lukk» åpner ikke detaljene igjen» lovet mer enn den viste: den sjekket bare at tastetrykket stoppes [tests/client/App.test.tsx] (Verification Gap, Acceptance Auditor, Blind). Rettet: ærlig tittel, og testen kontrollerer at detaljene er lukket og at fokus står på blokken før og etter det stoppede tastetrykket.
+- [x] [Review][Patch] README sa «alle de lagrede feltene», men `id` vises ikke [README.md] (Blind). Rettet til feltene som vises.
+- [x] [Review][Patch] Frontmatter sa `status: 'done'` mens `sprint-status.yaml` sa `review` og manuelle kontroller ikke er gjort [spec-2-4 frontmatter] (alle lag). Rettet til `review`.
+- [x] [Review][Defer] Narrator kan lese bare «Aktivitetsdetaljer» ved åpning (Blind) — deferred: allerede ført i `deferred-work.md` (2.4, bmad-build); uverifisert, prøves manuelt. Ingen ny oppføring.
+
+**Avvist (`false`/lav verdi):**
+
+- Planen går fra `klar` til `henter`/`feil` mens F3 er åpen og lukker modalen (Blind): `low` — kan i dag bare skje ved et sent svar, som er testet; ingen annen vei til en ikke-klar plan med åpen modal.
+- `useLayoutEffect` uten avhengigheter og dobbel fokussetting ved lukking (Blind, Edge): `false`/`low` — bevisst (kommentert) og beskyttet av `returTil`; andre fokussetting er harmløs.
+- Fokus havner ingen steder hvis alle mål mangler; `apneAktivitet` kalt mens en modal er åpen (Blind, Edge): `low` — månedsoverskriften finnes alltid i F2, og bakgrunnen er `inert` med modalen åpen.
+- Tomt `tittel` eller `ansvarsomrade` gir tom `dd` (Edge): `low` — skjemaet krever tittel; spesifikasjonen sier at lagrede verdier vises som de er.
+- Holdt Enter på «Lukk» og «+N flere» er ikke vernet i 2.4 (Edge): `false` — blokkene og radene, der gjentakelsen åpner på nytt, er vernet; «+N flere» ble vernet i 2.3.
+- Enter og mellomrom åpner ikke verifisert ende til ende; åpningstid (NFR-6) ikke målt; rad og høyrestilt «Lukk» ikke sett i nettleser (Verification Gap, Acceptance Auditor, Blind): `low` — jsdom kan ikke aktivere knapper med tast; føres som manuelle kontroller i spesifikasjonen.
+- `visning` styrer bare tittelen (Acceptance Auditor, Blind): `low` — bare én visning finnes; 2.5 og 2.6 utvider.
+- Tre kopier av `stoppHoldtEnter` og dobbelt kategoriformat (Blind, Acceptance Auditor): `low` — kjent og beskrevet i Design Notes; samles når 1.6 og 2.5 kommer inn i stabelen.
+- Fokus-og-tilstand ligger i hooken, ikke i `App` (Acceptance Auditor): `false` — `App` eier hooken; Design Notes sier at hooken overtar tilstanden.
+- Utdatert prosesstekst i spesifikasjonen, manglende testplanoppføring, ingen KI-logg i diffen, manglende tester for flere åpne/lukke-sykluser (Blind, Edge, Acceptance Auditor): avvist — rettingen ville være å endre spesifikasjonen, KI-logg skrives ikke i denne økten, og syklusene er dekket av eksisterende hooktester.
+
+Etter `bmad-code-review` 2026-12-06: `npm run typecheck`, `npm test` (1442 grønne) og `npm run build` grønne. Manuelle kontroller er ikke gjort.
 
 ## Implementation Notes
 

@@ -2,7 +2,7 @@
 title: 'Story 2.2: Aktiviteter i månedsrutenettet, også over måneds- og årsskifte'
 type: 'feature'
 created: '2026-12-04'
-status: 'done'
+status: 'in-progress'
 baseline_commit: '62a687cc5f97fca668955766617e71a6605efdc6'
 route: 'dispatch'
 review_loop_iteration: 0
@@ -88,6 +88,32 @@ Sammenlignet 2026-12-05 med `integrasjon/natt-2026-12-04` (ebeb9c8, lokal). 2.1 
 **Acceptance Criteria** (utover `epics.md` og matrisen):
 - Given ny aktivitet lagres fra F2, when planen oppdateres, then den vises i rutenettet uten omlasting [auto] (koblingen går gjennom `settAktiviteter` i `App`; testet i `tests/client/App.test.tsx`, «viser en aktivitet som lagres fra F2, uten omlasting», rettet 2026-12-05 etter review av PR #25)
 - Given en aktivitet med flere blokker, when telling gjøres, then den teller som én (per dag og i planen) [auto]
+
+### Review Findings
+
+`bmad-code-review` 2026-12-06 (Blind Hunter, Edge Case Hunter, Verification Gap, Acceptance Auditor; diff `origin/feat/2-1-manedsvisning...HEAD`, forhåndsgodkjent av Lars under mandat B11). Under hvert funn: lagene som fant det.
+
+- [ ] [Review][Decision] Blokkens tilgjengelige navn mangler den synlige teksten «[Kode]» og pilene (WCAG 2.5.3 «label in name»; low–medium). Navnet er «Tittel, Kategorinavn, periode …» etter spesifikasjonen, mens synlig tekst er «Tittel [Ø]» (Blind Hunter). Avgjøres av Sebastian (UX) og Lars; gjelder frosset ordlyd i navnet, så ikke endret her.
+- [x] [Review][Patch] Datovelgerens `abbr` på kolonneoverskriftene har ingen test [tests/client/aktivitetsfelter.test.tsx] (Verification Gap). Rettet: assertion på de syv fulle navnene.
+- [x] [Review][Patch] Frontmatter sa `status: 'done'` mens `sprint-status.yaml` har `review` og manuelle kontroller ikke er gjort [spec-2-2 frontmatter] (Blind, Edge, Acceptance, Verification Gap). Rettet; status følger workflowen (`in-progress` til beslutningen over er tatt); `done` krever godkjenning fra annet gruppemedlem, manuelle kontroller og KI-logg.
+- [x] [Review][Defer] Den samlede KI-loggen `docs/ki-logg/2026-12-05-implementering-2-2-til-2-6.md` dekker 2.2–2.6 og sier «ucommittet» og «ingenting pushet», som ikke lenger stemmer — deferred: dokumentasjon som gruppemedlemmet som kontrollerer KI-loggen må rette før landing; ikke endret her.
+- [x] [Review][Defer] Ugyldig eller omvendt periode: aktiviteten er verken blokk eller «+N», og tom-meldingen undertrykkes; ugyldige datoer kan gi ugyldig `--blokk-dager` — deferred: allerede ført i `deferred-work.md` (2.2, bmad-build); samme rot (Edge Case Hunter, Acceptance Auditor, Blind Hunter). Ingen ny oppføring.
+
+**Avvist (`false`/lav verdi):**
+
+- Hjørner uten radius når `overflow: hidden` er fjernet (Blind, Edge): `false` — ingen `th` har bakgrunn (`Manedsrutenett.css` har bare `transparent` og panelbakgrunn på `td` utenfor måneden); eneste panelfargede ytterhjørne er siste dag i siste rad, som har radius.
+- `dager` utledes i visningen og kan drive fra segmentet (Blind): `low` — utledningen er ett uttrykk fra samme segment; refaktorering er ikke verdt det.
+- `useState` for åpen aktivitet gir ekstra rendering og leses ikke ennå (Blind, Edge): `low` — 2.4 overtar tilstanden; ingen synlig virkning.
+- Ingen `useMemo` rundt `beregnManedsrutenett` (Blind): `low` — komponenten tegnes om sjelden; NFR-6 dekkes av manuell kontroll.
+- «+1 flere aktivitet»-ordlyden (Blind): `low` — merket [FORELØPIG], godkjent i den frosne blokken.
+- Korte ukedagsnavn i `Manedsrutenett` og `Datovelger` er ulike lister bundet til `UKEDAGNAVN` med indeks; `UKEDAGNAVN` og `ukedagsnavn` ligner (Blind): `low` — ulike visningstekster er tilsiktet; indeksbindingen er nå testet begge steder.
+- Ingen `@supports`-fallback for `subgrid`; ikke dokumentert nettleserstøtte (Blind, Edge): `low` — Edge/Chrome i bruk støtter subgrid; layout dekkes av eksisterende utsatt manuell kontroll.
+- Fokus går til `body` når en fokusert blokk fjernes etter planendring (Edge): `low` — krever guard og ny atferd utenfor 2.2.
+- To planoppføringer med samme `id` (Edge): `low` — avvist i byggeøktens triage; lageret lager unike id-er.
+- `Number(dato.slice(-2))` og rå strengsammenligning i rutenettet (Acceptance Auditor): `low` — samme mønster som i 2.1; ukedag og måned går via `shared/dato.ts`.
+- Tester som leser CSS-tekst; manuelle kontroller mangler i testplanen; utdatert tekst i spesifikasjonen (Code Map, «ucommittet», «draft») (Blind, Edge, Acceptance Auditor): avvist — layouttesten er allerede utsatt, og rettingen ville være å endre spesifikasjonen.
+
+Etter `bmad-code-review` 2026-12-06: `npm run typecheck`, `npm test` (1324 grønne) og `npm run build` grønne. Manuelle kontroller er ikke gjort.
 
 ## Implementation Notes
 
