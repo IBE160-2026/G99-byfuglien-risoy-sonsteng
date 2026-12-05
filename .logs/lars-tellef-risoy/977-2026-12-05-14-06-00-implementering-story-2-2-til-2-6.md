@@ -43,3 +43,20 @@ Rette 404-håndteringen ved redigering, avslutte økten og klargjøre publiserin
 ### Åpne punkter
 - Godkjenne KI-loggene, deretter kjøre `publiser.sh` og kontrollere CI.
 
+## 2026-12-05 kl. 16:15 — Lars Tellef Risøy
+
+### Oppgave
+Publisere leveransene etter at KI-loggene var godkjent, og avslutte økten. Ingen merge, nye reviews eller implementering.
+
+### Plan
+- Oppdatere kontrollør og omtale av senere godkjenninger; committe, kontrollere filer og hemmeligheter, pushe, opprette og oppdatere PR-er; kontrollere CI.
+
+### Resultat
+- KI-logg 5.12 committet på 2.2-branchen (`b3fd1f7`); KI-loggene 3.12 og 4.12 med vedlegg på `planning/arbeidsfordeling-2026-12-04` (`e01e93b`).
+- Stabel: 2.2 `b3fd1f7`, 2.3 `0992430`, 2.4 `e8fe0bb`, merge av 1.6 `3d52227`, 2.5 `8547adb`, 2.6 `2f6d377`. 3.9 `f4bae1e`, 3.10 `bb22a65`, testplan `995b469`, NFR-6 `9d1624e`.
+- Draft-PR-er #25–#31 opprettet; beskrivelsene for #18–#24 oppdatert. CI grønn på #8–#10, #12–#14 og #16–#31.
+- Ingen publiseringsfeil. Ingen merge eller godkjenning.
+
+### Åpne punkter
+- `bmad-code-review` og PR-review for #25–#31; manuelle kontroller (`gjennomgang-2026-12-05/5-manuelle-kontroller.md`); Origin-testene (krever #10); eval-fasit (frist 6.12); sende koordineringsmeldingene.
+
