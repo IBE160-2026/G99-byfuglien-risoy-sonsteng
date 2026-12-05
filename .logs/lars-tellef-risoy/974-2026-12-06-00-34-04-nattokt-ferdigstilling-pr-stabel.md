@@ -6,8 +6,7 @@
 Selvstendig nattøkt 05.–06.12.2026: ferdigstille Lars' åpne PR-er, rette D2, automatisere funksjonelle kontroller (e2e, NFR-6-prøve, C-5-forkontroll), lage isolert eval-fasitutkast og oppdatere 3.9/3.10 (B16). Ingen merge til main, ingen konstruerte godkjenninger.
 
 ### Plan
-- Hovedrapport, fremdrift og støttemateriale utenfor repoet: `C:\IBE160 - Programmering med KI
-attarbeid-2026-12-05\` (`10-hovedrapport.md`, `00-fremdrift.md`).
+- Hovedrapport, fremdrift og støttemateriale utenfor repoet: `C:/IBE160 - Programmering med KI/nattarbeid-2026-12-05/` (`10-hovedrapport.md`, `00-fremdrift.md`).
 - main inn i stabelen ovenfra og ned; D2 med TDD; bmad-code-review i ferske underagenter; kaskade av reviewrettelser; e2e og NFR-6 mot siste head.
 
 ### Resultat
