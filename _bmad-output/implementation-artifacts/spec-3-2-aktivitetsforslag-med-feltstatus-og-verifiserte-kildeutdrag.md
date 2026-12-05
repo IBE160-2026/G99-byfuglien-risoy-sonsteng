@@ -2,7 +2,7 @@
 title: 'Story 3.2: Aktivitetsforslag med feltstatus og verifiserte kildeutdrag'
 type: 'feature'
 created: '2026-12-01'
-status: 'in-progress'
+status: 'done'
 route: 'dispatch'
 review_loop_iteration: 0
 baseline_commit: '42e2dc0d69ac1461b7d2e7ce351fa09604c6ca2e'
@@ -101,6 +101,7 @@ context:
 - **2026-12-05, menneskelig stikkprøve (A1):** Lars Tellef Risøy har med KI-støtte i ChatGPT godkjent 18 kontrollpunkter: K1–K17 (alle 13 forslag med forventet feltstatus ulik `ok` og ett vanlig forslag fra hvert av de fire dokumentene) og det tomme svaret for TEKNISK-02. Ingen mergeblokkerende avvik. Mindre merknader gjelder bevaring av tidsinformasjon i K7 og K17. K12 og K13 er tilsiktede kanttilfeller. K9 støtter presiseringen av årsskiftekriteriet. Begrensning: Kontrollen bygger på et arbeidsark med kildeutdrag; de fullstendige originaldokumentene er ikke kontrollert selvstendig, og enkelte felt kunne derfor ikke verifiseres fullt ut. Stikkprøven er ikke en evaluering av SM-3, og øvrige forslag er ikke kontrollert.
 - **2026-12-05, CHECKPOINT 1:** Lars Tellef Risøy har besluttet at den manglende gjennomføringen før implementering føres som prosessavvik. Ingen ny implementering kreves. Se tillegget i KI-loggen.
 - **2026-12-05, status (manuell redigering):** `sprint-status.yaml` er redigert manuelt til `in-progress`, etter regelen i statussteget i `bmad-code-review` (`step-04-present.md`) om uløste punkter. Workflowen er ikke kjørt, verken på nytt eller for dette steget. Det avviker fra regelen i AGENTS.md om at statusene settes av workflowene. `done` settes gjennom workflowen når kvalitetsportene er oppfylt.
+- **2026-12-05, avslutning i `bmad-code-review` (`done`):** Etter instruks fra Lars Tellef Risøy ble workflowen utført fra `step-04-present.md`, punkt 6, med de eksisterende reviewfunnene; stegene 1–3 og selve reviewen er ikke kjørt på nytt. Ingen `decision-needed`- eller `patch`-funn står uløst. Utsatte funn (`defer`), blant dem grensene for et ubetrodd råsvar (medium, ikke verifisert), står i `deferred-work.md` og regnes ikke som uløste. Manuell kontroll: stikkprøven av demo-svarene (A1, 2026-12-05). Kvalitetsporter: PR #8–10 er godkjent av Lars Tellef Risøy (annet gruppemedlem enn forfatteren) og merget til `main` (`090fc21`); CI på `main` er grønn på Node 24 og 26 med typesjekk, 428 tester og bygg (run 47563205389); KI-loggene er kontrollert. Dette erstatter den manuelle statusredigeringen over. Lars har 2026-12-05 akseptert den avgrensede gjennomføringen som prosessavvik og restrisikoen i de utsatte funnene, forutsatt at de beholdes i `deferred-work.md` og følges opp i relevante stories. Workflowen ble avsluttet med valget «Done» (alternativ 3).
 
 ## Review Triage Log
 
