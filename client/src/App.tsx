@@ -5,6 +5,7 @@ import { PRODUKTNAVN } from '../../shared/produkt';
 import { AktivitetModal } from './aktivitet/AktivitetModal';
 import { LagretMelding } from './aktivitet/LagretMelding';
 import { NyAktivitetModal } from './aktivitet/NyAktivitetModal';
+import type { Slettemelding, UkjentSletting } from './aktivitet/Slettebekreftelse';
 import { useApenAktivitet } from './aktivitet/useApenAktivitet';
 import { aktiviteterPerManed } from './arshjul/aktiviteterPerManed';
 import { Arshjul } from './arshjul/Arshjul';
@@ -76,8 +77,11 @@ export function App({ klokke }: AppEgenskaper) {
   const [fokusTilHjulet, setFokusTilHjulet] = useState(false);
   const { plan, settAktiviteter, startHenting } = usePlan();
   const [skjemaApent, setSkjemaApent] = useState(false);
-  /** The activity the message strip is about; it stays until «Lukk» or a new save. */
-  const [lagret, setLagret] = useState<Aktivitet | null>(null);
+  /** What the message strip is about; it stays until «Lukk» or a new message. */
+  const [stripe, setStripe] = useState<{ lagret: Aktivitet } | { slettet: Slettemelding } | null>(null);
+  const lagret = stripe && 'lagret' in stripe ? stripe.lagret : null;
+  /** Deletions with unknown outcome, kept while the app runs (Slettebekreftelse.tsx). */
+  const [ukjenteSlettinger] = useState(() => new Map<string, UkjentSletting>());
   /** The open activity, shown in the one modal for F3–F5. */
   const aktivitetsmodal = useApenAktivitet(plan.status === 'klar' ? plan.aktiviteter : null);
   /** As it is in the plan now, so the message follows a later edit of the activity. */
@@ -132,12 +136,13 @@ export function App({ klokke }: AppEgenskaper) {
       {/* Always rendered, so its live region announces a new message. */}
       <LagretMelding
         aktivitet={meldt}
+        slettemelding={stripe && 'slettet' in stripe ? stripe.slettet : null}
         vist={vistManed ?? { ar: valgtAr }}
         // The link disappears when used; the month view puts the focus on its title.
         onApneManed={setVistManed}
         onLukk={() => {
           fokuserNyAktivitet();
-          setLagret(null);
+          setStripe(null);
         }}
       />
       <main className="app-main">
@@ -196,7 +201,7 @@ export function App({ klokke }: AppEgenskaper) {
           startHenting={startHenting}
           onLagret={(aktivitet) => {
             setSkjemaApent(false);
-            setLagret(aktivitet);
+            setStripe({ lagret: aktivitet });
           }}
           onLukk={() => setSkjemaApent(false)}
         />
@@ -207,6 +212,13 @@ export function App({ klokke }: AppEgenskaper) {
           {...aktivitetsmodal.apen}
           onVisning={aktivitetsmodal.byttVisning}
           onLukk={aktivitetsmodal.lukk}
+          onSlettet={(slettet) => {
+            setStripe({ slettet });
+            aktivitetsmodal.lukkEtterSletting();
+          }}
+          // An open modal for the deleted activity closes by itself (useApenAktivitet.ts).
+          onSlettetEtterLukking={(slettet) => setStripe({ slettet })}
+          ukjenteSlettinger={ukjenteSlettinger}
           idag={idag(klokke)}
           startmaned={vistManed ?? undefined}
           aktiviteter={plan.aktiviteter}

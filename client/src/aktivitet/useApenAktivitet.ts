@@ -2,8 +2,9 @@
  * The open activity and where focus goes when its modal closes. The activity is
  * looked up in the plan by `id`, so nothing is fetched to open it, and a new
  * plan is shown at once. If the `id` is no longer there, the modal closes,
- * except while the activity is being edited (F4): then the form and what the
- * user has typed stay until the user leaves it.
+ * except while the activity is being edited (F4), where the form and what the
+ * user has typed stay until the user leaves it, and while its deletion is being
+ * confirmed (F5), which decides itself how to return.
  */
 import { useLayoutEffect, useRef, useState } from 'react';
 import type { Aktivitet } from '../../../shared/api';
@@ -15,7 +16,7 @@ interface Tilstand {
   /** The block or row that was chosen. */
   utloser: HTMLElement;
   visning: Aktivitetsvisning;
-  /** In F4: the activity as it was when «Rediger» was chosen, shown if the `id` leaves the plan. */
+  /** In F4 and F5: the activity as it was when the view was chosen, shown if the `id` leaves the plan. */
   grunnlag?: Aktivitet;
 }
 
@@ -38,6 +39,17 @@ function giFokusTilbake({ id, utloser }: Tilstand): void {
   mal?.focus();
 }
 
+/**
+ * After a deletion the trigger is never used. Opened from the day overview: to
+ * its heading while it is there. Otherwise, and from a block in the grid, to the
+ * month title.
+ */
+function giFokusEtterSletting({ utloser }: Tilstand): void {
+  const oversikten =
+    utloser.dataset.aktivitetsblokk === undefined ? document.querySelector<HTMLElement>('[data-fokusmaal="dagsoversikt"]') : null;
+  (oversikten ?? document.querySelector<HTMLElement>('[data-fokusmaal="maned"]'))?.focus();
+}
+
 /** `aktiviteter` is the fetched plan, or null while there is none. */
 export function useApenAktivitet(aktiviteter: readonly Aktivitet[] | null) {
   const [tilstand, setTilstand] = useState<Tilstand | null>(null);
@@ -46,6 +58,8 @@ export function useApenAktivitet(aktiviteter: readonly Aktivitet[] | null) {
   const apen = tilstand && aktivitet ? { aktivitet, visning: tilstand.visning } : null;
   /** The state of the modal that is shown. */
   const vist = useRef<Tilstand | null>(null);
+  /** True when the modal is closing because the activity is deleted. */
+  const slettet = useRef(false);
 
   // A layout effect of the owner runs after the modal and everything else that
   // disappears in the same change is out of the document.
@@ -59,7 +73,8 @@ export function useApenAktivitet(aktiviteter: readonly Aktivitet[] | null) {
     vist.current = null;
     // The id has left the plan: forget it, so the modal does not come back by itself.
     setTilstand(null);
-    giFokusTilbake(forrige);
+    (slettet.current ? giFokusEtterSletting : giFokusTilbake)(forrige);
+    slettet.current = false;
   });
 
   const apneAktivitet: ApneAktivitet = (id, utloser) => {
@@ -71,9 +86,15 @@ export function useApenAktivitet(aktiviteter: readonly Aktivitet[] | null) {
 
   /** Changes the content of the open modal. */
   function byttVisning(visning: Aktivitetsvisning) {
-    const grunnlag = visning === 'rediger' ? aktivitet : undefined;
+    const grunnlag = visning === 'detaljer' ? undefined : aktivitet;
     setTilstand((forrige) => forrige && { ...forrige, visning, grunnlag });
   }
 
-  return { apneAktivitet, apen, byttVisning, lukk: () => setTilstand(null) };
+  /** Closes the modal after its activity is deleted. */
+  function lukkEtterSletting() {
+    slettet.current = true;
+    setTilstand(null);
+  }
+
+  return { apneAktivitet, apen, byttVisning, lukk: () => setTilstand(null), lukkEtterSletting };
 }

@@ -34,6 +34,7 @@
   gap: var(--space-gap);
 }
 
-.aktivitetsdetaljer__rediger {
+/* «Rediger» and «Slett» stand together to the left. */
+.aktivitetsdetaljer__slett {
   margin-right: auto;
 }
