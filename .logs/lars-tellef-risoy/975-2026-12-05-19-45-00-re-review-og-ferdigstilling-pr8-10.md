@@ -36,3 +36,22 @@ Ferdigstille dokumentrettingene på PR #8–10, flette oppover i stacken og push
 
 ### Åpne punkter
 - Som i seksjonen over. Etter merge ferdigstilles storyene gjennom avslutningssteget i `bmad-code-review` med eksisterende funn.
+
+## 2026-12-05 — push, merge av PR #8 og #9 mot main (Lars T Risøy)
+
+### Oppgave
+Pushe PR #8–10, og etter Lars' godkjenning merge #8, flytte #9 til `main` og kontrollere #10.
+
+### Plan
+- Push uten force i rekkefølgen #8, #9, #10. Kontroller godkjenning, head og CI før merge. Merge-commit, ingen sletting av brancher.
+
+### Resultat
+- Pushet `cf1be2f` (#8), `a1f136e` (#9) og `3dccbf2` (#10); CI grønn på Node 24 og 26 for alle tre.
+- PR #8: godkjent av Lars 19:00 UTC på `cf1be2f`, merget til `main` 19:01 UTC med merge-commit `9ce4e96`.
+- PR #9: base satt til `main`, `origin/main` flettet inn uten konflikter (`47d7136`), pushet uten force. CI-run 47557200097 mot `main` grønn på Node 24 og 26. Ikke godkjent eller merget da loggen ble skrevet.
+- PR #10: base er fortsatt `feat/3-2-aktivitetsforslag-og-kildeutdrag`. Ingen brancher slettet.
+
+### Åpne punkter
+- PR #9 venter på Approve og merge. Deretter flyttes #10 til `main`.
+- Ordlydsutsettelsen (B1) må forankres før #10 merges.
+- Storyene ferdigstilles gjennom avslutningssteget i `bmad-code-review` etter merge, med eksisterende funn.
