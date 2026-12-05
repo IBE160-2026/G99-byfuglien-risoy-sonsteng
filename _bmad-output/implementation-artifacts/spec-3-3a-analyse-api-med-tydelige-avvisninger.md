@@ -106,7 +106,7 @@ context:
 
 - **2026-12-05, etter re-review av PR #10 (Lars Tellef Risøy, 2026-12-02):**
   - Origin-sjekken kunne omgås i `npm run dev` fordi proxyen skrev om enhver Origin. Den skriver nå bare om `http://127.0.0.1:5173` og `http://localhost:5173`.
-  - 403 med ren tekst er fjernet. Vert- og Origin-sjekken svarer `{ code: 'VALIDATION_FAILED', message }` etter AD-17, uten ny kode og uten unntak. Valget av kode er foreslått av KI-agenten og venter på Elias' bekreftelse. Meldingene er [FORELØPIG].
+  - 403 med ren tekst er fjernet. Vert- og Origin-sjekken svarer `{ code: 'VALIDATION_FAILED', message }` etter AD-17, uten ny kode og uten unntak. Valget av kode er foreslått av KI-agenten og bekreftet av Elias Wahlquist Sønsteng 2026-12-05. Meldingene er [FORELØPIG].
   - Kommentaren i `shared/api.ts` sa at planen er uendret ved `INTERNAL_ERROR`; utfallet er ukjent (spinen, «Tapt svar»).
   - Oppfølging til senere stories er ført i `deferred-work.md`.
 
