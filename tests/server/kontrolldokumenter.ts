@@ -70,7 +70,13 @@ function escapeXml(tekst: string): string {
 
 /** A minimal .docx with one paragraph per line. */
 export function lagDocx(avsnitt: readonly string[] = KONTROLLTEKST): Uint8Array {
-  const body = avsnitt.map((a) => `<w:p><w:r><w:t xml:space="preserve">${escapeXml(a)}</w:t></w:r></w:p>`).join('');
+  return lagDocxMedKropp(
+    avsnitt.map((a) => `<w:p><w:r><w:t xml:space="preserve">${escapeXml(a)}</w:t></w:r></w:p>`).join(''),
+  );
+}
+
+/** A minimal .docx with the given WordprocessingML as the body, for breaks, tabs and tables. */
+export function lagDocxMedKropp(body: string): Uint8Array {
   return zip([
     {
       name: '[Content_Types].xml',
