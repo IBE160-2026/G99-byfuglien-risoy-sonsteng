@@ -841,12 +841,16 @@ describe('F3: aktivitetsdetaljer', () => {
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 
-  it('en holdt Enter fra «Lukk» åpner ikke detaljene igjen', async () => {
+  it('stopper en holdt Enter på blokken etter «Lukk», og detaljene er lukket med fokus på blokken', async () => {
     await apneMars([vinterovelse]);
     const blokken = blokkene()[0]!;
     fireEvent.click(blokken);
     fireEvent.click(lukkDetaljene());
+    expect(detaljene()).toBeNull();
+    expect(document.activeElement).toBe(blokken);
+    // jsdom does not turn a key into a click, so only the stopped key press is observable here.
     expect(fireEvent.keyDown(blokken, { key: 'Enter', repeat: true })).toBe(false);
+    expect(detaljene()).toBeNull();
   });
 
   it.each([
