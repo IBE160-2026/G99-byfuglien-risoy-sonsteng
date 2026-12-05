@@ -151,3 +151,9 @@
 - [ ] 2026-12-05 [re-review-og-ferdigstilling-pr8-10](975-2026-12-05-19-45-00-re-review-og-ferdigstilling-pr8-10.md) — Story 3.1, 3.2 og 3.3a settes til `done` gjennom workflowen når kvalitetsportene er oppfylt.
 - [x] 2026-12-05 [re-review-og-ferdigstilling-pr8-10](975-2026-12-05-19-45-00-re-review-og-ferdigstilling-pr8-10.md) — KI-loggtillegg for push, merge av #8/#9 og utsettelsen av ordlydsgodkjenningen. (løst 2026-12-05)
 - [ ] 2026-12-05 [re-review-og-ferdigstilling-pr8-10](975-2026-12-05-19-45-00-re-review-og-ferdigstilling-pr8-10.md) — Avsluttende status-PR etter merge av #10: story-status gjennom `bmad-code-review`, og KI-logg og sesjonslogg for sluttføringen.
+- [ ] 2026-12-06 [nattokt-ferdigstilling-pr-stabel](974-2026-12-06-00-34-04-nattokt-ferdigstilling-pr-stabel.md) — Decision-needed (Sebastian/Lars): 1.4 tegnforklaring, 2.2/2.3 tilgjengelig navn, 2.5 H5-synlighet og «Lagre likevel», 2.1 em-bredder
+- [ ] 2026-12-06 [nattokt-ferdigstilling-pr-stabel](974-2026-12-06-00-34-04-nattokt-ferdigstilling-pr-stabel.md) — Narrator-kontroll av D2 (lagring i 1.5, sletting i 2.6)
+- [ ] 2026-12-06 [nattokt-ferdigstilling-pr-stabel](974-2026-12-06-00-34-04-nattokt-ferdigstilling-pr-stabel.md) — Godkjenne eval-fasitutkast v0.1 (nattarbeid-2026-12-05/eval-isolert) og avklare format med Elias
+- [ ] 2026-12-06 [nattokt-ferdigstilling-pr-stabel](974-2026-12-06-00-34-04-nattokt-ferdigstilling-pr-stabel.md) — NFR-6: kalibrere automatisert måling mot ytelsesfanen eller måle manuelt
+- [ ] 2026-12-06 [nattokt-ferdigstilling-pr-stabel](974-2026-12-06-00-34-04-nattokt-ferdigstilling-pr-stabel.md) — Kontrollere og lagre KI-loggutkastet for nattøkten; oppdatere utdatert KI-logg for 2.2–2.6
+- [ ] 2026-12-06 [nattokt-ferdigstilling-pr-stabel](974-2026-12-06-00-34-04-nattokt-ferdigstilling-pr-stabel.md) — Ved merge av stabelen: løse sprint-status-konflikter per story (1.4 og 3.1–3.3a)
