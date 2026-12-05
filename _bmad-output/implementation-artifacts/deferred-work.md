@@ -30,3 +30,6 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-3-3a-analyse-api-med-tydelige-avvisninger.md`
   summary: Et tekstuttrekk som henger, holder analysesperren uten frist (re-review av PR #10, W1).
   evidence: Story 4.2 innfører den samlede analysefristen og må også dekke uttrekket, uten å bryte regelen om én analyse om gangen.
+- source_spec: `_bmad-output/implementation-artifacts/spec-4-1-analysere-dokument-med-anthropic-sprakmodellen.md`
+  summary: Kallet til språkmodellen har ingen frist før Story 4.2, så et kall eller en svarkropp som henger, holder analysesperren.
+  evidence: `server/http/analyze.ts` sender et signal som aldri avbrytes. Gjennomgangen mener SDK-ens egen tidsgrense stopper ved svarhodene (ikke kontrollert); 4.2 må prøve at fristen også dekker lesing av svaret.

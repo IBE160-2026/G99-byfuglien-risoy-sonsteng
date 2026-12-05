@@ -46,12 +46,21 @@
 - [x] 2026-12-02 [rettinger-etter-review-pr8-10](990-2026-12-02-13-13-23-rettinger-etter-review-pr8-10.md) — manuell kontroll av Origin-sjekken i nettleseren: `npm run dev` i Chrome, last opp et dokument (forventet: ingen 403) (erstattet med positiv og negativ prøve gjennom 5173 med curl, 2026-12-05; ikke prøvd i nettleser)
 - [ ] 2026-12-02 [rettinger-etter-review-pr8-10](990-2026-12-02-13-13-23-rettinger-etter-review-pr8-10.md) — vurder å føre Origin-presiseringen inn i AD-1-teksten i `ARCHITECTURE-SPINE.md` (nå bare i `.memlog.md`)
 - [x] 2026-12-02 [rettinger-etter-review-pr8-10](990-2026-12-02-13-13-23-rettinger-etter-review-pr8-10.md) — gjennomgå Lars' PR #11 (konsistensretting og prosessavvik) (PR #11 merget; løst 2026-12-05)
-- [ ] 2026-12-05 [ferdigstilling-pr8-10](989-2026-12-05-10-35-00-ferdigstilling-pr8-10.md) — CHECKPOINT 1 for specen til Story 3.1 gis eller avslås
+- [x] 2026-12-05 [ferdigstilling-pr8-10](989-2026-12-05-10-35-00-ferdigstilling-pr8-10.md) — CHECKPOINT 1 for specen til Story 3.1 gis eller avslås (godkjent av Elias; løst 2026-12-05)
 - [x] 2026-12-05 [ferdigstilling-pr8-10](989-2026-12-05-10-35-00-ferdigstilling-pr8-10.md) — bekreft `VALIDATION_FAILED` for 403 fra vert- og Origin-sjekken (bekreftet av Elias; løst 2026-12-05)
 - [ ] 2026-12-05 [ferdigstilling-pr8-10](989-2026-12-05-10-35-00-ferdigstilling-pr8-10.md) — stikkprøve av demo-svarene mot testdokumentene
-- [ ] 2026-12-05 [ferdigstilling-pr8-10](989-2026-12-05-10-35-00-ferdigstilling-pr8-10.md) — KI-logg for 5.12 kontrolleres, med rettelsen av røyktesten fra 2.12
-- [ ] 2026-12-05 [ferdigstilling-pr8-10](989-2026-12-05-10-35-00-ferdigstilling-pr8-10.md) — PR #16: datert tillegg om at Lars' godkjenning er registrert 4.12
-- [ ] 2026-12-05 [ferdigstilling-pr8-10](989-2026-12-05-10-35-00-ferdigstilling-pr8-10.md) — PR #12: ny review (M1 og A1 rettet)
+- [x] 2026-12-05 [ferdigstilling-pr8-10](989-2026-12-05-10-35-00-ferdigstilling-pr8-10.md) — KI-logg for 5.12 kontrolleres, med rettelsen av røyktesten fra 2.12 (godkjent av Elias; løst 2026-12-05)
+- [x] 2026-12-05 [ferdigstilling-pr8-10](989-2026-12-05-10-35-00-ferdigstilling-pr8-10.md) — PR #16: godkjenne utkastet til datert tillegg, deretter lagre og pushe (løst 2026-12-05)
+- [x] 2026-12-05 [ferdigstilling-pr8-10](989-2026-12-05-10-35-00-ferdigstilling-pr8-10.md) — PR #12: poste ny review (anbefalt Approve) (løst 2026-12-05)
 - [ ] 2026-12-05 [ferdigstilling-pr8-10](989-2026-12-05-10-35-00-ferdigstilling-pr8-10.md) — arkitekturspinen: merk `date-fns` som ubrukt til ISO-uker
 - [x] 2026-12-05 [ferdigstilling-pr8-10](989-2026-12-05-10-35-00-ferdigstilling-pr8-10.md) — bekreft AD-11-presiseringen om `forventet-feltstatus.json` (bekreftet av Elias; løst 2026-12-05)
 - [ ] 2026-12-05 [ferdigstilling-pr8-10](989-2026-12-05-10-35-00-ferdigstilling-pr8-10.md) — send statusmelding til Lars og varsle Sebastian om re-review av #8–#10
+- [ ] 2026-12-05 [ferdigstilling-pr8-10](989-2026-12-05-10-35-00-ferdigstilling-pr8-10.md) — PR #16: ny review og godkjenning etter det daterte tillegget
+- [x] 2026-12-05 [story-4-1-spec](988-2026-12-05-17-20-03-story-4-1-spec.md) — CHECKPOINT 1 for specen til Story 4.1: godkjenne eller endre (ca. 2400 tokens; beholde hel spec eller splitte) (godkjent av Elias, hel spec beholdt; løst 2026-12-05)
+- [ ] 2026-12-05 [story-4-1-spec](988-2026-12-05-17-20-03-story-4-1-spec.md) — samordne README-avsnittet «Vanlig modus med språkmodellen» med Lars' utkast til Story 3.9 (PR #30)
+- [x] 2026-12-05 [story-4-1](988-2026-12-05-17-20-03-story-4-1-spec.md) — KI-logg for Story 4.1 kontrolleres og godkjennes av Elias før den lagres (godkjent av Elias og lagret; løst 2026-12-05)
+- [ ] 2026-12-05 [story-4-1](988-2026-12-05-17-20-03-story-4-1-spec.md) — manuell kontroll mot ekte språkmodell med egen `.env`; noter dato, modell, instruksjonsversjon og utfall (F7-delen venter på opplasting i grensesnittet). Ikke utført ennå fordi `ANTHROPIC_API_KEY` ikke er satt opp lokalt (sjekket 2026-12-05); tas samlet før eval-kjøringen i Story 4.4
+- [ ] 2026-12-05 [story-4-1](988-2026-12-05-17-20-03-story-4-1-spec.md) — `bmad-code-review` av Story 4.1 i fersk økt, helst av Lars eller Sebastian
+- [ ] 2026-12-05 [story-4-1](988-2026-12-05-17-20-03-story-4-1-spec.md) — Story 4.4: vurder `stop_reason` for mislykkede kjøringer
+- [ ] 2026-12-05 [story-4-1](988-2026-12-05-17-20-03-story-4-1-spec.md) — PR #32 (Story 4.1): bytt base til `main` når #8–#10 er merget; ikke merge før dem
+- [ ] 2026-12-05 [story-4-1](988-2026-12-05-17-20-03-story-4-1-spec.md) — ordlyden i tillegget til KI-loggen for 4.1 kontrolleres (Elias eller i PR-reviewen)
