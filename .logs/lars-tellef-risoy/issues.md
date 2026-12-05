@@ -106,7 +106,7 @@
 - [x] 2026-12-02 [story-3-7a-spesifikasjon](983-2026-12-02-21-33-37-story-3-7a-spesifikasjon.md) — spørre Sebastian om status for Story 1.3 (ingen branch eller PR på remote 2.12) (utgått: 1.3 overført til Lars 2.12)
 - [ ] 2026-12-02 [story-3-7a-spesifikasjon](983-2026-12-02-21-33-37-story-3-7a-spesifikasjon.md) — Elias: toppkommentaren i `shared/api.ts` sier at planen er uendret også ved `INTERNAL_ERROR`, som ikke gjelder etter vellykket lagring
 - [ ] 2026-12-05 [nattarbeid-implementering](979-2026-12-05-04-19-00-nattarbeid-implementering.md) — Gjennomgå og godkjenne KI-loggutkastene (natten 4.–5.12 med vedlegg, og avslutningen 3.12).
-- [ ] 2026-12-05 [nattarbeid-implementering](979-2026-12-05-04-19-00-nattarbeid-implementering.md) — CHECKPOINT 1 for 2.2–2.6, inkludert punktene «Til CHECKPOINT 1» (særlig grunnlagsbranch for 2.x-kjeden).
+- [x] 2026-12-05 [nattarbeid-implementering](979-2026-12-05-04-19-00-nattarbeid-implementering.md) — CHECKPOINT 1 for 2.2–2.6, inkludert punktene «Til CHECKPOINT 1» (særlig grunnlagsbranch for 2.x-kjeden). (løst 2026-12-05)
 - [ ] 2026-12-05 [nattarbeid-implementering](979-2026-12-05-04-19-00-nattarbeid-implementering.md) — Avklare de åpne spørsmålene i spesifikasjonene for 3.9 og 3.10.
 - [ ] 2026-12-05 [nattarbeid-implementering](979-2026-12-05-04-19-00-nattarbeid-implementering.md) — Manuelle kontroller før merge: `manuell-kontroll-epic-1.md` og `MANUELL-KONTROLL-1.4-og-2.1.md` (nattmappen).
 - [ ] 2026-12-05 [nattarbeid-implementering](979-2026-12-05-04-19-00-nattarbeid-implementering.md) — `bmad-code-review` i fersk økt for 1.4, 2.1 og 3.7a.
@@ -118,3 +118,9 @@
 - [ ] 2026-12-05 [beslutninger-og-gjennomgangspakke](978-2026-12-05-09-14-00-beslutninger-og-gjennomgangspakke.md) — Klarsignal for commit/push: oppdaterte spesifikasjoner (ucommittet), rettelser E1–E4 i #19 og T1 i #18, begrunnelsen i #24
 - [ ] 2026-12-05 [beslutninger-og-gjennomgangspakke](978-2026-12-05-09-14-00-beslutninger-og-gjennomgangspakke.md) — Sende koordineringsmeldingene til Elias og BY
 - [ ] 2026-12-05 [beslutninger-og-gjennomgangspakke](978-2026-12-05-09-14-00-beslutninger-og-gjennomgangspakke.md) — Avgjøre generator/plassering for NFR-6-testdata og SM-4-[FORSLAG] i testplanen
+- [ ] 2026-12-05 [implementering-2-2-til-2-6](977-2026-12-05-14-06-00-implementering-story-2-2-til-2-6.md) — Samlet klarsignal for KI-logger, commits, brancher, push og draft-PR-er (2.2–2.6, 3.9, 3.10, #18, #19, #23, #24)
+- [ ] 2026-12-05 [implementering-2-2-til-2-6](977-2026-12-05-14-06-00-implementering-story-2-2-til-2-6.md) — Manuelle kontroller for Story 2.2–2.6 (del 3 i 5-manuelle-kontroller.md)
+- [ ] 2026-12-05 [implementering-2-2-til-2-6](977-2026-12-05-14-06-00-implementering-story-2-2-til-2-6.md) — Origin-testene for PUT (2.5) og DELETE (2.6) etter at #10 er i main
+- [ ] 2026-12-05 [implementering-2-2-til-2-6](977-2026-12-05-14-06-00-implementering-story-2-2-til-2-6.md) — Bekrefte valg i 2.4 og 2.6 (knapperekkefølge, henting etter ukjent sletting, plassering av «Lukk»)
+- [ ] 2026-12-05 [implementering-2-2-til-2-6](977-2026-12-05-14-06-00-implementering-story-2-2-til-2-6.md) — Avgjøre ordlyden når redigering får 404 («Prøv igjen» sammen med at aktiviteten er borte)
+- [ ] 2026-12-05 [implementering-2-2-til-2-6](977-2026-12-05-14-06-00-implementering-story-2-2-til-2-6.md) — Ny review av #8–#10 etter Elias' commits 5.12
