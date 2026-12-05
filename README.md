@@ -124,6 +124,7 @@ Planen lagres i én JSON-fil, `data/plan.json` i prosjektmappen, eller filen `DA
 
 - Hver lagring skrives først til en midlertidig fil i samme mappe og erstatter deretter planfilen. Feiler lagringen, er planfilen uendret.
 - Flere faner eller vinduer synkroniseres ikke: endringer fra én fane vises i en annen først når planen lastes på nytt (last siden på nytt). [VENTER PÅ 1.3: planen vises ikke i grensesnittet på denne versjonen]
+- Redigeres samme aktivitet i to faner, vinner siste lagring: den kan overskrive endringen fra den andre fanen uten varsel. [VENTER PÅ 2.5: redigering finnes ikke på denne versjonen]
 
 #### Hvis planfilen ikke kan leses (`STORE_CORRUPT`)
 
