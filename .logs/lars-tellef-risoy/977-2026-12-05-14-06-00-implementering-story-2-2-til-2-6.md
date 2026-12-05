@@ -26,3 +26,20 @@ Lars godkjente spesifikasjonene for 2.2–2.6, 3.9 og 3.10 ved CHECKPOINT 1 og b
 - 404 ved redigering viser «Prøv igjen» sammen med at aktiviteten er borte; ordlyden bør avgjøres.
 - #8–#10 fikk nye commits fra Elias 5.12 ca. 09:30 og venter trolig på ny review.
 - Sende koordineringsmeldingene til Elias og BY.
+
+## 2026-12-05 kl. 15:20 — Lars Tellef Risøy
+
+### Oppgave
+Rette 404-håndteringen ved redigering, avslutte økten og klargjøre publisering etter godkjente KI-logger.
+
+### Plan
+- Avgrenset rettelse i 2.5 og 2.6; samle loggutkastene; lage publiseringsskript og PR-tekster; ingen merge.
+
+### Resultat
+- Redigering av en aktivitet som er borte, oppfordrer ikke lenger til nytt forsøk. Stabeltopp: 1472 tester grønne og 2 todo; 2.5-innholdet: 1402 grønne og 1 todo; typecheck og build grønne.
+- Samlet loggutkast: `C:/IBE160 - Programmering med KI/ki-logg-utkast/TIL-GODKJENNING-2026-12-05.md`.
+- Publiseringsskript (tørrkjørt for trebyggingen, ikke kjørt): `gjennomgang-2026-12-05/publiser.sh`.
+
+### Åpne punkter
+- Godkjenne KI-loggene, deretter kjøre `publiser.sh` og kontrollere CI.
+

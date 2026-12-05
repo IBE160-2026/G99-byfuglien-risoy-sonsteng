@@ -121,6 +121,7 @@
 - [ ] 2026-12-05 [implementering-2-2-til-2-6](977-2026-12-05-14-06-00-implementering-story-2-2-til-2-6.md) — Samlet klarsignal for KI-logger, commits, brancher, push og draft-PR-er (2.2–2.6, 3.9, 3.10, #18, #19, #23, #24)
 - [ ] 2026-12-05 [implementering-2-2-til-2-6](977-2026-12-05-14-06-00-implementering-story-2-2-til-2-6.md) — Manuelle kontroller for Story 2.2–2.6 (del 3 i 5-manuelle-kontroller.md)
 - [ ] 2026-12-05 [implementering-2-2-til-2-6](977-2026-12-05-14-06-00-implementering-story-2-2-til-2-6.md) — Origin-testene for PUT (2.5) og DELETE (2.6) etter at #10 er i main
-- [ ] 2026-12-05 [implementering-2-2-til-2-6](977-2026-12-05-14-06-00-implementering-story-2-2-til-2-6.md) — Bekrefte valg i 2.4 og 2.6 (knapperekkefølge, henting etter ukjent sletting, plassering av «Lukk»)
-- [ ] 2026-12-05 [implementering-2-2-til-2-6](977-2026-12-05-14-06-00-implementering-story-2-2-til-2-6.md) — Avgjøre ordlyden når redigering får 404 («Prøv igjen» sammen med at aktiviteten er borte)
+- [x] 2026-12-05 [implementering-2-2-til-2-6](977-2026-12-05-14-06-00-implementering-story-2-2-til-2-6.md) — Bekrefte valg i 2.4 og 2.6 (knapperekkefølge, henting etter ukjent sletting, plassering av «Lukk») (løst 2026-12-05)
+- [x] 2026-12-05 [implementering-2-2-til-2-6](977-2026-12-05-14-06-00-implementering-story-2-2-til-2-6.md) — Avgjøre ordlyden når redigering får 404 («Prøv igjen» sammen med at aktiviteten er borte) (løst 2026-12-05)
 - [ ] 2026-12-05 [implementering-2-2-til-2-6](977-2026-12-05-14-06-00-implementering-story-2-2-til-2-6.md) — Ny review av #8–#10 etter Elias' commits 5.12
+- [ ] 2026-12-05 [implementering-2-2-til-2-6](977-2026-12-05-14-06-00-implementering-story-2-2-til-2-6.md) — Godkjenne KI-loggene, kjøre publiser.sh og kontrollere CI
