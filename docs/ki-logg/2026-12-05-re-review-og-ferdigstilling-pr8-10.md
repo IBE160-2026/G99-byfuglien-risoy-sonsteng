@@ -220,3 +220,37 @@ Målrettet re-review av PR #9 og #10, kvalitetsporter for #8–10, nettleserkont
 - KI ba i utkastene om Elias' bekreftelse av lesningen av AD-11. Elias' bekreftelse 5.12 gjelder en annen presisering. Vurderingen etter diffkontrollen er at presiseringen ikke endrer AD-11 og ikke krever ny godkjenning. Lars godkjente det; Elias orienteres.
 - `sprint-status.yaml` er redigert manuelt, ikke av en gjennomført workflow. Det avviker fra regelen i AGENTS.md.
 - `bmad-correct-course` ble startet i batch-modus med avgrenset sjekkliste; `checklist.md` er ikke gjennomgått punkt for punkt.
+
+## Tillegg 2026-12-05: commit og fletting
+
+- **Kontrollert av:** Lars Tellef Risøy (2026-12-05)
+
+**Prompt 8 (ordrett):**
+
+> Jeg godkjenner KI-loggen med følgende presisering: ChatGPT har også vært brukt som støtte til re-review, kontroll av KI-logger, beslutninger og utarbeidelse av prompter, ikke bare A1.
+>
+> Jeg godkjenner de presenterte dokumentendringene og forslag 1–4.
+>
+> Elias orienteres om presiseringen av AD-11. TEST-04 følges opp under arbeidet med den uavhengige eval-fasiten og blokkerer ikke disse PR-ene.
+>
+> Legg begge KI-loggene fra 5.12 på #8, slik at de følger med gjennom alle tre PR-ene. Behold Elias' logg uendret.
+>
+> Sørg for at statusendringene dokumenteres i samsvar med faktisk bruk av BMAD-workflowen. Ikke fremstille en manuell redigering som gjennomført workflow.
+>
+> Jeg gir klarsignal til å ferdigstille dokumentrettingene, committe på de respektive branchene og flette #8 inn i #9 og deretter #9 inn i #10.
+>
+> Kontroller først at ingen har pushet nye endringer. Kontroller deretter diff, eventuelle flettekonflikter og git-status.
+>
+> B1 håndteres separat og skal ikke blokkere #8 eller #9.
+>
+> Presenter commit-ID-er, endrede filer, resultatet av flettingene og gjenstående kvalitetsporter.
+>
+> Stopp før push. Ingen ytterligere omfattende analyser eller reviews.
+
+**Utført:**
+
+- Ingen nye pushinger før commit (`9c2df15`, `54535d4`, `e19df81`).
+- Commits: `cf1be2f` (#8), `ea0959d` (#9), `d8ab0bd` og `b5a7961` (#10). Flettinger: `a1f136e` (#8 inn i #9) og `eaaf109` (#9 inn i #10).
+- Begge flettingene ga ventet konflikt i `sprint-status.yaml`; den øverste branchens `in-progress` ble beholdt.
+- Kontrollert: ren git-status, ingen konfliktmarkører, ingen endring i kode eller testdata mot origin, ren prøvemerge mot `main` (`da388ed`). `npm test`, `typecheck` og `build` er ikke kjørt.
+- Ikke pushet da tillegget ble skrevet.
