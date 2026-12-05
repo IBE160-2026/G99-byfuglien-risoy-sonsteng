@@ -56,3 +56,5 @@
 - [x] 2026-12-05 [ferdigstilling-pr8-10](989-2026-12-05-10-35-00-ferdigstilling-pr8-10.md) — bekreft AD-11-presiseringen om `forventet-feltstatus.json` (bekreftet av Elias; løst 2026-12-05)
 - [ ] 2026-12-05 [ferdigstilling-pr8-10](989-2026-12-05-10-35-00-ferdigstilling-pr8-10.md) — send statusmelding til Lars og varsle Sebastian om re-review av #8–#10
 - [ ] 2026-12-05 [ferdigstilling-pr8-10](989-2026-12-05-10-35-00-ferdigstilling-pr8-10.md) — PR #16: ny review og godkjenning etter det daterte tillegget
+- [ ] 2026-12-05 [story-4-1-spec](988-2026-12-05-17-20-03-story-4-1-spec.md) — CHECKPOINT 1 for specen til Story 4.1: godkjenne eller endre (ca. 2400 tokens; beholde hel spec eller splitte)
+- [ ] 2026-12-05 [story-4-1-spec](988-2026-12-05-17-20-03-story-4-1-spec.md) — samordne README-avsnittet «Vanlig modus med språkmodellen» med Lars' utkast til Story 3.9 (PR #30)
