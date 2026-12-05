@@ -4,6 +4,7 @@ import { PRODUKTNAVN } from '../../shared/produkt';
 import { aktiviteterPerManed } from './arshjul/aktiviteterPerManed';
 import { Arshjul } from './arshjul/Arshjul';
 import { Arvelger } from './arshjul/Arvelger';
+import { DemoMerke, useDemoModus } from './DemoMerke';
 import { usePlan, type Plantilstand } from './plan/usePlan';
 import './App.css';
 
@@ -37,6 +38,8 @@ export interface AppEgenskaper {
  * top bar → main content (UX-DR39).
  */
 export function App({ klokke }: AppEgenskaper) {
+  // Shown only when the server reports demoMode: true (AD-10).
+  const demoModus = useDemoModus();
   // Set once at startup; after that only the picker changes it.
   const [valgtAr, setValgtAr] = useState(() => Number(idag(klokke).slice(0, 4)));
   const [tabulatormaned, setTabulatormaned] = useState(1);
@@ -53,6 +56,7 @@ export function App({ klokke }: AppEgenskaper) {
       <header className="app-header">
         <span className="app-header__product">{PRODUKTNAVN}</span>
         <Arvelger valgtAr={valgtAr} onByttAr={setValgtAr} />
+        {demoModus && <DemoMerke />}
       </header>
       <main className="app-main">
         {/* F1: heading, explanation and messages stand beside the wheel, which needs the height. */}

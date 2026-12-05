@@ -1,0 +1,303 @@
+[
+  {
+    "tittel": {
+      "verdi": "Instruktør- og koordineringsmøte",
+      "status": "ok"
+    },
+    "ansvarsomrade": {
+      "verdi": "Øvingsleder",
+      "status": "ok"
+    },
+    "startdato": {
+      "verdi": "2027-12-06",
+      "status": "ok"
+    },
+    "sluttdato": {
+      "verdi": "2027-12-06",
+      "status": "ok"
+    },
+    "kategori": {
+      "verdi": "M",
+      "status": "ok"
+    },
+    "merknader": "Nordgløtt undervisningsbygg.",
+    "kildeutdrag": [
+      "Gjennomfør instruktør- og koordineringsmøte mandag 06.12.2027."
+    ]
+  },
+  {
+    "tittel": {
+      "verdi": "Utarbeide dagsprogram, leksjonsplan og pakkplan",
+      "status": "ok"
+    },
+    "ansvarsomrade": {
+      "verdi": "Utd.bef",
+      "status": "ok"
+    },
+    "startdato": {
+      "verdi": "2027-11-19",
+      "status": "ok"
+    },
+    "sluttdato": {
+      "verdi": "2027-11-19",
+      "status": "ok"
+    },
+    "kategori": {
+      "verdi": "F",
+      "status": "ok"
+    },
+    "kildeutdrag": [
+      "Utarbeid detaljert dagsprogram, leksjonsplan og felles pakkplan innen 19.11.2027."
+    ]
+  },
+  {
+    "tittel": {
+      "verdi": "Vinterutdanning uke 49",
+      "status": "ok"
+    },
+    "ansvarsomrade": {
+      "verdi": "ØVKP",
+      "status": "ok"
+    },
+    "startdato": {
+      "verdi": "2027-12-07",
+      "status": "ok"
+    },
+    "sluttdato": {
+      "verdi": "2027-12-09",
+      "status": "ok"
+    },
+    "kategori": {
+      "verdi": "U",
+      "status": "ok"
+    },
+    "kildeutdrag": [
+      "ØVKP skal gjennomføre vinterutdanning for ansatte og soldater 7.–9. desember 2027"
+    ]
+  },
+  {
+    "tittel": {
+      "verdi": "Troppenes oppdrag ved vinterutdanningen",
+      "status": "ok"
+    },
+    "ansvarsomrade": {
+      "verdi": "TR1, TR2 og TR3",
+      "status": "ok"
+    },
+    "startdato": {
+      "verdi": "2027-12-07",
+      "status": "ok"
+    },
+    "sluttdato": {
+      "verdi": "2027-12-09",
+      "status": "ok"
+    },
+    "kategori": {
+      "verdi": "U",
+      "status": "ok"
+    },
+    "merknader": "Gjennomfør vinterutdanning iht. pkt. 3.2. Meld deltakere til Utd.bef innen 12.11.2027 med kategori (ansatt/soldat) og kjent vinterkompetansenivå. Personell som ikke deltar meldes med årsak.\n\nStill vinterinstruktører til disposisjon iht. Utd.befs fordeling.\n\nMeld soldatene ut av ordinær lunsjservering fra onsdag 08.12 til torsdag 09.12.",
+    "kildeutdrag": [
+      "Gjennomfør vinterutdanning iht. pkt. 3.2."
+    ]
+  },
+  {
+    "tittel": {
+      "verdi": "Avklare funksjoner som må ivaretas under gjennomføringen",
+      "status": "ok"
+    },
+    "ansvarsomrade": {
+      "verdi": "NK KP",
+      "status": "ok"
+    },
+    "startdato": {
+      "verdi": "2027-11-10",
+      "status": "ok"
+    },
+    "sluttdato": {
+      "verdi": "2027-11-10",
+      "status": "ok"
+    },
+    "kategori": {
+      "verdi": "F",
+      "status": "ok"
+    },
+    "kildeutdrag": [
+      "Avklar innen 10.11.2027 hvilke funksjoner som må ivaretas under gjennomføringen, og meld dette til troppene og Utd.bef."
+    ]
+  },
+  {
+    "tittel": {
+      "verdi": "Melde deltakere til Utd.bef",
+      "status": "ok"
+    },
+    "ansvarsomrade": {
+      "verdi": "TR1, TR2 og TR3",
+      "status": "ok"
+    },
+    "startdato": {
+      "verdi": "2027-11-12",
+      "status": "ok"
+    },
+    "sluttdato": {
+      "verdi": "2027-11-12",
+      "status": "ok"
+    },
+    "kategori": {
+      "verdi": "F",
+      "status": "ok"
+    },
+    "kildeutdrag": [
+      "Meld deltakere til Utd.bef innen 12.11.2027 med kategori (ansatt/soldat) og kjent vinterkompetansenivå."
+    ]
+  },
+  {
+    "tittel": {
+      "verdi": "KTS av personlig vinterutrustning",
+      "status": "ok"
+    },
+    "ansvarsomrade": {
+      "verdi": "TR1, TR2 og TR3",
+      "status": "ok"
+    },
+    "startdato": {
+      "verdi": "2027-12-03",
+      "status": "ok"
+    },
+    "sluttdato": {
+      "verdi": "2027-12-03",
+      "status": "ok"
+    },
+    "kategori": {
+      "verdi": "L",
+      "status": "ok"
+    },
+    "kildeutdrag": [
+      "Gjennomfør KTS av personlig vinterutrustning innen 03.12.2027."
+    ]
+  },
+  {
+    "tittel": {
+      "verdi": "Risikovurdering til godkjenning",
+      "status": "ok"
+    },
+    "ansvarsomrade": {
+      "verdi": "Øvingsleder",
+      "status": "ok"
+    },
+    "startdato": {
+      "verdi": "2027-12-03",
+      "status": "ok"
+    },
+    "sluttdato": {
+      "verdi": "2027-12-03",
+      "status": "ok"
+    },
+    "kategori": {
+      "verdi": "F",
+      "status": "ok"
+    },
+    "kildeutdrag": [
+      "Utarbeid risikovurdering og fremlegg den for godkjenning innen 03.12.2027."
+    ]
+  },
+  {
+    "tittel": {
+      "verdi": "Rapportere gjennomførte leksjoner",
+      "status": "ok"
+    },
+    "ansvarsomrade": {
+      "verdi": "TR1, TR2 og TR3",
+      "status": "ok"
+    },
+    "startdato": {
+      "verdi": "2027-12-17",
+      "status": "ok"
+    },
+    "sluttdato": {
+      "verdi": "2027-12-17",
+      "status": "ok"
+    },
+    "kategori": {
+      "verdi": "F",
+      "status": "ok"
+    },
+    "kildeutdrag": [
+      "Registrer gjennomførte leksjoner per person og rapporter innen 17.12.2027 til Utd.bef, jf. SO 27004."
+    ]
+  },
+  {
+    "tittel": {
+      "verdi": "Legge frem samlet status for Sjef ØVKP",
+      "status": "ok"
+    },
+    "ansvarsomrade": {
+      "verdi": "Utd.bef",
+      "status": "ok"
+    },
+    "startdato": {
+      "verdi": "2027-12-22",
+      "status": "ok"
+    },
+    "sluttdato": {
+      "verdi": "2027-12-22",
+      "status": "ok"
+    },
+    "kategori": {
+      "verdi": "F",
+      "status": "ok"
+    },
+    "kildeutdrag": [
+      "Sammenstill troppenes rapporter og legg frem samlet status, gjenstående MÅ-utdanning per tropp og erfaringer for Sjef ØVKP innen 22.12.2027."
+    ]
+  },
+  {
+    "tittel": {
+      "verdi": "Planlegge gjenstående MÅ-utdanning",
+      "status": "ok"
+    },
+    "ansvarsomrade": {
+      "verdi": "TR1, TR2 og TR3",
+      "status": "ok"
+    },
+    "startdato": {
+      "verdi": "",
+      "status": "manglende"
+    },
+    "sluttdato": {
+      "verdi": "",
+      "status": "manglende"
+    },
+    "kategori": {
+      "verdi": "M",
+      "status": "usikker"
+    },
+    "merknader": "1 Situasjon\n\nDenne ordren regulerer Øvingskompaniet (ØVKP) sin felles vinterutdanning i uke 49, 2027, med hovedvekt på den enkeltes evne til å ivareta seg selv under vinterforhold. Vinterferdigheter er ferskvare og bør friskes opp før hver sesong. Videre må nytt personell få nødvendig kunnskap og praktisk erfaring før videre utdanning.\n\n1.1 Overordnet\n\nAlt personell skal ha grunnleggende vinterkompetanse. Vinterutdanningen i uke 49 dekker deler av MÅ-utdanningen i SO 27004. Gjenstående MÅ-utdanning gjennomføres av troppene iht. SO 27004.\n\n2 Oppdrag\n\nØVKP skal gjennomføre vinterutdanning for ansatte og soldater 7.–9. desember 2027, idh. å styrke den enkeltes evne til å ivareta seg selv under vintertjeneste.\n\n3 Utførelse\n\n3.1 Intensjon\n\n3.1.1 Hensikt\n\nHensikten med vinterutdanningen er å skape en arena for å repetere og utøve grunnleggende vinterkompetanse. Samtidig skal utdanningen bidra til å redusere unødig slitasje på personell og materiell resten av vintersesongen.\n\n3.1.2 Metode\n\nUtdanningen planlegges sentralt av utdanningsbefal (Utd.bef), og gjennomføres troppsvis. Hovedfokus for utdanningen er praktiske leksjoner fra onsdag til torsdag. Teori begrenses til det som er nødvendig for å forstå hensikten med den praktiske utdanningen. Under utdanningen skal ansatte følge opp eget personell. Kvalitet og repetisjoner prioriteres foran tempo. Sikkerhet prioriteres fremfor progresjon.\n\n3.1.3 Sluttilstand\n\nØvingsmål:\n\nAlt deltakende personell har fått repetisjon i bekledning, egenomsorg og bruk av personlig vinterutrustning.\n\nAnsatte har ledet utdanning og fulgt opp eget personell.\n\nPersonlig vinterutrustning er kontrollert, og mangler er utbedret eller meldt Adm.bef.\n\nPersonell og materiell er ivaretatt etter endt utdanning. Erfaringer er samlet inn og fremsendt Utd.bef.\n\n3.2 Plan\n\nVinterutdanningen gjennomføres i tre faser.\n\nFase 1 – Forberedelser\n\nFase 2 – Gjennomføring\n\nFase 3 – Re-KTS og evaluering\n\nFase 1 – Forberedelser (frem til 06.12.2027). I denne fasen skal kompaniet gjøres klar til vinterutdanning. Utd.bef støtter troppene i planleggingen, og instruktørene forbereder leksjoner. Troppene kontrollerer personlig utrustning og gjør seg KTS. Fasen avsluttes med instruktør- og koordineringsmøte mandag 06.12.2027 i Nordgløtt undervisningsbygg, der ØL gjennomgår dagsprogram og status på forberedelsene.\n\nFase 2 – Gjennomføring (07.–09.12.2027). Fase 2 starter tirsdag inne i garnison med fellesleksjoner om ledelse, bekledning og egenomsorg. Deretter gjennomføres kontroll av personlig utrustning. Onsdag formiddag benyttes til å utbedre mangler og til fellesleksjoner om kaldvær, ernæring og væskeinntak. På ettermiddagen gjennomføres praktiske leksjoner utendørs. Torsdag gjennomføres repetisjon og praktiske oppgaver i lagsrammen. Fasen avsluttes med at troppene gjør seg klar til Re-KTS og tørker personlig utrustning og vått materiell.\n\nFase 3 – Re-KTS og evaluering. Fase 3 starter fredag morgen med Re-KTS av lagsmateriell og personlig utrustning, før det gjennomføres erfaringsgjennomgang i lagene. Fasen avsluttes med evaluering av utdanningen.\n\nBeslutningspunkt. Onsdag 08.12.2027 beslutter ØL om utendørsdelen gjennomføres som planlagt, på grunnlag av værprognose og status i lagene. Alternativt gjennomføres praktiske leksjoner i undervisningsbygget.\n\n3.3 Oppdrag til underenheter\n\n3.3.1 Øvingsleder\n\nLed gjennomføringen på vegne av Sjef ØVKP.\n\nAvklar undervisningsområde sammen med hovedinstruktørene innen 03.12.2027.\n\nUtarbeid risikovurdering og fremlegg den for godkjenning innen 03.12.2027.\n\nGjennomfør instruktør- og koordineringsmøte mandag 06.12.2027.\n\nBeslutt gjennomføring av utendørsdelen iht. pkt. 3.2.\n\n3.3.2 Utd.bef\n\nKartlegg kompaniets vinterinstruktører innen 12.11.2027, og fordel dem som hovedinstruktører og lagsveiledere.\n\nUtarbeid detaljert dagsprogram, leksjonsplan og felles pakkplan innen 19.11.2027. Leksjonsplanen skal angi hvilke leksjoner i SO 27004 som gjennomføres, og med hvilket timetall.\n\nUtarbeid registreringsliste for gjennomførte leksjoner per person.\n\nSammenstill troppenes rapporter og legg frem samlet status, gjenstående MÅ-utdanning per tropp og erfaringer for Sjef ØVKP innen 22.12.2027.\n\n3.3.3 NK KP\n\nKoordiner vinterutdanningen mot kompaniets øvrige utdanningsaktiviteter.\n\nAvklar innen 10.11.2027 hvilke funksjoner som må ivaretas under gjennomføringen, og meld dette til troppene og Utd.bef.\n\n3.3.4 Adm.bef\n\nStøtt troppene med supplering av personlig vinterutrustning og undervisningsmateriell.\n\nPlanlegg forpleining, herunder matpakker for utendørsutdanningen fra onsdag 08.12 til torsdag 09.12.\n\nKoordiner transportbehov med troppene.\n\nStøtt med vedlikehold og Re-KTS av materiell etter endt utdanning.\n\n3.3.5 Troppene (TR1, TR2 og TR3)\n\nGjennomfør vinterutdanning iht. pkt. 3.2. Meld deltakere til Utd.bef innen 12.11.2027 med kategori (ansatt/soldat) og kjent vinterkompetansenivå. Personell som ikke deltar meldes med årsak.\n\nGjennomfør KTS av personlig vinterutrustning innen 03.12.2027. Mangler utbedres, og der utbedring ikke er mulig meldes det til Adm.bef.\n\nStill vinterinstruktører til disposisjon iht. Utd.befs fordeling.\n\nRegistrer gjennomførte leksjoner per person og rapporter innen 17.12.2027 til Utd.bef, jf. SO 27004.\n\nPlanlegg gjenstående MÅ-utdanning iht. SO 27004, slik at den er gjennomført før neste vinterkurs.\n\nMeld soldatene ut av ordinær lunsjservering fra onsdag 08.12 til torsdag 09.12.\n\n3.3.6 Hovedinstruktører og lagsveiledere\n\nHovedinstruktørene forbereder og gjennomfører fellesleksjoner og demonstrasjoner.\n\nLagsveilederne leder lagets utdanning, fører registreringslisten og gjennomfører erfaringsgjennomgang i laget.\n\n3.4 Fellesbestemmelser\n\nSikkerhet. Aktiviteten gjennomføres iht. SO 27008 og godkjent risikovurdering. Lagsveileder følger opp personellet og melder avvik til ØL.\n\nUtdanning. Deltakerne skal selv utføre oppgavene. Instruktørene demonstrerer, korrigerer og gjentar, men tar som utgangspunkt ikke over. Leksjonsplan og pakkplan fastsatt av Utd.bef benyttes likt i alle lag.\n\nHendelser. Uønskede hendelser og skader meldes til ØL og rapporteres iht. gjeldende rutiner.\n\nTransport. Transportbehov utover det troppene klarer å dekke selv meldes Adm.bef.\n\n4 Administrasjon og forsyningstjeneste\n\n4.1 Generelt\n\nPersonell. Alle ansatte og soldater deltar, med unntak av personell med godkjent fritak. Personell som ikke deltar, skal gjennomføre tilsvarende utdanning i troppens regi.\n\nMateriell. Personlig vinterutrustning iht. pakkplan fastsatt av Utd.bef.\n\nForpleining. Ordinær forpleining tirsdag. Matpakker onsdag og torsdag.\n\nTransport. Troppene koordinerer transport av eget personell. Støttebehov meldes Adm.bef.\n\nSanitet. ØL orienterer instruktørene om sikkerhetsbestemmelser før oppstart.\n\nUndervisningsområde. TBD. Fordeling mellom troppene avklares på koordineringsmøtet.\n\nØkonomi. Iht. godkjent utdanningsbudsjett.",
+    "kildeutdrag": [
+      "Planlegg gjenstående MÅ-utdanning iht. SO 27004, slik at den er gjennomført før neste vinterkurs."
+    ]
+  },
+  {
+    "tittel": {
+      "verdi": "Personlig klargjøring",
+      "status": "ok"
+    },
+    "ansvarsomrade": {
+      "verdi": "",
+      "status": "manglende"
+    },
+    "startdato": {
+      "verdi": "2027-12-07",
+      "status": "ok"
+    },
+    "sluttdato": {
+      "verdi": "2027-12-07",
+      "status": "ok"
+    },
+    "kategori": {
+      "verdi": "A",
+      "status": "usikker"
+    },
+    "kildeutdrag": []
+  }
+]

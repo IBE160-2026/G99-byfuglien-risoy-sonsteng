@@ -20,6 +20,15 @@
   font: var(--font-section-title);
 }
 
+/* Demo mode badge (DESIGN.md › demo-modus-merke): text with a 2 px dashed frame, no colour meaning. */
+.demo-merke {
+  border: 2px dashed var(--color-line-strong);
+  background: var(--color-background);
+  color: var(--color-text);
+  font: var(--font-label);
+  padding: var(--space-1) var(--space-2);
+}
+
 /* The vertical padding is part of the wheel's size rule (arshjul/Arshjul.tsx),
    as is the height of the top bar above. */
 .app-main {

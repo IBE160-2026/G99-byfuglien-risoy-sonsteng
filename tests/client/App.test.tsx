@@ -14,7 +14,11 @@ const fetchMock = vi.fn<typeof fetch>();
 beforeEach(() => {
   fetchMock.mockReset();
   fetchMock.mockImplementation(() => Promise.resolve(planSvar([])));
-  vi.stubGlobal('fetch', fetchMock);
+  // GET /api/status (demo badge, AD-10) never answers here and is kept out of
+  // fetchMock, so the tests count only the plan requests (AD-18: no network).
+  vi.stubGlobal('fetch', (input: RequestInfo | URL, init?: RequestInit) =>
+    input === '/api/status' ? new Promise<Response>(() => {}) : fetchMock(input, init),
+  );
 });
 
 afterEach(() => {
