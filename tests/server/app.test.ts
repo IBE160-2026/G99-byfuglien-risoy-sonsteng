@@ -43,6 +43,7 @@ describe('app with the built client', () => {
     ])('rejects %s with 403', async (_name, makeHost) => {
       const res = await rawRequest(port, { path: '/api/status', host: makeHost(port) });
       expect(res.status).toBe(403);
+      expect(FeilSvar.parse(JSON.parse(res.body)).code).toBe('VALIDATION_FAILED');
       expect(res.body).not.toContain('demoMode');
     });
 

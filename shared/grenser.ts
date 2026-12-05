@@ -14,3 +14,8 @@ export const MAX_NOTE_CHARS = 5_000;
  * 30 s. For a write call an expired deadline is never a confirmed failure.
  */
 export const KLIENT_FRIST_MS = 30_000;
+/** Maximum size of an uploaded document: 10 MiB. Only larger files are rejected (FILE_TOO_LARGE). */
+export const MAX_FILE_BYTES = 10 * 1024 * 1024;
+
+/** Maximum length of the cleaned document text, in code points counted with tellTegn() (TEXT_TOO_LONG). */
+export const MAX_TEXT_CHARS = 100_000;

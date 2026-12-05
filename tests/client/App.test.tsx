@@ -14,7 +14,11 @@ const fetchMock = vi.fn<typeof fetch>();
 beforeEach(() => {
   fetchMock.mockReset();
   fetchMock.mockImplementation(() => Promise.resolve(planSvar([])));
-  vi.stubGlobal('fetch', fetchMock);
+  // GET /api/status (demo badge, AD-10) never answers here and is kept out of
+  // fetchMock, so the tests count only the plan requests (AD-18: no network).
+  vi.stubGlobal('fetch', (input: RequestInfo | URL, init?: RequestInit) =>
+    input === '/api/status' ? new Promise<Response>(() => {}) : fetchMock(input, init),
+  );
 });
 
 afterEach(() => {
@@ -410,11 +414,12 @@ function fyllOgLagre({ tittel = 'Skyteøvelse', startdato = '24.03.2026', sluttd
   fireEvent.click(knapp('Lagre'));
 }
 
-/** Opens the form and saves; ready when the modal is closed. */
+/** Opens the form and saves; ready when the modal is closed and the message is shown (D2: frames later). */
 async function lagreNy(utfylling?: Utfylling): Promise<void> {
   fireEvent.click(nyKnapp());
   fyllOgLagre(utfylling);
   await waitFor(() => expect(skjemaet()).toBeNull());
+  await waitFor(() => expect(stripe()).toContain(`«${utfylling?.tittel ?? 'Skyteøvelse'}» er lagret`));
 }
 
 let lagretNummer = 0;
@@ -991,6 +996,47 @@ describe('F1: «Ny aktivitet»', () => {
 });
 
 describe('F1: etter lagring', () => {
+  // D2 (manual check 2026-12-05): Narrator did not read the strip. A live region
+  // that leaves an inert subtree and gets its text in the same frame is new to
+  // the accessibility tree, so its text counts as initial content, not a change.
+  it('setter meldingen inn i en senere ramme enn den bakgrunnen blir aktiv igjen i (D2)', async () => {
+    await startMedLagring();
+    const levende = document.querySelector('[aria-live="polite"]')!;
+    let ramme = 0;
+    let teller = true;
+    const tell = () => {
+      ramme += 1;
+      if (teller) requestAnimationFrame(tell);
+    };
+    requestAnimationFrame(tell);
+    let aktivIgjen: number | null = null;
+    let innsatt: number | null = null;
+    let inertVedInnsetting: boolean | null = null;
+    const observator = new MutationObserver((poster) => {
+      for (const post of poster) {
+        if (post.type === 'attributes' && !(post.target as Element).hasAttribute('inert')) aktivIgjen ??= ramme;
+        if (post.type === 'childList' && levende.contains(post.target) && levende.textContent !== '') {
+          innsatt ??= ramme;
+          inertVedInnsetting ??= levende.closest('[inert]') !== null;
+        }
+      }
+    });
+    observator.observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['inert'] });
+    try {
+      await lagreNy();
+      await waitFor(() => expect(stripe()).toContain('er lagret'));
+    } finally {
+      observator.disconnect();
+      teller = false;
+    }
+    expect(aktivIgjen).not.toBeNull();
+    expect(inertVedInnsetting).toBe(false);
+    expect(innsatt!).toBeGreaterThan(aktivIgjen!);
+    // Focus return and wording are unchanged.
+    expect(document.activeElement).toBe(nyKnapp());
+    expect(stripe()).toBe('Aktiviteten «Skyteøvelse» er lagret (24.03.2026–25.03.2026).');
+  });
+
   it('blir i samme år med melding under toppfeltet, fokus på «Ny aktivitet» og mars +1 uten ny henting', async () => {
     await startMedLagring();
     const levende = document.querySelector('[aria-live="polite"]')!;
@@ -1129,6 +1175,8 @@ describe('F1: «Ny aktivitet» uten hentet plan', () => {
     fyllOgLagre();
     await vent();
     expect(skjemaet()).toBeNull();
+    // The message comes two animation frames after the form has closed (D2).
+    await vent(50);
     expect(stripe()).toContain('er lagret');
     expect(screen.getByRole('alert').textContent).toBe(KUNNE_IKKE_HENTES);
     ingenHjul();
