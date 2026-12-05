@@ -6,6 +6,7 @@
 import { useId, type Ref } from 'react';
 import type { Aktivitet } from '../../../shared/api';
 import type { ApneAktivitet } from '../aktivitet/apneAktivitet';
+import { stoppHoldtEnter } from '../felles/stoppHoldtEnter';
 import { dagsoversiktOverskrift, radDetaljer, radNavn } from './dagsoversiktTekst';
 import './Dagsoversikt.css';
 
@@ -40,6 +41,7 @@ export function Dagsoversikt({ dato, aktiviteter, overskriftRef, onApneAktivitet
               type="button"
               className="dagsoversikt__rad"
               aria-label={radNavn(aktivitet)}
+              onKeyDown={stoppHoldtEnter}
               onClick={(e) => onApneAktivitet(aktivitet.id, e.currentTarget)}
             >
               <span className="dagsoversikt__radtittel">{aktivitet.tittel}</span>
