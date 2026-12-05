@@ -101,6 +101,7 @@ context:
   - **Tekstuttrekk:** `mammoth.extractRawText` droppet manuelle linjeskift. Adapteren går nå gjennom dokumenttreet med samme regler pluss linjeskift for brudd (besluttet av Lars: rettes i uttrekket, ikke i dokumentene). TEST-01 og TEST-03 har ny teksthash.
   - **Demo-svar:** 48 forslag i fire dokumenter og ett tomt svar, skrevet av KI-agenten fra dokumentteksten. De er ikke eval-fasit og er ikke kontrollert av et menneske ennå.
   - **Test først:** linjeskifttestene og dekningstesten i manifestet var røde før endringen. Merkekontrollen, de nye negative testene og kanttilfelletestene ble skrevet i samme steg som koden og svarene.
+- **2026-12-05, CHECKPOINT 1, gitt etter implementeringen:** Elias Wahlquist Sønsteng godkjente specen slik den står 2026-12-05 («Godkjenn begge og push»). Den ble lagt fram i økten som et kort sammendrag med lenke til filen, med disse forbeholdene: godkjenningen gjør ikke implementeringen 1.12 forhåndsgodkjent; årsskiftet avviker fra akseptansekriteriet; den låste delen beskriver fortsatt tomt manifest (utgangspunktet 1.12) og er ikke endret; test først er ikke vist for merkekontrollen, de nye negative testene og kanttilfelletestene; demo-svarene er ikke kontrollert mot dokumentene av et menneske; nettleserkontrollen av demo-merket er fra 1.12.
 
 ## Review Triage Log
 
