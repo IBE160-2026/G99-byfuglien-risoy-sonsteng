@@ -53,3 +53,5 @@
 - [ ] 2026-12-05 [ferdigstilling-pr8-10](989-2026-12-05-10-35-00-ferdigstilling-pr8-10.md) — PR #16: datert tillegg om at Lars' godkjenning er registrert 4.12
 - [ ] 2026-12-05 [ferdigstilling-pr8-10](989-2026-12-05-10-35-00-ferdigstilling-pr8-10.md) — PR #12: ny review (M1 og A1 rettet)
 - [ ] 2026-12-05 [ferdigstilling-pr8-10](989-2026-12-05-10-35-00-ferdigstilling-pr8-10.md) — arkitekturspinen: merk `date-fns` som ubrukt til ISO-uker
+- [ ] 2026-12-05 [ferdigstilling-pr8-10](989-2026-12-05-10-35-00-ferdigstilling-pr8-10.md) — bekreft AD-11-presiseringen om `forventet-feltstatus.json`
+- [ ] 2026-12-05 [ferdigstilling-pr8-10](989-2026-12-05-10-35-00-ferdigstilling-pr8-10.md) — send statusmelding til Lars og varsle Sebastian om re-review av #8–#10
