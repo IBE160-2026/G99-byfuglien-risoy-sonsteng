@@ -33,6 +33,7 @@ Alle dokumenter er fiktive og merket `FIKTIV` i filnavn og tekst (C-1).
 
 - **Dekningsmatrise:** `testdata/README.md` viser hvilket av de 15 demo-kanttilfellene i Story 3.1 som ligger i hvilket dokument. Leveres sammen med minimumet tir 1.12.
 - **Demo-svar og eval-fasit er adskilt** (AD-11): demo-svarene (`testdata/demo/`) skrives av Elias i Story 3.1 og kan ha bevisste *ugyldig*-kanttilfeller. Eval-fasiten (`testdata/eval/`) er det dokumentet faktisk sier, med frister og ufullstendige datoer markert.
+- **Feil i kildedokumentene** (presisert 2026-12-05): feil som faktisk står i et testdokument, som den ugyldige datoperioden i TEST-04, inngår i eval-fasiten der de er relevante for evalueringen. Kanttilfeller som bare er introdusert i demo-svarene, gjør ikke det. Fasiten skrives fra dokumentene alene; demo-svarene brukes aldri som fasit.
 - **Eval-fasit:** lages av Lars innen 6.12 i formatet Story 4.4 definerer. JSON-forslaget i beslutningsgrunnlaget avsnitt 4 er godkjent som utgangspunkt (7.1).
 
 ## 3. Parametere (OQ-10)
