@@ -375,6 +375,25 @@ describe('DELETE /api/activities/:id (FR-5)', () => {
     expect(await hent()).toEqual(lagrede.slice(6));
   });
 
-  // The app has no Origin check yet (PR #10 is not in this branch). Verify before Story 2.6 is set to done.
-  it.todo('DELETE fra en fremmed Origin avvises uten å endre planen');
+  // AD-1, presisering 2026-12-02: originCheck on the api router covers DELETE too (PR #10 is in main).
+  describe('Origin (AD-1)', () => {
+    it.each([
+      ['fremmed Origin', 'https://evil.example'],
+      ['Origin: null (sandkasse eller file://)', 'null'],
+    ])('DELETE fra %s avvises uten å endre planen', async (_navn, origin) => {
+      const { id } = await opprett('Alfa');
+      const planfilFor = readFileSync(fil, 'utf8');
+      const res = await rawRequest(port, { method: 'DELETE', path: `/api/activities/${id}`, origin });
+      expect(res.status, res.body).toBe(403);
+      expect(FeilSvar.parse(JSON.parse(res.body)).code).toBe('VALIDATION_FAILED');
+      expect(readFileSync(fil, 'utf8')).toBe(planfilFor);
+    });
+
+    it('DELETE fra appens egen Origin sletter', async () => {
+      const { id } = await opprett('Alfa');
+      const res = await rawRequest(port, { method: 'DELETE', path: `/api/activities/${id}`, origin: `http://127.0.0.1:${port}` });
+      expect(res.status, res.body).toBe(204);
+      expect(await hent()).toEqual([]);
+    });
+  });
 });

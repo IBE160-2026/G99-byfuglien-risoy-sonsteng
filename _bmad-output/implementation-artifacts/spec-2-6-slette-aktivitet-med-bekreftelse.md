@@ -97,6 +97,10 @@ Sammenlignet 2026-12-05 med `integrasjon/natt-2026-12-04` (ebeb9c8, lokal): 1.3�
 
 ## Spec Change Log
 
+**2026-12-06 – Origin-test og D2 for slettemeldingen (nattøkt under Lars' mandat B9/B15).**
+- Origin: `main` (090fc21, PR #10) er med via stabelen. `it.todo` i `tests/server/activities.test.ts` er erstattet av tre tester i «Origin (AD-1)»: 403 `VALIDATION_FAILED` og uendret planfil for fremmed `Origin` og `Origin: null`; 204 for appens eget `Origin`. Mutasjonsprøve: uten `originCheck` feiler de to avvisningstestene.
+- D2: samme mekanisme som avviket i Story 1.5 (manuell kontroll 2026-12-05) gjelder slettemeldingen når F5 lukkes. `App` holder nå hele stripemeldingen (`Stripemelding`) som ventende til to animasjonsrammer etter at bakgrunnen er aktiv igjen. `onSlettetEtterLukking` (modalen er alt lukket) er uendret. Test først: «setter slettemeldingen inn i en senere ramme …» feilet før rettelsen. Fokusretur og ordlyd er uendret. Opplesing må fortsatt kontrolleres med Narrator.
+
 **2026-12-05 – godkjent ved CHECKPOINT 1 av Lars Tellef Risøy**, inkludert B1–B7, med presiseringene: «Utnytt godkjent stabling og faktiske avhengigheter. Ikke vent på merge av urelaterte stories.» «Avklar merge- og ferdigstillingsrekkefølgen for 2.2–2.4 slik at vi ikke bryter sprintplanens regel om uferdige delleveranser. Dette skal ikke blokkere implementering på stablede brancher.» «Gjenbruk nødvendig felleskode fra 3.7a i 2.5 uten konkurrerende implementeringer.» «Behold korrekt håndtering av tidligere ukjent lagrings- og sletteutfall.» «Origin-testene skal være verifisert før de berørte storyene ferdigstilles.»
 
 **2026-12-05 (dag) – avhengigheter kontrollert mot branchene (KI-agent, etter Lars' instruks om ikke å kreve merge av urelaterte stories).** Bare ikke-frosne deler er endret. CHECKPOINT 1 gjenstår; status er `draft`.

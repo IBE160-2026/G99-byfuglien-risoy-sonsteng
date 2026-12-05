@@ -181,6 +181,8 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-2-6-slette-aktivitet-med-bekreftelse.md`
   summary: Origin-test for `DELETE /api/activities/:id` er `it.todo`.
   evidence: Må verifiseres før 2.6 settes til `done`; krever PR #10 i `main`. Eier: Lars.
+  status: Lukket 2026-12-06: testen skrevet etter at `main` med PR #10 kom inn (se specen).
+
 - source_spec: `_bmad-output/implementation-artifacts/spec-2-6-slette-aktivitet-med-bekreftelse.md`
   summary: `epics.md` nevner en egen visning «slettefeil», og F5-wireframen har anførselstegn i slettemeldingen; koden følger matrisen og `epics.md`-ordlyden.
   evidence: Føres ved `bmad-correct-course`.

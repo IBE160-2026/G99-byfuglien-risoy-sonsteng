@@ -110,7 +110,7 @@ export function App({ klokke }: AppEgenskaper) {
     if (!harHjul) fokuserNyAktivitet();
   }
 
-  // D2: the form closes and the background stops being inert in one commit. Text
+  // D2: a modal closes and the background stops being inert in one commit. Text
   // put into the live region in that same frame meets a region that is new to the
   // accessibility tree, and Narrator did not read it. The message therefore comes
   // two animation frames later, when the region is back in the tree.
@@ -237,7 +237,8 @@ export function App({ klokke }: AppEgenskaper) {
           onVisning={aktivitetsmodal.byttVisning}
           onLukk={aktivitetsmodal.lukk}
           onSlettet={(slettet) => {
-            setStripe({ slettet });
+            // The modal closes in this commit; the message comes when the background is active (D2).
+            setVentendeStripe({ slettet });
             aktivitetsmodal.lukkEtterSletting();
           }}
           // An open modal for the deleted activity closes by itself (useApenAktivitet.ts).

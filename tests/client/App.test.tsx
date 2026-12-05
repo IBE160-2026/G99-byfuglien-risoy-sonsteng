@@ -1439,10 +1439,57 @@ describe('F5: sletting fra visningene (Story 2.6)', () => {
 
   /** «Slett» and the confirmation, for the activity that is open. */
   async function slettDenApne() {
+    const tidligere = stripe();
     fireEvent.click(knapp('Slett'));
     fireEvent.click(knapp('Slett aktiviteten'));
     await waitFor(() => expect(modalen()).toBeNull());
+    // The message comes two animation frames after the modal has closed (D2).
+    await waitFor(() => {
+      expect(stripe()).not.toBe(tidligere);
+      expect(stripe() ?? '').toMatch(/er slettet\.$|finnes ikke lenger/);
+    });
   }
+
+  // D2 also holds for the deletion message: F5 closes and the background stops
+  // being inert in the same commit as the message would otherwise be put in.
+  it('setter slettemeldingen inn i en senere ramme enn den bakgrunnen blir aktiv igjen i (D2)', async () => {
+    const [mote, annen] = dag('Koordineringsmøte', 'Våpenkontroll') as [Aktivitet, Aktivitet];
+    await startMedSletting([mote, annen]);
+    const levende = document.querySelector('[aria-live="polite"]')!;
+    fireEvent.click(maned(3));
+    fireEvent.click(blokk('Koordineringsmøte')!);
+    let ramme = 0;
+    let teller = true;
+    const tell = () => {
+      ramme += 1;
+      if (teller) requestAnimationFrame(tell);
+    };
+    requestAnimationFrame(tell);
+    let aktivIgjen: number | null = null;
+    let innsatt: number | null = null;
+    let inertVedInnsetting: boolean | null = null;
+    const observator = new MutationObserver((poster) => {
+      for (const post of poster) {
+        if (post.type === 'attributes' && !(post.target as Element).hasAttribute('inert')) aktivIgjen ??= ramme;
+        if (post.type === 'childList' && levende.contains(post.target) && levende.textContent !== '') {
+          innsatt ??= ramme;
+          inertVedInnsetting ??= levende.closest('[inert]') !== null;
+        }
+      }
+    });
+    observator.observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['inert'] });
+    try {
+      await slettDenApne();
+      await waitFor(() => expect(stripe()).toBe('Koordineringsmøte er slettet.'));
+    } finally {
+      observator.disconnect();
+      teller = false;
+    }
+    expect(aktivIgjen).not.toBeNull();
+    expect(inertVedInnsetting).toBe(false);
+    expect(innsatt!).toBeGreaterThan(aktivIgjen!);
+    expect(document.activeElement).toBe(sidetittel());
+  });
 
   it('fra rutenettet: samme måned uten aktiviteten, meldingen i stripen og fokus på månedsoverskriften', async () => {
     const [mote, annen] = dag('Koordineringsmøte', 'Våpenkontroll') as [Aktivitet, Aktivitet];
