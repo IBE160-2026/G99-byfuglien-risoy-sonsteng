@@ -11,9 +11,9 @@ Disse to filene brukes i de manuelle kontrollene av Story 1.4. Alle aktivitetene
 | `FIKTIV-20-aktiviteter-sju-kategorier.json` | 20 aktiviteter: U 4, M 4, Ø 3, F 3, P 2, L 2, E 2 | «20», «U 4», «M 4», «+12 øvrige aktiviteter» |
 | `FIKTIV-tresifrede-tall.json` | 325 aktiviteter: U 120, M 105, Ø 100 | «325», «U 120», «M 105», «+100 øvrige aktiviteter» |
 
-## Testmengde for NFR-6 (forslag)
+## Testmengde for NFR-6
 
-`FIKTIV-nfr6-300-aktiviteter.json` er et forslag til testmengden i [testplanen](../testplan.md) avsnitt 3.1, der generator og filplassering ennå ikke er avgjort. Fila gjør ingen ytelsesmåling; målingen (avsnitt 3.2) er ikke utført.
+`FIKTIV-nfr6-300-aktiviteter.json` er testmengden i [testplanen](../testplan.md) avsnitt 3.1. Generator og filplassering er godkjent av Lars Tellef Risøy 2026-12-05. Fila gjør ingen ytelsesmåling; målingen (avsnitt 3.2) er ikke utført.
 
 | Krav i avsnitt 3.1 | I fila |
 | --- | --- |
