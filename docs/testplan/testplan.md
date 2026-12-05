@@ -3,7 +3,7 @@ status: draft
 version: v1.2
 owner: Lars Tellef Risøy
 created: '2026-11-30'
-updated: '2026-12-04'
+updated: '2026-12-05'
 binds: [OQ-9, OQ-10, SM-1, SM-2, SM-3, SM-4, C-5, NFR-6]
 ---
 
@@ -33,7 +33,7 @@ Alle dokumenter er fiktive og merket `FIKTIV` i filnavn og tekst (C-1).
 
 - **Dekningsmatrise:** `testdata/README.md` viser hvilket av de 15 demo-kanttilfellene i Story 3.1 som ligger i hvilket dokument. Leveres sammen med minimumet tir 1.12.
 - **Demo-svar og eval-fasit er adskilt** (AD-11): demo-svarene (`testdata/demo/`) skrives av Elias i Story 3.1 og kan ha bevisste *ugyldig*-kanttilfeller. Eval-fasiten (`testdata/eval/`) er det dokumentet faktisk sier, med frister og ufullstendige datoer markert.
-- **Eval-fasit:** lages av Lars innen 6.12 i formatet Story 4.4 definerer. Formatet avtales med Elias ons 2.12.
+- **Eval-fasit:** lages av Lars innen 6.12 i formatet Story 4.4 definerer. JSON-forslaget i beslutningsgrunnlaget avsnitt 4 er godkjent som utgangspunkt (7.1).
 
 ## 3. Parametere (OQ-10)
 
@@ -58,7 +58,7 @@ Besluttet av Lars Tellef Risøy (eier av testplanen) 2026-12-02.
 - Flerdagsaktiviteter over månedsskifte og over årsskiftet 2026/2027.
 - Alle ni kategoriene, og noen merknader nær 5 000 tegn.
 
-Dataene er syntetiske og fiktive (C-1). Målingen gjøres mot en *kopi* av testplanfilen, angitt med `DATA_FILE`, så originalen ikke endres. I PowerShell: `npm run build`, deretter `$env:DATA_FILE='<sti til kopien>'; npm start`. Hvem som lager testdataene (generator og filplassering), er ikke avgjort.
+Dataene er syntetiske og fiktive (C-1). Målingen gjøres mot en *kopi* av testplanfilen, angitt med `DATA_FILE`, så originalen ikke endres. I PowerShell: `npm run build`, deretter `$env:DATA_FILE='<sti til kopien>'; npm start`. Testdataene lages av generatoren `docs/testplan/planfiler/generate-nfr6-plan.ts` og ligger i `docs/testplan/planfiler/FIKTIV-nfr6-300-aktiviteter.json` (godkjent av Lars 2026-12-05; filene kommer med PR #23).
 
 ### 3.2 Måling av NFR-6
 
@@ -109,7 +109,7 @@ Besluttet av Lars Tellef Risøy 2026-12-02.
 
 - **Oppgave:** samme planleggingsoppgave (et SM-3-dokument) føres inn i en plan i Excel og i appen. Tid fra start til ferdig plan og antall feil mot fasit registreres for hver metode.
 - **Materiell:** oppgavetekst, Excel-mal og fasit lages av Lars 7.–12.12.
-- **Læringseffekt:** **[FORSLAG]** rekkefølgen varieres mellom deltakere (Excel først / appen først); med én deltaker brukes to likeverdige dokumenter, og rekkefølgen føres som begrensning.
+- **Læringseffekt** (besluttet av Lars 2026-12-05): rekkefølgen varieres mellom deltakere (Excel først / appen først). Ved én deltaker brukes mest mulig likeverdige dokumenter, og de metodiske begrensningene dokumenteres.
 - **Hypotese (ikke terskel):** vi forventer at oppgaven tar kortere tid i appen enn i Excel, uten flere feil mot fasit. Er det motsatt, rapporteres og analyseres det (counter-metric Riktighet).
 - **Tidspunkt:** 14.12.
 
@@ -122,7 +122,7 @@ Besluttet av Lars Tellef Risøy 2026-12-02.
 
 ### 7.1 Metode
 
-Besluttet av Lars Tellef Risøy (eier av testplanen) 2026-12-04, med ChatGPT som beslutningsstøtte. Lars eier faglig fasit; Elias eier evalueringsverktøyet og kan gjøre nødvendige tekniske tilpasninger. Forslaget til JSON-format i [beslutningsgrunnlag-2026-12-02.md](beslutningsgrunnlag-2026-12-02.md) avsnitt 4 er godkjent som utgangspunkt.
+Besluttet av Lars Tellef Risøy (eier av testplanen) 2026-12-04, med ChatGPT som beslutningsstøtte; testplanmetodikken godkjent 2026-12-05. Lars eier faglig fasit; Elias eier evalueringsverktøyet og kan gjøre nødvendige tekniske tilpasninger. Forslaget til JSON-format i [beslutningsgrunnlag-2026-12-02.md](beslutningsgrunnlag-2026-12-02.md) avsnitt 4 er godkjent som utgangspunkt.
 
 **Sammenlignbarhet**
 
