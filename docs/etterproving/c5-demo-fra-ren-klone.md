@@ -1,0 +1,121 @@
+# C-5: demo-flyten fra ren klone
+
+Kan en person utenfor gruppen, på en maskin uten gruppens nøkler, få appen i gang ved bare å følge [README](../../README.md) og gjennomføre kjerneflyten i demo-modus? Kravet står i Story 3.9 (`_bmad-output/planning-artifacts/epics.md`) og [testplanen §4](../testplan/testplan.md).
+
+**Status C-5: ikke gjennomført.** Kjerneflyten finnes ikke på versjonen forkontrollen under er kjørt på. Ekstern test er planlagt 12.–13.12, når Story 3.7b er merget.
+
+## Regler for føringen
+
+- C-5 føres først når en person utenfor gruppen har gjennomført den.
+- Gruppens egen prøve føres i [Intern prøve](#intern-prøve-ikke-c-5) og er ikke C-5.
+- C-5 dokumenteres adskilt fra en eventuell SM-1-økt med samme person (testplanen §5).
+- Deltakeren oppgis med rolle, ikke med navn.
+- Ingenting føres som bestått uten at det er gjennomført. Et steg som ikke er prøvd, føres som «ikke gjennomført».
+
+## C-5: ekstern gjennomføring
+
+| Felt | Verdi |
+| --- | --- |
+| Dato | |
+| Person (rolle) | |
+| Utenfor gruppen, har ikke utviklet appen (ja/nei) | |
+| Maskin uten gruppens nøkler (ja/nei) | |
+| Brukte bare README (ja/nei; hvis nei, hvilken hjelp) | |
+| Commit | |
+| Node.js-versjon | |
+| Operativsystem | |
+| Nettleser og versjon | |
+| Støttet testdokument som ble brukt | |
+
+| Steg | Bestått / ikke bestått | Merknad |
+| --- | --- | --- |
+| 1. Klone repoet | | |
+| 2. `npm ci` | | |
+| 3. `npm run demo` starter appen i demo-modus | | |
+| 4. Åpne appen i nettleseren | | |
+| 5. Laste opp et støttet testdokument | | |
+| 6. Gå gjennom forslagene | | |
+| 7. Godkjenne minst ett forslag | | |
+| 8. Fullføre gjennomgangen | | |
+| 9. Se aktiviteten i årshjulet | | |
+
+**Samlet resultat:**
+
+### Avvik og rettinger
+
+| Avvik | Steg | Hva som ble rettet (commit/PR) | Kontrollert på nytt (dato, resultat) |
+| --- | --- | --- | --- |
+| | | | |
+
+## Intern prøve (ikke C-5)
+
+Lars kjører ren klone på Windows med Edge etter at 3.7b er merget (testplanen §4). Ikke gjennomført.
+
+| Felt | Verdi |
+| --- | --- |
+| Dato | |
+| Gjennomført av | |
+| Commit | |
+| Node.js-versjon | |
+| Operativsystem | |
+| Nettleser og versjon | |
+| Støttet testdokument som ble brukt | |
+
+| Steg | Bestått / ikke bestått | Merknad |
+| --- | --- | --- |
+| 1. Klone repoet | | |
+| 2. `npm ci` | | |
+| 3. `npm run demo` starter appen i demo-modus | | |
+| 4. Åpne appen i nettleseren | | |
+| 5. Laste opp et støttet testdokument | | |
+| 6. Gå gjennom forslagene | | |
+| 7. Godkjenne minst ett forslag | | |
+| 8. Fullføre gjennomgangen | | |
+| 9. Se aktiviteten i årshjulet | | |
+
+**Samlet resultat:**
+
+**Avvik og rettinger:**
+
+## Teknisk forkontroll 2026-12-05 (KI-agent, verken C-5 eller intern prøve)
+
+Kjørt av Claude Code på utviklerens egen maskin. Ingen nettleser er brukt, og kjerneflyten er ikke prøvd.
+
+Miljø: Windows 11 Pro 10.0.26300, Node.js 24.19.0, npm 11.17.0. Commit `cbae060` (`origin/main`). Node.js 26 er ikke prøvd lokalt; CI-kjøringen for `cbae060` var grønn på Node 24 og 26.
+
+### Ren klone
+
+Klonet fra GitHub til en ny midlertidig mappe, uten `.env` og uten `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL`, `DEMO_MODE`, `PORT` eller `DATA_FILE` i skallet. `git ls-remote` uten innlogging virket (repoet er offentlig). Maskinens npm-hurtiglager var ikke tømt.
+
+| Kontroll | Resultat |
+| --- | --- |
+| `npm ci` | Fullført, 0 sårbarheter meldt; `allow-scripts`-advarsel for `esbuild` |
+| `npm run typecheck` | Grønn |
+| `npm test` | Grønn: 177 tester i 13 filer |
+| `npm run build` | Grønn |
+| `npm run demo`, `GET /api/status` | `{"demoMode":true}` på `http://127.0.0.1:3000` |
+| `GET /` og `GET /api/activities` | Forsiden (HTML) og tom plan |
+| Ny instans mens port 3000 var i bruk | Avsluttet med melding om opptatt port og `PORT` |
+| `PORT=3001` satt fra PowerShell og fra Git Bash | Svarte på port 3001 |
+| `npm run demo` med `.env` som satte `PORT=3999` | Svarte på 3000 (`.env` ikke lest) |
+| `npm start` med samme `.env` / uten `.env` | Svarte på 3999 / 3000, `{"demoMode":false}` |
+| `npm run dev`, `GET /api/status` via port 5173 | `{"demoMode":false}` |
+| Skadet planfil og ukjent `schemaVersion`, `GET /api/activities` | `STORE_CORRUPT` med filsti; skadet fil uendret |
+| Skadet fil gitt nytt navn, uten omstart | Tom plan |
+| `npm --version` i PowerShell med kjøringspolicy `Restricted` | `npm` blokkert, `npm.cmd` virket |
+
+### Hemmeligheter og planfil utenfor Git
+
+Kjørt etter `git fetch --all` i et fullstendig (ikke grunt) arbeidstre, over alle lokale og hentede referanser.
+
+| Kommando | Resultat |
+| --- | --- |
+| `git check-ignore -v .env data/plan.json` | Begge ignorert (`.gitignore`: `.env` og `data/`) |
+| `git ls-files -- .env '.env.*' data/` | Bare `.env.example`, uten verdier |
+| `git log --all --diff-filter=A --name-only -- .env data/` | Ingen treff |
+| `git log --all -G"sk-ant-"` | To treff, ingen nøkler: `744308c` (oppdiktet testverdi i `tests/server/activities.test.ts`) og `f8d6ac4` (selve søkekommandoen i spesifikasjonen for 3.9) |
+| `git log --all -G"sk-ant-[A-Za-z0-9_-]{20,}"` | Ingen treff |
+| `git log --all -p -G"ANTHROPIC_(API_KEY\|MODEL)[ \t]*="`, tillagte linjer med verdi | Ett treff: oppdiktet verdi `sk-test` i en test |
+| `git log --all -G` med mønstre for OpenAI-, GitHub-, AWS- og Google-nøkler og private nøkler | Ingen treff |
+
+**Begrensning:** mønstersøk finner bare kjente nøkkelformer. Det beviser ikke at historikken er fri for alle hemmeligheter. Spesifikasjonen for 3.9 og dette dokumentet inneholder selv søkemønsteret `sk-ant-` og vil gi treff etter commit. Kontrollen gjentas på commiten C-5 gjennomføres på.
