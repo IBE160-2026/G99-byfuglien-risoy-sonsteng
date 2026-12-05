@@ -3,11 +3,14 @@ import path from 'node:path';
 import express from 'express';
 import type { StatusSvar } from '../../shared/api';
 import { MAX_JSON_BYTES } from '../../shared/grenser';
+import { type AnalyseAdaptere, createAnalyse } from '../core/analyse';
 import type { PlanStore } from '../core/plan-store';
 import { createActivitiesRouter } from './activities';
+import { createAnalyzeRouter } from './analyze';
 import { notFound } from './api-error';
 import { errorHandler } from './error-handler';
 import { hostCheck } from './host-check';
+import { originCheck } from './origin-check';
 
 export interface AppOptions {
   demoMode: boolean;
@@ -15,6 +18,12 @@ export interface AppOptions {
   planStore: PlanStore;
   /** Folder with the built client (client/dist). Omitted in tests that only use the API. */
   clientDistDir?: string;
+  /**
+   * Ports for document analysis, wired by server/main.ts (AD-8): the demo
+   * adapter in demo mode, otherwise a provider that gives MODEL_NOT_CONFIGURED
+   * until Epic 4. Without it, POST /api/analyze is not mounted (tests that only use the plan).
+   */
+  analyse?: AnalyseAdaptere;
 }
 
 const CLIENT_NOT_BUILT =
@@ -22,15 +31,19 @@ const CLIENT_NOT_BUILT =
 
 /**
  * Builds the Express app without starting it, so tests can listen on a random port.
- * Order (Consistency Conventions › Statiske filer): Host check → /api/* → static files → SPA fallback.
+ * Order (Consistency Conventions › Statiske filer): Host check → /api/* (Origin check first, AD-1) → static files → SPA fallback.
  */
-export function createApp({ demoMode, planStore, clientDistDir }: AppOptions): express.Express {
+export function createApp({ demoMode, planStore, clientDistDir, analyse }: AppOptions): express.Express {
   const app = express();
   app.disable('x-powered-by');
 
   app.use(hostCheck);
 
   const api = express.Router();
+  // AD-1 (presisering 2026-12-02): before every route, so no foreign page reaches the analysis or the plan.
+  api.use(originCheck);
+  // Before express.json, so an upload is always read as raw bytes whatever its Content-Type.
+  if (analyse !== undefined) api.use('/analyze', createAnalyzeRouter(createAnalyse(analyse), demoMode));
   api.use(express.json({ limit: MAX_JSON_BYTES }));
   api.get('/status', (_req, res) => {
     const svar: StatusSvar = { demoMode };

@@ -14,6 +14,15 @@ export class ApiError extends Error {
   }
 }
 
+/**
+ * 403 for a request from the wrong host or origin (AD-1). It uses the existing
+ * code VALIDATION_FAILED, so the answer follows AD-17 without a new error code:
+ * the request itself is rejected and nothing is changed.
+ */
+export function forbidden(message: string): ApiError {
+  return new ApiError(403, 'VALIDATION_FAILED', message);
+}
+
 export function notFound(message = 'Fant ikke det du ba om. Gå tilbake til årshjulet og prøv igjen.'): ApiError {
   return new ApiError(404, 'NOT_FOUND', message);
 }
