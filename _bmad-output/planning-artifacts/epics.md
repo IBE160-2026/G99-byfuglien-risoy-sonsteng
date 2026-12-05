@@ -121,7 +121,7 @@ Dette dokumentet bryter ned kravene i PRD-en, UX-spesifikasjonen (DESIGN.md + EX
 - AR-11 (AD-9): Bare `server/adapters/anthropic` kaller Anthropic. `maxRetries: 0`; kjernen gjør høyst ett nytt forsøk ved nettverksfeil/429/5xx; ett `AbortSignal` for hele fristen; `MODEL_NOT_CONFIGURED` uten `ANTHROPIC_MODEL`; instruksjoner som system-del, dokumenttekst avgrenset som data.
 - AR-12 (AD-10): Demo-modus via `--demo` eller `DEMO_MODE=true|1`, fast for prosessen, skrevet i terminalen; aldri automatisk; `GET /api/status` og hvert analysesvar har `demoMode`; demo-adapteren returnerer fasit i råskjemaet.
 - AR-13 (AD-11): Testdokumenter gjenkjennes via SHA-256 av `sammenligningsnokkel(tekst)` i `testdata/demo/manifest.json`; ukjent = `DEMO_UNKNOWN_DOCUMENT`; `npm test` sjekker hash og at alle kildeutdrag i demo-svarene verifiseres. Demo-svar (`testdata/demo/`, `RaattForslag`, kan inneholde bevisste kanttilfeller som gir *ugyldig* i F7) og eval-fasit (`testdata/eval/`, ren fasit for SM-3, bare lest av `npm run eval`) er adskilt; dokumentene ligger i `testdata/`.
-- AR-14 (AD-12): Konstanter i `shared/`: analysefrist 120 s (klient venter ≥ 130 s), `MAX_FILE_BYTES` = 10 MiB, `MAX_TEXT_CHARS` = 100 000, `MAX_NOTE_CHARS` = 5 000 (telt med `tellTegn()` etter CRLF→`\n`; HTML `maxlength` brukes ikke), JSON-kropper 1 MB.
+- AR-14 (AD-12): Konstanter i `shared/`: analysefrist 120 s (klient venter ≥ 130 s), `MAX_FILE_BYTES` = 10 MiB, `MAX_TEXT_CHARS` = 100 000, `MAX_NOTE_CHARS` = 5 000 (kodepunkter i `rensTekst()` (NFC + CRLF/CR → `\n`), telt med `tellTegn()`; HTML `maxlength` brukes ikke), JSON-kropper 1 MB.
 - AR-15 (AD-13): Innhold fra dokumenter og modellsvar rendres som tekst i React; ingen `dangerouslySetInnerHTML`.
 - AR-16 (AD-14): `npm test` uten nøkkel og nett; leverandør, frist og `DATA_FILE` injiseres; CI (GitHub Actions) kjører typesjekk, test og build på Node 24 og 26 uten hemmeligheter.
 - AR-17 (AD-15): Tokenene i DESIGN.md defineres én gang som CSS custom properties i én global stilfil; komponenter bruker bare variablene; systemfontstabel; oransje bare til tastaturfokus. CSS-organisering avgjøres i første UI-story.
@@ -1338,7 +1338,7 @@ So that jeg kan se hva som må rettes og hvilke kildeutdrag som faktisk står i 
 
 **Given** en KI-merknad
 **When** forslaget behandles
-**Then** merknaden renses med `rensTekst` (CRLF → `\n`) og forkortes aldri
+**Then** merknaden renses med `rensTekst` (NFC + CRLF/CR → `\n`) og forkortes aldri
 **And** en merknad på nøyaktig 5 000 kodepunkter er *ok*, og en på 5 001 er *ugyldig* med hele teksten bevart
 **And** manglende eller tom merknad er gyldig (tom streng), ikke *manglende*
 
@@ -1592,7 +1592,7 @@ So that bare forslag jeg selv har kontrollert og godkjent kan bli aktiviteter.
 
 **Given** en KI-merknad på 5 001 tegn eller mer
 **When** forslaget vises og redigeres
-**Then** merknaden er *ugyldig*, bevares uforkortet, og telleren viser hvor mange tegn som er over grensen (talt med `tellTegn()` etter CRLF → `\n`)
+**Then** merknaden er *ugyldig*, bevares uforkortet, og telleren viser hvor mange tegn som er over grensen (talt med `tellTegn()` som kodepunkter i `rensTekst()` (NFC + CRLF/CR → `\n`))
 **And** når brukeren korter den ned til 5 000 tegn eller fjerner den helt, er merknaden gyldig
 **And** HTML-attributtet `maxlength` brukes ikke, og innlimt tekst kuttes ikke
 
@@ -2195,7 +2195,7 @@ So that gruppen har et etterprøvbart grunnlag for SM-3 og for å velge modell.
 | 4 | Testplan v1 finnes (`docs/testplan/testplan.md`). Testmengde for NFR-6 og `--runs` står som [FORSLAG] til eieren har fastsatt dem. | 1.3, 2.1, 2.4, 3.10, 4.4 | Lars |
 | 5 | Demo-merket og setningen om demo-modus er godkjent (2026-11-22). Meldinger uten vedtatt tekst er fortsatt [FORELØPIG]: bl.a. `DEMO_UNKNOWN_DOCUMENT`, `ANALYSIS_BUSY`, `ANALYSIS_TIMEOUT`, den samordnede `MODEL_NOT_CONFIGURED`, ukjent lagringsutfall (1.5, 2.5, 2.6, 3.7b) og tom måned. | 1.x–4.2 | Sebastian |
 | 10 | **Avklart 2026-11-30 (godkjent av Lars):** egen melding ved nøkkelfeil implementeres ikke i v1; nøkkelfeil gir `ANALYSIS_FAILED` med den generelle meldingen, som endelig UX tillater. Ingen ny feilkode. | 3.3a, 4.1 | – |
-| 12 | Story 1.2 ble merget (PR #5) før presiseringen av `tellTegn` 2026-11-30, og `tellTegn` i `shared/tekst.ts` teller fortsatt før NFC. Serveren påvirkes ikke (merknader normaliseres med `rensTekst` før validering), men telleren i klienten gjør det. Oppfølging: `tellTegn` tilpasses til å telle kodepunkter i `rensTekst(t)`, med tester, før Story 1.6 ferdigstilles. | 1.2, 1.6 | Elias |
+| 12 | **Løst 2026-12-01 i PR #7:** `tellTegn(t)` teller nå kodepunkter i `rensTekst(t)`, med tester. Opprinnelig punkt: Story 1.2 ble merget (PR #5) før presiseringen av `tellTegn` 2026-11-30, og `tellTegn` i `shared/tekst.ts` teller fortsatt før NFC. Serveren påvirkes ikke (merknader normaliseres med `rensTekst` før validering), men telleren i klienten gjør det. Oppfølging: `tellTegn` tilpasses til å telle kodepunkter i `rensTekst(t)`, med tester, før Story 1.6 ferdigstilles. | 1.2, 1.6 | Elias |
 | 11 | Innleveringsfrist (dato, klokkeslett og innhold, inkludert refleksjonsrapport) og hvert medlems kapasitet er ikke avklart (A1, A2). Sprintplanen er en målplan til dette er avklart. | Alle | Gruppen |
 | 6 | **Avklart 2026-11-28 (gruppevedtak):** AD-18 legger til jsdom 29.1.1, @testing-library/react 16.3.3 og peer @testing-library/dom 10.4.2. Node-kravet er uendret (`^24.0.0 \|\| >=26.0.0`). | 1.1, 1.6, 3.5, 3.7 | – |
 | 7 | **Avklart 2026-11-28 (gruppevedtak):** demo-svar i `testdata/demo/` (kan ha bevisste *ugyldig*-kanttilfeller) og ren SM-3-fasit i `testdata/eval/` er adskilt (AD-11). Demo-flyten viser fortsatt ikke «Ikke verifisert»; den tilstanden dekkes av automatiske tester. | 3.1, 3.2, 4.3, 4.4 | – |

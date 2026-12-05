@@ -63,7 +63,7 @@ context:
 - [x] `tests/server/forslag-kjede.test.ts` -- kjeden med falsk leverandør (samme tekst inn og til verifisering, strukturfeil → `ANALYSIS_FAILED`, leverandørfeil slippes gjennom), og via demo-adapteren med kontrolltekst i midlertidig mappe; for hver oppføring i ekte manifest: alle kildeutdrag *verifisert*, ingen forkastet.
 - [x] `tests/server/forslag.test.ts` (review av PR #9, 2026-12-02) -- KI-*manglende* med ugyldig eller motstridende verdi blankes før `valider()` (`15. mars`, kategori `X`, startdato som ellers ville utløst datoregelen); kontrollert med mutasjon av `kiVerdi()`.
 - [x] `server/core/forslag.ts` -- `lagFelt` tar `kiStatus: KiStatus` (ikke `Feltstatus`), som råskjemaet.
-- [ ] Feltstatus og kildeutdrag for ekte demo-svar -- maskinlesbar fil med forventede resultater i `testdata/demo/` som bare testene leser (format avtales med Lars), og test mot den. En varig `it.todo` holder kravet synlig til da. Venter på testdokumentene.
+- [x] Feltstatus og kildeutdrag for ekte demo-svar -- maskinlesbar fil med forventede resultater i `testdata/demo/` som bare testene leser (format avtales med Lars), og test mot den. Utført 2026-12-05 med `testdata/demo/forventet-feltstatus.json`; formatet er foreslått til Lars og ikke bekreftet ennå.
 
 **Acceptance Criteria:** som i Story 3.2 i `epics.md`. Automatisk: alle. Kriteriet om feltstatus mot dekningsmatrisen for ekte demo-svar venter på Lars' testdokumenter (manifestet er tomt); det låses av en egen test mot en fil med forventede resultater (se åpen oppgave), ikke av manifesttesten.
 
@@ -95,6 +95,8 @@ context:
   - Nye oppgaver for testen av KI-*manglende* og typen `KiStatus` (utført), og ny åpen oppgave for feltstatus mot forventede resultater.
   - Rettet påstanden om at manifesttesten låser feltstatusen; den kontrollerer bare kildeutdrag.
   - Sjekkpunkt: Specen ble skrevet og implementert i samme økt 2026-12-01 uten stopp ved CHECKPOINT 1 i `bmad-build`. Elias godkjente specen, presiseringene og implementasjonen skriftlig kl. 14:55, etter implementeringen. Se KI-loggen `docs/ki-logg/2026-12-01-story-3-2-aktivitetsforslag.md`.
+
+- **2026-12-05, forventet feltstatus:** `testdata/demo/forventet-feltstatus.json` (`formatversjon` 1) har per demo-svar forslagenes titler i rekkefølge og bare feltene som ikke er `ok`. Forventningene er skrevet ut fra hva hvert demo-tilfelle skal vise, ikke generert fra kjernen. Manifestkontrollen ser bort fra filen (N9-1). `it.todo` er byttet ut med en test per dokument. Presisering av AD-11 ført i arkitekturens `.memlog.md`. Formatet venter på Lars' bekreftelse.
 
 ## Review Triage Log
 

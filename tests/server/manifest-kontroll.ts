@@ -11,8 +11,15 @@ import { createTextExtractor } from '../../server/adapters/tekstuttrekk/index';
 import { formatFraInnhold } from '../../server/core/analyse';
 import { RaattSvar } from '../../shared/raaskjema';
 import { rensTekst, sammenligningsnokkel } from '../../shared/tekst';
+import { merkefeil } from './merkekontroll';
 
 const FIKTIVT_DOKUMENT = /_FIKTIV\.(docx|pdf)$/;
+const DOKUMENTFIL = /\.(docx|pdf)$/i;
+
+/** Files the operating system or Word leaves behind: dot files, Thumbs.db and Word's lock files. */
+function erStoyfil(navn: string): boolean {
+  return navn.startsWith('.') || navn.startsWith('~$') || navn.toLowerCase() === 'thumbs.db';
+}
 
 /** True when a path relative to testdata/ starts in eval/, regardless of case (AD-11; macOS and Windows ignore case). */
 export function erEvalSti(sti: string): boolean {
@@ -24,9 +31,18 @@ export { formatFraInnhold };
 
 /** Every `*_FIKTIV.docx|pdf` under `testdataDir`, outside eval/, as sorted paths with forward slashes. */
 export async function finnFiktiveDokumenter(testdataDir: string): Promise<string[]> {
+  return (await finnDokumenter(testdataDir)).filter((sti) => FIKTIVT_DOKUMENT.test(sti));
+}
+
+/** Documents (.docx or PDF) under `testdataDir` whose name does not end in _FIKTIV (C-1). */
+export async function finnFeilnavngitte(testdataDir: string): Promise<string[]> {
+  return (await finnDokumenter(testdataDir)).filter((sti) => !FIKTIVT_DOKUMENT.test(sti));
+}
+
+async function finnDokumenter(testdataDir: string): Promise<string[]> {
   const filer = await readdir(testdataDir, { recursive: true, withFileTypes: true });
   return filer
-    .filter((f) => f.isFile() && FIKTIVT_DOKUMENT.test(f.name))
+    .filter((f) => f.isFile() && DOKUMENTFIL.test(f.name) && !erStoyfil(f.name))
     .map((f) => path.relative(testdataDir, path.join(f.parentPath, f.name)).split(path.sep).join('/'))
     .filter((sti) => !erEvalSti(sti))
     .sort();
@@ -42,21 +58,25 @@ export function dokumenterUtenOppforing(
   return dokumenter.filter((d) => !iManifestet.has(d) && !(d in unntak));
 }
 
-/** Files in `demoDir` (except manifest.json and .gitkeep) that no manifest entry uses as its answer. */
+/** Files in the demo folder that are not demo answers: the manifest and the expected results for the tests. */
+const IKKE_SVAR = new Set(['manifest.json', 'forventet-feltstatus.json']);
+
+/** Files in `demoDir` (except IKKE_SVAR and left-over files) that no manifest entry uses as its answer. */
 export async function svarUtenOppforing(demoDir: string, manifest: DemoManifest): Promise<string[]> {
   const brukt = new Set(manifest.dokumenter.map((d) => path.normalize(d.svar)));
   const filer = await readdir(demoDir, { recursive: true, withFileTypes: true });
   return filer
-    .filter((f) => f.isFile() && f.name !== 'manifest.json' && f.name !== '.gitkeep')
+    .filter((f) => f.isFile() && !erStoyfil(f.name))
     .map((f) => path.relative(demoDir, path.join(f.parentPath, f.name)))
+    .filter((sti) => !IKKE_SVAR.has(sti))
     .filter((sti) => !brukt.has(path.normalize(sti)))
     .map((sti) => sti.split(path.sep).join('/'))
     .sort();
 }
 
 /**
- * Checks one manifest entry: the document is fictional (C-1) in name and text,
- * the hash matches, the answer follows RaattForslag, and every source excerpt
+ * Checks one manifest entry: the document is fictional (C-1) in name and in
+ * every page header or PDF page, the hash matches, the answer follows RaattForslag, and every source excerpt
  * is found in the document text (FR-28). Returns the problems; empty means ok.
  */
 export async function kontrollerOppforing(
@@ -71,7 +91,7 @@ export async function kontrollerOppforing(
   const format = formatFraInnhold(bytes);
   if (format === undefined) return [...feil, `«${dokument}» er verken .docx eller PDF ut fra innholdet`];
   const tekst = rensTekst(await createTextExtractor().trekkUt(bytes, format));
-  if (!/FIKTIV/.test(tekst)) feil.push(`«${dokument}» må være merket som fiktivt i teksten (C-1)`);
+  feil.push(...(await merkefeil(bytes, format, dokument)));
 
   const nyHash = demoHash(tekst);
   if (nyHash !== sha256) {
