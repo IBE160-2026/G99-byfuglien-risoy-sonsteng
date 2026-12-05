@@ -264,3 +264,117 @@ describe('GET og POST /api/activities (FR-1, FR-7)', () => {
     expect(JSON.parse(readFileSync(fil, 'utf8')).aktiviteter).toHaveLength(20);
   });
 });
+
+describe('DELETE /api/activities/:id (FR-5)', () => {
+  const UKJENT_ID = '00000000-0000-4000-8000-000000000999';
+  let mappe: string;
+  let fil: string;
+  let server: Server | undefined;
+  let port: number;
+
+  async function start(fs?: Filsystem): Promise<void> {
+    if (server) await closeServer(server);
+    const planStore = createJsonPlanStore({ filsti: fil, fs, renameVentetiderMs: [1] });
+    ({ server, port } = await startTestServer(createApp({ demoMode: false, planStore })));
+  }
+
+  const hent = async () => AktiviteterSvar.parse(JSON.parse((await rawRequest(port, { path: '/api/activities' })).body)).aktiviteter;
+
+  async function opprett(tittel: string): Promise<Aktivitet> {
+    const res = await rawRequest(port, { method: 'POST', path: '/api/activities', body: JSON.stringify({ ...gyldig, tittel }) });
+    expect(res.status).toBe(201);
+    return Aktivitet.parse(JSON.parse(res.body));
+  }
+
+  const slett = (id: string) => rawRequest(port, { method: 'DELETE', path: `/api/activities/${id}` });
+
+  beforeEach(async () => {
+    mappe = mkdtempSync(path.join(tmpdir(), 'sambandet-api-'));
+    fil = path.join(mappe, 'data', 'plan.json');
+    await start();
+  });
+
+  afterEach(async () => {
+    if (server) await closeServer(server);
+    server = undefined;
+    rmSync(mappe, { recursive: true, force: true });
+    vi.restoreAllMocks();
+  });
+
+  it('svarer 204 uten kropp og fjerner bare den aktiviteten, også etter omstart', async () => {
+    const forst = await opprett('Først');
+    const midt = await opprett('Midt');
+    const sist = await opprett('Sist');
+
+    const res = await slett(midt.id);
+    expect(res.status).toBe(204);
+    expect(res.body).toBe('');
+    expect(JSON.parse(readFileSync(fil, 'utf8'))).toEqual({ schemaVersion: 1, aktiviteter: [forst, sist] });
+
+    await start(); // restart with the same DATA_FILE
+    expect(await hent()).toEqual([forst, sist]);
+  });
+
+  it('ukjent id gir 404 NOT_FOUND, og planfilen er uendret', async () => {
+    const { id } = await opprett('Alfa');
+    await opprett('Bravo');
+    expect((await slett(id)).status).toBe(204);
+    const foer = readFileSync(fil);
+    for (const ukjent of [UKJENT_ID, id]) {
+      const res = await slett(ukjent);
+      expect(res.status).toBe(404);
+      const feil = FeilSvar.parse(JSON.parse(res.body));
+      expect(feil.code).toBe('NOT_FOUND');
+      expect(feil.message).toMatch(/finnes ikke lenger i planen/);
+      // It is not about saving a form, and it makes no claim about earlier calls.
+      expect(feil.message).not.toMatch(/lagring|skjema|ikke slettet/i);
+    }
+    expect(readFileSync(fil)).toEqual(foer);
+  });
+
+  it('ukjent id uten planfil gir 404', async () => {
+    expect((await slett(UKJENT_ID)).status).toBe(404);
+    expect(await hent()).toEqual([]);
+  });
+
+  it.each([
+    ['ikke parsbar', 'ikke json'],
+    ['ukjent schemaVersion', JSON.stringify({ schemaVersion: 99, aktiviteter: [] })],
+  ])('korrupt planfil (%s) gir 500 STORE_CORRUPT, og filen er uendret', async (_navn, innhold) => {
+    mkdirSync(path.dirname(fil), { recursive: true });
+    writeFileSync(fil, innhold);
+    vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    const res = await slett(UKJENT_ID);
+    expect(res.status).toBe(500);
+    expect(FeilSvar.parse(JSON.parse(res.body)).code).toBe('STORE_CORRUPT');
+    expect(readFileSync(fil, 'utf8')).toBe(innhold);
+  });
+
+  it('simulert skrivefeil gir 500 STORE_WRITE_FAILED og uendret fil (NFR-1)', async () => {
+    const { id } = await opprett('Alfa');
+    const foer = readFileSync(fil);
+    await start({
+      readFile: (f, e) => realFs.readFile(f, e),
+      writeFile: (f, d, o) => realFs.writeFile(f, d, o),
+      rename: () => Promise.reject(Object.assign(new Error('EACCES'), { code: 'EACCES' })),
+      mkdir: (m, o) => realFs.mkdir(m, o),
+      rm: (f, o) => realFs.rm(f, o),
+    });
+    vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    const res = await slett(id);
+    expect(res.status).toBe(500);
+    expect(FeilSvar.parse(JSON.parse(res.body)).code).toBe('STORE_WRITE_FAILED');
+    expect(readFileSync(fil)).toEqual(foer);
+  });
+
+  it('samtidige slettinger går gjennom køen: hver fjerner sin, og ingen kommer tilbake', async () => {
+    const lagrede: Aktivitet[] = [];
+    for (let i = 0; i < 8; i++) lagrede.push(await opprett(`Aktivitet ${i}`));
+    const svar = await Promise.all(lagrede.slice(0, 6).map((a) => slett(a.id)));
+    expect(svar.map((r) => r.status)).toEqual(Array(6).fill(204));
+    expect(await hent()).toEqual(lagrede.slice(6));
+  });
+
+  // The app has no Origin check yet (PR #10 is not in this branch). Verify before Story 2.6 is set to done.
+  it.todo('DELETE fra en fremmed Origin avvises uten å endre planen');
+});

@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { avklarOppretting, avklarRedigering, utforSkriving } from '../../client/src/lagring/lagringsutfall';
+import { avklarOppretting, avklarRedigering, avklarSletting, utforSkriving } from '../../client/src/lagring/lagringsutfall';
+import { z } from 'zod';
 import { Aktivitet } from '../../shared/api';
 import { KLIENT_FRIST_MS } from '../../shared/grenser';
 import { aktivitet, innsendt, jsonSvar, stubFetch, tekstSvar, utenSvar, type FetchMock } from './fakeApi';
@@ -226,5 +227,56 @@ describe('avklarRedigering (Story 2.5)', () => {
 
   it('aktiviteten fantes ikke i planen før kallet: uavklart', () => {
     expect(avklar([annen], [annen])).toEqual({ utfall: 'uavklart' });
+  });
+});
+
+describe('sletting (Story 2.6)', () => {
+  const slett = () => utforSkriving({ url: '/api/activities/x', metode: 'DELETE', forventetStatus: 204, svarskjema: z.undefined() });
+
+  it('204 uten kropp er utført, og kallet har verken kropp eller innholdstype', async () => {
+    fetchMock.mockResolvedValueOnce(new Response(null, { status: 204 }));
+    expect(await slett()).toEqual({ utfall: 'lagret', svar: undefined });
+    expect(fetchMock.mock.calls[0]?.[1]).toMatchObject({ method: 'DELETE' });
+    expect(fetchMock.mock.calls[0]?.[1]?.body).toBeUndefined();
+    expect(fetchMock.mock.calls[0]?.[1]?.headers).toBeUndefined();
+  });
+
+  it.each([
+    ['200', () => jsonSvar(200, {})],
+    ['500 INTERNAL_ERROR', () => jsonSvar(500, { code: 'INTERNAL_ERROR', message: 'x' })],
+    ['uleselig feilsvar', () => tekstSvar(500, '<html>')],
+  ])('%s er ukjent utfall', async (_navn, svar) => {
+    fetchMock.mockResolvedValueOnce(svar());
+    expect(await slett()).toEqual({ utfall: 'ukjent' });
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  const alfa = aktivitet(1, { tittel: 'Alfa' });
+  const bravo = aktivitet(2, { tittel: 'Bravo' });
+  const forrige = [alfa, bravo];
+
+  it.each<[string, Aktivitet[] | null, Aktivitet[]]>([
+    ['id-en er borte', forrige, [bravo]],
+    ['id-en er borte og planen ellers endret', forrige, []],
+    ['id-en er borte og planen var ukjent før kallet', null, [bravo]],
+  ])('%s: lagret', (_navn, f, etter) => {
+    expect(avklarSletting(f, etter, alfa.id)).toEqual({ utfall: 'lagret' });
+  });
+
+  it('aktiviteten og resten av planen er uendret: ikke funnet, uavhengig av rekkefølge og linjeskift', () => {
+    expect(avklarSletting(forrige, [bravo, alfa], alfa.id)).toEqual({ utfall: 'ikke-funnet' });
+    const medMerknad = { ...alfa, merknader: 'a\nb' };
+    expect(avklarSletting([{ ...alfa, merknader: 'a\r\nb' }], [medMerknad], alfa.id)).toEqual({ utfall: 'ikke-funnet' });
+  });
+
+  it.each<[string, Aktivitet[] | null, Aktivitet[]]>([
+    ['aktiviteten er endret', forrige, [{ ...alfa, tittel: 'Endret' }, bravo]],
+    ['en annen aktivitet er endret', forrige, [alfa, { ...bravo, tittel: 'Endret' }]],
+    ['en annen aktivitet er borte', forrige, [alfa]],
+    ['en annen aktivitet er ny', forrige, [alfa, bravo, aktivitet(3)]],
+    ['planen før kallet var ukjent', null, forrige],
+    ['aktiviteten fantes ikke i planen før kallet', [bravo], [alfa]],
+  ])('%s: uavklart', (_navn, f, etter) => {
+    expect(avklarSletting(f, etter, alfa.id)).toEqual({ utfall: 'uavklart' });
   });
 });

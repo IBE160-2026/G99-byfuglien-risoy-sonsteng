@@ -1,7 +1,7 @@
 /**
  * The one modal for an open activity, F3–F5 (UX-DR9): the content changes inside
- * the same modal, between the details (F3) and the form for editing (F4). Later
- * stories add their views to `visning`.
+ * the same modal, between the details (F3), the form for editing (F4) and the
+ * confirmation before deletion (F5).
  */
 import { useLayoutEffect, useRef, useState } from 'react';
 import type { Aktivitet } from '../../../shared/api';
@@ -9,26 +9,37 @@ import { Modal } from '../felles/Modal';
 import { useSkjemaramme } from './AktivitetSkjema';
 import { Aktivitetsdetaljer } from './Aktivitetsdetaljer';
 import { RedigerAktivitet, type Redigeringsgrunnlag } from './RedigerAktivitet';
+import { Slettebekreftelse, type Slettegrunnlag, type Slettehandtak } from './Slettebekreftelse';
 import './AktivitetModal.css';
 
 /** What the modal shows. */
-export type Aktivitetsvisning = 'detaljer' | 'rediger';
+export type Aktivitetsvisning = 'detaljer' | 'rediger' | 'slett';
 
 const TITLER: Record<Aktivitetsvisning, string> = {
   detaljer: 'Aktivitetsdetaljer',
   rediger: 'Aktivitetsdetaljer › Rediger', // [FORELØPIG], after the wireframe for F4
+  slett: 'Aktivitetsdetaljer › Slett',
 };
 
 const LAGRET = 'Endringene er lagret.';
 
-export interface AktivitetModalEgenskaper extends Redigeringsgrunnlag {
+export interface AktivitetModalEgenskaper extends Redigeringsgrunnlag, Slettegrunnlag {
   aktivitet: Aktivitet;
   visning: Aktivitetsvisning;
   onVisning: (visning: Aktivitetsvisning) => void;
   onLukk: () => void;
 }
 
-export function AktivitetModal({ aktivitet, visning, onVisning, onLukk, ...grunnlag }: AktivitetModalEgenskaper) {
+export function AktivitetModal({
+  aktivitet,
+  visning,
+  onVisning,
+  onLukk,
+  onSlettet,
+  onSlettetEtterLukking,
+  ukjenteSlettinger,
+  ...grunnlag
+}: AktivitetModalEgenskaper) {
   const ramme = useSkjemaramme();
   /** True after a saved edit, until the activity is edited again. */
   const [lagret, setLagret] = useState(false);
@@ -36,25 +47,36 @@ export function AktivitetModal({ aktivitet, visning, onVisning, onLukk, ...grunn
   const redigerRef = useRef<HTMLButtonElement>(null);
   const forrigeVisning = useRef(visning);
   const redigerer = visning === 'rediger';
+  const sletteRef = useRef<Slettehandtak>(null);
+  const avbrytRef = useRef<HTMLButtonElement>(null);
+  const slettRef = useRef<HTMLButtonElement>(null);
+  /** The DELETE call is under way. */
+  const [sletter, setSletter] = useState(false);
+  const bekrefterSletting = visning === 'slett';
 
   // The modal stays, so focus is moved here when its content changes.
   useLayoutEffect(() => {
-    if (forrigeVisning.current === visning) return;
+    const forrige = forrigeVisning.current;
+    if (forrige === visning) return;
     forrigeVisning.current = visning;
-    (visning === 'rediger' ? tittelRef : redigerRef).current?.focus();
+    if (visning === 'rediger') tittelRef.current?.focus();
+    else if (visning === 'slett') avbrytRef.current?.focus();
+    // Back in F3: to the button that led away from it.
+    else (forrige === 'slett' ? slettRef : redigerRef).current?.focus();
   }, [visning]);
 
   // F3 has nothing to fill in, so focus starts on the dialog itself [FORELØPIG].
   return (
     <Modal
       tittel={redigerer && ramme.bekrefter ? 'Forkaste endringene?' : TITLER[visning]}
-      onLukk={redigerer ? ramme.lukk : onLukk}
-      escSperret={redigerer && ramme.lagrer}
+      // In F5, Esc is «Avbryt».
+      onLukk={redigerer ? ramme.lukk : bekrefterSletting ? () => sletteRef.current?.lukk() : onLukk}
+      escSperret={(redigerer && ramme.lagrer) || (bekrefterSletting && sletter)}
       initialFokus="dialog"
     >
       {/* Outside both views, so the live region exists before the message comes. */}
       <div className="aktivitetsmodal__melding" aria-live="polite">
-        {lagret && !redigerer && <p>{LAGRET}</p>}
+        {lagret && visning === 'detaljer' && <p>{LAGRET}</p>}
       </div>
       {redigerer ? (
         <RedigerAktivitet
@@ -69,6 +91,20 @@ export function AktivitetModal({ aktivitet, visning, onVisning, onLukk, ...grunn
           }}
           onLukk={() => onVisning('detaljer')}
         />
+      ) : bekrefterSletting ? (
+        <Slettebekreftelse
+          ref={sletteRef}
+          aktivitet={aktivitet}
+          aktiviteter={grunnlag.aktiviteter}
+          onPlanEndret={grunnlag.onPlanEndret}
+          startHenting={grunnlag.startHenting}
+          ukjenteSlettinger={ukjenteSlettinger}
+          onSlettet={onSlettet}
+          onSlettetEtterLukking={onSlettetEtterLukking}
+          avbrytRef={avbrytRef}
+          onSletter={setSletter}
+          onAvbryt={() => onVisning('detaljer')}
+        />
       ) : (
         <Aktivitetsdetaljer
           aktivitet={aktivitet}
@@ -76,6 +112,11 @@ export function AktivitetModal({ aktivitet, visning, onVisning, onLukk, ...grunn
           onRediger={() => {
             setLagret(false);
             onVisning('rediger');
+          }}
+          slettRef={slettRef}
+          onSlett={() => {
+            setLagret(false);
+            onVisning('slett');
           }}
           onLukk={onLukk}
         />

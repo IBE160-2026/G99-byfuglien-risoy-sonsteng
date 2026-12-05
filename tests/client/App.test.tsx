@@ -1369,6 +1369,246 @@ describe('F4: redigering fra visningene (Story 2.5)', () => {
   });
 });
 
+describe('F5: sletting fra visningene (Story 2.6)', () => {
+  const FLERE = (antallet: number) =>
+    `button[aria-label="+${antallet} flere ${antallet === 1 ? 'aktivitet' : 'aktiviteter'} onsdag 18. mars 2026"]`;
+  const flere = (antallet: number) => document.querySelector<HTMLElement>(FLERE(antallet))!;
+  const modalen = () => screen.queryByRole('dialog');
+  const blokk = (tittel: string) =>
+    [...(rutenett()?.querySelectorAll<HTMLElement>('.aktivitetsblokk') ?? [])].find((b) => b.textContent?.includes(tittel));
+  const rad = (tittel: string) =>
+    within(dagsoversikten()!).getByRole('button', { name: new RegExp(`^${tittel},`) });
+  const kallene = (metode: string) => fetchMock.mock.calls.filter(([, init]) => (init?.method ?? 'GET') === metode);
+  const dag = (...titler: string[]): Aktivitet[] => titler.map((tittel) => ({ ...aktivitet('2026-03-18'), tittel }));
+  const ok = () => new Response(null, { status: 204 });
+  const feil = (status: number, code: string) => jsonSvar(status, { code, message: 'Fra serveren.' });
+
+  /** Starts with a plan; the server answers 204 to a DELETE and saves a POST. */
+  async function startMedSletting(aktiviteter: Aktivitet[]) {
+    await start(aktiviteter);
+    fetchMock.mockImplementation((_url, init) =>
+      Promise.resolve(init?.method === 'DELETE' ? ok() : init?.method === 'POST' ? lagretSvar(init) : planSvar(aktiviteter)),
+    );
+  }
+
+  /** «Slett» and the confirmation, for the activity that is open. */
+  async function slettDenApne() {
+    fireEvent.click(knapp('Slett'));
+    fireEvent.click(knapp('Slett aktiviteten'));
+    await waitFor(() => expect(modalen()).toBeNull());
+  }
+
+  it('fra rutenettet: samme måned uten aktiviteten, meldingen i stripen og fokus på månedsoverskriften', async () => {
+    const [mote, annen] = dag('Koordineringsmøte', 'Våpenkontroll') as [Aktivitet, Aktivitet];
+    await startMedSletting([mote, annen]);
+    const levende = document.querySelector('[aria-live="polite"]')!;
+    fireEvent.click(maned(3));
+    fireEvent.click(blokk('Koordineringsmøte')!);
+    await slettDenApne();
+
+    expect(sidetittel().textContent).toBe('Mars 2026');
+    expect(blokk('Koordineringsmøte')).toBeUndefined();
+    expect(blokk('Våpenkontroll')).toBeTruthy();
+    expect(stripe()).toBe('Koordineringsmøte er slettet.');
+    expect(document.querySelector('.meldingsstripe')?.parentElement).toBe(levende);
+    // Only «Lukk»: there is no undo.
+    expect([...document.querySelectorAll('.meldingsstripe button')].map((b) => b.textContent)).toEqual(['Lukk']);
+    expect(document.activeElement).toBe(sidetittel());
+    expect(document.querySelector('[inert]')).toBeNull();
+    expect(kallene('DELETE').map(([url]) => url)).toEqual([`/api/activities/${mote.id}`]);
+    expect(kallene('GET')).toHaveLength(1);
+    tilArsvisning(2026);
+    expect(antall()).toEqual([0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0]);
+  });
+
+  it('fra rutenettet mens dagsoversikten er åpen: fokus på månedsoverskriften', async () => {
+    await startMedSletting(dag('Alfa', 'Bravo', 'Charlie', 'Delta'));
+    fireEvent.click(maned(3));
+    fireEvent.click(flere(2));
+    fireEvent.click(blokk('Alfa')!);
+    await slettDenApne();
+    expect(dagsoverskriften()!.textContent).toBe('Onsdag 18. mars 2026 – 3 aktiviteter');
+    expect(document.activeElement).toBe(sidetittel());
+  });
+
+  it('fra dagsoversikten: oversikten oppdateres med fokus på overskriften, til dagen er tom', async () => {
+    await startMedSletting(FR13_MARS);
+    fireEvent.click(maned(3));
+    fireEvent.click(flere(3));
+    expect(dagsoverskriften()!.textContent).toBe('Onsdag 18. mars 2026 – 5 aktiviteter');
+    for (const [tittel, igjen] of [
+      ['Koordineringsmøte', 4],
+      ['Våpenkontroll', 3],
+      ['Frist: øvelsesrapport', 2],
+      ['Samtaler lagførere', 1],
+    ] as const) {
+      fireEvent.click(rad(tittel));
+      await slettDenApne();
+      expect(dagsoverskriften()!.textContent).toBe(`Onsdag 18. mars 2026 – ${igjen} ${igjen === 1 ? 'aktivitet' : 'aktiviteter'}`);
+      expect(document.activeElement).toBe(dagsoverskriften());
+      expect(stripe()).toBe(`${tittel} er slettet.`);
+    }
+    fireEvent.click(rad('Førstehjelpskurs'));
+    await slettDenApne();
+    expect(dagsoversikten()).toBeNull();
+    expect(document.activeElement).toBe(sidetittel());
+    expect(stripe()).toBe('Førstehjelpskurs er slettet.');
+    expect(document.querySelectorAll('.meldingsstripe')).toHaveLength(1);
+  });
+
+  it.each([
+    ['Esc', () => fireEvent.keyDown(document.activeElement!, { key: 'Escape' })],
+    ['«Lukk»', () => fireEvent.click(within(dagsoversikten()!).getByRole('button', { name: 'Lukk' }))],
+  ])('%s i oversikten når «+N flere» er borte gir fokus til månedsoverskriften', async (_navn, lukk) => {
+    await startMedSletting(dag('Alfa', 'Bravo', 'Charlie'));
+    fireEvent.click(maned(3));
+    fireEvent.click(flere(1));
+    fireEvent.click(rad('Charlie'));
+    await slettDenApne();
+    expect(document.activeElement).toBe(dagsoverskriften());
+    expect(flere(1)).toBeNull();
+    lukk();
+    expect(dagsoversikten()).toBeNull();
+    expect(document.activeElement).toBe(sidetittel());
+  });
+
+  it('FR-11: en aktivitet over årsskiftet slettet fra januar 2027 er borte i begge periodene og årene', async () => {
+    const over: Aktivitet = { ...aktivitet('2026-12-30', '2027-01-02'), tittel: 'Nyttårsvakt' };
+    await startMedSletting([over, aktivitet('2026-12-10'), aktivitet('2027-01-20')]);
+    expect(antall()[11]).toBe(2);
+    ga(2027);
+    expect(antall()[0]).toBe(2);
+    fireEvent.click(maned(1));
+    fireEvent.click(blokk('Nyttårsvakt')!);
+    expect(screen.getByRole('dialog').textContent).toContain('30.12.2026');
+    await slettDenApne();
+    expect(blokk('Nyttårsvakt')).toBeUndefined();
+    fireEvent.click(knapp('Forrige måned: Desember 2026'));
+    expect(blokk('Nyttårsvakt')).toBeUndefined();
+    tilArsvisning(2026);
+    expect(antall()[11]).toBe(1);
+    ga(2027);
+    expect(antall()[0]).toBe(1);
+    expect(kallene('GET')).toHaveLength(1);
+  });
+
+  it('slettemeldingen erstatter lagringsmeldingen, og en ny lagring erstatter slettemeldingen', async () => {
+    await startMedSletting(dag('Alfa'));
+    fireEvent.click(maned(3));
+    await lagreNy({ tittel: 'Skytedag', startdato: '24.03.2026', sluttdato: '24.03.2026' });
+    fireEvent.click(blokk('Skytedag')!);
+    await slettDenApne();
+    expect(stripe()).toBe('Skytedag er slettet.');
+    expect(document.querySelectorAll('.meldingsstripe')).toHaveLength(1);
+    await lagreNy({ tittel: 'Ny øvelse' });
+    expect(stripe()).toContain('Aktiviteten «Ny øvelse» er lagret');
+    fireEvent.click(blokk('Alfa')!);
+    await slettDenApne();
+    fireEvent.click(lukkStripen());
+    expect(stripe()).toBeNull();
+    expect(document.activeElement).toBe(nyKnapp());
+  });
+
+  it('bekreftet feil: F5 beholdes, ingen melding i stripen, og F2 og F1 viser fortsatt aktiviteten', async () => {
+    await startMedSletting(dag('Alfa'));
+    fireEvent.click(maned(3));
+    fireEvent.click(blokk('Alfa')!);
+    fetchMock.mockResolvedValueOnce(feil(500, 'STORE_WRITE_FAILED'));
+    fireEvent.click(knapp('Slett'));
+    fireEvent.click(knapp('Slett aktiviteten'));
+    await waitFor(() => expect(modalen()!.textContent).toContain('Slettingen mislyktes.'));
+    expect(stripe()).toBeNull();
+    fireEvent.click(knapp('Avbryt'));
+    fireEvent.click(knapp('Lukk'));
+    expect(document.activeElement).toBe(blokk('Alfa'));
+    tilArsvisning(2026);
+    expect(antall()[2]).toBe(1);
+  });
+
+  it('NOT_FOUND: aktiviteten fjernes, og stripen sier at den ikke finnes lenger', async () => {
+    await startMedSletting(dag('Alfa'));
+    fireEvent.click(maned(3));
+    fireEvent.click(blokk('Alfa')!);
+    fetchMock.mockResolvedValueOnce(feil(404, 'NOT_FOUND'));
+    await slettDenApne();
+    expect(stripe()).toBe('Aktiviteten finnes ikke lenger i planen.');
+    expect(blokk('Alfa')).toBeUndefined();
+    expect(document.activeElement).toBe(sidetittel());
+  });
+
+  it('ukjent utfall som viser seg utført, fra dagsoversikten: samme retur som ved sletting', async () => {
+    const plan = dag('Alfa', 'Bravo', 'Charlie');
+    await startMedSletting(plan);
+    fireEvent.click(maned(3));
+    fireEvent.click(flere(1));
+    fireEvent.click(rad('Charlie'));
+    fetchMock.mockRejectedValueOnce(new TypeError('brudd'));
+    fetchMock.mockResolvedValueOnce(planSvar(plan.slice(0, 2)));
+    await slettDenApne();
+    expect(stripe()).toBe('Charlie er slettet.');
+    expect(dagsoverskriften()!.textContent).toBe('Onsdag 18. mars 2026 – 2 aktiviteter');
+    expect(document.activeElement).toBe(dagsoverskriften());
+    expect(kallene('DELETE')).toHaveLength(1);
+  });
+
+  it('vanlig lukking etter en sletting gir igjen fokus til utløseren', async () => {
+    await startMedSletting(dag('Alfa', 'Bravo'));
+    fireEvent.click(maned(3));
+    fireEvent.click(blokk('Alfa')!);
+    await slettDenApne();
+    const bravo = blokk('Bravo')!;
+    fireEvent.click(bravo);
+    fireEvent.click(lukkDetaljene());
+    expect(document.activeElement).toBe(bravo);
+  });
+
+  it('«Avbryt» under hentingen: slettemeldingen erstatter «er lagret» når planen viser at aktiviteten er borte', async () => {
+    await startMedSletting([]);
+    fireEvent.click(maned(3));
+    await lagreNy({ tittel: 'Skytedag', startdato: '24.03.2026', sluttdato: '24.03.2026' });
+    expect(stripe()).toContain('er lagret');
+    const henting = utsatt<Response>();
+    fetchMock.mockRejectedValueOnce(new TypeError('brudd'));
+    fetchMock.mockReturnValueOnce(henting.lofte);
+    fireEvent.click(blokk('Skytedag')!);
+    fireEvent.click(knapp('Slett'));
+    fireEvent.click(knapp('Slett aktiviteten'));
+    await waitFor(() => expect(kallene('GET')).toHaveLength(2));
+    fireEvent.click(knapp('Avbryt'));
+    await act(async () => henting.los(planSvar([])));
+    expect(modalen()).toBeNull();
+    expect(stripe()).toBe('Skytedag er slettet.');
+    expect(blokk('Skytedag')).toBeUndefined();
+    expect(document.activeElement).toBe(sidetittel());
+  });
+
+  it('App husker ukjent sletteutfall: et nytt F5 hevder ikke at aktiviteten ikke er slettet', async () => {
+    const plan = dag('Alfa');
+    await startMedSletting(plan);
+    fireEvent.click(maned(3));
+    fireEvent.click(blokk('Alfa')!);
+    fetchMock.mockRejectedValueOnce(new TypeError('brudd'));
+    fetchMock.mockResolvedValueOnce(planSvar(plan));
+    fireEvent.click(knapp('Slett'));
+    fireEvent.click(knapp('Slett aktiviteten'));
+    await waitFor(() => expect(knapp('Prøv igjen')).toBeTruthy());
+    expect(stripe()).toBeNull();
+    fireEvent.click(knapp('Avbryt'));
+    fireEvent.click(knapp('Lukk'));
+    tilArsvisning(2026);
+    fireEvent.click(maned(3));
+    fireEvent.click(blokk('Alfa')!);
+    // The new F5 starts by fetching the plan.
+    fireEvent.click(knapp('Slett'));
+    await waitFor(() => expect(knapp('Prøv igjen')).toBeTruthy());
+    fetchMock.mockResolvedValueOnce(feil(500, 'STORE_WRITE_FAILED'));
+    fireEvent.click(knapp('Prøv igjen'));
+    await waitFor(() => expect(modalen()!.textContent).toContain('Det siste sletteforsøket mislyktes.'));
+    expect(kallene('DELETE')).toHaveLength(2);
+    expect(modalen()!.textContent).not.toContain('Aktiviteten er ikke slettet');
+  });
+});
+
 describe('F1: «Ny aktivitet» uten hentet plan', () => {
   const NY = [aktivitet('2026-03-24', '2026-03-25')];
 

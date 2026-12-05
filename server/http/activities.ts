@@ -1,7 +1,7 @@
-/** GET and POST /api/activities and PUT /api/activities/:id (AD-17, AR-21). */
+/** GET and POST /api/activities, and PUT and DELETE /api/activities/:id (AD-17, AR-21). */
 import express from 'express';
 import { AktivitetInput, type AktiviteterSvar, type FeltfeilDetaljer } from '../../shared/api';
-import { hentAktiviteter, oppdaterAktivitet, opprettAktivitet } from '../core/aktiviteter';
+import { hentAktiviteter, oppdaterAktivitet, opprettAktivitet, slettAktivitet } from '../core/aktiviteter';
 import type { PlanStore } from '../core/plan-store';
 import { ApiError } from './api-error';
 import { erObjekt, strukturdetaljer, valideringsfeil } from './validering';
@@ -36,6 +36,11 @@ export function createActivitiesRouter(store: PlanStore): express.Router {
 
   router.put('/:id', async (req, res) => {
     res.json(await oppdaterAktivitet(store, req.params.id, lesInput(req.body)));
+  });
+
+  router.delete('/:id', async (req, res) => {
+    await slettAktivitet(store, req.params.id);
+    res.status(204).end();
   });
 
   return router;
