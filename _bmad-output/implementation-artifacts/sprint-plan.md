@@ -1,7 +1,7 @@
 ---
 status: draft
 created: '2026-11-28'
-updated: '2026-11-30'
+updated: '2026-12-02'
 workflow: 'bmad-sprint-planning'
 inputs:
   - '_bmad-output/planning-artifacts/epics.md (4 epics, 28 stories etter sprint change proposal 2026-11-30)'
@@ -9,11 +9,12 @@ inputs:
   - '_bmad-output/planning-artifacts/architecture/architecture-G99-byfuglien-risoy-sonsteng-2026-11-22/ARCHITECTURE-SPINE.md (status: final, AD-1–AD-18)'
   - '_bmad-output/planning-artifacts/sprint-change-proposal-2026-11-30.md (godkjent av Lars Tellef Risøy)'
   - 'docs/testplan/testplan.md (v1, eier Lars Tellef Risøy)'
+  - '_bmad-output/planning-artifacts/sprint-change-proposal-2026-12-02.md (administrative endringer forhåndsgodkjent av Lars Tellef Risøy 2026-12-02; lest og godkjent 2026-12-04)'
 ---
 
 # Sprintplan – Sambandet v1
 
-> Levering ca. **15.12.2026**. To sprinter på én uke og to bufferdager. Opprinnelig fordeling bestemt av Elias for gruppen 2026-11-28. **Revidert 2026-11-30** etter konsistens- og kvalitetsanalysen; revisjonen (B1, B5, B7) er godkjent av Lars Tellef Risøy, ikke vedtatt enstemmig av gruppen, og gruppen informeres. Sprintstatus spores i `sprint-status.yaml`; denne filen beskriver rekkefølge, eierskap, risiko og beslutningspunkter.
+> Levering ca. **15.12.2026**. To sprinter på én uke og to bufferdager. Opprinnelig fordeling bestemt av Elias for gruppen 2026-11-28. **Revidert 2026-11-30** etter konsistens- og kvalitetsanalysen; revisjonen (B1, B5, B7) er godkjent av Lars Tellef Risøy, ikke vedtatt enstemmig av gruppen, og gruppen informeres. **Revidert 2026-12-02** etter avtalt omprioritering, opplyst av Lars: Story 1.3 er flyttet fra Sebastian til Lars, og Lars kan overta flere ikke-påbegynte stories fra Sebastian etter kapasitet (sprint-change-proposal-2026-12-02.md). Sprintstatus spores i `sprint-status.yaml`; denne filen beskriver rekkefølge, eierskap, risiko og beslutningspunkter.
 
 > **Målplan, ikke sikker plan.** Innleveringsfristen (dato, klokkeslett og hva som leveres, inkludert refleksjonsrapporten) og hvor mye kapasitet hvert medlem har per uke er ikke avklart (A1, A2). Til de er avklart, er datoene under mål og ikke forpliktelser. Planen er justert for at hver story også krever BMAD-syklus, code review, PR-review, menneskelig godkjenning, KI-logg, testing og retting.
 
@@ -51,26 +52,36 @@ Lars Tellef Risøy eier testplanen (`docs/testplan/testplan.md`, OQ-9/OQ-10).
 | Person | Stories og oppgaver |
 |---|---|
 | **Elias** | 1.2 (ferdig, PR #5), oppfølging av `tellTegn`, 3.1, 3.2, **3.3a** (serverdelen av analysen, flyttet fra Sebastians Sprint 2) |
-| **Sebastian** | 1.3, 1.4, 2.1, 2.2, 2.3. Avtaler felles tilstand i `App` og plassene i toppfeltet med Lars og Elias første dag. |
-| **Lars** | I prioritert rekkefølge: (1) ferdigstille planleggingsrevisjonen (dokumenter, Implementation Readiness, PR); (2) **minimum av testdokumenter tir 1.12** (én .docx og én tekstbasert PDF med aktiviteter, den skannede PDF-en og dekningsmatrisen), resten tor 3.12; (3) parametrene i testplanen (testmengde for NFR-6, `--runs`) og eval-fasitens format med Elias ons 2.12; (4) 1.5 og 1.6; (5) eval-fasit innen 6.12; (6) 2.4, 2.5 og 2.6. **Opsjon for eierskap:** Lars tar 3.7a hvis det er kapasitet. 3.7a er en nødvendig leveranse og forutsetning for 3.7b; tar ikke Lars den i Sprint 1, eier Elias den. |
+| **Sebastian** | 1.4, 2.1, 2.2, 2.3, så lenge de ikke er overtatt etter «Overtakelse etter kapasitet». |
+| **Lars** | I prioritert rekkefølge: (1) ferdigstille planleggingsrevisjonen (dokumenter, Implementation Readiness, PR); (2) **minimum av testdokumenter tir 1.12** (én .docx og én tekstbasert PDF med aktiviteter, den skannede PDF-en og dekningsmatrisen), resten tor 3.12; (3) parametrene i testplanen (testmengde for NFR-6, `--runs`) og eval-fasitens format med Elias ons 2.12; (4) **1.3** (overtatt 2.12; felles tilstand i `App` og plassene i toppfeltet avtales med Elias), 1.5 del B og 1.6; (5) eval-fasit innen 6.12; (6) 2.4, 2.5 og 2.6. **3.7a:** Lars eier storyen (opplyst 2.12); den venter på avklaring av API-kontrakten og er en forutsetning for 3.7b. |
 
-**Kontrollpunkt fre 4.12:** er 2.4–2.6 i rute? Hvis ikke, avgjøres det om 2.6 flyttes til Elias i Sprint 2, fordi SM-1 (UJ-2) trenger redigering og sletting senest 14.12. Er 3.7a ikke startet av Lars, eier Elias den og leverer den i Sprint 2, merget senest tir 8.12 slik at 3.7b kan ferdigstilles 10.–11.12.
+### Overtakelse etter kapasitet (fra 2.12)
+
+Bare Story 1.3 er avtalt overført. Lars kan i tillegg overta ikke-påbegynte stories fra Sebastian. Veiledende rekkefølge etter hva som frigjør mest på kritisk sti: **1.4, 2.1, 2.2, 2.3**, deretter 3.3b–3.7b. En story regnes som overtatt først når Sebastian er informert og overtakelsen er ført her. Inntil da står den hos Sebastian. En spesifikasjon som Lars lager på forhånd, er ikke en overtakelse.
+
+| Story | Overtatt av Lars |
+|---|---|
+| 1.3 | 2026-12-02 (avtalt) |
+
+**Kontrollpunkt fre 4.12:** er 1.3 og 2.4–2.6 i rute, og hvilke stories utover 1.3 overtar Lars faktisk? Er 2.4–2.6 ikke i rute, avgjøres det om 2.6 flyttes til Elias i Sprint 2, fordi SM-1 (UJ-2) trenger redigering og sletting senest 14.12. 3.7a: er API-kontrakten avklart slik at den kan merges senest tir 8.12 og 3.7b ferdigstilles 10.–11.12? Lars eier 3.7a. Reserveregelen fra 30.11 beholdes (Lars 3.12): er 3.7a ikke startet av Lars, eier Elias den og leverer den i Sprint 2, merget senest tir 8.12 slik at 3.7b kan ferdigstilles 10.–11.12.
 
 **Sprintmål 06.12:** appen kjører lokalt fra ren klone. Årshjul og månedsvisning fungerer, og aktiviteter kan opprettes (og helst åpnes, redigeres og slettes). Demo-kjernen og analyse-API-et gjør et testdokument om til behandlede forslag med verifiserte kildeutdrag (testet i `npm test`). Testdokumentene og eval-fasiten er klare.
 
 **Risiko i Sprint 1:**
 
-- Lars har mest planleggings- og testarbeid i tillegg til stories; prioriteringsrekkefølgen over avgjør hva som skyves.
-- Sebastians kjede på fem stories; 2.3 er ikke på C-5-stien og kan gli uten å blokkere andre.
+- Lars har planleggings- og testarbeid i tillegg til stories, og fra 2.12 også 1.3; prioriteringsrekkefølgen over avgjør hva som skyves.
+- 1.3 var ikke påbegynt 2.12 og blokkerer ferdigstillingen av 1.5 og oppstarten av 2.1. Sprintmålet 06.12 er i fare.
+- Alle Lars' PR-er må godkjennes av et annet gruppemedlem; reviewkapasiteten må avklares.
+- 2.3 er ikke på C-5-stien og kan gli uten å blokkere andre.
 - 1.5 er den største storyen i Epic 1 (egen datovelger, felles modal og mekanismen for lagringsutfall).
 
 ## Sprint 2 (07.12–13.12): kjerneflyten i demo-modus og KI-analyse
 
 | Person | Stories og oppgaver |
 |---|---|
-| **Elias** | 3.7a først hvis Lars ikke tok den (merget senest tir 8.12), deretter 4.1 → 4.2 → 4.4 → modellvalg senest fre 11.12 → 4.3. 3.8 hvis 4.4 er ferdig før 10.12. Code review av Sebastians PR-er. |
+| **Elias** | 3.7a først hvis Lars ikke har startet den (reserveregelen fra 30.11, merget senest tir 8.12), deretter 4.1 → 4.2 → 4.4 → modellvalg senest fre 11.12 → 4.3. 3.8 hvis 4.4 er ferdig før 10.12. Code review av Sebastians PR-er. |
 | **Sebastian** | 3.3b → 3.4 → 3.5 → 3.6 → **3.7b (mål merget 10.–11.12)**; 3.8 hvis Elias ikke tar den. Code review av Elias' PR-er. |
-| **Lars** (begrenset kapasitet) | Oppgaver ingen andre er avhengige av: eventuelle rester av 2.4–2.6, tekst til sjekklisten i 3.10, README-utkast til 3.9, materiell til SM-1 og SM-4 (oppgaver, Excel-mal, fasit), avtale med eksterne deltakere. |
+| **Lars** (begrenset kapasitet) | Eventuelle rester av Lars' stories fra Sprint 1 og 3.7a, ellers oppgaver ingen andre er avhengige av: tekst til sjekklisten i 3.10, README-utkast til 3.9, materiell til SM-1 og SM-4 (oppgaver, Excel-mal, fasit), avtale med eksterne deltakere. |
 
 **Kontrollpunkt ons 9.12:** omprioritering etter prioriteringen ved tidsnød under.
 
@@ -86,8 +97,8 @@ Lars Tellef Risøy eier testplanen (`docs/testplan/testplan.md`, OQ-9/OQ-10).
 
 ```
 testdok-minimum (Lars 1.12) → 3.1 → 3.2 → 3.3a (Elias 6.12) ─┐
-1.2 (Elias) → 1.3 → 2.1 → 2.2 → 2.3 (Sebastian 6.12) ─────────┼→ 3.3b → 3.4 → 3.5 → 3.6 → 3.7b (Sebastian 10.–11.12)
-1.5 / 1.6 (Lars ~3.–4.12) ────────────────────────────────────┘      → C-5 (12.–13.12) → retting (14.12) → levering
+1.2 (Elias) → 1.3 (Lars) → 2.1 → 2.2 → 2.3 (eier etter tabellen) ┼→ 3.3b → 3.4 → 3.5 → 3.6 → 3.7b (Sebastian 10.–11.12)
+1.3 → 1.5 del B → 1.6 (Lars) ─────────────────────────────────┘      → C-5 (12.–13.12) → retting (14.12) → levering
 Epic 4: 3.3a → 4.1 → 4.2 → 4.4 (+ eval-fasit fra Lars 6.12) → modellvalg 11.12 → SM-3-vurdering (Lars 13.–14.12)
 ```
 
@@ -97,7 +108,7 @@ Epic 4: 3.3a → 4.1 → 4.2 → 4.4 (+ eval-fasit fra Lars 6.12) → modellvalg
 |---|---|---|
 | `shared/feilkoder.ts`, `shared/api.ts` | Elias | Bare tillegg; endringer i eksisterende former avtales |
 | `shared/dato.ts` | Elias | `tolkVisningsdato` og visningsformatet i `valider()` lages av Lars i 1.5 |
-| `client/App.tsx` (felles tilstand), toppfeltet | Sebastian | Tilstanden avtales første dag |
+| `client/App.tsx` (felles tilstand), toppfeltet | Lars (følger Story 1.3) | Formen på tilstanden fastsettes i spesifikasjonen for 1.3 og deles med dem som bygger mot den |
 | Modal, meldingsstripe, feltkomponenter, modulen for lagringsutfall | Lars | Gjenbrukes i 2.x og 3.x |
 | `server/http/app.ts`, `server/main.ts` | Elias | Én linje per rute; små PR-er |
 
@@ -143,8 +154,8 @@ Prioriteringen kutter ikke vedtatte krav. Nivå 1 kan bare reduseres med et PRD-
 | Person | Sprint 1 | Sprint 2 | Totalt |
 |---|---|---|---|
 | Elias | 1.2, 3.1, 3.2, 3.3a | 4.1, 4.2, 4.3, 4.4 (+ 3.7a/3.8 ved behov) | 8 stories + modellvalg |
-| Sebastian | 1.3, 1.4, 2.1, 2.2, 2.3 | 3.3b, 3.4, 3.5, 3.6, 3.7b (+ 3.8) | 10–11 stories |
-| Lars | 1.5, 1.6, 2.4, 2.5, 2.6 (+ eierskap til 3.7a som opsjon) | 3.9, 3.10 (gjennomføring fra 13.12) | 7 stories + planleggingsrevisjon, testplan, testdokumenter, eval-fasit og testaktiviteter |
+| Sebastian | 1.4, 2.1, 2.2, 2.3 | 3.3b, 3.4, 3.5, 3.6, 3.7b (+ 3.8) | 9–10 stories, minus dem Lars overtar |
+| Lars | 1.3, 1.5, 1.6, 2.4, 2.5, 2.6, 3.7a | 3.9, 3.10 (gjennomføring fra 13.12) | 9 stories, pluss dem Lars overtar, + planleggingsrevisjon, testplan, testdokumenter, eval-fasit og testaktiviteter |
 
 ## Gjenstående avklaringer
 

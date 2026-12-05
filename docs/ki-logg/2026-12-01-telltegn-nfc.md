@@ -2,7 +2,7 @@
 
 - **Deltakere:** Elias Wahlquist Sønsteng
 - **KI-verktøy:** Claude Code (Claude Opus), lokalt på Macen via Claude-prosjektet «Programmering med KI»
-- **Kontrollert av:** Ikke kontrollert ennå (kontrolleres i PR-reviewen)
+- **Kontrollert av:** Ikke formelt kontrollert. Lars godkjente rettingen muntlig før merge 2026-12-01; KI-loggen ble ikke kontrollert (se prosessavvik i `2026-12-01-oppstart-og-konsistensretting.md`, PR #11). Linjen er rettet 2026-12-02 etter Lars' beslutning D2 i reviewen av PR #8.
 
 ## Oppgave
 
