@@ -9,6 +9,7 @@ import { useApenAktivitet } from './aktivitet/useApenAktivitet';
 import { aktiviteterPerManed } from './arshjul/aktiviteterPerManed';
 import { Arshjul } from './arshjul/Arshjul';
 import { Arvelger } from './arshjul/Arvelger';
+import { DemoMerke, useDemoModus } from './DemoMerke';
 import { Manedsnavigasjon } from './maned/Manedsnavigasjon';
 import { Manedsvisning } from './maned/Manedsvisning';
 import { usePlan, type Plantilstand } from './plan/usePlan';
@@ -65,6 +66,8 @@ export interface AppEgenskaper {
  * content (UX-DR39).
  */
 export function App({ klokke }: AppEgenskaper) {
+  // Shown only when the server reports demoMode: true (AD-10).
+  const demoModus = useDemoModus();
   // Set once at startup; after that only the picker changes it.
   const [valgtAr, setValgtAr] = useState(() => Number(idag(klokke).slice(0, 4)));
   const [tabulatormaned, setTabulatormaned] = useState(1);
@@ -80,6 +83,8 @@ export function App({ klokke }: AppEgenskaper) {
   const [lagret, setLagret] = useState<Aktivitet | null>(null);
   /** The open activity, shown in the one modal for F3–F5. */
   const aktivitetsmodal = useApenAktivitet(plan.status === 'klar' ? plan.aktiviteter : null);
+  /** A saved activity whose message waits for the background to be active again (D2). */
+  const [ventendeMelding, setVentendeMelding] = useState<Aktivitet | null>(null);
   const nyAktivitetRef = useRef<HTMLButtonElement>(null);
   /** For controls in the strip that disappear when used. */
   const fokuserNyAktivitet = () => nyAktivitetRef.current?.focus();
@@ -95,6 +100,21 @@ export function App({ klokke }: AppEgenskaper) {
     setFokusTilHjulet(harHjul);
     if (!harHjul) fokuserNyAktivitet();
   }
+
+  // D2: the form closes and the background stops being inert in one commit. Text
+  // put into the live region in that same frame meets a region that is new to the
+  // accessibility tree, and Narrator did not read it. The message therefore comes
+  // two animation frames later, when the region is back in the tree.
+  useEffect(() => {
+    if (ventendeMelding === null || skjemaApent) return;
+    let ramme = requestAnimationFrame(() => {
+      ramme = requestAnimationFrame(() => {
+        setLagret(ventendeMelding);
+        setVentendeMelding(null);
+      });
+    });
+    return () => cancelAnimationFrame(ramme);
+  }, [ventendeMelding, skjemaApent]);
 
   return (
     <div className="app">
@@ -126,6 +146,7 @@ export function App({ klokke }: AppEgenskaper) {
         >
           Ny aktivitet
         </button>
+        {demoModus && <DemoMerke />}
       </header>
       {/* Always rendered, so its live region announces a new message. */}
       <LagretMelding
@@ -194,7 +215,7 @@ export function App({ klokke }: AppEgenskaper) {
           startHenting={startHenting}
           onLagret={(aktivitet) => {
             setSkjemaApent(false);
-            setLagret(aktivitet);
+            setVentendeMelding(aktivitet);
           }}
           onLukk={() => setSkjemaApent(false)}
         />

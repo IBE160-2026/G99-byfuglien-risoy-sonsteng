@@ -1,0 +1,265 @@
+{
+  "formatversjon": 1,
+  "standardstatus": "ok",
+  "dokumenter": [
+    {
+      "svar": "teknisk-02-uten-aktiviteter.json",
+      "forslag": []
+    },
+    {
+      "svar": "test-01-frostlys.json",
+      "forslag": [
+        {
+          "tittel": "Adm.bef kontrollerer kursmateriell",
+          "unntak": {}
+        },
+        {
+          "tittel": "Backbrief av EXREG FROSTLYS",
+          "unntak": {}
+        },
+        {
+          "tittel": "O-møte for øvelse FROSTLYS",
+          "unntak": {
+            "startdato": "manglende",
+            "sluttdato": "manglende"
+          }
+        },
+        {
+          "tittel": "Øvelse FROSTLYS",
+          "unntak": {}
+        },
+        {
+          "tittel": "Samarbeidstrening i troppsrammen",
+          "unntak": {}
+        },
+        {
+          "tittel": "Faglig erfaringsutveksling",
+          "unntak": {
+            "ansvarsomrade": "manglende",
+            "startdato": "usikker",
+            "sluttdato": "usikker",
+            "kategori": "usikker"
+          }
+        },
+        {
+          "tittel": "Sosial samling for rekruttene",
+          "unntak": {}
+        },
+        {
+          "tittel": "Individuell oppfølging av rekrutter med behov for tilrettelegging",
+          "unntak": {
+            "sluttdato": "manglende"
+          }
+        },
+        {
+          "tittel": "Oppfølgende gjennomgang av kursmateriell",
+          "unntak": {
+            "sluttdato": "usikker"
+          }
+        },
+        {
+          "tittel": "Samtalerunde om trivsel",
+          "unntak": {
+            "ansvarsomrade": "manglende",
+            "startdato": "manglende",
+            "sluttdato": "manglende",
+            "kategori": "usikker"
+          }
+        },
+        {
+          "tittel": "Lever oversikt over kursmateriell",
+          "unntak": {}
+        },
+        {
+          "tittel": "Lever økonomioversikt",
+          "unntak": {}
+        }
+      ]
+    },
+    {
+      "svar": "test-02-vinterbro.json",
+      "forslag": [
+        {
+          "tittel": "Ordremøte VINTERBRO 27",
+          "unntak": {}
+        },
+        {
+          "tittel": "Tilbakelesning TR1 og TR2",
+          "unntak": {}
+        },
+        {
+          "tittel": "Kontroll av utdanningsmateriell",
+          "unntak": {
+            "startdato": "manglende",
+            "sluttdato": "manglende"
+          }
+        },
+        {
+          "tittel": "Instruktørsamling",
+          "unntak": {}
+        },
+        {
+          "tittel": "Oversende plan for utdanning",
+          "unntak": {}
+        },
+        {
+          "tittel": "VINTERBRO 27",
+          "unntak": {}
+        },
+        {
+          "tittel": "Vedlikehold og kontroll av utdanningsmateriell",
+          "unntak": {}
+        },
+        {
+          "tittel": "Velferdssamling",
+          "unntak": {
+            "startdato": "usikker",
+            "sluttdato": "usikker"
+          }
+        },
+        {
+          "tittel": "Send erfaringer til NK KP",
+          "unntak": {}
+        },
+        {
+          "tittel": "Samlet erfaringsarbeid",
+          "unntak": {}
+        },
+        {
+          "tittel": "Evalueringsmøte VINTERBRO 27",
+          "unntak": {}
+        },
+        {
+          "tittel": "Administrativ gjennomgang av materiellregnskap",
+          "unntak": {
+            "ansvarsomrade": "manglende",
+            "startdato": "manglende",
+            "sluttdato": "manglende"
+          }
+        }
+      ]
+    },
+    {
+      "svar": "test-03-vinterutdanning.json",
+      "forslag": [
+        {
+          "tittel": "Instruktør- og koordineringsmøte",
+          "unntak": {}
+        },
+        {
+          "tittel": "Utarbeide dagsprogram, leksjonsplan og pakkplan",
+          "unntak": {}
+        },
+        {
+          "tittel": "Vinterutdanning uke 49",
+          "unntak": {}
+        },
+        {
+          "tittel": "Troppenes oppdrag ved vinterutdanningen",
+          "unntak": {}
+        },
+        {
+          "tittel": "Avklare funksjoner som må ivaretas under gjennomføringen",
+          "unntak": {}
+        },
+        {
+          "tittel": "Melde deltakere til Utd.bef",
+          "unntak": {}
+        },
+        {
+          "tittel": "KTS av personlig vinterutrustning",
+          "unntak": {}
+        },
+        {
+          "tittel": "Risikovurdering til godkjenning",
+          "unntak": {}
+        },
+        {
+          "tittel": "Rapportere gjennomførte leksjoner",
+          "unntak": {}
+        },
+        {
+          "tittel": "Legge frem samlet status for Sjef ØVKP",
+          "unntak": {}
+        },
+        {
+          "tittel": "Planlegge gjenstående MÅ-utdanning",
+          "unntak": {
+            "startdato": "manglende",
+            "sluttdato": "manglende",
+            "kategori": "usikker",
+            "merknader": "ugyldig"
+          }
+        },
+        {
+          "tittel": "Personlig klargjøring",
+          "unntak": {
+            "ansvarsomrade": "manglende",
+            "kategori": "usikker"
+          }
+        }
+      ]
+    },
+    {
+      "svar": "test-04-materiellkontroll.json",
+      "forslag": [
+        {
+          "tittel": "Administrativt koordineringsmøte",
+          "unntak": {}
+        },
+        {
+          "tittel": "Egenkontroll TR1",
+          "unntak": {}
+        },
+        {
+          "tittel": "Egenkontroll TR2",
+          "unntak": {}
+        },
+        {
+          "tittel": "Egenkontroll TR3 ved behov",
+          "unntak": {
+            "startdato": "manglende",
+            "sluttdato": "manglende"
+          }
+        },
+        {
+          "tittel": "Hovedtelling TR1",
+          "unntak": {}
+        },
+        {
+          "tittel": "Hovedtelling TR2",
+          "unntak": {}
+        },
+        {
+          "tittel": "Hovedtelling TR3",
+          "unntak": {}
+        },
+        {
+          "tittel": "Telling av felles undervisningsmateriell",
+          "unntak": {}
+        },
+        {
+          "tittel": "Rydd og vask av arbeidsrom",
+          "unntak": {
+            "sluttdato": "ugyldig"
+          }
+        },
+        {
+          "tittel": "Felles AAR opptellingsforretning",
+          "unntak": {}
+        },
+        {
+          "tittel": "Halvårssamtaler med ansatte",
+          "unntak": {
+            "startdato": "manglende",
+            "sluttdato": "manglende"
+          }
+        },
+        {
+          "tittel": "Godkjenne arbeidstid",
+          "unntak": {}
+        }
+      ]
+    }
+  ]
+}
