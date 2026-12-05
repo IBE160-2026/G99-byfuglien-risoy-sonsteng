@@ -14,6 +14,7 @@ Oppstartskontroll, undersøkelse av menneskelig godkjenning av specene for Story
 - 3.2 (e715d90, b63f430): test for KI-*manglende* med ugyldig/motstridende verdi (mutasjon av `kiVerdi()` fanget), `kiStatus: KiStatus`, varig `it.todo` for feltstatus, spec til `in-progress`, KI-logg med prompt 2 og godkjenningsforløp.
 - 3.3a (739d06e, eedc397, 1219bf3, 77287a0): testhull P1–P7 lukket (mutasjonene M1–M3 fanges nå), Origin-sjekk for `/api` i `server/http/origin-check.ts` med tester og omskriving av Origin i Vite-proxyen, AD-1-presisering i spinens `.memlog.md`, spec til `in-progress`, KI-logg med prompt 2 og godkjenningsforløp. Påstanden «(godkjent av Geiten)» er rettet med merknad om at den kom fra koordinator-Claude.
 - Røyktest mot `npm run dev`: fremmed Origin gir 403, egen Origin og kall via Vite-proxyen slipper gjennom.
+  - *Rettelse 2026-12-05:* 403 for fremmed Origin gjaldt bare kall direkte mot port 3000. Gjennom 5173 skrev proxyen om enhver Origin, så fremmede kall slapp gjennom (re-review av PR #10). Rettet og prøvd på nytt, se sesjonslogg 989.
 - Tester etter rettingene: 3.1 233 grønne; 3.2 291 grønne + 2 todo; 3.3a 360 grønne + 2 todo. `npm run typecheck` og `npm run build` grønne på alle tre.
 - KI-logg for økten: [docs/ki-logg/2026-12-02-rettinger-etter-review-pr8-10.md](../../docs/ki-logg/2026-12-02-rettinger-etter-review-pr8-10.md).
 
