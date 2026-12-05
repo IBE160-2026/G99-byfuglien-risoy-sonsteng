@@ -9,6 +9,7 @@ import { aktiviteterPerManed } from './arshjul/aktiviteterPerManed';
 import { Arshjul } from './arshjul/Arshjul';
 import { Arvelger } from './arshjul/Arvelger';
 import { DemoMerke, useDemoModus } from './DemoMerke';
+import { Statusomrade } from './felles/Statusomrade';
 import { Manedsnavigasjon } from './maned/Manedsnavigasjon';
 import { Manedsvisning } from './maned/Manedsvisning';
 import { usePlan, type Plantilstand } from './plan/usePlan';
@@ -31,22 +32,6 @@ function statustekst(plan: Plantilstand, ar: number): string {
     return `Ingen aktiviteter er lagt inn i ${ar}`;
   }
   return '';
-}
-
-/**
- * A status region that is empty as it appears and gets its text afterwards: a
- * region must exist before its text, or a screen reader may not read it.
- */
-function Statusomrade({ tekst }: { tekst: string }) {
-  const [montert, setMontert] = useState(false);
-  useEffect(() => {
-    setMontert(true);
-  }, []);
-  return (
-    <p className="arsvisning__status" role="status">
-      {montert ? tekst : ''}
-    </p>
-  );
 }
 
 export interface AppEgenskaper {
@@ -176,7 +161,7 @@ export function App({ klokke }: AppEgenskaper) {
             />
           ) : (
             <div className="manedsvisning-uten-plan">
-              <Statusomrade tekst={plan.status === 'henter' ? HENTER_PLANEN : ''} />
+              <Statusomrade className="arsvisning__status" tekst={plan.status === 'henter' ? HENTER_PLANEN : ''} />
               {plan.status === 'feil' && <p role="alert">{feilmelding(plan)}</p>}
             </div>
           )
@@ -186,7 +171,7 @@ export function App({ klokke }: AppEgenskaper) {
             <div className="arsvisning__tekst">
               {/* [FORELØPIG] */}
               <h1 className="page-title">Årshjulet</h1>
-              <Statusomrade tekst={statustekst(plan, valgtAr)} />
+              <Statusomrade className="arsvisning__status" tekst={statustekst(plan, valgtAr)} />
               {plan.status === 'feil' && <p role="alert">{feilmelding(plan)}</p>}
               {plan.status === 'klar' && (
                 // [FORELØPIG]
