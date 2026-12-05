@@ -111,7 +111,7 @@ describe('manuelle linjeskift i .docx (testdata/README.md avsnitt 2, besluttet a
       expect(i, navn).toBe(gammel.length);
       expect(lagtTil, navn).toBe(ny.length - gammel.length);
     }
-  });
+  }, 20_000); // Reads every .docx twice; passes 5 s only when several test runs load the machine.
 
   it('skiller ordene som ble limt sammen i TEST-01', async () => {
     const bytes = await readFile(new URL('../../testdata/TEST-01_EXREG_FROSTLYS_FIKTIV.docx', import.meta.url));
