@@ -59,6 +59,8 @@
 - [x] 2026-12-05 [story-4-1-spec](988-2026-12-05-17-20-03-story-4-1-spec.md) — CHECKPOINT 1 for specen til Story 4.1: godkjenne eller endre (ca. 2400 tokens; beholde hel spec eller splitte) (godkjent av Elias, hel spec beholdt; løst 2026-12-05)
 - [ ] 2026-12-05 [story-4-1-spec](988-2026-12-05-17-20-03-story-4-1-spec.md) — samordne README-avsnittet «Vanlig modus med språkmodellen» med Lars' utkast til Story 3.9 (PR #30)
 - [x] 2026-12-05 [story-4-1](988-2026-12-05-17-20-03-story-4-1-spec.md) — KI-logg for Story 4.1 kontrolleres og godkjennes av Elias før den lagres (godkjent av Elias og lagret; løst 2026-12-05)
-- [ ] 2026-12-05 [story-4-1](988-2026-12-05-17-20-03-story-4-1-spec.md) — manuell kontroll mot ekte språkmodell med egen `.env`; noter dato, modell, instruksjonsversjon og utfall (F7-delen venter på opplasting i grensesnittet)
+- [ ] 2026-12-05 [story-4-1](988-2026-12-05-17-20-03-story-4-1-spec.md) — manuell kontroll mot ekte språkmodell med egen `.env`; noter dato, modell, instruksjonsversjon og utfall (F7-delen venter på opplasting i grensesnittet). Ikke utført ennå fordi `ANTHROPIC_API_KEY` ikke er satt opp lokalt (sjekket 2026-12-05); tas samlet før eval-kjøringen i Story 4.4
 - [ ] 2026-12-05 [story-4-1](988-2026-12-05-17-20-03-story-4-1-spec.md) — `bmad-code-review` av Story 4.1 i fersk økt, helst av Lars eller Sebastian
 - [ ] 2026-12-05 [story-4-1](988-2026-12-05-17-20-03-story-4-1-spec.md) — Story 4.4: vurder `stop_reason` for mislykkede kjøringer
+- [ ] 2026-12-05 [story-4-1](988-2026-12-05-17-20-03-story-4-1-spec.md) — PR #32 (Story 4.1): bytt base til `main` når #8–#10 er merget; ikke merge før dem
+- [ ] 2026-12-05 [story-4-1](988-2026-12-05-17-20-03-story-4-1-spec.md) — ordlyden i tillegget til KI-loggen for 4.1 kontrolleres (Elias eller i PR-reviewen)
