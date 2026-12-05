@@ -31,3 +31,7 @@
 - [ ] 2026-12-01 [story-3-1-demo-modus](993-2026-12-01-14-38-11-story-3-1-demo-modus.md) — presisering `AnalysisProvider` → `unknown` tas opp i review
 - [ ] 2026-12-01 [story-3-1-demo-modus](993-2026-12-01-14-38-11-story-3-1-demo-modus.md) — KI-logg for Story 3.1 kontrolleres av Sebastian eller Lars
 - [ ] 2026-12-01 [story-3-1-demo-modus](993-2026-12-01-14-38-11-story-3-1-demo-modus.md) — push, PR og `bmad-code-review` i fersk økt
+- [ ] 2026-12-01 [story-3-2-aktivitetsforslag](992-2026-12-01-14-53-38-story-3-2-aktivitetsforslag.md) — synkroniser branchen mot `main` når PR #8 er merget
+- [ ] 2026-12-01 [story-3-2-aktivitetsforslag](992-2026-12-01-14-53-38-story-3-2-aktivitetsforslag.md) — feltstatus og kildeutdrag for ekte demo-svar kontrolleres når Lars' testdokumenter er i manifestet
+- [ ] 2026-12-01 [story-3-2-aktivitetsforslag](992-2026-12-01-14-53-38-story-3-2-aktivitetsforslag.md) — KI-logg for Story 3.2 kontrolleres av Sebastian eller Lars
+- [ ] 2026-12-01 [story-3-2-aktivitetsforslag](992-2026-12-01-14-53-38-story-3-2-aktivitetsforslag.md) — push, PR og `bmad-code-review` i fersk økt

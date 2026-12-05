@@ -14,6 +14,8 @@ export const FEILKODER = [
   'DOCUMENT_UNREADABLE',
   // Demo mode: the text is not a known test document in testdata/demo/manifest.json (AD-11, FR-18).
   'DEMO_UNKNOWN_DOCUMENT',
+  // The answer from the AnalysisProvider failed the structure check against RaattSvar (AD-16, FR-20).
+  'ANALYSIS_FAILED',
   // Used only by the global error handler for unexpected server errors,
   // so every error keeps the { code, message } shape.
   'INTERNAL_ERROR',

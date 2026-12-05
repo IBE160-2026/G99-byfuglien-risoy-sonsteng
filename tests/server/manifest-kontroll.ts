@@ -63,13 +63,17 @@ export function dokumenterUtenOppforing(
   return dokumenter.filter((d) => !iManifestet.has(d) && !(d in unntak));
 }
 
-/** Files in `demoDir` (except manifest.json and left-over files) that no manifest entry uses as its answer. */
+/** Files in the demo folder that are not demo answers: the manifest and the expected results for the tests. */
+const IKKE_SVAR = new Set(['manifest.json', 'forventet-feltstatus.json']);
+
+/** Files in `demoDir` (except IKKE_SVAR and left-over files) that no manifest entry uses as its answer. */
 export async function svarUtenOppforing(demoDir: string, manifest: DemoManifest): Promise<string[]> {
   const brukt = new Set(manifest.dokumenter.map((d) => path.normalize(d.svar)));
   const filer = await readdir(demoDir, { recursive: true, withFileTypes: true });
   return filer
-    .filter((f) => f.isFile() && f.name !== 'manifest.json' && !erStoyfil(f.name))
+    .filter((f) => f.isFile() && !erStoyfil(f.name))
     .map((f) => path.relative(demoDir, path.join(f.parentPath, f.name)))
+    .filter((sti) => !IKKE_SVAR.has(sti))
     .filter((sti) => !brukt.has(path.normalize(sti)))
     .map((sti) => sti.split(path.sep).join('/'))
     .sort();
