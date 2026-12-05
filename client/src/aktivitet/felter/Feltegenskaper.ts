@@ -16,4 +16,12 @@ export interface Feltegenskaper {
    * `disabled` is deliberately not used.
    */
   sperretArsakId?: string;
+  /** The id of a visible warning about the saving that also describes this field. */
+  varselId?: string;
+  /**
+   * Called when focus leaves the field, with the element that takes it (null
+   * when none does). Moving within the field, or to another window, is not
+   * leaving.
+   */
+  onForlat?: (neste: Element | null) => void;
 }
