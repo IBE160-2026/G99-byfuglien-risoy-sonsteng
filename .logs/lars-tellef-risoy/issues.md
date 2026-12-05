@@ -33,3 +33,8 @@
 - [ ] 2026-12-01 [oppstart-og-konsistensretting](993-2026-12-01-18-51-29-oppstart-og-konsistensretting.md) — etterfølgende gjennomgang av PR #6 ved et annet gruppemedlem (prosessavvik, se KI-logg 2026-11-30, tillegg 2026-12-01)
 - [ ] 2026-12-01 [oppstart-og-konsistensretting](993-2026-12-01-18-51-29-oppstart-og-konsistensretting.md) — avklare om Lars tar eierskap til Story 3.7a før kontrollpunktet fre 4.12 (ellers Elias, første prioritet i Sprint 2)
 - [ ] 2026-12-01 [oppstart-og-konsistensretting](993-2026-12-01-18-51-29-oppstart-og-konsistensretting.md) — informere Sebastian om samkjøringen av tellingsregelen i `EXPERIENCE.md` › Felt med etikett (rensTekst: NFC + CRLF/CR → `\n`)
+- [ ] 2026-12-05 [re-review-og-ferdigstilling-pr8-10](975-2026-12-05-19-45-00-re-review-og-ferdigstilling-pr8-10.md) — Utsettelse av ordlydsgodkjenningen til Story 3.3b forankres med Elias og Sebastian.
+- [ ] 2026-12-05 [re-review-og-ferdigstilling-pr8-10](975-2026-12-05-19-45-00-re-review-og-ferdigstilling-pr8-10.md) — Elias orienteres om presiseringen av AD-11 (kildefeil i eval-fasiten).
+- [ ] 2026-12-05 [re-review-og-ferdigstilling-pr8-10](975-2026-12-05-19-45-00-re-review-og-ferdigstilling-pr8-10.md) — TEST-04-perioden føres i eval-fasiten, uavhengig av demo-svarene.
+- [ ] 2026-12-05 [re-review-og-ferdigstilling-pr8-10](975-2026-12-05-19-45-00-re-review-og-ferdigstilling-pr8-10.md) — Presiseringen i testplanen og `epics.md` bevares ved fletting av PR #18 og #19.
+- [ ] 2026-12-05 [re-review-og-ferdigstilling-pr8-10](975-2026-12-05-19-45-00-re-review-og-ferdigstilling-pr8-10.md) — Story 3.1, 3.2 og 3.3a settes til `done` gjennom workflowen når kvalitetsportene er oppfylt.
