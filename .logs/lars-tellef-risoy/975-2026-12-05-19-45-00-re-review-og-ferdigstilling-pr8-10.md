@@ -74,3 +74,21 @@ Etter Lars' godkjenning merge #9, flytte #10 til `main` med grønn CI og kontrol
 - B1 (ordlydsutsettelsen) forankres og føres før #10 merges.
 - PR #32 må få inn endringene fra #10, og senere `main` som base; konflikt i `sprint-status.yaml` og `issues.md`.
 - Storyene ferdigstilles gjennom avslutningssteget i `bmad-code-review` etter merge.
+
+## 2026-12-05 — ordlydsgodkjenningen overført til Story 3.3b (Lars T Risøy)
+
+### Oppgave
+Dokumentere at Elias og Sebastian har godkjent utsettelsen av ordlydsgodkjenningen, og sikre at oppgaven følger Story 3.3b. Commit og push på #10, uten Approve og merge.
+
+### Plan
+- Oppdater specen for 3.3a, Story 3.3b og åpent punkt 5 i `epics.md`, `deferred-work.md` og `issues.md`.
+
+### Resultat
+- `c6dbce5`: oppgaven er overført til Story 3.3b som akseptansekriterium. Ordlyden er ikke godkjent ennå.
+- Kilde for godkjenningen: meddelt av Lars 2026-12-05. Skriftlig godkjenning fra Elias eller Sebastian er ikke funnet i PR #8–10.
+- Dokumentendring; tester ikke kjørt lokalt. Pushet sammen med denne loggen; CI kontrolleres etter push.
+- PR #32 er ikke endret.
+
+### Åpne punkter
+- PR #10 venter på Approve og merge.
+- KI-loggen mangler tillegg for handlingene etter commit og fletting (push, merge av #8 og #9, utsettelsen).
