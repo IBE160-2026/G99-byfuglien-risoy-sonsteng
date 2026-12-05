@@ -45,3 +45,21 @@ Ingen manuelle endringer i KI-leveransen ennå. Elias' føringer i økten: hel s
 - Avvik: under specarbeidet lastet KI ned SDK-pakken med `npm pack` til en midlertidig mappe uten å spørre først. Den ble ikke installert eller kjørt; installasjonen i prosjektet skjedde etter godkjenningen.
 - Kjent begrensning: andre headere i `ANTHROPIC_CUSTOM_HEADERS` enn nøkkel og autorisasjon sendes av SDK-en.
 - Koden er ikke gjennomgått av et menneske. `bmad-code-review` i fersk økt gjenstår.
+
+## Tillegg 2026-12-05 kl. 17:48 (etter godkjenningen)
+
+Lagt inn etter instruks fra Elias i samme økt. Teksten over er uendret; opplysningene om at ingenting var pushet og at CI ikke var kjørt, gjaldt da den ble godkjent. Ordlyden i tillegget er ikke kontrollert av Elias ennå.
+
+Prompt (ordrett):
+
+> Stopp serveren / ikke bruk Terminal mer nå. Vi holder loggføringen helt etterrettelig slik:
+>
+> 1. Sjekk raskt om ANTHROPIC_API_KEY allerede finnes i miljøvariabler eller .env-filer på maskinen (uten å skrive ut nøkkelen).
+> 2. Hvis nøkkelen ikke finnes: før inn i KI-loggen for Story 4.1 (og i issues.md) at manuell kontroll mot ekte Anthropic-modell ikke er utført ennå fordi ANTHROPIC_API_KEY ikke er satt opp lokalt, og at dette tas samlet før eval-kjøringen i Story 4.4.
+> 3. Hvis nøkkelen mot formodning finnes: kjør curl-testen og vis meg hele JSON-svaret her i chatten slik at jeg selv kan kontrollere utfallet før det føres inn i KI-loggen.
+> 4. Commit og push feat/4-1-anthropic-analyse til GitHub (ikke rør feat/3-3a-analyse-api), og opprett PR for Story 4.1 med feat/3-3a-analyse-api som base-branch inntil #8–#10 er merget i main.
+
+- **Manuell kontroll mot ekte Anthropic-modell er ikke utført ennå**, fordi `ANTHROPIC_API_KEY` ikke er satt opp lokalt. Den tas samlet før eval-kjøringen i Story 4.4.
+- Kontrollert uten å skrive ut verdier: miljøvariabler (KI-ens skall, innloggingsskall og `launchctl`), skallprofiler, `.env`-filer i prosjektet og under hjemmemappen (seks nivåer, uten `~/Library`). Ingen satt nøkkel ble funnet; eneste fil var `.env.example` uten verdi. Nøkkelring og andre lagre er ikke kontrollert. Curl-testen ble derfor ikke kjørt.
+- Ingen appserver kjørte da det ble sjekket (ingen prosess for `server/main.ts`, ingen lytter på port 3000 eller 5173).
+- `feat/4-1-anthropic-analyse` er pushet og PR #32 opprettet med `feat/3-3a-analyse-api` som base. `feat/3-3a-analyse-api` er ikke pushet.
