@@ -67,7 +67,7 @@
 - [x] 2026-12-05 [story-4-2-spec](987-2026-12-05-17-56-16-story-4-2-spec.md) — CHECKPOINT 1 for specen til Story 4.2 venter på Elias, med valget mellom å beholde hel spec eller splitte (løst 2026-12-05: godkjent med hel spec)
 - [ ] 2026-12-05 [story-4-2-spec](987-2026-12-05-17-56-16-story-4-2-spec.md) — F6-kriteriene i Story 4.2 tas i egen PR etter Story 3.3b; storyen står `in-progress` til da, og Sebastian bør få vite det
 - [ ] 2026-12-05 [story-4-2-spec](987-2026-12-05-17-56-16-story-4-2-spec.md) — Sebastian godkjenner endelig ordlyd for `ANALYSIS_TIMEOUT`
-- [ ] 2026-12-05 [story-4-2-spec](987-2026-12-05-17-56-16-story-4-2-spec.md) — KI-loggen for Story 4.2 venter på kontroll og godkjenning
+- [x] 2026-12-05 [story-4-2-spec](987-2026-12-05-17-56-16-story-4-2-spec.md) — KI-loggen for Story 4.2 venter på kontroll og godkjenning (løst 2026-12-05: godkjent av Elias)
 - [ ] 2026-12-05 [story-4-2-spec](987-2026-12-05-17-56-16-story-4-2-spec.md) — Story 4.2: manuell kontroll mot ekte modell (tidsbruk mot fristen, og feil nøkkel) er ikke utført
 - [ ] 2026-12-05 [story-4-2-spec](987-2026-12-05-17-56-16-story-4-2-spec.md) — `bmad-code-review` av Story 4.2 i fersk økt, helst av Lars eller Sebastian
 - [ ] 2026-12-05 [story-4-2-spec](987-2026-12-05-17-56-16-story-4-2-spec.md) — Frakobling fra klienten avbryter ikke analysen (`deferred-work.md`); vurderes med F6 i Story 3.3b
