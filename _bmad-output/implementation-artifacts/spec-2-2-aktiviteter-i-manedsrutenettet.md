@@ -86,7 +86,7 @@ Sammenlignet 2026-12-05 med `integrasjon/natt-2026-12-04` (ebeb9c8, lokal). 2.1 
 - [x] `README.md` -- status
 
 **Acceptance Criteria** (utover `epics.md` og matrisen):
-- Given ny aktivitet lagres fra F2, when planen oppdateres, then den vises i rutenettet uten omlasting [auto] (koblingen finnes i `App` via `settAktiviteter`; testen mangler)
+- Given ny aktivitet lagres fra F2, when planen oppdateres, then den vises i rutenettet uten omlasting [auto] (koblingen går gjennom `settAktiviteter` i `App`; testet i `tests/client/App.test.tsx`, «viser en aktivitet som lagres fra F2, uten omlasting», rettet 2026-12-05 etter review av PR #25)
 - Given en aktivitet med flere blokker, when telling gjøres, then den teller som én (per dag og i planen) [auto]
 
 ## Implementation Notes
