@@ -9,17 +9,11 @@ import {
   type Maned,
 } from '../../../../shared/dato';
 import { manedsnavn, manedstittel } from '../../felles/manednavn';
+import { UKEDAGNAVN } from '../../felles/ukedagnavn';
 import './Datovelger.css';
 
-const UKEDAGER = [
-  ['Ma', 'mandag'],
-  ['Ti', 'tirsdag'],
-  ['On', 'onsdag'],
-  ['To', 'torsdag'],
-  ['Fr', 'fredag'],
-  ['Lø', 'lørdag'],
-  ['Sø', 'søndag'],
-] as const;
+/** The column headings; the full names are what a screen reader may use. */
+const KORTE_UKEDAGER = ['Ma', 'Ti', 'On', 'To', 'Fr', 'Lø', 'Sø'];
 
 /** Day offsets for the arrow keys. */
 const PILER: Record<string, number> = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 };
@@ -132,8 +126,8 @@ export function Datovelger({ navn, idag, startmaned, onVelg }: DatovelgerProps) 
       <table className="datovelger__rutenett tabular-nums" role="grid" aria-labelledby={overskriftId} ref={rutenettRef}>
         <thead>
           <tr>
-            {UKEDAGER.map(([kort, langt]) => (
-              <th key={kort} scope="col" abbr={langt}>
+            {KORTE_UKEDAGER.map((kort, indeks) => (
+              <th key={kort} scope="col" abbr={UKEDAGNAVN[indeks]}>
                 {kort}
               </th>
             ))}
