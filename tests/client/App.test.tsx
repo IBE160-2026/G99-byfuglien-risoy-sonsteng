@@ -1210,6 +1210,165 @@ describe('F1: etter lagring', () => {
   });
 });
 
+describe('F4: redigering fra visningene (Story 2.5)', () => {
+  const kurs: Aktivitet = { ...aktivitet('2026-03-18'), tittel: 'Førstehjelpskurs' };
+
+  /** Starts with a plan; the server saves a PUT with the id from the address. */
+  async function startMedRedigering(aktiviteter: Aktivitet[]) {
+    await start(aktiviteter);
+    fetchMock.mockImplementation((url, init) =>
+      Promise.resolve(
+        init?.method === 'PUT'
+          ? jsonSvar(200, { id: String(url).split('/').at(-1), ...(JSON.parse(String(init.body)) as object) })
+          : planSvar(aktiviteter),
+      ),
+    );
+  }
+
+  const blokker = (tittel: string) =>
+    [...(rutenett()?.querySelectorAll<HTMLElement>('.aktivitetsblokk') ?? [])].filter((b) => b.textContent?.includes(tittel));
+  const datoFor = (blokk: HTMLElement) => blokk.closest('td')!.querySelector('time')!.getAttribute('datetime');
+  const modalen = () => screen.getByRole('dialog');
+  const hentinger = () => fetchMock.mock.calls.filter(([, init]) => (init?.method ?? 'GET') === 'GET');
+
+  /** «Rediger», new dates and «Lagre»; ready when F3 is back. */
+  async function flytt(startdato: string, sluttdato: string = startdato) {
+    fireEvent.click(knapp('Rediger'));
+    const skriv = (etikett: RegExp, verdi: string) =>
+      fireEvent.change(within(modalen()).getByLabelText(etikett), { target: { value: verdi } });
+    skriv(/^Startdato/, startdato);
+    skriv(/^Sluttdato/, sluttdato);
+    fireEvent.click(knapp('Lagre'));
+    await waitFor(() => expect(detaljene()).not.toBeNull());
+    expect(detaljene()!.textContent).toContain('Endringene er lagret.');
+    expect(document.activeElement).toBe(knapp('Rediger'));
+  }
+
+  it('flyttet en uke: F2 og F1 er oppdatert uten GET, og «Lukk» gir fokus til blokken på den nye dagen', async () => {
+    await startMedRedigering([kurs]);
+    fireEvent.click(maned(3));
+    fireEvent.click(blokker('Førstehjelpskurs')[0]!);
+    await flytt('25.03.2026');
+    fireEvent.click(lukkDetaljene());
+    const [ny, ...flere] = blokker('Førstehjelpskurs');
+    expect(flere).toHaveLength(0);
+    expect(datoFor(ny!)).toBe('2026-03-25');
+    expect(document.activeElement).toBe(ny);
+    tilArsvisning(2026);
+    expect(antall()).toEqual(i(3));
+    expect(hentinger()).toHaveLength(1);
+  });
+
+  it('flyttet ut av vist måned: «Lukk» gir fokus til månedsoverskriften, og tallene i F1 flytter seg', async () => {
+    await startMedRedigering([kurs]);
+    fireEvent.click(maned(3));
+    fireEvent.click(blokker('Førstehjelpskurs')[0]!);
+    await flytt('15.05.2026');
+    fireEvent.click(lukkDetaljene());
+    expect(blokker('Førstehjelpskurs')).toHaveLength(0);
+    expect(document.activeElement).toBe(sidetittel());
+    tilArsvisning(2026);
+    expect(antall()).toEqual(i(5));
+  });
+
+  it('flyttet ut av vist dag fra en rad: «Lukk» gir fokus til dagsoversiktens overskrift', async () => {
+    const samme = [kurs, ...['Bravo', 'Charlie'].map((tittel) => ({ ...aktivitet('2026-03-18'), tittel }))];
+    await startMedRedigering(samme);
+    fireEvent.click(maned(3));
+    fireEvent.click(document.querySelector<HTMLElement>('.manedsrutenett__flere')!);
+    fireEvent.click(within(dagsoversikten()!).getByRole('button', { name: /^Førstehjelpskurs,/ }));
+    await flytt('25.03.2026');
+    fireEvent.click(lukkDetaljene());
+    expect(dagsoverskriften()!.textContent).toBe('Onsdag 18. mars 2026 – 2 aktiviteter');
+    expect(document.activeElement).toBe(dagsoverskriften());
+  });
+
+  /** The PUT gets no answer; the fetch after it shows `etter`. */
+  function bruddMedPlan(etter: Aktivitet[]) {
+    fetchMock.mockRejectedValueOnce(new TypeError('brudd'));
+    fetchMock.mockResolvedValueOnce(planSvar(etter));
+  }
+
+  it('ukjent utfall: den hentede planen viser flyttingen i F3 og F2, med nøyaktig én ny GET', async () => {
+    await startMedRedigering([kurs]);
+    fireEvent.click(maned(3));
+    fireEvent.click(blokker('Førstehjelpskurs')[0]!);
+    bruddMedPlan([{ ...kurs, startdato: '2026-03-25', sluttdato: '2026-03-25' }]);
+    await flytt('25.03.2026');
+    expect(feltene().slice(0, 3)).toEqual(['Førstehjelpskurs', '25.03.2026', '25.03.2026']);
+    expect(blokker('Førstehjelpskurs').map(datoFor)).toEqual(['2026-03-25']);
+    expect(hentinger()).toHaveLength(2);
+  });
+
+  it('dagen blir tom mens aktiviteten fra en rad redigeres: dagsoversikten lukkes, og «Lukk» gir fokus til månedsoverskriften', async () => {
+    const samme = [kurs, ...['Bravo', 'Charlie'].map((tittel) => ({ ...aktivitet('2026-03-18'), tittel }))];
+    await startMedRedigering(samme);
+    fireEvent.click(maned(3));
+    fireEvent.click(document.querySelector<HTMLElement>('.manedsrutenett__flere')!);
+    fireEvent.click(within(dagsoversikten()!).getByRole('button', { name: /^Førstehjelpskurs,/ }));
+    // The others are gone from the fetched plan too, for example deleted in another tab.
+    bruddMedPlan([{ ...kurs, startdato: '2026-05-15', sluttdato: '2026-05-15' }]);
+    await flytt('15.05.2026');
+    expect(dagsoversikten()).toBeNull();
+    fireEvent.click(lukkDetaljene());
+    expect(document.activeElement).toBe(sidetittel());
+  });
+
+  it('eneste aktivitet flyttes ut av måneden fra blokken: Esc gir fokus til månedsoverskriften', async () => {
+    await startMedRedigering([kurs]);
+    fireEvent.click(maned(3));
+    fireEvent.click(blokker('Førstehjelpskurs')[0]!);
+    await flytt('15.05.2026');
+    fireEvent.keyDown(document.activeElement!, { key: 'Escape' });
+    expect(document.activeElement).toBe(sidetittel());
+  });
+
+  it('meldingen om en ny aktivitet følger redigeringen av den, også lenken', async () => {
+    await startMedLagring([]);
+    fireEvent.click(maned(3));
+    await lagreNy();
+    expect(stripe()).toBe('Aktiviteten «Skyteøvelse» er lagret (24.03.2026–25.03.2026).');
+    fetchMock.mockImplementationOnce((url, init) =>
+      Promise.resolve(jsonSvar(200, { id: String(url).split('/').at(-1), ...(JSON.parse(String(init?.body)) as object) })),
+    );
+    fireEvent.click(blokker('Skyteøvelse')[0]!);
+    await flytt('15.05.2026');
+    fireEvent.click(lukkDetaljene());
+    expect(stripe()).toBe('Aktiviteten «Skyteøvelse» er lagret (15.05.2026). Den vises ikke i mars 2026. Gå til mai 2026 →');
+  });
+
+  it('FR-11: sluttdatoen flyttes til 31.12.2026 fra januar 2027; borte i januar 2027, beholdt i desember 2026', async () => {
+    const vinter: Aktivitet = { ...aktivitet('2026-12-30', '2027-01-02'), tittel: 'Vinterøvelse' };
+    await startMedRedigering([vinter]);
+    ga(2027);
+    fireEvent.click(maned(1));
+    fireEvent.click(blokker('Vinterøvelse')[0]!);
+    await flytt('30.12.2026', '31.12.2026');
+    fireEvent.click(lukkDetaljene());
+    // The days of December are still in the grid of January, but the month has nothing of its own.
+    expect(screen.getByText('Ingen aktiviteter er lagt inn i januar 2027.')).toBeTruthy();
+    // The block that opened it is gone, and the grid of January has none for 1 or 2 January or any other day.
+    expect(rutenett()!.querySelectorAll('.aktivitetsblokk')).toHaveLength(0);
+    expect(document.activeElement).toBe(sidetittel());
+    tilArsvisning(2027);
+    expect(antall()).toEqual(i());
+    ga(2026);
+    expect(antall()).toEqual(i(12));
+    fireEvent.click(maned(12));
+    expect(blokker('Vinterøvelse').length).toBeGreaterThan(0);
+    expect(hentinger()).toHaveLength(1);
+  });
+
+  it('datovelgeren i redigeringen åpner på vist måned', async () => {
+    await startMedRedigering([{ ...aktivitet('2026-02-25', '2026-03-03'), tittel: 'Over skiftet' }]);
+    fireEvent.click(maned(3));
+    fireEvent.click(blokker('Over skiftet')[0]!);
+    fireEvent.click(knapp('Rediger'));
+    fireEvent.click(knapp('Åpne datovelger for startdato'));
+    expect(document.querySelector('.datovelger')!.textContent).toMatch(/mars 2026/i);
+  });
+});
+
 describe('F1: «Ny aktivitet» uten hentet plan', () => {
   const NY = [aktivitet('2026-03-24', '2026-03-25')];
 

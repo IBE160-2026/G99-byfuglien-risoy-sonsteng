@@ -119,3 +119,18 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-1-5-opprette-aktivitet-i-skjema.md`
   summary: Låste tekstfelt bruker `readonly`, ikke `aria-disabled` som spesifikasjonens ordlyd.
   evidence: Review PR #14 (Elias, U4). Valget er begrunnet i Design Notes. Ansvar: Lars; presiseres ved `bmad-correct-course`.
+
+## Deferred from: bmad-build (2026-12-05) of spec-2-5-redigere-aktivitet.md
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-2-5-redigere-aktivitet.md`
+  summary: «Aktiviteten kan være lagret» og uavklart-teksten passer dårlig ved redigering.
+  evidence: Mikrotekst; Sebastian.
+- source_spec: `_bmad-output/implementation-artifacts/spec-2-5-redigere-aktivitet.md`
+  summary: Forkasting under henting etter ukjent utfall, så ny redigering, kan overskrive et sent lagret forsøk.
+  evidence: Ingen konfliktkontroll i v1.
+- source_spec: `_bmad-output/implementation-artifacts/spec-2-5-redigere-aktivitet.md`
+  summary: Origin-test for `PUT /api/activities/:id` er `it.todo`.
+  evidence: Må verifiseres før 2.5 settes til `done`; krever PR #10 i `main`. Eier: Lars.
+- source_spec: `_bmad-output/implementation-artifacts/spec-2-5-redigere-aktivitet.md`
+  summary: «Endringene er lagret.» kan være utenfor synlig område når fokus går til «Rediger».
+  evidence: Uverifisert; prøves i lavt vindu med lang merknad.

@@ -1,9 +1,9 @@
 import type { ErrorRequestHandler } from 'express';
 import type { FeilSvar } from '../../shared/api';
 import { MAX_JSON_BYTES } from '../../shared/grenser';
-import { ValideringsFeil } from '../core/aktiviteter';
+import { FinnesIkkeFeil, ValideringsFeil } from '../core/aktiviteter';
 import { StoreCorruptError, StoreWriteError } from '../core/plan-store';
-import { ApiError } from './api-error';
+import { ApiError, notFound } from './api-error';
 import { valideringsfeil } from './validering';
 
 interface ErrorResponse {
@@ -20,6 +20,12 @@ function bodyParserError(err: unknown): { type?: unknown; status?: unknown } | u
 function fromCoreError(err: unknown): ApiError | undefined {
   if (err instanceof ValideringsFeil) {
     return valideringsfeil({ felt: { ...err.feltstatus } });
+  }
+  if (err instanceof FinnesIkkeFeil) {
+    // Says nothing about earlier calls: one with unknown outcome may have been saved. [FORELØPIG]
+    return notFound(
+      'Aktiviteten finnes ikke lenger i planen, så denne lagringen ble ikke utført. Den kan være slettet i en annen fane. Kopier det du vil beholde fra skjemaet, og last siden på nytt.',
+    );
   }
   if (err instanceof StoreCorruptError) {
     return new ApiError(
