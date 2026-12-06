@@ -100,6 +100,38 @@ Sammenlignet 2026-12-05 med `integrasjon/natt-2026-12-04` (ebeb9c8, lokal): 1.6 
 
 Etter `bmad-code-review` 2026-12-06: `npm run typecheck`, `npm test` (1442 grønne) og `npm run build` grønne. Manuelle kontroller er ikke gjort.
 
+#### Review 2026-12-06 (B24, fersk context)
+
+Ny, fullstendig `bmad-code-review` etter Lars' beslutning B24 («Gjennomfør nye obligatoriske BMAD-reviews for Story 2.3, 2.4 og 2.6 i separate, ferske contexts […] Gjenbruk eksisterende rettelser og testbevis. Dokumenter de opprinnelige avvikene åpent»). Egen context, ikke den koordinerende som kjørte 2.2–2.3 og forrige review (62f06c2); fire parallelle lag (Blind Hunter, Edge Case Hunter, Verification Gap, Acceptance Auditor). Diff: `origin/feat/2-3-dagsoversikt...HEAD` (merge-base c32ccc2), bare 2.4s egne commits e8fe0bb og 62f06c2 (21 filer, +882/−20); mergene c63af9e, 2c91cdf, 9eda775 og dc23198 er ikke med. `origin/feat/2-3-dagsoversikt` er to rene dokumentcommits foran det 2.4 har merget (6a5f09c, c0ec695); de påvirker ikke diffen. Opprinnelig avvik: forrige review hoppet over CHECKPOINT og HALT under en forhåndsgodkjenning (B11); stoppunktene er denne gangen tatt, se under. Utfallene fra forrige review er vurdert på nytt, og jeg er enig i dem. Ingen funn av høy eller middels alvorlighet, ingen beslutningspunkter og ingen nye utsettelser.
+
+- [x] [Review][Patch] Testen «stopper en holdt Enter på blokken etter «Lukk», …» kontrollerer fokus på blokken bare før det stoppede tastetrykket, mens tittelen og forrige reviews notat («før og etter») lover mer [tests/client/App.test.tsx:844] (Edge Case Hunter; low). Rettet: én kontroll av `document.activeElement` etter tastetrykket. Sett rød ved midlertidig å la vernet også blurre elementet (fokus på `body`) og ved å fjerne vernet helt (den eksisterende kontrollen av `false`); vernet er gjenopprettet.
+
+**Avvist (verdikt og grunn):**
+
+- `merknader.trim()` kaster, og tomme tekstfelt ved en ødelagt planfil (Blind): `false`/`low` — `Aktivitet` har `merknader: string`, serveren renser tekstfeltene (`rensTekst`), og spesifikasjonen krever «lagret verdi vises som den er» bare for kategori og dato.
+- Fokusretur når utløseren er tilkoblet men ikke fokuserbar, når alle mål mangler, eller når planen går til `henter`/`feil` (Edge): `false` — `usePlan` erstatter aldri en vist plan med `henter`/`feil`; `Modal` fjerner `inert` i layout-opprydding før `useApenAktivitet`s layout-effekt kjører; `maned`-målet finnes alltid i F2.
+- `apneAktivitet` kalt mens en modal er åpen, og foreldet `tilstand` uten `returTil` (Edge): `low` — bakgrunnen er `inert` med modalen åpen, og planen kan ikke skifte mellom id-kontrollen og første rendering; ville krevd ekstra grener.
+- Fokusretur når aktiviteten flyttes til en annen dag (Edge, Blind): allerede ført i `deferred-work.md` (2.4, bmad-build, gjelder 2.5); ingen ny oppføring.
+- Narrator leser bare «Aktivitetsdetaljer» (Blind): allerede ført i `deferred-work.md` (2.4, eier Lars); tittelen er krevd ordrett av `epics.md`; ingen ny oppføring.
+- Merknad med bare mellomrom vises som «Ingen merknader» (Acceptance Auditor): `low` — valget er ført i Implementation Notes.
+- Selvmotsigende og utdatert prosesstekst i spesifikasjonen (status `draft`, «ikke committet», «2.2 og 2.3 er ikke implementert», `review_loop_iteration`) (Blind, Acceptance Auditor, Edge): avvist — rettingen er å endre spesifikasjonen; teksten er historikk, og frontmatter og `sprint-status.yaml` stemmer (`review`).
+- `sprint-status.yaml` endret fra `backlog` til `review` (Blind, Acceptance Auditor): `false` — satt av `bmad-build`-workflowen, og `review` er riktig til landingen.
+- «Never»-listen mot endringer i blokker og dagsoversikt (Blind): `false` — oppgaven «bruk den på blokker og rader» krever nettopp `onKeyDown={stoppHoldtEnter}`.
+- Tre kopier av `stoppHoldtEnter`, dobbelt kategoriformat, `Aktivitetsvisning` i komponentfilen, `initialFokus`-union, duplisert `LUKKEMATER`, README-avsnittet vokser (Blind): `low` — kjent og beskrevet i Design Notes; samles når 1.6 og 2.5 kommer inn i stabelen; rettingen er mer enn en direkte retting.
+- CSS-egenskapene (`overflow-wrap`, `pre-wrap`, høyrestilt «Lukk») er bare kontrollert med kildetekst (Blind, Verification Gap): `low` — jsdom kan ikke observere layout; kontrollert i hodeløs Edge i byggeøkten, og står i manuelle kontroller.
+- Samspill med D2-meldingen (`ventendeMelding`) er ikke testet (Blind): `low` — F3 kan ikke åpnes mens skjemaet er åpent, og meldingen settes inn to bilder etter at skjemaet er lukket.
+- Manglende KI-logg og testplanoppføring i diffen (Blind, Acceptance Auditor): avvist — KI-logg skrives ikke i denne økten, og `testplan.md` føres ikke per story; NFR-6-testmengden er allerede oppført der.
+- Enter og mellomrom ikke prøvd ende til ende i jsdom, og NFR-6 ikke formelt målt (Acceptance Auditor): `low` — jsdom kan ikke aktivere knapper med tast; føres som manuelle kontroller.
+
+**Testbevis som er gjenbrukt uten ny kjøring:** e2e (Playwright, Edge 158.0.4370.61, `kjoring-B21`, 8/8 OK mot 2.6, som inneholder 2.4) og den foreløpige NFR-6-målingen (`nfr6-msedge.json`, ikke kalibrert, ikke formell). Narrator og visuell kontroll (Edge/Chrome, projektor, rad i dagsoversikten og høyrestilt «Lukk») er ikke gjort og står som manuelle kontroller.
+
+**Stoppunkter (B24):** CHECKPOINT (steg 1) lagt fram for Lars; svar 2026-12-06: «1» (fortsett med fire parallelle reviewlag).
+**Stoppunkter (B24):** steg 4, patchvalg, lagt fram for Lars; svar 2026-12-06, ordrett: «Jeg godkjenner alternativ 1, ‹Apply every patch›, ved stoppunktet i Story 2.4. Gjennomfør den foreslåtte testrettelsen og nødvendig etterkontroll. Ferdigstill reviewen gjennom korrekt BMAD-workflow. Behold status review dersom prosjektets ferdigdefinisjon ikke er oppfylt.»
+
+Etter patchen: `npm run typecheck`, `npx vitest run` (49 filer, 1442 grønne) og `npm run build` grønne, kjørt sekvensielt. Status settes til `review`, ikke `done` (Lars 2026-12-06: `done` først når prosjektets ferdigdefinisjon er oppfylt: akseptansekriteriene verifisert også manuelt, CI grønn, PR godkjent av et annet gruppemedlem og KI-loggen kontrollert; en utsatt decision-needed regnes som uløst, og det finnes ingen). Manuelle kontroller (Narrator, projektor, rad og høyrestilt «Lukk», NFR-6 formelt) er ikke gjort.
+
+**Stoppunkter (B24):** steg 7, avsluttende valg: «3 Done», valgt av koordinatoren (KI) 2026-12-06 på grunnlag av Lars' ordrette instruks under, ikke som eget svar fra Lars på dette stoppunktet. Steg 7: avsluttet etter Lars' instruks om å ferdigstille reviewen («Ferdigstill reviewen gjennom korrekt BMAD-workflow. Behold status review dersom prosjektets ferdigdefinisjon ikke er oppfylt.»). Status beholdes som `review`.
+
 ## Implementation Notes
 
 **Etter review (2026-12-05):** to funn rettet. Ikke committet: øyeblikksbilde i `refs/snapshots/2-4`, utgangspunkt `refs/snapshots/2-3`. Høyrestilt «Lukk» er ikke sett i nettleser. Manuelle kontroller (Chrome, Edge, projektor, Narrator, NFR-6) er ikke gjort.

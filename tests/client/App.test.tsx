@@ -851,6 +851,7 @@ describe('F3: aktivitetsdetaljer', () => {
     // jsdom does not turn a key into a click, so only the stopped key press is observable here.
     expect(fireEvent.keyDown(blokken, { key: 'Enter', repeat: true })).toBe(false);
     expect(detaljene()).toBeNull();
+    expect(document.activeElement).toBe(blokken);
   });
 
   it.each([
