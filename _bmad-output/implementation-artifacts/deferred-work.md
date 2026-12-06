@@ -42,13 +42,14 @@
 
 - source_spec: `_bmad-output/implementation-artifacts/spec-3-7a-atomisk-fullforing-pa-serveren.md`
   summary: `strukturdetaljer` mister feltnavnet når det ukjente feltet heter `__proto__`.
-  evidence: Prøvd i review 4.12: svaret er `{ indeks, felt: {} }`. Gjelder også `POST /api/activities` og fantes før storyen. Eier: den som neste gang endrer `server/http/validering.ts`.
+  evidence: Prøvd i review 4.12: svaret er `{ indeks, felt: {} }`. Gjelder også `POST /api/activities` og fantes før storyen. Eier: Lars (3.7a-eier; avgjort av Lars 2026-12-06 i code review): rettes i egen oppfølging (`Object.create(null)` og test på begge rutene) etter at `validering.ts`-konflikten mot 2.5/2.6 er løst.
 - source_spec: `_bmad-output/implementation-artifacts/spec-3-7a-atomisk-fullforing-pa-serveren.md`
   summary: Filhodet i `shared/api.ts` sier at planen er uendret også ved `INTERNAL_ERROR`.
   evidence: Testen «feil etter vellykket rename» viser at aktivitetene kan være lagret. Eier: Elias.
+  status: Lukket 2026-12-06: Elias rettet filhodet i 5779329 (2026-12-05), kommet inn med main-mergen; det står nå «500 INTERNAL_ERROR: unknown outcome; a change may have been saved». Verifisert i `shared/api.ts` på 062939a.
 - source_spec: `_bmad-output/implementation-artifacts/spec-3-7a-atomisk-fullforing-pa-serveren.md`
   summary: Meldingene fra `error-handler.ts` som når `/api/review/commit`, passer ikke for fullføringen: `INTERNAL_ERROR` ber brukeren prøve igjen (kan gi dobbel lagring), `STORE_WRITE_FAILED` sier at planen er uendret, 413 ber om en mindre endring, og ugyldig JSON ber om omlasting (gjennomgangen går tapt).
-  evidence: 3.7b må bruke egne tekster og behandle `INTERNAL_ERROR` som ukjent utfall. Eiere: Sebastian (3.7b, ordlyd) og Elias (feilhåndtereren).
+  evidence: 3.7b må bruke egne tekster og behandle `INTERNAL_ERROR` som ukjent utfall. Dobbel lagring ved ukjent utfall dekkes av 3.7b-kriteriene i `epics.md`: ingen automatisk gjentakelse, sperret knapp mens kallet pågår og til planen er hentet, og sammenligning av planen (lagret / ikke funnet / uavklart). Kriteriene sier ikke hva klienten viser ved `VALIDATION_FAILED` uten `details` (413, ugyldig JSON, 403); det avgjøres i 3.7b av Sebastian, sammen med ordlyden. Eiere: Sebastian (3.7b, ordlyd) og Elias (feilhåndtereren).
 - source_spec: `_bmad-output/implementation-artifacts/spec-3-7a-atomisk-fullforing-pa-serveren.md`
   summary: Origin-kontrollen er ikke verifisert i en test på denne branchen (N7).
   evidence: PR #10 er ikke i `main`. Etter at #10 er merget, merges `main` inn og `it.todo` erstattes av testen før storyen settes til ferdig. Eier: Lars.

@@ -2,7 +2,7 @@
 title: 'Story 3.7a: Atomisk fullføring på serveren'
 type: 'feature'
 created: '2026-12-02'
-status: 'in-review'
+status: 'review'
 route: 'dispatch'
 review_loop_iteration: 0
 baseline_commit: '3bc11cd025260440091c7e175715b367a2ecf611'
@@ -196,6 +196,29 @@ Ingen nye punkter er ført i `deferred-work.md`; de tre over fantes der fra før
 **Kontroller etter review (ingen kodeendring):** `npm run typecheck` uten feil, `npm test` 469 grønne i 29 filer, `npm run build` grønn. CI på PR #20 var grønn (Node 24 og 26) ved review; PR-godkjenning fra et annet gruppemedlem og kontrollert KI-logg gjenstår.
 
 **Status:** statusen i `sprint-status.yaml` er ikke endret (`in-progress`) og specens status står på `in-review`. Reviewen ga ingen åpne funn, men «ferdig» etter arbeidsreglene krever også godkjenning fra et annet gruppemedlem og kontrollert KI-logg, og denne reviewen er gjort av en KI-agent. Gruppen setter videre status når disse er på plass.
+
+### Review 2026-12-06 (fersk context, stoppunkter lagt fram for Lars)
+
+Tredje runde, `bmad-code-review` i fersk context etter at Lars valgte å gå veien om workflowen (forrige runde, 062939a, hoppet over CHECKPOINT og HALT). Mål: `origin/main...HEAD` (main 090fc21, head 062939a), avgrenset til `server/ shared/ tests/ client/` (9 filer, +804/−38). Main-mergen (#8–#10, 7d813d4) ligger i main og er ikke med i diffen; `.logs/`, spec, `deferred-work.md` og `sprint-status.yaml` er lest av meg, ikke av reviewlagene. Fire lag som egne underagenter: Blind Hunter (BH), Edge Case Hunter (EC), Verification Gap (VG) og Acceptance Auditor (AA). CHECKPOINT besvart av Lars: «Fortsett (anbefalt)». AA fant ingen brudd på AC1–AC5, matrisen eller «Never»-listen. VG fant ingen gap. 0 `decision-needed` (D1 løst som defer), 1 `patch`, 2 `defer`, 11 avvist (gruppert etter årsak).
+
+- [x] [Review][Defer] `strukturdetaljer` mister feltnavnet `__proto__` [server/http/validering.ts] — deferred: pre-existing (Elias, 74ea409), flyttet til `validering.ts` i 3.7a. BH, EC og VG fant det uavhengig; VG prøvde i node: `JSON.stringify` gir `{"felt":{}}`, kallet avvises likevel. Gjelder også `POST /api/activities`. Verdikt low. **D1 løst av Lars 2026-12-06 (valg 1):** beholdes som defer med Lars (3.7a-eier) som navngitt eier; rettes i egen oppfølging (`Object.create(null)` og test på begge rutene) etter at `validering.ts`-konflikten mot 2.5/2.6 er løst.
+- [x] [Review][Patch] `deferred-work.md`: filhodepunktet er utdatert, og punktet om feilhåndtererens meldinger mangler henvisning til 3.7b-kriteriene [_bmad-output/implementation-artifacts/deferred-work.md] — Filhodet i `shared/api.ts` sier nå «500 INTERNAL_ERROR: unknown outcome; a change may have been saved» (Elias, 5779329, 2026-12-05, kommet inn med main-mergen); punktet «Filhodet … sier at planen er uendret» stemmer ikke lenger og lukkes. Punktet om feilhåndtererens meldinger får en henvisning til hvilke 3.7b-kriterier som dekker risikoen for dobbel lagring (ingen automatisk gjentakelse, sperret knapp under kallet og til planen er hentet, sammenligning av planen) og påpeker at 3.7b-kriteriene ikke sier hva klienten viser ved `VALIDATION_FAILED` uten `details` (413, ugyldig JSON, 403). Ingen eier flyttes.
+- [x] [Review][Defer] Ingen idempotens eller duplikatkontroll; «prøv igjen» etter `INTERNAL_ERROR`, tapt svar eller dobbeltklikk kan gi dobbel lagring [server/http/review.ts, server/core/fullforing.ts] — deferred: føres allerede som triage nr. 15/16 (2026-12-04) og i `deferred-work.md`. Funnet av BH og EC. Avgrensningen er kontrollert mot Story 3.7b i `epics.md` og er korrekt: 3.7b-kriteriene krever at kallet ikke gjentas automatisk, at «Fullfør og lagre» er sperret mens kallet pågår (dobbeltklikk gir ett kall) og utilgjengelig til planen er hentet, og at planen sammenlignes med planen før kallet (lagret, ikke funnet, uavklart; nytt forsøk ved uavklart krever bekreftelse). Ingen idempotensnøkkel er et bevisst valg (spinen: Deferred). Eier: 3.7b (Sebastian), uendret. Gjenstående rest: kravene sier ikke hva som vises ved `VALIDATION_FAILED` uten `details` (413, ugyldig JSON, 403); sporet i `deferred-work.md` (patch over).
+
+**Status (Lars 2026-12-06):** D1 løst som defer (valg 1, eier Lars) og P1 gjennomført (valg 1, «Apply every patch»). Alle decision-needed og patcher er løst, og spec-status og `sprint-status.yaml` settes til `review`. `done` settes først når prosjektets DoD er oppfylt (godkjenning fra et annet gruppemedlem, grønn CI og kontrollert KI-logg). Spec-frontmatter sto på `in-review`, som ikke er en gyldig status, og er rettet til `review`. Design Notes sier fortsatt at filhodet i `shared/api.ts` angir uendret plan ved `INTERNAL_ERROR`; det er utdatert (Elias, 5779329) og ligger i det frosne/historiske avsnittet.
+
+**Avvist**
+- Strukturfeil skjuler verdifeil og antallet i meldingen undertelles (BH): som triage nr. 6/7; matrisen krever at strukturfeil meldes før verdifeil, og en rettelse ville endre den frosne matrisen.
+- 403 mangler i `CommitRequest`-kommentaren (BH): falsk. Filhodet i `shared/api.ts` lister 403 for Host/Origin for hele API-et.
+- `details` mangler også for andre 4xx fra body-parseren (EC): falsk. Prøvd i node med `express.json()`: `charset=utf-16` og `Content-Encoding: br` gir begge 400 (`entity.parse.failed`), og kommentaren sier «bare når `express.json()` avviser kroppen» om 400.
+- Ingen direkte enhetstester av kjernen (`byggAlle`, `byggAktivitet`, kastende `lagId`) (BH): lav; grenene dekkes gjennom HTTP og mutasjonene M1–M5, og en `lagId` som kaster er ikke en situasjon appen kan komme i.
+- Tom liste mot korrupt planfil gir 200 (BH, EC): AC5 og matrisen krever tom liste uten skriving; en lesing ville endre kravet.
+- Ingen øvre grense for antall aktiviteter og stor feilrespons (BH, EC): som triage nr. 1; nås bare med en håndlaget forespørsel fra lokal maskin bak Origin-kontrollen, og fiksen krever en ny grense i `shared/`.
+- Tester med reelle ventetider (BH): lav; `vent(50)` kan bare gi en negativ kontroll som passerer uten å fange feil (M5 gjorde den rød, 8 røde), ikke en falsk feil, og 2 s-grensen brukes bare ved feil.
+- Mangler testplan- og KI-logg-endringer (BH): falsk. `docs/testplan/testplan.md` lister ikke ruter per story, og KI-logg føres etter økten og først etter godkjenning (CLAUDE.md).
+- Dupliserte [FORELØPIG]-tekster og blandet språk i kommentarer (BH): kosmetisk.
+- Commit-meldingen til 6c6ba81 sier at N7 gjenstår (EC): historikk; N7 er lukket i 7d813d4 og testene finnes.
+- Den tekniske noten i `epics.md` sier at `PlanStore` «får en operasjon» (AA): akseptansekriteriet («én operasjon i `PlanStore`-køen») er oppfylt med `endre()`, begrunnet i Design Notes og «Never»-listen; en endring av noten er en presisering for gruppen, ikke en kodefeil.
 
 ## Design Notes
 
