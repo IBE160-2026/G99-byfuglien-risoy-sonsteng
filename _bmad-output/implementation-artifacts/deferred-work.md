@@ -175,6 +175,7 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-2-5-redigere-aktivitet.md`
   summary: «Endringene er lagret.» kan være utenfor synlig område når fokus går til «Rediger».
   evidence: Uverifisert; prøves i lavt vindu med lang merknad.
+  status: Lukket 2026-12-06 (B21): bekreftelsen flyttet ned til knappene og rulles til synlig område; H5 (1366×600, Edge) viser meldingen innenfor vinduet. Se specen.
 
 ## Deferred from: PR review (2026-12-05) of spec-2-5-redigere-aktivitet.md
 

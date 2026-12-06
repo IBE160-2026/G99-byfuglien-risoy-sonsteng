@@ -3,7 +3,7 @@
  * the same modal, between the details (F3) and the form for editing (F4). Later
  * stories add their views to `visning`.
  */
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { Aktivitet } from '../../../shared/api';
 import { Modal } from '../felles/Modal';
 import { useSkjemaramme } from './AktivitetSkjema';
@@ -34,6 +34,7 @@ export function AktivitetModal({ aktivitet, visning, onVisning, onLukk, ...grunn
   const [lagret, setLagret] = useState(false);
   const tittelRef = useRef<HTMLInputElement>(null);
   const redigerRef = useRef<HTMLButtonElement>(null);
+  const meldingRef = useRef<HTMLParagraphElement>(null);
   const forrigeVisning = useRef(visning);
   const redigerer = visning === 'rediger';
 
@@ -44,6 +45,11 @@ export function AktivitetModal({ aktivitet, visning, onVisning, onLukk, ...grunn
     (visning === 'rediger' ? tittelRef : redigerRef).current?.focus();
   }, [visning]);
 
+  // Focus stays on «Rediger»; the message below the buttons is only brought into view (B21).
+  useEffect(() => {
+    if (lagret && !redigerer) meldingRef.current?.scrollIntoView?.({ block: 'nearest' });
+  }, [lagret, redigerer]);
+
   // F3 has nothing to fill in, so focus starts on the dialog itself [FORELØPIG].
   return (
     <Modal
@@ -52,10 +58,6 @@ export function AktivitetModal({ aktivitet, visning, onVisning, onLukk, ...grunn
       escSperret={redigerer && ramme.lagrer}
       initialFokus="dialog"
     >
-      {/* Outside both views, so the live region exists before the message comes. */}
-      <div className="aktivitetsmodal__melding" aria-live="polite">
-        {lagret && !redigerer && <p>{LAGRET}</p>}
-      </div>
       {redigerer ? (
         <RedigerAktivitet
           {...grunnlag}
@@ -80,6 +82,11 @@ export function AktivitetModal({ aktivitet, visning, onVisning, onLukk, ...grunn
           onLukk={onLukk}
         />
       )}
+      {/* After the view with the buttons, so it is seen with them also in a low window (B21).
+          Outside the views, so the live region exists before the message comes. */}
+      <div className="aktivitetsmodal__melding" aria-live="polite">
+        {lagret && !redigerer && <p ref={meldingRef}>{LAGRET}</p>}
+      </div>
     </Modal>
   );
 }
