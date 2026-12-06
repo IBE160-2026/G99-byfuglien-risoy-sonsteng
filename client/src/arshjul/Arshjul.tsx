@@ -2,12 +2,16 @@
  * The year wheel (UX-DR13, UX-DR15): an SVG circle with twelve equal sectors,
  * January from 12 o'clock and the months clockwise. Everything is calculated in
  * real pixels from the diameter, so the text keeps its size when the wheel grows.
+ * Each month shows its number of activities, badges for its two largest
+ * categories and the number outside them (FR-12, FR-13).
  *
  * The wheel is one tab stop with a roving tabindex. The months have no function
  * yet, so they are not buttons; Story 2.1 gives them one.
  */
 import { useLayoutEffect, useRef, useState, type KeyboardEvent, type RefObject } from 'react';
 import type { Aktivitet } from '../../../shared/api';
+import { Kategorimerke } from '../felles/Kategorimerke';
+import { kategorifordeling, type Kategoriantall } from './kategorifordeling';
 import './Arshjul.css';
 
 /** Short name shown in the wheel, and the full name used in the accessible name. */
@@ -43,6 +47,18 @@ const RINGBREDDE = 3;
 /** How far outside the sector the middle of the white gap and of the focus ring lie. */
 const LUFTRING_UT = HALV_LINJE + RINGBREDDE / 2;
 const FOKUSRING_UT = LUFTRING_UT + RINGBREDDE;
+
+/** The middle of each month's text, as a share of the radius. */
+const TEKSTRADIUS = 0.79;
+/**
+ * The middle of each line of a month, in px from that point. The distances keep
+ * apart both the line heights in global.css and the taller font boxes of Segoe UI;
+ * the whole block fits inside every sector at the smallest diameter, also with
+ * three digits in the count and the badges.
+ */
+const LINJE = { navn: -58, antall: -27, merker: 4, rest1: 27.5, rest2: 50, ingen1: 4, ingen2: 26.5 } as const;
+/** The area the badges are centred in: wider than two badges with three digits. */
+const MERKEFLATE = { bredde: 150, hoyde: 28 } as const;
 
 /** The diameter for the room left in the window when `over` px are taken above the wheel. */
 function diameterFor(vindushoyde: number, over: number): number {
@@ -101,8 +117,15 @@ function sektorbane(midten: number, indre: number, ytre: number, indeks: number,
   ].join(' ');
 }
 
-function antallTekst(antall: number): string {
-  return `${antall} ${antall === 1 ? 'aktivitet' : 'aktiviteter'}`;
+function aktiviteterOrd(antall: number): string {
+  return antall === 1 ? 'aktivitet' : 'aktiviteter';
+}
+
+/** «Mars 2026, 6 aktiviteter: Ø 3, U 2, S 1» (UX-DR15): the whole distribution, not just the badges. */
+function manedsnavn(maned: string, ar: number, antall: number, fordeling: readonly Kategoriantall[]): string {
+  const navn = `${maned} ${ar}, ${antall} ${aktiviteterOrd(antall)}`;
+  if (fordeling.length === 0) return navn;
+  return `${navn}: ${fordeling.map((k) => `${k.kode} ${k.antall}`).join(', ')}`;
 }
 
 /** The month (1–12) a key moves the focus to, or undefined for other keys. Goes round the wheel. */
@@ -174,8 +197,10 @@ export function Arshjul({ ar, perManed, tabulatormaned, onTabulatormaned }: Arsh
         </text>
         {MANEDER.map(([kort, fullt], indeks) => {
           const maned = indeks + 1;
-          const antall = perManed[indeks]?.length ?? 0;
-          const { x, y } = punkt(midten, ytre * 0.71, (indeks + 0.5) * GRADER_PER_MANED);
+          const aktiviteter = perManed[indeks] ?? [];
+          const antall = aktiviteter.length;
+          const { alle, storste, ovrige } = kategorifordeling(aktiviteter);
+          const { x, y } = punkt(midten, ytre * TEKSTRADIUS, (indeks + 0.5) * GRADER_PER_MANED);
           return (
             <g
               key={kort}
@@ -184,26 +209,53 @@ export function Arshjul({ ar, perManed, tabulatormaned, onTabulatormaned }: Arsh
               }}
               className="arshjul__maned"
               role="img"
-              aria-label={`${fullt} ${ar}, ${antallTekst(antall)}`}
+              aria-label={manedsnavn(fullt, ar, antall, alle)}
               tabIndex={maned === tabulatormaned ? 0 : -1}
               onFocus={() => onTabulatormaned(maned)}
               onKeyDown={(hendelse) => vedTast(hendelse, maned)}
             >
               <path className="arshjul__sektor" d={sektorbane(midten, indre, ytre, indeks)} />
-              <text className="arshjul__navn" x={x} y={y - 37}>
+              <text className="arshjul__navn" x={x} y={y + LINJE.navn}>
                 {kort}
               </text>
-              <text className="arshjul__antall" x={x} y={y - 9}>
+              <text className="arshjul__antall" x={x} y={y + LINJE.antall}>
                 {antall}
               </text>
               {antall === 0 && (
                 // Two lines, so the text fits inside the sector at the smallest diameter.
                 <text className="arshjul__ingen">
-                  <tspan x={x} y={y + 19}>
+                  <tspan x={x} y={y + LINJE.ingen1}>
                     Ingen{' '}
                   </tspan>
-                  <tspan x={x} y={y + 38}>
+                  <tspan x={x} y={y + LINJE.ingen2}>
                     aktiviteter
+                  </tspan>
+                </text>
+              )}
+              {storste.length > 0 && (
+                // HTML, so the wheel uses the same badge as the key beside it.
+                <foreignObject
+                  className="arshjul__merkeflate"
+                  x={avrund(x - MERKEFLATE.bredde / 2)}
+                  y={avrund(y + LINJE.merker - MERKEFLATE.hoyde / 2)}
+                  width={MERKEFLATE.bredde}
+                  height={MERKEFLATE.hoyde}
+                >
+                  <div className="arshjul__merker">
+                    {storste.map((k) => (
+                      <Kategorimerke key={k.kode} kode={k.kode} antall={k.antall} />
+                    ))}
+                  </div>
+                </foreignObject>
+              )}
+              {ovrige > 0 && (
+                // Always two lines. The wording is [FORELØPIG].
+                <text className="arshjul__ovrige">
+                  <tspan x={x} y={y + LINJE.rest1}>
+                    +{ovrige} {ovrige === 1 ? 'øvrig' : 'øvrige'}{' '}
+                  </tspan>
+                  <tspan x={x} y={y + LINJE.rest2}>
+                    {aktiviteterOrd(ovrige)}
                   </tspan>
                 </text>
               )}
