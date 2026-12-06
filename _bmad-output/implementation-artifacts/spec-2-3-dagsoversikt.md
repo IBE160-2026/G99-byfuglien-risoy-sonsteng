@@ -148,6 +148,8 @@ Ny, fullstendig `bmad-code-review` etter beslutning B24 (Lars Tellef Risøy 2026
 
 **Steg 5 og 6:** Ingen `patch`-funn, så steg 5 ble ikke lagt fram. Steg 6: den utsatte decision-needed regnes som uløst (Lars), så Lars' regel om `review` gjelder ikke ennå, og status forblir `in-progress` (spec og `sprint-status.yaml`). Ingen `done` er satt. Når B20 er avklart og eventuell patch er gjort, settes status til `review`, og `done` først når DoD er oppfylt.
 
+**Stoppunkt steg 7 (avsluttende valg):** Lars svarte «3 Ferdig» 2026-12-06; workflowen er avsluttet. Alle stoppunkter i denne runden (CHECKPOINT: «Fortsett»; decision-needed: «3»; steg 7: «3 Ferdig») er besvart av Lars via koordinatoren.
+
 ## Implementation Notes
 
 **Etter review (2026-12-05):** tre funn rettet; full verifikasjon grønn (resultat i sluttrapporten for dagen). Ikke committet: øyeblikksbilde i `refs/snapshots/2-3`, utgangspunkt `refs/snapshots/2-2` (baseline_commit i frontmatter er siste commit, fra 2.1). Manuelle kontroller er ikke gjort.
