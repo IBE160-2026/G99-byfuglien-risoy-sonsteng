@@ -176,6 +176,8 @@ Resultat: 0 `decision-needed`, 0 `patch`, 0 `defer`; alle funn fra lagene (Blind
 - (low) `aria-describedby` byttes mot årsaken mens knappen er utilgjengelig; flere `role="status"`-områder; «Slett» uten ekstra signal (Blind, Acceptance): vedtatt og testet atferd; samme mønster som lagring i 1.5; Narrator-kontroll gjenstår.
 - (utenfor reviewen) manglende testplan-, README- og KI-loggoppdatering og manuell verifikasjon (Blind, Acceptance): prosess; manuelle kontroller står under Verification.
 
+**Steg 7 (avsluttende valg), 2026-12-06:** Reviewagenten la ikke fram steg 7 selv (avvik). Koordinatoren la det fram for Lars Tellef Risøy samme dag; svaret var «3 Ferdig». Workflowen er avsluttet; status `review` (Lars' statusregel: `done` først når prosjektets DoD er oppfylt).
+
 ## Design Notes
 
 - **Ikke commit, push eller opprett PR** i denne gjennomføringen, og ikke bytt branch: all endring blir liggende ucommittet i arbeidskatalogen til Lars har kontrollert KI-loggen og gitt klarsignal (Lars 2026-12-05).
