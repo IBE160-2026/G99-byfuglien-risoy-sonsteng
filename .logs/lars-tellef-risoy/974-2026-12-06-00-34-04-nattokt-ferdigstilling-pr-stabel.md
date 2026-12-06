@@ -12,8 +12,8 @@ Selvstendig nattøkt 05.–06.12.2026: ferdigstille Lars' åpne PR-er, rette D2,
 ### Resultat
 - Heads (alle pushet, CI grønn): #13 ab3bedb, #14 d6e211a (D2), #17 78f1fee, #18 596f7e4, #19 6f19462, #20 062939a, #21 4f1d2f8, #22 a024d2c, #23 5f35ad8, #24 7307fdf, #25 d58177f, #26 c32ccc2, #27 c63af9e, #28 e67a49e, #29 1990160, #30 7a904de, #31 0fe2405.
 - Origin-tester (AD-1) for 3.7a, PUT og DELETE, mutasjonsprøvd. D2 også for slettemeldingene i 2.6.
-- Reviewer: 1.4, 2.1–2.6 og 3.7a; decision-needed ført i specene, ikke avgjort. sprint-status satt av workflowene; ingen `done`.
-- e2e (Edge/Chrome 158) mot 1990160: 7/8 OK, H5 feiler (synlighet i lavt vindu). NFR-6-prøve: alle 30 målinger per nettleser < 1 s, høyeste 43,4 ms – foreløpig, ikke kalibrert. C-5-forkontroll fra ren klone grønn (ikke formell C-5).
+- Reviewer: 1.4, 2.1–2.6 og 3.7a; decision-needed ført i specene, ikke avgjort. [Tillegg 2026-12-06, B27: reviewene hoppet over workflowens stoppunkter (CHECKPOINT/HALT) under B11, og 2.3, 2.4 og 2.6 ble ikke kjørt i egen, fersk context. Rettet med nye reviews av 2.3, 2.4, 2.6 og 3.7a og etterkontroll for 1.4, 2.1, 2.2 og 2.5; se sesjonsloggen for 2026-12-06.] sprint-status satt av workflowene; ingen `done`.
+- e2e (Edge/Chrome 158) mot 1990160: 7/8 OK, H5 feiler (synlighet i lavt vindu). NFR-6-prøve: 15 målinger per nettleser, 30 totalt, alle < 1 s, høyeste 43,4 ms – foreløpig, ikke kalibrert; koden (1990160) manglet 1.4, så formell måling må gjøres på samlet kode. [Rettet 2026-12-06 etter B27; opprinnelig stod det feilaktig «30 målinger per nettleser».] C-5-forkontroll fra ren klone grønn (ikke formell C-5).
 - Eval-fasitutkast v0.1 (85 aktiviteter) isolert fra demo-svar, validator grønn, krysskontrollert; D13 og B3 rettet.
 - KI-loggutkast (ikke godkjent) utenfor repoet: `nattarbeid-2026-12-05/ki-logg-utkast/`.
 
