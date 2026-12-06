@@ -1,0 +1,54 @@
+/* Month navigation (Manedsnavigasjon.tsx). Uses only the tokens from styles/global.css (AD-15). */
+
+.manedsnavigasjon {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+  font: var(--font-label);
+  font-variant-numeric: tabular-nums;
+}
+
+.manedsnavigasjon__knapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--space-target-min);
+  min-height: var(--space-target-min);
+  padding: 0 var(--space-2);
+  border: 2px solid transparent;
+  border-radius: var(--radius-full);
+  background: var(--color-background);
+  color: var(--color-text);
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* The page title; its typography comes from .page-title in styles/global.css. */
+.manedsnavigasjon__tittel {
+  text-align: center;
+  /* With the gap, room for the focus ring, so it does not cover the separators. */
+  margin: 0 var(--space-1);
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-md);
+  white-space: nowrap;
+}
+
+.manedsnavigasjon__skille {
+  color: var(--color-text-muted);
+}
+
+/* In wide windows the three month slots keep a width that holds «September 2026»,
+   so what follows them does not move when the month changes. In em, as the two
+   font sizes differ. With these widths the top bar does not fit on one line at
+   1366 px, so narrower windows size the slots by their text. */
+@media (min-width: 1440px) {
+  .manedsnavigasjon__nabo {
+    min-width: 9em;
+  }
+
+  .manedsnavigasjon__tittel {
+    min-width: 8.5em;
+  }
+}

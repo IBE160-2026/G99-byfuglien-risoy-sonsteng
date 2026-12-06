@@ -5,7 +5,7 @@
  */
 import { useEffect, useId, useLayoutEffect, useRef, useState, type FormEvent } from 'react';
 import { Aktivitet, AktivitetInput } from '../../../shared/api';
-import { tolkVisningsdato } from '../../../shared/dato';
+import { tolkVisningsdato, type Maned } from '../../../shared/dato';
 import { FELTNAVN, valider, type AktivitetFelter, type Feltnavn, type Feltstatuser } from '../../../shared/valider';
 import { Modal } from '../felles/Modal';
 import { avklarOppretting, utforSkriving, type BekreftetFeil } from '../lagring/lagringsutfall';
@@ -90,6 +90,8 @@ function serverfeil(felt: BekreftetFeil['felt']): Feltstatuser {
 interface NyAktivitetModalProps {
   /** Today as ÅÅÅÅ-MM-DD. */
   idag: string;
+  /** The month shown when the form is opened from the month view; the date pickers open on it. */
+  startmaned?: Maned;
   /** The plan the client has, or null when it has not been fetched. */
   aktiviteter: Aktivitet[] | null;
   /** The whole plan after a change. */
@@ -106,7 +108,7 @@ interface NyAktivitetModalProps {
   onLukk: () => void;
 }
 
-export function NyAktivitetModal({ idag, aktiviteter, onPlanEndret, startHenting, onLagret, onLukk }: NyAktivitetModalProps) {
+export function NyAktivitetModal({ idag, startmaned, aktiviteter, onPlanEndret, startHenting, onLagret, onLukk }: NyAktivitetModalProps) {
   const [felter, setFelter] = useState(TOMME_FELTER);
   const [feltfeil, setFeltfeil] = useState<Feltstatuser>({});
   const [fase, setFase] = useState<Fase>({ navn: 'skjema' });
@@ -308,6 +310,7 @@ export function NyAktivitetModal({ idag, aktiviteter, onPlanEndret, startHenting
             etikett="Startdato (obligatorisk)"
             feltnavn="startdato"
             idag={idag}
+            startmaned={startmaned}
             verdi={felter.startdato}
             onEndre={endre('startdato')}
             feil={feltfeil.startdato}
@@ -317,6 +320,7 @@ export function NyAktivitetModal({ idag, aktiviteter, onPlanEndret, startHenting
             etikett="Sluttdato (obligatorisk)"
             feltnavn="sluttdato"
             idag={idag}
+            startmaned={startmaned}
             verdi={felter.sluttdato}
             onEndre={endre('sluttdato')}
             feil={feltfeil.sluttdato}

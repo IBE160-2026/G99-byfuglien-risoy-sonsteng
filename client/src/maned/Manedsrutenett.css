@@ -1,0 +1,60 @@
+/* Month grid (Manedsrutenett.tsx). Uses only the tokens from styles/global.css (AD-15). */
+
+.manedsrutenett__status:empty {
+  margin: 0;
+}
+
+.manedsrutenett {
+  width: 100%;
+  table-layout: fixed;
+  /* Separate borders, so the outer corners can be round. */
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--color-line-hairline);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.manedsrutenett th {
+  padding: var(--space-2) var(--space-3);
+  text-align: left;
+  vertical-align: top;
+  font: var(--font-label);
+  font-variant-numeric: tabular-nums;
+}
+
+.manedsrutenett__ukekolonne {
+  width: calc(2 * var(--space-target-min) + var(--space-3));
+}
+
+.manedsrutenett tbody th {
+  white-space: nowrap;
+}
+
+.manedsrutenett tbody th,
+.manedsrutenett td {
+  border-top: 1px solid var(--color-line-hairline);
+}
+
+.manedsrutenett th + th,
+.manedsrutenett td {
+  border-left: 1px solid var(--color-line-hairline);
+}
+
+/* The height is chosen so that six weeks with the empty-month text fit at 1920 x 960
+   in headless Edge. Story 2.2 decides the row heights with activity blocks. */
+.manedsrutenett__dag {
+  height: calc(2.75 * var(--space-target-min));
+  padding: var(--space-2) var(--space-3);
+  vertical-align: top;
+  font: var(--font-label);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Days outside the month: panel background and a muted, lighter date. */
+.manedsrutenett__dag--utenfor {
+  background: var(--color-panel);
+  color: var(--color-text-muted);
+  font: var(--font-body);
+  font-variant-numeric: tabular-nums;
+}
