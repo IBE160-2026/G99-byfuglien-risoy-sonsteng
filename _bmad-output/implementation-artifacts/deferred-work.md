@@ -114,6 +114,75 @@
   summary: Narrator kan lese bare «Aktivitetsdetaljer» ved åpning.
   evidence: Uverifisert; prøves manuelt. Eier: Lars.
 
+## Deferred from: bmad-build review (2026-12-03) of spec-1-6-feltvalidering-feiloppsummering-og-merknadsgrense.md
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-6-feltvalidering-feiloppsummering-og-merknadsgrense.md`
+  summary: Avklares lagringsutfallet mens «Forkaste endringene?» står, får meldingen øverst ikke fokus, og den blir kanskje ikke lest opp når skjemaet vises igjen (maybe-false; medium hvis det stemmer, ikke verifisert).
+  evidence: Fokus kan ikke settes på skjult innhold. Avgjøres ved å prøve i Windows Narrator: «Avbryt» under henting, vent på svaret, «Fortsett redigeringen».
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-6-feltvalidering-feiloppsummering-og-merknadsgrense.md`
+  summary: Omlasting, lukking av fanen og tilbakeknappen forkaster et endret eller uavklart skjema uten spørsmål (low).
+  evidence: Ingen `beforeunload`-håndtering i klienten; slik også i 1.5. Story 1.6 gjelder «Avbryt» og Esc.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-6-feltvalidering-feiloppsummering-og-merknadsgrense.md`
+  summary: Observert ustabilitet i `tests/client/NyAktivitetModal.test.tsx` (løst 2026-12-03: ubesvarte skrivekall nådde klientfristen i en senere test; se «Review Findings» i spesifikasjonen).
+  evidence: Sett én gang 2026-12-03 under retting etter review: to tester som bruker `lagreMedUkjentUtfall` (den nye «Lagre likevel»-testen for holdt Enter og «etter ukjent utfall (etter «ikke funnet»)») fikk to GET-kall der ett var ventet. Ikke gjenskapt i 10 kjøringer av filen eller i full kjøring (742 tester).
+
+## Deferred from: code review (2026-12-03) of spec-1-6-feltvalidering-feiloppsummering-og-merknadsgrense.md
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-6-feltvalidering-feiloppsummering-og-merknadsgrense.md`
+  summary: Enter i et første felt som selv har feil, flytter ikke fokus; skjermleser får kanskje ikke vite at lagringen stoppet (maybe-false; medium hvis det stemmer, ikke verifisert).
+  evidence: `focus()` på elementet som alt har fokus gir ingen hendelse, og oppsummeringen har ingen `aria-live`. Prøves i Windows Narrator: Enter i tomt «Tittel».
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-6-feltvalidering-feiloppsummering-og-merknadsgrense.md`
+  summary: Tillegg til punktet om utfall bak «Forkaste endringene?»: fokus kan gå tilbake til knappen som nå heter «Lagre likevel» (maybe-false; medium, ikke verifisert).
+  evidence: Advarselen står synlig øverst. Skal fokus heller til meldingen, må matriseraden «Fortsette» forhandles på nytt.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-6-feltvalidering-feiloppsummering-og-merknadsgrense.md`
+  summary: I Safari kan datovelgeren lukkes straks etter museklikk på velgerknappen (maybe-false; medium hvis det stemmer, ikke verifisert).
+  evidence: Safari gir ikke knapper fokus ved klikk; fokus går trolig til dialogen, og den utsatte lukkingen kjører etter klikket. Prøves i Safari-stikkprøven (AD-12). Mulig rettelse: gi knappen fokus ved `mousedown`.
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-3-arshjul-antall-per-maned-og-kalenderar.md`
+  summary: Klikk på en måned med mus flytter hjulets tabulatorstopp, og testen med `fireEvent.click` fanger det ikke.
+  evidence: Review PR #13 (Elias, A2). Ikke et AC-brudd; ingen synlig ring. Ansvar: Lars. Oppfølging: manuell kontroll E3; avgjøres sammen med Story 2.1, som gjør månedene aktiverbare.
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-5-opprette-aktivitet-i-skjema.md`
+  summary: Meldingsstripens `aria-live` omfatter også knappene, så de kan leses opp i hver kunngjøring.
+  evidence: Review PR #14 (Elias, A2; Sebastian, punkt 4). Ikke-blokkerende til bekreftet i Narrator (Lars 4.12: ingen spekulativ rettelse). Ansvar: Lars. Oppfølging: manuell kontroll D3b.
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-5-opprette-aktivitet-i-skjema.md`
+  summary: Ukedagsnavn, månedsoverskrift og dagknappenes etikett i datovelgeren er ikke merket [FORELØPIG].
+  evidence: Review PR #14 (Elias, A4). Bare merking av mikrotekst. Ansvar: Sebastian, i samlet gjennomgang av mikrotekst i 1.3–1.6.
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-5-opprette-aktivitet-i-skjema.md`
+  summary: 413 viser «Lagringsforsøket mislyktes. Prøv igjen.» uten årsak, og et nytt forsøk gir samme svar.
+  evidence: Review PR #14 (Elias, U1). Hører til åpent punkt 9 (grense for tittel). Ansvar: Lars, ved avklaring av punkt 9.
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-5-opprette-aktivitet-i-skjema.md`
+  summary: Datoinntasting godtar bare `dd.mm.åååå`, og datovelgeren mangler Home/End/PageUp/PageDown.
+  evidence: Review PR #14 (Elias, U3). AC krever bare piltaster, Enter og Esc. Ansvar: Lars; senere forbedring.
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-5-opprette-aktivitet-i-skjema.md`
+  summary: Låste tekstfelt bruker `readonly`, ikke `aria-disabled` som spesifikasjonens ordlyd.
+  evidence: Review PR #14 (Elias, U4). Valget er begrunnet i Design Notes. Ansvar: Lars; presiseres ved `bmad-correct-course`.
+
+## Deferred from: bmad-build (2026-12-05) of spec-2-5-redigere-aktivitet.md
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-2-5-redigere-aktivitet.md`
+  summary: «Aktiviteten kan være lagret» og uavklart-teksten passer dårlig ved redigering.
+  evidence: Mikrotekst; Sebastian.
+- source_spec: `_bmad-output/implementation-artifacts/spec-2-5-redigere-aktivitet.md`
+  summary: Forkasting under henting etter ukjent utfall, så ny redigering, kan overskrive et sent lagret forsøk.
+  evidence: Ingen konfliktkontroll i v1.
+- source_spec: `_bmad-output/implementation-artifacts/spec-2-5-redigere-aktivitet.md`
+  summary: Origin-test for `PUT /api/activities/:id` er `it.todo`.
+  evidence: Må verifiseres før 2.5 settes til `done`; krever PR #10 i `main`. Eier: Lars.
+  status: Lukket 2026-12-06: testen skrevet etter at `main` med PR #10 kom inn (se specen).
+- source_spec: `_bmad-output/implementation-artifacts/spec-2-5-redigere-aktivitet.md`
+  summary: «Endringene er lagret.» kan være utenfor synlig område når fokus går til «Rediger».
+  evidence: Uverifisert; prøves i lavt vindu med lang merknad.
+  status: Lukket 2026-12-06 (B21): bekreftelsen flyttet ned til knappene og rulles til synlig område; H5 (1366×600, Edge) viser meldingen innenfor vinduet. Se specen.
+
+## Deferred from: PR review (2026-12-05) of spec-2-5-redigere-aktivitet.md
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-2-5-redigere-aktivitet.md`
+  summary: Redigeres samme aktivitet i to faner, vinner siste lagring og overskriver den første uten varsel (medium; restrisiko akseptert for v1 av Lars 2026-12-05).
+  evidence: Review PR #28 (Sebastian, M1). `oppdaterAktivitet` erstatter alle felt. Spinen («Samtidige faner»: ingen låsing eller synkronisering i v1) og spesifikasjonens «Never» utelukker versjons- og konfliktkontroll. Dekket av test i `tests/server/activities-put.test.ts`. Restrisikoen dokumenteres i README under Story 3.9.
+
 ## Deferred from: manuell kontroll (2026-12-05) of spec-1-5-opprette-aktivitet-i-skjema.md
 
 - source_spec: `_bmad-output/implementation-artifacts/spec-1-5-opprette-aktivitet-i-skjema.md`
@@ -121,6 +190,11 @@
   evidence: Manuell kontroll av Lars 2026-12-05 i Edge på `d3394eb`, gjentatt test: Narrator leste starten av nettsiden, med årshjulet og «Ny aktivitet», men ikke stripen. D3b (knappenavn i stripen) er ikke særskilt bekreftet. Årsaken er ikke undersøkt. Lars: ingen kodeendring nå; vurderes sammen med de øvrige tilgjengelighetsfunnene før endelig godkjenning. Ansvar: Lars.
   status: Rettet 2026-12-06 under mandat B9 (meldingen settes inn to animasjonsrammer etter at bakgrunnen er aktiv igjen; se specens Spec Change Log). Gjenstår: Narrator-kontroll i Edge og Chrome (D2 og D3b).
 
+## Deferred from: code review (2026-12-06) of spec-2-5-redigere-aktivitet.md
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-2-5-redigere-aktivitet.md`
+  summary: «Avbryt» lukker uten «Forkaste endringene?» når alle felt er tilbakestilt til startverdiene etter ukjent utfall, selv om det tidligere forsøket kan være lagret (low).
+  evidence: Edge Case Hunter. Samme `erEndret`-regel som i 1.5 (`AktivitetSkjema.lukk`); ikke innført av 2.5.
 ## Deferred from: code review of spec-2-2-aktiviteter-i-manedsrutenettet.md (2026-12-06)
 
 - source_spec: `_bmad-output/implementation-artifacts/spec-2-2-aktiviteter-i-manedsrutenettet.md`

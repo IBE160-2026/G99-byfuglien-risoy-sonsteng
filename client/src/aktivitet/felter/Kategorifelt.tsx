@@ -1,4 +1,4 @@
-import type { KeyboardEvent } from 'react';
+import type { KeyboardEvent, Ref } from 'react';
 import { KATEGORIER } from '../../../../shared/kategorier';
 import type { Feltegenskaper } from './Feltegenskaper';
 import { Feltramme } from './Feltramme';
@@ -13,14 +13,15 @@ function stoppValg(e: KeyboardEvent) {
 }
 
 /** Native drop-down with the fixed categories from shared/; no free text. */
-export function Kategorifelt({ etikett, verdi, onEndre, feil, sperretArsakId }: Feltegenskaper) {
+export function Kategorifelt({ etikett, verdi, onEndre, feil, sperretArsakId, varselId, onForlat, ref }: Feltegenskaper & { ref?: Ref<HTMLSelectElement> }) {
   const sperret = sperretArsakId !== undefined;
   return (
-    <Feltramme etikett={etikett} feil={feil} sperretArsakId={sperretArsakId}>
+    <Feltramme etikett={etikett} feil={feil} varselId={varselId} sperretArsakId={sperretArsakId} onForlat={onForlat}>
       {(attributter) => (
         <select
           {...attributter}
           className="felt-gruppe__kontroll"
+          ref={ref}
           value={verdi}
           aria-disabled={sperret || undefined}
           onKeyDown={sperret ? stoppValg : undefined}

@@ -1,12 +1,14 @@
 /**
  * F3 «Aktivitetsdetaljer» (UX-DR23): the stored fields of one activity
- * (AD-4), read only and as plain text. A value in the plan file that the app
+ * (AD-4), read only and as plain text, with «Rediger» and «Lukk». A value in the plan file that the app
  * does not know, a category code or a date, is shown as it is stored.
  */
+import type { Ref } from 'react';
 import type { Aktivitet } from '../../../shared/api';
 import { erGyldigDato, formaterDato } from '../../../shared/dato';
 import { erKategorikode } from '../../../shared/kategorier';
 import { kategorinavn } from '../felles/kategorinavn';
+import { stoppHoldtEnter } from '../felles/stoppHoldtEnter';
 import './Aktivitetsdetaljer.css';
 
 const INGEN_MERKNADER = 'Ingen merknader'; // [FORELØPIG]
@@ -18,10 +20,13 @@ const kategori = (kode: string) => (erKategorikode(kode) ? `${kode} – ${katego
 
 export interface AktivitetsdetaljerEgenskaper {
   aktivitet: Aktivitet;
+  /** The «Rediger» button; focus comes back to it from the form. */
+  redigerRef?: Ref<HTMLButtonElement>;
+  onRediger: () => void;
   onLukk: () => void;
 }
 
-export function Aktivitetsdetaljer({ aktivitet, onLukk }: AktivitetsdetaljerEgenskaper) {
+export function Aktivitetsdetaljer({ aktivitet, redigerRef, onRediger, onLukk }: AktivitetsdetaljerEgenskaper) {
   const { tittel, startdato, sluttdato, ansvarsomrade, merknader } = aktivitet;
   const felter: [string, string][] = [
     ['Tittel', tittel],
@@ -45,6 +50,16 @@ export function Aktivitetsdetaljer({ aktivitet, onLukk }: AktivitetsdetaljerEgen
         </div>
       </dl>
       <div className="aktivitetsdetaljer__handlinger">
+        <button
+          type="button"
+          className="button button--secondary aktivitetsdetaljer__rediger"
+          ref={redigerRef}
+          // Focus comes back here from the form; a held Enter must not open it again.
+          onKeyDown={stoppHoldtEnter}
+          onClick={onRediger}
+        >
+          Rediger
+        </button>
         <button type="button" className="button button--secondary" onClick={onLukk}>
           Lukk
         </button>

@@ -27,11 +27,13 @@ interface Side {
   /** The triggers and focus targets that stand in the page. */
   utlosere?: boolean;
   dagsoversikt?: boolean;
+  /** Blocks that get a new element when the activity is moved, as in the month grid. */
+  blokker?: boolean;
 }
 
 /** Two fake triggers and the two lasting focus targets; the test changes what stands. */
-function Prove({ plan = [alfa, bravo], utlosere = true, dagsoversikt = true }: Side) {
-  const { apneAktivitet, apen, lukk } = useApenAktivitet(plan);
+function Prove({ plan = [alfa, bravo], utlosere = true, dagsoversikt = true, blokker = false }: Side) {
+  const { apneAktivitet, apen, lukk, byttVisning } = useApenAktivitet(plan);
   const [ukjent, setUkjent] = useState(0);
   return (
     <>
@@ -58,7 +60,28 @@ function Prove({ plan = [alfa, bravo], utlosere = true, dagsoversikt = true }: S
       >
         {`Ukjent ${ukjent}`}
       </button>
-      {apen && <AktivitetModal aktivitet={apen.aktivitet} visning={apen.visning} onLukk={lukk} />}
+      {apen && (
+        <AktivitetModal
+          {...apen}
+          onVisning={byttVisning}
+          onLukk={lukk}
+          idag="2026-03-02"
+          aktiviteter={plan ?? []}
+          onPlanEndret={() => {}}
+          startHenting={() => () => {}}
+        />
+      )}
+      {blokker &&
+        plan?.map((a) => (
+          <button
+            key={`${a.id}-${a.startdato}`}
+            type="button"
+            data-aktivitetsblokk={a.id}
+            onClick={(e) => apneAktivitet(a.id, e.currentTarget)}
+          >
+            {`Blokk ${a.tittel}`}
+          </button>
+        ))}
     </>
   );
 }
@@ -159,5 +182,42 @@ describe('åpen aktivitet', () => {
     maned().focus();
     endre({ plan: [bravo] });
     expect(document.activeElement).toBe(maned());
+  });
+});
+
+describe('åpen aktivitet i redigering (Story 2.5)', () => {
+  const rediger = () => fireEvent.click(knapp('Rediger'));
+  const tittelfeltet = () => screen.getByRole<HTMLInputElement>('textbox', { name: 'Tittel (obligatorisk)' });
+
+  it('lukkes ikke når id-en forsvinner fra planen, og beholder det brukeren har skrevet', () => {
+    const { endre } = vis();
+    fireEvent.click(knapp('Alfa'));
+    rediger();
+    fireEvent.change(tittelfeltet(), { target: { value: 'Skrevet' } });
+    endre({ plan: [bravo] });
+    expect(tittelfeltet().value).toBe('Skrevet');
+    fireEvent.click(knapp('Avbryt'));
+    fireEvent.click(knapp('Forkast endringene'));
+    expect(dialog()).toBeNull();
+    expect(document.activeElement).toBe(knapp('Alfa'));
+    // It does not open again by itself if the activity comes back.
+    endre({ plan: [alfa, bravo] });
+    expect(dialog()).toBeNull();
+  });
+
+  it('slår opp blokken på nytt når den åpne aktiviteten har fått et nytt element', () => {
+    const { endre } = vis({ blokker: true, utlosere: false });
+    fireEvent.click(knapp('Blokk Alfa'));
+    endre({ blokker: true, utlosere: false, plan: [{ ...alfa, startdato: '2026-03-25', sluttdato: '2026-03-25' }, bravo] });
+    fireEvent.click(knapp('Lukk'));
+    expect(document.activeElement).toBe(knapp('Blokk Alfa'));
+  });
+
+  it('en annen utløser enn en blokk flytter ikke fokus til en blokk', () => {
+    const { endre } = vis({ blokker: true });
+    fireEvent.click(knapp('Alfa'));
+    endre({ blokker: true, utlosere: false });
+    fireEvent.click(knapp('Lukk'));
+    expect(document.activeElement).toBe(dagen());
   });
 });

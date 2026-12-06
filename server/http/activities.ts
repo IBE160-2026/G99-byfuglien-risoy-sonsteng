@@ -1,34 +1,24 @@
-/** GET and POST /api/activities (AD-17, AR-21). */
+/** GET and POST /api/activities and PUT /api/activities/:id (AD-17, AR-21). */
 import express from 'express';
-import type { z } from 'zod';
 import { AktivitetInput, type AktiviteterSvar, type FeltfeilDetaljer } from '../../shared/api';
-import { hentAktiviteter, opprettAktivitet } from '../core/aktiviteter';
+import { hentAktiviteter, oppdaterAktivitet, opprettAktivitet } from '../core/aktiviteter';
 import type { PlanStore } from '../core/plan-store';
 import { ApiError } from './api-error';
-import { valideringsfeil } from './validering';
+import { erObjekt, strukturdetaljer, valideringsfeil } from './validering';
 
-function erObjekt(verdi: unknown): verdi is Record<string, unknown> {
-  return typeof verdi === 'object' && verdi !== null && !Array.isArray(verdi);
-}
-
-/** Turns zod's structure errors into field details: unknown fields, missing fields, wrong types. */
-function strukturdetaljer(body: Record<string, unknown>, error: z.ZodError): FeltfeilDetaljer {
-  const felt: FeltfeilDetaljer['felt'] = {};
-  for (const issue of error.issues) {
-    if (issue.code === 'unrecognized_keys') {
-      for (const key of issue.keys) {
-        felt[key] = { status: 'ugyldig', arsak: 'ukjent felt som ikke kan lagres' };
-      }
-      continue;
-    }
-    const key = issue.path[0];
-    if (typeof key !== 'string') continue;
-    felt[key] =
-      body[key] === undefined
-        ? { status: 'manglende', arsak: 'feltet mangler i forespørselen' }
-        : { status: 'ugyldig', arsak: 'feltet må være tekst' };
+/** The body as AktivitetInput, or VALIDATION_FAILED with field details. */
+function lesInput(body: unknown): AktivitetInput {
+  if (!erObjekt(body)) {
+    throw new ApiError(
+      400,
+      'VALIDATION_FAILED',
+      'Forespørselen må være et JSON-objekt med aktivitetens felt. Aktiviteten ble ikke lagret. Last siden på nytt og prøv igjen.',
+      { felt: {} } satisfies FeltfeilDetaljer,
+    );
   }
-  return { felt };
+  const input = AktivitetInput.safeParse(body);
+  if (!input.success) throw valideringsfeil(strukturdetaljer(body, input.error));
+  return input.data;
 }
 
 export function createActivitiesRouter(store: PlanStore): express.Router {
@@ -40,20 +30,12 @@ export function createActivitiesRouter(store: PlanStore): express.Router {
   });
 
   router.post('/', async (req, res) => {
-    const body: unknown = req.body;
-    if (!erObjekt(body)) {
-      throw new ApiError(
-        400,
-        'VALIDATION_FAILED',
-        'Forespørselen må være et JSON-objekt med aktivitetens felt. Aktiviteten ble ikke lagret. Last siden på nytt og prøv igjen.',
-        { felt: {} } satisfies FeltfeilDetaljer,
-      );
-    }
-    const input = AktivitetInput.safeParse(body);
-    if (!input.success) throw valideringsfeil(strukturdetaljer(body, input.error));
-
-    const aktivitet = await opprettAktivitet(store, input.data);
+    const aktivitet = await opprettAktivitet(store, lesInput(req.body));
     res.status(201).json(aktivitet);
+  });
+
+  router.put('/:id', async (req, res) => {
+    res.json(await oppdaterAktivitet(store, req.params.id, lesInput(req.body)));
   });
 
   return router;

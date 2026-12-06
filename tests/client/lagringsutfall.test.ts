@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { avklarOppretting, utforSkriving } from '../../client/src/lagring/lagringsutfall';
+import { avklarOppretting, avklarRedigering, utforSkriving } from '../../client/src/lagring/lagringsutfall';
 import { Aktivitet } from '../../shared/api';
 import { KLIENT_FRIST_MS } from '../../shared/grenser';
 import { aktivitet, innsendt, jsonSvar, stubFetch, tekstSvar, utenSvar, type FetchMock } from './fakeApi';
@@ -179,5 +179,52 @@ describe('avklaring etter ukjent utfall ved oppretting', () => {
   it('ukjent plan før kallet er uavklart', () => {
     expect(avklarOppretting(null, [ny], innsendt)).toEqual({ utfall: 'uavklart' });
     expect(avklarOppretting(null, [], innsendt)).toEqual({ utfall: 'uavklart' });
+  });
+});
+
+describe('avklarRedigering (Story 2.5)', () => {
+  const annen = aktivitet(3, { tittel: 'Annet' });
+  const gammel = aktivitet(1, { tittel: 'Førstehjelpskurs', merknader: 'Gammel' });
+  const sendt = { ...innsendt, tittel: 'Førstehjelpskurs', startdato: '2026-03-31', sluttdato: '2026-04-01', merknader: 'Ny' };
+  const ny: Aktivitet = { id: gammel.id, ...sendt };
+  const forrige = [gammel, annen];
+  const avklar = (etter: Aktivitet[], f: Aktivitet[] | null = forrige) => avklarRedigering(f, etter, gammel.id, sendt);
+
+  it('aktiviteten har de innsendte verdiene: lagret', () => {
+    expect(avklar([ny, annen])).toEqual({ utfall: 'lagret', aktivitet: ny });
+  });
+
+  it('lagret også om planen ellers er endret, eller var ukjent før kallet', () => {
+    expect(avklar([ny])).toEqual({ utfall: 'lagret', aktivitet: ny });
+    expect(avklar([ny, annen], null)).toEqual({ utfall: 'lagret', aktivitet: ny });
+  });
+
+  it('sammenligner feltene etter rensTekst (NFC og linjeskift)', () => {
+    const lagret: Aktivitet = { ...ny, tittel: 'Kaf\u00e9', merknader: 'a\n\nb' };
+    const kropp = { ...sendt, tittel: 'Kafe\u0301', merknader: 'a\r\n\r\nb' };
+    expect(avklarRedigering(forrige, [lagret, annen], gammel.id, kropp)).toEqual({ utfall: 'lagret', aktivitet: lagret });
+  });
+
+  it('gamle verdier og planen ellers uendret: ikke funnet, uavhengig av rekkefølge', () => {
+    expect(avklar([annen, gammel])).toEqual({ utfall: 'ikke-funnet' });
+  });
+
+  it.each<[string, Aktivitet[]]>([
+    ['aktiviteten er borte', [annen]],
+    ['aktiviteten er endret til noe annet', [{ ...gammel, tittel: 'Tredje' }, annen]],
+    ['en annen aktivitet har de innsendte verdiene', [gammel, annen, { ...ny, id: aktivitet(4).id }]],
+    ['en annen aktivitet er endret', [gammel, { ...annen, tittel: 'Endret' }]],
+    ['en annen aktivitet er borte', [gammel]],
+    ['en annen aktivitet er byttet ut', [gammel, aktivitet(5, { tittel: 'Annet' })]],
+  ])('%s: uavklart', (_navn, etter) => {
+    expect(avklar(etter)).toEqual({ utfall: 'uavklart' });
+  });
+
+  it('ukjent plan før kallet og ikke de innsendte verdiene: uavklart', () => {
+    expect(avklar([gammel, annen], null)).toEqual({ utfall: 'uavklart' });
+  });
+
+  it('aktiviteten fantes ikke i planen før kallet: uavklart', () => {
+    expect(avklar([annen], [annen])).toEqual({ utfall: 'uavklart' });
   });
 });
