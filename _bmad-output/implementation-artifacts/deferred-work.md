@@ -177,6 +177,20 @@
   evidence: Uverifisert; prøves i lavt vindu med lang merknad.
   status: Lukket 2026-12-06 (B21): bekreftelsen flyttet ned til knappene og rulles til synlig område; H5 (1366×600, Edge) viser meldingen innenfor vinduet. Se specen.
 
+## Deferred from: bmad-build (2026-12-05) of spec-2-6-slette-aktivitet-med-bekreftelse.md
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-2-6-slette-aktivitet-med-bekreftelse.md`
+  summary: Origin-test for `DELETE /api/activities/:id` er `it.todo`.
+  evidence: Må verifiseres før 2.6 settes til `done`; krever PR #10 i `main`. Eier: Lars.
+  status: Lukket 2026-12-06: testen skrevet etter at `main` med PR #10 kom inn (se specen).
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-2-6-slette-aktivitet-med-bekreftelse.md`
+  summary: `epics.md` nevner en egen visning «slettefeil», og F5-wireframen har anførselstegn i slettemeldingen; koden følger matrisen og `epics.md`-ordlyden.
+  evidence: Føres ved `bmad-correct-course`.
+- source_spec: `_bmad-output/implementation-artifacts/spec-2-6-slette-aktivitet-med-bekreftelse.md`
+  summary: Bekreftes slettingen etter «Avbryt», kan fokus gå til dagsoversiktens overskrift selv om F3 ble åpnet fra rutenettet.
+  evidence: Sjeldent forløp; vurderes ved manuell kontroll.
+
 ## Deferred from: PR review (2026-12-05) of spec-2-5-redigere-aktivitet.md
 
 - source_spec: `_bmad-output/implementation-artifacts/spec-2-5-redigere-aktivitet.md`

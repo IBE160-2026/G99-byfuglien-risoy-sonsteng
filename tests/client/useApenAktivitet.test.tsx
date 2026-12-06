@@ -65,6 +65,9 @@ function Prove({ plan = [alfa, bravo], utlosere = true, dagsoversikt = true, blo
           {...apen}
           onVisning={byttVisning}
           onLukk={lukk}
+          onSlettet={() => {}}
+          onSlettetEtterLukking={() => {}}
+          ukjenteSlettinger={new Map()}
           idag="2026-03-02"
           aktiviteter={plan ?? []}
           onPlanEndret={() => {}}

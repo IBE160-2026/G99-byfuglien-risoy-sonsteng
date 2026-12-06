@@ -5,6 +5,7 @@ import { PRODUKTNAVN } from '../../shared/produkt';
 import { AktivitetModal } from './aktivitet/AktivitetModal';
 import { LagretMelding } from './aktivitet/LagretMelding';
 import { NyAktivitetModal } from './aktivitet/NyAktivitetModal';
+import type { Slettemelding, UkjentSletting } from './aktivitet/Slettebekreftelse';
 import { useApenAktivitet } from './aktivitet/useApenAktivitet';
 import { aktiviteterPerManed } from './arshjul/aktiviteterPerManed';
 import { Arshjul } from './arshjul/Arshjul';
@@ -35,6 +36,9 @@ function statustekst(plan: Plantilstand, ar: number): string {
   return '';
 }
 
+/** What the message strip can be about. */
+type Stripemelding = { lagret: Aktivitet } | { slettet: Slettemelding };
+
 export interface AppEgenskaper {
   /** Read to find today's date; the system clock unless a test injects another. */
   klokke?: () => Date;
@@ -64,14 +68,17 @@ export function App({ klokke }: AppEgenskaper) {
   const [fokusTilHjulet, setFokusTilHjulet] = useState(false);
   const { plan, settAktiviteter, startHenting } = usePlan();
   const [skjemaApent, setSkjemaApent] = useState(false);
-  /** The activity the message strip is about; it stays until «Lukk» or a new save. */
-  const [lagret, setLagret] = useState<Aktivitet | null>(null);
+  /** What the message strip is about; it stays until «Lukk» or a new message. */
+  const [stripe, setStripe] = useState<Stripemelding | null>(null);
+  const lagret = stripe && 'lagret' in stripe ? stripe.lagret : null;
+  /** Deletions with unknown outcome, kept while the app runs (Slettebekreftelse.tsx). */
+  const [ukjenteSlettinger] = useState(() => new Map<string, UkjentSletting>());
   /** The open activity, shown in the one modal for F3–F5. */
   const aktivitetsmodal = useApenAktivitet(plan.status === 'klar' ? plan.aktiviteter : null);
   /** As it is in the plan now, so the message follows a later edit of the activity. */
   const meldt = lagret && ((plan.status === 'klar' && plan.aktiviteter.find((a) => a.id === lagret.id)) || lagret);
-  /** A saved activity whose message waits for the background to be active again (D2). */
-  const [ventendeMelding, setVentendeMelding] = useState<Aktivitet | null>(null);
+  /** A message that waits for the background to be active again (D2). */
+  const [ventendeStripe, setVentendeStripe] = useState<Stripemelding | null>(null);
   const nyAktivitetRef = useRef<HTMLButtonElement>(null);
   /** For controls in the strip that disappear when used. */
   const fokuserNyAktivitet = () => nyAktivitetRef.current?.focus();
@@ -88,20 +95,22 @@ export function App({ klokke }: AppEgenskaper) {
     if (!harHjul) fokuserNyAktivitet();
   }
 
-  // D2: the form closes and the background stops being inert in one commit. Text
+  // D2: a modal closes and the background stops being inert in one commit. Text
   // put into the live region in that same frame meets a region that is new to the
   // accessibility tree, and Narrator did not read it. The message therefore comes
   // two animation frames later, when the region is back in the tree.
+  const aktivitetsmodalApen = aktivitetsmodal.apen !== null;
   useEffect(() => {
-    if (ventendeMelding === null || skjemaApent) return;
+    // Also while another activity's modal is open: the strip is inert behind it.
+    if (ventendeStripe === null || skjemaApent || aktivitetsmodalApen) return;
     let ramme = requestAnimationFrame(() => {
       ramme = requestAnimationFrame(() => {
-        setLagret(ventendeMelding);
-        setVentendeMelding(null);
+        setStripe(ventendeStripe);
+        setVentendeStripe(null);
       });
     });
     return () => cancelAnimationFrame(ramme);
-  }, [ventendeMelding, skjemaApent]);
+  }, [ventendeStripe, skjemaApent, aktivitetsmodalApen]);
 
   return (
     <div className="app">
@@ -138,12 +147,13 @@ export function App({ klokke }: AppEgenskaper) {
       {/* Always rendered, so its live region announces a new message. */}
       <LagretMelding
         aktivitet={meldt}
+        slettemelding={stripe && 'slettet' in stripe ? stripe.slettet : null}
         vist={vistManed ?? { ar: valgtAr }}
         // The link disappears when used; the month view puts the focus on its title.
         onApneManed={setVistManed}
         onLukk={() => {
           fokuserNyAktivitet();
-          setLagret(null);
+          setStripe(null);
         }}
       />
       <main className="app-main">
@@ -202,7 +212,7 @@ export function App({ klokke }: AppEgenskaper) {
           startHenting={startHenting}
           onLagret={(aktivitet) => {
             setSkjemaApent(false);
-            setVentendeMelding(aktivitet);
+            setVentendeStripe({ lagret: aktivitet });
           }}
           onLukk={() => setSkjemaApent(false)}
         />
@@ -213,6 +223,15 @@ export function App({ klokke }: AppEgenskaper) {
           {...aktivitetsmodal.apen}
           onVisning={aktivitetsmodal.byttVisning}
           onLukk={aktivitetsmodal.lukk}
+          onSlettet={(slettet) => {
+            // The modal closes in this commit; the message comes when the background is active (D2).
+            setVentendeStripe({ slettet });
+            aktivitetsmodal.lukkEtterSletting();
+          }}
+          // An open modal for the deleted activity closes by itself (useApenAktivitet.ts).
+          // Another modal may be open, so this message waits too (D2).
+          onSlettetEtterLukking={(slettet) => setVentendeStripe({ slettet })}
+          ukjenteSlettinger={ukjenteSlettinger}
           idag={idag(klokke)}
           startmaned={vistManed ?? undefined}
           aktiviteter={plan.aktiviteter}

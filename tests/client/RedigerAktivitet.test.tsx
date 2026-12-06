@@ -82,6 +82,9 @@ function Prove({ start }: { start: Aktivitet[] }) {
           {...modal.apen}
           onVisning={modal.byttVisning}
           onLukk={modal.lukk}
+          onSlettet={() => {}}
+          onSlettetEtterLukking={() => {}}
+          ukjenteSlettinger={new Map()}
           idag="2026-03-02"
           startmaned={{ ar: 2026, maned: 3 }}
           aktiviteter={aktiviteter}
