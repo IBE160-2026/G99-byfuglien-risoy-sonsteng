@@ -207,6 +207,8 @@ Tredje runde, `bmad-code-review` i fersk context etter at Lars valgte å gå vei
 
 **Status (Lars 2026-12-06):** D1 løst som defer (valg 1, eier Lars) og P1 gjennomført (valg 1, «Apply every patch»). Alle decision-needed og patcher er løst, og spec-status og `sprint-status.yaml` settes til `review`. `done` settes først når prosjektets DoD er oppfylt (godkjenning fra et annet gruppemedlem, grønn CI og kontrollert KI-logg). Spec-frontmatter sto på `in-review`, som ikke er en gyldig status, og er rettet til `review`. Design Notes sier fortsatt at filhodet i `shared/api.ts` angir uendret plan ved `INTERNAL_ERROR`; det er utdatert (Elias, 5779329) og ligger i det frosne/historiske avsnittet.
 
+**Steg 7 (Lars 2026-12-06):** valg 3, ferdig; workflowen er avsluttet. Gjenstår for `done`: godkjenning fra et annet gruppemedlem, grønn CI og kontrollert KI-logg.
+
 **Avvist**
 - Strukturfeil skjuler verdifeil og antallet i meldingen undertelles (BH): som triage nr. 6/7; matrisen krever at strukturfeil meldes før verdifeil, og en rettelse ville endre den frosne matrisen.
 - 403 mangler i `CommitRequest`-kommentaren (BH): falsk. Filhodet i `shared/api.ts` lister 403 for Host/Origin for hele API-et.
