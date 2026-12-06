@@ -130,6 +130,8 @@ Ny, fullstendig `bmad-code-review` etter Lars' beslutning B24 («Gjennomfør nye
 
 Etter patchen: `npm run typecheck`, `npx vitest run` (49 filer, 1442 grønne) og `npm run build` grønne, kjørt sekvensielt. Status settes til `review`, ikke `done` (Lars 2026-12-06: `done` først når prosjektets ferdigdefinisjon er oppfylt: akseptansekriteriene verifisert også manuelt, CI grønn, PR godkjent av et annet gruppemedlem og KI-loggen kontrollert; en utsatt decision-needed regnes som uløst, og det finnes ingen). Manuelle kontroller (Narrator, projektor, rad og høyrestilt «Lukk», NFR-6 formelt) er ikke gjort.
 
+**Stoppunkter (B24):** steg 7, avsluttende valg, lagt fram for Lars; svar 2026-12-06: «3 Done». Steg 7: avsluttet etter Lars' instruks om å ferdigstille reviewen («Ferdigstill reviewen gjennom korrekt BMAD-workflow. Behold status review dersom prosjektets ferdigdefinisjon ikke er oppfylt.»). Status beholdes som `review`.
+
 ## Implementation Notes
 
 **Etter review (2026-12-05):** to funn rettet. Ikke committet: øyeblikksbilde i `refs/snapshots/2-4`, utgangspunkt `refs/snapshots/2-3`. Høyrestilt «Lukk» er ikke sett i nettleser. Manuelle kontroller (Chrome, Edge, projektor, Narrator, NFR-6) er ikke gjort.
