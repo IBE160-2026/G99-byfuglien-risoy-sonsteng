@@ -107,6 +107,49 @@ Sammenlignet 2026-12-05 med `integrasjon/natt-2026-12-04` (ebeb9c8, lokal). 2.1 
 
 Etter `bmad-code-review` 2026-12-06: ingen kodeendring; `npm run typecheck`, `npm test` (1386 grønne) og `npm run build` grønne. Manuelle kontroller er ikke gjort.
 
+#### Review 2026-12-06 (B24, fersk context)
+
+Ny, fullstendig `bmad-code-review` etter beslutning B24 (Lars Tellef Risøy 2026-12-06), kjørt av en KI-agent i en fersk context; ikke en menneskelig godkjenning. Diff: `origin/feat/2-2-aktiviteter-i-manedsrutenettet...HEAD` (HEAD `c32ccc2`), 18 filer, +1101/−20. Med er 2.3s egne commits `0992430` (kode, tester, dokumenter) og `c480e97` (forrige review); utelatt er merge-innholdet fra 2.2, 2.1, 1.x og main (#8–#10), som ligger i grunnlaget `d58177f`. Lag: Blind Hunter, Edge Case Hunter, Verification Gap og Acceptance Auditor, som parallelle underagenter. Funnene er kontrollert mot koden og ikke gjengitt slik de kom. Tidligere funn er tatt hensyn til, men vurderingen er selvstendig. Ingen funn er `high` eller `medium`.
+
+**Stoppunkter:** CHECKPOINT (steg 1) ble lagt fram; Lars svarte «Fortsett (anbefalt)». Tilleggsbeslutning fra Lars i samme runde: når alle patcher og decision-needed er løst, skal workflowens steg 6 sette `review`, ikke `done`. Stoppunktene i steg 4 føres nedenfor etter hvert som de er lagt fram og besvart.
+
+**Presisering (Lars 2026-12-06, utenfor den frosne blokken):** Steg 6 setter status `review`, ikke `done`. `done` settes først når prosjektets DoD (AGENTS.md, «Story-syklus og ferdig») er oppfylt: manuelle kontroller, godkjenning fra et annet gruppemedlem, grønn CI og kontrollert KI-logg.
+
+**Verifikasjon i denne runden:** `npm run typecheck` grønn; `npm run build` grønn; `npx vitest run`: 1385 av 1386 grønne. Én test i `tests/client/Arvelger.test.tsx` (27 klikk på «forrige») gikk ut på tid under last og er grønn (15 av 15) når filen kjøres alene; den berører ikke 2.3.
+
+- [ ] [Review][Decision] Radens tilgjengelige navn mangler den synlige koden «[U]» — `aria-label` («tittel, kategorinavn, periode») erstatter den synlige teksten «18.03.2026 – 19.03.2026 · [U]», så koden og «·» ikke er i navnet (WCAG 2.5.3 «label in name»; low–medium). Funnet kom fra Blind Hunter og Acceptance Auditor, og er samme åpne beslutning (B20) som oppføringen i første runde ovenfor og blokkene i 2.2. Navnet er [FORELØPIG]; Sebastian (UX) og Lars avgjør. Avgjøres ikke i denne reviewen. [`client/src/maned/dagsoversiktTekst.ts` `radNavn`, `Dagsoversikt.tsx`]
+  - Stoppunkt «decision-needed» (steg 4) ble lagt fram med tre valg; Lars svarte «3» (la stå åpen for Sebastian og Lars, utsett) 2026-12-06: avklares samlet med blokkene i 2.2 (B19/B20), særlig synlig tekst, kategorikoder og WCAG 2.5.3, uten kodeendring før avklaringen. Ført i `deferred-work.md`. Punktet står fortsatt åpent og regnes ikke som løst.
+- [x] [Review][Defer] FR-13-testmengden avviker fra F2-mocken (Førstehjelpskurs 17.–18.03 i stedet for 18.–19.03), og «16 synlige blokker» telles som 16 aktiviteter med blokk (to av dem har blokk i to ukerader), ikke som 16 blokker — deferred: allerede ført i `deferred-work.md` (bmad-build 2026-12-05); krever `bmad-correct-course` for ordlyden i `epics.md` eller mocken. Ingen ny oppføring. Selve kriteriet (hver av de 20 finnes som blokk eller rad) er dekket av testen. (Blind, Acceptance Auditor)
+
+**Avvist (kontrollert mot koden):**
+
+- Tab-testen beviser ikke at fokus forlater listen (Blind, Acceptance Auditor): `low` — jsdom tabulerer ikke; koden har ingen fokusfelle og avbryter ikke Tab. Samme som forrige runde.
+- Esc på `window` lukker listen fra andre ikke-modale kontroller (Blind, Edge): `false` — F2 har ingen annen ikke-modal kontroll som bruker Esc (`Datofelt` og `Kategorifelt` ligger i skjemaet bak modalen, der listen er `inert`); omfanget er avklart av Lars 2026-12-04.
+- Eldre tastverdi «Esc» (Edge): `false` — Edge og Chrome sender `Escape`, som `Modal` også bruker.
+- Listen står uten «+N flere» når dagen faller til én eller to aktiviteter, og «Lukk» finner ikke en gjenopprettet «+N flere» (Edge): `low` — matrisen krever bare lukking ved 0; krever sletting mens listen er åpen (2.6); reservefokus til månedsoverskriften fungerer.
+- `utloserRef` beholder en gammel knapp etter månedsbytte (Edge): `false` — listen er lukket, `lukk()` kan ikke kalles før en ny åpning har satt `utloserRef`, og `lukk()` kontrollerer `isConnected`.
+- `onApneDag` svelges mens dagen fjernes (Edge): `false` — kan ikke nås; `tom` fjerner listen i samme commit.
+- Fokus blir stående utenfor `body` ved tømming i enkelte nettlesere (Edge): `low` — ikke vist; krever sletting mens listen er åpen.
+- Tom tittel, ugyldig dato, antall 0 og like `id`-er i håndredigert fil (Edge): `low` — `valider()` avviser tom tittel; ugyldig eller omvendt periode står i `deferred-work.md` fra før; lageret lager unike id-er.
+- Holdt mellomrom på «+N flere» (Edge, Blind): `false` — mellomrom utløser klikk først ved slipp.
+- Vernet mot holdt Enter og `aria-expanded` i `Manedsrutenett` er utover oppgavelisten (Acceptance Auditor, Blind): `low` — dokumentert i Implementation Notes og dekket av tester; endrer ikke F2 ellers.
+- «Lukk» er ikke merket [FORELØPIG] (Acceptance Auditor): `false` — ordlyden står i `epics.md`.
+- Tilstanden er mer enn «bare åpen dato» (`vistManed`, `utloserRef`) (Acceptance Auditor): `low` — nødvendig for månedsbytte og fokusretur; ingen ekstra synlig tilstand.
+- `aria-controls` mangler, og antallet kunngjøres ikke ved planendring (Blind): `low` — planen endres ikke fra listen i 2.3.
+- `Number(dato.slice(-2))` og radperiode med mellomrom rundt tankestreken, i motsetning til `formaterPeriode` (Blind): `low` — ingen `Date` eller tidssone; matrisen krever skrivemåten, og Code Map forklarer forskjellen.
+- Rutenettberegningen kjøres to ganger per visning (Blind): `low` — 20 til 300 aktiviteter, godt under NFR-6; ingen målt effekt.
+- CSS-tester som leser kildeteksten, og manglende `scroll-margin-top` (Blind): `low` — ingen `sticky` topplinje finnes; rulling står i de manuelle kontrollene.
+- App-testen «blokken / raden» er innviklet og har mistet utgangsstilstanden `sidetittel()` (Blind): `low` — kosmetisk testkvalitet.
+- Testplan og KI-logg er ikke endret i diffen (Blind): `false` — KI-loggen foreslås etter økten og godkjennes av et gruppemedlem (CLAUDE.md); testplanen nevner FR-13-scenariet.
+- Utdatert prosesstekst i spesifikasjonen («Ikke committet», `draft`, «2.2 er ikke implementert», `baseline_commit`) (Blind, Edge): avvist — retting ville være å endre spesifikasjonen under review.
+- «1386 grønne» kan ikke leses ut av diffen (Edge): bekreftet i denne runden, med unntaket nevnt under Verifikasjon.
+
+**Resultat av triage:** 1 `decision-needed`, 0 `patch`, 1 `defer` (allerede ført), 21 avvist.
+
+**Steg 5 og 6:** Ingen `patch`-funn, så steg 5 ble ikke lagt fram. Steg 6: den utsatte decision-needed regnes som uløst (Lars), så Lars' regel om `review` gjelder ikke ennå, og status forblir `in-progress` (spec og `sprint-status.yaml`). Ingen `done` er satt. Når B20 er avklart og eventuell patch er gjort, settes status til `review`, og `done` først når DoD er oppfylt.
+
+**Stoppunkt steg 7 (avsluttende valg):** Lars svarte «3 Ferdig» 2026-12-06; workflowen er avsluttet. Alle stoppunkter i denne runden (CHECKPOINT: «Fortsett»; decision-needed: «3»; steg 7: «3 Ferdig») er besvart av Lars via koordinatoren.
+
 ## Implementation Notes
 
 **Etter review (2026-12-05):** tre funn rettet; full verifikasjon grønn (resultat i sluttrapporten for dagen). Ikke committet: øyeblikksbilde i `refs/snapshots/2-3`, utgangspunkt `refs/snapshots/2-2` (baseline_commit i frontmatter er siste commit, fra 2.1). Manuelle kontroller er ikke gjort.
