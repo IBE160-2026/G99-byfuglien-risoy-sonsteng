@@ -147,6 +147,35 @@ Blind Hunter, Edge Case Hunter og Verification Gap, 2026-12-05 (KI-review i bygg
 
 **Rejected:** (false) DELETE som svarer etter at F5 er avmontert og utdatert `slettet`-flagg: «Avbryt»/Esc er sperret mens DELETE pågår, og `onSlettet` kalles bare montert. (low) Hvert `NOT_FOUND` tolkes som slettet (klient og server er samme bygg; vedtatt i matrisen), serverens egen `DELETE`-tekst brukes ikke i klienten (matrisen fastsetter klientteksten), `handling` i `FinnesIkkeFeil`, kopiert avklaringslogikk i stedet for delt hook, `visDato` eksportert fra komponentfil, tittelen «Aktivitetsdetaljer › Slett», `aria-describedby` byttes mot årsaken mens knappen er utilgjengelig, minne om ukjent utfall nullstilles ikke ved senere redigering (gir bare en ekstra bekreftelse), sen `uavklart` viser først feil knapper til første trykk (ingenting sendes uten bekreftelse), fokus etter mislykket gjenhenting, id-format og sikkerhetskopi av planfilen, Origin for `localhost`, `slettDenApne` ved like tekster, spesifikasjonens motstridende Origin-notat (rettelsen er å redigere specen). (utenfor reviewen) testplan og KI-logg.
 
+### Review 2026-12-06 (B24, fersk context)
+
+Ny, fullstendig `bmad-code-review` i fersk context etter beslutning B24 (Lars Tellef Risøy 2026-12-06), på `origin/feat/2-5-redigere-aktivitet...HEAD` (head 7af4f43) avgrenset til `client/`, `server/`, `shared/`, `tests/` (25 filer, +1811/-62): 2f6d377, 21e39e7, b3130e9, db19fab og 2.6-delene av merge-løsningene (`Stripemelding`/`ventendeStripe` i `App.tsx`, B21-plasseringen i `AktivitetModal.tsx` fra 7af4f43). Merge-innhold fra 2.5 og lavere er ikke reviewet. Review-modus `full`. Fire lag (Blind Hunter, Edge Case Hunter, Verification Gap, Acceptance Auditor) kjørt som parallelle underagenter; triage av én agent som leste koden utover diffen.
+
+Stoppunkter: CHECKPOINT (steg 1) ble lagt fram og besvart av Lars via koordinatoren: «Fortsett (anbefalt)». Steg 4-HALT for decision-needed og patch ble ikke nådd: ingen funn gjenstår etter triage. Ingen kode er endret. Tidligere funn (db19fab, 2026-12-06 natt) er vurdert selvstendig og ikke duplisert; det eneste deferred-punktet som ble funnet på nytt (fokus etter sent svar) står alt i `deferred-work.md`.
+
+Resultat: 0 `decision-needed`, 0 `patch`, 0 `defer`; alle funn fra lagene (Blind 12, Edge 9, Acceptance 5, Verification Gap 0 pluss én merknad) er avvist, med vurdering `false` eller `low` (listen under grupperer dem). Ren review. Testbevis gjenbrukt: e2e i `nattarbeid-2026-12-05/e2e/kjoring-B21/` (8/8 i Edge mot 7af4f43, inkl. H7 og H8). Kontrollert på nytt i denne økten: `npm run typecheck` grønn; `Slettebekreftelse`, `lagringsutfall`, `activities` og `activities-put` (166 tester) og `App.test.tsx` (135 tester) grønne. Full `npm test` og `npm run build` er ikke kjørt på nytt (ingen kodeendring). Narrator, Edge og Chrome (manuelt) er fortsatt ikke kontrollert; D2 for slettemeldingen er bare verifisert i jsdom.
+
+**Rejected:**
+- (false) Utdatert `slettet`-flagg i `useApenAktivitet` (Blind, Edge): `lukkEtterSletting` kalles bare fra en montert F5, så `tilstand` og `vist.current` er satt og flagget nullstilles i samme layout-effekt.
+- (false) `fjern()` uten `montert`-sjekk (Edge): «Avbryt», Esc og bakgrunnsklikk er sperret mens DELETE pågår (`escSperret`, `lukk()`), og `useApenAktivitet` lukker ikke F5 ved forsvunnet `id`; F5 kan ikke avmonteres under kallet.
+- (false) Dupliserte React-nøkler i meldingsavsnitt (Edge): avsnittene er faste tekster og én servermelding; de er ikke like.
+- (false) Gammelt hent-svar kan sette bekreftelseskravet etter at DELETE er sendt (Edge, påstand om 21e39e7): kravet leses ved hvert trykk via `krevesBekreftelse`, og «Prøv igjen» etter «ikke funnet» er tillatt i matrisen; et senere `uavklart` endrer bare neste forsøk.
+- (false) Ingen kontroll av Origin-mutasjon (Edge): `originCheck` er montert for alle metoder i `api`-ruteren, og testene (b3130e9) avviser fremmed `Origin` og `Origin: null`; mutasjonsprøven er dokumentert i spec-endringsloggen.
+- (low) Fokus faller til `body` om verken dagsoversikt eller månedsoverskrift finnes (Blind, Edge): månedsvisningen er alltid montert når en aktivitetsmodal kan åpnes.
+- (low) Én ventende melding i `ventendeStripe` kan overskrives (Blind, Edge): en ny melding skal erstatte den forrige (specen).
+- (low) Gammel melding («er lagret») står i stripen i to rammer, eller mens en annen modal er åpen, før slettemeldingen kommer (Acceptance): avveining i D2-rettelsen; bare to rammer i normalforløpet.
+- (low) Fokusregelen for sent svar skiller seg fra direkte sletting (Acceptance): står alt i `deferred-work.md` (2.6, 2026-12-05).
+- (low) `uavklart` kan skyldes at planen er endret siden ukjent utfall (Acceptance): trygg retning, bare en ekstra bekreftelse; avvist av forrige review og uendret.
+- (low) `avklarSletting` gir `lagret` også når `id` var borte i `forrige` (Edge): `forrige` er planen med aktiviteten; sjeldent og trygt.
+- (low) Sletting `lagret` via ny henting oppdaterer ikke planen om svaret ble forbigått av en nyere henting (Edge): nyere henting leverer planen; ingen konkret feil vist.
+- (low) Serverens 404-tekst for `DELETE` vises ikke, og to ulike tekster (Blind): matrisen fastsetter klientteksten; alt avvist.
+- (low) Ingen versjonskontroll ved `DELETE` (Blind): idempotens- og versjonsnøkler er utelukket i «Never».
+- (low) `visDato` eksportert fra komponentfil; stor komponent og duplisert tilstand; `ukjenteSlettinger` uten grense og tapt ved omlasting; løs type på `Sletteavklaring`; importrekkefølge; `NyAktivitetModal` har egen `utilgjengelig` (Blind, Verification Gap): opprydding uten konkret skade; restrisiko vedtatt tidligere.
+- (low) Ugyldig `:id`, `DELETE` med kropp eller spørring, 404 ikke i `shared/api.ts`-hodet (Blind): ukjent `id` gir 404 uten skriving; ingen skade.
+- (low) Negativ test med `setTimeout(50)` (Blind): tilstanden holder deterministisk (effekten er sperret av `aktivitetsmodalApen`), og testen følges av en positiv forventning.
+- (low) `aria-describedby` byttes mot årsaken mens knappen er utilgjengelig; flere `role="status"`-områder; «Slett» uten ekstra signal (Blind, Acceptance): vedtatt og testet atferd; samme mønster som lagring i 1.5; Narrator-kontroll gjenstår.
+- (utenfor reviewen) manglende testplan-, README- og KI-loggoppdatering og manuell verifikasjon (Blind, Acceptance): prosess; manuelle kontroller står under Verification.
+
 ## Design Notes
 
 - **Ikke commit, push eller opprett PR** i denne gjennomføringen, og ikke bytt branch: all endring blir liggende ucommittet i arbeidskatalogen til Lars har kontrollert KI-loggen og gitt klarsignal (Lars 2026-12-05).
