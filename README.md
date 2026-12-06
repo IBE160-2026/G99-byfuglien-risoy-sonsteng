@@ -84,7 +84,16 @@ Planen lagres i én JSON-fil (`DATA_FILE`, standard `data/plan.json`). Stien skr
 | `npm run typecheck` | Typesjekk med TypeScript (`tsc --noEmit`). |
 | `npm run build` | Bygger klienten til `client/dist`. |
 
-CI (GitHub Actions) kjører `npm ci`, `npm run typecheck`, `npm test` og `npm run build` på Node 24 og 26.
+CI (GitHub Actions) kjører `npm ci`, `npm run typecheck`, `npm test` og `npm run build` på Node 24 og 26. `npm run eval` er ikke med i CI eller `npm test`: det trenger `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL` og nett, og er et betalt kall per analyse.
+
+### Måle KI-kvalitet mot fasit (`npm run eval`)
+
+`npm run eval` kjører hvert dokument med fasit i `testdata/eval/` gjennom samme analysepipeline som `POST /api/analyze` (`createAnalyse` med tekstuttrekket og Anthropic-adapteren), sammenligner forslagene med fasiten og skriver en rapport (Markdown og JSON) i `eval-rapporter/`. Skriptet velger ingen modell, gir ingen poengsum og rangerer ikke; **modellvalget (`ANTHROPIC_MODEL`) er en åpen gruppebeslutning** som tas ved å lese rapportene, ikke av skriptet.
+
+1. Sett `ANTHROPIC_API_KEY` og `ANTHROPIC_MODEL` i `.env` (som i vanlig modus). Uten dem avslutter skriptet med en norsk melding og kode 1, uten noe kall.
+2. Legg fasitfiler i `testdata/eval/` med navnet `FIKTIV-<navn>.fasit.json`, og det dokumentet de gjelder for (`.docx` eller tekstbasert PDF) et sted under `testdata/`. Formatet er beskrevet i spec-en for Story 4.4 (`_bmad-output/implementation-artifacts/spec-4-4-...md` › Design Notes): `filhash` og `teksthash` må stemme med den faktiske filen og det faktiske tekstuttrekket, og hvert anker i `kildeankre` må stå ordrett i dokumentteksten. Fasitfiler lages og endres bare av testplaneieren (Lars); skriptet skriver aldri til `testdata/eval/`.
+3. Kjør `npm run eval` (valgfrie flagg: `--runs <tall>`, standard 5 per testplan §3; `--pris-inn <tall>` og `--pris-ut <tall>`, pris per million tokens, begge eller ingen). Kjøringene går etter hverandre, ikke parallelt, og kan ta flere minutter.
+4. Rapporten (`eval-rapporter/<tidspunkt>_<modell>.md` og `.json`) viser falsk sikkerhet, treff/ikke-funnet/tvetydig per dokument og kjøring, dato- og kategoritreff, tid, tregeste kjøring og andel av 120-sekundersfristen, tokens og eventuell kostnad. Den overskriver aldri en tidligere rapport og inneholder aldri API-nøkkelen.
 
 ### Mappestruktur
 

@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 11-28-2026 17:58
-last_updated: 12-05-2026 17:58
+last_updated: 12-06-2026 21:17
 project: G99-byfuglien-risoy-sonsteng
 project_key: NOKEY
 tracking_system: file-system
@@ -72,5 +72,5 @@ development_status:
   4-1-analysere-dokument-med-anthropic-språkmodellen: review
   4-2-tidsgrense-nytt-forsøk-og-feilmeldinger-ved-analyse: in-progress
   4-3-robusthet-mot-ubetrodd-innhold-og-prompt-injection: backlog
-  4-4-måle-ki-kvalitet-mot-fasit-med-npm-run-eval: backlog
+  4-4-måle-ki-kvalitet-mot-fasit-med-npm-run-eval: in-progress
   epic-4-retrospective: optional
