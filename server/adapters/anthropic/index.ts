@@ -1,6 +1,7 @@
 /**
  * AnalysisProvider backed by the Anthropic API (Story 4.1, AD-9). The only
- * module that imports the SDK. One request per analysis and no retries; the
+ * module that imports the SDK. One request per call and no retries here (the
+ * core makes the single second attempt, server/core/nytt-forsok.ts); the
  * instructions go in the system part and the document text as delimited data.
  * The answer is returned raw and judged by the core. Nothing is logged here.
  */
