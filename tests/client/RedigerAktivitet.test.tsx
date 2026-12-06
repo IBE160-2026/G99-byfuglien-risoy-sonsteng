@@ -197,6 +197,11 @@ describe('lagret', () => {
     expect(live()).toBe(omrade);
     expect(omrade.textContent).toBe(TEKST.lagret);
     expect(document.activeElement).toBe(rediger());
+    // B21: the message stands right after the details and their buttons, not above the fields.
+    expect(omrade.previousElementSibling).toBe(rediger().closest('.aktivitetsdetaljer'));
+    expect(omrade.nextElementSibling).toBeNull();
+    expect(rediger().compareDocumentPosition(omrade) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(dialog().querySelector('dl')!.compareDocumentPosition(omrade) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(onPlanEndret).toHaveBeenLastCalledWith([ny, annen]);
     expect(gets()).toHaveLength(0);
   });
@@ -442,6 +447,25 @@ describe('aktiviteten finnes ikke lenger', () => {
     expect(puts()).toHaveLength(antall);
   }
 
+  it('B21: meldingen rulles til synlig område uten å flytte fokus fra «Rediger»', async () => {
+    const rull = vi.fn();
+    HTMLElement.prototype.scrollIntoView = rull;
+    try {
+      fetchMock.mockImplementationOnce(async (_url, init) => jsonSvar(200, { id: kurs.id, ...JSON.parse(String(init?.body)) }));
+      apneSkjema();
+      expect(rull).not.toHaveBeenCalled();
+      skriv(/^Merknader/, 'Endret.');
+      fireEvent.click(lagre());
+      await waitFor(() => expect(live().textContent).toBe(TEKST.lagret));
+      expect(rull).toHaveBeenCalledTimes(1);
+      expect(rull.mock.contexts[0]).toBe(live().querySelector('p'));
+      expect(rull).toHaveBeenCalledWith({ block: 'nearest' });
+      expect(document.activeElement).toBe(rediger());
+    } finally {
+      delete (HTMLElement.prototype as { scrollIntoView?: unknown }).scrollIntoView;
+    }
+  });
+
   it('404 NOT_FOUND: serverens melding uten oppfordring til nytt forsøk, og aktiviteten ut av planen', async () => {
     fetchMock.mockResolvedValueOnce(feilsvar(404, 'NOT_FOUND'));
     apneSkjema();
@@ -456,13 +480,15 @@ describe('aktiviteten finnes ikke lenger', () => {
     expect(finnKnapp('Rediger')).toBeNull();
   });
 
-  it('borte i planen etter ukjent utfall: ingen «Lagre likevel» som kan brukes', async () => {
+  it('borte i planen etter ukjent utfall: «Lagre» (ikke «Lagre likevel») er utilgjengelig, med synlig årsak (B22)', async () => {
     fetchMock.mockResolvedValueOnce(tekstSvar(502, '<html>'));
     fetchMock.mockResolvedValueOnce(planSvar(annen));
     apneSkjema();
     lagreNyTittel();
     await waitFor(() => expect(toppmelding()).toEqual([TEKST.uavklartBorte]));
-    erSperret('Lagre likevel');
+    expect(finnKnapp('Lagre likevel')).toBeNull();
+    erSperret('Lagre');
+    expect(dialog().textContent).toContain(TEKST.borte);
   });
 });
 

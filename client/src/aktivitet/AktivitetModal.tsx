@@ -3,7 +3,7 @@
  * the same modal, between the details (F3), the form for editing (F4) and the
  * confirmation before deletion (F5).
  */
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { Aktivitet } from '../../../shared/api';
 import { Modal } from '../felles/Modal';
 import { useSkjemaramme } from './AktivitetSkjema';
@@ -45,6 +45,7 @@ export function AktivitetModal({
   const [lagret, setLagret] = useState(false);
   const tittelRef = useRef<HTMLInputElement>(null);
   const redigerRef = useRef<HTMLButtonElement>(null);
+  const meldingRef = useRef<HTMLParagraphElement>(null);
   const forrigeVisning = useRef(visning);
   const redigerer = visning === 'rediger';
   const sletteRef = useRef<Slettehandtak>(null);
@@ -65,6 +66,11 @@ export function AktivitetModal({
     else (forrige === 'slett' ? slettRef : redigerRef).current?.focus();
   }, [visning]);
 
+  // Focus stays on «Rediger»; the message below the buttons is only brought into view (B21).
+  useEffect(() => {
+    if (lagret && visning === 'detaljer') meldingRef.current?.scrollIntoView?.({ block: 'nearest' });
+  }, [lagret, visning]);
+
   // F3 has nothing to fill in, so focus starts on the dialog itself [FORELØPIG].
   return (
     <Modal
@@ -74,10 +80,6 @@ export function AktivitetModal({
       escSperret={(redigerer && ramme.lagrer) || (bekrefterSletting && sletter)}
       initialFokus="dialog"
     >
-      {/* Outside both views, so the live region exists before the message comes. */}
-      <div className="aktivitetsmodal__melding" aria-live="polite">
-        {lagret && visning === 'detaljer' && <p>{LAGRET}</p>}
-      </div>
       {redigerer ? (
         <RedigerAktivitet
           {...grunnlag}
@@ -121,6 +123,11 @@ export function AktivitetModal({
           onLukk={onLukk}
         />
       )}
+      {/* After the view with the buttons, so it is seen with them also in a low window (B21).
+          Outside the views, so the live region exists before the message comes. */}
+      <div className="aktivitetsmodal__melding" aria-live="polite">
+        {lagret && visning === 'detaljer' && <p ref={meldingRef}>{LAGRET}</p>}
+      </div>
     </Modal>
   );
 }

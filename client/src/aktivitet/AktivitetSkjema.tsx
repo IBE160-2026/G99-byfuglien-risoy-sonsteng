@@ -571,7 +571,8 @@ export function AktivitetSkjema(egenskaper: AktivitetSkjemaEgenskaper) {
                     : undefined
                 }
               >
-                {maBekreftes ? 'Lagre likevel' /* [FORELØPIG] */ : 'Lagre'}
+                {/* When the activity is gone, nothing invites another attempt: «Lagre», unavailable, with the reason beside it. */}
+                {maBekreftes && !borte ? 'Lagre likevel' /* [FORELØPIG] */ : 'Lagre'}
               </button>
               <button
                 type="button"
