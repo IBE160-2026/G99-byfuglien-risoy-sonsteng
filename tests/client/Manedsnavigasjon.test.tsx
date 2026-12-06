@@ -35,6 +35,12 @@ const deler = () =>
     .map((el) => el.getAttribute('aria-label') ?? el.textContent);
 
 describe('månedsnavigasjonen', () => {
+  it('merker sidetittelen som fokusmålet for måneden', () => {
+    render(<Navigasjon start={{ ar: 2026, maned: 3 }} />);
+    expect(document.querySelectorAll('[data-fokusmaal="maned"]')).toHaveLength(1);
+    expect(tittel().getAttribute('data-fokusmaal')).toBe('maned');
+  });
+
   it('har formen «◀ Februar 2026 | Mars 2026 | April 2026 ▶» og «Til årsvisning (2026)»', () => {
     render(<Navigasjon start={{ ar: 2026, maned: 3 }} />);
     expect(nav().textContent).toBe('◀Februar 2026|Mars 2026|April 2026▶');
