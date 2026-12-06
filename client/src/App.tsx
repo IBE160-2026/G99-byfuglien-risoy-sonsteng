@@ -11,7 +11,7 @@ import { Arvelger } from './arshjul/Arvelger';
 import { DemoMerke, useDemoModus } from './DemoMerke';
 import { Statusomrade } from './felles/Statusomrade';
 import { Manedsnavigasjon } from './maned/Manedsnavigasjon';
-import { Manedsrutenett } from './maned/Manedsrutenett';
+import { Manedsvisning } from './maned/Manedsvisning';
 import { usePlan, type Plantilstand } from './plan/usePlan';
 import './App.css';
 
@@ -153,13 +153,11 @@ export function App({ klokke }: AppEgenskaper) {
         {vistManed ? (
           // F2. Like the wheel, the grid is never shown without a fetched plan: it would look empty.
           plan.status === 'klar' ? (
-            <Manedsrutenett
+            <Manedsvisning
               ar={vistManed.ar}
               maned={vistManed.maned}
               aktiviteter={plan.aktiviteter}
               onApneAktivitet={apneAktivitet}
-              // The day overview comes in Story 2.3; until then the button only keeps the focus.
-              onApneDag={(_dato, utloser) => utloser.focus()}
             />
           ) : (
             <div className="manedsvisning-uten-plan">
