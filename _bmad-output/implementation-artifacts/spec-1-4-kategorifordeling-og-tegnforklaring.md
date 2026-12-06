@@ -135,6 +135,8 @@ Review 2026-12-06 (`bmad-code-review`, diffen `origin/feat/1-5-opprette-aktivite
 | BH | «Ny økt»-testene tester bare rekkefølgeuavhengighet; legend-markup; ni `filter`-kjøringer per måned; `testplan.md` ikke oppdatert; README-påstander | low / false | README-påstandene er sjekket: `server/main.ts` bruker `config.dataFile` også i demo-modus, og `--demo` leser ikke `.env`. Øvrig er kosmetikk eller ubetydelig ytelse. |
 | AA | Triage-rad 10 sier `docs/testplan/data/`, filene ligger i `planfiler/` | low | Rettelsen er en endring av spesifikasjonen under review; avvist. |
 
+**Etterkontroll av prosessavvik (2026-12-06).** Reviewen (bmad-code-review, natt til 2026-12-06) hoppet over workflowens CHECKPOINT i steg 1 og HALT-ene i steg 4 under forhåndsgodkjenningen B11, og satte status `in-progress` der steg 6 ville satt `done`. Lars Tellef Risøy valgte 2026-12-06 etterkontroll framfor ny review, og bekreftet samme dag diffavgrensningen (origin/feat/1-5...HEAD, uten fixturen FIKTIV-tresifrede-tall.json og `_bmad-output`) og at reviewen ikke hadde patcher å håndtere. Decision-needed (B17) avventer Sebastian.. Statusregelen er presisert av Lars samme dag: når alle patcher og decision-needed er løst, settes `review`; `done` først når prosjektets DoD er oppfylt. Bekreftelsen er lagt fram av KI-agenten som et eget stoppunkt; den er ikke etterkonstruert som om stoppene ble holdt i reviewen.
+
 ## Design Notes
 
 **Tekniske og visuelle valg (innenfor Lars' utvidede selvstendighet):**
