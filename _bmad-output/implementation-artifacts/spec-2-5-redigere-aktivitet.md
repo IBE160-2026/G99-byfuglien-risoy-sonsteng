@@ -2,7 +2,7 @@
 title: 'Story 2.5: Redigere aktivitet'
 type: 'feature'
 created: '2026-12-04'
-status: 'in-progress'
+status: 'review'
 baseline_commit: '62a687cc5f97fca668955766617e71a6605efdc6'
 route: 'dispatch'
 review_loop_iteration: 0
@@ -149,6 +149,8 @@ Blind Hunter, Edge Case Hunter og Verification Gap, 2026-12-05 (KI-review i bygg
 - [x] [Review][Defer] «Avbryt» lukker uten «Forkaste endringene?» når alle felt er tilbakestilt til startverdiene etter ukjent utfall, selv om det tidligere forsøket kan være lagret [client/src/aktivitet/AktivitetSkjema.tsx:314] — deferred: samme regel som i 1.5 (`erEndret` mot startverdier), ikke innført av 2.5; felt kan ikke tilbakestilles mens de er sperret.
 
 **Rejected:** (false) `postBytes` i `tests/server/helpers.ts` og dobbel `activities-put.test.ts`/`it.todo` i diffen: artefakter av diffavgrensningen (main-merge og to commits), ikke levert som 2.5-endring. (false) Avbryt uten aktivitet lukker modalen uten melding: matrisen krever det. (false) Fokusreserve i `AktivitetModal` mangler: elementene finnes alltid når effekten kjører. (false) Planen forlater `klar`: `usePlan` gjør det aldri. (false) NOT_FOUND uten melding: serveren sender alltid melding. (low) Dobbelte id-er i håndredigert fil, ukjent kategori i lagret fil, fokus til første blokk for flerukers aktivitet, fokusretur til blokk framfor dagsoversikt ved flytting innen måneden (dokumentert valg i Implementation Notes), meldingsstripen følger redigering mens bakgrunnen er inert, `AktivitetSkjema` er stor, klassenavn `ny-aktivitet__*`, modaltittel med «›», testgjentakelser, README-linje, testplan og KI-logg (utenfor reviewen): ikke verdt endring. (design) 404-/uavklart-/ikke-funnet-reglene og `avklarRedigering`: følger matrisen i den frosne blokken. (spec) Motsigende Origin-notater i specen: rettelsen er å redigere specen.
+
+**Etterkontroll av prosessavvik og avslutning av reviewen (2026-12-06).** Reviewen (5077ae7, natt til 2026-12-06) hoppet over workflowens CHECKPOINT i steg 1 og HALT-ene i steg 4 under forhåndsgodkjenningen B11, og ble kjørt i samme koordinerende context som 2.6. Lars Tellef Risøy valgte 2026-12-06 etterkontroll framfor ny review, og bekreftet samme dag diffavgrensningen (2.5s egne commits 8547adb, 4353552 og Origin-testene i 085fd73) og håndteringen (0 patcher, 1 defer). De to decision-needed-punktene er avgjort av Lars (B21, B22) og rettet med TDD i 71d78ef; H5 er verifisert automatisk i Edge og Chrome 158 (vindu 1366×600, meldingen synlig). Dermed er alle patcher og decision-needed løst, og reviewens steg 6 settes etter Lars' statusregel samme dag: `review` (ikke `done`; `done` først når prosjektets DoD er oppfylt: manuelle kontroller, godkjenning fra annet gruppemedlem og KI-logg). Bekreftelsen er lagt fram av KI-agenten som et eget stoppunkt og er ikke etterkonstruert som om stoppene ble holdt i reviewen.
 
 ## Design Notes
 
