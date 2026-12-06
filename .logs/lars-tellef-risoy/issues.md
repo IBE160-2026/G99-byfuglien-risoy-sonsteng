@@ -157,7 +157,7 @@
 - [ ] 2026-12-06 [nattokt-ferdigstilling-pr-stabel](974-2026-12-06-00-34-04-nattokt-ferdigstilling-pr-stabel.md) — NFR-6: kalibrere automatisert måling mot ytelsesfanen eller måle manuelt
 - [ ] 2026-12-06 [nattokt-ferdigstilling-pr-stabel](974-2026-12-06-00-34-04-nattokt-ferdigstilling-pr-stabel.md) — Kontrollere og lagre KI-loggutkastet for nattøkten; oppdatere utdatert KI-logg for 2.2–2.6
 - [ ] 2026-12-06 [nattokt-ferdigstilling-pr-stabel](974-2026-12-06-00-34-04-nattokt-ferdigstilling-pr-stabel.md) — Ved merge av stabelen: løse sprint-status-konflikter per story (1.4 og 3.1–3.3a)
-- [ ] 2026-12-06 [ferdigstilling-b17-b28](973-2026-12-06-09-43-36-ferdigstilling-b17-b28.md) — Review 2.4 (B24) parkert ved patchvalg; svar på stoppunktet
+- [x] 2026-12-06 [ferdigstilling-b17-b28](973-2026-12-06-09-43-36-ferdigstilling-b17-b28.md) — Review 2.4 (B24) parkert ved patchvalg; svar på stoppunktet (løst 2026-12-06)
 - [ ] 2026-12-06 [ferdigstilling-b17-b28](973-2026-12-06-09-43-36-ferdigstilling-b17-b28.md) — Narrator: D2, D3b, D6, D7 og blokk 5
 - [ ] 2026-12-06 [ferdigstilling-b17-b28](973-2026-12-06-09-43-36-ferdigstilling-b17-b28.md) — B25: presisering i testplanen og om e2e-skriptet skal inn i repoet
 - [ ] 2026-12-06 [ferdigstilling-b17-b28](973-2026-12-06-09-43-36-ferdigstilling-b17-b28.md) — 1.4 role=img mot 2.1 knapper: bmad-correct-course
