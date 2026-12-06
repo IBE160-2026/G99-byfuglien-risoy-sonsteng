@@ -72,3 +72,4 @@
 - [ ] 2026-12-05 [story-4-2-spec](987-2026-12-05-17-56-16-story-4-2-spec.md) — `bmad-code-review` av Story 4.2 i fersk økt, helst av Lars eller Sebastian
 - [ ] 2026-12-05 [story-4-2-spec](987-2026-12-05-17-56-16-story-4-2-spec.md) — Frakobling fra klienten avbryter ikke analysen (`deferred-work.md`); vurderes med F6 i Story 3.3b
 - [ ] 2026-12-05 [story-4-2-spec](987-2026-12-05-17-56-16-story-4-2-spec.md) — Til Sebastians vurdering av `ANALYSIS_TIMEOUT`-teksten: mens et tekstuttrekk henger, gir «Prøv igjen» `ANALYSIS_BUSY`
+- [ ] 2026-12-06 [story-4-2-spec](987-2026-12-05-17-56-16-story-4-2-spec.md) — PR #34 (Story 4.2) er stablet på PR #32: ikke merge før #8–#10 og #32; bytt deretter base til `main` og kontroller CI (ingen sjekker registrert ved opprettelsen)
