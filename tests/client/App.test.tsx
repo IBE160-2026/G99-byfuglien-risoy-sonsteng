@@ -474,6 +474,7 @@ describe('F2: åpne måneden fra årshjulet', () => {
       'Neste måned: April 2026',
       'Til årsvisning (2026)',
       'Ny aktivitet',
+      'Last opp dokument',
     ]);
     expect(header.contains(sidetittel())).toBe(true);
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);

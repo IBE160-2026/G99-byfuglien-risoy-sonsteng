@@ -1,0 +1,372 @@
+/**
+ * Story 3.3b: F6 «Last opp dokument» and the minimal F7. Fake /api answers, no network (AD-18).
+ */
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { App } from '../../client/src/App';
+import { FILNAVN_HEADER, type Aktivitetsforslag } from '../../shared/api';
+import { ANALYSEMELDINGER } from '../../shared/feilkoder';
+import { MAX_FILE_BYTES } from '../../shared/grenser';
+import {
+  MELDING_INGEN_FORBINDELSE,
+  MELDING_UGYLDIG_SVAR,
+} from '../../client/src/analyse/analyser';
+import { EKSEMPLER, jsonSvar, planSvar, utsatt } from './planeksempler';
+
+const fetchMock = vi.fn<typeof fetch>();
+const apiKall = (metode?: string) =>
+  fetchMock.mock.calls.filter(([url, init]) => url === '/api/analyze' && (metode === undefined || init?.method === metode));
+
+beforeEach(() => {
+  fetchMock.mockReset();
+  fetchMock.mockImplementation(() => Promise.resolve(planSvar(EKSEMPLER)));
+  vi.stubGlobal('fetch', (input: RequestInfo | URL, init?: RequestInit) =>
+    input === '/api/status' ? new Promise<Response>(() => {}) : fetchMock(input, init),
+  );
+});
+
+afterEach(() => {
+  cleanup();
+  document.body.replaceChildren();
+  vi.unstubAllGlobals();
+  vi.restoreAllMocks();
+});
+
+const KLOKKE = () => new Date(2026, 10, 28, 12, 0);
+
+function forslag(id: number, tittel: string): Aktivitetsforslag {
+  const felt = (verdi: string) => ({ verdi, status: 'ok' as const });
+  return {
+    id,
+    tittel: felt(tittel),
+    ansvarsomrade: felt('1. tropp'),
+    startdato: felt('2026-03-24'),
+    sluttdato: felt('2026-03-25'),
+    kategori: felt('Ø'),
+    merknader: felt(''),
+    kildeutdrag: [],
+  };
+}
+
+/** Answers /api/analyze with `svar`; everything else (the plan) as before. */
+function analyseSvar(svar: () => Promise<Response> | Response) {
+  fetchMock.mockImplementation((url) =>
+    Promise.resolve(url === '/api/analyze' ? svar() : planSvar(EKSEMPLER)),
+  );
+}
+
+async function start() {
+  const r = render(<App klokke={KLOKKE} />);
+  await screen.findByRole('application');
+  return r;
+}
+
+const lastOpp = () => screen.getByRole('button', { name: 'Last opp dokument' });
+const dialog = () => screen.getByRole('dialog', { name: 'Last opp dokument' });
+const velgFil = () => within(dialog()).getByRole('button', { name: 'Velg fil' });
+const analyserKnapp = () => within(dialog()).getByRole('button', { name: /^(Analyser dokumentet|Prøv igjen)$/ });
+const filvelger = () => document.querySelector<HTMLInputElement>('input[type="file"]')!;
+
+function fil(navn = 'FIKTIV_ordre.docx', storrelse = 10): File {
+  const f = new File(['x'], navn);
+  Object.defineProperty(f, 'size', { value: storrelse });
+  return f;
+}
+
+function velg(f: File) {
+  fireEvent.change(filvelger(), { target: { files: [f] } });
+}
+
+const erUtilgjengelig = (el: HTMLElement) => el.getAttribute('aria-disabled') === 'true';
+
+async function apneOgVelg(f = fil()) {
+  await start();
+  fireEvent.click(lastOpp());
+  velg(f);
+}
+
+describe('åpning av F6', () => {
+  it('knappen finnes i F1 og F2 og åpner F6 med påminnelsene og innledende fokus på «Velg fil»', async () => {
+    await start();
+    fireEvent.click(lastOpp());
+    expect(dialog()).toBeTruthy();
+    expect(within(dialog()).getByText('Bruk bare fiktive dokumenter – ikke last opp ekte dokumenter fra Forsvaret.')).toBeTruthy();
+    expect(within(dialog()).getByText('Dokumentet brukes bare til analysen og lagres ikke.')).toBeTruthy();
+    expect(document.activeElement).toBe(velgFil());
+    fireEvent.keyDown(document, { key: 'Escape' });
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(document.activeElement).toBe(lastOpp());
+
+    // F2: open a month.
+    fireEvent.click(within(screen.getByRole('application')).getAllByRole('button')[0]!);
+    expect(screen.queryByRole('application')).toBeNull();
+    fireEvent.click(lastOpp());
+    expect(dialog()).toBeTruthy();
+    fireEvent.click(within(dialog()).getByRole('button', { name: 'Lukk' }));
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(document.activeElement).toBe(lastOpp());
+  });
+
+  it('en holdt Enter-tast gjentar ikke «Last opp dokument»', async () => {
+    await start();
+    expect(fireEvent.keyDown(lastOpp(), { key: 'Enter', repeat: true })).toBe(false);
+  });
+
+  it('har ingen dra-og-slipp: ingen drop-handler og ingen soneforklaring', async () => {
+    await start();
+    fireEvent.click(lastOpp());
+    expect(dialog().textContent).not.toMatch(/dra og slipp|slipp filen/i);
+  });
+
+  it('«Analyser dokumentet» er utilgjengelig med synlig årsak knyttet til knappen til en fil er valgt', async () => {
+    await start();
+    fireEvent.click(lastOpp());
+    const knapp = analyserKnapp();
+    expect(erUtilgjengelig(knapp)).toBe(true);
+    const arsak = document.getElementById(knapp.getAttribute('aria-describedby')!)!;
+    expect(arsak.textContent).toBe('Velg en fil først.');
+    fireEvent.click(knapp);
+    expect(apiKall()).toHaveLength(0);
+
+    velg(fil());
+    expect(erUtilgjengelig(analyserKnapp())).toBe(false);
+  });
+});
+
+describe('filvalg og størrelse', () => {
+  it('avviser en fil over MAX_FILE_BYTES straks, uten kall, og knappen forblir utilgjengelig', async () => {
+    await apneOgVelg(fil('stor.docx', MAX_FILE_BYTES + 1));
+    expect(within(dialog()).getByText(ANALYSEMELDINGER.FILE_TOO_LARGE)).toBeTruthy();
+    expect(erUtilgjengelig(analyserKnapp())).toBe(true);
+    fireEvent.click(analyserKnapp());
+    expect(apiKall()).toHaveLength(0);
+  });
+
+  it('avviser ikke en fil på nøyaktig MAX_FILE_BYTES', async () => {
+    await apneOgVelg(fil('grense.docx', MAX_FILE_BYTES));
+    expect(within(dialog()).queryByText(ANALYSEMELDINGER.FILE_TOO_LARGE)).toBeNull();
+    expect(erUtilgjengelig(analyserKnapp())).toBe(false);
+  });
+
+  it('en ny, gyldig fil etter en for stor fil fjerner meldingen', async () => {
+    await apneOgVelg(fil('stor.docx', MAX_FILE_BYTES + 1));
+    velg(fil('liten.docx'));
+    expect(within(dialog()).queryByText(ANALYSEMELDINGER.FILE_TOO_LARGE)).toBeNull();
+    expect(erUtilgjengelig(analyserKnapp())).toBe(false);
+  });
+});
+
+describe('analyse', () => {
+  it('sender rå bytes med kodet filnavn, viser fremdrift i aria-live og sperrer lukking og Esc', async () => {
+    const svar = utsatt<Response>();
+    analyseSvar(() => svar.lofte);
+    const f = fil('Øvelse – FIKTIV ordre.docx');
+    await apneOgVelg(f);
+    fireEvent.click(analyserKnapp());
+
+    const kall = apiKall('POST');
+    expect(kall).toHaveLength(1);
+    const init = kall[0]![1]!;
+    expect(init.body).toBe(f);
+    expect((init.headers as Record<string, string>)[FILNAVN_HEADER]).toBe(encodeURIComponent(f.name));
+
+    const status = within(dialog()).getByRole('status');
+    expect(status.textContent).toContain('Analyserer «Øvelse – FIKTIV ordre.docx» …');
+    expect(status.textContent).toContain('Dette kan ta litt tid. Analysen avsluttes automatisk hvis den ikke gir svar.');
+    expect(within(dialog()).getByRole('progressbar')).toBeTruthy();
+    expect(within(dialog()).queryByRole('button', { name: /Lukk|Avbryt/ })).toBeNull();
+
+    fireEvent.keyDown(document, { key: 'Escape' });
+    expect(screen.getByRole('dialog')).toBeTruthy();
+
+    await act(async () => svar.los(jsonSvar(200, { demoMode: false, forslag: [] })));
+  });
+
+  it('dobbel aktivering gir ett kall', async () => {
+    const svar = utsatt<Response>();
+    analyseSvar(() => svar.lofte);
+    await apneOgVelg();
+    const knapp = analyserKnapp();
+    fireEvent.click(knapp);
+    fireEvent.click(knapp);
+    fireEvent.click(knapp);
+    expect(apiKall()).toHaveLength(1);
+    await act(async () => svar.los(jsonSvar(200, { demoMode: false, forslag: [] })));
+  });
+
+  it('forslag: F6 lukkes, F7 viser overskrift med fokus og «nr. tittel» i rekkefølge, planen er uendret', async () => {
+    analyseSvar(() => jsonSvar(200, { demoMode: false, forslag: [forslag(1, 'Skyteøvelse'), forslag(2, 'Kurs')] }));
+    await apneOgVelg();
+    fireEvent.click(analyserKnapp());
+
+    const overskrift = await screen.findByRole('heading', { level: 1, name: 'Gjennomgang av forslag' });
+    expect(screen.queryByRole('dialog')).toBeNull();
+    await waitFor(() => expect(document.activeElement).toBe(overskrift));
+    const punkter = screen.getAllByRole('listitem').map((li) => li.textContent);
+    expect(punkter).toEqual(['1. Skyteøvelse', '2. Kurs']);
+    expect(screen.queryByText(/DEMO-MODUS/)).toBeNull();
+    // No upload button while a review is active, and no write to the plan.
+    expect(screen.queryByRole('button', { name: 'Last opp dokument' })).toBeNull();
+    const skriving = fetchMock.mock.calls.filter(
+      ([url, init]) => url !== '/api/analyze' && ['POST', 'PUT', 'DELETE'].includes(init?.method ?? ''),
+    );
+    expect(skriving).toHaveLength(0);
+  });
+
+  it('forslag fra F2 gir også F7', async () => {
+    analyseSvar(() => jsonSvar(200, { demoMode: false, forslag: [forslag(1, 'Kurs')] }));
+    await start();
+    fireEvent.click(within(screen.getByRole('application')).getAllByRole('button')[0]!);
+    fireEvent.click(lastOpp());
+    velg(fil());
+    fireEvent.click(analyserKnapp());
+    expect(await screen.findByRole('heading', { name: 'Gjennomgang av forslag' })).toBeTruthy();
+  });
+
+  it('demo-merket vises i F7 når svaret har demoMode true', async () => {
+    analyseSvar(() => jsonSvar(200, { demoMode: true, forslag: [forslag(1, 'Kurs')] }));
+    await apneOgVelg();
+    fireEvent.click(analyserKnapp());
+    await screen.findByRole('heading', { name: 'Gjennomgang av forslag' });
+    expect(screen.getByText(/DEMO-MODUS/)).toBeTruthy();
+  });
+
+  it('ingen forslag: melding i aria-live, ingen gjennomgang, brukeren blir i F6', async () => {
+    analyseSvar(() => jsonSvar(200, { demoMode: false, forslag: [] }));
+    await apneOgVelg(fil('Orientering.docx'));
+    fireEvent.click(analyserKnapp());
+    const melding = await within(dialog()).findByText('Fant ingen aktiviteter i «Orientering.docx». Planen er uendret.');
+    expect(melding.closest('[role="status"]')).toBeTruthy();
+    expect(screen.queryByRole('heading', { name: 'Gjennomgang av forslag' })).toBeNull();
+    expect(screen.getByRole('dialog')).toBeTruthy();
+    fireEvent.click(within(dialog()).getByRole('button', { name: 'Lukk' }));
+    expect(document.activeElement).toBe(lastOpp());
+  });
+});
+
+describe('feil', () => {
+  it.each([
+    ['ANALYSIS_FAILED', 502],
+    ['MODEL_NOT_CONFIGURED', 503],
+    ['ANALYSIS_BUSY', 409],
+  ] as const)('%s: serverens melding, «Prøv igjen» primær og «Lukk» sekundær, samme fil sendes én gang til', async (kode, status) => {
+    const melding = ANALYSEMELDINGER[kode];
+    analyseSvar(() => jsonSvar(status, { code: kode, message: melding }));
+    const f = fil();
+    await apneOgVelg(f);
+    fireEvent.click(analyserKnapp());
+    expect(await within(dialog()).findByText(melding)).toBeTruthy();
+    const igjen = within(dialog()).getByRole('button', { name: 'Prøv igjen' });
+    expect(igjen.className).toContain('button--primary');
+    expect(within(dialog()).getByRole('button', { name: 'Lukk' }).className).toContain('button--secondary');
+    expect(dialog().textContent).not.toContain(kode);
+    expect(screen.queryByRole('heading', { name: 'Gjennomgang av forslag' })).toBeNull();
+
+    fireEvent.click(igjen);
+    fireEvent.click(igjen);
+    await within(dialog()).findByText(melding);
+    expect(apiKall()).toHaveLength(2);
+    expect(apiKall().every(([, init]) => init?.body === f)).toBe(true);
+  });
+
+  it.each([
+    ['FILE_TOO_LARGE', 413],
+    ['TEXT_TOO_LONG', 413],
+    ['UNSUPPORTED_FORMAT', 415],
+    ['DOCUMENT_UNREADABLE', 422],
+    ['NO_TEXT', 422],
+    ['DEMO_UNKNOWN_DOCUMENT', 422],
+  ] as const)('%s: en avvist fil gir meldingen, og brukeren kan velge ny fil eller «Lukk»', async (kode, status) => {
+    analyseSvar(() => jsonSvar(status, { code: kode, message: ANALYSEMELDINGER[kode] }));
+    await apneOgVelg();
+    fireEvent.click(analyserKnapp());
+    expect(await within(dialog()).findByText(ANALYSEMELDINGER[kode])).toBeTruthy();
+    expect(within(dialog()).queryByRole('button', { name: 'Prøv igjen' })).toBeNull();
+    expect(erUtilgjengelig(analyserKnapp())).toBe(true);
+    velg(fil('ny.docx'));
+    expect(erUtilgjengelig(analyserKnapp())).toBe(false);
+    expect(within(dialog()).getByRole('button', { name: 'Lukk' })).toBeTruthy();
+  });
+
+  it('avvist fetch gir melding 6a og «Prøv igjen»', async () => {
+    fetchMock.mockImplementation((url) =>
+      url === '/api/analyze' ? Promise.reject(new TypeError('Failed to fetch')) : Promise.resolve(planSvar(EKSEMPLER)),
+    );
+    await apneOgVelg();
+    fireEvent.click(analyserKnapp());
+    expect(await within(dialog()).findByText(MELDING_INGEN_FORBINDELSE)).toBeTruthy();
+    expect(within(dialog()).getByRole('button', { name: 'Prøv igjen' })).toBeTruthy();
+    expect(within(dialog()).getByRole('button', { name: 'Lukk' })).toBeTruthy();
+  });
+
+  it('en forbindelse som brytes mens svaret leses, gir melding 6a', async () => {
+    analyseSvar(() => ({ status: 200, ok: true, text: () => Promise.reject(new TypeError('network')) }) as unknown as Response);
+    await apneOgVelg();
+    fireEvent.click(analyserKnapp());
+    expect(await within(dialog()).findByText(MELDING_INGEN_FORBINDELSE)).toBeTruthy();
+  });
+
+  it.each([
+    ['ikke-JSON', () => new Response('ikke json', { status: 200 })],
+    ['JSON som ikke passer', () => jsonSvar(200, { noe: 'annet' })],
+    ['200 med feil form (feilsvar)', () => jsonSvar(200, { code: 'ANALYSIS_FAILED', message: 'Feil' })],
+    ['502 med HTML', () => new Response('<html><body>Bad gateway</body></html>', { status: 502 })],
+    ['feilstatus med forslagsform', () => jsonSvar(500, { demoMode: false, forslag: [] })],
+    ['ukjent feilkode', () => jsonSvar(500, { code: 'NOE_ANNET', message: 'Feil' })],
+  ])('%s gir melding 6b uten gjennomgang', async (_navn, svar) => {
+    analyseSvar(svar);
+    await apneOgVelg();
+    fireEvent.click(analyserKnapp());
+    expect(await within(dialog()).findByText(MELDING_UGYLDIG_SVAR)).toBeTruthy();
+    expect(within(dialog()).getByRole('button', { name: 'Prøv igjen' })).toBeTruthy();
+    expect(screen.queryByRole('heading', { name: 'Gjennomgang av forslag' })).toBeNull();
+  });
+
+  it('Esc etter avsluttet analyse lukker F6 og gir fokus til «Last opp dokument»', async () => {
+    analyseSvar(() => jsonSvar(502, { code: 'ANALYSIS_FAILED', message: ANALYSEMELDINGER.ANALYSIS_FAILED }));
+    await apneOgVelg();
+    fireEvent.click(analyserKnapp());
+    await within(dialog()).findByText(ANALYSEMELDINGER.ANALYSIS_FAILED);
+    fireEvent.keyDown(document, { key: 'Escape' });
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(document.activeElement).toBe(lastOpp());
+  });
+});
+
+describe('ren tekst og uendret plan', () => {
+  it('viser filnavn og forslagstittel med HTML som tegn', async () => {
+    const ondt = '<img src=x onerror=alert(1)> <b>fet</b>';
+    analyseSvar(() => jsonSvar(200, { demoMode: false, forslag: [forslag(1, ondt)] }));
+    await apneOgVelg(fil(`${ondt}.docx`));
+    expect(dialog().querySelector('img, b')).toBeNull();
+    expect(within(dialog()).getByText(`Valgt fil: ${ondt}.docx`)).toBeTruthy();
+    fireEvent.click(analyserKnapp());
+    await screen.findByRole('heading', { name: 'Gjennomgang av forslag' });
+    expect(screen.getByText(`1. ${ondt}`)).toBeTruthy();
+    expect(document.body.querySelector('img, b')).toBeNull();
+    expect(screen.getByRole('main').textContent).toContain(`«${ondt}.docx»`);
+  });
+
+  it('skriver aldri til /api/activities, uansett utfall', async () => {
+    for (const svar of [
+      () => jsonSvar(200, { demoMode: false, forslag: [forslag(1, 'Kurs')] }),
+      () => jsonSvar(200, { demoMode: false, forslag: [] }),
+      () => jsonSvar(502, { code: 'ANALYSIS_FAILED', message: ANALYSEMELDINGER.ANALYSIS_FAILED }),
+      () => new Response('<html>', { status: 502 }),
+    ]) {
+      fetchMock.mockReset();
+      analyseSvar(svar);
+      await apneOgVelg();
+      fireEvent.click(analyserKnapp());
+      await act(async () => {
+        await new Promise((r) => setTimeout(r, 0));
+      });
+      const skriving = fetchMock.mock.calls.filter(
+        ([url, init]) => String(url).startsWith('/api/activities') && (init?.method ?? 'GET') !== 'GET',
+      );
+      expect(skriving).toHaveLength(0);
+      cleanup();
+      document.body.replaceChildren();
+    }
+  });
+});

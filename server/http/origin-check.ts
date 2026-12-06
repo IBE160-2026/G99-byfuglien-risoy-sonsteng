@@ -22,6 +22,10 @@ export const originCheck: RequestHandler = (req, res, next) => {
     next();
     return;
   }
-  // [FORELØPIG] wording.
-  next(forbidden('Forespørselen ble avvist fordi den kom fra en annen nettside. Åpne appen på adressen terminalen viser, og prøv igjen.'));
+  // Approved wording (Sebastian Byfuglien 2026-12-06).
+  next(
+    forbidden(
+      'Forespørselen ble avvist fordi den ikke kom fra appens egen side. Åpne appen direkte i nettleseren på adressen terminalen viser, og prøv igjen. Planen er uendret.',
+    ),
+  );
 };

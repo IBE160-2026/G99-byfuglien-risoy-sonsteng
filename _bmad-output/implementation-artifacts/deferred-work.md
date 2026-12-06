@@ -101,3 +101,6 @@
   summary: De fire avvikene i 2.1 (heltalls-ISO-uker uten `date-fns`, `isoUke` gir `{ uke, ar }`, `ukerIManed`, tomt rutenett i tom måned) er godkjent av Lars 2026-12-04, men ikke ført i `epics.md` og arkitekturen (low).
   evidence: `epics.md` og senere stories nevner fortsatt `aar` og `ukerIMaaned`; rettes med `bmad-correct-course` før 2.2 bygger på funksjonene. Elias er bare informert; ingen bekreftelse registrert.
 
+- source_spec: `_bmad-output/implementation-artifacts/spec-3-3b-laste-opp-dokument-og-se-analysen-i-f6.md`
+  summary: Med F7 aktiv i F2 finnes to `h1` (månedsoverskriften i toppfeltet og «Gjennomgang av forslag»).
+  evidence: `Manedsnavigasjon.tsx:52` ligger i toppfeltet, mens `Gjennomgang.tsx` rendrer `h1` i `main`. Midlertidig F7 uten vei ut; rettes sammen med navigasjon i 3.6.
