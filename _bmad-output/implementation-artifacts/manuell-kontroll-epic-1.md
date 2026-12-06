@@ -14,9 +14,9 @@ npm run demo
 
 Åpne http://127.0.0.1:3000. Chrome må oppdateres først (installert versjon 83 starter ikke). Lukk PowerShell-vinduet etterpå, så `DATA_FILE` ikke blir stående.
 
-**Kontrollert av / dato:** …  
-**Commit** (`git rev-parse --short HEAD`): …  
-**Edge-versjon / Chrome-versjon:** …
+**Kontrollert av / dato:** Lars Tellef Risøy, 2026-12-06 (manuelt). Automatiserte kontroller er merket «automatisk» under og er ikke manuelle kontroller.  
+**Commit** (`git rev-parse --short HEAD`): `78f1fee`  
+**Edge-versjon / Chrome-versjon:** 158.0.4370.61 / 158.0.8127.108. Windows 11 26H2, build 26300.9974. `innerHeight` 834 px (målt med utviklerverktøyet åpent).
 
 ## A. Årshjulet (1.3)
 
@@ -80,3 +80,39 @@ npm run demo
 ## Avvik funnet
 
 …
+
+## Resultater 2026-12-06 (Lars Tellef Risøy, commit `78f1fee`)
+
+Resultatene er rapportert av Lars i chatten og ført av Claude Code. Kolonnen «Art» skiller **M** (manuell kontroll, utført av Lars) fra **A** (automatisk, Playwright i Edge og Chrome 158, B25-type; erstatter ikke manuell kontroll av visuelle, subjektive og skjermleserbaserte deler, og er ikke Sebastians vilkår om menneskelig kontroll). Detaljer og rådata: `nattarbeid-2026-12-05/40-manuell-kontrollprosedyre.md` og `e2e/kjoring-blokk2/`.
+
+| Punkt | Art | Nettleser | Resultat |
+|---|---|---|---|
+| A1, A3, A5, A6 (hjul, fokusring, årvelger, gråtoner) | M | Edge | Bestått, ingen avvik |
+| A2, B8 (125 %) | M | Edge | Bestått, ingen avvik. Rulling ved 125 % er akseptabel (bekreftet av Lars 2026-12-06) |
+| A4, E3 (museklikk på måned) | M | Edge | Bestått, ingen avvik. Tabulatorrekkefølgen og fokusflyten etter museklikk er akseptabel (bekreftet av Lars 2026-12-06; Elias A2 lukkes som akseptert) |
+| B1, B2 (tastatur, modal) | M | Edge | Bestått, ingen avvik |
+| B3, B4 (visuell: fokus på meldingen, synlig sperre også i gråtoner) | M | Edge | Bestått |
+| B3, B4 (funksjonelt: fokus, synsfelt, `readOnly`/`aria-disabled`) | A | Edge, Chrome | Verifisert |
+| B5, B6, B7 | A | Edge, Chrome | Verifisert (antall uendret; «Lagringsforsøket mislyktes. Prøv igjen.»; ingen gammel melding). Ikke manuelt utført |
+| C1, C3, C7 | A | Edge, Chrome | Verifisert. Ikke manuelt utført |
+| C2 (Avbryt, Tab rundt) | M | Edge | Bestått, ingen avvik |
+| C4, C5 (mus, første klikk, datovelger og kategoriliste) | M | Edge, Chrome | Bestått |
+| C6 (gråtoner) | M | Edge | Bestått (del av gråtonekontrollen) |
+| Chrome: hjul og fokusring, tastatur ny aktivitet, gråtoner og 125 % | M | Chrome | Alle bestått (M3) |
+| A7 (skadet planfil) | A (B25, A7a) | Edge, Chrome | Verifisert funksjonelt; ordlyd er Sebastians [FORELØPIG] |
+| A8 (årbytte under 1 s) | A (NFR-6-måling) | Edge, Chrome | Under 1 s; formell NFR-6 er ikke gjort |
+| D1 | M | Edge, Narrator | Bestått |
+| D2 (meldingsstripe etter lagring) | M | Edge, Narrator | **Bestått med merknad:** bekreftelsen leses automatisk, men med noe forsinkelse når annen opplesing pågår. Rettelsen `d6e211a` virker |
+| D3b (knappenavn i stripen, «Gå til ‹år›») | M | Edge, Narrator | Bestått |
+| D3 (lagringsfeil ved stoppet server, «Lagrer …», årsak; les på nytt) | M | Edge, Narrator | **AVVIK N4:** ved mislykket lagring leser Narrator «Årshjul – arbeidstittel» fra bakgrunnen selv om skjemaet er åpent. Selve feilmeldingen ble lest etter at sidetittelen var lest (bekreftet av Lars), så AC «kan nås med skjermleser» er oppfylt. Ført som utsatt funn, oppfølging i Story 3.10 |
+| D4, D5, D6 (Enter i tomt «Tittel»: beskjed om at lagringen stoppet), D7 delvis | M | Edge, Narrator | D4 (N5), D5 (N6) og D6 (N7) bestått |
+| D7 (Avbryt under henting, «Fortsett redigeringen») | M | Edge, Narrator | **AVVIK N8:** ved gjenoppretting går Narrator tilbake til bakgrunnen i stedet for skjemaet |
+| E1 projektor | – | – | **Ikke utført.** Om projektorkravet må oppfylles før Approve, avklares med Sebastian |
+| E2 Safari | – | – | **Ikke utført** (Mac ikke tilgjengelig). Dokumentert som ikke utført |
+
+## Avvik funnet
+
+- **N4 / D3:** Narrator leser sidetittelen «Årshjul – arbeidstittel» fra bakgrunnen ved mislykket lagring, med skjemaet åpent. Berører 1.5 (lagringsfeil «kan nås med skjermleser», UX-DR9 fokus holdes inne, NFR-7).
+- **N8 / D7:** Narrator går tilbake til bakgrunnen ved gjenoppretting etter «Fortsett redigeringen». Berører 1.6 (UX-DR9, NFR-7).
+- **Beslutning (Lars 2026-12-06):** N4 og N8 føres som utsatte funn og følges opp i Story 3.10, siden ingen obligatoriske akseptansekriterier brytes (N4: feilmeldingen ble lest). Ingen kodeendring nå. Se `deferred-work.md`. Diagnose: DOM-fokus holdes inne i dialogen gjennom hele sekvensen (automatisk diagnose, ikke Narrator).
+- **Automatiske kontroller:** beholdes som dokumentert verifikasjon, adskilt fra de manuelle. Sebastians aksept av dette avklares separat.
