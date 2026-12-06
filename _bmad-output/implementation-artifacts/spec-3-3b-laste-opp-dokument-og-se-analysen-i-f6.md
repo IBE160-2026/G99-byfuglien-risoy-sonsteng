@@ -1,8 +1,8 @@
-﻿---
+---
 title: 'Story 3.3b: Laste opp dokument og se analysen i F6'
 type: 'feature'
 created: '2026-12-06'
-status: 'done'
+status: 'in-review'
 baseline_commit: '0be2b90247299c4ab269001901a22be00a26fe9e'
 route: 'dispatch'
 review_loop_iteration: 0
