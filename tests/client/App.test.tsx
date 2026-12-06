@@ -759,11 +759,127 @@ describe('F2: aktivitetene i rutenettet', () => {
     if (hva !== 'blokken') fireEvent.click(blokk('+1 flere aktivitet onsdag 18. mars 2026'));
     const knappen = within(hva === 'blokken' ? rutenett()! : dagsoversikten()!).getAllByRole('button', { name })[0]!;
     fireEvent.click(knappen);
+    fireEvent.click(lukkDetaljene());
+    // Focus was put on the button before the modal opened, so it can come back.
     expect(document.activeElement).toBe(knappen);
-    // The details come in Story 2.4.
     expect(sidetittel().textContent).toBe('Mars 2026');
-    expect(screen.queryByRole('dialog')).toBeNull();
     expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+});
+
+const detaljene = () => screen.queryByRole('dialog', { name: 'Aktivitetsdetaljer' });
+const lukkDetaljene = () => within(detaljene()!).getByRole('button', { name: 'Lukk' });
+const feltene = () => [...detaljene()!.querySelectorAll('dd')].map((el) => el.textContent);
+
+const LUKKEMATER: [string, () => void][] = [
+  ['«Lukk»', () => fireEvent.click(lukkDetaljene())],
+  ['Esc', () => fireEvent.keyDown(document.activeElement!, { key: 'Escape' })],
+];
+
+describe('F3: aktivitetsdetaljer', () => {
+  const vinterovelse: Aktivitet = {
+    ...aktivitet('2026-03-02', '2026-03-13'),
+    tittel: 'Vinterøvelse',
+    kategori: 'Ø',
+    merknader: 'Første avsnitt.\n\nAndre avsnitt.\nNy linje.',
+  };
+  const blokkene = () => [...rutenett()!.querySelectorAll<HTMLElement>('.aktivitetsblokk')];
+
+  async function apneMars(aktiviteter: Aktivitet[]) {
+    await startMedLagring(aktiviteter);
+    fireEvent.click(maned(3));
+  }
+
+  it.each([
+    ['første', 0],
+    ['andre', 1],
+  ])('åpnes fra blokken i %s ukerad med alle feltene og hele perioden, over en sperret månedsvisning', async (_navn, nr) => {
+    await apneMars([vinterovelse]);
+    const blokken = blokkene()[nr]!;
+    expect(blokken.tagName).toBe('BUTTON');
+    // A native button gives click from Enter and space; nothing may stop that.
+    expect(fireEvent.keyDown(blokken, { key: 'Enter' })).toBe(true);
+    expect(fireEvent.keyDown(blokken, { key: ' ' })).toBe(true);
+    fireEvent.click(blokken);
+    expect(screen.getAllByRole('dialog')).toHaveLength(1);
+    expect(document.activeElement).toBe(detaljene());
+    expect(feltene()).toEqual([
+      'Vinterøvelse',
+      '02.03.2026',
+      '13.03.2026',
+      'Ø – Øvelser og oppdrag',
+      'Fiktivt lag',
+      'Første avsnitt.\n\nAndre avsnitt.\nNy linje.',
+    ]);
+    expect(rutenett()!.closest('[inert]')).not.toBeNull();
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it.each(LUKKEMATER)('%s gir samme månedsvisning med fokus på blokken som åpnet', async (_navn, lukk) => {
+    await apneMars([vinterovelse]);
+    const blokken = blokkene()[1]!;
+    fireEvent.click(blokken);
+    lukk();
+    expect(detaljene()).toBeNull();
+    expect(sidetittel().textContent).toBe('Mars 2026');
+    expect(document.activeElement).toBe(blokken);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it.each(LUKKEMATER)('fra en rad: dagsoversikten ligger bak, og %s gir fokus tilbake til raden', async (_navn, lukk) => {
+    await apneMars(FR13_MARS);
+    fireEvent.click(document.querySelector<HTMLElement>('button[aria-label="+3 flere aktiviteter onsdag 18. mars 2026"]')!);
+    const rad = within(dagsoversikten()!).getByRole('button', { name: /^Koordineringsmøte,/ });
+    fireEvent.click(rad);
+    expect(feltene()[0]).toBe('Koordineringsmøte');
+    expect(dagsoversikten()!.closest('[inert]')).not.toBeNull();
+    lukk();
+    expect(detaljene()).toBeNull();
+    expect(dagsoverskriften()!.textContent).toBe('Onsdag 18. mars 2026 – 5 aktiviteter');
+    expect(document.activeElement).toBe(rad);
+    expect(sidetittel().textContent).toBe('Mars 2026');
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it('stopper en holdt Enter på blokken etter «Lukk», og detaljene er lukket med fokus på blokken', async () => {
+    await apneMars([vinterovelse]);
+    const blokken = blokkene()[0]!;
+    fireEvent.click(blokken);
+    fireEvent.click(lukkDetaljene());
+    expect(detaljene()).toBeNull();
+    expect(document.activeElement).toBe(blokken);
+    // jsdom does not turn a key into a click, so only the stopped key press is observable here.
+    expect(fireEvent.keyDown(blokken, { key: 'Enter', repeat: true })).toBe(false);
+    expect(detaljene()).toBeNull();
+    expect(document.activeElement).toBe(blokken);
+  });
+
+  it.each([
+    ['en blokk', false, () => sidetittel()],
+    ['en rad, mens dagen fortsatt har aktiviteter', true, () => dagsoverskriften()!],
+    ['en rad, når dagen blir tom', true, () => sidetittel(), 4],
+  ])('lukkes når et sent svar fjerner aktiviteten åpnet fra %s, med fokus på et varig element', async (_navn, fraRad, mal, borte = 1) => {
+    const samme = ['Alfa', 'Bravo', 'Charlie', 'Delta'].map((tittel) => ({ ...aktivitet('2026-03-18'), tittel }));
+    await startMedLagring(samme);
+    // A save with unknown outcome in a form that is then closed: its fetch answers late and replaces the plan.
+    const sen = utsatt<Response>();
+    fetchMock.mockRejectedValueOnce(new TypeError('brudd'));
+    fetchMock.mockReturnValueOnce(sen.lofte);
+    fireEvent.click(maned(3));
+    fireEvent.click(nyKnapp());
+    fyllOgLagre({ tittel: 'Usikker øvelse' });
+    await waitFor(() => expect(kall('GET')).toHaveLength(2));
+    fireEvent.click(knapp('Avbryt'));
+    if (fraRad) fireEvent.click(document.querySelector<HTMLElement>('.manedsrutenett__flere')!);
+    const valgt = fraRad
+      ? within(dagsoversikten()!).getByRole('button', { name: /^Delta,/ })
+      : within(rutenett()!).getByRole('button', { name: /^Alfa,/ });
+    fireEvent.click(valgt);
+    // The chosen activity is gone, alone or with the rest of the day.
+    await act(async () => sen.los(planSvar(!fraRad ? samme.slice(1) : borte === 1 ? samme.slice(0, 3) : [])));
+    expect(detaljene()).toBeNull();
+    expect(valgt.isConnected).toBe(false);
+    expect(document.activeElement).toBe(mal());
   });
 });
 

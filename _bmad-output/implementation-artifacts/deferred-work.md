@@ -105,6 +105,15 @@
   summary: FR-13-scenariet i testene avviker én dag fra F2-mocken for «Førstehjelpskurs».
   evidence: Rekkefølgen start, slutt, tittel gir ellers sen start 19.03 og bare tre aktiviteter uten blokk; presiseres i `epics.md` eller mocken ved neste correct-course.
 
+## Deferred from: bmad-build (2026-12-05) of spec-2-4-apne-aktivitetsdetaljer.md
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-2-4-apne-aktivitetsdetaljer.md`
+  summary: Fokusretur når den åpne aktiviteten flyttes til en annen dag (ny knapp i DOM).
+  evidence: Gjelder fra 2.5: slå opp aktiviteten på nytt før reservefokus.
+- source_spec: `_bmad-output/implementation-artifacts/spec-2-4-apne-aktivitetsdetaljer.md`
+  summary: Narrator kan lese bare «Aktivitetsdetaljer» ved åpning.
+  evidence: Uverifisert; prøves manuelt. Eier: Lars.
+
 ## Deferred from: manuell kontroll (2026-12-05) of spec-1-5-opprette-aktivitet-i-skjema.md
 
 - source_spec: `_bmad-output/implementation-artifacts/spec-1-5-opprette-aktivitet-i-skjema.md`
