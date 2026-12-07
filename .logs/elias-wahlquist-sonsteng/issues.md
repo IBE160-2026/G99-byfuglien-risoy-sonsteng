@@ -86,7 +86,8 @@
 - [ ] 2026-12-07 [ferdigstilling-og-integrasjon](984-2026-12-07-18-05-01-ferdigstilling-og-integrasjon.md) — Elias: vurdere Approve på #17 og #23.
 - [ ] 2026-12-07 [ferdigstilling-og-integrasjon](984-2026-12-07-18-05-01-ferdigstilling-og-integrasjon.md) — Lars: flette `main` inn i #20; deretter kontrollere godkjenning og CI, og merge.
 - [ ] 2026-12-07 [ferdigstilling-og-integrasjon](984-2026-12-07-18-05-01-ferdigstilling-og-integrasjon.md) — Elias: avgjøre de to correct course-forslagene (analysesperren; eval-komposisjonen).
-- [ ] 2026-12-07 [ferdigstilling-og-integrasjon](984-2026-12-07-18-05-01-ferdigstilling-og-integrasjon.md) — Elias: kontrollere KI-loggtilleggene for 4.1 og de to for 4.4, og KI-loggutkastet for denne økten (`ki-logg-utkast-2026-12-07-ferdigstilling.md`).
+- [x] 2026-12-07 [ferdigstilling-og-integrasjon](984-2026-12-07-18-05-01-ferdigstilling-og-integrasjon.md) — Elias: kontrollere KI-loggen for ferdigstillingsøkten (løst 2026-12-07: godkjent og lagret i `docs/ki-logg/2026-12-07-ferdigstilling-og-integrasjon.md`)
+- [ ] 2026-12-07 [ferdigstilling-og-integrasjon](984-2026-12-07-18-05-01-ferdigstilling-og-integrasjon.md) — Elias: kontrollere KI-loggtilleggene for 4.1 og de to for 4.4.
 - [ ] 2026-12-07 [ferdigstilling-og-integrasjon](984-2026-12-07-18-05-01-ferdigstilling-og-integrasjon.md) — Lars: legge fasit v0.3 i `testdata/eval/` og kjøre `npm run eval -- --sjekk-fasit`.
 - [ ] 2026-12-07 [ferdigstilling-og-integrasjon](984-2026-12-07-18-05-01-ferdigstilling-og-integrasjon.md) — Sebastian: svare på Lars' fire spørsmål på #13; #13 blokkerer 3.3b (via 1.5 og 2.1) og 3.4.
 - [ ] 2026-12-07 [ferdigstilling-og-integrasjon](984-2026-12-07-18-05-01-ferdigstilling-og-integrasjon.md) — Før SM-3-kjøringene: vurdere `stop_reason` (Story 4.4).

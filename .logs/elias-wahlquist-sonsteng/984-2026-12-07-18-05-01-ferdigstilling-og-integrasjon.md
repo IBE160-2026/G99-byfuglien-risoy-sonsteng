@@ -24,12 +24,13 @@ Arbeide selvstendig med review, integrasjon og ferdigstilling: Lars' PR-er, revi
 - **Avslutning:** Elias godkjente #18, #20 og #33. #18 (`8d13e2e`) og deretter #33 (`3fb0c04`) er merget med grønn CI. #20 er ikke merget: konflikt i `sprint-status.yaml` etter #33, og Lars' branch er ikke rørt (kommentar lagt på PR-en).
 - Correct course-forslagene er committet og pushet: `…-analysesperre.md` hører til #34 (arves av 4.3 og 4.4), `…-eval-komposisjon.md` til #35. Arbeidstreet var rent.
 - Mot ny `main`: #32 og #16 uten konflikt. `feat/4-2` og `feat/4-3` har konflikt i `deferred-work.md`, `feat/4-4` også i `sprint-status.yaml`; løses når basene byttes til `main`.
+- KI-loggen for økten er godkjent av Elias 2026-12-07 og lagret i `docs/ki-logg/2026-12-07-ferdigstilling-og-integrasjon.md`.
 
 ### Åpne punkter
 - Elias: vurdere Approve på #17 og #23.
 - Lars: flette `main` inn i #20; deretter kontrollere at godkjenningen står og CI er grønn, og merge.
 - Elias: avgjøre de to correct course-forslagene (analysesperren; eval-komposisjonen).
-- Elias: kontrollere KI-loggtilleggene for 4.1 og de to for 4.4, og KI-loggutkastet for denne økten (`ki-logg-utkast-2026-12-07-ferdigstilling.md`).
+- Elias: kontrollere KI-loggtilleggene for 4.1 og de to for 4.4.
 - Lars: legge fasit v0.3 i `testdata/eval/` og kjøre `npm run eval -- --sjekk-fasit`.
 - Sebastian: svare på Lars' fire spørsmål på #13; #13 blokkerer 3.3b (via 1.5 og 2.1) og 3.4.
 - Før SM-3-kjøringene: vurdere `stop_reason` (Story 4.4).

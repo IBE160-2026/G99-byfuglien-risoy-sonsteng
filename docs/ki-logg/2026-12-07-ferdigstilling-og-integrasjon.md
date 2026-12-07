@@ -1,10 +1,8 @@
-# UTKAST — ikke kontrollert. Flyttes til docs/ki-logg/ først når et gruppemedlem har godkjent det.
-
 # 2026-12-07 — Ferdigstilling, review og integrasjon
 
 - **Deltakere:** Elias Wahlquist Sønsteng
 - **KI-verktøy:** Claude Code (Claude Sonnet 5.5), én tråd uten underagenter
-- **Kontrollert av:**
+- **Kontrollert av:** Elias Wahlquist Sønsteng (godkjent 2026-12-07)
 
 ## Oppgave
 
