@@ -108,3 +108,39 @@ Legge fram KI-loggtillegget for godkjenning og kontrollere utsettelsen mot AGENT
 ### Åpne punkter
 - Correct course-tillegget og KI-loggtillegget er godkjent av Lars 2026-12-05, med klarsignal til commit og push på #10.
 - KI-logg og sesjonslogg for sluttføringen (denne pushen, Approve, merge og status) føres samlet i den avsluttende status-PR-en.
+
+## 2026-12-05 kl. 21:06 — Lars T Risøy: merge av PR #10 og formell ferdigstilling av 3.1, 3.2 og 3.3a
+
+### Oppgave
+Merge PR #10 etter godkjenning og sette de tre storyene til `done` gjennom `bmad-code-review`, uten ny full review. Stopp før commit og push av status-branchen.
+
+### Plan
+- Kontroller godkjenning og CI, merge med merge-commit, opprett `docs/status-story-3-1-3-2-3-3a` i eget worktree, kontroller kvalitetsportene og utfør statussteget.
+
+### Resultat
+- PR #10 godkjent av Lars 20:03 UTC på `a398589`, merget 20:04 UTC med merge-commit `090fc21`. Brancher ikke slettet.
+- CI på `main` grønn på Node 24 og 26, 428 tester (run 47563205389).
+- `bmad-code-review` utført fra statussteget (step-04, punkt 6) med eksisterende funn. 3.1, 3.2 og 3.3a er `done` i spec og `sprint-status.yaml`; `epic-3` er fortsatt `in-progress`.
+- PR #32 og andres brancher er ikke endret.
+
+### Åpne punkter
+- Ordlydsgodkjenningen følger Story 3.3b.
+- TEST-04-perioden føres i eval-fasiten.
+- Utsatte funn står i `deferred-work.md`.
+
+## 2026-12-05 — status-PR for Story 3.1, 3.2 og 3.3a (Lars T Risøy)
+
+### Oppgave
+Innarbeide det godkjente KI-loggtillegget, committe og pushe status-branchen og opprette status-PR med Elias som reviewer. Stopp før merge.
+
+### Plan
+- Før Lars' aksept av prosessavviket og restrisikoen, kontroller oppfølging i `deferred-work.md`, commit, push, opprett PR og kontroller CI.
+
+### Resultat
+- Lars godkjente KI-loggtillegget og statusendringene, aksepterte den avgrensede BMAD-avslutningen som prosessavvik og restrisikoen i de utsatte funnene (forutsatt oppfølging), og valgte «Done» (alternativ 3).
+- `39ce74b`: statusendringer, specer, KI-logg og `deferred-work.md`. To åpne utsatte funn fikk oppfølgingsstory (4.2/4.3 for avbrudd i tekstuttrekket; 4.3 for normaliseringen i `sammenligningsnokkel`, valgt av KI-agenten).
+- PR #33 mot `main`, Elias ønsket som reviewer. CI kontrolleres etter siste push. Ikke merget.
+- Ingen endringer i produktkode, testdata eller andres brancher.
+
+### Åpne punkter
+- PR #33 venter på review og merge; punktet om status-PR-en i `issues.md` står åpent til da.

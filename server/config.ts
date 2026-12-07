@@ -7,6 +7,9 @@ export interface ServerConfig {
   demoMode: boolean;
   port: number;
   dataFile: string;
+  /** ANTHROPIC_API_KEY and ANTHROPIC_MODEL, read only in normal mode (AD-10). Never print the values. */
+  anthropicApiKey?: string;
+  anthropicModel?: string;
 }
 
 export const DEFAULT_PORT = 3000;
@@ -37,9 +40,16 @@ export function parseConfig(argv: readonly string[], env: NodeJS.ProcessEnv): Se
     }
   }
 
-  return {
+  const config: ServerConfig = {
     demoMode,
     port,
     dataFile: envValue(env, 'DATA_FILE') ?? DEFAULT_DATA_FILE,
   };
+  if (!demoMode) {
+    const apiKey = envValue(env, 'ANTHROPIC_API_KEY');
+    const model = envValue(env, 'ANTHROPIC_MODEL');
+    if (apiKey !== undefined) config.anthropicApiKey = apiKey;
+    if (model !== undefined) config.anthropicModel = model;
+  }
+  return config;
 }
