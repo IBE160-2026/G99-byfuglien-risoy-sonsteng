@@ -137,6 +137,17 @@
   evidence: Manuell kontroll av Lars 2026-12-05 i Edge på `d3394eb`, gjentatt test: Narrator leste starten av nettsiden, med årshjulet og «Ny aktivitet», men ikke stripen. D3b (knappenavn i stripen) er ikke særskilt bekreftet. Årsaken er ikke undersøkt. Lars: ingen kodeendring nå; vurderes sammen med de øvrige tilgjengelighetsfunnene før endelig godkjenning. Ansvar: Lars.
   status: Rettet 2026-12-06 under mandat B9 (meldingen settes inn to animasjonsrammer etter at bakgrunnen er aktiv igjen; se specens Spec Change Log). Gjenstår: Narrator-kontroll i Edge og Chrome (D2 og D3b).
 
+## Deferred from: manuell kontroll (2026-12-06) av spec-1-5-opprette-aktivitet-i-skjema.md (testcommit 78f1fee)
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-5-opprette-aktivitet-i-skjema.md`
+  summary: N4 (D3): ved mislykket lagring leser Windows Narrator først sidetittelen «Årshjul – arbeidstittel» fra bakgrunnen, deretter feilmeldingen, selv om skjemaet er åpent (forstyrrende opplesing; lav til medium).
+  evidence: Manuell kontroll av Lars 2026-12-06, Edge 158.0.4370.61, Narrator, commit `78f1fee`. Feilmeldingen ble lest, så AC «kan nås med tastatur og skjermleser» er oppfylt. Automatisk diagnose (Playwright, Edge): DOM-fokus er hele tiden inne i dialogen (`Lagre` → feilmeldingen), bakgrunnen er `inert`, fokus er aldri på `body`. Sannsynlig årsak er Narrators leseposisjon ved programmatisk fokusflytting; ikke bekreftet. Lars' beslutning 2026-12-06: ingen kodeendring nå.
+  status: Utsatt. Følges opp i Story 3.10 (skjermlesersjekklisten). Ansvar: Lars.
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-5-opprette-aktivitet-i-skjema.md`
+  summary: N2 (D2): lagringsbekreftelsen leses automatisk, men med noe forsinkelse når annen opplesing pågår.
+  evidence: Manuell kontroll av Lars 2026-12-06 (Narrator, Edge). D2-rettelsen `d6e211a` virker. Antatt normal køoppførsel i Narrator; ingen handling.
+  status: Notert, ingen handling.
+
 ## Deferred from: manuell kontroll (2026-12-06) av spec-1-6-feltvalidering (testcommit 78f1fee)
 
 - source_spec: `_bmad-output/implementation-artifacts/spec-1-6-feltvalidering-feiloppsummering-og-merknadsgrense.md`
