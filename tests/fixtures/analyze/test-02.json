@@ -1,0 +1,409 @@
+{
+  "demoMode": true,
+  "forslag": [
+    {
+      "id": 1,
+      "tittel": {
+        "verdi": "Ordremøte VINTERBRO 27",
+        "status": "ok"
+      },
+      "ansvarsomrade": {
+        "verdi": "ØVKP",
+        "status": "ok"
+      },
+      "startdato": {
+        "verdi": "2026-11-13",
+        "status": "ok"
+      },
+      "sluttdato": {
+        "verdi": "2026-11-13",
+        "status": "ok"
+      },
+      "kategori": {
+        "verdi": "M",
+        "status": "ok"
+      },
+      "merknader": {
+        "verdi": "Kl. 0900.",
+        "status": "ok"
+      },
+      "kildeutdrag": [
+        {
+          "tekst": "Fasen innledes med ordremøte DTG 130900 NOV 26.",
+          "status": "verifisert"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "tittel": {
+        "verdi": "Tilbakelesning TR1 og TR2",
+        "status": "ok"
+      },
+      "ansvarsomrade": {
+        "verdi": "NK KP",
+        "status": "ok"
+      },
+      "startdato": {
+        "verdi": "2026-11-18",
+        "status": "ok"
+      },
+      "sluttdato": {
+        "verdi": "2026-11-18",
+        "status": "ok"
+      },
+      "kategori": {
+        "verdi": "M",
+        "status": "ok"
+      },
+      "merknader": {
+        "verdi": "Kl. 1200 i AURORA auditorium.",
+        "status": "ok"
+      },
+      "kildeutdrag": [
+        {
+          "tekst": "Tilbakelesning fra TR1 og TR2 gjennomføres DTG 181200 i AURORA auditorium.",
+          "status": "verifisert"
+        },
+        {
+          "tekst": "(1) Planlegg og led tilbakelesning DTG 181200 NOV.",
+          "status": "verifisert"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "tittel": {
+        "verdi": "Kontroll av utdanningsmateriell",
+        "status": "ok"
+      },
+      "ansvarsomrade": {
+        "verdi": "Troppene",
+        "status": "ok"
+      },
+      "startdato": {
+        "verdi": "",
+        "status": "manglende"
+      },
+      "sluttdato": {
+        "verdi": "",
+        "status": "manglende"
+      },
+      "kategori": {
+        "verdi": "L",
+        "status": "ok"
+      },
+      "merknader": {
+        "verdi": "",
+        "status": "ok"
+      },
+      "kildeutdrag": [
+        {
+          "tekst": "Troppene skal gjennomføre kontroll av utdanningsmateriell i uke 47.",
+          "status": "verifisert"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "tittel": {
+        "verdi": "Instruktørsamling",
+        "status": "ok"
+      },
+      "ansvarsomrade": {
+        "verdi": "Fagansvarlige",
+        "status": "ok"
+      },
+      "startdato": {
+        "verdi": "2026-11-24",
+        "status": "ok"
+      },
+      "sluttdato": {
+        "verdi": "2026-11-24",
+        "status": "ok"
+      },
+      "kategori": {
+        "verdi": "U",
+        "status": "ok"
+      },
+      "merknader": {
+        "verdi": "",
+        "status": "ok"
+      },
+      "kildeutdrag": [
+        {
+          "tekst": "Fagansvarlige skal gjennomføre instruktørsamling 24. november.",
+          "status": "verifisert"
+        },
+        {
+          "tekst": "(2) Still med fagansvarlige på instruktørsamling 24 NOV.",
+          "status": "verifisert"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "tittel": {
+        "verdi": "Oversende plan for utdanning",
+        "status": "ok"
+      },
+      "ansvarsomrade": {
+        "verdi": "Troppene",
+        "status": "ok"
+      },
+      "startdato": {
+        "verdi": "2026-11-26",
+        "status": "ok"
+      },
+      "sluttdato": {
+        "verdi": "2026-11-26",
+        "status": "ok"
+      },
+      "kategori": {
+        "verdi": "F",
+        "status": "ok"
+      },
+      "merknader": {
+        "verdi": "Frist kl. 1200. Til utdanningsleder.",
+        "status": "ok"
+      },
+      "kildeutdrag": [
+        {
+          "tekst": "Planen for utdanning oversendes utdanningsleder NLT 261200 NOV.",
+          "status": "verifisert"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "tittel": {
+        "verdi": "VINTERBRO 27",
+        "status": "ok"
+      },
+      "ansvarsomrade": {
+        "verdi": "ØVKP",
+        "status": "ok"
+      },
+      "startdato": {
+        "verdi": "2026-11-30",
+        "status": "ok"
+      },
+      "sluttdato": {
+        "verdi": "2026-12-04",
+        "status": "ok"
+      },
+      "kategori": {
+        "verdi": "Ø",
+        "status": "ok"
+      },
+      "merknader": {
+        "verdi": "",
+        "status": "ok"
+      },
+      "kildeutdrag": [
+        {
+          "tekst": "ØVKP skal gjennomføre VINTERBRO 27 fra 30.11.2026 til 04.12.2026",
+          "status": "verifisert"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "tittel": {
+        "verdi": "Vedlikehold og kontroll av utdanningsmateriell",
+        "status": "ok"
+      },
+      "ansvarsomrade": {
+        "verdi": "Troppene",
+        "status": "ok"
+      },
+      "startdato": {
+        "verdi": "2026-12-07",
+        "status": "ok"
+      },
+      "sluttdato": {
+        "verdi": "2026-12-08",
+        "status": "ok"
+      },
+      "kategori": {
+        "verdi": "L",
+        "status": "ok"
+      },
+      "merknader": {
+        "verdi": "",
+        "status": "ok"
+      },
+      "kildeutdrag": [
+        {
+          "tekst": "Vedlikehold og kontroll av utdanningsmateriell gjennomføres troppsvis 7.–8. desember.",
+          "status": "verifisert"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "tittel": {
+        "verdi": "Velferdssamling",
+        "status": "ok"
+      },
+      "ansvarsomrade": {
+        "verdi": "Adjutant",
+        "status": "ok"
+      },
+      "startdato": {
+        "verdi": "2026-12-15",
+        "status": "usikker"
+      },
+      "sluttdato": {
+        "verdi": "2026-12-15",
+        "status": "usikker"
+      },
+      "kategori": {
+        "verdi": "P",
+        "status": "ok"
+      },
+      "merknader": {
+        "verdi": "",
+        "status": "ok"
+      },
+      "kildeutdrag": [
+        {
+          "tekst": "(2) Koordiner velferdssamling tentativt 15. desember.",
+          "status": "verifisert"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "tittel": {
+        "verdi": "Send erfaringer til NK KP",
+        "status": "ok"
+      },
+      "ansvarsomrade": {
+        "verdi": "TR1 og TR2",
+        "status": "ok"
+      },
+      "startdato": {
+        "verdi": "2026-12-18",
+        "status": "ok"
+      },
+      "sluttdato": {
+        "verdi": "2026-12-18",
+        "status": "ok"
+      },
+      "kategori": {
+        "verdi": "F",
+        "status": "ok"
+      },
+      "merknader": {
+        "verdi": "",
+        "status": "ok"
+      },
+      "kildeutdrag": [
+        {
+          "tekst": "(4) Send erfaringer til NK KP innen 18.12.2026.",
+          "status": "verifisert"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "tittel": {
+        "verdi": "Samlet erfaringsarbeid",
+        "status": "ok"
+      },
+      "ansvarsomrade": {
+        "verdi": "NK KP",
+        "status": "ok"
+      },
+      "startdato": {
+        "verdi": "2026-12-28",
+        "status": "ok"
+      },
+      "sluttdato": {
+        "verdi": "2027-01-08",
+        "status": "ok"
+      },
+      "kategori": {
+        "verdi": "E",
+        "status": "ok"
+      },
+      "merknader": {
+        "verdi": "NK KP sammenfatter erfaringer fra troppene.",
+        "status": "ok"
+      },
+      "kildeutdrag": [
+        {
+          "tekst": "Samlet erfaringsarbeid gjennomføres fra 28.12.2026 til 08.01.2027.",
+          "status": "verifisert"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "tittel": {
+        "verdi": "Evalueringsmøte VINTERBRO 27",
+        "status": "ok"
+      },
+      "ansvarsomrade": {
+        "verdi": "NK KP",
+        "status": "ok"
+      },
+      "startdato": {
+        "verdi": "2027-01-12",
+        "status": "ok"
+      },
+      "sluttdato": {
+        "verdi": "2027-01-12",
+        "status": "ok"
+      },
+      "kategori": {
+        "verdi": "M",
+        "status": "ok"
+      },
+      "merknader": {
+        "verdi": "",
+        "status": "ok"
+      },
+      "kildeutdrag": [
+        {
+          "tekst": "(3) Led evalueringsmøte 12.01.2027.",
+          "status": "verifisert"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "tittel": {
+        "verdi": "Administrativ gjennomgang av materiellregnskap",
+        "status": "ok"
+      },
+      "ansvarsomrade": {
+        "verdi": "",
+        "status": "manglende"
+      },
+      "startdato": {
+        "verdi": "",
+        "status": "manglende"
+      },
+      "sluttdato": {
+        "verdi": "",
+        "status": "manglende"
+      },
+      "kategori": {
+        "verdi": "L",
+        "status": "ok"
+      },
+      "merknader": {
+        "verdi": "Uke 2, 2027.",
+        "status": "ok"
+      },
+      "kildeutdrag": [
+        {
+          "tekst": "Administrativ gjennomgang av materiellregnskap gjennomføres i uke 2, 2027. Ansvarlig fastsettes senere.",
+          "status": "verifisert"
+        }
+      ]
+    }
+  ]
+}
