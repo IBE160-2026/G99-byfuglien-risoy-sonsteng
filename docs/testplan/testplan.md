@@ -1,9 +1,9 @@
 ---
 status: draft
-version: v1
+version: v1.2
 owner: Lars Tellef Risøy
 created: '2026-11-30'
-updated: '2026-11-30'
+updated: '2026-12-05'
 binds: [OQ-9, OQ-10, SM-1, SM-2, SM-3, SM-4, C-5, NFR-6]
 ---
 
@@ -34,18 +34,63 @@ Alle dokumenter er fiktive og merket `FIKTIV` i filnavn og tekst (C-1).
 - **Dekningsmatrise:** `testdata/README.md` viser hvilket av de 15 demo-kanttilfellene i Story 3.1 som ligger i hvilket dokument. Leveres sammen med minimumet tir 1.12.
 - **Demo-svar og eval-fasit er adskilt** (AD-11): demo-svarene (`testdata/demo/`) skrives av Elias i Story 3.1 og kan ha bevisste *ugyldig*-kanttilfeller. Eval-fasiten (`testdata/eval/`) er det dokumentet faktisk sier, med frister og ufullstendige datoer markert.
 - **Feil i kildedokumentene** (presisert 2026-12-05): feil som faktisk står i et testdokument, som den ugyldige datoperioden i TEST-04, inngår i eval-fasiten der de er relevante for evalueringen. Kanttilfeller som bare er introdusert i demo-svarene, gjør ikke det. Fasiten skrives fra dokumentene alene; demo-svarene brukes aldri som fasit.
-- **Eval-fasit:** lages av Lars innen 6.12 i formatet Story 4.4 definerer. Formatet avtales med Elias ons 2.12.
+- **Eval-fasit:** lages av Lars innen 6.12 i formatet Story 4.4 definerer. JSON-forslaget i beslutningsgrunnlaget avsnitt 4 er godkjent som utgangspunkt (7.1).
 
 ## 3. Parametere (OQ-10)
 
 | Parameter | Verdi | Brukes i |
 |---|---|---|
-| Testmengde for NFR-6 (under 1 s) | **[FORSLAG]** 300 aktiviteter fordelt på 2025–2027, inkludert scenariet med 20 aktiviteter i mars 2026 (FR-13) | 1.3, 2.1, 2.4 |
-| Måling av NFR-6 | **[FORSLAG]** Manuell måling i Edge og Chrome med utviklerverktøyenes ytelsesfane på PC, én gang per navigasjonstype; resultatet føres i sjekklisten | 3.10 |
-| Eval-kjøringer per dokument (`--runs`) | **[FORSLAG]** 3 | 4.4 |
-| Kandidatmodeller | Minst 2 (sprintplanens beslutningspunkt) | 4.4 |
+| Testmengde for NFR-6 (under 1 s) | **Besluttet 2026-12-02, bekreftet 2026-12-04:** 300 aktiviteter fordelt på 2025–2027, ca. 150 av dem i 2026, med belastningstilfellene i 3.1 | 1.3, 2.1, 2.4 |
+| Måling av NFR-6 | **Besluttet 2026-12-02:** manuell måling, fem navigasjonstyper × tre målinger × Edge og Chrome = 30 målinger; alle under 1 s (3.2) | 3.10 |
+| Eval-kjøringer per dokument (`--runs`) | **Besluttet 2026-12-04:** 5 per dokument per modell; 3 er dokumentert minimum ved tidsnød | 4.4 |
+| Kandidatmodeller | **Besluttet 2026-12-04:** minst 2; samme analyseinstruksjoner og sammenlignbare innstillinger; `effort` medium der det støttes og samsvarer med planlagt bruk | 4.4 |
 | Nettlesere | Siste Edge og Chrome testes; Firefox og Safari stikkprøves (AD-12) | 3.10 |
 | Skjerm | PC og ekstern skjerm eller storskjerm i 1920 × 1080; ekte projektor hvis tilgjengelig (ellers ført som ikke gjennomført med begrunnelse) | 3.10 |
+
+### 3.1 Testmengde for NFR-6
+
+Besluttet av Lars Tellef Risøy (eier av testplanen) 2026-12-02.
+
+**Begrunnelse:** testmengden er et bevisst valgt belastningsscenario som vurderes å dekke de fleste praktiske brukstilfeller. En tropp kan ha flere enn 150 aktiviteter i året, så scenariet er ikke en øvre grense.
+
+- 300 aktiviteter fordelt på 2025–2027, med ca. 150 i 2026.
+- Mars 2026 med 20 aktiviteter fordelt som i Story 1.4 (akseptansescenarioet i FR-13).
+- Minst én dag med minst 8 aktiviteter (dagsoversikten i Story 2.3).
+- Flerdagsaktiviteter over månedsskifte og over årsskiftet 2026/2027.
+- Alle ni kategoriene, og noen merknader nær 5 000 tegn.
+
+Dataene er syntetiske og fiktive (C-1). Målingen gjøres mot en *kopi* av testplanfilen, angitt med `DATA_FILE`, så originalen ikke endres. I PowerShell: `npm run build`, deretter `$env:DATA_FILE='<sti til kopien>'; npm start`. Testdataene lages av generatoren `docs/testplan/planfiler/generate-nfr6-plan.ts` og ligger i `docs/testplan/planfiler/FIKTIV-nfr6-300-aktiviteter.json` (godkjent av Lars 2026-12-05; filene kommer med PR #23).
+
+### 3.2 Måling av NFR-6
+
+Besluttet av Lars Tellef Risøy 2026-12-02.
+
+**Hva som måles:** tiden fra brukerhandlingen (klikk eller tastetrykk) til målvisningen er ferdig oppdatert, det vil si siste malte ramme med det nye innholdet. At hendelsen er behandlet, eller at en første ramme vises, er ikke nok.
+
+| ID | Navigasjonstype | Målingen er ferdig når |
+|---|---|---|
+| N1 | Bytte kalenderår i årsvisningen | årshjulet viser det nye året med antall og kategorier |
+| N2 | Zoome fra årsvisning til månedsvisning | månedsrutenettet med aktivitetene er tegnet |
+| N3 | Zoome fra månedsvisning tilbake til årsvisning | hele årshjulet er tegnet |
+| N4 | Neste og forrige måned, også over årsskiftet | den nye måneden med aktivitetene er tegnet |
+| N5 | Åpne en aktivitet | aktivitetsdetaljene vises med alt innhold |
+
+**Omfang:** tre målinger per navigasjonstype i både Edge og Chrome, totalt 5 × 3 × 2 = 30 målinger.
+
+**Ytelseskrav i testen:** samtlige 30 målinger skal være under 1 s (PRD NFR-6). Høyeste verdi per navigasjonstype rapporteres, ikke gjennomsnittet. Alle målinger føres, også den første etter sidelasting; ingen forkastes.
+
+**Fremgangsmåte:** ytelsesfanen i utviklerverktøyene. Start opptak, utfør handlingen, stopp, og les tiden fra inndatahendelsen til siste ramme med det nye innholdet. Valgfritt: en ekstra kjøring med CPU-struping ×4 som robusthetssjekk; den er ikke et krav.
+
+**Dokumentasjon av testmiljøet** (føres i sjekklisten `docs/tilgjengelighet/sjekkliste-kjerneflyt.md` sammen med resultatene):
+
+- dato og hvem som målte
+- PC-modell, prosessor, minne og operativsystem
+- skjermoppløsning, og om PC-en gikk på nettstrøm
+- nettlesernavn og versjon for både Edge og Chrome
+- Node-versjon, commit og startmåte for appen
+- testdatafilen som ble brukt, og antall aktiviteter
+- for hver måling: navigasjonstype (N1–N5), hva som konkret ble gjort (for eksempel fra og til hvilket år eller hvilken måned, og hvilken aktivitet) og målt tid
+- eventuell CPU-struping
 
 ## 4. C-5: kjørbarhet fra ren klone
 
@@ -65,16 +110,51 @@ Alle dokumenter er fiktive og merket `FIKTIV` i filnavn og tekst (C-1).
 
 - **Oppgave:** samme planleggingsoppgave (et SM-3-dokument) føres inn i en plan i Excel og i appen. Tid fra start til ferdig plan og antall feil mot fasit registreres for hver metode.
 - **Materiell:** oppgavetekst, Excel-mal og fasit lages av Lars 7.–12.12.
-- **Læringseffekt:** **[FORSLAG]** rekkefølgen varieres mellom deltakere (Excel først / appen først); med én deltaker brukes to likeverdige dokumenter, og rekkefølgen føres som begrensning.
+- **Læringseffekt** (besluttet av Lars 2026-12-05): rekkefølgen varieres mellom deltakere (Excel først / appen først). Ved én deltaker brukes mest mulig likeverdige dokumenter, og de metodiske begrensningene dokumenteres.
 - **Hypotese (ikke terskel):** vi forventer at oppgaven tar kortere tid i appen enn i Excel, uten flere feil mot fasit. Er det motsatt, rapporteres og analyseres det (counter-metric Riktighet).
 - **Tidspunkt:** 14.12.
 
 ## 7. SM-3: KI-uttrekk mot fasit
 
-- 3–4 SM-3-dokumenter, `--runs` ganger hver, med hver kandidatmodell (`npm run eval`, Story 4.4).
+- Evalueringsgrunnlaget er TEST-01–TEST-04 (besluttet 2026-12-04), `--runs` ganger hver, med hver kandidatmodell (`npm run eval`, Story 4.4).
 - Rapporten viser det PRD §9.2 krever, og i tillegg andelen forslag med *manglende* ansvarsområde (oppfølging av faglærerens tilbakemelding 4.3).
 - **Hypotese (ikke terskel):** vi forventer at brukeren må rette høyst ett felt per forslag i et flertall av forslagene. Resultatet vurderes manuelt med feil, variasjon, begrensninger og konsekvenser for kontrollarbeidet.
 - Vurderingen skrives av Lars 13.–14.12 på grunnlag av rapportene i `eval-rapporter/`.
+
+### 7.1 Metode
+
+Besluttet av Lars Tellef Risøy (eier av testplanen) 2026-12-04, med ChatGPT som beslutningsstøtte; testplanmetodikken godkjent 2026-12-05. Lars eier faglig fasit; Elias eier evalueringsverktøyet og kan gjøre nødvendige tekniske tilpasninger. Forslaget til JSON-format i [beslutningsgrunnlag-2026-12-02.md](beslutningsgrunnlag-2026-12-02.md) avsnitt 4 er godkjent som utgangspunkt.
+
+**Sammenlignbarhet**
+
+- Alle kandidatmodeller får samme analyseinstruksjoner og sammenlignbare innstillinger, og skåres mot samme låste fasit.
+- Feilede kjøringer rapporteres separat.
+
+**Hva fasiten inneholder**
+
+- Planrelevante aktiviteter tas med uavhengig av hvilken tropp de gjelder.
+- Gjentatte omtaler av samme aktivitet samles; selvstendige oppgaver holdes atskilt.
+- Konkrete frister er med.
+- Manglende eller motstridende opplysninger beholdes slik de står.
+- Generell orientering og scenariohendelser uten en faktisk planoppgave utelates.
+
+**Hva som måles:** gjenfunne og manglende aktiviteter, falske positive, duplikater, feltkorrekthet og feltstatus, falsk sikkerhet, kildeutdrag, behov for korrigering, responstid og kostnad.
+
+**Matching**
+
+- Bygger på meningsinnholdet, med høyst ett hovedtreff per fasitaktivitet.
+- Duplikater registreres separat. Det beste duplikatet velges ikke automatisk.
+- Tvetydige treff vurderes manuelt.
+- Falsk sikkerhet vurderes også i duplikater og falske positive.
+
+Dette erstatter regelen i beslutningsgrunnlaget avsnitt 5.2 punkt 4 om å vurdere duplikatet med flest riktige felt. Verktøyets tekniske løsning for matching avgjør Elias innenfor Story 4.4.
+
+### 7.2 Dokumenter, hasher og atskillelse
+
+- De realistiske testdokumentene beholdes med faktiske datoer og motsetninger.
+- Dokumentets hash (filen) og hashen av normalisert uttrukket tekst holdes atskilt. Teksthasher og kildeankre låses først når tekstuttrekket er stabilt; linjeskiftproblemet i .docx-uttrekket følges opp av Elias (`testdata/README.md` avsnitt 2).
+- Testdokumenter, demo-svar og faglig fasit holdes adskilt.
+- Eval-fasiten skal være ferdig innen 6.12. Status 2026-12-07: versjon 0.3 er godkjent av Lars; den legges i `testdata/eval/` når verktøyet (Story 4.4) leser den.
 
 ## 8. SM-2: verifikasjon av MVP-kravene
 
