@@ -32,6 +32,12 @@
   /* «Lukk» stands to the right (wireframe F3, panel C). */
   justify-content: flex-end;
   gap: var(--space-gap);
+  /* The actions stay in view while a long note is scrolled. */
+  position: sticky;
+  bottom: 0;
+  padding: var(--space-3) 0;
+  background: var(--color-background);
+  border-top: 1px solid var(--color-line-hairline);
 }
 
 /* «Rediger» and «Slett» stand together to the left. */
