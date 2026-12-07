@@ -6,7 +6,7 @@ Sambandet er et lokalt, KI-assistert årshjul: troppssjefen ser og vedlikeholder
 
 Repoet inneholder gruppens applikasjon og dokumentasjon av utvikling, testing og kvalitetssikring med KI.
 
-> **Status:** prosjektskjelett (Story 1.1), varig lagring av aktiviteter via API-et (Story 1.2), årshjulet (Story 1.3) og skjemaet «Ny aktivitet» med feltvalidering (Story 1.5 og 1.6): appen viser antall aktiviteter per måned for et valgt kalenderår, man kan bla mellom år, og nye aktiviteter kan opprettes i et skjema som viser feil ved forlatt felt og i en feiloppsummering, teller tegnene i merknadene og spør før «Avbryt» eller Esc forkaster endringer. Kategorifordeling, redigering, sletting og dokumentanalyse kommer i senere stories.
+> **Status:** prosjektskjelett (Story 1.1), varig lagring av aktiviteter via API-et (Story 1.2), årshjulet (Story 1.3) og skjemaet «Ny aktivitet» med feltvalidering (Story 1.5 og 1.6): appen viser antall aktiviteter per måned for et valgt kalenderår, man kan bla mellom år, og nye aktiviteter kan opprettes i et skjema som viser feil ved forlatt felt og i en feiloppsummering, teller tegnene i merknadene og spør før «Avbryt» eller Esc forkaster endringer. Kategorifordeling, redigering og sletting kommer i senere stories. Dokumentanalyse finnes i API-et (`POST /api/analyze`); opplasting i grensesnittet kommer senere.
 
 ## Krav
 
@@ -44,6 +44,22 @@ Kopier `.env.example` til `.env` og fyll inn det du trenger. `.env` committes al
 | `DATA_FILE` | `data/plan.json` | Planfilen. Mappen `data/` er gitignored. |
 
 Modus (vanlig eller demo) skrives i terminalen ved oppstart og kan ikke endres mens appen kjører.
+
+### Vanlig modus med språkmodellen
+
+I vanlig modus analyseres dokumenter med en språkmodell fra Anthropic, foreløpig gjennom API-et (`POST /api/analyze`).
+
+1. Kopier `.env.example` til `.env`.
+2. Sett `ANTHROPIC_API_KEY` til din egen API-nøkkel og `ANTHROPIC_MODEL` til modellen du vil bruke.
+3. Start med `npm start` (etter `npm run build`) eller `npm run dev`. Terminalen viser om nøkkel og modell er satt (ja/nei), aldri verdiene.
+
+Konkret modell er ikke valgt ennå. Gruppen velger den etter kvalitetsmålingen (`npm run eval`, Story 4.4), og appen har ingen standardmodell. Modellen må støtte strukturert svar (JSON-skjema) og innstillingen `effort`; det gjelder for eksempel `claude-haiku-5-5`, `claude-sonnet-5-5` og `claude-opus-5-5` (kontrollert mot Anthropics dokumentasjon 2026-12-05).
+
+- Uten `ANTHROPIC_MODEL` får du melding om at språkmodellen ikke er satt opp. Mangler eller avvises nøkkelen, feiler analysen. Appen går aldri over til demo-modus av seg selv.
+- Til språkmodellen sendes bare instruksjonene i `prompts/analyse/` med kategorilisten, og teksten fra dokumentet. Filnavnet og aktivitetene i planen sendes ikke. Bruk bare fiktive dokumenter.
+- Forespørselen har i tillegg tekniske opplysninger: nøkkelen, modellnavnet og SDK-ens opplysninger om versjon og operativsystem. Er `ANTHROPIC_CUSTOM_HEADERS` satt i miljøet, sendes de headerne også.
+- Feiler en analyse, viser terminalen feiltype og eventuell HTTP-status, for eksempel `LeverandorFeil (klient, HTTP 404)` når modellnavnet er feil.
+- Hver analyse er ett betalt kall på kontoen nøkkelen tilhører. Tidsgrense og nytt forsøk ved feil kommer i Story 4.2.
 
 ### Lagring
 
