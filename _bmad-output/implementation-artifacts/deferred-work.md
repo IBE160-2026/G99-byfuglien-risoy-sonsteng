@@ -7,9 +7,11 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-3-1-demo-modus-med-fiktive-testdokumenter-og-demo-svar.md`
   summary: `TextExtractor.trekkUt` tar ikke `AbortSignal`, så et tungt PDF-uttrekk kan ikke avbrytes innenfor analysefristen (antatt medium, ikke verifisert).
   evidence: Avgjøres i Story 3.3a: mål uttrekkstid for en stor PDF under `MAX_FILE_BYTES` mot 120 s-fristen (AD-12).
+  status: Åpen. Videreført 2026-12-05 ved avslutningen av 3.3a: følges opp i Story 4.2 (frist) og Story 4.3 (måling), sammen med W1 og zip-bombe-punktet.
 - source_spec: `_bmad-output/implementation-artifacts/spec-3-1-demo-modus-med-fiktive-testdokumenter-og-demo-svar.md`
   summary: `sammenligningsnokkel` normaliserer ikke nullbredde-tegn, myk bindestrek eller ligaturer som pdf.js kan gi, så hash og FR-28-verifisering kan feile for PDF (antatt medium, ikke verifisert).
   evidence: Avgjøres når Lars' PDF-er hashes: sammenlign uttrukket tekst fra .docx og PDF av samme innhold. Endring krever `bmad-correct-course` (spinens Tekstnormalisering).
+  status: Åpen, ikke verifisert. Satt til oppfølging i Story 4.3 2026-12-05, som oppfyllelse av Lars' forutsetning for restrisikoen (valget av story er foreslått av KI-agenten).
 
 - source_spec: `_bmad-output/implementation-artifacts/spec-3-2-aktivitetsforslag-med-feltstatus-og-verifiserte-kildeutdrag.md`
   summary: Grense for antall forslag, antall kildeutdrag og lengde på verdier i et ubetrodd råsvar (medium, ikke verifisert).
@@ -61,3 +63,20 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-1-3-arshjul-antall-per-maned-og-kalenderar.md`
   summary: Filnavn og ikke-domeneidentifikatorer er på norsk, mens arkitekturspinen («Språk i kode») og `AGENTS.md` sier engelsk (low).
   evidence: For eksempel `client/src/arshjul/`, `hentPlan.ts`, `statustekst`; samme mønster i `shared/dato.ts` på `main`. Konvensjonen eller koden avklares med `bmad-correct-course`; ingen omdøping i PR #13.
+
+## Story 3.7a (atomisk fullføring)
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-3-7a-atomisk-fullforing-pa-serveren.md`
+  summary: `strukturdetaljer` mister feltnavnet når det ukjente feltet heter `__proto__`.
+  evidence: Prøvd i review 4.12: svaret er `{ indeks, felt: {} }`. Gjelder også `POST /api/activities` og fantes før storyen. Eier: Lars (3.7a-eier; avgjort av Lars 2026-12-06 i code review): rettes i egen oppfølging (`Object.create(null)` og test på begge rutene) etter at `validering.ts`-konflikten mot 2.5/2.6 er løst.
+- source_spec: `_bmad-output/implementation-artifacts/spec-3-7a-atomisk-fullforing-pa-serveren.md`
+  summary: Filhodet i `shared/api.ts` sier at planen er uendret også ved `INTERNAL_ERROR`.
+  evidence: Testen «feil etter vellykket rename» viser at aktivitetene kan være lagret. Eier: Elias.
+  status: Lukket 2026-12-06: Elias rettet filhodet i 5779329 (2026-12-05), kommet inn med main-mergen; det står nå «500 INTERNAL_ERROR: unknown outcome; a change may have been saved». Verifisert i `shared/api.ts` på 062939a.
+- source_spec: `_bmad-output/implementation-artifacts/spec-3-7a-atomisk-fullforing-pa-serveren.md`
+  summary: Meldingene fra `error-handler.ts` som når `/api/review/commit`, passer ikke for fullføringen: `INTERNAL_ERROR` ber brukeren prøve igjen (kan gi dobbel lagring), `STORE_WRITE_FAILED` sier at planen er uendret, 413 ber om en mindre endring, og ugyldig JSON ber om omlasting (gjennomgangen går tapt).
+  evidence: 3.7b må bruke egne tekster og behandle `INTERNAL_ERROR` som ukjent utfall. Dobbel lagring ved ukjent utfall dekkes av 3.7b-kriteriene i `epics.md`: ingen automatisk gjentakelse, sperret knapp mens kallet pågår og til planen er hentet, og sammenligning av planen (lagret / ikke funnet / uavklart). Kriteriene sier ikke hva klienten viser ved `VALIDATION_FAILED` uten `details` (413, ugyldig JSON, 403); det avgjøres i 3.7b av Sebastian, sammen med ordlyden. Eiere: Sebastian (3.7b, ordlyd) og Elias (feilhåndtereren).
+- source_spec: `_bmad-output/implementation-artifacts/spec-3-7a-atomisk-fullforing-pa-serveren.md`
+  summary: Origin-kontrollen er ikke verifisert i en test på denne branchen (N7).
+  evidence: PR #10 er ikke i `main`. Etter at #10 er merget, merges `main` inn og `it.todo` erstattes av testen før storyen settes til ferdig. Eier: Lars.
+  status: Lukket 2026-12-06: `main` merget inn og testen skrevet (se specen, N7).
