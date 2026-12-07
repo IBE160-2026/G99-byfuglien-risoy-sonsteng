@@ -40,3 +40,7 @@
 - [ ] 2026-12-05 [re-review-og-ferdigstilling-pr8-10](975-2026-12-05-19-45-00-re-review-og-ferdigstilling-pr8-10.md) — Story 3.1, 3.2 og 3.3a settes til `done` gjennom workflowen når kvalitetsportene er oppfylt.
 - [x] 2026-12-05 [re-review-og-ferdigstilling-pr8-10](975-2026-12-05-19-45-00-re-review-og-ferdigstilling-pr8-10.md) — KI-loggtillegg for push, merge av #8/#9 og utsettelsen av ordlydsgodkjenningen. (løst 2026-12-05)
 - [ ] 2026-12-05 [re-review-og-ferdigstilling-pr8-10](975-2026-12-05-19-45-00-re-review-og-ferdigstilling-pr8-10.md) — Avsluttende status-PR etter merge av #10: story-status gjennom `bmad-code-review`, og KI-logg og sesjonslogg for sluttføringen.
+- [ ] 2026-12-07 [parallellspor](972-2026-12-07-17-31-04-parallellspor-pr-klargjoring-og-integrasjon.md) — manuell kontroll av Story 2.4–2.6 (bc90898)
+- [ ] 2026-12-07 [parallellspor](972-2026-12-07-17-31-04-parallellspor-pr-klargjoring-og-integrasjon.md) — kontroll og godkjenning av KI-loggen for parallellsporet (PR #36)
+- [ ] 2026-12-07 [parallellspor](972-2026-12-07-17-31-04-parallellspor-pr-klargjoring-og-integrasjon.md) — avklare kjerneflyten 3.3b–3.8 med Sebastian
+- [ ] 2026-12-07 [parallellspor](972-2026-12-07-17-31-04-parallellspor-pr-klargjoring-og-integrasjon.md) — fasit v0.3 legges byte-likt i testdata/eval/ med FIKTIV i navnet når Elias har tilpasset innleseren (#35)
