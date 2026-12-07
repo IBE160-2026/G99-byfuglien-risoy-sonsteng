@@ -115,3 +115,23 @@ describe('Meldingsstripe ved rulling', () => {
     vi.restoreAllMocks();
   });
 });
+
+describe('Meldingsstripe: kontroller i selve stripen og musebruk', () => {
+  const css = readFileSync(path.resolve(import.meta.dirname, '../../client/src/felles/Meldingsstripe.css'), 'utf8');
+
+  it('lar ikke fokus på «Lukk» eller lenken rulle siden: de får negativ rullemarg lik polstringen', () => {
+    vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(77);
+    const { container } = render(<Meldingsstripe onLukk={vi.fn()}>Lagret.</Meldingsstripe>);
+    const omrade = container.querySelector<HTMLElement>('[aria-live]')!;
+    expect(omrade.style.getPropertyValue('--stripe-rulleplass')).toBe('85px');
+    expect(css).toMatch(/\.meldingsstripe-omrade \*\s*\{\s*scroll-margin-top: calc\(-1 \* var\(--stripe-rulleplass, 0px\)\);/);
+    vi.restoreAllMocks();
+  });
+
+  it('gir onLukk hendelsen, så musebruk kan skilles fra tastatur', () => {
+    const onLukk = vi.fn();
+    render(<Meldingsstripe onLukk={onLukk}>Lagret.</Meldingsstripe>);
+    fireEvent.click(screen.getByRole('button', { name: 'Lukk' }), { detail: 1 });
+    expect(onLukk.mock.calls[0]?.[0]?.detail).toBe(1);
+  });
+});

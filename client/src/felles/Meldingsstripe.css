@@ -8,6 +8,10 @@
   z-index: 3;
 }
 
+.meldingsstripe-omrade * {
+  scroll-margin-top: calc(-1 * var(--stripe-rulleplass, 0px));
+}
+
 .meldingsstripe {
   display: flex;
   align-items: center;

@@ -151,8 +151,9 @@ export function App({ klokke }: AppEgenskaper) {
         vist={vistManed ?? { ar: valgtAr }}
         // The link disappears when used; the month view puts the focus on its title.
         onApneManed={setVistManed}
-        onLukk={() => {
-          fokuserNyAktivitet();
+        onLukk={(hendelse) => {
+          // The strip follows the scrolling; a mouse click must not throw the user to the top.
+          nyAktivitetRef.current?.focus({ preventScroll: hendelse.detail > 0 });
           setStripe(null);
         }}
       />
