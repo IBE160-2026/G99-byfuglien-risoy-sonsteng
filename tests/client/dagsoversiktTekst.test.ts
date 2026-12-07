@@ -42,12 +42,12 @@ describe('radteksten i dagsoversikten', () => {
 
   it('har fullt kategorinavn i det tilgjengelige navnet', () => {
     expect(radNavn(med('2026-03-18', '2026-03-19', 'U'))).toBe(
-      'Førstehjelpskurs, Utdanning og trening, 18.03.2026 – 19.03.2026',
+      'Førstehjelpskurs [U], Utdanning og trening, 18.03.2026 – 19.03.2026',
     );
   });
 
   it('viser en lagret kategori som ikke er i listen, som den er', () => {
     const ukjent = med('2026-03-18', '2026-03-18', 'X' as Aktivitet['kategori']);
-    expect(radNavn(ukjent)).toBe('Førstehjelpskurs, X, 18.03.2026');
+    expect(radNavn(ukjent)).toBe('Førstehjelpskurs [X], X, 18.03.2026');
   });
 });

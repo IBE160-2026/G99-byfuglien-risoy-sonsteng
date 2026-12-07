@@ -734,7 +734,7 @@ describe('F2: aktivitetene i rutenettet', () => {
     await apneMars([]);
     expect(within(rutenett()!).queryAllByRole('button')).toHaveLength(0);
     await lagreNy({ startdato: '24.03.2026', sluttdato: '24.03.2026' });
-    expect(blokk('Skyteøvelse, Øvelser og oppdrag, 24.03.2026').textContent).toBe('Skyteøvelse [Ø]');
+    expect(blokk('Skyteøvelse [Ø], Øvelser og oppdrag, 24.03.2026').textContent).toBe('Skyteøvelse [Ø]');
     expect(status().textContent).toBe('');
     expect(kall('GET')).toHaveLength(1);
   });
@@ -742,7 +742,7 @@ describe('F2: aktivitetene i rutenettet', () => {
   it('teller en aktivitet med flere blokker som én i planen: blokkene hører til samme aktivitet', async () => {
     const lang = aktivitet('2026-03-02', '2026-03-13');
     await apneMars([lang]);
-    const navn = `${lang.tittel}, Utdanning og trening, 02.03.2026–13.03.2026`;
+    const navn = `${lang.tittel} [U], Utdanning og trening, 02.03.2026–13.03.2026`;
     expect(within(rutenett()!).getAllByRole('button').map((b) => b.getAttribute('aria-label'))).toEqual([
       `${navn}, fortsetter i neste uke`,
       `${navn}, fortsetter fra forrige uke`,
@@ -829,7 +829,7 @@ describe('F3: aktivitetsdetaljer', () => {
   it.each(LUKKEMATER)('fra en rad: dagsoversikten ligger bak, og %s gir fokus tilbake til raden', async (_navn, lukk) => {
     await apneMars(FR13_MARS);
     fireEvent.click(document.querySelector<HTMLElement>('button[aria-label="+3 flere aktiviteter onsdag 18. mars 2026"]')!);
-    const rad = within(dagsoversikten()!).getByRole('button', { name: /^Koordineringsmøte,/ });
+    const rad = within(dagsoversikten()!).getByRole('button', { name: /^Koordineringsmøte \[/ });
     fireEvent.click(rad);
     expect(feltene()[0]).toBe('Koordineringsmøte');
     expect(dagsoversikten()!.closest('[inert]')).not.toBeNull();
@@ -873,8 +873,8 @@ describe('F3: aktivitetsdetaljer', () => {
     fireEvent.click(knapp('Forkast endringene'));
     if (fraRad) fireEvent.click(document.querySelector<HTMLElement>('.manedsrutenett__flere')!);
     const valgt = fraRad
-      ? within(dagsoversikten()!).getByRole('button', { name: /^Delta,/ })
-      : within(rutenett()!).getByRole('button', { name: /^Alfa,/ });
+      ? within(dagsoversikten()!).getByRole('button', { name: /^Delta \[/ })
+      : within(rutenett()!).getByRole('button', { name: /^Alfa \[/ });
     fireEvent.click(valgt);
     // The chosen activity is gone, alone or with the rest of the day.
     await act(async () => sen.los(planSvar(!fraRad ? samme.slice(1) : borte === 1 ? samme.slice(0, 3) : [])));
@@ -955,7 +955,7 @@ describe('F2: dagsoversikten', () => {
     await apneListen();
     await lagreNy({ startdato: '18.03.2026', sluttdato: '18.03.2026' });
     expect(dagsoverskriften()!.textContent).toBe('Onsdag 18. mars 2026 – 6 aktiviteter');
-    expect(within(dagsoversikten()!).getByRole('button', { name: /^Skyteøvelse,/ })).toBeTruthy();
+    expect(within(dagsoversikten()!).getByRole('button', { name: /^Skyteøvelse \[/ })).toBeTruthy();
   });
 
   it('FR-13: fra F1 finnes hver av 20 aktiviteter i mars 2026 som blokk eller som rad', async () => {
@@ -972,7 +972,7 @@ describe('F2: dagsoversikten', () => {
       rader.push(...navn(within(within(dagsoversikten()!).getByRole('list')).getAllByRole('button')));
     }
 
-    const finnes = (liste: string[], { tittel }: Aktivitet) => liste.some((n) => n.startsWith(`${tittel}, `));
+    const finnes = (liste: string[], { tittel }: Aktivitet) => liste.some((n) => n.startsWith(`${tittel} [`));
     expect(FR13_MARS).toHaveLength(20);
     expect(FR13_MARS.filter((a) => finnes(blokker, a))).toHaveLength(16);
     const utenBlokk = FR13_MARS.filter((a) => !finnes(blokker, a));
@@ -1327,7 +1327,7 @@ describe('F4: redigering fra visningene (Story 2.5)', () => {
     await startMedRedigering(samme);
     fireEvent.click(maned(3));
     fireEvent.click(document.querySelector<HTMLElement>('.manedsrutenett__flere')!);
-    fireEvent.click(within(dagsoversikten()!).getByRole('button', { name: /^Førstehjelpskurs,/ }));
+    fireEvent.click(within(dagsoversikten()!).getByRole('button', { name: /^Førstehjelpskurs \[/ }));
     await flytt('25.03.2026');
     fireEvent.click(lukkDetaljene());
     expect(dagsoverskriften()!.textContent).toBe('Onsdag 18. mars 2026 – 2 aktiviteter');
@@ -1356,7 +1356,7 @@ describe('F4: redigering fra visningene (Story 2.5)', () => {
     await startMedRedigering(samme);
     fireEvent.click(maned(3));
     fireEvent.click(document.querySelector<HTMLElement>('.manedsrutenett__flere')!);
-    fireEvent.click(within(dagsoversikten()!).getByRole('button', { name: /^Førstehjelpskurs,/ }));
+    fireEvent.click(within(dagsoversikten()!).getByRole('button', { name: /^Førstehjelpskurs \[/ }));
     // The others are gone from the fetched plan too, for example deleted in another tab.
     bruddMedPlan([{ ...kurs, startdato: '2026-05-15', sluttdato: '2026-05-15' }]);
     await flytt('15.05.2026');
@@ -1428,7 +1428,7 @@ describe('F5: sletting fra visningene (Story 2.6)', () => {
   const blokk = (tittel: string) =>
     [...(rutenett()?.querySelectorAll<HTMLElement>('.aktivitetsblokk') ?? [])].find((b) => b.textContent?.includes(tittel));
   const rad = (tittel: string) =>
-    within(dagsoversikten()!).getByRole('button', { name: new RegExp(`^${tittel},`) });
+    within(dagsoversikten()!).getByRole('button', { name: new RegExp(`^${tittel} \\[`) });
   const kallene = (metode: string) => fetchMock.mock.calls.filter(([, init]) => (init?.method ?? 'GET') === metode);
   const dag = (...titler: string[]): Aktivitet[] => titler.map((tittel) => ({ ...aktivitet('2026-03-18'), tittel }));
   const ok = () => new Response(null, { status: 204 });

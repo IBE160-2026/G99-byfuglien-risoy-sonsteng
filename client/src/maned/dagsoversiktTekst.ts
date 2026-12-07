@@ -26,5 +26,5 @@ export function radDetaljer(aktivitet: Aktivitet): string {
 /** The accessible name of a row, with the full category name. The wording is [FORELØPIG]. */
 export function radNavn(aktivitet: Aktivitet): string {
   const { tittel, kategori } = aktivitet;
-  return [tittel, kategorinavn(kategori), radperiode(aktivitet)].join(', ');
+  return [`${tittel} [${kategori}]`, kategorinavn(kategori), radperiode(aktivitet)].join(', ');
 }

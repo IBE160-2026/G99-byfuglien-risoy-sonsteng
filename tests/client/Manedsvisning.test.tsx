@@ -117,7 +117,7 @@ describe('dagsoversikten i månedsvisningen', () => {
         pa('Yankee', '2026-03-16', '2026-03-17'),
       ],
     });
-    expect(screen.getByRole('button', { name: /^Mike,.*startet tidligere$/ })).toBeTruthy();
+    expect(screen.getByRole('button', { name: /^Mike \[.*startet tidligere$/ })).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: '+1 flere aktivitet onsdag 18. mars 2026' }));
     expect(titler()).toEqual(['Mike', 'Alfa', 'Bravo']);
     fireEvent.click(screen.getByRole('button', { name: '+1 flere aktivitet mandag 16. mars 2026' }));

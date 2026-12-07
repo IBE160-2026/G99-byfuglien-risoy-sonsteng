@@ -15,7 +15,7 @@ import './Aktivitetsblokk.css';
 /** The accessible name. The wording of the continuation is [FORELØPIG]. */
 function tilgjengeligNavn({ aktivitet, fortsFra, fortsTil, senStart }: Blokksegment): string {
   const { tittel, kategori, startdato, sluttdato } = aktivitet;
-  const deler = [tittel, kategorinavn(kategori), formaterPeriode(startdato, sluttdato)];
+  const deler = [`${tittel} [${kategori}]`, kategorinavn(kategori), formaterPeriode(startdato, sluttdato)];
   if (senStart) deler.push('startet tidligere');
   else if (fortsFra) deler.push('fortsetter fra forrige uke');
   if (fortsTil) deler.push('fortsetter i neste uke');
