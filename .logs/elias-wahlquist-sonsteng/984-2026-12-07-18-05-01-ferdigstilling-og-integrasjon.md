@@ -55,3 +55,27 @@ Oversikt over gjenværende beslutninger, deretter gjennomføre Elias' vedtak om 
 ### Åpne punkter
 - Lars og Sebastian: formell godkjenning av eval-komposisjonen på #35; deretter endre spinen, `AGENTS.md` og `.memlog.md`.
 - Elias: Approve på #17 etter Sebastians avklaringer og D1.
+
+## 2026-12-07 kl. 19:24 — Elias
+
+### Oppgave
+Arbeide selvstendig (Elias borte til kl. 22): synke branch-stabelen, merge det som er godkjent, reviewe åpne klient-PR-er, prøveintegrere alt og tette testhull i Epic 4.
+
+### Plan
+- GitHub-status som fasit, én tråd uten underagenter, midlertidige worktreer utenfor repoet, ingen betalte modellkall.
+
+### Resultat
+- **Synket:** `main` inn i #16 (`af2d86c`) og #32 (`0e5c6bf`), videre 4.1 → #34 (`04ee0c2`) → #37 (`0ebb858`) og #35 (`5051a13`). Konflikter bare i `deferred-work.md` og `sprint-status.yaml`. Tester: #16 428, #32 517, #34 562, #37 591, #35 768; typecheck og build grønne.
+- **Merget:** ingenting. #20 er godkjent, men har konflikt (Lars' branch ikke rørt). #23 er godkjent, men står på ugodkjent #22.
+- **#35:** `ace2816` tetter testhullene fra Lars' review, retter «[object Object]» i fasitmeldingen og henter «Annet» fra `shared/`. 776/776. Kommentar på PR-en.
+- **Review (kommentarer, ingen Approve):** #13 (571/571) og #14 (872/872) teknisk godkjennbare; #21 (1178/1178) uten kodefunn, ISO-ukene stemmer med Pythons kalender 1900–2100; #22 (923/923) har bekreftet M1 (ukjent kategori gir feil sum).
+- **Prøveintegrasjon:** `main` + #32, #34, #35, #37, #13, #14, #17, #20, #22, #23: konflikter bare i dokumentasjon, 1470/1470. Med #21 og #25–#29 i tillegg, og kodekonfliktene løst lokalt: 2212/2212, typecheck og build grønne. Ingen feil funnet i Epic 4. Worktreene er fjernet.
+- **Uten nøkkel:** `npm run eval -- --sjekk-fasit` ok, `npm run eval` stopper med norsk melding, og hele flyten gikk med demo-svar og midlertidig fasit (8/8, rapport skrevet). Demo-API-et prøvd med curl (analyse av alle testdokumentene og fullføring).
+- CI grønn på alle åpne PR-er med sjekker kl. 19:23. Ikke prøvd i nettleser, og ikke mot ekte modell.
+
+### Åpne punkter
+- Elias: svare Lars på #35 om hvilken instruksjonsversjon som fryses (v2, i #37); si fra når #37 er merget. #35 alene har v1.
+- Elias: vurdere Approve på #13 og #14; Sebastians spørsmål om projektor, automatiske kontroller og mikrotekst står åpne.
+- Lars: rette M1 på #22 (eller føre det som utsatt), og ta med løsningen av 1.4/2.1 og `2806fb1` inn i 2.x.
+- Story 4.3 står `backlog` i `sprint-status.yaml` selv om PR #37 er åpen; settes av `bmad-code-review`.
+- KI-loggutkastet for kveldsøkten (`/tmp/ki-logg-utkast-2026-12-07-kveld.md`) venter på godkjenning.

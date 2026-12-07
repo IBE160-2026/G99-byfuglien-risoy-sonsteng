@@ -31,11 +31,11 @@
 - [x] 2026-12-01 [story-3-1-demo-modus](993-2026-12-01-14-38-11-story-3-1-demo-modus.md) — presisering `AnalysisProvider` → `unknown` tas opp i review (godtatt i review av PR #8; `epic-3-context.md` rettet 2026-12-02)
 - [x] 2026-12-01 [story-3-1-demo-modus](993-2026-12-01-14-38-11-story-3-1-demo-modus.md) — KI-logg for Story 3.1 kontrolleres av Sebastian eller Lars — lukket 2026-12-05: kontrollert av Lars Tellef Risøy
 - [x] 2026-12-01 [story-3-1-demo-modus](993-2026-12-01-14-38-11-story-3-1-demo-modus.md) — push, PR og `bmad-code-review` i fersk økt (PR #8–#10 opprettet 2026-12-01; code review av Lars, endringer rettet 2026-12-02)
-- [ ] 2026-12-01 [story-3-2-aktivitetsforslag](992-2026-12-01-14-53-38-story-3-2-aktivitetsforslag.md) — synkroniser branchen mot `main` når PR #8 er merget
+- [x] 2026-12-01 [story-3-2-aktivitetsforslag](992-2026-12-01-14-53-38-story-3-2-aktivitetsforslag.md) — synkroniser branchen mot `main` når PR #8 er merget (løst 2026-12-07: #8 er merget)
 - [x] 2026-12-01 [story-3-2-aktivitetsforslag](992-2026-12-01-14-53-38-story-3-2-aktivitetsforslag.md) — feltstatus og kildeutdrag for ekte demo-svar kontrolleres når Lars' testdokumenter er i manifestet (løst 2026-12-05)
 - [x] 2026-12-01 [story-3-2-aktivitetsforslag](992-2026-12-01-14-53-38-story-3-2-aktivitetsforslag.md) — KI-logg for Story 3.2 kontrolleres av Sebastian eller Lars — lukket 2026-12-05: kontrollert av Lars Tellef Risøy
 - [x] 2026-12-01 [story-3-2-aktivitetsforslag](992-2026-12-01-14-53-38-story-3-2-aktivitetsforslag.md) — push, PR og `bmad-code-review` i fersk økt (PR #8–#10 opprettet 2026-12-01; code review av Lars, endringer rettet 2026-12-02)
-- [ ] 2026-12-01 [story-3-3a-analyse-api](991-2026-12-01-15-14-11-story-3-3a-analyse-api.md) — synkroniser branchen mot `main` når PR #8 og #9 er merget
+- [x] 2026-12-01 [story-3-3a-analyse-api](991-2026-12-01-15-14-11-story-3-3a-analyse-api.md) — synkroniser branchen mot `main` når PR #8 og #9 er merget (løst 2026-12-07: #8–#10 er merget)
 - [ ] 2026-12-01 [story-3-3a-analyse-api](991-2026-12-01-15-14-11-story-3-3a-analyse-api.md) — ordlyd [FORELØPIG] for `DEMO_UNKNOWN_DOCUMENT`, `ANALYSIS_BUSY` og `MODEL_NOT_CONFIGURED` godkjennes av Sebastian (omfatter også de to 403-meldingene; overført til Story 3.3b; utsettelsen godkjent av Elias og Sebastian, meddelt av Lars 2026-12-05)
 - [x] 2026-12-01 [story-3-3a-analyse-api](991-2026-12-01-15-14-11-story-3-3a-analyse-api.md) — KI-logg for Story 3.3a kontrolleres av Sebastian eller Lars — lukket 2026-12-05: kontrollert av Lars Tellef Risøy
 - [x] 2026-12-01 [story-3-3a-analyse-api](991-2026-12-01-15-14-11-story-3-3a-analyse-api.md) — push, PR og `bmad-code-review` i fersk økt (PR #8–#10 opprettet 2026-12-01; code review av Lars, endringer rettet 2026-12-02)
@@ -62,7 +62,7 @@
 - [ ] 2026-12-05 [story-4-1](988-2026-12-05-17-20-03-story-4-1-spec.md) — manuell kontroll mot ekte språkmodell med egen `.env`; noter dato, modell, instruksjonsversjon og utfall (F7-delen venter på opplasting i grensesnittet). Ikke utført ennå fordi `ANTHROPIC_API_KEY` ikke er satt opp lokalt (sjekket 2026-12-05); tas samlet før eval-kjøringen i Story 4.4
 - [ ] 2026-12-05 [story-4-1](988-2026-12-05-17-20-03-story-4-1-spec.md) — `bmad-code-review` av Story 4.1 i fersk økt, helst av Lars eller Sebastian
 - [ ] 2026-12-05 [story-4-1](988-2026-12-05-17-20-03-story-4-1-spec.md) — Story 4.4: vurder `stop_reason` for mislykkede kjøringer
-- [ ] 2026-12-05 [story-4-1](988-2026-12-05-17-20-03-story-4-1-spec.md) — PR #32 (Story 4.1): bytt base til `main` når #8–#10 er merget; ikke merge før dem
+- [x] 2026-12-05 [story-4-1](988-2026-12-05-17-20-03-story-4-1-spec.md) — PR #32 (Story 4.1): bytt base til `main` når #8–#10 er merget; ikke merge før dem (løst 2026-12-07: basen er `main`)
 - [x] 2026-12-05 [story-4-1](988-2026-12-05-17-20-03-story-4-1-spec.md) — ordlyden i tillegget til KI-loggen for 4.1 kontrolleres (Elias eller i PR-reviewen) (løst 2026-12-07)
 - [x] 2026-12-05 [story-4-2-spec](987-2026-12-05-17-56-16-story-4-2-spec.md) — CHECKPOINT 1 for specen til Story 4.2 venter på Elias, med valget mellom å beholde hel spec eller splitte (løst 2026-12-05: godkjent med hel spec)
 - [ ] 2026-12-05 [story-4-2-spec](987-2026-12-05-17-56-16-story-4-2-spec.md) — F6-kriteriene i Story 4.2 tas i egen PR etter Story 3.3b; storyen står `in-progress` til da, og Sebastian bør få vite det
@@ -94,3 +94,8 @@
 - [ ] 2026-12-07 [ferdigstilling-og-integrasjon](984-2026-12-07-18-05-01-ferdigstilling-og-integrasjon.md) — Etter merge av #32: bytte base på #34 til `main`, deretter #35 og #37.
 - [ ] 2026-12-07 [ferdigstilling-og-integrasjon](984-2026-12-07-18-05-01-ferdigstilling-og-integrasjon.md) — Lars og Sebastian: formell godkjenning av eval-komposisjonen på #35; deretter endre spinen, `AGENTS.md` og `.memlog.md`.
 - [ ] 2026-12-07 [ferdigstilling-og-integrasjon](984-2026-12-07-18-05-01-ferdigstilling-og-integrasjon.md) — Elias: Approve på #17 etter Sebastians avklaringer og D1.
+- [ ] 2026-12-07 [ferdigstilling-og-integrasjon](984-2026-12-07-18-05-01-ferdigstilling-og-integrasjon.md) — Elias: svare Lars på #35 om hvilken instruksjonsversjon som fryses (v2, i #37), og si fra når #37 er merget. #35 alene har v1.
+- [ ] 2026-12-07 [ferdigstilling-og-integrasjon](984-2026-12-07-18-05-01-ferdigstilling-og-integrasjon.md) — Elias: vurdere Approve på #13 og #14; Sebastians spørsmål om projektor, automatiske kontroller og mikrotekst står åpne.
+- [ ] 2026-12-07 [ferdigstilling-og-integrasjon](984-2026-12-07-18-05-01-ferdigstilling-og-integrasjon.md) — Lars: rette M1 på #22 (eller føre det som utsatt), og ta løsningen av 1.4/2.1 og `2806fb1` inn i 2.x.
+- [ ] 2026-12-07 [ferdigstilling-og-integrasjon](984-2026-12-07-18-05-01-ferdigstilling-og-integrasjon.md) — Story 4.3 står `backlog` i `sprint-status.yaml` selv om PR #37 er åpen; settes av `bmad-code-review`.
+- [ ] 2026-12-07 [ferdigstilling-og-integrasjon](984-2026-12-07-18-05-01-ferdigstilling-og-integrasjon.md) — KI-loggutkastet for kveldsøkten (`/tmp/ki-logg-utkast-2026-12-07-kveld.md`) venter på godkjenning.
