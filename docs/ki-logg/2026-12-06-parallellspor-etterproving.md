@@ -827,11 +827,22 @@ Prøveintegrasjonen (`verktoy/proveintegrasjon.sh`) løste konflikter i dokument
   - **Ikke pushet:** venter på Lars.
   - Følgekonflikter er kontrollert: #25, #22 og #14 er rene.
 - **Status for reviewene:** #16, #32 og #34 har uendrede heads siden reviewene. Det finnes ingen nye PR-er eller brancher fra Elias eller Sebastian, så ingen ny review er gjort.
-- **Denne loggen:** ferdigstilt og lagt på en lokal dokumentasjonsbranch (se nederst).
+- **Denne loggen:** ferdigstilt og lagt på den lokale branchen `docs/ki-logg-2026-12-06-parallellspor`. Ikke pushet.
+- **SM-2-matrisen:**
+  - Sju rader (FR-1, FR-2, FR-8, FR-9, FR-14, NFR-1 og NFR-7) har fått dokumentasjonskilden for de manuelle resultatene 06.12 som nå er i repoet.
+  - N4 og N8 er ført som utsatt til 3.10.
+  - Ingen nivåendring, og ingen rader er satt til endelig verifisert.
+- **Kontrollpakke for #27–#29:** `kontrollpakke-2x-07-12.md`, utenfor repoet. Den viser hvilke manuelle kontroller som må tas på 63e89f3, og hvorfor.
+- **Ferdige prompter P4–P7** for det som venter på Lars: push, kommentar til Sebastian, Ready for #21, #22, #25 og #26, og den manuelle kontrollen.
+- **Overvåking:** Origin sjekkes hvert 5. minutt for nye commits og PR-er.
 
 ### Kontroll og avvik (dag)
 - **Uten testkjøring:** Begge merge-commitene endrer bare `.md`-filer og `.logs/`. Diffen mot origin er kontrollert, og ingen filer i `client/`, `server/`, `shared/` eller `tests/` er endret. Derfor er testene ikke kjørt på nytt, i tråd med mandatet («ikke gjenta … uten konkret behov»).
-- **Ikke gjort:** push, merge, Approve, statusendring, endringer i Elias' eller Sebastians brancher, eller kommentarer på GitHub.
+- **Egne feil (dag):**
+  1. Oppdateringsskriptet for SM-2 var ikke idempotent: NFR-7 ble endret to ganger ved andre kjøring. Feilen ble oppdaget ved en bevisst kontrollkjøring nummer to. Matrisen er gjenopprettet fra backup, vakten rettet og diffen kontrollert celle for celle.
+  2. Klokkeslett ble anslått («ca. 10.00» i stedet for 09.51). Rettet etter `date`.
+  3. Første utkast av kontrollpakken sa at G3 kunne gjenbrukes. Det ble rettet etter `git diff --stat`, som viste endringer i `App.tsx`.
+- **Ikke gjort:** push, merge, Approve, statusendring, endringer i Elias' eller Sebastians brancher, eller kommentarer på GitHub. Den eneste handlingen på GitHub var `gh pr ready` for de seks PR-ene Lars godkjente.
 
 ## Samlet testoversikt (hele økten)
 
