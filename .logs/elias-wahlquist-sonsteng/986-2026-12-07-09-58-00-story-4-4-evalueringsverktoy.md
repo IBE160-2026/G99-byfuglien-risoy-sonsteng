@@ -16,10 +16,10 @@ Sjekke status på main og PR-er, gi PR #17 en uavhengig review, og lage Story 4.
 - 2026-12-07: rapporten rettet mot akseptansekriteriene (forslag og fasit side om side, matchingen beskrevet, feltkoder per kjøring, andel manglende ansvarsområde), og en test viser at eval og `POST /api/analyze` gir samme forslag. Disse endringene og spec-oppdateringen er ukommittert.
 - Verifisert 2026-12-07: `npm run typecheck`, `npm test` (723 tester) og `npm run build` grønne; `npm run eval` uten nøkkel gir kode 1 og norsk melding. Ingen kjøring mot ekte modell.
 - Story 4.4 står `in-progress`.
+- KI-loggen er godkjent av Elias 2026-12-07 og lagret i `docs/ki-logg/2026-12-06-story-4-4-evalueringsverktoy.md` (ukommittert).
 
 ### Åpne punkter
 - `bmad-code-review` av Story 4.4 i fersk økt; se særlig `matching.ts` og `feltvurdering.ts`.
 - Eval-fasit mangler: ingen `*.fasit.json` er pushet (første AC i 4.4). Lars må levere i formatversjon 1 med `filhash` og `teksthash`.
 - Manuell `npm run eval -- --runs 1` mot ekte modell med egen `.env`, når fasit finnes.
-- KI-logg for Story 4.4: utkast vises i økten og lagres først etter godkjenning.
 - PR #17: funnene D1, P1 og P2 er ikke gitt videre til Lars.

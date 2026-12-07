@@ -76,5 +76,5 @@
 - [ ] 2026-12-07 [story-4-4-evalueringsverktoy](986-2026-12-07-09-58-00-story-4-4-evalueringsverktoy.md) — `bmad-code-review` av Story 4.4 i fersk økt; se særlig `matching.ts` og `feltvurdering.ts`
 - [ ] 2026-12-07 [story-4-4-evalueringsverktoy](986-2026-12-07-09-58-00-story-4-4-evalueringsverktoy.md) — Eval-fasit mangler i repoet: Lars leverer `*.fasit.json` i formatversjon 1 med `filhash` og `teksthash` (første AC i Story 4.4)
 - [ ] 2026-12-07 [story-4-4-evalueringsverktoy](986-2026-12-07-09-58-00-story-4-4-evalueringsverktoy.md) — Story 4.4: `npm run eval -- --runs 1` mot ekte modell med egen `.env` når fasit finnes, og stikkprøve av rapporten for hånd
-- [ ] 2026-12-07 [story-4-4-evalueringsverktoy](986-2026-12-07-09-58-00-story-4-4-evalueringsverktoy.md) — KI-logg for Story 4.4 godkjennes før den lagres
+- [x] 2026-12-07 [story-4-4-evalueringsverktoy](986-2026-12-07-09-58-00-story-4-4-evalueringsverktoy.md) — KI-logg for Story 4.4 godkjennes før den lagres (løst 2026-12-07)
 - [ ] 2026-12-07 [story-4-4-evalueringsverktoy](986-2026-12-07-09-58-00-story-4-4-evalueringsverktoy.md) — PR #17: gi review-funnene D1, P1 og P2 videre til Lars (ikke postet)
