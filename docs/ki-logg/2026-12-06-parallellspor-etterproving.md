@@ -1052,3 +1052,19 @@ Etter et avbrudd: «fortsett der du slapp».
 - Nettlesertestene er agentkjøringer og teller ikke som manuell kontroll.
 - **Ikke gjort:** merge, formell review, endring av andres brancher, fasit, krav eller arkitektur, ekte modellkall.
 
+
+## Avslutning av contexten (07.12)
+
+### Prompt (ordrett)
+
+> Avslutt denne contexten.
+>
+> Oppdater 90-GJENOPPTAKELSE.md med endelig status, gjennomførte beslutninger, publiserte endringer, relevante commits, worktrees, testresultater, gjenværende blokkeringer og nødvendige menneskelige beslutninger.
+>
+> Inkluder nøyaktige filstier til arbeidsgrunnlaget som neste Claude-context trenger.
+>
+> Kontroller at alt relevant arbeid er bevart, og at KI-logg og sesjonslogg er oppdatert.
+>
+> Ikke gjennomfør ytterligere undersøkelser, testing, implementasjon eller GitHub-endringer. Avslutt med en kort bekreftelse.
+
+KI oppdaterte gjenopptakelsesfila og loggene. Loggcommitene fra avslutningen er lokale og ikke pushet. Ingen testing eller GitHub-endringer.
