@@ -102,6 +102,18 @@ Valg tatt under implementeringen der spesifikasjonen ikke sier noe (ikke gjennom
 
 **2026-12-04 – godkjent ved CHECKPOINT 1 av Lars Tellef Risøy.** «Story 2.1 ved CHECKPOINT 1, inkludert spesifikasjonen, samtlige dokumenterte avvik, heltallsbasert ISO-ukeberegning, fokushåndtering og stabling på 1.5. Dokumenter nødvendige presiseringer gjennom bmad-correct-course. Ingen ny forhåndsbekreftelse fra Elias er nødvendig innenfor vedtatt arkitektur.» Godkjenningen erstatter vilkåret om arkitekturavklaring 2026-12-03. Kontrollert: `date-fns` står i arkitekturspinens teknologitabell, ikke i noen AD-regel; AD-5 følges. Elias informeres; ingen bekreftelse fra Elias er registrert.
 
+**2026-12-07 – UX-presisering: én knapp per retning i månedsnavigasjonen.**
+
+- **Observasjon (menneskelig test, Lars Tellef Risøy):** månedsnavnet og pilen i samme retning utfører samme handling. Kontrollert mot koden: fire knapper og fire tabulatorstopp i alle bredder.
+- **Beslutning:** Lars Tellef Risøy 2026-12-07. Venstrepil og forrige månedsnavn er én knapp, neste månedsnavn og høyrepil er én knapp. Gjeldende måned er fortsatt sidetittel.
+- **Godkjenning fra UX-ansvarlig:** Sebastian Byfuglien har gitt **muntlig** godkjenning samme dag til å endre dette, gjengitt av Lars. Ingen skriftlig bekreftelse fra Sebastian foreligger.
+- **Begrunnelse:** fjerner dobbeltheten, gir ett tabulatorstopp per retning og større klikkmål, og pilen kan ikke brytes bort fra navnet i smale vinduer.
+- **Vurdering:** presisering innenfor vedtatte rammer. `epics.md` Story 2.1 og UX-DR20, `DESIGN.md` og `EXPERIENCE.md` › Periodenavigasjon fastsetter formen «◀ Februar 2026 | Mars 2026 | April 2026 ▶», navigasjon med ◀/▶ og tilgjengelige navn, ikke antall knapper. Ingen AC- eller PRD-endring (FR-10). Mocken `key-f2-manedsvisning.html` viser fortsatt fire knapper og er ikke endret.
+- **Tilgjengelige navn** er uendret («Forrige måned: Februar 2026», «Neste måned: April 2026») og inneholder den synlige teksten (WCAG 2.5.3). De egne navneknappene, med bare månedsnavnet som navn, finnes ikke lenger. «◀», «▶» og «nabonavn» i oppgaver og kriterier over viser nå til delene av samme knapp.
+- **Stil:** minstebredden fra 1440 px er `calc(9em + var(--space-target-min))`, siden knappen også holder pilen. Beslutningspunktet om `em`-bredder under «Review Findings» er fortsatt åpent.
+- **Ikke endret:** kalenderårvelgeren i F1 (Story 1.3) har eget mønster og omfattes ikke av godkjenningen.
+- **Verifisert (agent):** test først (5 tester feilet før endringen); `npm run typecheck` grønn, `npm test -- --maxWorkers=1` 1180 grønne (43 filer), `npm run build` grønn. Hodeløs Edge mot demoserver på port 3217: ett tabulatorstopp per retning, fokus på sidetittelen etter Enter, målt ved 1920, 1440, 1366, 800, 480 og 360 px. Endringen er ikke gjennomgått med `bmad-code-review`, og manuelle kontroller med tastatur og Narrator må gjøres på nytt.
+
 ## Review Triage Log
 
 Review 2026-12-04, tre lag (BH = Blind Hunter, EC = Edge Case Hunter, VG = Verification Gap). Ingen `high` eller `medium`; ingen `intent_gap` eller `bad_spec`.

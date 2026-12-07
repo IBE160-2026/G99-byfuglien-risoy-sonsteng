@@ -469,8 +469,6 @@ describe('F2: åpne måneden fra årshjulet', () => {
     const rekkefolge = [...header.querySelectorAll('button')].map((b) => b.getAttribute('aria-label') ?? b.textContent);
     expect(rekkefolge).toEqual([
       'Forrige måned: Februar 2026',
-      'Februar 2026',
-      'April 2026',
       'Neste måned: April 2026',
       'Til årsvisning (2026)',
       'Ny aktivitet',
@@ -486,7 +484,7 @@ describe('F2: åpne måneden fra årshjulet', () => {
     fireEvent.click(maned(3));
     expect(status().textContent).toBe('Ingen aktiviteter er lagt inn i mars 2026.');
     expect(ukerader()).toHaveLength(6);
-    fireEvent.click(knapp('April 2026'));
+    fireEvent.click(knapp('Neste måned: April 2026'));
     expect(status().textContent).toBe('');
   });
 
@@ -531,7 +529,7 @@ describe('F2: til årsvisningen', () => {
   it('flytter tabulatorstoppet til sist besøkte måned, ikke den som ble åpnet', async () => {
     await start();
     fireEvent.click(maned(3));
-    fireEvent.click(knapp('April 2026'));
+    fireEvent.click(knapp('Neste måned: April 2026'));
     tilArsvisning(2026);
     expect(tabulatorstopp()).toEqual([maned(4)]);
     expect(document.activeElement).toBe(maned(4));
@@ -703,7 +701,7 @@ describe('F2: «Ny aktivitet»', () => {
     expect(stripe()).toBe(lagretTekst);
     fireEvent.click(maned(3));
     expect(stripe()).toBe(`${lagretTekst} Den vises ikke i mars 2026. Gå til april 2026 →`);
-    fireEvent.click(knapp('April 2026'));
+    fireEvent.click(knapp('Neste måned: April 2026'));
     expect(stripe()).toBe(lagretTekst);
     tilArsvisning(2026);
     expect(stripe()).toBe(lagretTekst);

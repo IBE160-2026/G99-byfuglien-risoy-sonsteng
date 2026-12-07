@@ -40,9 +40,7 @@ describe('månedsnavigasjonen', () => {
     expect(nav().textContent).toBe('◀Februar 2026|Mars 2026|April 2026▶');
     expect(deler()).toEqual([
       'Forrige måned: Februar 2026',
-      'Februar 2026',
       'Mars 2026',
-      'April 2026',
       'Neste måned: April 2026',
     ]);
     expect(tittel().textContent).toBe('Mars 2026');
@@ -61,15 +59,34 @@ describe('månedsnavigasjonen', () => {
     expect(document.activeElement).toBe(tittel());
   });
 
-  it.each([
-    ['◀', 'Forrige måned: Februar 2026', 'Februar 2026'],
-    ['forrige måneds navn', 'Februar 2026', 'Februar 2026'],
-    ['neste måneds navn', 'April 2026', 'April 2026'],
-    ['▶', 'Neste måned: April 2026', 'April 2026'],
-  ])('%s bytter måned, og fokus står på sidetittelen', (_navn, valg, ventet) => {
+  it('har én knapp, og dermed ett tabulatorstopp, per retning, med pil og månedsnavn i samme knapp', () => {
     render(<Navigasjon start={{ ar: 2026, maned: 3 }} />);
-    act(() => knapp(valg).focus());
-    fireEvent.click(knapp(valg));
+    const knapper = within(nav()).getAllByRole('button');
+    expect(knapper.map((b) => b.textContent)).toEqual(['◀Februar 2026', 'April 2026▶']);
+    expect(knapper.every((b) => b.tabIndex === 0)).toBe(true);
+    expect(nav().querySelectorAll('button, [href], [tabindex]:not([tabindex="-1"])')).toHaveLength(2);
+  });
+
+  it('har et tilgjengelig navn som inneholder den synlige månedsteksten (WCAG 2.5.3)', () => {
+    render(<Navigasjon start={{ ar: 2026, maned: 3 }} />);
+    for (const b of within(nav()).getAllByRole('button')) {
+      const synlig = [...b.children].filter((el) => el.getAttribute('aria-hidden') !== 'true').map((el) => el.textContent);
+      expect(synlig).toHaveLength(1);
+      expect(b.getAttribute('aria-label')).toContain(synlig[0]);
+    }
+  });
+
+  it.each([
+    ['pilen', '◀'],
+    ['månedsnavnet', 'Februar 2026'],
+    ['pilen', '▶'],
+    ['månedsnavnet', 'April 2026'],
+  ])('klikk på %s «%s» bytter måned, og fokus står på sidetittelen', (_navn, tekst) => {
+    render(<Navigasjon start={{ ar: 2026, maned: 3 }} />);
+    const del = within(nav()).getByText(tekst);
+    const ventet = tekst === '◀' || tekst === 'Februar 2026' ? 'Februar 2026' : 'April 2026';
+    act(() => del.closest('button')?.focus());
+    fireEvent.click(del);
     expect(tittel().textContent).toBe(ventet);
     expect(document.activeElement).toBe(tittel());
   });
@@ -110,7 +127,7 @@ describe('månedsnavigasjonen', () => {
     render(<Navigasjon start={{ ar: 2026, maned: 3 }} />);
     const skjult = [...nav().querySelectorAll('[aria-hidden="true"]')].map((el) => el.textContent);
     expect(skjult).toEqual(['◀', '|', '|', '▶']);
-    expect(within(nav()).getAllByRole('button')).toHaveLength(4);
+    expect(within(nav()).getAllByRole('button')).toHaveLength(2);
   });
 });
 
@@ -122,17 +139,19 @@ describe('månedsnavigasjonen: stil', () => {
 
   it('gir de tre månedsplassene en fast minste bredde i brede vinduer, så det som følger ikke flytter seg', () => {
     render(<Navigasjon start={{ ar: 2026, maned: 5 }} />);
-    for (const navn of ['April 2026', 'Juni 2026']) {
+    for (const navn of ['Forrige måned: April 2026', 'Neste måned: Juni 2026']) {
       expect(knapp(navn).classList.contains('manedsnavigasjon__nabo')).toBe(true);
     }
     const bred = /@media \(min-width: (\d+)px\) \{((?:[^{}]*\{[^}]*\})*)\s*\}/.exec(css);
     // Not at 1366 px, where the bar would not fit on one line, but on a 1920 px screen.
     expect(Number(bred?.[1])).toBeGreaterThan(1366);
     expect(Number(bred?.[1])).toBeLessThanOrEqual(1920);
-    for (const velger of [/\.manedsnavigasjon__nabo\s*\{([^}]*)\}/, /\.manedsnavigasjon__tittel\s*\{([^}]*)\}/]) {
-      expect(velger.exec(bred?.[2] ?? '')?.[1]).toMatch(/min-width: [\d.]+em/);
-    }
-    expect(css.replace(bred?.[0] ?? '', '')).not.toMatch(/min-width: [\d.]+em/);
+    // The neighbour buttons also hold the arrow, so their width adds a target size to the text.
+    expect(/\.manedsnavigasjon__nabo\s*\{([^}]*)\}/.exec(bred?.[2] ?? '')?.[1]).toMatch(
+      /min-width: calc\([\d.]+em \+ var\(--space-target-min\)\)/,
+    );
+    expect(/\.manedsnavigasjon__tittel\s*\{([^}]*)\}/.exec(bred?.[2] ?? '')?.[1]).toMatch(/min-width: [\d.]+em/);
+    expect(css.replace(bred?.[0] ?? '', '')).not.toMatch(/min-width: (calc\()?[\d.]+em/);
   });
 
   it('holder fokusringen rundt sidetittelen klar av skilletegnene', () => {
