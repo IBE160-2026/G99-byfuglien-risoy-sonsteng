@@ -24,3 +24,24 @@ Sjekke status på main og PR-er, gi PR #17 en uavhengig review, og lage Story 4.
 - Eval-fasit mangler: ingen `*.fasit.json` er pushet (første AC i 4.4). Lars må levere i formatversjon 1 med `filhash` og `teksthash`.
 - Manuell `npm run eval -- --runs 1` mot ekte modell med egen `.env`, når fasit finnes.
 - PR #17: funnene D1, P1 og P2 er ikke gitt videre til Lars.
+
+## 2026-12-07 kl. 10:12 — Elias
+
+### Oppgave
+`bmad-code-review` av Story 4.4 i fersk økt, med diff mot `origin/feat/4-2-tidsgrense-retry`, før PR. Ingen push, ingen PR, ingenting postet på GitHub.
+
+### Plan
+- Fire uavhengige reviewere (Blind Hunter, Edge Case Hunter, Verification Gap, Acceptance Auditor), deretter egen verifisering og triage.
+- Funnene står under «Review Findings» i `_bmad-output/implementation-artifacts/spec-4-4-male-ki-kvalitet-mot-fasit-med-npm-run-eval.md`.
+
+### Resultat
+- 5 beslutninger (D1–D5), 20 rettelser (P1–P20), 8 testhull (T1–T8), 1 utsatt (F1, ført i `deferred-work.md`), 10 avvist.
+- Reprodusert med prøvekjøringer blant annet: rekkefølgeavhengig hovedtreff (P1), ukontrollert `kategori.akseptert` (P2) og at `npm run eval --runs=1` uten `--` ignorerer flagget (P9).
+- Ingen kode endret. `npm test`, typecheck og build ble ikke kjørt på nytt i hele repoet. Ingen kjøring mot ekte modell.
+- Spec og `deferred-work.md` er endret, men ikke committet.
+
+### Åpne punkter
+- Avgjør D1–D5 i Review Findings (D1 og D3 berører Lars).
+- Rett P1–P20 og T1–T8 før PR for Story 4.4.
+- Ta unntaket fra «bare `server/main.ts` kobler porter til adaptere» inn i arkitekturen med `bmad-correct-course` (F1).
+- KI-logg for review-økten er ikke skrevet.

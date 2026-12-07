@@ -73,8 +73,12 @@
 - [ ] 2026-12-05 [story-4-2-spec](987-2026-12-05-17-56-16-story-4-2-spec.md) — Frakobling fra klienten avbryter ikke analysen (`deferred-work.md`); vurderes med F6 i Story 3.3b
 - [ ] 2026-12-05 [story-4-2-spec](987-2026-12-05-17-56-16-story-4-2-spec.md) — Til Sebastians vurdering av `ANALYSIS_TIMEOUT`-teksten: mens et tekstuttrekk henger, gir «Prøv igjen» `ANALYSIS_BUSY`
 - [ ] 2026-12-06 [story-4-2-spec](987-2026-12-05-17-56-16-story-4-2-spec.md) — PR #34 (Story 4.2) er stablet på PR #32: ikke merge før #8–#10 og #32; bytt deretter base til `main` og kontroller CI (ingen sjekker registrert ved opprettelsen)
-- [ ] 2026-12-07 [story-4-4-evalueringsverktoy](986-2026-12-07-09-58-00-story-4-4-evalueringsverktoy.md) — `bmad-code-review` av Story 4.4 i fersk økt; se særlig `matching.ts` og `feltvurdering.ts`
+- [x] 2026-12-07 [story-4-4-evalueringsverktoy](986-2026-12-07-09-58-00-story-4-4-evalueringsverktoy.md) — `bmad-code-review` av Story 4.4 i fersk økt; se særlig `matching.ts` og `feltvurdering.ts` (løst 2026-12-07)
 - [ ] 2026-12-07 [story-4-4-evalueringsverktoy](986-2026-12-07-09-58-00-story-4-4-evalueringsverktoy.md) — Eval-fasit mangler i repoet: Lars leverer `*.fasit.json` i formatversjon 1 med `filhash` og `teksthash` (første AC i Story 4.4)
 - [ ] 2026-12-07 [story-4-4-evalueringsverktoy](986-2026-12-07-09-58-00-story-4-4-evalueringsverktoy.md) — Story 4.4: `npm run eval -- --runs 1` mot ekte modell med egen `.env` når fasit finnes, og stikkprøve av rapporten for hånd
 - [x] 2026-12-07 [story-4-4-evalueringsverktoy](986-2026-12-07-09-58-00-story-4-4-evalueringsverktoy.md) — KI-logg for Story 4.4 godkjennes før den lagres (løst 2026-12-07)
 - [ ] 2026-12-07 [story-4-4-evalueringsverktoy](986-2026-12-07-09-58-00-story-4-4-evalueringsverktoy.md) — PR #17: gi review-funnene D1, P1 og P2 videre til Lars (ikke postet)
+- [ ] 2026-12-07 [story-4-4-evalueringsverktoy](986-2026-12-07-09-58-00-story-4-4-evalueringsverktoy.md) — Story 4.4 review: avgjør D1–D5 i specens «Review Findings» (D1 og D3 berører Lars)
+- [ ] 2026-12-07 [story-4-4-evalueringsverktoy](986-2026-12-07-09-58-00-story-4-4-evalueringsverktoy.md) — Story 4.4 review: rett P1–P20 og T1–T8 før PR
+- [ ] 2026-12-07 [story-4-4-evalueringsverktoy](986-2026-12-07-09-58-00-story-4-4-evalueringsverktoy.md) — Story 4.4: unntaket fra «bare `server/main.ts` kobler porter til adaptere» inn i arkitekturen med `bmad-correct-course`
+- [ ] 2026-12-07 [story-4-4-evalueringsverktoy](986-2026-12-07-09-58-00-story-4-4-evalueringsverktoy.md) — KI-logg for review-økten av Story 4.4 er ikke skrevet
