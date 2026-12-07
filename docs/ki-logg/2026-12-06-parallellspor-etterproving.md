@@ -723,7 +723,7 @@ Ordet «integrasjon» brukes om to forskjellige ting i denne loggen:
 | | Lokal prøveintegrasjon | Merge på arbeidsbranch | Merge på GitHub |
 |---|---|---|---|
 | Hvor | Detached worktree `worktrees/proveintegrasjon-natt-0712`, lokale merge-commits (slutt 63e0c8f). Ingen branch | Lars' egne brancher i egne worktrees (`feat/1-6`, `feat/2-1`) | PR mot base på origin |
-| Gjort i økten | Ja, 06.12 natt (grønn slutt-tilstand kl. 23.23). Beholdt for Lars' undersøkelse | Ja, 07.12: 46ccb1a og 3d96851. Bare dokumentasjon, committet lokalt og **ikke pushet** | **Nei.** Ingen PR er merget, og ingen base er endret |
+| Gjort i økten | Ja, 06.12 natt (grønn slutt-tilstand kl. 23.23). Beholdt for Lars' undersøkelse | Ja, 07.12: 46ccb1a og 3d96851. Bare dokumentasjon, committet lokalt. 46ccb1a ble pushet av en annen økt etter Lars' godkjenning der. 3d96851 er ikke pushet | **Nei.** Ingen PR er merget, og ingen base er endret |
 | Formål | Se om alle 19 PR-er kan leve sammen (typecheck, tester og build), og finne konflikter tidlig | Fjerne konkrete konflikter som blokkerer en PR | – |
 | Konflikthåndtering | Automatiske regler (under) | Manuell, per seksjon | – |
 | Gyldighet | Indikasjon. Resultatet kan ikke flyttes direkte over i en ekte merge | Gyldig når Lars har kontrollert og pushet | – |
@@ -824,7 +824,8 @@ Prøveintegrasjonen (`verktoy/proveintegrasjon.sh`) løste konflikter i dokument
 - **Ready for review:** #18, #20, #24, #27, #28 og #29 (09.48), etter ny kontroll av heads, CI og mergeability.
 - **To blokkeringer rettet lokalt.** Pushen fra den andre økten gjorde #17 og #21 CONFLICTING i `deferred-work.md`.
   - Rettet med merge-commitene 46ccb1a (`feat/1-6`) og 3d96851 (`feat/2-1`). Bare dokumentasjon.
-  - **Ikke pushet:** venter på Lars.
+  - 46ccb1a ble pushet 07.12 av en parallell Claude-økt etter Lars' godkjenning der. #17 er nå MERGEABLE med grønn CI. 3d96851 er **ikke pushet** og venter på Lars.
+  - Den parallelle økten har fått en melding om #21, for å unngå dobbeltarbeid.
   - Følgekonflikter er kontrollert: #25, #22 og #14 er rene.
 - **Status for reviewene:** #16, #32 og #34 har uendrede heads siden reviewene. Det finnes ingen nye PR-er eller brancher fra Elias eller Sebastian, så ingen ny review er gjort.
 - **Denne loggen:** ferdigstilt og lagt på den lokale branchen `docs/ki-logg-2026-12-06-parallellspor`. Ikke pushet.
