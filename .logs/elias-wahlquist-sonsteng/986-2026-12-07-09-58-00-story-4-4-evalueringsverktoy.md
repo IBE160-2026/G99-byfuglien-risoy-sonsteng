@@ -63,4 +63,5 @@ Rette alle funnene fra code review av Story 4.4 etter anbefalingene («Ja, rett 
 ### Åpne punkter
 - Lars bekrefter håndteringen av TEST-04-feilen (FG med «mulig feil i fasit eller kilde»), og får vite at anker må være minst 10 tegn og at `--sjekk-fasit` skriver ut hashene.
 - Rettelsene etter review er ikke gjennomgått uavhengig.
-- KI-logg for review- og rettingsøkten venter på godkjenning.
+
+Oppfølging samme økt: KI-loggen er godkjent av Elias og lagret i `docs/ki-logg/2026-12-07-story-4-4-code-review.md` (ikke committet).
