@@ -143,7 +143,7 @@ describe('månedsnavigasjonen: stil', () => {
       expect(knapp(navn).classList.contains('manedsnavigasjon__nabo')).toBe(true);
     }
     const bred = /@media \(min-width: (\d+)px\) \{((?:[^{}]*\{[^}]*\})*)\s*\}/.exec(css);
-    // The demo laptop is 1366 px wide; the buttons must stand still there too (approved 2026-12-07).
+    // 1366 px is a common laptop width; the buttons must stand still there too (approved 2026-12-07).
     expect(Number(bred?.[1])).toBe(1366);
     // The neighbour buttons also hold the arrow, so their width adds a target size to the text.
     expect(/\.manedsnavigasjon__nabo\s*\{([^}]*)\}/.exec(bred?.[2] ?? '')?.[1]).toMatch(
@@ -151,6 +151,15 @@ describe('månedsnavigasjonen: stil', () => {
     );
     expect(/\.manedsnavigasjon__tittel\s*\{([^}]*)\}/.exec(bred?.[2] ?? '')?.[1]).toMatch(/min-width: [\d.]+em/);
     expect(css.replace(bred?.[0] ?? '', '')).not.toMatch(/min-width: (calc\()?[\d.]+em/);
+  });
+
+  it('har plasser brede nok for de lengste månedsnavnene', () => {
+    const tall = (monster: RegExp) => Number(monster.exec(css)?.[1]);
+    const nabo = tall(/min-width: calc\(([\d.]+)em \+ var\(--space-target-min\)\)/);
+    const tittel = tall(/__tittel\s*\{\s*min-width: ([\d.]+)em/);
+    // Widest content measured in Edge 2026-12-07: 174 px in a button (18 px type), 255 px in the title (32 px type).
+    expect(nabo * 18 + 44).toBeGreaterThanOrEqual(174);
+    expect(tittel * 32).toBeGreaterThanOrEqual(255);
   });
 
   it('holder fokusringen rundt sidetittelen klar av skilletegnene', () => {
