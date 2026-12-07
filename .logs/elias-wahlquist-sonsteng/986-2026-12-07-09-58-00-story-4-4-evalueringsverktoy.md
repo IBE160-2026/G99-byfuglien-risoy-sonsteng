@@ -45,3 +45,22 @@ Sjekke status på main og PR-er, gi PR #17 en uavhengig review, og lage Story 4.
 - Rett P1–P20 og T1–T8 før PR for Story 4.4.
 - Ta unntaket fra «bare `server/main.ts` kobler porter til adaptere» inn i arkitekturen med `bmad-correct-course` (F1).
 - KI-logg for review-økten er ikke skrevet.
+
+## 2026-12-07 kl. 10:18 — Elias
+
+### Oppgave
+Rette alle funnene fra code review av Story 4.4 etter anbefalingene («Ja, rett alt»).
+
+### Plan
+- Test først, deretter rettelser i `scripts/eval/`, README og specen.
+
+### Resultat
+- D1–D5 avgjort og P1–P20 og T1–T8 rettet. Ny kommando: `npm run eval -- --sjekk-fasit`. Flagg uten `--` stopper skriptet uten kall.
+- 28 nye tester var røde før rettelsene. Etter: `npm run typecheck` ok, `npm test` 755 av 755, `npm run build` ok.
+- `--sjekk-fasit` er kjørt mot testdokumentene i `testdata/`; en konstruert rapport er lest gjennom.
+- Endringene i kode, tester, README, spec og `deferred-work.md` er ikke committet. Ingen kjøring mot ekte modell.
+
+### Åpne punkter
+- Lars bekrefter håndteringen av TEST-04-feilen (FG med «mulig feil i fasit eller kilde»), og får vite at anker må være minst 10 tegn og at `--sjekk-fasit` skriver ut hashene.
+- Rettelsene etter review er ikke gjennomgått uavhengig.
+- KI-logg for review- og rettingsøkten venter på godkjenning.

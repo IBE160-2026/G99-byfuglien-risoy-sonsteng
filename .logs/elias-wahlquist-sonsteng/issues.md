@@ -78,7 +78,10 @@
 - [ ] 2026-12-07 [story-4-4-evalueringsverktoy](986-2026-12-07-09-58-00-story-4-4-evalueringsverktoy.md) — Story 4.4: `npm run eval -- --runs 1` mot ekte modell med egen `.env` når fasit finnes, og stikkprøve av rapporten for hånd
 - [x] 2026-12-07 [story-4-4-evalueringsverktoy](986-2026-12-07-09-58-00-story-4-4-evalueringsverktoy.md) — KI-logg for Story 4.4 godkjennes før den lagres (løst 2026-12-07)
 - [ ] 2026-12-07 [story-4-4-evalueringsverktoy](986-2026-12-07-09-58-00-story-4-4-evalueringsverktoy.md) — PR #17: gi review-funnene D1, P1 og P2 videre til Lars (ikke postet)
-- [ ] 2026-12-07 [story-4-4-evalueringsverktoy](986-2026-12-07-09-58-00-story-4-4-evalueringsverktoy.md) — Story 4.4 review: avgjør D1–D5 i specens «Review Findings» (D1 og D3 berører Lars)
-- [ ] 2026-12-07 [story-4-4-evalueringsverktoy](986-2026-12-07-09-58-00-story-4-4-evalueringsverktoy.md) — Story 4.4 review: rett P1–P20 og T1–T8 før PR
+- [x] 2026-12-07 [story-4-4-evalueringsverktoy](986-2026-12-07-09-58-00-story-4-4-evalueringsverktoy.md) — Story 4.4 review: avgjør D1–D5 i specens «Review Findings» (D1 og D3 berører Lars) (løst 2026-12-07)
+- [x] 2026-12-07 [story-4-4-evalueringsverktoy](986-2026-12-07-09-58-00-story-4-4-evalueringsverktoy.md) — Story 4.4 review: rett P1–P20 og T1–T8 før PR (løst 2026-12-07)
 - [ ] 2026-12-07 [story-4-4-evalueringsverktoy](986-2026-12-07-09-58-00-story-4-4-evalueringsverktoy.md) — Story 4.4: unntaket fra «bare `server/main.ts` kobler porter til adaptere» inn i arkitekturen med `bmad-correct-course`
-- [ ] 2026-12-07 [story-4-4-evalueringsverktoy](986-2026-12-07-09-58-00-story-4-4-evalueringsverktoy.md) — KI-logg for review-økten av Story 4.4 er ikke skrevet
+- [x] 2026-12-07 [story-4-4-evalueringsverktoy](986-2026-12-07-09-58-00-story-4-4-evalueringsverktoy.md) — KI-logg for review-økten av Story 4.4 er ikke skrevet (erstattet av punktet nedenfor 2026-12-07)
+- [ ] 2026-12-07 [story-4-4-evalueringsverktoy](986-2026-12-07-09-58-00-story-4-4-evalueringsverktoy.md) — Story 4.4: Lars bekrefter TEST-04-håndteringen og får vite om ankerkravet (minst 10 tegn) og `npm run eval -- --sjekk-fasit`
+- [ ] 2026-12-07 [story-4-4-evalueringsverktoy](986-2026-12-07-09-58-00-story-4-4-evalueringsverktoy.md) — Story 4.4: rettelsene etter code review er ikke gjennomgått uavhengig
+- [ ] 2026-12-07 [story-4-4-evalueringsverktoy](986-2026-12-07-09-58-00-story-4-4-evalueringsverktoy.md) — KI-logg for review- og rettingsøkten av Story 4.4 venter på godkjenning
