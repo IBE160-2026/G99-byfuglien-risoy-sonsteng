@@ -1,7 +1,7 @@
 /**
  * Ports for document analysis (AD-8, AD-16). The core only knows these
- * interfaces; server/main.ts wires in the adapters (demo, text extraction,
- * and from Epic 4 Anthropic).
+ * interfaces; server/main.ts wires in the adapters (demo, Anthropic and text
+ * extraction).
  */
 
 /** Format decided from the file content (`PK` → docx, `%PDF` → pdf), never from the file name (AD-8). */
@@ -46,12 +46,32 @@ export class DemoUnknownDocumentError extends Error {
 
 /**
  * Normal mode without a configured language model (FR-20, AD-9); translated
- * to MODEL_NOT_CONFIGURED. Epic 4 throws it when ANTHROPIC_MODEL is missing.
+ * to MODEL_NOT_CONFIGURED. Thrown when ANTHROPIC_MODEL is missing.
  */
 export class ModelNotConfiguredError extends Error {
   override name = 'ModelNotConfiguredError';
 
   constructor() {
     super('Språkmodellen er ikke satt opp.');
+  }
+}
+
+/** How a call to the language model failed. Story 4.2 retries «nettverk», «rate_limit» and «server». */
+export type LeverandorFeiltype = 'nettverk' | 'rate_limit' | 'server' | 'klient' | 'auth' | 'ugyldig_svar';
+
+/**
+ * A failed call to the language model (FR-20, AD-9); translated to
+ * ANALYSIS_FAILED. It holds only the type and the HTTP status, never the SDK
+ * error, the request or the answer, so nothing of them can reach the log (NFR-2).
+ */
+export class LeverandorFeil extends Error {
+  override name = 'LeverandorFeil';
+
+  // Not named `type` and `status`: Express and the error handler read those on parser errors.
+  constructor(
+    readonly feiltype: LeverandorFeiltype,
+    readonly httpStatus?: number,
+  ) {
+    super('Språkmodellen ga ikke et brukbart svar.');
   }
 }

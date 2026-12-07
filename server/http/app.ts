@@ -11,6 +11,7 @@ import { notFound } from './api-error';
 import { errorHandler } from './error-handler';
 import { hostCheck } from './host-check';
 import { originCheck } from './origin-check';
+import { createReviewRouter } from './review';
 
 export interface AppOptions {
   demoMode: boolean;
@@ -20,8 +21,9 @@ export interface AppOptions {
   clientDistDir?: string;
   /**
    * Ports for document analysis, wired by server/main.ts (AD-8): the demo
-   * adapter in demo mode, otherwise a provider that gives MODEL_NOT_CONFIGURED
-   * until Epic 4. Without it, POST /api/analyze is not mounted (tests that only use the plan).
+   * adapter in demo mode, otherwise the Anthropic adapter, or a provider that
+   * gives MODEL_NOT_CONFIGURED without a model. Without it, POST /api/analyze is
+   * not mounted (tests that only use the plan).
    */
   analyse?: AnalyseAdaptere;
 }
@@ -50,6 +52,7 @@ export function createApp({ demoMode, planStore, clientDistDir, analyse }: AppOp
     res.json(svar);
   });
   api.use('/activities', createActivitiesRouter(planStore));
+  api.use('/review', createReviewRouter(planStore));
   api.use((_req, _res, next) => {
     next(notFound('Denne adressen finnes ikke i appens API. Last siden på nytt og prøv igjen.'));
   });
