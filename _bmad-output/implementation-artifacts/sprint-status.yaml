@@ -68,8 +68,8 @@ development_status:
   3-10-tastatur-og-tilgjengelighetskontroll-av-kjerneflyten: backlog
   epic-3-retrospective: optional
 
-  epic-4: backlog
-  4-1-analysere-dokument-med-anthropic-språkmodellen: backlog
+  epic-4: in-progress
+  4-1-analysere-dokument-med-anthropic-språkmodellen: review
   4-2-tidsgrense-nytt-forsøk-og-feilmeldinger-ved-analyse: backlog
   4-3-robusthet-mot-ubetrodd-innhold-og-prompt-injection: backlog
   4-4-måle-ki-kvalitet-mot-fasit-med-npm-run-eval: backlog
