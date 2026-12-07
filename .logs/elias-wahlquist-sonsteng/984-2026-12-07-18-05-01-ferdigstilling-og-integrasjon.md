@@ -35,3 +35,23 @@ Arbeide selvstendig med review, integrasjon og ferdigstilling: Lars' PR-er, revi
 - Sebastian: svare på Lars' fire spørsmål på #13; #13 blokkerer 3.3b (via 1.5 og 2.1) og 3.4.
 - Før SM-3-kjøringene: vurdere `stop_reason` (Story 4.4).
 - Etter merge av #32: bytte base på #34 til `main`, deretter #35 og #37.
+
+## 2026-12-07 — Elias (menneskelige beslutninger)
+
+### Oppgave
+Oversikt over gjenværende beslutninger, deretter gjennomføre Elias' vedtak om correct course-forslagene, KI-loggtilleggene, #23 og #17.
+
+### Plan
+- Oppdatere forslag og logger på brancher i egen worktree, pushe, kommentere på GitHub.
+
+### Resultat
+- Analysesperren godkjent og ført i `epics.md` og arkitekturens `.memlog.md` (`955238c`, #34).
+- Eval-komposisjon merket «Avventer gruppevedtak»; KI-loggtilleggene for 4.4 godkjent, og henvisningen om forbruksgrensen rettet til sesjonslogg 986 (`cb3908f`, #35).
+- KI-loggtillegget for 4.1 godkjent (`3a1fad1`, #32).
+- Endringene er ikke flettet videre oppover i branch-stabelen.
+- #23 godkjent. Kommentarer lagt på #35 og #17; #17 er ikke godkjent.
+- Bare dokumentasjon er endret; tester er ikke kjørt, og CI etter push er ikke kontrollert.
+
+### Åpne punkter
+- Lars og Sebastian: formell godkjenning av eval-komposisjonen på #35; deretter endre spinen, `AGENTS.md` og `.memlog.md`.
+- Elias: Approve på #17 etter Sebastians avklaringer og D1.

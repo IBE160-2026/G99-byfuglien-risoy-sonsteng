@@ -63,7 +63,7 @@
 - [ ] 2026-12-05 [story-4-1](988-2026-12-05-17-20-03-story-4-1-spec.md) — `bmad-code-review` av Story 4.1 i fersk økt, helst av Lars eller Sebastian
 - [ ] 2026-12-05 [story-4-1](988-2026-12-05-17-20-03-story-4-1-spec.md) — Story 4.4: vurder `stop_reason` for mislykkede kjøringer
 - [ ] 2026-12-05 [story-4-1](988-2026-12-05-17-20-03-story-4-1-spec.md) — PR #32 (Story 4.1): bytt base til `main` når #8–#10 er merget; ikke merge før dem
-- [ ] 2026-12-05 [story-4-1](988-2026-12-05-17-20-03-story-4-1-spec.md) — ordlyden i tillegget til KI-loggen for 4.1 kontrolleres (Elias eller i PR-reviewen)
+- [x] 2026-12-05 [story-4-1](988-2026-12-05-17-20-03-story-4-1-spec.md) — ordlyden i tillegget til KI-loggen for 4.1 kontrolleres (Elias eller i PR-reviewen) (løst 2026-12-07)
 - [x] 2026-12-05 [story-4-2-spec](987-2026-12-05-17-56-16-story-4-2-spec.md) — CHECKPOINT 1 for specen til Story 4.2 venter på Elias, med valget mellom å beholde hel spec eller splitte (løst 2026-12-05: godkjent med hel spec)
 - [ ] 2026-12-05 [story-4-2-spec](987-2026-12-05-17-56-16-story-4-2-spec.md) — F6-kriteriene i Story 4.2 tas i egen PR etter Story 3.3b; storyen står `in-progress` til da, og Sebastian bør få vite det
 - [ ] 2026-12-05 [story-4-2-spec](987-2026-12-05-17-56-16-story-4-2-spec.md) — Sebastian godkjenner endelig ordlyd for `ANALYSIS_TIMEOUT`
@@ -83,12 +83,14 @@
 - [x] 2026-12-07 [story-4-3](985-2026-12-07-10-38-18-story-4-3-prompt-injection.md) — KI-loggutkastet for reviewøkten venter på godkjenning før det lagres i `docs/ki-logg/` (løst 2026-12-07)
 - [ ] 2026-12-07 [story-4-3](985-2026-12-07-10-38-18-story-4-3-prompt-injection.md) — PR #37: godkjenning fra et annet gruppemedlem og grønn CI; ikke merge før #34, bytt deretter base
 - [x] 2026-12-07 [ferdigstilling-og-integrasjon](984-2026-12-07-18-05-01-ferdigstilling-og-integrasjon.md) — Elias: vurdere Approve på #18, #20 og #33 (løst 2026-12-07)
-- [ ] 2026-12-07 [ferdigstilling-og-integrasjon](984-2026-12-07-18-05-01-ferdigstilling-og-integrasjon.md) — Elias: vurdere Approve på #17 og #23.
+- [x] 2026-12-07 [ferdigstilling-og-integrasjon](984-2026-12-07-18-05-01-ferdigstilling-og-integrasjon.md) — Elias: vurdere Approve på #17 og #23. (løst 2026-12-07) — #23 godkjent; #17 ført som eget punkt
 - [ ] 2026-12-07 [ferdigstilling-og-integrasjon](984-2026-12-07-18-05-01-ferdigstilling-og-integrasjon.md) — Lars: flette `main` inn i #20; deretter kontrollere godkjenning og CI, og merge.
-- [ ] 2026-12-07 [ferdigstilling-og-integrasjon](984-2026-12-07-18-05-01-ferdigstilling-og-integrasjon.md) — Elias: avgjøre de to correct course-forslagene (analysesperren; eval-komposisjonen).
+- [x] 2026-12-07 [ferdigstilling-og-integrasjon](984-2026-12-07-18-05-01-ferdigstilling-og-integrasjon.md) — Elias: avgjøre de to correct course-forslagene (analysesperren; eval-komposisjonen). (løst 2026-12-07)
 - [x] 2026-12-07 [ferdigstilling-og-integrasjon](984-2026-12-07-18-05-01-ferdigstilling-og-integrasjon.md) — Elias: kontrollere KI-loggen for ferdigstillingsøkten (løst 2026-12-07: godkjent og lagret i `docs/ki-logg/2026-12-07-ferdigstilling-og-integrasjon.md`)
-- [ ] 2026-12-07 [ferdigstilling-og-integrasjon](984-2026-12-07-18-05-01-ferdigstilling-og-integrasjon.md) — Elias: kontrollere KI-loggtilleggene for 4.1 og de to for 4.4.
+- [x] 2026-12-07 [ferdigstilling-og-integrasjon](984-2026-12-07-18-05-01-ferdigstilling-og-integrasjon.md) — Elias: kontrollere KI-loggtilleggene for 4.1 og de to for 4.4. (løst 2026-12-07)
 - [ ] 2026-12-07 [ferdigstilling-og-integrasjon](984-2026-12-07-18-05-01-ferdigstilling-og-integrasjon.md) — Lars: legge fasit v0.3 i `testdata/eval/` og kjøre `npm run eval -- --sjekk-fasit`.
 - [ ] 2026-12-07 [ferdigstilling-og-integrasjon](984-2026-12-07-18-05-01-ferdigstilling-og-integrasjon.md) — Sebastian: svare på Lars' fire spørsmål på #13; #13 blokkerer 3.3b (via 1.5 og 2.1) og 3.4.
 - [ ] 2026-12-07 [ferdigstilling-og-integrasjon](984-2026-12-07-18-05-01-ferdigstilling-og-integrasjon.md) — Før SM-3-kjøringene: vurdere `stop_reason` (Story 4.4).
 - [ ] 2026-12-07 [ferdigstilling-og-integrasjon](984-2026-12-07-18-05-01-ferdigstilling-og-integrasjon.md) — Etter merge av #32: bytte base på #34 til `main`, deretter #35 og #37.
+- [ ] 2026-12-07 [ferdigstilling-og-integrasjon](984-2026-12-07-18-05-01-ferdigstilling-og-integrasjon.md) — Lars og Sebastian: formell godkjenning av eval-komposisjonen på #35; deretter endre spinen, `AGENTS.md` og `.memlog.md`.
+- [ ] 2026-12-07 [ferdigstilling-og-integrasjon](984-2026-12-07-18-05-01-ferdigstilling-og-integrasjon.md) — Elias: Approve på #17 etter Sebastians avklaringer og D1.
