@@ -2,7 +2,7 @@
 title: 'Story 3.3a: Analyse-API med tydelige avvisninger'
 type: 'feature'
 created: '2026-12-01'
-status: 'in-progress'
+status: 'done'
 route: 'dispatch'
 review_loop_iteration: 0
 baseline_commit: 'd934035ef36df06b5b7e64bdaf50b6e4274a580a'
@@ -113,6 +113,7 @@ context:
 - **2026-12-05, CHECKPOINT 1:** Lars Tellef Risøy har besluttet at den manglende gjennomføringen før implementering føres som prosessavvik. Ingen ny implementering kreves. Se tillegget i KI-loggen.
 - **2026-12-05, status (manuell redigering):** `sprint-status.yaml` er redigert manuelt til `in-progress`, etter regelen i statussteget i `bmad-code-review` (`step-04-present.md`) om uløste punkter. Workflowen er ikke kjørt, verken på nytt eller for dette steget. Det avviker fra regelen i AGENTS.md om at statusene settes av workflowene. `done` settes gjennom workflowen når kvalitetsportene er oppfylt.
 - **2026-12-05, ordlydsgodkjenningen utsatt til Story 3.3b:** Elias Wahlquist Sønsteng og Sebastian Byfuglien har godkjent utsettelsen; meddelt av Lars Tellef Risøy 2026-12-05. Det er ikke funnet skriftlig godkjenning fra dem i PR #8–10. Beslutningen gjelder tidspunktet, ikke ordlyden: `DEMO_UNKNOWN_DOCUMENT`, `ANALYSIS_BUSY`, `MODEL_NOT_CONFIGURED` og de to 403-meldingene (`server/http/host-check.ts`, `server/http/origin-check.ts`) står fortsatt som [FORELØPIG]. Oppgaven er ført som akseptansekriterium i Story 3.3b i `epics.md` og i `deferred-work.md`. Flyttingen er behandlet i tillegget til `sprint-change-proposal-2026-12-05.md`.
+- **2026-12-05, avslutning i `bmad-code-review` (`done`):** Etter instruks fra Lars Tellef Risøy ble workflowen utført fra `step-04-present.md`, punkt 6, med de eksisterende reviewfunnene; stegene 1–3 og selve reviewen er ikke kjørt på nytt. Ingen `decision-needed`- eller `patch`-funn står uløst. Utsatte funn (`defer`), blant dem utpakket størrelse i tekstuttrekket (medium, ikke verifisert) og W1, W2 og N3, står i `deferred-work.md` og regnes ikke som uløste. Nettleserkontrollen av Origin-sjekken (C1) er utført; ordlydsgodkjenningen er flyttet til Story 3.3b ved correct course. Kvalitetsporter: PR #8–10 er godkjent av Lars Tellef Risøy (annet gruppemedlem enn forfatteren) og merget til `main` (`090fc21`); CI på `main` er grønn på Node 24 og 26 med typesjekk, 428 tester og bygg (run 47563205389); KI-loggene er kontrollert. Dette erstatter den manuelle statusredigeringen over. Lars har 2026-12-05 akseptert den avgrensede gjennomføringen som prosessavvik og restrisikoen i de utsatte funnene, forutsatt at de beholdes i `deferred-work.md` og følges opp i relevante stories. Workflowen ble avsluttet med valget «Done» (alternativ 3).
 
 ## Review Triage Log
 
