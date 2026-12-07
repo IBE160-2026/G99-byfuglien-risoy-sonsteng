@@ -191,3 +191,12 @@
   summary: N8 (D7): etter «Avbryt» under henting og «Fortsett redigeringen» går Narrator tilbake til bakgrunnen i stedet for skjemaet (lav til medium).
   evidence: Manuell kontroll av Lars 2026-12-06, Edge 158, Narrator, `78f1fee`. Automatisk diagnose: DOM-fokus går «Hent planen på nytt» → meldingen → «Avbryt» → «Fortsett redigeringen» → «Avbryt», alt inne i dialogen. Antas å ha samme årsak som N4. Lars' beslutning 2026-12-06: ingen kodeendring nå.
   status: Utsatt. Følges opp i Story 3.10. Ansvar: Lars.
+
+## Deferred from: code review (2026-12-07) of spec-2-1-zoome-til-manedsvisning-med-iso-uker
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-2-1-zoome-til-manedsvisning-med-iso-uker.md`
+  summary: Navigasjonsknappene i månedsnavigasjonen har ingen hover-markering, så det vises ikke at pil og månedsnavn er én kontroll (lav).
+  evidence: `client/src/maned/Manedsnavigasjon.css` har gjennomsiktig kant, bakgrunnsfarge og ingen `:hover`-regel. Fantes også med fire knapper; ny stil er et UX-valg.
+- source_spec: `_bmad-output/implementation-artifacts/spec-2-1-zoome-til-manedsvisning-med-iso-uker.md`
+  summary: Mocken `key-f2-manedsvisning.html` viser fortsatt fire knapper uten åpent oppfølgingspunkt (lav).
+  evidence: Spec Change Log og UX-memloggen 2026-12-07 sier at mocken ikke er endret. Spinene går foran mocken.
