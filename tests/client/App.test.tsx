@@ -886,6 +886,20 @@ describe('F1: «Ny aktivitet»', () => {
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 
+  it.each([
+    ['«Avbryt»', () => fireEvent.click(knapp('Avbryt'))],
+    ['Esc', () => fireEvent.keyDown(document.activeElement!, { key: 'Escape' })],
+  ])('%s i et utfylt skjema og «Forkast endringene» gir fokus til «Ny aktivitet» i toppfeltet', async (_navn, lukk) => {
+    await start();
+    fireEvent.click(nyKnapp());
+    fireEvent.change(within(skjemaet()!).getByLabelText(/^Tittel/), { target: { value: 'Skyteøvelse' } });
+    lukk();
+    fireEvent.click(knapp('Forkast endringene'));
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(document.activeElement).toBe(nyKnapp());
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
   it('gir datovelgeren «i dag» fra klokken, uansett valgt år', async () => {
     await start();
     ga(2030);
@@ -1100,6 +1114,7 @@ describe('F1: eldre hentinger', () => {
     const gammelHenting = utsatt<Response>();
     await ukjentUtfall(gammelHenting.lofte);
     fireEvent.click(knapp('Avbryt'));
+    fireEvent.click(knapp('Forkast endringene'));
     await lagreNy();
     expect(antall()).toEqual(i(3));
     await act(async () => gammelHenting.los(planSvar([])));
@@ -1111,6 +1126,7 @@ describe('F1: eldre hentinger', () => {
     const henting = utsatt<Response>();
     await ukjentUtfall(henting.lofte);
     fireEvent.click(knapp('Avbryt'));
+    fireEvent.click(knapp('Forkast endringene'));
     await act(async () => henting.los(planSvar([aktivitet('2026-07-01')])));
     expect(antall()).toEqual(i(7));
     expect(stripe()).toBeNull();
