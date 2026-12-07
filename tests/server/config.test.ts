@@ -25,6 +25,25 @@ describe('parseConfig', () => {
     });
   });
 
+  it('reads the API key and the model in normal mode (Story 4.1)', () => {
+    expect(parseConfig([], { ANTHROPIC_API_KEY: ' fiktiv-nokkel ', ANTHROPIC_MODEL: 'fiktiv-modell' })).toMatchObject({
+      anthropicApiKey: 'fiktiv-nokkel',
+      anthropicModel: 'fiktiv-modell',
+    });
+  });
+
+  it('has no default model, and treats empty key and model as unset', () => {
+    const config = parseConfig([], { ANTHROPIC_API_KEY: '', ANTHROPIC_MODEL: '  ' });
+    expect(config.anthropicApiKey).toBeUndefined();
+    expect(config.anthropicModel).toBeUndefined();
+  });
+
+  it.each([[['--demo'], {}], [[], { DEMO_MODE: 'true' }]])('reads neither key nor model in demo mode', (argv, env) => {
+    const config = parseConfig(argv, { ...env, ANTHROPIC_API_KEY: 'fiktiv-nokkel', ANTHROPIC_MODEL: 'fiktiv-modell' });
+    expect(config).toEqual({ demoMode: true, port: 3000, dataFile: 'data/plan.json' });
+    expect(Object.keys(config)).toEqual(['demoMode', 'port', 'dataFile']);
+  });
+
   it('treats empty values from a copied .env.example as unset', () => {
     expect(parseConfig([], { PORT: '', DATA_FILE: '', DEMO_MODE: '' })).toEqual({
       demoMode: false,
