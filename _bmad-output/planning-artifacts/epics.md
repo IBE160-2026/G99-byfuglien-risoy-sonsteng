@@ -2038,7 +2038,7 @@ So that appen aldri henger, planen min er urørt, og jeg vet hva jeg kan gjøre 
 **Tekniske notater:**
 - Fristen (`ANALYSIS_DEADLINE_MS` = 120 000) og klientens ventetid (≥ 130 000) er konstanter i `shared/` (AD-12). Fristen injiseres i kjernen slik at tester kan bruke kort frist (AD-14).
 - Nytt forsøk ligger i `server/core/` (ikke i SDK-en, som har `maxRetries: 0`) og bruker leverandørfeiltypene fra Story 4.1. Eventuell kort pause før nytt forsøk er en fast konstant og startes ikke når gjenstående frist er brukt opp.
-- Analyselåsen (`ANALYSIS_BUSY`) frigjøres i `finally`, også ved tidsgrense og avbrudd.
+- Analyselåsen (`ANALYSIS_BUSY`) frigjøres i `finally`, også ved tidsgrense og avbrudd. Unntaket er et tekstuttrekk som fortsatt arbeider: det kan ikke avbrytes, så låsen holdes til det er ferdig (AD-8, én analyse om gangen). Kriteriet om ingen `ANALYSIS_BUSY` etter tidsgrensen gjelder når leverandøren ikke svarer.
 - Meldingene for de tre kodene står i feilkodelisten i `shared/`; `MODEL_NOT_CONFIGURED` bruker den samordnede meldingen fra Story 3.3a. Ordlyden for `ANALYSIS_TIMEOUT` og `MODEL_NOT_CONFIGURED` er ikke vedtatt i Voice and Tone og er [FORELØPIG]. Ingen plassholder som «[tidsgrense]» vises.
 - Serverloggen kan skrive feiltype og HTTP-status, f.eks. at Anthropic svarte 401 og at `ANTHROPIC_API_KEY` bør kontrolleres, men aldri nøkkelverdien.
 - F6-tilstanden bygger på F6-modalen og feiltilstandene fra Story 3.3b (samme modal, knappemønster og fokusretur).
