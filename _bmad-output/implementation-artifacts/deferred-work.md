@@ -212,6 +212,11 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-2-5-redigere-aktivitet.md`
   summary: Redigeres samme aktivitet i to faner, vinner siste lagring og overskriver den første uten varsel (medium; restrisiko akseptert for v1 av Lars 2026-12-05).
   evidence: Review PR #28 (Sebastian, M1). `oppdaterAktivitet` erstatter alle felt. Spinen («Samtidige faner»: ingen låsing eller synkronisering i v1) og spesifikasjonens «Never» utelukker versjons- og konfliktkontroll. Dekket av test i `tests/server/activities-put.test.ts`. Restrisikoen dokumenteres i README under Story 3.9.
+## Samlet oppgave: validering av planfilen ved lesing (besluttet utsatt 2026-12-05)
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-4-kategorifordeling-og-tegnforklaring.md`
+  summary: `json-store` godtar ved lesing ugyldige eller omvendte datoer, kategorier utenfor listen og dupliserte id-er, så en håndredigert planfil kan gi feil antall, skjulte aktiviteter eller feil oppslag (medium). Løses samlet på lagringsnivå, ikke i visningskomponentene.
+  evidence: Review PR #13, #22 (M1), #25 og #27 (Sebastian). Foreslått løsning, støttet av Lars 2026-12-05: valider ved lesing med reglene i `shared/` og svar `STORE_CORRUPT` uten å overskrive filen; regresjonstest for hvert tilfelle. Presisering av AD-3 som avklares med Elias (arkitektur). Erstatter de enkeltvise punktene om dette. Ingen implementering nå. Bare håndredigerte filer rammes.
 
 ## Deferred from: manuell kontroll (2026-12-05) of spec-1-5-opprette-aktivitet-i-skjema.md
 

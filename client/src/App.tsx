@@ -10,6 +10,7 @@ import { useApenAktivitet } from './aktivitet/useApenAktivitet';
 import { aktiviteterPerManed } from './arshjul/aktiviteterPerManed';
 import { Arshjul } from './arshjul/Arshjul';
 import { Arvelger } from './arshjul/Arvelger';
+import { Tegnforklaring } from './arshjul/Tegnforklaring';
 import { DemoMerke, useDemoModus } from './DemoMerke';
 import { Statusomrade } from './felles/Statusomrade';
 import { Manedsnavigasjon } from './maned/Manedsnavigasjon';
@@ -190,16 +191,22 @@ export function App({ klokke }: AppEgenskaper) {
             </div>
             {/* Never shown without a fetched plan: zeros would look like an empty plan. */}
             {plan.status === 'klar' && (
-              <Arshjul
-                ar={valgtAr}
-                perManed={aktiviteterPerManed(plan.aktiviteter, valgtAr)}
-                tabulatormaned={tabulatormaned}
-                onTabulatormaned={setTabulatormaned}
-                onApneManed={(maned) => setVistManed({ ar: valgtAr, maned })}
-                valgtManed={sistBesokt?.ar === valgtAr ? sistBesokt.maned : undefined}
-                taFokus={fokusTilHjulet}
-              />
+              <div className="arsvisning__hjul">
+                <Arshjul
+                  ar={valgtAr}
+                  perManed={aktiviteterPerManed(plan.aktiviteter, valgtAr)}
+                  tabulatormaned={tabulatormaned}
+                  onTabulatormaned={setTabulatormaned}
+                  onApneManed={(maned) => setVistManed({ ar: valgtAr, maned })}
+                  valgtManed={sistBesokt?.ar === valgtAr ? sistBesokt.maned : undefined}
+                  taFokus={fokusTilHjulet}
+                />
+              </div>
             )}
+            {/* Always shown (UX-DR14). App.css places it beside the wheel, or under the text. */}
+            <div className="arsvisning__tegnforklaring">
+              <Tegnforklaring />
+            </div>
           </div>
         )}
       </main>
