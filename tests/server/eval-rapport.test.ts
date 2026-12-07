@@ -41,10 +41,17 @@ const META: RapportMeta = {
   tidspunkt: '2026-12-06T14:30:12.345Z',
   runs: 4,
   fristMs: 120_000,
+  commit: '0123456789abcdef0123456789abcdef01234567',
 };
 
 describe('lagRapport', () => {
   const { markdown, json } = lagRapport(META, [dokument()]);
+
+  it('har commit og tersklene for matching, så kjøringen kan etterprøves', () => {
+    expect(markdown).toContain(META.commit);
+    expect(json.meta.commit).toBe(META.commit);
+    expect(json.meta.terskler).toEqual({ minUtdragTegn: 10, minOrdTegn: 4 });
+  });
 
   it('har modell, effort, max_tokens, instruksjonsversjon, dato, antall kjøringer og dokumentliste', () => {
     for (const del of ['fiktiv-modell', 'medium', '16 000', 'v1', '2026-12-06', 'FIKTIV-eksempel.fasit.json', 'testdata/FIKTIV-eksempel.docx']) {

@@ -14,6 +14,7 @@ import { LeverandorFeil } from '../../server/core/ports';
 import { toErrorResponse } from '../../server/http/error-handler';
 import { ANALYSIS_DEADLINE_MS } from '../../shared/grenser';
 import { flaggUtenSkille, kontrollerMiljo, lesArgumenter } from './args';
+import { lesCommit } from './commit';
 import { dokumenthasher, lastFasiter } from './innlasting';
 import { antallAnalyser, kjorEval, lagBrukssamler } from './kjoring';
 import { lagRapport, rapportFilnavn, skrivRapport, type RapportMeta } from './rapport';
@@ -126,6 +127,7 @@ export async function kjorSkript(valg: SkriptValg): Promise<number> {
     tidspunkt: (valg.tidspunkt ?? (() => new Date().toISOString()))(),
     runs: args.runs,
     fristMs: ANALYSIS_DEADLINE_MS,
+    commit: lesCommit(rot),
     ...(args.prisInn !== undefined && args.prisUt !== undefined ? { priser: { inn: args.prisInn, ut: args.prisUt } } : {}),
   };
   const { markdown, json } = lagRapport(meta, dokumenter);

@@ -21,12 +21,14 @@ export interface RapportMeta {
   tidspunkt: string;
   runs: number;
   fristMs: number;
+  /** From lesCommit(). */
+  commit: string;
   priser?: Priser;
 }
 
 export interface RapportJson {
   versjon: 1;
-  meta: RapportMeta;
+  meta: RapportMeta & { terskler: { minUtdragTegn: number; minOrdTegn: number } };
   dokumenter: {
     filnavn: string;
     dokumentFil: string;
@@ -340,6 +342,7 @@ export function lagRapport(meta: RapportMeta, dokumenter: readonly DokumentResul
         ['Tidspunkt (UTC)', meta.tidspunkt],
         ['Kjøringer', `${meta.runs} kjøringer per dokument`],
         ['Frist per analyse', sek(meta.fristMs)],
+        ['Commit', meta.commit],
       ],
     ),
     tabell(
@@ -356,7 +359,7 @@ export function lagRapport(meta: RapportMeta, dokumenter: readonly DokumentResul
 
   const json: RapportJson = {
     versjon: 1,
-    meta,
+    meta: { ...meta, terskler: { minUtdragTegn: MIN_UTDRAG_TEGN, minOrdTegn: MIN_ORD_TEGN } },
     dokumenter: dokumenter.map((d) => ({
       filnavn: d.filnavn,
       dokumentFil: d.fasit.dokument.fil,
