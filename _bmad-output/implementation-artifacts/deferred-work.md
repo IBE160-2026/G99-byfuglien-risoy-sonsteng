@@ -3,6 +3,7 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-3-1-demo-modus-med-fiktive-testdokumenter-og-demo-svar.md`
   summary: Manglende eller ugyldig `manifest.json` eller svarfil i demo-modus gir rå ENOENT/SyntaxError/ZodError fra demo-adapteren i stedet for en tydelig feil (antatt medium, ikke verifisert).
   evidence: Avgjøres i Story 3.3a når pipelinen mapper adapterfeil; sjekk hva `POST /api/analyze` svarer når manifestet mangler.
+  status: Avklart i Story 3.3a (presisering 5): manglende manifest gir `INTERNAL_ERROR` uten sti eller innhold i loggen.
 - source_spec: `_bmad-output/implementation-artifacts/spec-3-1-demo-modus-med-fiktive-testdokumenter-og-demo-svar.md`
   summary: `TextExtractor.trekkUt` tar ikke `AbortSignal`, så et tungt PDF-uttrekk kan ikke avbrytes innenfor analysefristen (antatt medium, ikke verifisert).
   evidence: Avgjøres i Story 3.3a: mål uttrekkstid for en stor PDF under `MAX_FILE_BYTES` mot 120 s-fristen (AD-12).
@@ -16,6 +17,7 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-3-2-aktivitetsforslag-med-feltstatus-og-verifiserte-kildeutdrag.md`
   summary: Feltstatus og kildeutdrag for ekte demo-svar kontrolleres mot dekningsmatrisen når Lars' testdokumenter er i manifestet (medium, ikke verifisert).
   evidence: Manifestet er tomt; testen i `tests/server/forslag-kjede.test.ts` står som `it.todo` og låser kildeutdragene når oppføringer kommer, men feltstatusene må også sjekkes mot dekningsmatrisen.
+  status: Lukket 2026-12-05: feltstatus testes mot `testdata/demo/forventet-feltstatus.json`, og en menneskelig stikkprøve med kildeutdrag er gjennomført (se specen for 3.2).
 
 - source_spec: `_bmad-output/implementation-artifacts/spec-3-3a-analyse-api-med-tydelige-avvisninger.md`
   summary: En .docx/PDF under 10 MiB som pakker ut til svært mye tekst (zip-bombe) leses helt før `MAX_TEXT_CHARS` sjekkes, mens sperren holdes (medium, ikke verifisert).
@@ -33,3 +35,8 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-4-1-analysere-dokument-med-anthropic-sprakmodellen.md`
   summary: Kallet til språkmodellen har ingen frist før Story 4.2, så et kall eller en svarkropp som henger, holder analysesperren.
   evidence: `server/http/analyze.ts` sender et signal som aldri avbrytes. Gjennomgangen mener SDK-ens egen tidsgrense stopper ved svarhodene (ikke kontrollert); 4.2 må prøve at fristen også dekker lesing av svaret.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-3-3a-analyse-api-med-tydelige-avvisninger.md`
+  summary: Ordlyden [FORELØPIG] for `DEMO_UNKNOWN_DOCUMENT`, `ANALYSIS_BUSY`, `MODEL_NOT_CONFIGURED` og de to 403-meldingene (`server/http/host-check.ts`, `server/http/origin-check.ts`) er ikke godkjent av Sebastian.
+  evidence: Avgjøres i Story 3.3b (eget akseptansekriterium i `epics.md`), sammen med punktene om README-henvisningen og plasseringen av meldingstekster.
+  status: Åpen, overført til Story 3.3b 2026-12-05. Elias Wahlquist Sønsteng og Sebastian Byfuglien har godkjent utsettelsen; meddelt av Lars Tellef Risøy 2026-12-05. Det er ikke funnet skriftlig godkjenning fra dem i PR #8–10.

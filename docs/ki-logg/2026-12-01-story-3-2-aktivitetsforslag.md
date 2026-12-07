@@ -2,7 +2,7 @@
 
 - **Deltakere:** Elias Wahlquist Sønsteng
 - **KI-verktøy:** Claude Code (Claude Opus), lokalt på Macen via Claude-prosjektet «Programmering med KI»; BMAD-workflowen `bmad-build` med tre underagenter som reviewere
-- **Kontrollert av:** åpen (kontrolleres i PR-reviewen)
+- **Kontrollert av:** Lars Tellef Risøy (2026-12-05), med daterte tillegg nederst
 
 ## Oppgave
 
@@ -74,3 +74,9 @@ Tilføyd 2026-12-02 etter code review av PR #9, ut fra trådhistorikken i Claude
 - Elias' vurdering (2026-12-02): Arbeidet er gjennomført av ham og godkjent av Lars, og han ser det ikke som et prosessavvik.
 - Code review fra Lars Tellef Risøy (PR #9, 2026-12-01): «Request changes». Om forløpet skal regnes som prosessavvik etter gruppens regler, avklares mellom Elias og Lars.
 
+## Tillegg 2026-12-05: beslutning om CHECKPOINT 1 (Lars Tellef Risøy)
+
+- Lars Tellef Risøy kan ikke bekrefte Elias' opplysning fra 2026-12-02 om at arbeidet var godkjent av Lars, ettersom han ikke husker det konkrete godkjenningsforløpet.
+- Beslutning, på bakgrunn av den dokumenterte tidslinjen: Manglende gjennomføring av CHECKPOINT 1 i `bmad-build` før implementering føres som prosessavvik for Story 3.1, 3.2 og 3.3a.
+- Avviket håndteres gjennom dokumentasjon, etterfølgende menneskelig kontroll og korrigering av arbeidsprosessen fremover. Det stilles ikke krav om ny implementering.
+- Elias' vurdering over står uendret. Ingen tidligere godkjenning er lagt til i ettertid.
