@@ -52,3 +52,19 @@ Rendringstesten med `renderToStaticMarkup` i de tekniske notatene gjenstår: kom
 
 - `npm test`, `npm run typecheck`, `npm run build`
 - Manuelt, gjenstår: åpne testdokumentet i Word; analysere det mot ekte modell (AC7) og føre resultatet i README.
+
+## Review (2026-12-07)
+
+Gjort av Claude Code i en egen økt, bestilt av Elias, uten underagenter. Det er ikke `bmad-code-review`-workflowen, så `sprint-status.yaml` er ikke endret, og PR-en trenger fortsatt godkjenning fra et annet gruppemedlem.
+
+- `npm run typecheck`, `npm test` (591 av 591) og `npm run build` ok.
+- Mutasjonstest i en kopi: testene slo ut for faste merker, fjernet kollisjonskontroll, skille mellom store og små bokstaver, konstant kode, escaping av dokumentteksten, sanering av feltverdier og utdrag, alt «verifisert» og `innerHTML` i `client/`.
+- Prøvemerge med `origin/feat/4-4-evalueringsverktoy`: eneste konflikt i `.logs/…/issues.md`; typesjekk ok og 786 av 786 tester.
+- Ingen funn som bryter specen i det omfanget den dekker. Ingen kodeendringer.
+
+Mindre funn, ikke rettet:
+
+- Ingen test slår ut om `kodeFra` ser bort fra forsøksnummeret. Veien nås bare om dokumentet inneholder koden utledet av seg selv.
+- Testen «bytter kode når dokumentet selv inneholder den koden …» i `tests/server/anthropic-prompt.test.ts` har navn og kommentar som lover mer enn den viser; den overlapper `it.each` under.
+
+Utsatt til 4.3 i `deferred-work.md` og ikke del av akseptansekriteriene: grense for størrelsen på råsvaret og for utpakket dokumentstørrelse. Målingene står der.
