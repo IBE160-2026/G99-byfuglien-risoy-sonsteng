@@ -333,7 +333,7 @@ describe('POST /api/analyze: sperre og feil fra leverandøren', () => {
   });
 });
 
-describe('POST /api/analyze i vanlig modus (før Epic 4)', () => {
+describe('POST /api/analyze i vanlig modus uten modell', () => {
   let server: Server;
   let port: number;
 
