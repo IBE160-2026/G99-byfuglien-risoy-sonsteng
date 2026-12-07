@@ -870,3 +870,70 @@ Prøveintegrasjonen (`verktoy/proveintegrasjon.sh`) løste konflikter i dokument
 - Brukertester for C-5, SM-1 og SM-4.
 - Steg-for-steg-merge på GitHub.
 - Tester etter de to dokumentasjonsmergene 07.12 (ikke nødvendig, se over).
+
+## Tillegg 3: ettermiddagen 07.12 (samme økt)
+
+Modellen ble byttet til Claude Sonnet 5.5 av Lars under en forbruksgrense, med effort medium og senere low. Reviewen av #35 ble startet med Claude Opus 5.5.
+
+### Prompter (ordrett)
+
+Etter forbruksgrensen:
+
+> Fortsett fra siste dokumenterte stoppunkt når forbruksgrensen nullstilles.
+>
+> Gjenoppta den avbrutte BMAD code reviewen av PR #35. Gjenbruk allerede gjennomførte undersøkelser og testresultater.
+>
+> Dokumenter den reproduserte tidsavbruddsfeilen i eval-skript.test.ts som et konkret review-funn. Vurder en avgrenset økning av tidsgrensen for den aktuelle testen fremfor endring av global testkonfigurasjon.
+>
+> Ikke gjennomfør flere fullstendige testkjøringer med mindre det er nødvendig for å verifisere nye funn.
+>
+> Ferdigstill reviewrapporten og GitHub-reviewteksten. Kontroller deretter nye PR-er, commits og reviews fra Sebastian og Elias, og fortsett innenfor tidligere mandat.
+>
+> Prioriter reell fremdrift, PR-klargjøring og integrasjon.
+>
+> Jeg har begrenset tilgjengelighet på dagtid. Ikke stopp for rutinemessige avklaringer. Parker obligatoriske menneskelige beslutninger og fortsett med uavhengig arbeid.
+>
+> Ved ny forbruksgrense skal arbeidet sikres og gjenopptas automatisk ved neste nullstilling dersom dette støttes.
+
+Senere samme dag:
+
+> Fortsett fra siste dokumenterte stoppunkt.
+>
+> Jeg ønsker nå å prioritere konkrete handlinger som reduserer antallet blokkerte PR-er.
+>
+> 1. Ferdigstill den gjenstående sikkerhetskontrollen av PR #35. Etterprøv øvrige vesentlige review-funn som ennå ikke er kontrollert. Ikke gjenta allerede gjennomført testing.
+>
+> 2. Utarbeid en konkret anbefaling for teknisk tilpasning av eval-fasit v0.3. Jeg ønsker primært at Elias håndterer nødvendige tekniske formatendringer eller konvertering, uten at faglige verdier, vurderinger eller forventede resultater endres. Vis nøyaktig hva som må endres og hvorfor. Ikke endre fasiten nå.
+>
+> 3. Presenter de ferdige GitHub-reviewtekstene for #16, #32, #34 og #35 samlet, slik at jeg kan ta stilling til alle fire samtidig.
+>
+> 4. Jeg godkjenner push av den klargjorte konfliktløsningen for #21, forutsatt at du kontrollerer at bare relevante og godkjente endringer følger med. Kontroller CI og mergebarhet etterpå.
+>
+> 5. Kontroller status på de seks PR-ene som tidligere ble godkjent for Ready for review: #18, #20, #24, #27, #28 og #29. Ferdigstill eventuell gjenstående klargjøring innenfor tidligere mandat.
+>
+> 6. Gjennomfør git fetch og undersøk nye PR-er, commits og reviews fra Sebastian og Elias.
+>
+> 7. Gjennomgå P5–P7 i morgenrapporten. Gjennomfør det som ligger innenfor eksisterende fullmakt, og presenter nødvendige menneskelige beslutninger samlet.
+>
+> Fortsett deretter med nyttig, selvstendig arbeid innenfor tidligere mandat. Prioriter integrasjon, PR-klargjøring og fjerning av reelle blokkeringer.
+>
+> Ikke endre vedtatte krav, arkitektur, testmetodikk eller faglig eval-fasit. Ikke merge eller foreta formell menneskelig godkjenning på mine vegne.
+>
+> Unngå gjentatte fullstendige testkjøringer, unødvendige analyser og passiv overvåking som bruker KI-kapasitet uten å gi fremdrift.
+>
+> Oppdater arbeidsloggen, morgenrapporten og gjenopptakelsesfilen fortløpende.
+
+### Hva KI leverte
+- Review av #35 (rapport og GitHub-tekst, ikke postet) og etterkontroll av funnene.
+- Prøveintegrasjon av #35 (949518a, lokal): typecheck og build grønne, server/shared 1004/1005 (kjent tidsavbrudd).
+- Anbefaling for fasit v0.3 med prototype-patch. Prøvd i egen worktree: typecheck grønn, 190/190 eval-tester, byte-like kopier av TEST-01–04 lest uten feil. Fasiten er ikke endret.
+- Push av `feat/2-1` (3d96851), godkjent av Lars. #21 er MERGEABLE med grønn CI.
+- Oppdatert én foreldet linje i PR-beskrivelsen til #20, #27, #28 og #29. Tidligere tekst er lagret.
+
+### Hva vi endret og hvorfor
+- Anbefalingen for fasitformatet ble endret fra delt tilpasning til at bare innleseren endres, fordi Lars ønsket at Elias tar de tekniske endringene og at faglige verdier ikke røres.
+
+### Kontroll og avvik
+- Reviewagenten for #35 ble stoppet av en forbruksgrense (feilmeldingen nevnte «monthly spend limit»). Verktøykallene er kontrollert etterpå: bare rapportfiler skrevet.
+- **Ikke gjort:** merge, review på GitHub, kommentarer, Ready for #21/#22/#25/#26, endring av andres brancher, ekte modellkall.
+
