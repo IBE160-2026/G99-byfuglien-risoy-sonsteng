@@ -80,5 +80,5 @@
 - [ ] 2026-12-07 [story-4-3](985-2026-12-07-10-38-18-story-4-3-prompt-injection.md) — Story 4.3: F7-rendring, filnavn i «Analyserer …» og fullføring testes etter 3.3b, 3.4 og 3.7b
 - [ ] 2026-12-07 [story-4-3](985-2026-12-07-10-38-18-story-4-3-prompt-injection.md) — Story 4.3: manuell kjøring av TEKNISK-03 mot ekte modell, føres i README under «Ubetrodd innhold»
 - [ ] 2026-12-07 [story-4-3](985-2026-12-07-10-38-18-story-4-3-prompt-injection.md) — Beslutning: grense for utpakket dokumentstørrelse (grenseverdi og feilkode); målingen står i `deferred-work.md`
-- [ ] 2026-12-07 [story-4-3](985-2026-12-07-10-38-18-story-4-3-prompt-injection.md) — KI-loggutkastet for reviewøkten venter på godkjenning før det lagres i `docs/ki-logg/`
+- [x] 2026-12-07 [story-4-3](985-2026-12-07-10-38-18-story-4-3-prompt-injection.md) — KI-loggutkastet for reviewøkten venter på godkjenning før det lagres i `docs/ki-logg/` (løst 2026-12-07)
 - [ ] 2026-12-07 [story-4-3](985-2026-12-07-10-38-18-story-4-3-prompt-injection.md) — PR #37: godkjenning fra et annet gruppemedlem og grønn CI; ikke merge før #34, bytt deretter base

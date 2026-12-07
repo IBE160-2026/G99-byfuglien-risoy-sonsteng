@@ -34,5 +34,5 @@ Uavhengig code review og ferdigstilling av Story 4.3: kontrollere spec og diff, 
 
 ### Åpne punkter
 - Beslutning om grense for utpakket dokumentstørrelse (104 KiB .docx ga ca. 500 MiB økt minne).
-- KI-loggutkast for reviewøkten venter på godkjenning.
+- KI-loggen for reviewøkten er godkjent av Elias og lagret i `docs/ki-logg/2026-12-07-story-4-3-review.md`.
 - PR #37 trenger godkjenning fra et annet gruppemedlem og kontroll av CI; ikke merge før #34.
