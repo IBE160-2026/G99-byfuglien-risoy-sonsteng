@@ -103,6 +103,32 @@
   summary: Enkelte lange tester passerer tidvis fristen på 5 s når maskinen er belastet (`App` «1999 og 2100», `Arvelger` «ingen grense», servertesten med 20 samtidige `POST`).
   evidence: Observert 4.12 i flere fulle kjøringer, også på utgangspunktet uten 2.1; grønt ved ny kjøring og med lengre frist. Kan gjøre CI rød. Eier: Lars (klienttestene).
 
+## Deferred from: bmad-build (2026-12-05) of spec-2-2-aktiviteter-i-manedsrutenettet.md
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-2-2-aktiviteter-i-manedsrutenettet.md`
+  summary: Layout for blokker over flere dager (bredde, linjer, z-rekkefølge) har ingen utført test.
+  evidence: jsdom gjør ingen layout; må kontrolleres manuelt i Edge og Chrome før 2.2 settes til `done`. Eier: Lars.
+- source_spec: `_bmad-output/implementation-artifacts/spec-2-2-aktiviteter-i-manedsrutenettet.md`
+  summary: Skjermleser i tabellnavigasjon kan oppfatte dag 2 og utover av en flerdagsaktivitet som ledig.
+  evidence: Uverifisert (middels hvis det stemmer): prøves med Narrator; ved funn avgjør Sebastian og Lars tekst eller struktur.
+- source_spec: `_bmad-output/implementation-artifacts/spec-2-2-aktiviteter-i-manedsrutenettet.md`
+  summary: Aktiviteter med ugyldig eller omvendt periode i en håndredigert planfil telles i årshjulet, men vises ikke i rutenettet.
+  evidence: `json-store` kontrollerer bare at datoene er strenger.
+
+## Deferred from: bmad-build (2026-12-05) of spec-2-3-dagsoversikt.md
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-2-3-dagsoversikt.md`
+  summary: FR-13-scenariet i testene avviker én dag fra F2-mocken for «Førstehjelpskurs».
+  evidence: Rekkefølgen start, slutt, tittel gir ellers sen start 19.03 og bare tre aktiviteter uten blokk; presiseres i `epics.md` eller mocken ved neste correct-course.
+
+## Deferred from: bmad-build (2026-12-05) of spec-2-4-apne-aktivitetsdetaljer.md
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-2-4-apne-aktivitetsdetaljer.md`
+  summary: Fokusretur når den åpne aktiviteten flyttes til en annen dag (ny knapp i DOM).
+  evidence: Gjelder fra 2.5: slå opp aktiviteten på nytt før reservefokus.
+- source_spec: `_bmad-output/implementation-artifacts/spec-2-4-apne-aktivitetsdetaljer.md`
+  summary: Narrator kan lese bare «Aktivitetsdetaljer» ved åpning.
+  evidence: Uverifisert; prøves manuelt. Eier: Lars.
 
 ## Deferred from: bmad-build review (2026-12-03) of spec-1-6-feltvalidering-feiloppsummering-og-merknadsgrense.md
 
@@ -156,11 +182,22 @@
   evidence: Manuell kontroll av Lars 2026-12-05 i Edge på `d3394eb`, gjentatt test: Narrator leste starten av nettsiden, med årshjulet og «Ny aktivitet», men ikke stripen. D3b (knappenavn i stripen) er ikke særskilt bekreftet. Årsaken er ikke undersøkt. Lars: ingen kodeendring nå; vurderes sammen med de øvrige tilgjengelighetsfunnene før endelig godkjenning. Ansvar: Lars.
   status: Rettet 2026-12-06 under mandat B9 (meldingen settes inn to animasjonsrammer etter at bakgrunnen er aktiv igjen; se specens Spec Change Log). Gjenstår: Narrator-kontroll i Edge og Chrome (D2 og D3b).
 
+## Deferred from: code review of spec-2-2-aktiviteter-i-manedsrutenettet.md (2026-12-06)
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-2-2-aktiviteter-i-manedsrutenettet.md`
+  summary: Den samlede KI-loggen `docs/ki-logg/2026-12-05-implementering-2-2-til-2-6.md` sier «ucommittet» og «ingenting pushet» og dekker flere stories enn 2.2 (low, dokumentasjon).
+  evidence: Funn fra Blind Hunter og Acceptance Auditor; commitene b3fd1f7 og 16bf8d4 er pushet. Må rettes av gruppemedlemmet som kontrollerer KI-loggen før landing.
 ## Deferred from: code review of spec-2-1-zoome-til-manedsvisning-med-iso-uker.md (2026-12-06)
 
 - source_spec: `_bmad-output/implementation-artifacts/spec-2-1-zoome-til-manedsvisning-med-iso-uker.md`
   summary: De fire avvikene i 2.1 (heltalls-ISO-uker uten `date-fns`, `isoUke` gir `{ uke, ar }`, `ukerIManed`, tomt rutenett i tom måned) er godkjent av Lars 2026-12-04, men ikke ført i `epics.md` og arkitekturen (low).
   evidence: `epics.md` og senere stories nevner fortsatt `aar` og `ukerIMaaned`; rettes med `bmad-correct-course` før 2.2 bygger på funksjonene. Elias er bare informert; ingen bekreftelse registrert.
+
+## Deferred from: code review of spec-2-3-dagsoversikt.md (2026-12-06, B24)
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-2-3-dagsoversikt.md`
+  summary: Radens tilgjengelige navn i dagsoversikten («tittel, fullt kategorinavn, periode») har ikke den synlige koden «[U]» og skilletegnet «·» (WCAG 2.5.3 «label in name»; low–medium). Samme sak som blokkenes navn i 2.2 (`spec-2-2-aktiviteter-i-manedsrutenettet.md`, åpen decision-needed); ikke ført som egen oppføring for 2.2 her.
+  evidence: Funn fra Blind Hunter og Acceptance Auditor. Lars besluttet 2026-12-06 (B19/B20) at tilgjengelige navn for blokker (2.2) og rader (2.3) avklares samlet med Sebastian (UX), særlig forholdet mellom synlig tekst, kategorikoder og WCAG 2.5.3, og at det ikke gjøres kodeendring før avklaringen. Navnet er [FORELØPIG]. Beslutningen regnes ikke som løst.
 
 ## Deferred from: manuell kontroll (2026-12-06) av spec-1-5-opprette-aktivitet-i-skjema.md (testcommit 78f1fee)
 

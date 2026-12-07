@@ -2,15 +2,17 @@ import { useEffect, useRef, useState } from 'react';
 import type { Aktivitet } from '../../shared/api';
 import { bererAr, idag, type Maned } from '../../shared/dato';
 import { PRODUKTNAVN } from '../../shared/produkt';
+import { AktivitetModal } from './aktivitet/AktivitetModal';
 import { LagretMelding } from './aktivitet/LagretMelding';
 import { NyAktivitetModal } from './aktivitet/NyAktivitetModal';
+import { useApenAktivitet } from './aktivitet/useApenAktivitet';
 import { aktiviteterPerManed } from './arshjul/aktiviteterPerManed';
 import { Arshjul } from './arshjul/Arshjul';
 import { Arvelger } from './arshjul/Arvelger';
 import { DemoMerke, useDemoModus } from './DemoMerke';
 import { Statusomrade } from './felles/Statusomrade';
 import { Manedsnavigasjon } from './maned/Manedsnavigasjon';
-import { Manedsrutenett } from './maned/Manedsrutenett';
+import { Manedsvisning } from './maned/Manedsvisning';
 import { usePlan, type Plantilstand } from './plan/usePlan';
 import './App.css';
 
@@ -43,9 +45,10 @@ export interface AppEgenskaper {
  * Spacing). There is no router: App holds the choice between the year view (F1)
  * and the month view (F2), and owns the plan, the selected calendar year and the
  * month last visited, so they survive changes of view and nothing is fetched
- * again. Later stories add actions to the top bar, the review indicator under
- * it, and more views in main. DOM order gives the tab order calendar year picker
- * or month navigation → «Ny aktivitet» → main content (UX-DR39).
+ * again. It also owns the open activity. Later stories add actions to the top
+ * bar, the review indicator under it, and more views in main. DOM order gives
+ * the tab order calendar year picker or month navigation → «Ny aktivitet» → main
+ * content (UX-DR39).
  */
 export function App({ klokke }: AppEgenskaper) {
   // Shown only when the server reports demoMode: true (AD-10).
@@ -63,6 +66,8 @@ export function App({ klokke }: AppEgenskaper) {
   const [skjemaApent, setSkjemaApent] = useState(false);
   /** The activity the message strip is about; it stays until «Lukk» or a new save. */
   const [lagret, setLagret] = useState<Aktivitet | null>(null);
+  /** The open activity, shown in the one modal for F3–F5. */
+  const aktivitetsmodal = useApenAktivitet(plan.status === 'klar' ? plan.aktiviteter : null);
   /** A saved activity whose message waits for the background to be active again (D2). */
   const [ventendeMelding, setVentendeMelding] = useState<Aktivitet | null>(null);
   const nyAktivitetRef = useRef<HTMLButtonElement>(null);
@@ -143,7 +148,12 @@ export function App({ klokke }: AppEgenskaper) {
         {vistManed ? (
           // F2. Like the wheel, the grid is never shown without a fetched plan: it would look empty.
           plan.status === 'klar' ? (
-            <Manedsrutenett ar={vistManed.ar} maned={vistManed.maned} aktiviteter={plan.aktiviteter} />
+            <Manedsvisning
+              ar={vistManed.ar}
+              maned={vistManed.maned}
+              aktiviteter={plan.aktiviteter}
+              onApneAktivitet={aktivitetsmodal.apneAktivitet}
+            />
           ) : (
             <div className="manedsvisning-uten-plan">
               <Statusomrade className="arsvisning__status" tekst={plan.status === 'henter' ? HENTER_PLANEN : ''} />
@@ -195,6 +205,7 @@ export function App({ klokke }: AppEgenskaper) {
           onLukk={() => setSkjemaApent(false)}
         />
       )}
+      {aktivitetsmodal.apen && <AktivitetModal {...aktivitetsmodal.apen} onLukk={aktivitetsmodal.lukk} />}
     </div>
   );
 }
