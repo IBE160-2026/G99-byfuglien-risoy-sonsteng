@@ -539,8 +539,6 @@ describe('F2: åpne måneden fra årshjulet', () => {
     const rekkefolge = [...header.querySelectorAll('button')].map((b) => b.getAttribute('aria-label') ?? b.textContent);
     expect(rekkefolge).toEqual([
       'Forrige måned: Februar 2026',
-      'Februar 2026',
-      'April 2026',
       'Neste måned: April 2026',
       'Til årsvisning (2026)',
       'Ny aktivitet',
@@ -556,7 +554,7 @@ describe('F2: åpne måneden fra årshjulet', () => {
     fireEvent.click(maned(3));
     expect(status().textContent).toBe('Ingen aktiviteter er lagt inn i mars 2026.');
     expect(ukerader()).toHaveLength(6);
-    fireEvent.click(knapp('April 2026'));
+    fireEvent.click(knapp('Neste måned: April 2026'));
     expect(status().textContent).toBe('');
   });
 
@@ -601,7 +599,7 @@ describe('F2: til årsvisningen', () => {
   it('flytter tabulatorstoppet til sist besøkte måned, ikke den som ble åpnet', async () => {
     await start();
     fireEvent.click(maned(3));
-    fireEvent.click(knapp('April 2026'));
+    fireEvent.click(knapp('Neste måned: April 2026'));
     tilArsvisning(2026);
     expect(tabulatorstopp()).toEqual([maned(4)]);
     expect(document.activeElement).toBe(maned(4));
@@ -773,7 +771,7 @@ describe('F2: «Ny aktivitet»', () => {
     expect(stripe()).toBe(lagretTekst);
     fireEvent.click(maned(3));
     expect(stripe()).toBe(`${lagretTekst} Den vises ikke i mars 2026. Gå til april 2026 →`);
-    fireEvent.click(knapp('April 2026'));
+    fireEvent.click(knapp('Neste måned: April 2026'));
     expect(stripe()).toBe(lagretTekst);
     tilArsvisning(2026);
     expect(stripe()).toBe(lagretTekst);
@@ -789,6 +787,17 @@ describe('F2: «Ny aktivitet»', () => {
     expect(stripe()).toBeNull();
     expect(document.activeElement).toBe(nyKnapp());
     expect(sidetittel().textContent).toBe('Mars 2026');
+  });
+
+  it.each([
+    ['museklikk beholder rulleposisjonen', 1, true],
+    ['tastatur ruller til knappen', 0, false],
+  ])('«Lukk» i meldingen: %s', async (_navn, detail, preventScroll) => {
+    await apneMars();
+    await lagreNy();
+    const fokus = vi.spyOn(nyKnapp(), 'focus');
+    fireEvent.click(lukkStripen(), { detail });
+    expect(fokus).toHaveBeenLastCalledWith({ preventScroll });
   });
 });
 
@@ -989,8 +998,6 @@ describe('F2: dagsoversikten', () => {
   it.each([
     ['◀', 'Forrige måned: Februar 2026', 'Neste måned: Mars 2026'],
     ['▶', 'Neste måned: April 2026', 'Forrige måned: Mars 2026'],
-    ['nabonavnet til venstre', 'Februar 2026', 'Mars 2026'],
-    ['nabonavnet til høyre', 'April 2026', 'Mars 2026'],
   ])('er lukket etter %s, også når man går tilbake', async (_navn, bort, tilbake) => {
     await apneListen();
     fireEvent.click(knapp(bort));

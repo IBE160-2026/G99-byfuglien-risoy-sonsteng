@@ -70,6 +70,7 @@
   summary: Origin-kontrollen er ikke verifisert i en test på denne branchen (N7).
   evidence: PR #10 er ikke i `main`. Etter at #10 er merget, merges `main` inn og `it.todo` erstattes av testen før storyen settes til ferdig. Eier: Lars.
   status: Lukket 2026-12-06: `main` merget inn og testen skrevet (se specen, N7).
+
 ## Story 1.3 (årshjulet)
 
 - source_spec: `_bmad-output/implementation-artifacts/spec-1-3-arshjul-antall-per-maned-og-kalenderar.md`
@@ -282,3 +283,29 @@
   summary: N8 (D7): etter «Avbryt» under henting og «Fortsett redigeringen» går Narrator tilbake til bakgrunnen i stedet for skjemaet (lav til medium).
   evidence: Manuell kontroll av Lars 2026-12-06, Edge 158, Narrator, `78f1fee`. Automatisk diagnose: DOM-fokus går «Hent planen på nytt» → meldingen → «Avbryt» → «Fortsett redigeringen» → «Avbryt», alt inne i dialogen. Antas å ha samme årsak som N4. Lars' beslutning 2026-12-06: ingen kodeendring nå.
   status: Utsatt. Følges opp i Story 3.10. Ansvar: Lars.
+
+## Deferred from: code review (2026-12-07) of spec-2-1-zoome-til-manedsvisning-med-iso-uker
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-2-1-zoome-til-manedsvisning-med-iso-uker.md`
+  summary: Navigasjonsknappene i månedsnavigasjonen har ingen hover-markering, så det vises ikke at pil og månedsnavn er én kontroll (lav).
+  evidence: `client/src/maned/Manedsnavigasjon.css` har gjennomsiktig kant, bakgrunnsfarge og ingen `:hover`-regel. Fantes også med fire knapper; ny stil er et UX-valg.
+- source_spec: `_bmad-output/implementation-artifacts/spec-2-1-zoome-til-manedsvisning-med-iso-uker.md`
+  summary: Mocken `key-f2-manedsvisning.html` viser fortsatt fire knapper uten åpent oppfølgingspunkt (lav).
+  evidence: Spec Change Log og UX-memloggen 2026-12-07 sier at mocken ikke er endret. Spinene går foran mocken.
+
+## Story 3.7a (atomisk fullføring)
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-3-7a-atomisk-fullforing-pa-serveren.md`
+  summary: `strukturdetaljer` mister feltnavnet når det ukjente feltet heter `__proto__`.
+  evidence: Prøvd i review 4.12: svaret er `{ indeks, felt: {} }`. Gjelder også `POST /api/activities` og fantes før storyen. Eier: Lars (3.7a-eier; avgjort av Lars 2026-12-06 i code review): rettes i egen oppfølging (`Object.create(null)` og test på begge rutene) etter at `validering.ts`-konflikten mot 2.5/2.6 er løst.
+- source_spec: `_bmad-output/implementation-artifacts/spec-3-7a-atomisk-fullforing-pa-serveren.md`
+  summary: Filhodet i `shared/api.ts` sier at planen er uendret også ved `INTERNAL_ERROR`.
+  evidence: Testen «feil etter vellykket rename» viser at aktivitetene kan være lagret. Eier: Elias.
+  status: Lukket 2026-12-06: Elias rettet filhodet i 5779329 (2026-12-05), kommet inn med main-mergen; det står nå «500 INTERNAL_ERROR: unknown outcome; a change may have been saved». Verifisert i `shared/api.ts` på 062939a.
+- source_spec: `_bmad-output/implementation-artifacts/spec-3-7a-atomisk-fullforing-pa-serveren.md`
+  summary: Meldingene fra `error-handler.ts` som når `/api/review/commit`, passer ikke for fullføringen: `INTERNAL_ERROR` ber brukeren prøve igjen (kan gi dobbel lagring), `STORE_WRITE_FAILED` sier at planen er uendret, 413 ber om en mindre endring, og ugyldig JSON ber om omlasting (gjennomgangen går tapt).
+  evidence: 3.7b må bruke egne tekster og behandle `INTERNAL_ERROR` som ukjent utfall. Dobbel lagring ved ukjent utfall dekkes av 3.7b-kriteriene i `epics.md`: ingen automatisk gjentakelse, sperret knapp mens kallet pågår og til planen er hentet, og sammenligning av planen (lagret / ikke funnet / uavklart). Kriteriene sier ikke hva klienten viser ved `VALIDATION_FAILED` uten `details` (413, ugyldig JSON, 403); det avgjøres i 3.7b av Sebastian, sammen med ordlyden. Eiere: Sebastian (3.7b, ordlyd) og Elias (feilhåndtereren).
+- source_spec: `_bmad-output/implementation-artifacts/spec-3-7a-atomisk-fullforing-pa-serveren.md`
+  summary: Origin-kontrollen er ikke verifisert i en test på denne branchen (N7).
+  evidence: PR #10 er ikke i `main`. Etter at #10 er merget, merges `main` inn og `it.todo` erstattes av testen før storyen settes til ferdig. Eier: Lars.
+  status: Lukket 2026-12-06: `main` merget inn og testen skrevet (se specen, N7).

@@ -1,3 +1,4 @@
+import type { ComponentProps } from 'react';
 import type { Aktivitet } from '../../../shared/api';
 import { bererAr, bererManed, formaterPeriode, manedFor, type Maned } from '../../../shared/dato';
 import { manedOgAr } from '../felles/manednavn';
@@ -19,7 +20,7 @@ interface LagretMeldingProps {
   vist: VistPeriode;
   /** Opens the month view. */
   onApneManed: (maned: Maned) => void;
-  onLukk: () => void;
+  onLukk: ComponentProps<typeof Meldingsstripe>['onLukk'];
 }
 
 /**
