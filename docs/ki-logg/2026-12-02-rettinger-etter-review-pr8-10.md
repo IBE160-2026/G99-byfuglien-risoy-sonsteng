@@ -2,7 +2,7 @@
 
 - **Deltakere:** Elias Wahlquist Sønsteng
 - **KI-verktøy:** Claude Code (Claude Opus), lokalt på Macen via Claude-prosjektet «Programmering med KI» (koordinator-Claude og en tråd-økt på Macen)
-- **Kontrollert av:** åpen (kontrolleres i PR-reviewen)
+- **Kontrollert av:** Lars Tellef Risøy (2026-12-05), med daterte tillegg nederst
 
 ## Oppgave
 
@@ -78,3 +78,10 @@ Promptene ble skrevet av Elias (brukernavn «Geiten») i Claude-prosjektet og vi
 - Etter rettingene (Node 24.22.3, macOS): `feat/3-1-demo-modus` 233 grønne; `feat/3-2-…` 291 grønne og 2 todo; `feat/3-3a-analyse-api` 360 grønne og 2 todo. `npm run typecheck` og `npm run build` grønne på alle tre.
 - Røyktest med curl mot `npm run dev`: fremmed Origin gir 403, egen Origin og kall via Vite-proxyen slipper gjennom. Ingen `data/`-mappe ble opprettet.
 - Ikke testet: Origin-sjekken i en ekte nettleser (manuelt punkt for Elias), og alt som venter på Lars' testdokumenter.
+
+## Tillegg 2026-12-05: begrensningen ved Origin-røyktesten (Lars Tellef Risøy)
+
+- Røyktesten 2026-12-02 viste 403 for fremmed Origin bare ved kall direkte mot serverporten. Gjennom utviklingsserveren på 5173 skrev Vite-proxyen om enhver Origin, så fremmede kall slapp gjennom. Utsagnet under «Testing» gjelder derfor ikke kall gjennom 5173 (re-review av PR #10, 2026-12-02).
+- Rettet 2026-12-05 (`5779329`): proxyen skriver bare om utviklingsserverens egen Origin. Vert- og Origin-sjekken svarer nå HTTP 403 med JSON `{ code: 'VALIDATION_FAILED', message }`, som erstatter valget av ren tekst beskrevet over. Elias Wahlquist Sønsteng bekreftet valget 2026-12-05.
+- Dokumentasjon: `docs/ki-logg/2026-12-05-ferdigstilling-pr8-10.md`, sesjonslogg 989 og nettleserkontrollen i specen for Story 3.3a.
+- Beslutningen om CHECKPOINT 1 som prosessavvik er ført i KI-loggene for 3.1, 3.2 og 3.3a.
