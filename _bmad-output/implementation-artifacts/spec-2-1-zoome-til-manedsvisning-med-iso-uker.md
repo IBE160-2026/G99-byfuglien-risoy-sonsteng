@@ -210,3 +210,5 @@ Endrer levert atferd: lenken «Gå til ‹år›» fra Story 1.5 erstattes av «
 - Bare tastatur: F1 → F2 → over årsskiftet → F1; synlig fokus og tabulatorrekkefølge; ingen fokusring etter museklikk
 - Windows Narrator: sidetittel, navigasjonsknapper, kolonne- og radoverskrifter, markert måned
 - NFR-6: visningsbytte under 1 s med testmengden i testplanen (OQ-10, åpen)
+
+Steg 7 (Lars 2026-12-07): valg 3, ferdig; workflowen er avsluttet. Status beholdes som `review`.
