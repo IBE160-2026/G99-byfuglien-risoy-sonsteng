@@ -18,7 +18,10 @@ export interface Kategorifordeling {
   alle: Kategoriantall[];
   /** The first two of `alle`, or fewer. */
   storste: Kategoriantall[];
-  /** The number of activities in the other categories (not the number of categories). */
+  /**
+   * The number of activities without a badge (not the number of categories). This includes a code
+   * outside the category list, so that badges plus `ovrige` is always the month's total (FR-13).
+   */
   ovrige: number;
 }
 
@@ -28,9 +31,10 @@ export function kategorifordeling(aktiviteter: readonly Aktivitet[]): Kategorifo
     .filter(({ antall }) => antall > 0)
     // The sort is stable, so ties stay in list order.
     .sort((a, b) => b.antall - a.antall);
+  const storste = alle.slice(0, ANTALL_MERKER);
   return {
     alle,
-    storste: alle.slice(0, ANTALL_MERKER),
-    ovrige: alle.slice(ANTALL_MERKER).reduce((sum, { antall }) => sum + antall, 0),
+    storste,
+    ovrige: storste.reduce((rest, { antall }) => rest - antall, aktiviteter.length),
   };
 }

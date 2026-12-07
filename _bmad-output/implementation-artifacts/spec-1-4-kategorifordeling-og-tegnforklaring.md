@@ -137,6 +137,8 @@ Review 2026-12-06 (`bmad-code-review`, diffen `origin/feat/1-5-opprette-aktivite
 
 **Etterkontroll av prosessavvik (2026-12-06).** Reviewen (bmad-code-review, natt til 2026-12-06) hoppet over workflowens CHECKPOINT i steg 1 og HALT-ene i steg 4 under forhåndsgodkjenningen B11, og satte status `in-progress` der steg 6 ville satt `done`. Lars Tellef Risøy valgte 2026-12-06 etterkontroll framfor ny review, og bekreftet samme dag diffavgrensningen (origin/feat/1-5...HEAD, uten fixturen FIKTIV-tresifrede-tall.json og `_bmad-output`) og at reviewen ikke hadde patcher å håndtere. Decision-needed (B17) avventer Sebastian.. Statusregelen er presisert av Lars samme dag: når alle patcher og decision-needed er løst, settes `review`; `done` først når prosjektets DoD er oppfylt. Bekreftelsen er lagt fram av KI-agenten som et eget stoppunkt; den er ikke etterkonstruert som om stoppene ble holdt i reviewen.
 
+**Rettelse 2026-12-07 etter teknisk review av PR #22 (Elias, funn 1, samme forhold som Sebastians M1).** En kode utenfor kategorilisten (bare mulig i en håndredigert planfil) ble talt i månedens antall, men ikke i merker eller restindikator. `ovrige` er nå antall aktiviteter minus summen av de viste merkene, så merketallene pluss N er lik månedens antall (FR-13). Test først i `tests/client/kategorifordeling.test.ts`. Det erstatter avvisningen i tabellen over for dette forholdet i visningen. Uendret: det tilgjengelige navnet nevner ikke den ukjente koden, og validering ved lesing av planfilen er fortsatt utsatt (AD-3/AD-4). Ingen arkitekturendring.
+
 ## Design Notes
 
 **Tekniske og visuelle valg (innenfor Lars' utvidede selvstendighet):**

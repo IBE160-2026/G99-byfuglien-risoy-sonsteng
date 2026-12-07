@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { aktiviteterPerManed } from '../../client/src/arshjul/aktiviteterPerManed';
 import { kategorifordeling } from '../../client/src/arshjul/kategorifordeling';
-import { KATEGORIKODER } from '../../shared/kategorier';
+import { KATEGORIKODER, type Kategorikode } from '../../shared/kategorier';
 import { fordelt, MATRISE } from './planeksempler';
 
 const tekst = (liste: readonly { kode: string; antall: number }[]) => liste.map((k) => `${k.kode} ${k.antall}`);
@@ -48,5 +48,26 @@ describe('kategorifordeling: sortering', () => {
     const for_ = [...aktiviteter];
     kategorifordeling(aktiviteter);
     expect(aktiviteter).toEqual(for_);
+  });
+});
+
+describe('kategorifordeling: ukjent kode i planfilen', () => {
+  // Only a hand-edited plan file can hold a code outside the list; the store reads it as a string.
+  const ukjente = (antall: number) =>
+    fordelt({ U: antall }).map((a) => ({ ...a, kategori: 'XX' as Kategorikode }));
+
+  it.each([
+    { navn: 'sammen med én kjent', aktiviteter: [...fordelt({ U: 1 }), ...ukjente(2)], merker: ['U 1'], ovrige: 2 },
+    {
+      navn: 'sammen med flere enn to kjente',
+      aktiviteter: [...fordelt({ U: 3, M: 2, Ø: 1 }), ...ukjente(1)],
+      merker: ['U 3', 'M 2'],
+      ovrige: 2,
+    },
+    { navn: 'bare ukjente', aktiviteter: ukjente(2), merker: [], ovrige: 2 },
+  ])('teller den med i øvrige: $navn', ({ aktiviteter, merker, ovrige }) => {
+    const fordeling = kategorifordeling(aktiviteter);
+    expect(tekst(fordeling.storste)).toEqual(merker);
+    expect(fordeling.ovrige).toBe(ovrige);
   });
 });
