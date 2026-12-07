@@ -5,7 +5,7 @@ import { MAX_JSON_BYTES } from '../../shared/grenser';
 import { FinnesIkkeFeil, ValideringsFeil } from '../core/aktiviteter';
 import { AnalyseAvvistError } from '../core/analyse';
 import { AnalysisFailedError } from '../core/forslag';
-import { DemoUnknownDocumentError, DocumentUnreadableError, ModelNotConfiguredError } from '../core/ports';
+import { DemoUnknownDocumentError, DocumentUnreadableError, LeverandorFeil, ModelNotConfiguredError } from '../core/ports';
 import { StoreCorruptError, StoreWriteError } from '../core/plan-store';
 import { ApiError, notFound } from './api-error';
 import { valideringsfeil } from './validering';
@@ -42,7 +42,7 @@ function fromAnalyseError(err: unknown): ApiError | undefined {
   if (err instanceof AnalyseAvvistError) return analysefeil(err.code);
   if (err instanceof DocumentUnreadableError) return analysefeil('DOCUMENT_UNREADABLE');
   if (err instanceof DemoUnknownDocumentError) return analysefeil('DEMO_UNKNOWN_DOCUMENT');
-  if (err instanceof AnalysisFailedError) return analysefeil('ANALYSIS_FAILED');
+  if (err instanceof AnalysisFailedError || err instanceof LeverandorFeil) return analysefeil('ANALYSIS_FAILED');
   if (err instanceof ModelNotConfiguredError) return analysefeil('MODEL_NOT_CONFIGURED');
   return undefined;
 }
@@ -126,6 +126,9 @@ export function toErrorResponse(original: unknown): ErrorResponse {
 
 /** Short description for the log: never stack trace, request body or environment. */
 function describeForLog(err: unknown): string {
+  if (err instanceof LeverandorFeil) {
+    return `${err.name} (${err.feiltype}${err.httpStatus === undefined ? '' : `, HTTP ${err.httpStatus}`})`;
+  }
   if (err instanceof Error) {
     const code = (err as { code?: unknown }).code;
     return typeof code === 'string' ? `${err.name} (${code})` : err.name;

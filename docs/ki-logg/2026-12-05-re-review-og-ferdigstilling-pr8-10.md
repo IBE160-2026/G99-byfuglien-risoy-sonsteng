@@ -377,3 +377,79 @@ Målrettet re-review av PR #9 og #10, kvalitetsporter for #8–10, nettleserkont
 - Approve av #8 og #9 ble gitt av Lars på GitHub. KI har ikke godkjent noen PR.
 - Brancher er ikke slettet. PR #32 er ikke endret.
 - `sprint-status.yaml` er ikke endret etter den manuelle redigeringen som er beskrevet over.
+
+## Tillegg 2026-12-05: sluttføring av PR #10 og Story 3.1, 3.2 og 3.3a
+
+- **Kontrollert av:** Lars Tellef Risøy (2026-12-05)
+- **KI-verktøy:** Claude Code (Claude Sonnet 5.5). ChatGPT-bruken er beskrevet øverst i loggen.
+
+**Prompt 14 (ordrett, limt inn):**
+
+> Jeg godkjenner:
+>
+> 1. KI-loggtillegget i sin helhet.
+> 2. Correct course-tillegget, inkludert akseptansekriteriet om at vedtatt ordlyd innarbeides i koden i Story 3.3b.
+> 3. Commit og push av de presenterte dokumentendringene på PR #10.
+>
+> Behold dokumentasjonen av prosessavviket og den faktiske kilden til godkjenningene.
+>
+> Oppdater godkjenningsstatus, kontrollfelt, sjekkpunkt 6.3 og 6.5 og relevante oppfølgingspunkter.
+>
+> Kontroller origin før push. Ingen force-push.
+>
+> Kontroller deretter head, CI mot main og mergebarhet.
+>
+> Dette er siste dokumentasjonsrunde før merge. Resterende KI-logg og sesjonslogg knyttet til sluttføringen håndteres samlet i den avsluttende status-PR-en.
+>
+> Ingen nye reviews eller omfattende analyser. Presenter kun resultatet og eventuelle reelle blokkeringer.
+>
+> Stopp før Approve og merge.
+
+**Prompt 15 (ordrett, limt inn):**
+
+> Jeg har godkjent PR #10 på GitHub.
+>
+> Kontroller at godkjenningen er registrert på a398589, at CI er grønn og at mergekravene er oppfylt.
+>
+> Jeg gir klarsignal til å merge PR #10 med merge-commit. Ikke slett branchene.
+>
+> Gå deretter videre til samlet formell ferdigstilling av Story 3.1, 3.2 og 3.3a:
+>
+> - Opprett en separat branch og worktree fra oppdatert main.
+> - Gjennomfør avslutningssteget i bmad-code-review for alle tre stories med eksisterende reviewfunn og dokumenterte kvalitetskontroller.
+> - Ikke gjenta fullstendig code review.
+> - Sett storyene til done gjennom workflowen dersom alle gjeldende kvalitetsporter er oppfylt.
+> - Samordne status i spesifikasjonene og sprint-status.yaml.
+> - Oppdater relevante oppfølgingspunkter.
+> - Ferdigstill KI-loggen og sesjonsloggen med de faktiske avsluttende handlingene.
+>
+> Behold oppfølgingen av ordlydsgodkjenningen i Story 3.3b, TEST-04 i eval-fasiten og øvrig reelt gjenstående arbeid.
+>
+> Ikke endre PR #32 eller andre gruppemedlemmers utviklingsbrancher.
+>
+> Presenter merge-resultatet, dokumentasjonen av BMAD-avslutningen, endrede filer og det avsluttende KI-loggtillegget.
+>
+> Stopp før commit og push av status-branchen.
+>
+> Minimer tokenbruk. Ingen nye analyser utover det som er nødvendig for formell ferdigstilling.
+
+**Hva KI leverte:**
+
+- Prompt 14: førte godkjenningen, committet (`86a866c`, `a398589`) og pushet til PR #10. CI mot `main` grønn, 428 tester (run 47562619834).
+- Prompt 15: kontrollerte Lars' godkjenning av #10 (20:03 UTC på `a398589`) og merget med merge-commit `090fc21` (20:04 UTC). CI på `main` grønn på Node 24 og 26, 428 tester (run 47563205389). Opprettet `docs/status-story-3-1-3-2-3-3a` i eget worktree.
+- Utførte statussteget i `bmad-code-review`: 3.1, 3.2 og 3.3a satt til `done` i spec og `sprint-status.yaml`. Oppdaterte manuelle kontroller i spec 3.1, `issues.md` og sesjonsloggen.
+
+**Hva vi endret og hvorfor:**
+
+- Workflowen ble etter Lars' instruks utført fra `step-04-present.md`, punkt 6. Stegene 1–3 ble ikke kjørt på nytt, selv om `SKILL.md` sier at steg ikke skal hoppes over.
+- KI la til grunn at utsatte funn (`defer`), også de som er merket medium og ikke verifisert, ikke regnes som uløste etter statussteget.
+
+**Testing:**
+
+- CI på `main` (`090fc21`) som over. Ingen tester kjørt lokalt. Status-branchen endrer bare dokumentasjon og `sprint-status.yaml`.
+
+**Kontroll og avvik:**
+
+- Approve av #10 ble gitt av Lars på GitHub. Brancher er ikke slettet. PR #32 er ikke endret.
+- Status-branchen var ikke committet eller pushet da tillegget ble skrevet.
+- Gjenstår: ordlydsgodkjenningen i Story 3.3b, TEST-04 i eval-fasiten og utsatte funn i `deferred-work.md`.
