@@ -42,8 +42,9 @@
 
 /* From 1366 px the three month slots keep a width that holds the longest month
    names, so what follows them does not move when the month changes. In em, as
-   the two font sizes differ. The widths are set so that the top bar still fits
-   on one line at 1366 px; narrower windows size the slots by their text. */
+   the two font sizes differ. The widths are set so that the product name, the
+   navigation and the buttons still fit on one line at 1366 px (the demo badge
+   wraps); narrower windows size the slots by their text. */
 @media (min-width: 1366px) {
   .manedsnavigasjon__nabo {
     min-width: calc(7.6em + var(--space-target-min));

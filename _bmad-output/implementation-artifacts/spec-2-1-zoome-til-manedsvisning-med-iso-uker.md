@@ -118,9 +118,19 @@ Valg tatt under implementeringen der spesifikasjonen ikke sier noe (ikke gjennom
 
 - **Observasjon (menneskelig test, G5):** ved 1366 px flyttet knappene seg når månedsnavnet endret seg.
 - **Beslutning:** Lars Tellef Risøy og Sebastian Byfuglien 2026-12-07 (Sebastians godkjenning muntlig, gjengitt av Lars): den stabile klikkflaten videreføres fra 1440 til 1366 px; én knapp og ett tabulatorstopp per retning; pilen kan flytte seg litt inne i knappen.
-- **Endring:** media-spørringen gjelder fra 1366 px. Minstebreddene er redusert til `calc(7.6em + var(--space-target-min))` og `8.25em`, slik at toppfeltet fortsatt får plass på én linje ved 1366 px. Fokuslogikken er uendret.
+- **Endring:** media-spørringen gjelder fra 1366 px. Minstebreddene er redusert til `calc(7.6em + var(--space-target-min))` og `8.25em`, slik at produktnavn, navigasjon og knapper fortsatt får plass på én linje ved 1366 px (demo-merket brytes til linje 2; marginen er noen få px). Fokuslogikken er uendret.
 - **Verifisert (agent):** test først (1 test feilet); `npm run typecheck`, `npm test` (1312 grønne) og `npm run build` grønne. Hodeløs Edge, demoserver, 13 månedsbytter per bredde: ved 1920, 1440 og 1366 px står begge knappene, «Til årsvisning» og «Ny aktivitet» stille, og lengste navn (173,6 px) får plass i 181 px; ingen horisontal rulling ved 1365, 800, 480 og 360 px.
 - **Gjenstår:** menneskelig etterkontroll (G5) ved 1366 og 1440 px, og `bmad-code-review` i fersk økt.
+
+### Review Findings (bmad-code-review 2026-12-07, `403e3bb`)
+
+Fire lag i ferske contexts (KI). Omfanget og rettingen av relevante funn er bestilt av Lars i nattmandatet; checkpoint i steg 1 er ikke bekreftet særskilt. Status er ikke endret.
+
+- [x] [Review][Patch] Testen godtok hvilken som helst `em`-bredde [tests/client/Manedsnavigasjon.test.tsx] — nedre grense lagt til
+- [x] [Review][Patch] CSS-kommentaren lovet mer enn målt (demo-merket brytes) og testkommentaren hadde en udokumentert påstand
+- [ ] [Review][Defer] Layout kan bare verifiseres i nettleser — dekkes av G5-etterkontrollen (1366, 1440 og 1920 px, med rullefelt, også pilplasseringen)
+
+**Avvist:** under 1366 CSS-px (også ved skalering) flytter knappene seg fortsatt (utenfor godkjenningen); memlog-datofelt (kosmetisk). Det åpne beslutningspunktet om `em`-bredder gjelder nå 7.6em/8.25em fra 1366 px.
 
 ## Review Triage Log
 
