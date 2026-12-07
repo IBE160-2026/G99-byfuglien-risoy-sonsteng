@@ -101,3 +101,13 @@
   summary: De fire avvikene i 2.1 (heltalls-ISO-uker uten `date-fns`, `isoUke` gir `{ uke, ar }`, `ukerIManed`, tomt rutenett i tom måned) er godkjent av Lars 2026-12-04, men ikke ført i `epics.md` og arkitekturen (low).
   evidence: `epics.md` og senere stories nevner fortsatt `aar` og `ukerIMaaned`; rettes med `bmad-correct-course` før 2.2 bygger på funksjonene. Elias er bare informert; ingen bekreftelse registrert.
 
+## Deferred from: manuell kontroll (2026-12-06) av spec-1-5-opprette-aktivitet-i-skjema.md (testcommit 78f1fee)
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-5-opprette-aktivitet-i-skjema.md`
+  summary: N4 (D3): ved mislykket lagring leser Windows Narrator først sidetittelen «Årshjul – arbeidstittel» fra bakgrunnen, deretter feilmeldingen, selv om skjemaet er åpent (forstyrrende opplesing; lav til medium).
+  evidence: Manuell kontroll av Lars 2026-12-06, Edge 158.0.4370.61, Narrator, commit `78f1fee`. Feilmeldingen ble lest, så AC «kan nås med tastatur og skjermleser» er oppfylt. Automatisk diagnose (Playwright, Edge): DOM-fokus er hele tiden inne i dialogen (`Lagre` → feilmeldingen), bakgrunnen er `inert`, fokus er aldri på `body`. Sannsynlig årsak er Narrators leseposisjon ved programmatisk fokusflytting; ikke bekreftet. Lars' beslutning 2026-12-06: ingen kodeendring nå.
+  status: Utsatt. Følges opp i Story 3.10 (skjermlesersjekklisten). Ansvar: Lars.
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-5-opprette-aktivitet-i-skjema.md`
+  summary: N2 (D2): lagringsbekreftelsen leses automatisk, men med noe forsinkelse når annen opplesing pågår.
+  evidence: Manuell kontroll av Lars 2026-12-06 (Narrator, Edge). D2-rettelsen `d6e211a` virker. Antatt normal køoppførsel i Narrator; ingen handling.
+  status: Notert, ingen handling.
