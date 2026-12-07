@@ -20,3 +20,20 @@ Fjerne dobbeltheten Lars observerte i manuell test av F2: pil og månedsnavn gjo
 - Gjenta G3 (Edge, deretter Chrome) og ta G5 og G8 på en stabel som har endringen.
 - Skriftlig bekreftelse fra Sebastian mangler.
 - KI-loggutkastet for økten må kontrolleres.
+
+## 2026-12-07 kl. 21:03 — Lars Tellef Risøy
+
+### Oppgave
+`bmad-code-review` av `a4140dd..073d2bf` i egen context, med Lars' valg ved stoppunktene.
+
+### Plan
+- Fire reviewlag, triage, valg fra Lars i steg 4, dokumentasjonsrettelser, commit og push.
+
+### Resultat
+- Commit `18dc87b`: 1 decision-needed, 2 patcher (utført), 2 utsatt, 4 avvist. Ingen high eller medium. Ingen kodeendring, og ingen tester eller bygg er kjørt i reviewen.
+- Lars: pilenes sideveis flytting godtas foreløpig og kontrolleres visuelt under G5.
+- Story-status står som `review`; `sprint-status.yaml` er ikke endret.
+
+### Åpne punkter
+- Kontrollere pilenes plassering visuelt under G5 på oppdatert stabel.
+- Manuelle kontroller og PR-godkjenning av #21 gjenstår.
