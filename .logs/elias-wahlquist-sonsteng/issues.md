@@ -83,5 +83,7 @@
 - [ ] 2026-12-07 [story-4-4-evalueringsverktoy](986-2026-12-07-09-58-00-story-4-4-evalueringsverktoy.md) — Story 4.4: unntaket fra «bare `server/main.ts` kobler porter til adaptere» inn i arkitekturen med `bmad-correct-course`
 - [x] 2026-12-07 [story-4-4-evalueringsverktoy](986-2026-12-07-09-58-00-story-4-4-evalueringsverktoy.md) — KI-logg for review-økten av Story 4.4 er ikke skrevet (erstattet av punktet nedenfor 2026-12-07)
 - [ ] 2026-12-07 [story-4-4-evalueringsverktoy](986-2026-12-07-09-58-00-story-4-4-evalueringsverktoy.md) — Story 4.4: Lars bekrefter TEST-04-håndteringen og får vite om ankerkravet (minst 10 tegn) og `npm run eval -- --sjekk-fasit`
-- [ ] 2026-12-07 [story-4-4-evalueringsverktoy](986-2026-12-07-09-58-00-story-4-4-evalueringsverktoy.md) — Story 4.4: rettelsene etter code review er ikke gjennomgått uavhengig
+- [x] 2026-12-07 [story-4-4-evalueringsverktoy](986-2026-12-07-09-58-00-story-4-4-evalueringsverktoy.md) — Story 4.4: rettelsene etter code review er ikke gjennomgått uavhengig (løst 2026-12-07: gjennomgått i ny KI-økt)
 - [x] 2026-12-07 [story-4-4-evalueringsverktoy](986-2026-12-07-09-58-00-story-4-4-evalueringsverktoy.md) — KI-logg for review- og rettingsøkten av Story 4.4 venter på godkjenning (løst 2026-12-07)
+- [ ] 2026-12-07 [story-4-4-evalueringsverktoy](986-2026-12-07-09-58-00-story-4-4-evalueringsverktoy.md) — PR #35 (Story 4.4): review fra et annet gruppemedlem; merges etter #34
+- [ ] 2026-12-07 [story-4-4-evalueringsverktoy](986-2026-12-07-09-58-00-story-4-4-evalueringsverktoy.md) — Lars vurderer om et utdrag som bare er en dato, skal kunne peke på en aktivitet i matchingen

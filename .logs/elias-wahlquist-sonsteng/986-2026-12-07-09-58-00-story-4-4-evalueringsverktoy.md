@@ -65,3 +65,22 @@ Rette alle funnene fra code review av Story 4.4 etter anbefalingene («Ja, rett 
 - Rettelsene etter review er ikke gjennomgått uavhengig.
 
 Oppfølging samme økt: KI-loggen er godkjent av Elias og lagret i `docs/ki-logg/2026-12-07-story-4-4-code-review.md` (ikke committet).
+
+## 2026-12-07 kl. 10:38 — Elias
+
+### Oppgave
+Ny, uavhengig gjennomgang av Story 4.4 mot `feat/4-2-tidsgrense-retry`, retting av viktige funn og PR.
+
+### Plan
+- Én tråd uten underagenter over hele diffen, inkludert de ucommittede rettelsene fra første review.
+- Test først for funn, deretter typecheck, test, build, push og PR.
+
+### Resultat
+- Ingen kritiske funn. Rettet i `scripts/eval/rapport.ts`: ukjent tokenbruk ble vist som 0, og tid, tokens og kostnad manglet laveste og høyeste verdi.
+- `npm run typecheck` ok, `npm test` 757 av 757, `npm run build` ok, CI grønn (2 av 2).
+- Commits `9c57f19` og `4e963fe` er pushet; PR #35 mot `feat/4-2-tidsgrense-retry`. Lukket punktet om uavhengig gjennomgang av rettelsene.
+
+### Åpne punkter
+- PR #35 trenger review fra et annet gruppemedlem, og kan ikke merges før #34.
+- Et utdrag som bare er en dato (10 tegn eller mer) kan alene peke på en aktivitet; Lars bør vurdere det på en ekte rapport.
+
