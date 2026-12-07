@@ -332,3 +332,24 @@ describe('tid, tokens og kostnad mellom kjøringene (review 2026-12-07)', () => 
     expect(markdown).toContain('- Laveste–høyeste per analyse: tid 1,0 s–2,0 s, tokens inn ukjent, tokens ut ukjent, kostnad ukjent');
   });
 });
+
+describe('listene over det som ikke ble matchet', () => {
+  const rapportFor = (liste: ReturnType<typeof forslag>[]) =>
+    lagRapport(META, [{ ...dokument(), kjoringer: [byggVellykket(1, liste, aktiviteter, 1_000, bruk(1, 1))] }]).markdown;
+
+  it('navngir aktivitetene som ikke ble funnet', () => {
+    expect(rapportFor([])).toContain('Ikke funnet: A1 (Skyteøvelse); A2 (Innlevering av rapport).');
+  });
+
+  it('navngir uavklarte aktiviteter og tvetydige forslag, uten å kalle dem «ikke funnet»', () => {
+    const bredt = forslag({
+      id: 1,
+      tittel: felt('Skyteøvelse og innlevering'),
+      kildeutdrag: [{ tekst: 'Skyteøvelse på Rena 14.04.2026 og Innlevering av rapport innen 20.04.2026', status: 'verifisert' }],
+    });
+    const markdown = rapportFor([bredt]);
+    expect(markdown).toContain('Uavklart: A1 (Skyteøvelse) med forslag 1; A2 (Innlevering av rapport) med forslag 1.');
+    expect(markdown).toMatch(/Tvetydige forslag: forslag 1 .* kan være A1 \(Skyteøvelse\) eller A2 \(Innlevering av rapport\)\./);
+    expect(markdown).not.toContain('Ikke funnet: A');
+  });
+});

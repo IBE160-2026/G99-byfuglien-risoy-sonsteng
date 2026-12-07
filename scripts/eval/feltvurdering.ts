@@ -4,6 +4,7 @@
  * functions over a processed suggestion and the fasit.
  */
 import type { Aktivitetsforslag, Forslagsfelt } from '../../shared/api';
+import { KATEGORIER } from '../../shared/kategorier';
 import { sammenligningsnokkel } from '../../shared/tekst';
 import type { FasitAktivitet, FasitDato, FasitFelt } from './fasit';
 import type { Matching } from './matching';
@@ -17,6 +18,9 @@ export const OBLIGATORISKE_FELT = ['tittel', 'ansvarsomrade', 'startdato', 'slut
 export type Feltnavn = (typeof OBLIGATORISKE_FELT)[number];
 
 const TEKSTFELT: readonly Feltnavn[] = ['tittel', 'ansvarsomrade'];
+
+/** The code of «Annet», taken from the category list (AD-6). */
+const ANNET: string = KATEGORIER.find((k) => k.navn === 'Annet')!.kode;
 
 export interface Feltvurdering {
   kode: Kode;
@@ -180,12 +184,12 @@ export function oppsummerKjoring(
     }
 
     if (v.felter.kategori.verdiRiktig) q.kategori.riktig++;
-    if (a.kategori.verdi === 'A') {
+    if (a.kategori.verdi === ANNET) {
       q.kategori.annetIFasit++;
       // An accepted alternative is neither lost nor wrong.
-      if (hoved.kategori.verdi !== 'A' && !v.felter.kategori.verdiRiktig) q.kategori.annetMistet++;
+      if (hoved.kategori.verdi !== ANNET && !v.felter.kategori.verdiRiktig) q.kategori.annetMistet++;
     }
-    if (hoved.kategori.verdi === 'A') {
+    if (hoved.kategori.verdi === ANNET) {
       q.kategori.annetIForslag++;
       if (!v.felter.kategori.verdiRiktig) q.kategori.annetFeilIForslag++;
     }

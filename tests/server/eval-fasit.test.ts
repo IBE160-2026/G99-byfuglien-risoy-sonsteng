@@ -278,3 +278,14 @@ describe('lesFasit: den godkjente v0.3-formen', () => {
     expect(les(v03(endre))).toHaveProperty('feil');
   });
 });
+
+describe('feilmeldingen for et ukjent felt inne i en aktivitet', () => {
+  it('navngir aktiviteten og feltet uten å skrive ut objektet som «[object Object]»', () => {
+    const rå = JSON.parse(JSON.stringify(lagFasit()));
+    rå.aktiviteter[0].tittel.akseptrt = [];
+    const tekst = (lesFasit(rå, FIL) as { feil: string[] }).feil.join('\n');
+    expect(tekst).toContain('aktivitet «A1», felt «tittel»');
+    expect(tekst).toContain('akseptrt');
+    expect(tekst).not.toContain('[object Object]');
+  });
+});

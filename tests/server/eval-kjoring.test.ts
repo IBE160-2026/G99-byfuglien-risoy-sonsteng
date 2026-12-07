@@ -165,3 +165,23 @@ describe('lagBrukssamler', () => {
     expect(s.tom()).toEqual([]);
   });
 });
+
+describe('en feil i skåringen', () => {
+  it('stopper kjøringen og telles ikke som en feilet analyse', async () => {
+    const koder: unknown[] = [];
+    const kjoring = kjorEval({
+      fasiter: [doc('a', [1])],
+      runs: 2,
+      // Not a suggestion: the analysis answers, and only the scoring can fail on it.
+      analyse: { analyser: async () => [null as unknown as Aktivitetsforslag] },
+      brukssamler: lagBrukssamler(),
+      naa: klokke(),
+      tilKode: (err) => {
+        koder.push(err);
+        return 'ANALYSIS_FAILED';
+      },
+    });
+    await expect(kjoring).rejects.toThrow(TypeError);
+    expect(koder).toEqual([]);
+  });
+});

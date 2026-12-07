@@ -261,3 +261,19 @@ describe('rettelser etter code review (Story 4.4)', () => {
     expect(kvalitet([f], [fasitAktivitet()]).kontrollarbeid.utdragTilKontroll).toBe(1);
   });
 });
+
+describe('tellerne for «Annet» når modellen bruker kategorien', () => {
+  const tell = (forslagKategori: string, fasitKategori: string) => {
+    const liste = [forslag({ id: 1, kategori: felt(forslagKategori) })];
+    const aktiviteter = [fasitAktivitet({ kategori: fasitFelt(fasitKategori) })];
+    return oppsummerKjoring(liste, aktiviteter, matchForslag(liste, aktiviteter)).kategori;
+  };
+
+  it('teller «Annet» satt feil når fasiten har en annen kategori', () => {
+    expect(tell('A', 'Ø')).toEqual({ riktig: 0, annetIForslag: 1, annetIFasit: 0, annetFeilIForslag: 1, annetMistet: 0 });
+  });
+
+  it('teller «Annet» riktig satt som verken feil eller mistet', () => {
+    expect(tell('A', 'A')).toEqual({ riktig: 1, annetIForslag: 1, annetIFasit: 1, annetFeilIForslag: 0, annetMistet: 0 });
+  });
+});

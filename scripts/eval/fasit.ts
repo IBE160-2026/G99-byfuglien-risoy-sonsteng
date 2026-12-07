@@ -94,7 +94,8 @@ function formaterIssue(issue: z.core.$ZodIssue, rå: unknown, filnavn: string): 
     const felt = typeof path[2] === 'string' ? path[2] : undefined;
     const verdi = hent(rå, path);
     const feltDel = felt === undefined ? '' : `, felt «${felt}»`;
-    const verdiDel = verdi === undefined ? '' : ` ugyldig verdi «${String(verdi)}»`;
+    // An object or array has no readable value; the issue's own text says what is wrong with it.
+    const verdiDel = verdi === undefined || (typeof verdi === 'object' && verdi !== null) ? '' : ` ugyldig verdi «${String(verdi)}»`;
     return `${filnavn}: aktivitet «${id}»${feltDel}:${verdiDel} (${issue.message}).`;
   }
   if (path.length === 1 && path[0] === 'aktiviteter') {

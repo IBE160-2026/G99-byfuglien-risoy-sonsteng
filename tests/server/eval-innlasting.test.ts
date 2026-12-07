@@ -8,7 +8,8 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { createTextExtractor } from '../../server/adapters/tekstuttrekk/index';
 import { sha256 } from '../../scripts/eval/fasit';
 import { lastFasiter } from '../../scripts/eval/innlasting';
-import { lagFasitMappe } from './eval-hjelp';
+import { HASH_B, lagFasitMappe } from './eval-hjelp';
+import { lagDocx } from './kontrolldokumenter';
 
 let rydd: (() => Promise<void>) | undefined;
 afterEach(async () => {
@@ -91,5 +92,25 @@ describe('lastFasiter', () => {
     const r = await lastFasiter({ rot: m.rot, evalDir: path.join(m.rot, 'finnes-ikke'), extractor: createTextExtractor() });
     expect(r.fasiter).toEqual([]);
     expect(r.feil.join('\n')).toContain('finnes-ikke');
+  });
+});
+
+describe('lastFasiter: hashkontrollen av et lesbart dokument', () => {
+  it('avviser et dokument som er byttet ut med en annen lesbar fil, med meldingen om filhashen', async () => {
+    const m = await lagFasitMappe();
+    rydd = m.rydd;
+    await writeFile(path.join(m.rot, 'testdata', 'FIKTIV-eksempel.docx'), lagDocx(['FIKTIV endret dokument']));
+    const { fasiter, feil } = await last(m);
+    expect(fasiter).toEqual([]);
+    // The anchors may be reported too; the changed file must be named.
+    expect(feil).toContainEqual(expect.stringMatching(/FIKTIV-eksempel\.fasit\.json: filen er endret.*filhash/));
+  });
+
+  it('skiller et endret tekstuttrekk fra en endret fil', async () => {
+    const m = await lagFasitMappe({ fasit: (f) => (f.dokument.teksthash = HASH_B) });
+    rydd = m.rydd;
+    const { fasiter, feil } = await last(m);
+    expect(fasiter).toEqual([]);
+    expect(feil).toEqual([expect.stringMatching(/tekstuttrekket er endret.*teksthash/)]);
   });
 });
