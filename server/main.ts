@@ -5,17 +5,31 @@
  */
 import path from 'node:path';
 import { PRODUKTNAVN } from '../shared/produkt';
+import { createAnthropicAnalysisProvider } from './adapters/anthropic/index';
 import { createDemoAnalysisProvider } from './adapters/demo/index';
 import { createJsonPlanStore } from './adapters/json-store';
 import { createModelNotConfiguredProvider } from './adapters/model-not-configured';
 import { createTextExtractor } from './adapters/tekstuttrekk/index';
-import { ConfigError, parseConfig } from './config';
+import { ConfigError, parseConfig, type ServerConfig } from './config';
+import type { AnalysisProvider } from './core/ports';
 import { createApp } from './http/app';
 import { describeListenError, LISTEN_HOST, listen, listeningPort } from './http/listen';
 
 const clientDistDir = path.resolve(import.meta.dirname, '../client/dist');
 // Demo answers and manifest only; the demo adapter never reads testdata/eval/ (AD-11).
 const demoDir = path.resolve(import.meta.dirname, '../testdata/demo');
+const promptDir = path.resolve(import.meta.dirname, '../prompts/analyse');
+
+/**
+ * The analysis provider for this run (AD-10): the demo adapter only in demo
+ * mode, and normal mode never falls back to it. Without a model every analysis
+ * gives MODEL_NOT_CONFIGURED; a missing key is reported at the analysis.
+ */
+function velgLeverandor(config: ServerConfig): AnalysisProvider {
+  if (config.demoMode) return createDemoAnalysisProvider({ demoDir });
+  if (config.anthropicModel === undefined) return createModelNotConfiguredProvider();
+  return createAnthropicAnalysisProvider({ apiKey: config.anthropicApiKey, model: config.anthropicModel, promptDir });
+}
 
 async function main(): Promise<void> {
   let config;
@@ -34,8 +48,7 @@ async function main(): Promise<void> {
   const planStore = createJsonPlanStore({ filsti: dataFile });
   const analyse = {
     textExtractor: createTextExtractor(),
-    // The demo adapter only in demo mode (AD-10). Normal mode gives MODEL_NOT_CONFIGURED until Epic 4.
-    analysisProvider: config.demoMode ? createDemoAnalysisProvider({ demoDir }) : createModelNotConfiguredProvider(),
+    analysisProvider: velgLeverandor(config),
   };
   const app = createApp({ demoMode: config.demoMode, planStore, clientDistDir, analyse });
 
@@ -54,6 +67,12 @@ async function main(): Promise<void> {
     : 'vanlig modus (dokumentanalyse med språkmodell)';
   console.log(`${PRODUKTNAVN} kjører på http://${LISTEN_HOST}:${listeningPort(server)}`);
   console.log(`Modus: ${modus}`);
+  if (!config.demoMode) {
+    // Only whether they are set, never the values (NFR-2).
+    const satt = (verdi: string | undefined) => (verdi === undefined ? 'nei' : 'ja');
+    console.log(`API-nøkkel (ANTHROPIC_API_KEY) satt: ${satt(config.anthropicApiKey)}`);
+    console.log(`Modell (ANTHROPIC_MODEL) satt: ${satt(config.anthropicModel)}`);
+  }
   console.log(`Planfil: ${dataFile}`);
   console.log('Trykk Ctrl+C for å stoppe.');
 }
