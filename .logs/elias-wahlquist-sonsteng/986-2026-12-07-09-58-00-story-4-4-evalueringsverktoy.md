@@ -1,0 +1,25 @@
+# Story 4.4: evalueringsverktøy
+
+## 2026-12-07 kl. 09:58 — Elias
+
+### Oppgave
+Sjekke status på main og PR-er, gi PR #17 en uavhengig review, og lage Story 4.4 (`npm run eval`) fra `feat/4-2-tidsgrense-retry`: spec til CHECKPOINT 1, deretter test først og implementering. Økten startet 2026-12-06.
+
+### Plan
+- `git fetch` og oversikt over PR-er; `bmad-code-review` av PR #17 mot `feat/1-5-opprette-aktivitet`, uten å poste noe.
+- `bmad-build` for 4.4 på `feat/4-4-evalueringsverktoy`. Spec: `_bmad-output/implementation-artifacts/spec-4-4-male-ki-kvalitet-mot-fasit-med-npm-run-eval.md`.
+
+### Resultat
+- **PR #17:** 1 beslutningspunkt og 2 lave patch-funn, 25 avvist. D1: advarselen etter ukjent utfall følger ikke feltet i `aria-describedby` ved klientfeil. P1: `setVarsletFelt(null)` i `lagre()` er ikke dekket av test. P2: fokus kan gå tapt etter «Fortsett redigeringen» (`forrige !== document.body`; nettleseratferden er ikke bekreftet). Ingenting er postet; tester og app ble ikke kjørt i reviewen.
+- **Story 4.4:** `scripts/eval.ts` og `scripts/eval/`, valgfri `onBruk`-hook i Anthropic-adapteren, `eval`-skript, README-avsnitt. Elias godkjente specen ved CHECKPOINT 1.
+- En autonom nattøkt skrev i samme arbeidstre samtidig: den skrev om `scripts/eval/fasit.ts` og committet `4ae8d1d` og `29954c0` før den stoppet på forbruksgrensen. Notatene ligger i `~/nattarbeid-elias-2026-12-06/`. Elias valgte at den interaktive økten fullfører.
+- 2026-12-07: rapporten rettet mot akseptansekriteriene (forslag og fasit side om side, matchingen beskrevet, feltkoder per kjøring, andel manglende ansvarsområde), og en test viser at eval og `POST /api/analyze` gir samme forslag. Disse endringene og spec-oppdateringen er ukommittert.
+- Verifisert 2026-12-07: `npm run typecheck`, `npm test` (723 tester) og `npm run build` grønne; `npm run eval` uten nøkkel gir kode 1 og norsk melding. Ingen kjøring mot ekte modell.
+- Story 4.4 står `in-progress`.
+
+### Åpne punkter
+- `bmad-code-review` av Story 4.4 i fersk økt; se særlig `matching.ts` og `feltvurdering.ts`.
+- Eval-fasit mangler: ingen `*.fasit.json` er pushet (første AC i 4.4). Lars må levere i formatversjon 1 med `filhash` og `teksthash`.
+- Manuell `npm run eval -- --runs 1` mot ekte modell med egen `.env`, når fasit finnes.
+- KI-logg for Story 4.4: utkast vises i økten og lagres først etter godkjenning.
+- PR #17: funnene D1, P1 og P2 er ikke gitt videre til Lars.

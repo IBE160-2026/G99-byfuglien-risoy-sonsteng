@@ -61,7 +61,7 @@
 - [x] 2026-12-05 [story-4-1](988-2026-12-05-17-20-03-story-4-1-spec.md) — KI-logg for Story 4.1 kontrolleres og godkjennes av Elias før den lagres (godkjent av Elias og lagret; løst 2026-12-05)
 - [ ] 2026-12-05 [story-4-1](988-2026-12-05-17-20-03-story-4-1-spec.md) — manuell kontroll mot ekte språkmodell med egen `.env`; noter dato, modell, instruksjonsversjon og utfall (F7-delen venter på opplasting i grensesnittet). Ikke utført ennå fordi `ANTHROPIC_API_KEY` ikke er satt opp lokalt (sjekket 2026-12-05); tas samlet før eval-kjøringen i Story 4.4
 - [ ] 2026-12-05 [story-4-1](988-2026-12-05-17-20-03-story-4-1-spec.md) — `bmad-code-review` av Story 4.1 i fersk økt, helst av Lars eller Sebastian
-- [ ] 2026-12-05 [story-4-1](988-2026-12-05-17-20-03-story-4-1-spec.md) — Story 4.4: vurder `stop_reason` for mislykkede kjøringer
+- [x] 2026-12-05 [story-4-1](988-2026-12-05-17-20-03-story-4-1-spec.md) — Story 4.4: vurder `stop_reason` for mislykkede kjøringer (løst 2026-12-07: stoppårsak per kall telles i eval-rapporten)
 - [ ] 2026-12-05 [story-4-1](988-2026-12-05-17-20-03-story-4-1-spec.md) — PR #32 (Story 4.1): bytt base til `main` når #8–#10 er merget; ikke merge før dem
 - [ ] 2026-12-05 [story-4-1](988-2026-12-05-17-20-03-story-4-1-spec.md) — ordlyden i tillegget til KI-loggen for 4.1 kontrolleres (Elias eller i PR-reviewen)
 - [x] 2026-12-05 [story-4-2-spec](987-2026-12-05-17-56-16-story-4-2-spec.md) — CHECKPOINT 1 for specen til Story 4.2 venter på Elias, med valget mellom å beholde hel spec eller splitte (løst 2026-12-05: godkjent med hel spec)
@@ -73,3 +73,8 @@
 - [ ] 2026-12-05 [story-4-2-spec](987-2026-12-05-17-56-16-story-4-2-spec.md) — Frakobling fra klienten avbryter ikke analysen (`deferred-work.md`); vurderes med F6 i Story 3.3b
 - [ ] 2026-12-05 [story-4-2-spec](987-2026-12-05-17-56-16-story-4-2-spec.md) — Til Sebastians vurdering av `ANALYSIS_TIMEOUT`-teksten: mens et tekstuttrekk henger, gir «Prøv igjen» `ANALYSIS_BUSY`
 - [ ] 2026-12-06 [story-4-2-spec](987-2026-12-05-17-56-16-story-4-2-spec.md) — PR #34 (Story 4.2) er stablet på PR #32: ikke merge før #8–#10 og #32; bytt deretter base til `main` og kontroller CI (ingen sjekker registrert ved opprettelsen)
+- [ ] 2026-12-07 [story-4-4-evalueringsverktoy](986-2026-12-07-09-58-00-story-4-4-evalueringsverktoy.md) — `bmad-code-review` av Story 4.4 i fersk økt; se særlig `matching.ts` og `feltvurdering.ts`
+- [ ] 2026-12-07 [story-4-4-evalueringsverktoy](986-2026-12-07-09-58-00-story-4-4-evalueringsverktoy.md) — Eval-fasit mangler i repoet: Lars leverer `*.fasit.json` i formatversjon 1 med `filhash` og `teksthash` (første AC i Story 4.4)
+- [ ] 2026-12-07 [story-4-4-evalueringsverktoy](986-2026-12-07-09-58-00-story-4-4-evalueringsverktoy.md) — Story 4.4: `npm run eval -- --runs 1` mot ekte modell med egen `.env` når fasit finnes, og stikkprøve av rapporten for hånd
+- [ ] 2026-12-07 [story-4-4-evalueringsverktoy](986-2026-12-07-09-58-00-story-4-4-evalueringsverktoy.md) — KI-logg for Story 4.4 godkjennes før den lagres
+- [ ] 2026-12-07 [story-4-4-evalueringsverktoy](986-2026-12-07-09-58-00-story-4-4-evalueringsverktoy.md) — PR #17: gi review-funnene D1, P1 og P2 videre til Lars (ikke postet)
