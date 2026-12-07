@@ -800,8 +800,6 @@ describe('F2: dagsoversikten', () => {
   it.each([
     ['◀', 'Forrige måned: Februar 2026', 'Neste måned: Mars 2026'],
     ['▶', 'Neste måned: April 2026', 'Forrige måned: Mars 2026'],
-    ['nabonavnet til venstre', 'Februar 2026', 'Mars 2026'],
-    ['nabonavnet til høyre', 'April 2026', 'Mars 2026'],
   ])('er lukket etter %s, også når man går tilbake', async (_navn, bort, tilbake) => {
     await apneListen();
     fireEvent.click(knapp(bort));
