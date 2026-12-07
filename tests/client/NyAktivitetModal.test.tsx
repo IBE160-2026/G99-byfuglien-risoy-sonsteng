@@ -1637,6 +1637,18 @@ describe('serverens feltfeil', () => {
     expect(beskrivelse(kategori())).not.toContain(TEKST.mislyktesEtterUkjent);
   });
 
+  it('advarselen følger ikke feltet videre til et neste forsøk uten feltfeil', async () => {
+    const { nyttForsok } = await etterUkjentUtfall();
+    fetchMock.mockResolvedValueOnce(serverfeilSvar('kategori'));
+    fireEvent.click(nyttForsok());
+    await waitFor(() => expect(beskrivelse(kategori())).toContain(TEKST.mislyktesEtterUkjent));
+    fetchMock.mockResolvedValueOnce(skrivefeil());
+    fireEvent.click(nyttForsok());
+    await waitFor(() => expect(document.activeElement).not.toBe(kategori()));
+    expect(toppmelding()).toEqual([TEKST.mislyktesEtterUkjent]);
+    expect(beskrivelse(kategori())).not.toContain(TEKST.mislyktesEtterUkjent);
+  });
+
   it('klientfeil etter ukjent utfall gir første felt fokus, og toppmeldingen blir stående', async () => {
     const { nyttForsok } = await etterUkjentUtfall();
     skriv(kategori(), '');
@@ -1693,6 +1705,15 @@ describe('«Forkaste endringene?»', () => {
     fireEvent.keyDown(knapper[1]!, { key: 'Tab' });
     expect(document.activeElement).toBe(fortsett());
     expect(spion.onLukk).not.toHaveBeenCalled();
+  });
+
+  it('uten fokusert kontroll får tittelfeltet fokus etter «Fortsett redigeringen»', () => {
+    apne();
+    skriv(ansvar(), '2. lag');
+    (document.activeElement as HTMLElement).blur();
+    esc();
+    fireEvent.click(fortsett());
+    expect(document.activeElement).toBe(tittel());
   });
 
   it.each([
