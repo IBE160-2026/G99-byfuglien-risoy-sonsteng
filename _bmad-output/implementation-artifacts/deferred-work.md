@@ -34,6 +34,20 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-3-3a-analyse-api-med-tydelige-avvisninger.md`
   summary: Et tekstuttrekk som henger, holder analysesperren uten frist (re-review av PR #10, W1).
   evidence: Story 4.2 innfører den samlede analysefristen og må også dekke uttrekket, uten å bryte regelen om én analyse om gangen.
+- source_spec: `_bmad-output/implementation-artifacts/spec-4-1-analysere-dokument-med-anthropic-sprakmodellen.md`
+  summary: Kallet til språkmodellen har ingen frist før Story 4.2, så et kall eller en svarkropp som henger, holder analysesperren.
+  evidence: `server/http/analyze.ts` sender et signal som aldri avbrytes. SDK-ens egen tidsgrense dekker bare `fetch` frem til svarhodene (kontrollert i review av PR #32, `client.js:791-802`); 4.2 må prøve at fristen også dekker lesing av svaret.
+- source_spec: `_bmad-output/implementation-artifacts/spec-4-1-analysere-dokument-med-anthropic-sprakmodellen.md`
+  summary: Manuell kontroll mot ekte språkmodell er ikke utført (ingen API-nøkkel). Bare et ekte kall viser om API-et godtar `output_config` (effort og JSON-skjema).
+  evidence: Specen › Verification › Manual checks. Tas samlet før eval-kjøringen i Story 4.4 og føres der med dato, modell, instruksjonsversjon og utfall.
+  status: Åpen, venter på nøkkel.
+- source_spec: `_bmad-output/implementation-artifacts/spec-4-1-analysere-dokument-med-anthropic-sprakmodellen.md`
+  summary: Akseptansekriteriene «årshjulet virker» og «gjennomgangen i F7 virker som i demo-modus» kan ikke prøves ennå.
+  evidence: Årshjulet (Story 1.3, PR #13) og opplasting med gjennomgang (Story 3.3b og 3.4) er ikke i `main`. Verifiseres manuelt når de er merget.
+  status: Åpen.
+- source_spec: `_bmad-output/implementation-artifacts/spec-4-1-analysere-dokument-med-anthropic-sprakmodellen.md`
+  summary: En avkuttet eller avvist modellrespons gir bare `ANALYSIS_FAILED`; `stop_reason` skiller ikke årsakene for mislykkede eval-kjøringer.
+  evidence: Vurderes i Story 4.4 før kjøringene til SM-3.
 
 - source_spec: `_bmad-output/implementation-artifacts/spec-3-3a-analyse-api-med-tydelige-avvisninger.md`
   summary: Ordlyden [FORELØPIG] for `DEMO_UNKNOWN_DOCUMENT`, `ANALYSIS_BUSY`, `MODEL_NOT_CONFIGURED` og de to 403-meldingene (`server/http/host-check.ts`, `server/http/origin-check.ts`) er ikke godkjent av Sebastian.
