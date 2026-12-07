@@ -34,6 +34,12 @@ const FORSLAG = {
   kildeutdrag: ['Skyteøvelse på Rena'],
 };
 
+/** The markers the adapter chose for this request. */
+function merkerI(body: Anthropic.MessageCreateParamsNonStreaming) {
+  const start = (body.messages[0]!.content as string).split('\n')[0]!;
+  return { start, slutt: start.replace('<', '</') };
+}
+
 type Svar = Pick<Anthropic.Message, 'content' | 'stop_reason'>;
 
 function svar(tekst: string, stopp: Anthropic.StopReason | null = 'end_turn'): Svar {
@@ -83,8 +89,9 @@ describe('forespørselen', () => {
     expect(body.model).toBe(MODELL);
     expect(body.max_tokens).toBe(MAX_TOKENS);
     expect(MAX_TOKENS).toBe(16_000);
-    expect(body.system).toBe(fyllMal(await lesMal(promptDir)));
-    expect(body.messages).toEqual([{ role: 'user', content: lagBrukermelding(TEKST) }]);
+    const merker = merkerI(body);
+    expect(body.system).toBe(fyllMal(await lesMal(promptDir), merker));
+    expect(body.messages).toEqual([{ role: 'user', content: lagBrukermelding(TEKST, merker) }]);
     expect(JSON.stringify(body)).not.toContain(NOKKEL);
   });
 

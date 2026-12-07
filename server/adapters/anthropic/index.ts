@@ -9,7 +9,7 @@ import Anthropic from '@anthropic-ai/sdk';
 import { z } from 'zod';
 import { RaattSvar } from '../../../shared/raaskjema';
 import { type AnalysisProvider, LeverandorFeil } from '../../core/ports';
-import { fyllMal, lagBrukermelding, lesMal } from './prompt';
+import { fyllMal, lagAvgrensning, lagBrukermelding, lesMal } from './prompt';
 
 export const ANTHROPIC_BASE_URL = 'https://api.anthropic.com';
 /** Room for thinking and the answer, and below the SDK's limit for non-streaming calls. Evaluated in `npm run eval`. */
@@ -102,7 +102,8 @@ export function createAnthropicAnalysisProvider(options: AnthropicProviderOption
     async analyser(tekst: string, signal: AbortSignal): Promise<unknown> {
       signal.throwIfAborted();
       if (apiKey === undefined) throw new LeverandorFeil('auth');
-      const system = fyllMal(await lesMal(promptDir));
+      const avgrensning = lagAvgrensning(tekst);
+      const system = fyllMal(await lesMal(promptDir), avgrensning);
 
       let svar;
       try {
@@ -112,7 +113,7 @@ export function createAnthropicAnalysisProvider(options: AnthropicProviderOption
             model,
             max_tokens: MAX_TOKENS,
             system,
-            messages: [{ role: 'user', content: lagBrukermelding(tekst) }],
+            messages: [{ role: 'user', content: lagBrukermelding(tekst, avgrensning) }],
             output_config: { effort: EFFORT, format: { type: 'json_schema', schema: SVARSKJEMA } },
           },
           { signal },
