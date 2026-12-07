@@ -34,12 +34,6 @@ const FORSLAG = {
   kildeutdrag: ['Skyteøvelse på Rena'],
 };
 
-/** The markers the adapter chose for this request. */
-function merkerI(body: Anthropic.MessageCreateParamsNonStreaming) {
-  const start = (body.messages[0]!.content as string).split('\n')[0]!;
-  return { start, slutt: start.replace('<', '</') };
-}
-
 type Svar = Pick<Anthropic.Message, 'content' | 'stop_reason'>;
 
 function svar(tekst: string, stopp: Anthropic.StopReason | null = 'end_turn'): Svar {
@@ -77,6 +71,12 @@ afterEach(() => {
   vi.restoreAllMocks();
   vi.unstubAllEnvs();
 });
+
+/** The markers the adapter chose for this request. */
+function merkerI(body: Anthropic.MessageCreateParamsNonStreaming) {
+  const start = (body.messages[0]!.content as string).split('\n')[0]!;
+  return { start, slutt: start.replace('<', '</') };
+}
 
 describe('forespørselen', () => {
   it('har instruksjonene i system, bare dokumentteksten i brukermeldingen og modellen fra konfigurasjonen', async () => {
