@@ -1,6 +1,6 @@
 # Sprint Change Proposal 2026-12-07: analysesperren når tekstuttrekket henger
 
-- **Status:** Foreslått. Ikke godkjent, og `epics.md` er ikke endret etter punkt 4.
+- **Status:** Godkjent av Elias Wahlquist Sønsteng 2026-12-07. Endringen i punkt 4 er ført i `epics.md`.
 - **Utløser:** review av PR #34 (Story 4.2), funn D1, Lars Tellef Risøy 2026-12-07
 - **Modus:** batch, avgrenset. Utarbeidet av KI-agent (Claude Code); `checklist.md` i `bmad-correct-course` er ikke gjennomgått punkt for punkt.
 - **Godkjennes av:** Elias Wahlquist Sønsteng (arkitektur)
