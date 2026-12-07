@@ -18,6 +18,7 @@ Arbeide selvstendig med review, integrasjon og ferdigstilling: Lars' PR-er, revi
 - **Tekniske kommentarer** (ikke godkjenninger) på #16, #17, #18, #20, #23, #29, #32, #33, #34, #35. Anbefalt Approve: #17, #18, #20, #23, #33.
 - **Prøveintegrasjon:** `main` + #32, #34, #35, #37, #20, 2.x-stabelen (#13–#29 uten #22/#23), #24, #33, #18, #16: typecheck og build ok, `npm test` 2147/2147. Kodekonflikt bare i `server/http/activities.ts` (#20 mot #29). #22/#23 har konflikt mot 2.x-stabelen i `App.tsx`, `Arshjul.tsx` og to klienttester og var ikke med.
 - Ingen kjøring mot ekte modell. `sprint-status.yaml` er ikke endret for hånd utover konfliktløsning.
+- Etter loggen først ble skrevet: eval-rapporten viser nå commit og terskler (pushet på #35, 768/768 lokalt). Prøveintegrasjonen er ikke kjørt på nytt etter dette.
 - Kladde-worktreen `/private/tmp/claude-501/s/488203784485/scratchpad/wt` står igjen (fjernes med `git worktree remove --force`, eller `git worktree prune` etter at mappen er borte).
 
 ### Åpne punkter
@@ -26,5 +27,5 @@ Arbeide selvstendig med review, integrasjon og ferdigstilling: Lars' PR-er, revi
 - Elias: kontrollere KI-loggtilleggene for 4.1 og de to for 4.4, og KI-loggutkastet for denne økten (`ki-logg-utkast-2026-12-07-ferdigstilling.md`).
 - Lars: legge fasit v0.3 i `testdata/eval/` og kjøre `npm run eval -- --sjekk-fasit`.
 - Sebastian: svare på Lars' fire spørsmål på #13; #13 blokkerer 3.3b (via 1.5 og 2.1) og 3.4.
-- Før SM-3-kjøringene: commit-hash og terskler i eval-rapportens `meta`, og vurdere `stop_reason` (Story 4.4).
+- Før SM-3-kjøringene: vurdere `stop_reason` (Story 4.4).
 - Etter merge av #32: bytte base på #34 til `main`, deretter #35 og #37.
