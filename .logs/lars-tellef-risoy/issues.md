@@ -164,3 +164,13 @@
 - [ ] 2026-12-06 [ferdigstilling-b17-b28](973-2026-12-06-09-43-36-ferdigstilling-b17-b28.md) — 3.7a: __proto__ i strukturdetaljer (eier Lars, etter validering.ts-konflikten)
 - [ ] 2026-12-06 [ferdigstilling-b17-b28](973-2026-12-06-09-43-36-ferdigstilling-b17-b28.md) — 3.7b: hva som vises ved VALIDATION_FAILED uten details (413, ugyldig JSON, 403)
 - [ ] 2026-12-06 [ferdigstilling-b17-b28](973-2026-12-06-09-43-36-ferdigstilling-b17-b28.md) — Fjern lokal worktree tmp-int-14 (rmdir junction først) etter kalibrering/formell NFR-6
+
+
+
+- [ ] 2026-12-06 [manuell-kontroll-pr13-14-17](973-2026-12-06-21-30-00-manuell-kontroll-pr13-14-17.md) — Sebastian: aksept av automatiserte nettlesertester som dokumentert verifikasjon, om projektor må gjøres før Approve av #13, endelig [FORELØPIG]-mikrotekst og utsettelsen av N4/N8
+- [x] 2026-12-06 [manuell-kontroll-pr13-14-17](973-2026-12-06-21-30-00-manuell-kontroll-pr13-14-17.md) — legg dokumentasjonen av de manuelle kontrollene (`manuell-kontroll-epic-1.md`, `deferred-work.md`, patch 42) inn i PR-branchene etter Lars' godkjenning (løst 2026-12-06: committet lokalt på #13, #14 og #17; push gjenstår)
+- [x] 2026-12-06 [manuell-kontroll-pr13-14-17](973-2026-12-06-21-30-00-manuell-kontroll-pr13-14-17.md) — kontrollere og godkjenne KI-loggutkastet (`ki-logg-utkast/2026-12-06-manuell-kontroll-pr13-14-17.md`) før det lagres i `docs/ki-logg/` (løst 2026-12-07)
+- [ ] 2026-12-06 [manuell-kontroll-pr13-14-17](973-2026-12-06-21-30-00-manuell-kontroll-pr13-14-17.md) — godkjenne og sende meldingen til Sebastian (`43-melding-sebastian.md`)
+- [ ] 2026-12-06 [manuell-kontroll-pr13-14-17](973-2026-12-06-21-30-00-manuell-kontroll-pr13-14-17.md) — N4 og N8 (Narrator) følges opp i Story 3.10
+- [ ] 2026-12-06 [manuell-kontroll-pr13-14-17](973-2026-12-06-21-30-00-manuell-kontroll-pr13-14-17.md) — merge-rekkefølge #13 → #14 (base til `main`, ny CI) → #17
+- [x] 2026-12-06 [manuell-kontroll-pr13-14-17](973-2026-12-06-21-30-00-manuell-kontroll-pr13-14-17.md) — rydde testmiljøet (worktree `kontroll-1-3-1-5-1-6`, server port 3000, planfil i TEMP) når Lars sier fra (løst 2026-12-06)
