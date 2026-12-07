@@ -44,3 +44,6 @@
 - [ ] 2026-12-07 [parallellspor](972-2026-12-07-17-31-04-parallellspor-pr-klargjoring-og-integrasjon.md) — kontroll og godkjenning av KI-loggen for parallellsporet (PR #36)
 - [ ] 2026-12-07 [parallellspor](972-2026-12-07-17-31-04-parallellspor-pr-klargjoring-og-integrasjon.md) — avklare kjerneflyten 3.3b–3.8 med Sebastian
 - [ ] 2026-12-07 [parallellspor](972-2026-12-07-17-31-04-parallellspor-pr-klargjoring-og-integrasjon.md) — fasit v0.3 legges byte-likt i testdata/eval/ med FIKTIV i navnet når Elias har tilpasset innleseren (#35)
+- [ ] 2026-12-07 [fellesbase-3-3b](971-2026-12-07-17-47-18-fellesbase-3-3b-og-etterproving.md) — Demo-merket bryter toppfeltet i månedsvisningen ved 1920 px (UX, Sebastian)
+- [ ] 2026-12-07 [fellesbase-3-3b](971-2026-12-07-17-47-18-fellesbase-3-3b-og-etterproving.md) — Manuell kontroll 2.4–2.6, F7/F8 og formell NFR-6-måling
+- [ ] 2026-12-07 [fellesbase-3-3b](971-2026-12-07-17-47-18-fellesbase-3-3b-og-etterproving.md) — KI-loggutkast 07.12 (fellesbase og etterprøving) venter på kontroll
