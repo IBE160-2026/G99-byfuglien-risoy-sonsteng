@@ -937,3 +937,118 @@ Senere samme dag:
 - Reviewagenten for #35 ble stoppet av en forbruksgrense (feilmeldingen nevnte «monthly spend limit»). Verktøykallene er kontrollert etterpå: bare rapportfiler skrevet.
 - **Ikke gjort:** merge, review på GitHub, kommentarer, Ready for #21/#22/#25/#26, endring av andres brancher, ekte modellkall.
 
+## Tillegg 4: arbeidsmandatet 07.12 kl. 13.39–15.30 (samme økt, Claude Sonnet 5.5)
+
+### Prompter (ordrett)
+
+> # Selvstendig arbeidsmandat – neste 30–60 minutter
+>
+> Jeg blir utilgjengelig en stund. Fortsett fra siste stoppunkt med utgangspunkt i eksisterende arbeidslogg, morgenrapport og gjenopptakelsesfil.
+>
+> Målet er maksimal fremdrift mot ferdig, integrert og testet applikasjon. Prioriter konkrete handlinger fremfor ytterligere kartlegging og rapportering.
+>
+> ## 1. Gjennomfør godkjente beslutninger
+>
+> Jeg godkjenner følgende:
+>
+> - Be om review fra Sebastian på #13, #14, #17 og relevante PR-er i #24–#29, og fra Elias på #18, #20 og #33.
+> - Kommenter på #13, #14 og #17 at testdokumentasjonen er publisert, og presenter gjenværende UX-avklaringer.
+> - Publiser verifiserte review-funn fra #16, #32, #34 og #35 som GitHub-kommentarer, slik at Elias kan begynne nødvendige rettelser. Ikke registrer formell Approve eller Request changes.
+> - Marker #21, #22, #25 og #26 som Ready for review dersom obligatoriske vilkår er oppfylt.
+> - Ferdigstill KI-loggutkastet fra parallellsporet og publiser det gjennom en Draft PR. Behold menneskelig kontrollstatus uavklart.
+> - Send Elias det tekniske fasitforslaget og den verifiserte patchen gjennom en egnet GitHub-kommentar eller annen tilgjengelig prosjektkanal.
+>
+> Jeg beslutter at eval-fasit v0.3 skal beholdes uendret. Elias tilpasser innleseren. Alle 91 aktiviteter, faglige verdier, forventede resultater og filhasher skal bevares.
+>
+> Kontroller oppdatert status før handlingene og unngå duplikater.
+>
+> ## 2. Fjern blokkeringer og klargjør integrasjon
+>
+> Gjennomgå mine gjenværende PR-er og fjern reelle blokkeringer innenfor vedtatte krav.
+>
+> Du har fullmakt til å:
+>
+> - Rette mindre feil i mine stories.
+> - Løse merge-konflikter i mine brancher.
+> - Gjennomføre nødvendig testing og KI-assistert code review.
+> - Committe og pushe verifiserte endringer på mine brancher.
+> - Opprette Draft PR-er, markere PR-er Ready for review og be om reviewere.
+> - Publisere verifiserte tekniske kommentarer.
+> - Gjennomføre lokale prøveintegrasjoner.
+>
+> Kontroller at konfliktløsninger bevarer nyere funksjonalitet og gyldig dokumentasjon. Oppdater merge-rekkefølgen etter faktisk prosjektstatus.
+>
+> Gjennomfør git fetch ved naturlige overganger og følg opp nytt arbeid fra Elias og Sebastian. Gjennomfør målrettet review av nye eller endrede review-klare PR-er.
+>
+> Behold prøveintegrasjonen på 63e0c8f urørt. Bruk isolerte worktrees ved parallelt arbeid.
+>
+> ## 3. Forbered sluttkontroll
+>
+> Når integrasjonsarbeidet er ferdig eller blokkert, prioriter:
+>
+> - Klargjøring av manuelle kontroller for Story 2.4–2.6.
+> - Story 3.9 og 3.10.
+> - Automatisert nettlesertesting.
+> - NFR-6 og måleopplegg.
+> - SM-2, C-5, SM-1 og SM-4.
+> - Nødvendig testdata, testmiljø og prosessdokumentasjon.
+>
+> Gjenbruk eksisterende arbeidsgrunnlag. Gjennomfør praktiske forberedelser og automatiserte kontroller som reduserer mitt senere arbeid. Oppdater kravsporbarheten med faktisk verifiserte resultater.
+>
+> ## 4. Fullmakt og begrensninger
+>
+> Arbeid selvstendig innenfor prosjektets BMAD-workflows, AGENTS.md, CLAUDE.md og vedtatte krav.
+>
+> Ikke stopp for rutinemessige tekniske avklaringer. Parker beslutninger som krever menneskelig godkjenning, og fortsett med uavhengige oppgaver.
+>
+> Følgende krever fortsatt godkjenning:
+>
+> - Merge av PR-er og formell menneskelig PR-godkjenning.
+> - Sebastians UX-beslutninger.
+> - Endring av krav, arkitektur eller testmetodikk, inkludert motstriden mellom AD-8 og epics.md og arkitekturavviket i Story 4.4.
+> - Menneskelig godkjenning av KI-logger og obligatoriske manuelle kontroller.
+>
+> Ikke endre andre gruppemedlemmers brancher eller eval-fasiten. Ingen destruktive Git-operasjoner, simulerte menneskelige kontroller, betalte modellkjøringer eller økning av forbruksgrenser.
+>
+> ## 5. Effektivitet og kontinuitet
+>
+> Arbeid sammenhengende i omtrent 30–60 minutter dersom det finnes nyttige oppgaver.
+>
+> Prioriter:
+>
+> 1. Fjerne PR-blokkeringer.
+> 2. Klargjøre integrasjon.
+> 3. Følge opp nytt arbeid fra Elias og Sebastian.
+> 4. Forberede sluttkontroll.
+> 5. Ferdigstille nødvendig dokumentasjon.
+>
+> Ikke gjenta tidligere undersøkelser, reviews eller tester uten konkret behov. Ikke bruk kapasitet på passiv overvåking, kosmetiske forbedringer eller unødvendige rapporter.
+>
+> Hold arbeidsloggen, KI-loggen og gjenopptakelsesfilen oppdatert. Ved forbruksgrense skal arbeidet gjenopptas ved neste nullstilling dersom automatisk gjenopptakelse er tilgjengelig.
+>
+> Når jeg kommer tilbake, ønsker jeg én kort rapport med gjennomført arbeid, publiserte endringer, testresultater, gjenværende blokkeringer, kritisk sti, nødvendige beslutninger og eventuelle avvik eller selvstendige valg.
+>
+> Ikke avslutt etter første oppgave. Fortsett så lenge det finnes nyttig arbeid innenfor mandatet, men ikke konstruer nye oppgaver bare for å fylle tiden.
+>
+> Start umiddelbart.
+
+Etter et avbrudd: «fortsett der du slapp».
+
+### Hva KI leverte
+- Publisert på GitHub, etter godkjenningen i prompten: reviewforespørsler, kommentarer på #13, #14, #17, #16, #32, #34, #35 og #21 (ingen formell review), fasitforslag med patch til #35, og Ready for #21, #22, #25 og #26.
+- #21 lagt oppå #17, og 2.x-stabelen (#25–#29) og `feat/1-6` synkronisert med merge-commits.
+- Full integrasjon 9f5a19f: typecheck og build grønne, 2169/2170 tester (kjent tidsavbrudd fra #35).
+- Automatiske nettlesertester (Edge og Chrome 158): 8/8 funksjonsscenarioer, tilleggsscenarioene B3–B7, C1, C3, C4 og C7 uten feil og C3/C4 likt med 06.12. Foreløpig NFR-6-måling under 100 ms.
+- Ren henting og `npm run demo` uten `.env`: svarer, og TEST-01–04 gir forslag.
+
+### Hva vi endret og hvorfor
+- Merge-rekkefølgen: #21 kommer nå etter #17, fordi konflikten ellers måtte løses under merge til `main`.
+- Eval-fasit v0.3 holdes uendret (Lars' beslutning i prompten).
+
+### Kontroll og avvik
+- Konfliktløsningene er kontrollert: kodefilene hadde byte-identiske input med den tidligere løsningen, og alle seksjoner i `deferred-work.md` er hele. Union-fletting ble brukt bare på `deferred-work.md` og `issues.md`.
+- Egne feil, rettet: tilleggsskriptet traff «Januar» med selektoren `/forkast|ja/`; første ren-klone-prøve testet feil branch; første analysekall ble sendt som multipart.
+- Nettverks- og sertifikatfeil ved push og fetch ca. 14.00: prøvd på nytt senere, uten å endre sertifikatkontrollen.
+- Nettlesertestene er agentkjøringer og teller ikke som manuell kontroll.
+- **Ikke gjort:** merge, formell review, endring av andres brancher, fasit, krav eller arkitektur, ekte modellkall.
+
