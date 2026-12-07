@@ -96,3 +96,5 @@ context:
 ## Oppfølging fra manuell kontroll 2026-12-07
 
 - H10 (Narrator, `bc90898`): i tabellnavigasjon leses ikke en flerdagsaktivitet på dag 2 og utover, så dagen kan virke ledig. Vurdert av Lars som forbedringsmulighet, ikke brudd på akseptansekriteriene i 2.2 eller NFR-7. Eier: Lars. Ingen kodeendring vedtatt.
+- 2.5, Narrator på «advarsel sammen med feltfeil»: **uverifisert**, utsatt hit (godkjent av Lars 2026-12-07). Automatiske tester dekker innholdet, ikke opplesningen. Eier: Lars.
+- H11: slettemeldingen leses med betydelig forsinkelse (etter sidetittel og innhold øverst). Meldingen kunngjøres, så kravet er oppfylt. Ses sammen med N2. Eier: Lars.
