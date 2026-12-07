@@ -79,3 +79,17 @@ Arbeide selvstendig (Elias borte til kl. 22): synke branch-stabelen, merge det s
 - Lars: rette M1 på #22 (eller føre det som utsatt), og ta med løsningen av 1.4/2.1 og `2806fb1` inn i 2.x.
 - Story 4.3 står `backlog` i `sprint-status.yaml` selv om PR #37 er åpen; settes av `bmad-code-review`.
 - KI-loggutkastet for kveldsøkten (`/tmp/ki-logg-utkast-2026-12-07-kveld.md`) venter på godkjenning.
+
+## 2026-12-07 kl. 19:29 — Elias
+
+### Oppgave
+Svare Lars på #35 om hvilken KI-instruksjon som fryses før fasiten publiseres.
+
+### Plan
+- Kontrollere at instruksjonsfilen er uendret, deretter kommentere på PR-en.
+
+### Resultat
+- Elias bekreftet `prompts/analyse/system.v2.md` i #37 (blob `fa4554e`, uendret fra `31f104e` til `acb0123`). Svart på #35; #37 er ikke merget.
+
+### Åpne punkter
+- Si fra til Lars på #35 når #37 er merget. Evalueringen må kjøres med #37 inne.
