@@ -1,6 +1,6 @@
 # Sprint Change Proposal 2026-12-07: komposisjon i `npm run eval`
 
-- **Status:** Foreslått. Ikke godkjent; arkitekturspinen og `AGENTS.md` er ikke endret.
+- **Status:** Avventer gruppevedtak. Godkjent av Elias Wahlquist Sønsteng 2026-12-07; formell godkjenning fra Lars og Sebastian gjenstår. Arkitekturspinen og `AGENTS.md` er ikke endret.
 - **Utløser:** Story 4.4, funn F1 i code review og punkt 4 i review av PR #35 (Lars Tellef Risøy 2026-12-07)
 - **Modus:** batch, avgrenset. Utarbeidet av KI-agent (Claude Code); `checklist.md` i `bmad-correct-course` er ikke gjennomgått punkt for punkt.
 - **Godkjennes av:** gruppen, eller Elias Wahlquist Sønsteng hvis gruppen har gitt arkitekturansvaret fullmakt (endring i vedtatt arkitektur)

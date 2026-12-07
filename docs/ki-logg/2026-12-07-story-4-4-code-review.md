@@ -39,7 +39,7 @@ Fire underagenter gjennomgikk diffen uavhengig, og funnene ble kontrollert mot k
 
 ## Tillegg 2026-12-07: den andre gjennomgangen
 
-**Ikke kontrollert ennå.** Tillegget er skrevet av Claude Code etter review av PR #35 og venter på kontroll av et gruppemedlem.
+**Kontrollert av Elias Wahlquist Sønsteng (godkjent 2026-12-07).** Tillegget er skrevet av Claude Code etter review av PR #35.
 
 **KI-verktøy:** Claude Code, én fersk økt uten underagenter. Samme økt implementerte deretter Story 4.3.
 

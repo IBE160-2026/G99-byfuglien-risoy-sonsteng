@@ -39,7 +39,7 @@ To KI-økter skrev i samme arbeidstre samtidig, noe som ble oppdaget da `fasit.t
 
 ## Tillegg 2026-12-07: nattøktens prompt og en rettelse
 
-**Ikke kontrollert ennå.** Tillegget er skrevet av Claude Code etter review av PR #35 og venter på kontroll av et gruppemedlem.
+**Kontrollert av Elias Wahlquist Sønsteng (godkjent 2026-12-07).** Tillegget er skrevet av Claude Code etter review av PR #35.
 
 **Rettelse:** `eval-rapporter/.gitkeep` fantes fra før og er ikke levert i denne økten.
 
@@ -188,4 +188,4 @@ Avslutt først når alt nyttig og gjennomførbart arbeid innenfor mandatet er fe
 Start nå.
 ````
 
-Nattøkten stoppet på forbruksgrensen før den hadde fullført planen (se «Kontroll og avvik»).
+Nattøkten stoppet på forbruksgrensen før den hadde fullført planen (se sesjonsloggen `.logs/elias-wahlquist-sonsteng/986-2026-12-07-09-58-00-story-4-4-evalueringsverktoy.md`).
