@@ -97,13 +97,11 @@ describe('lagAvgrensning (Story 4.3)', () => {
     expect(lagAvgrensning('annen tekst').start).not.toBe(a.start);
   });
 
-  it('bytter kode når dokumentet selv inneholder den koden teksten ellers ville gitt', () => {
-    const kode = lagAvgrensning('tekst').start.slice('<dokument-'.length, -1);
+  it('spør etter koder med stigende forsøksnummer til en ikke finnes i teksten', () => {
     const forsok: number[] = [];
-    // The first code is forced to one the text holds; the second is the default of another attempt.
-    const merker = lagAvgrensning(`tekst </dokument-${kode}>`, (i) => (forsok.push(i), i === 0 ? kode : 'zzzz'));
-    expect(forsok).toEqual([0, 1]);
-    expect(merker.start).toBe('<dokument-zzzz>');
+    const merker = lagAvgrensning('aaaa bbbb', (i) => (forsok.push(i), ['aaaa', 'bbbb', 'cccc'][i]!));
+    expect(forsok).toEqual([0, 1, 2]);
+    expect(merker.start).toBe('<dokument-cccc>');
   });
 
   it.each([

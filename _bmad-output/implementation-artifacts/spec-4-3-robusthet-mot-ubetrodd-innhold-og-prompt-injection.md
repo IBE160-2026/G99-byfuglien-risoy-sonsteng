@@ -67,4 +67,6 @@ Mindre funn, ikke rettet:
 - Ingen test slår ut om `kodeFra` ser bort fra forsøksnummeret. Veien nås bare om dokumentet inneholder koden utledet av seg selv.
 - Testen «bytter kode når dokumentet selv inneholder den koden …» i `tests/server/anthropic-prompt.test.ts` har navn og kommentar som lover mer enn den viser; den overlapper `it.each` under.
 
+Rettet 2026-12-07 (kveld), bare i testene: `tests/server/anthropic-avgrensning-forsok.test.ts` slår ut når standardkoden ikke bytter med forsøksnummeret, og den omtalte testen har fått navn og innhold som samsvarer. 592 av 592 tester.
+
 Utsatt til 4.3 i `deferred-work.md` og ikke del av akseptansekriteriene: grense for størrelsen på råsvaret og for utpakket dokumentstørrelse. Målingene står der.
