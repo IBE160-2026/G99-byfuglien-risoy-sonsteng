@@ -47,3 +47,4 @@
 - [ ] 2026-12-07 [fellesbase-3-3b](971-2026-12-07-17-47-18-fellesbase-3-3b-og-etterproving.md) — Demo-merket bryter toppfeltet i månedsvisningen ved 1920 px (UX, Sebastian)
 - [ ] 2026-12-07 [fellesbase-3-3b](971-2026-12-07-17-47-18-fellesbase-3-3b-og-etterproving.md) — Manuell kontroll 2.4–2.6, F7/F8 og formell NFR-6-måling
 - [ ] 2026-12-07 [fellesbase-3-3b](971-2026-12-07-17-47-18-fellesbase-3-3b-og-etterproving.md) — KI-loggutkast 07.12 (fellesbase og etterprøving) venter på kontroll
+- [ ] 2026-12-07 [fellesbase-3-3b](971-2026-12-07-17-47-18-fellesbase-3-3b-og-etterproving.md) — Synkroniser #29 med 4427562 etter manuell kontroll; legg inn fasit v0.3; godkjenn TEKNISK-03

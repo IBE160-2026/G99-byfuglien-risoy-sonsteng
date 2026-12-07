@@ -22,3 +22,20 @@ Klargjøre manuell kontroll 2.4–2.6, deretter arbeide selvstendig med review, 
 - Beslutninger for 1.4 (tegnforklaring) og 2.2/2.3 (WCAG 2.5.3).
 - Kjerneflyten 3.3b–3.8 er ikke publisert.
 - KI-loggutkastet for økten venter på kontroll.
+
+## 2026-12-07 kl. 18:20 — Lars Tellef Risøy
+
+### Oppgave
+Selvstendig arbeid: programmering, testing og ferdigstilling mens Lars var borte.
+
+### Plan
+- UX-forslag i egen worktree, reisetest, 3.9/3.10, NFR-6, oppfølging av Elias' reviews, prøveintegrasjon.
+
+### Resultat
+- Pushet: 2806fb1 (#17), 4427562 (#28), e3ebdc3 (#18), f357a49 (#30), fc4ac55 (test/e2e-kjerneflyt-api).
+- Lokalt: forslag/ux-2x (2501d0e). Kommentarer på #17, #35, #37; beskrivelsen av #20 oppdatert.
+- Prøveintegrasjon med 4.1–4.4: 2214/2214 (fec6daf).
+
+### Åpne punkter
+- #29 må synkroniseres med 4427562 etter den manuelle kontrollen.
+- Fasit v0.3 og TEKNISK-03 venter på Lars.
