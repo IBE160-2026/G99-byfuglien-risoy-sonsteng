@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 11-28-2026 17:58
-last_updated: 12-06-2026 00:30
+last_updated: 12-06-2026 12:00
 project: G99-byfuglien-risoy-sonsteng
 project_key: NOKEY
 tracking_system: file-system
@@ -54,22 +54,22 @@ development_status:
   epic-2-retrospective: optional
 
   epic-3: in-progress
-  3-1-demo-modus-med-fiktive-testdokumenter-og-demo-svar: in-progress
-  3-2-aktivitetsforslag-med-feltstatus-og-verifiserte-kildeutdrag: in-progress
-  3-3a-analyse-api-med-tydelige-avvisninger: in-progress
+  3-1-demo-modus-med-fiktive-testdokumenter-og-demo-svar: done
+  3-2-aktivitetsforslag-med-feltstatus-og-verifiserte-kildeutdrag: done
+  3-3a-analyse-api-med-tydelige-avvisninger: done
   3-3b-laste-opp-dokument-og-se-analysen-i-f6: backlog
   3-4-gjennomgå-forslag-med-kildeutdrag: backlog
   3-5-redigere-godkjenne-og-avvise-forslag: backlog
   3-6-gjennomgangen-holdes-aktiv-på-tvers-av-visninger: backlog
-  3-7a-atomisk-fullføring-på-serveren: backlog
+  3-7a-atomisk-fullføring-på-serveren: review
   3-7b-oppsummering-og-fullføring-i-klienten: backlog
   3-8-forkaste-gjennomgangen: backlog
   3-9-sensorens-vei-readme-og-demo-fra-ren-klone: backlog
   3-10-tastatur-og-tilgjengelighetskontroll-av-kjerneflyten: backlog
   epic-3-retrospective: optional
 
-  epic-4: backlog
-  4-1-analysere-dokument-med-anthropic-språkmodellen: backlog
+  epic-4: in-progress
+  4-1-analysere-dokument-med-anthropic-språkmodellen: review
   4-2-tidsgrense-nytt-forsøk-og-feilmeldinger-ved-analyse: backlog
   4-3-robusthet-mot-ubetrodd-innhold-og-prompt-injection: backlog
   4-4-måle-ki-kvalitet-mot-fasit-med-npm-run-eval: backlog

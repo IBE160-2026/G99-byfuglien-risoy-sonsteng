@@ -2,6 +2,8 @@ import express from 'express';
 import type { Server } from 'node:http';
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { FeilSvar } from '../../shared/api';
+import { ANALYSEMELDINGER } from '../../shared/feilkoder';
+import { LeverandorFeil } from '../../server/core/ports';
 import { ApiError } from '../../server/http/api-error';
 import { errorHandler } from '../../server/http/error-handler';
 import { closeServer, rawRequest, startTestServer } from './helpers';
@@ -18,6 +20,9 @@ describe('global error handler', () => {
     });
     app.get('/api-feil', () => {
       throw new ApiError(422, 'VALIDATION_FAILED', 'Tittel mangler. Fyll inn tittel.', [{ felt: 'tittel' }]);
+    });
+    app.get('/leverandor/:type', (req) => {
+      throw new LeverandorFeil(req.params.type as LeverandorFeil['feiltype'], req.params.type === 'nettverk' ? undefined : 429);
     });
     app.use(errorHandler);
     ({ server, port } = await startTestServer(app));
@@ -49,6 +54,21 @@ describe('global error handler', () => {
     expect(logged[0]).not.toContain('hemmelig');
     expect(logged[0]).not.toContain('sk-test');
     expect(logged[0]).not.toMatch(/\bat\s/);
+  });
+
+  it.each([
+    ['rate_limit', 'LeverandorFeil (rate_limit, HTTP 429)'],
+    ['nettverk', 'LeverandorFeil (nettverk)'],
+  ])('turns a provider error (%s) into ANALYSIS_FAILED and logs only the type and HTTP status', async (type, logglinje) => {
+    const logged: string[] = [];
+    vi.spyOn(console, 'error').mockImplementation((...args: unknown[]) => {
+      logged.push(args.map(String).join(' '));
+    });
+
+    const res = await rawRequest(port, { path: `/leverandor/${type}` });
+    expect(res.status).toBe(502);
+    expect(JSON.parse(res.body)).toEqual({ code: 'ANALYSIS_FAILED', message: ANALYSEMELDINGER.ANALYSIS_FAILED });
+    expect(logged).toEqual([`Serverfeil ved GET /leverandor/${type}: ${logglinje}`]);
   });
 
   it('keeps status, code, message and details from ApiError', async () => {
