@@ -21,3 +21,17 @@ Parallelt arbeidsspor 06.–07.12: etterprøving, PR-klargjøring, review av Eli
 - Kontroll og godkjenning av KI-loggen (PR #36) og de øvrige KI-loggutkastene.
 - Kjerneflyten 3.3b–3.8 finnes ikke på origin.
 - Elias: rettelser i #32, #34 og #35 (v0.3 leses uendret).
+
+## 2026-12-07 kl. 17:33 — Lars Tellef Risøy
+
+### Oppgave
+Avslutte contexten og sikre grunnlaget for neste økt.
+
+### Plan
+- Oppdatere `90-GJENOPPTAKELSE.md`, KI-logg og sesjonslogg. Ingen testing eller GitHub-endringer.
+
+### Resultat
+Gjenopptakelsesfila har endelig status. KI-loggen har fått avslutningen (fortsatt ikke kontrollert).
+
+### Åpne punkter
+- Ingen nye.
