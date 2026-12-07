@@ -1,4 +1,5 @@
 import type { RequestHandler } from 'express';
+import { forbidden } from './api-error';
 
 /**
  * AD-1: reject (403) every request whose Host header is not
@@ -13,5 +14,6 @@ export const hostCheck: RequestHandler = (req, res, next) => {
     next();
     return;
   }
-  res.status(403).type('text/plain; charset=utf-8').send('Forbudt: ukjent vertsnavn.');
+  // [FORELØPIG] wording.
+  next(forbidden('Forespørselen ble avvist fordi adressen ikke er appens egen. Åpne appen på adressen terminalen viser, og prøv igjen.'));
 };

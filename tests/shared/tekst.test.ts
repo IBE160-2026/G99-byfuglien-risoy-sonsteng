@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { MAX_NOTE_CHARS } from '../../shared/grenser';
-import { rensTekst, tellTegn } from '../../shared/tekst';
+import { rensTekst, sammenligningsnokkel, tellTegn } from '../../shared/tekst';
 
 describe('tellTegn (AD-12)', () => {
   it('teller kodepunkter', () => {
@@ -53,5 +53,32 @@ describe('rensTekst', () => {
     expect(rensTekst(tekst)).toBe(tekst);
     const lang = 'x'.repeat(MAX_NOTE_CHARS + 500);
     expect(rensTekst(lang)).toBe(lang);
+  });
+});
+
+describe('sammenligningsnokkel (AD-11, FR-28)', () => {
+  it('slår sammen alt hvitt rom til ett mellomrom og trimmer', () => {
+    for (const tekst of ['a\r\n\r\nb', 'a  b', 'a b', ' a b ']) {
+      expect(sammenligningsnokkel(tekst)).toBe('a b');
+    }
+  });
+
+  it('behandler tabulator, linjeskift og U+00A0 som hvitt rom', () => {
+    expect(sammenligningsnokkel('a\tb\nc\u00a0d\r e')).toBe('a b c d e');
+    expect(sammenligningsnokkel('\u00a0\n\t ')).toBe('');
+  });
+
+  it('endrer ikke store/små bokstaver eller tegnsetting', () => {
+    const nokkel = sammenligningsnokkel('a b');
+    expect(sammenligningsnokkel('A b')).not.toBe(nokkel);
+    expect(sammenligningsnokkel('a b.')).not.toBe(nokkel);
+    expect(sammenligningsnokkel('A b.')).toBe('A b.');
+  });
+
+  it('gir lik nøkkel for samme tekst i NFD og NFC', () => {
+    const nfc = 'Øvelse på Rena, møte kl. 18'.normalize('NFC');
+    const nfd = nfc.normalize('NFD');
+    expect(nfd).not.toBe(nfc);
+    expect(sammenligningsnokkel(nfd)).toBe(sammenligningsnokkel(nfc));
   });
 });
