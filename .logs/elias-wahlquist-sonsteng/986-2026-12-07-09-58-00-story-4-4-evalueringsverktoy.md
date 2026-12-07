@@ -13,10 +13,11 @@ Sjekke status på main og PR-er, gi PR #17 en uavhengig review, og lage Story 4.
 - **PR #17:** 1 beslutningspunkt og 2 lave patch-funn, 25 avvist. D1: advarselen etter ukjent utfall følger ikke feltet i `aria-describedby` ved klientfeil. P1: `setVarsletFelt(null)` i `lagre()` er ikke dekket av test. P2: fokus kan gå tapt etter «Fortsett redigeringen» (`forrige !== document.body`; nettleseratferden er ikke bekreftet). Ingenting er postet; tester og app ble ikke kjørt i reviewen.
 - **Story 4.4:** `scripts/eval.ts` og `scripts/eval/`, valgfri `onBruk`-hook i Anthropic-adapteren, `eval`-skript, README-avsnitt. Elias godkjente specen ved CHECKPOINT 1.
 - En autonom nattøkt skrev i samme arbeidstre samtidig: den skrev om `scripts/eval/fasit.ts` og committet `4ae8d1d` og `29954c0` før den stoppet på forbruksgrensen. Notatene ligger i `~/nattarbeid-elias-2026-12-06/`. Elias valgte at den interaktive økten fullfører.
-- 2026-12-07: rapporten rettet mot akseptansekriteriene (forslag og fasit side om side, matchingen beskrevet, feltkoder per kjøring, andel manglende ansvarsområde), og en test viser at eval og `POST /api/analyze` gir samme forslag. Disse endringene og spec-oppdateringen er ukommittert.
+- 2026-12-07: rapporten rettet mot akseptansekriteriene (forslag og fasit side om side, matchingen beskrevet, feltkoder per kjøring, andel manglende ansvarsområde), og en test viser at eval og `POST /api/analyze` gir samme forslag.
 - Verifisert 2026-12-07: `npm run typecheck`, `npm test` (723 tester) og `npm run build` grønne; `npm run eval` uten nøkkel gir kode 1 og norsk melding. Ingen kjøring mot ekte modell.
 - Story 4.4 står `in-progress`.
-- KI-loggen er godkjent av Elias 2026-12-07 og lagret i `docs/ki-logg/2026-12-06-story-4-4-evalueringsverktoy.md` (ukommittert).
+- Senere 2026-12-07: alt committet og `feat/4-4-evalueringsverktoy` pushet til origin, uten PR (typecheck, 723 tester, build grønne rett før). #8–#10 er merget; #32 har konflikt mot `main` i `issues.md`, `deferred-work.md` og `sprint-status.yaml` (ingen kodefiler). #17 har nye commits siden reviewen, bare dokumentasjon, så funnene gjelder fortsatt. Meldingsutkast til Lars og Sebastian er gitt til Elias, ikke sendt av KI.
+- KI-loggen er godkjent av Elias 2026-12-07 og lagret i `docs/ki-logg/2026-12-06-story-4-4-evalueringsverktoy.md`.
 
 ### Åpne punkter
 - `bmad-code-review` av Story 4.4 i fersk økt; se særlig `matching.ts` og `feltvurdering.ts`.
