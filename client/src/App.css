@@ -29,8 +29,9 @@
   padding: var(--space-1) var(--space-2);
 }
 
-/* The vertical padding is part of the wheel's size rule (arshjul/Arshjul.tsx),
-   as is the height of the top bar above. */
+/* The vertical padding is part of the wheel's size rule (arshjul/Arshjul.tsx):
+   the wheel measures what stands above it, the top bar and the message strip,
+   and assumes the same padding below. */
 .app-main {
   flex: 1;
   padding: var(--space-3) var(--space-4);

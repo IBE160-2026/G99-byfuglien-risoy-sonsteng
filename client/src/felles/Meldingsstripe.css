@@ -1,0 +1,17 @@
+/* Message strip (DESIGN.md › Meldingsstripe). Uses only the tokens from styles/global.css. */
+
+.meldingsstripe {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-gap);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-panel);
+  border: 1px solid var(--color-line-hairline);
+  font: var(--font-body);
+}
+
+.meldingsstripe__innhold {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}

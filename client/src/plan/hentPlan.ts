@@ -1,12 +1,12 @@
 /**
  * Fetches the whole plan with GET /api/activities (AD-17), with a client
- * deadline. Every way of not getting the plan ends in «feil»; the server's code
- * and message are included when its error answer can be read. Never rejects and
- * never repeats the call.
+ * deadline; used at startup and after saving. Every way of not getting the plan
+ * ends in «feil»; the server's code and message are included when its error
+ * answer can be read. Never rejects and never repeats the call.
  */
 import { AktiviteterSvar, FeilSvar, type Aktivitet } from '../../../shared/api';
 import type { Feilkode } from '../../../shared/feilkoder';
-import { HENTE_FRIST_MS } from '../../../shared/grenser';
+import { medFrist } from '../lagring/medFrist';
 
 export type Henteutfall =
   | { utfall: 'hentet'; aktiviteter: Aktivitet[] }
@@ -26,19 +26,6 @@ async function hentOgTolk(signal: AbortSignal): Promise<Henteutfall> {
   return feil.success ? { utfall: 'feil', code: feil.data.code, message: feil.data.message } : MISLYKTES;
 }
 
-export async function hentPlan(): Promise<Henteutfall> {
-  const avbryter = new AbortController();
-  let tidtaker: ReturnType<typeof setTimeout> | undefined;
-  // The deadline settles the result itself, so it holds even if the call never does.
-  const frist = new Promise<Henteutfall>((resolve) => {
-    tidtaker = setTimeout(() => {
-      resolve(MISLYKTES);
-      avbryter.abort();
-    }, HENTE_FRIST_MS);
-  });
-  try {
-    return await Promise.race([hentOgTolk(avbryter.signal).catch(() => MISLYKTES), frist]);
-  } finally {
-    clearTimeout(tidtaker);
-  }
+export function hentPlan(): Promise<Henteutfall> {
+  return medFrist((signal) => hentOgTolk(signal).catch(() => MISLYKTES), MISLYKTES);
 }
