@@ -148,6 +148,8 @@ Code review 2026-12-06 (andre runde; `bmad-code-review`, fire lag som underagent
 
 **Etter review 2026-12-06:** `npm run typecheck` grønn; `npm test` 1052 grønne (40 filer; `dato.test.ts` alene 0,8 s), `npm run build` grønn.
 
+**Etterkontroll av prosessavvik (2026-12-06).** Reviewen (bmad-code-review, natt til 2026-12-06) hoppet over workflowens CHECKPOINT i steg 1 og HALT-ene i steg 4 under forhåndsgodkjenningen B11, og satte status `review` der steg 6 ville satt `done`. Lars Tellef Risøy valgte 2026-12-06 etterkontroll framfor ny review, og bekreftet samme dag patchhåndteringen (de tre patchene over). Status står som `review` selv om decision-needed (B18) er åpen; det avviker fra workflowen og avklares når Sebastian har tatt stilling til B18.. Statusregelen er presisert av Lars samme dag: når alle patcher og decision-needed er løst, settes `review`; `done` først når prosjektets DoD er oppfylt. Bekreftelsen er lagt fram av KI-agenten som et eget stoppunkt; den er ikke etterkonstruert som om stoppene ble holdt i reviewen.
+
 ## Design Notes
 
 - **Avgjort av agenten innenfor Lars' utvidede forhåndsgodkjenning 2026-12-02 (ikke gjennomlest):** plasseringen av «Valgt:» (under hjulet, ikke i sektoren), fokus etter «Til årsvisning», spesifikasjonens lengde (ikke talt) og rekkefølgen under.
