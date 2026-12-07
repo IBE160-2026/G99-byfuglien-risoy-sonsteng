@@ -143,9 +143,8 @@ describe('månedsnavigasjonen: stil', () => {
       expect(knapp(navn).classList.contains('manedsnavigasjon__nabo')).toBe(true);
     }
     const bred = /@media \(min-width: (\d+)px\) \{((?:[^{}]*\{[^}]*\})*)\s*\}/.exec(css);
-    // Not at 1366 px, where the bar would not fit on one line, but on a 1920 px screen.
-    expect(Number(bred?.[1])).toBeGreaterThan(1366);
-    expect(Number(bred?.[1])).toBeLessThanOrEqual(1920);
+    // The demo laptop is 1366 px wide; the buttons must stand still there too (approved 2026-12-07).
+    expect(Number(bred?.[1])).toBe(1366);
     // The neighbour buttons also hold the arrow, so their width adds a target size to the text.
     expect(/\.manedsnavigasjon__nabo\s*\{([^}]*)\}/.exec(bred?.[2] ?? '')?.[1]).toMatch(
       /min-width: calc\([\d.]+em \+ var\(--space-target-min\)\)/,
