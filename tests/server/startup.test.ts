@@ -17,7 +17,9 @@ const repoRoot = path.resolve(import.meta.dirname, '../..');
 function startMain(args: string[], env: Record<string, string>, nodeArgs: string[] = []): ChildProcess {
   const childEnv: NodeJS.ProcessEnv = { ...process.env };
   for (const key of Object.keys(childEnv)) {
-    if (key === 'DEMO_MODE' || key.startsWith('ANTHROPIC_')) delete childEnv[key];
+    // Windows reads environment names case-insensitively, so compare in one case.
+    const navn = key.toUpperCase();
+    if (navn === 'DEMO_MODE' || navn.startsWith('ANTHROPIC_')) delete childEnv[key];
   }
   Object.assign(childEnv, env);
   return spawn(process.execPath, ['--import', 'tsx', ...nodeArgs, 'server/main.ts', ...args], {

@@ -133,3 +133,4 @@ Runde 1, 2026-12-05: tre underagenter (BH = blindjeger, EC = kanttilfeller, VG =
 
 **Manual checks:**
 - Elias, med egen `.env`: `npm start`, analyser ett fiktivt testdokument mot ekte modell og gå gjennom forslagene i F7; noter dato, modell, instruksjonsversjon og utfall. Ikke verifisert før gjort og notert.
+- Status 2026-12-07: ikke utført (ingen API-nøkkel). Utsettelsen og F7-/årshjuldelen av kriteriene er ført i `deferred-work.md`.

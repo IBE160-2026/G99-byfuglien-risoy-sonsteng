@@ -8,7 +8,7 @@ const IMPORT = /(?:from\s+|import\s*\(\s*|require\s*\(\s*|import\s+)['"]@anthrop
 
 function kildefiler(mappe: string): string[] {
   return readdirSync(path.join(repoRoot, mappe), { recursive: true, encoding: 'utf8' })
-    .filter((fil) => /\.(ts|tsx|mts|js|mjs)$/.test(fil))
+    .filter((fil) => /\.(ts|tsx|mts|cts|js|jsx|mjs|cjs)$/.test(fil))
     .map((fil) => path.posix.join(mappe, fil.split(path.sep).join('/')));
 }
 
