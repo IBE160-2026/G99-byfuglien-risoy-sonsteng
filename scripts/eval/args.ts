@@ -4,6 +4,8 @@ export interface EvalArgumenter {
   runs: number;
   prisInn?: number;
   prisUt?: number;
+  /** Check the fasit files and print the hashes; no key, no analyses. */
+  sjekkFasit?: true;
 }
 
 /** Testplan §3: five runs per document and model. */
@@ -19,10 +21,15 @@ function lesTall(verdi: string | undefined): number | undefined {
 export function lesArgumenter(argv: readonly string[]): EvalArgumenter | { feil: string } {
   const verdier = new Map<string, string | undefined>();
   const KJENTE = ['--runs', '--pris-inn', '--pris-ut'];
+  let sjekkFasit = false;
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i]!;
+    if (arg === '--sjekk-fasit') {
+      sjekkFasit = true;
+      continue;
+    }
     const [navn, ...rest] = arg.split('=');
-    if (!KJENTE.includes(navn!)) return { feil: `Ukjent argument «${arg}». Gyldige: --runs, --pris-inn og --pris-ut.` };
+    if (!KJENTE.includes(navn!)) return { feil: `Ukjent argument «${arg}». Gyldige: --runs, --pris-inn, --pris-ut og --sjekk-fasit.` };
     if (rest.length > 0) verdier.set(navn!, rest.join('='));
     else verdier.set(navn!, argv[++i]);
   }
@@ -39,13 +46,24 @@ export function lesArgumenter(argv: readonly string[]): EvalArgumenter | { feil:
   if (verdier.has('--pris-inn') !== verdier.has('--pris-ut')) {
     return { feil: 'Oppgi både --pris-inn og --pris-ut (pris per million tokens), eller ingen av dem.' };
   }
-  if (!verdier.has('--pris-inn')) return { runs };
+  const felles = sjekkFasit ? { runs, sjekkFasit: true as const } : { runs };
+  if (!verdier.has('--pris-inn')) return felles;
   const prisInn = lesTall(verdier.get('--pris-inn'));
   const prisUt = lesTall(verdier.get('--pris-ut'));
   if (prisInn === undefined || prisUt === undefined || prisInn < 0 || prisUt < 0) {
     return { feil: '--pris-inn og --pris-ut må være tall som ikke er negative (pris per million tokens).' };
   }
-  return { runs, prisInn, prisUt };
+  return { ...felles, prisInn, prisUt };
+}
+
+/**
+ * Without «--», npm keeps the flags for itself and only tells the script through
+ * npm_config_*. Then the default of five paid runs per document would start.
+ */
+export function flaggUtenSkille(env: Readonly<Record<string, string | undefined>>): string | undefined {
+  const tatt = ['runs', 'pris_inn', 'pris_ut', 'sjekk_fasit'].filter((n) => env[`npm_config_${n}`] !== undefined);
+  if (tatt.length === 0) return undefined;
+  return `npm tok --${tatt[0]!.replaceAll('_', '-')} selv. Flagg til skriptet må stå etter «--», for eksempel: npm run eval -- --runs 1. Ingen kall er sendt.`;
 }
 
 export function kontrollerMiljo(

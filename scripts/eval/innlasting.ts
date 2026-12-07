@@ -7,11 +7,39 @@ import { readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { formatFraInnhold } from '../../server/core/analyse';
 import type { TextExtractor } from '../../server/core/ports';
-import { rensTekst } from '../../shared/tekst';
-import { kontrollerFasit, lesFasit, sha256 } from './fasit';
+import { rensTekst, sammenligningsnokkel } from '../../shared/tekst';
+import { kontrollerFasit, lesFasit, sha256, teksthash } from './fasit';
 import type { LastetFasit } from './typer';
 
 const ENDELSE = '.fasit.json';
+
+export interface Dokumenthash {
+  /** As `dokument.fil` in a fasit: a path from the project root. */
+  fil: string;
+  filhash: string;
+  /** Missing when the document has no text that can be read. */
+  teksthash?: string;
+}
+
+/** The two hashes of every document directly in testdata/, for whoever writes a fasit. */
+export async function dokumenthasher(rot: string, extractor: TextExtractor): Promise<Dokumenthash[]> {
+  const mappe = path.join(rot, 'testdata');
+  const navn = (await readdir(mappe)).filter((n) => /\.(docx|pdf)$/i.test(n)).sort();
+  const ut: Dokumenthash[] = [];
+  for (const n of navn) {
+    const bytes = await readFile(path.join(mappe, n));
+    const hash: Dokumenthash = { fil: `testdata/${n}`, filhash: sha256(bytes) };
+    const format = formatFraInnhold(bytes);
+    try {
+      const tekst = format === undefined ? '' : rensTekst(await extractor.trekkUt(bytes, format));
+      if (sammenligningsnokkel(tekst) !== '') hash.teksthash = teksthash(tekst);
+    } catch {
+      // Unreadable: listed without a text hash.
+    }
+    ut.push(hash);
+  }
+  return ut;
+}
 
 /** A path from the project root that stays under testdata/ and uses forward slashes. */
 function dokumentSti(rot: string, fil: string): string | undefined {

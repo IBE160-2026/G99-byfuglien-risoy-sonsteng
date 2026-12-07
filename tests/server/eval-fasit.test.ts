@@ -195,3 +195,32 @@ describe('hashene (AD-11)', () => {
     expect(sjekket).toHaveLength(4);
   });
 });
+
+describe('rettelser etter code review (Story 4.4)', () => {
+  const med = (over: Parameters<typeof fasitAktivitet>[0]) => kontroller(fasitMedRiktigeHasher([fasitAktivitet(over)])).join('\n');
+
+  it('avviser en kategori utenfor listen også i akseptert', () => {
+    expect(med({ id: 'D1', kategori: fasitFelt('Ø', 'ok', ['X']) })).toMatch(/D1.*kategori.*«X»/s);
+    expect(med({ kategori: fasitFelt('Ø', 'ok', ['A']) })).toBe('');
+  });
+
+  it('avviser et anker som er kortere enn 10 tegn, så «Rena» ikke treffer tilfeldig', () => {
+    expect(med({ id: 'D2', kildeankre: ['Rena'] })).toMatch(/D2.*for kort.*«Rena»/s);
+    expect(med({ kildeankre: ['Skyteøvels'] })).toBe('');
+  });
+
+  it('avviser tittel og ansvarsområde uten verdi når statusen ikke er «manglende»', () => {
+    expect(med({ id: 'D3', tittel: fasitFelt(' ') })).toMatch(/D3.*tittel.*mangler verdi/s);
+    expect(med({ id: 'D4', ansvarsomrade: fasitFelt('', 'usikker') })).toMatch(/D4.*ansvarsomrade.*mangler verdi/s);
+  });
+
+  it('skriver avvisningene fra skjemaet på norsk', () => {
+    const rå = JSON.parse(JSON.stringify(lagFasit())) as Record<string, unknown> & { aktiviteter: { startdato: { status: string } }[] };
+    rå.aktiviteter[0]!.startdato.status = 'ugyldig';
+    rå.ekstra = 1;
+    delete rå.laget_av;
+    const tekst = (lesFasit(rå, FIL) as { feil: string[] }).feil.join('\n');
+    expect(tekst).not.toMatch(/Invalid|Unrecognized|expected/);
+    expect(tekst).toMatch(/Ukjent nøkkel/);
+  });
+});

@@ -40,7 +40,8 @@ const tall = (n: number) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/
 const sek = (ms: number) => `${(ms / 1000).toFixed(1).replace('.', ',')} s`;
 const prosent = (andel: number) => `${Math.round(andel * 100)} %`;
 const penger = (n: number) => n.toFixed(4).replace('.', ',');
-const celle = (tekst: string) => tekst.replace(/\|/g, '\\|').replace(/\s*\n\s*/g, ' ');
+/** Keeps model and fasit text on one line and inside its table cell. */
+const celle = (tekst: string) => tekst.replace(/\|/g, '\\|').replace(/\s*[\r\n]+\s*/g, ' ');
 const rad = (...celler: string[]) => `| ${celler.map(celle).join(' | ')} |`;
 const tabell = (hode: string[], rader: string[][]) => [rad(...hode), rad(...hode.map(() => '---')), ...rader.map((r) => rad(...r))].join('\n');
 const spenn = (s: Spenn | undefined) => (s === undefined ? '–' : s.min === s.max ? String(s.min) : `${s.min}–${s.max}`);
@@ -48,7 +49,10 @@ const spenn = (s: Spenn | undefined) => (s === undefined ? '–' : s.min === s.m
 const vellykkede = (d: DokumentResultat) => d.kjoringer.filter((k): k is VellykketKjoring => k.utfall === 'vellykket');
 const feilede = (d: DokumentResultat) => d.kjoringer.filter((k): k is FeiletKjoring => k.utfall === 'feilet');
 
-const TALLRADER: [string, string][] = [
+export const TALLRADER: readonly [string, string][] = [
+  ['Falsk sikkerhet i hovedtreff', 'falskSikkerhet.hovedtreff'],
+  ['Falsk sikkerhet i duplikater', 'falskSikkerhet.duplikater'],
+  ['Felt presentert som ok i feilaktige forslag', 'falskSikkerhet.feilaktige'],
   ['Aktiviteter i fasit', 'antallFasit'],
   ['Funnet', 'funnet'],
   ['Ikke funnet', 'ikkeFunnet'],
@@ -58,24 +62,26 @@ const TALLRADER: [string, string][] = [
   ['Duplikater', 'duplikater'],
   ['Startdato riktig, alle funnet', 'datoer.alle.startdatoRiktig'],
   ['Sluttdato riktig, alle funnet', 'datoer.alle.sluttdatoRiktig'],
+  ['Frister i fasit', 'iFasit.frister'],
   ['Funnet frister (antall)', 'datoer.frister.antall'],
   ['Startdato riktig, frister', 'datoer.frister.startdatoRiktig'],
   ['Sluttdato riktig, frister', 'datoer.frister.sluttdatoRiktig'],
+  ['Aktiviteter med ufullstendig dato i fasit', 'iFasit.ufullstendige'],
   ['Funnet med ufullstendig dato (antall)', 'datoer.ufullstendige.antall'],
   ['Startdato riktig, ufullstendige datoer', 'datoer.ufullstendige.startdatoRiktig'],
   ['Sluttdato riktig, ufullstendige datoer', 'datoer.ufullstendige.sluttdatoRiktig'],
   ['Kategori riktig', 'kategori.riktig'],
-  ['«Annet» i fasit', 'kategori.annetIFasit'],
-  ['«Annet» i forslag', 'kategori.annetIForslag'],
-  ['«Annet» satt feil av modellen', 'kategori.annetFeilIForslag'],
-  ['«Annet» i fasit, men ikke i forslaget', 'kategori.annetMistet'],
+  ['«Annet» i fasit, blant funnet', 'kategori.annetIFasit'],
+  ['«Annet» i hovedtreff', 'kategori.annetIForslag'],
+  ['«Annet» satt feil i hovedtreff', 'kategori.annetFeilIForslag'],
+  ['«Annet» i fasit, men ikke i hovedtreffet', 'kategori.annetMistet'],
   ['Forslag med manglende ansvarsområde', 'ansvarsomradeManglende.antall'],
   ['Forslag i alt', 'ansvarsomradeManglende.avForslag'],
   ['Kildeutdrag verifisert', 'kildeutdrag.verifisert'],
   ['Kildeutdrag ikke verifisert', 'kildeutdrag.ikkeVerifisert'],
   ['Nødvendige feltendringer, samlet', 'kontrollarbeid.nodvendigeFeltendringer'],
   ['Felt med særskilt kontrollbehov (usikker, men riktig)', 'kontrollarbeid.sarskiltKontrollbehov'],
-  ['Funnet forslag uten verifisert utdrag', 'kontrollarbeid.utenVerifisertUtdrag'],
+  ['Funnet forslag med ikke-verifisert eller manglende utdrag', 'kontrollarbeid.utdragTilKontroll'],
 ];
 
 const KODEFORKLARING: Record<(typeof KODER)[number], string> = {
@@ -84,7 +90,7 @@ const KODEFORKLARING: Record<(typeof KODER)[number], string> = {
   FS: 'falsk sikkerhet: feil verdi eller verdi i et felt fasiten sier mangler, presentert som ok',
   FU: 'feil verdi, men presentert som usikker',
   FM: 'verdi mistet: presentert som manglende, men fasiten har verdi',
-  FG: 'presentert som ugyldig',
+  FG: 'presentert som ugyldig; er verdien lik fasiten, kan feilen stå i fasiten eller i kilden',
   OS: 'riktig verdi, men for sikker status',
   OU: 'riktig verdi, men unødig usikker',
   Tekstavvik: 'tittel eller ansvarsområde med annen ordlyd; vurderes manuelt, telles ikke som feil',
@@ -100,20 +106,41 @@ function tidOgTokens(kjoringer: readonly Kjoring[], meta: RapportMeta) {
   };
 }
 
+/** A run with no reported usage (timeout, lost connection) has an unknown count, not zero. */
+const tokenPar = (k: Kjoring) => {
+  if (k.bruk.length === 0) return 'ukjent';
+  const s = summerBruk(k.bruk);
+  return `${tall(s.innTokens)} / ${tall(s.utTokens)}`;
+};
+
+/** Lowest and highest value per analysis; «ukjent» when no analysis has the number. */
+function ytterpunkter(verdier: readonly number[], vis: (n: number) => string): string {
+  const s = variasjon(verdier);
+  if (s === undefined) return 'ukjent';
+  return vis(s.min) === vis(s.max) ? vis(s.min) : `${vis(s.min)}–${vis(s.max)}`;
+}
+
 function tidOgTokensMarkdown(kjoringer: readonly Kjoring[], meta: RapportMeta): string {
   if (kjoringer.length === 0) return '';
   const t = tidOgTokens(kjoringer, meta);
+  const ukjente = kjoringer.filter((k) => k.bruk.length === 0).length;
+  const mangler = ukjente === 0 ? '' : ` (ukjent bruk i ${ukjente} ${ukjente === 1 ? 'analyse' : 'analyser'}, som ikke er med)`;
+  const alleUkjente = ukjente === kjoringer.length;
+  const kjente = kjoringer.filter((k) => k.bruk.length > 0).map((k) => summerBruk(k.bruk));
+  const ytterkostnad = meta.priser ? `, kostnad ${ytterpunkter(kjente.map((b) => kostnad(b, meta.priser)!), penger)}` : '';
   const linjer = [
     `- Tid per analyse: ${kjoringer.map((k) => sek(k.tidMs)).join(', ')}`,
     `- Tregeste analyse: ${t.tregeste ? `${sek(t.tregeste.tregesteMs)} (${prosent(t.tregeste.andel)} av fristen på ${sek(meta.fristMs).replace(',0', '')})` : '–'}`,
-    `- Tokens per analyse (inn / ut): ${kjoringer.map((k) => { const s = summerBruk(k.bruk); return `${tall(s.innTokens)} / ${tall(s.utTokens)}`; }).join(', ')}`,
-    `- Samlet: ${tall(t.sum.innTokens)} inn, ${tall(t.sum.utTokens)} ut, ${t.sum.kall} kall`,
-    `- Kall som ikke endte normalt (stoppårsak annet enn end_turn, for eksempel kuttet av max_tokens): ${t.sum.avkuttet}`,
+    `- Tokens per analyse (inn / ut): ${kjoringer.map(tokenPar).join(', ')}`,
+    `- Laveste–høyeste per analyse: tid ${ytterpunkter(kjoringer.map((k) => k.tidMs), sek)}, tokens inn ${ytterpunkter(kjente.map((b) => b.innTokens), tall)}, tokens ut ${ytterpunkter(kjente.map((b) => b.utTokens), tall)}${ytterkostnad}`,
+    alleUkjente ? `- Samlet: ukjent${mangler}` : `- Samlet: ${tall(t.sum.innTokens)} inn, ${tall(t.sum.utTokens)} ut, ${t.sum.kall} kall${mangler}`,
+    `- Kall som ikke endte normalt (stoppårsak annet enn end_turn, for eksempel kuttet av max_tokens): ${alleUkjente ? 'ukjent' : t.sum.avkuttet}`,
   ];
   if (meta.priser) {
+    const perAnalyse = kjoringer.map((k) => (k.bruk.length === 0 ? 'ukjent' : penger(kostnad(summerBruk(k.bruk), meta.priser)!)));
     linjer.push(
-      `- Kostnad per analyse: ${kjoringer.map((k) => penger(kostnad(summerBruk(k.bruk), meta.priser)!)).join(', ')} (i prisenes valuta, ${meta.priser.inn} inn og ${meta.priser.ut} ut per million tokens)`,
-      `- Kostnad samlet: ${penger(t.kostnad!)}`,
+      `- Kostnad per analyse: ${perAnalyse.join(', ')} (i prisenes valuta, ${meta.priser.inn} inn og ${meta.priser.ut} ut per million tokens)`,
+      `- Kostnad samlet: ${alleUkjente ? 'ukjent' : penger(t.kostnad!)}${mangler}`,
     );
   }
   return linjer.join('\n');
@@ -129,11 +156,45 @@ function kortForslag(forslag: readonly Aktivitetsforslag[], id: number): string 
   return `«${forslagTittel(forslag, id)}» (${f?.startdato.verdi || 'uten startdato'} til ${f?.sluttdato.verdi || 'uten sluttdato'})`;
 }
 
-/** One field side by side: the value alone when it equals the fasit, otherwise both, always with the code. */
+/**
+ * One field side by side: the value alone when it equals the fasit, otherwise
+ * both, always with the code. The presented status is added where the code does
+ * not say it.
+ */
 function feltCelle(v: Feltvurdering): string {
   const fasit = v.fasit || '(tom)';
   const forslag = v.forslag || '(tom)';
-  return fasit === forslag ? `${forslag} (${v.kode})` : `fasit ${fasit}, forslag ${forslag} (${v.kode})`;
+  const merke = [
+    v.kode,
+    ...(v.kode === 'R-m' || v.kode === 'Tekstavvik' ? [v.presentert] : []),
+    ...(v.muligFasitfeil ? ['mulig feil i fasit eller kilde'] : []),
+  ].join(', ');
+  return fasit === forslag ? `${forslag} (${merke})` : `fasit ${fasit}, forslag ${forslag} (${merke})`;
+}
+
+const KOLONNER = ['Tittel', 'Ansvarsområde', 'Startdato', 'Sluttdato', 'Kategori'];
+const verdiOgStatus = (f: { verdi: string; status: string }) => `${f.verdi || '(tom)'} (${f.status})`;
+const sitater = (tekster: string[]) => tekster.join('; ') || 'ingen';
+
+/** Ambiguous and wrong suggestions with everything needed to judge them by hand. */
+function manuellTabell(d: DokumentResultat, k: VellykketKjoring): string | undefined {
+  const forslagRad = (id: number, merke: string) => {
+    const f = k.forslag.find((x) => x.id === id)!;
+    return [
+      `forslag ${id} (${merke})`,
+      ...OBLIGATORISKE_FELT.map((felt) => verdiOgStatus(f[felt])),
+      sitater(f.kildeutdrag.map((u) => `«${u.tekst}»${u.status === 'verifisert' ? '' : ' (ikke verifisert)'}`)),
+    ];
+  };
+  const kandidatRad = (id: string) => {
+    const a = d.fasit.aktiviteter.find((x) => x.id === id)!;
+    return [`kandidat ${id} (fasit)`, ...OBLIGATORISKE_FELT.map((felt) => verdiOgStatus(a[felt])), sitater(a.kildeankre.map((t) => `«${t}»`))];
+  };
+  const rader = [
+    ...k.matching.tvetydige.flatMap((t) => [forslagRad(t.forslag, 'tvetydig'), ...t.kandidater.map(kandidatRad)]),
+    ...k.matching.feilaktige.map((id) => forslagRad(id, 'feilaktig')),
+  ];
+  return rader.length > 0 ? tabell(['Til manuell vurdering', ...KOLONNER, 'Kildeutdrag eller anker'], rader) : undefined;
 }
 
 function kjoringMarkdown(d: DokumentResultat, k: VellykketKjoring): string {
@@ -143,25 +204,29 @@ function kjoringMarkdown(d: DokumentResultat, k: VellykketKjoring): string {
     `${v.aktivitetId} ${tittelFor(v.aktivitetId)}`,
     `${v.rolle} (forslag ${v.forslag})`,
     ...OBLIGATORISKE_FELT.map((felt) => feltCelle(v.vurdering.felter[felt])),
+    String(v.vurdering.nodvendigeFeltendringer),
   ]);
   linjer.push(
     rader.length > 0
-      ? tabell(['Aktivitet', 'Rolle', 'Tittel', 'Ansvarsområde', 'Startdato', 'Sluttdato', 'Kategori'], rader)
+      ? tabell(['Aktivitet', 'Rolle', ...KOLONNER, 'Nødvendige endringer'], rader)
       : 'Ingen aktiviteter ble funnet i denne kjøringen.',
   );
   const m = k.matching;
-  if (m.ikkeFunnet.length > 0) linjer.push(`Ikke funnet: ${m.ikkeFunnet.map((id) => `${id} (${tittelFor(id)})`).join('; ')}.`);
+  const avsnitt = (tekst: string) => linjer.push(celle(tekst));
+  if (m.ikkeFunnet.length > 0) avsnitt(`Ikke funnet: ${m.ikkeFunnet.map((id) => `${id} (${tittelFor(id)})`).join('; ')}.`);
   if (m.uavklart.length > 0) {
-    linjer.push(`Uavklart: ${m.uavklart.map((u) => `${u.aktivitetId} (${tittelFor(u.aktivitetId)}) med forslag ${u.forslag.join(', ')}`).join('; ')}.`);
+    avsnitt(`Uavklart: ${m.uavklart.map((u) => `${u.aktivitetId} (${tittelFor(u.aktivitetId)}) med forslag ${u.forslag.join(', ')}`).join('; ')}.`);
   }
   if (m.tvetydige.length > 0) {
-    linjer.push(
-      `Tvetydige forslag, side om side med kandidatene: ${m.tvetydige.map((t) => `forslag ${t.forslag} ${kortForslag(k.forslag, t.forslag)} kan være ${t.kandidater.map((id) => `${id} (${tittelFor(id)})`).join(' eller ')}`).join('; ')}.`,
+    avsnitt(
+      `Tvetydige forslag: ${m.tvetydige.map((t) => `forslag ${t.forslag} ${kortForslag(k.forslag, t.forslag)} kan være ${t.kandidater.map((id) => `${id} (${tittelFor(id)})`).join(' eller ')}`).join('; ')}.`,
     );
   }
   if (m.feilaktige.length > 0) {
-    linjer.push(`Feilaktige forslag (ingen aktivitet i fasiten): ${m.feilaktige.map((id) => `${id} ${kortForslag(k.forslag, id)}`).join('; ')}.`);
+    avsnitt(`Feilaktige forslag (ingen aktivitet i fasiten): ${m.feilaktige.map((id) => `${id} ${kortForslag(k.forslag, id)}`).join('; ')}.`);
   }
+  const manuell = manuellTabell(d, k);
+  if (manuell !== undefined) linjer.push(manuell);
   return linjer.join('\n\n');
 }
 
@@ -185,11 +250,11 @@ function dokumentMarkdown(d: DokumentResultat, meta: RapportMeta): string {
     '### Kjøringer',
     d.kjoringer
       .map((k) => {
-        const s = summerBruk(k.bruk);
-        const bruk = `${tall(s.innTokens)} inn, ${tall(s.utTokens)} ut`;
-        return k.utfall === 'vellykket'
-          ? `- Kjøring ${k.nr}: vellykket, ${sek(k.tidMs)}, ${bruk}`
-          : `- Kjøring ${k.nr}: feilet (${k.kode}) etter ${sek(k.tidMs)}, ${bruk} der det er kjent. Telles ikke i kvalitetstallene.`;
+        const sum = summerBruk(k.bruk);
+        const bruk = k.bruk.length === 0 ? 'tokenbruk ukjent' : `${tall(sum.innTokens)} inn, ${tall(sum.utTokens)} ut`;
+        if (k.utfall === 'vellykket') return `- Kjøring ${k.nr}: vellykket, ${sek(k.tidMs)}, ${bruk}`;
+        const kjent = k.bruk.length === 0 ? '' : ' der det er kjent';
+        return `- Kjøring ${k.nr}: feilet (${k.kode}) etter ${sek(k.tidMs)}, ${bruk}${kjent}. Telles ikke i kvalitetstallene.`;
       })
       .join('\n'),
     `### Kvalitet: ${ok.length} av ${d.kjoringer.length} kjøringer vellykket`,
@@ -199,22 +264,35 @@ function dokumentMarkdown(d: DokumentResultat, meta: RapportMeta): string {
   } else {
     const perKjoring = ok.map((k) => tallForKvalitet(k.kvalitet));
     const v = variasjonPerTall(ok.map((k) => k.kvalitet));
+    const numre = `kjøring ${ok.map((k) => k.nr).join(', ')}`;
     const andeler = ok.map((k) => {
       const { antall, avForslag } = k.kvalitet.ansvarsomradeManglende;
       return avForslag === 0 ? '0 av 0' : `${antall} av ${avForslag} (${prosent(antall / avForslag)})`;
     });
+    const prosentSpenn = variasjon(
+      ok.flatMap((k) => {
+        const { antall, avForslag } = k.kvalitet.ansvarsomradeManglende;
+        return avForslag === 0 ? [] : [Math.round((antall / avForslag) * 100)];
+      }),
+    );
+    const hoystEn = ok.map((k) => k.kvalitet.kontrollarbeid.nodvendigeFeltendringerPerForslag.filter((n) => n <= 1).length);
     const koderPerKjoring = (rolle: 'hovedtreff' | 'duplikater', kode: (typeof KODER)[number]) => ok.map((k) => k.kvalitet.koder[rolle][kode]);
     del.push(
       tabell(
-        ['Tall', 'Per kjøring', 'Laveste–høyeste'],
+        ['Tall', `K${numre.slice(1)}`, 'Laveste–høyeste'],
         [
           ...TALLRADER.map(([navn, nokkel]) => [navn, perKjoring.map((t) => t[nokkel] ?? 0).join(', '), spenn(v[nokkel])]),
-          ['Andel forslag med manglende ansvarsområde', andeler.join(', ')],
+          ['Andel forslag med manglende ansvarsområde', andeler.join(', '), prosentSpenn === undefined ? '–' : `${spenn(prosentSpenn)} %`],
+          [
+            'Funnet forslag med høyst én nødvendig feltendring',
+            ok.map((k, i) => `${hoystEn[i]} av ${k.kvalitet.kontrollarbeid.funnetForslag}`).join(', '),
+            spenn(variasjon(hoystEn)),
+          ],
         ],
       ),
       '#### Feltkoder',
       tabell(
-        ['Kode', 'Forklaring', 'Hovedtreff per kjøring', 'Laveste–høyeste', 'Duplikater per kjøring', 'Laveste–høyeste'],
+        ['Kode', 'Forklaring', `Hovedtreff, ${numre}`, 'Laveste–høyeste', `Duplikater, ${numre}`, 'Laveste–høyeste'],
         KODER.map((kode) => [
           kode,
           KODEFORKLARING[kode],

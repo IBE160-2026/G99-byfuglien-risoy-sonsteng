@@ -376,6 +376,27 @@ describe('tellehook for tokenbruk (Story 4.4)', () => {
     expect(onBruk).not.toHaveBeenCalled();
   });
 
+  it('teller tokens for et svar som kommer etter at analysen er avbrutt', async () => {
+    const onBruk = vi.fn();
+    const avbrudd = new AbortController();
+    const provider = createAnthropicAnalysisProvider({
+      apiKey: NOKKEL,
+      model: MODELL,
+      promptDir,
+      onBruk,
+      createClient: () => ({
+        messages: {
+          create: async () => {
+            avbrudd.abort(new Error('fristen'));
+            return { ...gyldigSvar(), usage: bruk };
+          },
+        },
+      }),
+    });
+    await expect(provider.analyser(TEKST, avbrudd.signal)).rejects.toThrow('fristen');
+    expect(onBruk).toHaveBeenCalledTimes(1);
+  });
+
   it('endrer ikke det adapteren returnerer, og en hook som kaster stopper ikke analysen', async () => {
     const utenHook = await analyser(falsk(gyldigSvar()));
     const medKastendeHook = await medHook(falsk({ ...gyldigSvar(), usage: bruk }), () => {

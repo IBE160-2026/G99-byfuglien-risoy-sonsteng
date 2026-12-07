@@ -2,13 +2,15 @@
  * The fasit format and the checks made before any call to the model (Story
  * 4.4, testplan §7, beslutningsgrunnlag §4). `lesFasit` checks the shape
  * (schema, unique ids); `kontrollerFasit` checks it against the actual file
- * and text (hashes, anchors, category list, manglende/akseptert rules).
+ * and text (hashes, anchors, category list, values and the manglende/akseptert
+ * rules).
  */
 import { createHash } from 'node:crypto';
 import { z } from 'zod';
 import { erGyldigDato } from '../../shared/dato';
 import { erKategorikode } from '../../shared/kategorier';
 import { sammenligningsnokkel } from '../../shared/tekst';
+import { MIN_UTDRAG_TEGN } from './matching';
 
 const HASH_MONSTER = /^[0-9a-f]{64}$/;
 
@@ -104,7 +106,7 @@ function formaterIssue(issue: z.core.$ZodIssue, rå: unknown, filnavn: string): 
 
 /** Shape check: schema, unique activity ids. Does not look at the file or document text. */
 export function lesFasit(rå: unknown, filnavn: string): LesFasitResultat {
-  const resultat = FasitSchema.safeParse(rå);
+  const resultat = FasitSchema.safeParse(rå, { error: z.locales.no().localeError });
   if (!resultat.success) {
     return { feil: resultat.error.issues.map((issue) => formaterIssue(issue, rå, filnavn)) };
   }
@@ -157,12 +159,17 @@ export function kontrollerFasit(
       if (erDato && !erGyldigDato(felt.verdi)) {
         feil.push(`${filnavn}: aktivitet «${id}», felt «${feltnavn}»: «${felt.verdi}» er ikke en gyldig kalenderdato.`);
       }
+      if (!erKategori && !erDato && sammenligningsnokkel(felt.verdi) === '') {
+        feil.push(`${filnavn}: aktivitet «${id}», felt «${feltnavn}»: mangler verdi; bruk status «manglende» når dokumentet ikke har den.`);
+      }
     }
     for (const akseptert of felt.akseptert) {
       if (sammenligningsnokkel(akseptert) === '') {
         feil.push(`${filnavn}: aktivitet «${id}», felt «${feltnavn}», akseptert: tom streng er ikke tillatt.`);
       } else if (erDato && !erGyldigDato(akseptert)) {
         feil.push(`${filnavn}: aktivitet «${id}», felt «${feltnavn}», akseptert: «${akseptert}» er ikke en gyldig kalenderdato.`);
+      } else if (erKategori && !erKategorikode(akseptert)) {
+        feil.push(`${filnavn}: aktivitet «${id}», felt «${feltnavn}», akseptert: «${akseptert}» er ikke en kategori i listen.`);
       }
     }
   };
@@ -180,6 +187,10 @@ export function kontrollerFasit(
     }
     for (const anker of effektiveAnkre) {
       const nokkel = sammenligningsnokkel(anker);
+      // Same minimum as for excerpts: a shorter anchor would match unrelated excerpts that contain it.
+      if ([...nokkel].length < MIN_UTDRAG_TEGN) {
+        feil.push(`${filnavn}: anker for aktivitet «${a.id}» er for kort (under ${MIN_UTDRAG_TEGN} tegn): «${anker}».`);
+      }
       if (!dokumentnokkel.includes(nokkel)) {
         feil.push(`${filnavn}: anker for aktivitet «${a.id}» finnes ikke ordrett i teksten: «${anker}».`);
       }

@@ -161,3 +161,20 @@ describe('uten forslag', () => {
     expect(m).toEqual({ funnet: [], ikkeFunnet: ['A1', 'A2'], uavklart: [], feilaktige: [], tvetydige: [] });
   });
 });
+
+describe('rettelser etter code review (Story 4.4)', () => {
+  it('velger samme hovedtreff når bare feltstatus skiller to forslag, uansett hvilken id modellen ga dem', () => {
+    const hovedstatus = (forste: 'ok' | 'usikker', andre: 'ok' | 'usikker') => {
+      const alle = [forslag({ id: 1, sluttdato: felt('2026-04-16', forste) }), forslag({ id: 2, sluttdato: felt('2026-04-16', andre) })];
+      const id = matchForslag(alle, [A1]).funnet[0]!.hovedtreff;
+      return alle.find((f) => f.id === id)!.sluttdato.status;
+    };
+    expect(hovedstatus('ok', 'usikker')).toBe(hovedstatus('usikker', 'ok'));
+  });
+
+  it('finner felles ord i en tittel i NFD (å som a + ring)', () => {
+    const a = fasitAktivitet({ id: 'A1', tittel: fasitFelt('Måling') });
+    const f = forslag({ id: 1, tittel: felt('Måling'.normalize('NFD')), kildeutdrag: [] });
+    expect(matchForslag([f], [a]).funnet).toHaveLength(1);
+  });
+});

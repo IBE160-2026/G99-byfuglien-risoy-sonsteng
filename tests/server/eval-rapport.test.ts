@@ -7,8 +7,9 @@ import os from 'node:os';
 import path from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import { byggFeilet, byggVellykket } from '../../scripts/eval/kjoring';
-import { lagRapport, rapportFilnavn, skrivRapport, type RapportMeta } from '../../scripts/eval/rapport';
-import type { DokumentResultat } from '../../scripts/eval/typer';
+import { lagRapport, rapportFilnavn, skrivRapport, TALLRADER, type RapportMeta } from '../../scripts/eval/rapport';
+import { tallForKvalitet } from '../../scripts/eval/statistikk';
+import type { DokumentResultat, VellykketKjoring } from '../../scripts/eval/typer';
 import { fasitAktivitet, fasitFelt, felt, forslag, lagFasit } from './eval-hjelp';
 
 const aktiviteter = [
@@ -139,7 +140,7 @@ describe('side om side og det rapporten må forklare (Story 4.4)', () => {
 
   it('viser fasit og forslag ved siden av hverandre der de er ulike', () => {
     expect(markdown).toContain('| 2026-04-14 (R) | fasit 2026-04-16, forslag 2026-04-18 (FS) |');
-    expect(markdown).toContain('fasit Skyteøvelse, forslag Skyteøvelse på Rena (Tekstavvik)');
+    expect(markdown).toContain('fasit Skyteøvelse, forslag Skyteøvelse på Rena (Tekstavvik, ok)');
   });
 
   it('viser datoene til et feilaktig forslag, så det kan vurderes manuelt', () => {
@@ -200,5 +201,127 @@ describe('skrivRapport', () => {
     expect(path.basename(sti.markdown)).toBe('rapport-2.md');
     expect(await readFile(path.join(mappe, 'rapport.md'), 'utf8')).toBe('GAMMEL');
     expect((await readdir(mappe)).sort()).toEqual(['rapport-2.json', 'rapport-2.md', 'rapport.json', 'rapport.md']);
+  });
+});
+
+describe('rettelser etter code review (Story 4.4)', () => {
+  const rapport = (liste: Parameters<typeof byggVellykket>[1], over = aktiviteter) =>
+    lagRapport(META, [{ ...dokument(), fasit: lagFasit(over), kjoringer: [byggVellykket(1, liste, over, 1000, [])] }]).markdown;
+
+  it('har bare tallrader som finnes i kvaliteten', () => {
+    const q = byggVellykket(1, [forslag({ id: 1 })], aktiviteter, 1000, []);
+    const navn = Object.keys(tallForKvalitet((q as VellykketKjoring).kvalitet));
+    for (const [, nokkel] of TALLRADER) expect(navn, nokkel).toContain(nokkel);
+  });
+
+  it('viser verdiene i kvalitetstabellen per kjøring, med kjøringsnumrene', () => {
+    const { markdown } = lagRapport(META, [dokument()]);
+    expect(markdown).toContain('| Tall | Kjøring 1, 2, 4 | Laveste–høyeste |');
+    expect(markdown).toContain('| Startdato riktig, alle funnet | 1, 1, 0 | 0–1 |');
+    expect(markdown).toContain('| Sluttdato riktig, alle funnet | 0, 1, 0 | 0–1 |');
+    expect(markdown).toContain('| Kildeutdrag verifisert | 1, 2, 0 | 0–2 |');
+    expect(markdown).toContain('| Frister i fasit | 0, 0, 0 | 0 |');
+    expect(markdown).toContain('| Kode | Forklaring | Hovedtreff, kjøring 1, 2, 4 |');
+  });
+
+  it('viser falsk sikkerhet per kjøring og i riktige kolonner', () => {
+    const feil = forslag({ id: 3, tittel: felt('Spøkelsesmarsj'), startdato: felt('2026-01-01'), kildeutdrag: [] });
+    const md = rapport([
+      forslag({ id: 1, sluttdato: felt('2026-04-18') }),
+      forslag({ id: 2, tittel: felt('Skyteøvelse på Rena'), sluttdato: felt('2026-04-19'), startdato: felt('2026-04-15') }),
+      feil,
+    ]);
+    expect(md).toContain('| FIKTIV-eksempel.fasit.json | 1 av 1 | 1 | 2 | 5 |');
+    expect(md).toContain('| Falsk sikkerhet i hovedtreff | 1 | 1 |');
+    expect(md).toContain('| Falsk sikkerhet i duplikater | 2 | 2 |');
+    expect(md).toContain('| Felt presentert som ok i feilaktige forslag | 5 | 5 |');
+  });
+
+  it('viser presentert status der koden ikke sier den, og mulig feil i fasit eller kilde', () => {
+    const md = rapport([forslag({ id: 1, tittel: felt('Skyteøvelse på Rena', 'usikker'), sluttdato: felt('2026-04-16', 'ugyldig') })]);
+    expect(md).toContain('forslag Skyteøvelse på Rena (Tekstavvik, usikker)');
+    expect(md).toContain('2026-04-16 (FG, mulig feil i fasit eller kilde)');
+  });
+
+  it('viser nødvendige feltendringer per funnet forslag, og hvor mange som har høyst én', () => {
+    const md = rapport([forslag({ id: 1, sluttdato: felt('2026-04-18') })]);
+    expect(md).toContain('| Ø (R) | 1 |');
+    expect(md).toContain('| Funnet forslag med høyst én nødvendig feltendring | 1 av 1 |');
+  });
+
+  it('viser tvetydige og feilaktige forslag med alle feltene, status, utdrag og kandidatene', () => {
+    const bredt = forslag({
+      id: 1,
+      kildeutdrag: [{ tekst: 'Skyteøvelse på Rena 14.04.2026 og Innlevering av rapport innen 20.04.2026', status: 'verifisert' }],
+    });
+    const feil = forslag({ id: 2, tittel: felt('Spøkelsesmarsj'), startdato: felt('2026-01-01'), kategori: felt('A', 'usikker'), kildeutdrag: [] });
+    const md = rapport([bredt, feil]);
+    expect(md).toContain('| forslag 2 (feilaktig) | Spøkelsesmarsj (ok) | 2. tropp (ok) | 2026-01-01 (ok) | 2026-04-16 (ok) | A (usikker) | ingen |');
+    expect(md).toContain('| forslag 1 (tvetydig) |');
+    expect(md).toContain('«Skyteøvelse på Rena 14.04.2026 og Innlevering av rapport innen 20.04.2026»');
+    expect(md).toContain('| kandidat A2 (fasit) | Innlevering av rapport (ok) |');
+  });
+
+  it('viser ukjent tokenbruk og kostnad som ukjent, ikke som 0', () => {
+    const med = lagRapport({ ...META, priser: { inn: 2, ut: 10 } }, [
+      { ...dokument(), kjoringer: [byggFeilet(1, 'ANALYSIS_TIMEOUT', 120_000, []), byggVellykket(2, [], aktiviteter, 1000, bruk(10_000, 100))] },
+    ]).markdown;
+    expect(med).toMatch(/Kjøring 1: feilet[^\n]*tokenbruk ukjent/);
+    expect(med).toContain('- Tokens per analyse (inn / ut): ukjent, 10 000 / 100');
+    expect(med).toContain('- Kostnad per analyse: ukjent, 0,0210');
+    expect(med).toMatch(/Samlet:[^\n]*ukjent bruk i 1 analyse/);
+  });
+
+  it('viser spennet for andelen med manglende ansvarsområde', () => {
+    const uten = forslag({ id: 2, tittel: felt('Annet'), ansvarsomrade: felt('', 'manglende') });
+    const md = lagRapport(META, [
+      { ...dokument(), kjoringer: [byggVellykket(1, [forslag({ id: 1 }), uten], aktiviteter, 1000, []), byggVellykket(2, [forslag({ id: 1 })], aktiviteter, 1000, [])] },
+    ]).markdown;
+    expect(md).toContain('| 1 av 2 (50 %), 0 av 1 (0 %) | 0–50 % |');
+  });
+
+  it('holder modelltekst med | og linjeskift på én linje, i tabeller og lister', () => {
+    const md = rapport([
+      forslag({ id: 1, tittel: felt('Skyte|øvelse\nto') }),
+      forslag({ id: 2, tittel: felt('Spøkelse\r\nmarsj'), startdato: felt('2026-01-01'), kildeutdrag: [] }),
+    ]);
+    expect(md).toContain('forslag Skyte\\|øvelse to (Tekstavvik, ok)');
+    expect(md).toMatch(/Feilaktige forslag[^\n]*«Spøkelse marsj»/);
+  });
+});
+
+describe('skrivRapport når bare JSON-filen finnes fra før', () => {
+  it('rører den ikke og etterlater ingen halv rapport', async () => {
+    const mappe = await mkdtemp(path.join(os.tmpdir(), 'eval-rapport-'));
+    try {
+      await writeFile(path.join(mappe, 'rapport.json'), 'GAMMEL');
+      const { markdown, json } = lagRapport(META, [dokument()]);
+      await skrivRapport(mappe, 'rapport', markdown, json);
+      expect(await readFile(path.join(mappe, 'rapport.json'), 'utf8')).toBe('GAMMEL');
+      expect((await readdir(mappe)).sort()).toEqual(['rapport-2.json', 'rapport-2.md', 'rapport.json']);
+    } finally {
+      await rm(mappe, { recursive: true, force: true });
+    }
+  });
+});
+
+describe('tid, tokens og kostnad mellom kjøringene (review 2026-12-07)', () => {
+  const priser = { inn: 2, ut: 10 };
+
+  it('viser laveste og høyeste tid, tokens og kostnad per analyse', () => {
+    const { markdown } = lagRapport({ ...META, priser }, [dokument()]);
+    expect(markdown).toContain(
+      '- Laveste–høyeste per analyse: tid 10,0 s–120,0 s, tokens inn 10 000, tokens ut 0–9 000, kostnad 0,0200–0,1100',
+    );
+  });
+
+  it('viser «ukjent» samlet, ikke 0, når ingen analyse har kjent tokenbruk', () => {
+    const uten = { ...dokument(), kjoringer: [byggFeilet(1, 'ANALYSIS_FAILED', 1_000, []), byggFeilet(2, 'ANALYSIS_FAILED', 2_000, [])] };
+    const { markdown } = lagRapport({ ...META, runs: 2, priser }, [uten]);
+    expect(markdown).toContain('- Samlet: ukjent (ukjent bruk i 2 analyser, som ikke er med)');
+    expect(markdown).toContain('- Kostnad samlet: ukjent');
+    expect(markdown).not.toContain('0 inn, 0 ut');
+    expect(markdown).not.toContain('0,0000');
+    expect(markdown).toContain('- Laveste–høyeste per analyse: tid 1,0 s–2,0 s, tokens inn ukjent, tokens ut ukjent, kostnad ukjent');
   });
 });

@@ -50,12 +50,14 @@ export interface KjorEvalValg {
   naa: () => number;
   /** The error code of a failed run, as the API would answer. */
   tilKode: (err: unknown) => string;
+  /** What to add after the code in the progress line, without the text of the error. */
+  forklarFeil?: (err: unknown) => string | undefined;
   /** Progress lines; never the document text or the suggestions. */
   logg?: (linje: string) => void;
 }
 
 export async function kjorEval(valg: KjorEvalValg): Promise<DokumentResultat[]> {
-  const { fasiter, runs, analyse, brukssamler, naa, tilKode, logg } = valg;
+  const { fasiter, runs, analyse, brukssamler, naa, tilKode, forklarFeil, logg } = valg;
   const resultat: DokumentResultat[] = [];
   const total = antallAnalyser(fasiter, runs);
   let ferdig = 0;
@@ -65,18 +67,23 @@ export async function kjorEval(valg: KjorEvalValg): Promise<DokumentResultat[]> 
     const kjoringer: DokumentResultat['kjoringer'] = [];
     for (let nr = 1; nr <= runs; nr++) {
       const start = naa();
-      let utfall: DokumentResultat['kjoringer'][number];
+      let svar: { forslag: Aktivitetsforslag[] } | { feil: unknown };
       try {
-        const forslag = await analyse.analyser(dokument.bytes, new AbortController().signal);
-        const tidMs = naa() - start;
-        utfall = byggVellykket(nr, forslag, dokument.fasit.aktiviteter, tidMs, brukssamler.tom());
-      } catch (err) {
-        utfall = byggFeilet(nr, tilKode(err), naa() - start, brukssamler.tom());
+        svar = { forslag: await analyse.analyser(dokument.bytes, new AbortController().signal) };
+      } catch (feil) {
+        svar = { feil };
       }
+      const tidMs = naa() - start;
+      // Scoring is outside the try: a fault in the eval code must never count as a failed analysis.
+      const utfall =
+        'forslag' in svar
+          ? byggVellykket(nr, svar.forslag, dokument.fasit.aktiviteter, tidMs, brukssamler.tom())
+          : byggFeilet(nr, tilKode(svar.feil), tidMs, brukssamler.tom());
+      const forklaring = 'feil' in svar ? forklarFeil?.(svar.feil) : undefined;
       kjoringer.push(utfall);
       ferdig++;
       logg?.(
-        `[${ferdig}/${total}] ${dokument.filnavn}, kjøring ${nr} av ${runs}: ${utfall.utfall === 'vellykket' ? 'vellykket' : `feilet (${utfall.kode})`}, ${(utfall.tidMs / 1000).toFixed(1).replace('.', ',')} s`,
+        `[${ferdig}/${total}] ${dokument.filnavn}, kjøring ${nr} av ${runs}: ${utfall.utfall === 'vellykket' ? 'vellykket' : `feilet (${utfall.kode}${forklaring ? `: ${forklaring}` : ''})`}, ${(utfall.tidMs / 1000).toFixed(1).replace('.', ',')} s`,
       );
     }
     resultat.push({ filnavn: dokument.filnavn, fasit: dokument.fasit, fasitSha256: dokument.fasitSha256, kjoringer });

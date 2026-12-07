@@ -60,7 +60,7 @@ export interface Forslagsvurdering {
   nodvendigeFeltendringer: number;
   /** Fields presented as «usikker» with a correct value; they ask for a check that turns out unnecessary or right. */
   sarskiltKontrollbehov: number;
-  /** No verified source excerpt: the user cannot see where the suggestion comes from. */
+  /** No excerpt, or one that is not verified: the user cannot trust where the suggestion comes from. */
   utdragKontroll: boolean;
   tekstavvik: { felt: Feltnavn; fasit: string; forslag: string; presentert: Forslagsfelt['status'] }[];
 }
@@ -77,7 +77,7 @@ export function vurderForslag(f: Aktivitetsforslag, a: FasitAktivitet): Forslags
       (v) => v.presentert === 'manglende' || v.presentert === 'ugyldig' || v.kode === 'FS' || v.kode === 'FU',
     ).length,
     sarskiltKontrollbehov: vurderinger.filter((v) => v.presentert === 'usikker' && (v.kode === 'R-m' || v.kode === 'OU')).length,
-    utdragKontroll: !f.kildeutdrag.some((u) => u.status === 'verifisert'),
+    utdragKontroll: f.kildeutdrag.length === 0 || f.kildeutdrag.some((u) => u.status !== 'verifisert'),
     tekstavvik: OBLIGATORISKE_FELT.flatMap((n) =>
       felter[n].kode === 'Tekstavvik' ? [{ felt: n, fasit: felter[n].fasit, forslag: felter[n].forslag, presentert: felter[n].presentert }] : [],
     ),
@@ -103,6 +103,8 @@ export interface Kvalitet {
   duplikater: number;
   /** Dates of the main matches: all, deadlines, and activities with an incomplete date. */
   datoer: { alle: Datotall; frister: Datotall; ufullstendige: Datotall };
+  /** What the fasit holds, found or not: the denominators for deadlines and incomplete dates. */
+  iFasit: { frister: number; ufullstendige: number };
   /** Field codes for main matches and duplicates, each on its own. */
   koder: { hovedtreff: Kodetelling; duplikater: Kodetelling };
   /** False certainty first: FS in main matches and duplicates, and every field shown as ok in a wrong suggestion. */
@@ -115,13 +117,14 @@ export interface Kvalitet {
     nodvendigeFeltendringerPerForslag: number[];
     nodvendigeFeltendringer: number;
     sarskiltKontrollbehov: number;
-    utenVerifisertUtdrag: number;
+    utdragTilKontroll: number;
   };
   /** Per suggestion, for the report: what each main match and duplicate was judged as. */
   vurderinger: { forslag: number; aktivitetId: string; rolle: 'hovedtreff' | 'duplikat'; vurdering: Forslagsvurdering }[];
 }
 
 const nyttDatotall = (): Datotall => ({ antall: 0, startdatoRiktig: 0, sluttdatoRiktig: 0 });
+const harUfullstendigDato = (a: FasitAktivitet) => a.startdato.datotype !== 'fullstendig' || a.sluttdato.datotype !== 'fullstendig';
 
 /** The figures of one successful run. */
 export function oppsummerKjoring(
@@ -140,6 +143,7 @@ export function oppsummerKjoring(
     tvetydige: m.tvetydige.length,
     duplikater: m.funnet.reduce((sum, f) => sum + f.duplikater.length, 0),
     datoer: { alle: nyttDatotall(), frister: nyttDatotall(), ufullstendige: nyttDatotall() },
+    iFasit: { frister: aktiviteter.filter((a) => a.frist).length, ufullstendige: aktiviteter.filter(harUfullstendigDato).length },
     koder: { hovedtreff: nyTelling(), duplikater: nyTelling() },
     falskSikkerhet: { hovedtreff: 0, duplikater: 0, feilaktige: 0 },
     kategori: { riktig: 0, annetIForslag: 0, annetIFasit: 0, annetFeilIForslag: 0, annetMistet: 0 },
@@ -156,7 +160,7 @@ export function oppsummerKjoring(
       nodvendigeFeltendringerPerForslag: [],
       nodvendigeFeltendringer: 0,
       sarskiltKontrollbehov: 0,
-      utenVerifisertUtdrag: 0,
+      utdragTilKontroll: 0,
     },
     vurderinger: [],
   };
@@ -168,7 +172,7 @@ export function oppsummerKjoring(
     q.vurderinger.push({ forslag: hoved.id, aktivitetId: a.id, rolle: 'hovedtreff', vurdering: v });
     for (const felt of Object.values(v.felter)) q.koder.hovedtreff[felt.kode]++;
 
-    const datoer = [q.datoer.alle, ...(a.frist ? [q.datoer.frister] : []), ...(a.startdato.datotype !== 'fullstendig' || a.sluttdato.datotype !== 'fullstendig' ? [q.datoer.ufullstendige] : [])];
+    const datoer = [q.datoer.alle, ...(a.frist ? [q.datoer.frister] : []), ...(harUfullstendigDato(a) ? [q.datoer.ufullstendige] : [])];
     for (const d of datoer) {
       d.antall++;
       if (v.felter.startdato.verdiRiktig) d.startdatoRiktig++;
@@ -178,17 +182,18 @@ export function oppsummerKjoring(
     if (v.felter.kategori.verdiRiktig) q.kategori.riktig++;
     if (a.kategori.verdi === 'A') {
       q.kategori.annetIFasit++;
-      if (hoved.kategori.verdi !== 'A') q.kategori.annetMistet++;
+      // An accepted alternative is neither lost nor wrong.
+      if (hoved.kategori.verdi !== 'A' && !v.felter.kategori.verdiRiktig) q.kategori.annetMistet++;
     }
     if (hoved.kategori.verdi === 'A') {
       q.kategori.annetIForslag++;
-      if (a.kategori.verdi !== 'A') q.kategori.annetFeilIForslag++;
+      if (!v.felter.kategori.verdiRiktig) q.kategori.annetFeilIForslag++;
     }
 
     q.kontrollarbeid.nodvendigeFeltendringerPerForslag.push(v.nodvendigeFeltendringer);
     q.kontrollarbeid.nodvendigeFeltendringer += v.nodvendigeFeltendringer;
     q.kontrollarbeid.sarskiltKontrollbehov += v.sarskiltKontrollbehov;
-    if (v.utdragKontroll) q.kontrollarbeid.utenVerifisertUtdrag++;
+    if (v.utdragKontroll) q.kontrollarbeid.utdragTilKontroll++;
 
     for (const id of funnet.duplikater) {
       const dup = vurderForslag(fraId.get(id)!, a);

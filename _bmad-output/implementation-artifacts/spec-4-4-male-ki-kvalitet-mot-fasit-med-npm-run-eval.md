@@ -37,7 +37,7 @@ Rapporten har modell, `effort`, `max_tokens`, KI-instruksjonsversjon, dato, `--r
 | Entydig treff | Forslag har ett treff | Funnet, felt vurdert | N/A |
 | Duplikat | Flere forslag treffer samme aktivitet | Ett hovedtreff, resten duplikater, hvert felt vurdert | N/A |
 | Tvetydig | Forslag treffer flere aktiviteter | Verken funnet eller feilaktig; vises med kandidater; aktivitet uten entydig treff er *uavklart* | N/A |
-| Ingen treff | Forslag uten treff, eller bare med ikke-verifiserte utdrag | Feilaktig forslag | N/A |
+| Ingen treff | Forslag uten treff på anker (bare verifiserte utdrag brukes) og uten treff på startdato og tittel | Feilaktig forslag | N/A |
 | Tom liste | Gyldig tom liste | Vellykket, alle aktiviteter ikke funnet | N/A |
 | Feilet kjøring | Timeout eller ugyldig svar | Egen rad med kode og tid, utenfor kvalitetstall | Kode 0 når rapporten er skrevet |
 | Annen rekkefølge | Samme forslag stokket om | Identisk resultat | N/A |
@@ -76,6 +76,78 @@ Rapporten har modell, `effort`, `max_tokens`, KI-instruksjonsversjon, dato, `--r
 - Given to kjøringer med ulik `ANTHROPIC_MODEL`, when rapportene sammenlignes, then de er to filer med modell, instruksjonsversjon, dato, kjøringer, dokumenter og fasitversjon, og ingen er overskrevet.
 - Given `.env.example` og koden, when de søkes, then `ANTHROPIC_MODEL` har ingen standardverdi.
 
+### Review Findings
+
+`bmad-code-review` 2026-12-07, fire uavhengige lag, diff mot `origin/feat/4-2-tidsgrense-retry`. Alvorlighet i parentes. D1–D5 er avgjort, og P1–P20 og T1–T8 er rettet 2026-12-07 (28 nye tester røde før rettelsene; testene for T3, T5, T7 og T8 dekker eksisterende atferd og var grønne med en gang). Rettelsene er ikke gjennomgått uavhengig.
+
+**Beslutninger**
+
+- [x] [Review][Decision] D1: Fasiteieren kan ikke lage eller kontrollere hashene (medium) — ingen kommando skriver ut `filhash` og `teksthash`, avviksmeldingen viser ikke beregnet verdi, og kontrollen kjører først etter at nøkkel og modell er kontrollert. Hindrer første AC i Story 4.4. **Valgt: `--sjekk-fasit`.**
+- [x] [Review][Decision] D2: Korte eller ikke-unike ankre godtas (medium) — ankeret «Uke 5» matcher utdraget «Permisjon i Uke 52» og gir *funnet*; verken minstelengde eller antall forekomster i dokumentet kontrolleres. **Valgt: minst 10 tegn. At ankeret står bare ett sted i dokumentet, kontrolleres fortsatt ikke.**
+- [x] [Review][Decision] D3: Den ekte datofeilen i TEST-04 (slutt før start) (medium) — et tro uttrekk får **FG** og telles som nødvendig feltendring. Lars vil ha aktiviteten i fasiten, og `testdata/README.md` sier at det skal avklares med Elias før formatet låses. **Valgt: uendret skåring, flagg i rapporten; avklaring med Lars gjenstår.**
+- [x] [Review][Decision] D4: Specen sier to ting om forslag med bare ikke-verifiserte utdrag (low) — matrisen sier *feilaktig*, mens Design Notes, beslutningsgrunnlaget §5.2 og koden lar dem treffe på startdato og tittel. **Valgt: koden beholdes, matriseraden er rettet.**
+- [x] [Review][Decision] D5: «Samlet» gjelder bare tid, tokens og kostnad (low) — AC-en sier «for hver kjøring og samlet alle tallene»; kvalitetstall summeres ikke på tvers av dokumenter. **Valgt: ingen endring.**
+
+**Rettelser**
+
+- [x] [Review][Patch] P1: Hovedtreff avhenger av modellens rekkefølge når bare feltstatus skiller to forslag; FS flytter mellom hovedtreff og duplikat (medium) [scripts/eval/matching.ts:75]
+- [x] [Review][Patch] P2: `kategori.akseptert` kontrolleres ikke mot kategorilisten (medium) [scripts/eval/fasit.ts:161]
+- [x] [Review][Patch] P3: FS i feilaktige forslag vises bare som spenn, ikke per kjøring (medium) [scripts/eval/rapport.ts:51]
+- [x] [Review][Patch] P4: Side-ved-side viser verken presentert status (Tekstavvik er likt for `ok` og `usikker`) eller `muligFasitfeil` (medium) [scripts/eval/rapport.ts:131]
+- [x] [Review][Patch] P5: Tvetydige og feilaktige forslag vises bare med tittel og datoer, og kandidatene uten datoer (medium) [scripts/eval/rapport.ts:124]
+- [x] [Review][Patch] P6: Nødvendige feltendringer per funnet forslag finnes bare i JSON (medium) [scripts/eval/rapport.ts:51]
+- [x] [Review][Patch] P7: Ukjent tokenbruk og kostnad vises som 0 (medium) [scripts/eval/rapport.ts:109]
+- [x] [Review][Patch] P8: Feil nøkkel eller modellnavn kjører alle analysene og viser bare `ANALYSIS_FAILED`; skriv feiltype og HTTP-status i konsollen (medium) [scripts/eval/skript.ts:80]
+- [x] [Review][Patch] P9: `npm run eval --runs=1` uten `--` ignorerer flagget og kjører 5 betalte kjøringer; README viser ikke `--` (medium) [README.md:95]
+- [x] [Review][Patch] P10: Avvisning av fasit har engelske zod-meldinger (low) [scripts/eval/fasit.ts:100]
+- [x] [Review][Patch] P11: «Annet»-tallene ser bort fra `akseptert` (low) [scripts/eval/feltvurdering.ts:180]
+- [x] [Review][Patch] P12: «Annet»-radene teller bare hovedtreff, men er merket som totaler (low) [scripts/eval/rapport.ts:68]
+- [x] [Review][Patch] P13: Rapporten viser ikke hvor mange frister og ufullstendige datoer fasiten har (low) [scripts/eval/feltvurdering.ts:171]
+- [x] [Review][Patch] P14: Kolonnene «per kjøring» mangler kjøringsnummer når en kjøring har feilet (low) [scripts/eval/rapport.ts:200]
+- [x] [Review][Patch] P15: Raden for andel manglende ansvarsområde mangler laveste–høyeste (low) [scripts/eval/rapport.ts:214]
+- [x] [Review][Patch] P16: Særskilt kontroll flagger bare forslag uten noe verifisert utdrag, ikke forslag med ett ikke-verifisert (low) [scripts/eval/feltvurdering.ts:101]
+- [x] [Review][Patch] P17: `tittel`/`ansvarsomrade` med status `ok`/`usikker` og tom verdi godtas (low) [scripts/eval/fasit.ts:148]
+- [x] [Review][Patch] P18: Tittel i NFD (f.eks. «å») gir ikke treff i reserveregelen (low) [scripts/eval/matching.ts:37]
+- [x] [Review][Patch] P19: Modelltekst utenfor tabellene renses ikke for linjeskift (low) [scripts/eval/rapport.ts:117]
+- [x] [Review][Patch] P20: Skåringen ligger i samme `try` som analysen, så en egen feil ville blitt rapportert som feilet analyse (low) [scripts/eval/kjoring.ts:72]
+
+**Testhull** (en bevisst feil i koden ble ikke oppdaget av testene)
+
+- [x] [Review][Patch] T1: De fleste radene i kvalitetstabellen kan vise 0 uten rød test (medium) [tests/server/eval-rapport.test.ts]
+- [x] [Review][Patch] T2: Verdiene i FS-tabellen sjekkes ikke; kolonnene kan byttes om (medium) [tests/server/eval-rapport.test.ts]
+- [x] [Review][Patch] T3: `promptDir` fra skriptet sjekkes ikke (medium) [tests/server/eval-skript.test.ts]
+- [x] [Review][Patch] T4: Feilkodene gjennom `kjorSkript` sjekkes ikke (low) [tests/server/eval-skript.test.ts]
+- [x] [Review][Patch] T5: `--pris-inn`/`--pris-ut` sjekkes ikke fra argumenter til rapport (low) [tests/server/eval-skript.test.ts]
+- [x] [Review][Patch] T6: Escaping av `|` og linjeskift i tabellene er utestet (low) [tests/server/eval-rapport.test.ts]
+- [x] [Review][Patch] T7: Tokentelling for svar som kommer etter avbrudd er utestet (low) [tests/server/anthropic-adapter.test.ts]
+- [x] [Review][Patch] T8: «Overskriver aldri» er utestet for JSON-filen alene (low) [tests/server/eval-rapport.test.ts]
+
+**Utsatt**
+
+- [x] [Review][Defer] F1: Unntaket fra «bare `server/main.ts` kobler porter til adaptere» står bare i denne specen (medium) [scripts/eval/analyse.ts:1] — utsatt: rettelsen endrer arkitekturspinen og AGENTS.md, som hører til `bmad-correct-course`.
+
+**Avvist**
+
+- Tvetydige forslag teller ikke i FS: slik er det bestemt i Design Notes (hovedtreff, duplikater, feilaktige).
+- Fasit kan peke inn i `testdata/demo/`: mappen har bare JSON, som avvises før analyse.
+- `FIKTIV` håndheves ikke av skriptet (low): krever at noen først bryter policyen for `testdata/` og lager fasit for filen.
+- To fasiter for samme dokument (low): usannsynlig med 3–4 håndlagde filer; antall analyser skrives ut først.
+- For stort dokument passerer forhåndskontrollen (low): testdokumentene ligger langt under grensene.
+- Skrivefeil på rapporten mister betalte kjøringer (low): mappen er sporet i git; usannsynlig.
+- Fasit med slutt før start bør avvises: feil, TEST-04 har en slik aktivitet som Lars vil ha med (se D3).
+- HTML eller lenker i modelltekst (low): lokale, fiktive dokumenter; linjeskift er tatt med i P19.
+- `--runs` 3 i `epics.md` mot 5 i koden: ingen motsetning, `epics.md` sier [FORELØPIG] og viser til testplanen.
+- Egen FS-oversikt per felt (low): står i beslutningsgrunnlaget §5.3 som forslag, ikke i specen; side-ved-side viser kodene per felt.
+
+### Andre gjennomgang
+
+2026-12-07, én fersk Claude-økt uten underagenter, hele diffen mot `feat/4-2-tidsgrense-retry` inkludert rettelsene over. Ingen kritiske funn.
+
+- [x] [Review][Patch] R1: Når ingen analyse hadde kjent tokenbruk, viste «Samlet» fortsatt `0 inn, 0 ut` og kostnad `0,0000` (rest av P7) (medium) [scripts/eval/rapport.ts]
+- [x] [Review][Patch] R2: Tid, tokens og kostnad manglet laveste og høyeste verdi, som AC-en om variasjon krever for hvert tall (low) [scripts/eval/rapport.ts]
+
+Ikke endret (low, til orientering): et utdrag på 10 tegn eller mer som bare er en dato, kan alene peke på en aktivitet gjennom ankeret ([FORELØPIG] grense, bør vurderes av Lars med ekte rapport).
+
 ## Implementation Notes
 
 **Hvem skrev hva:** To KI-økter skrev i samme arbeidstre 2026-12-06 uten å vite om hverandre fra start: den interaktive økten (testene og modulene) og en autonom nattøkt (skrev om `scripts/eval/fasit.ts`, la inn README-avsnittet og committet `4ae8d1d` og `29954c0`). Nattøkten stoppet på forbruksgrensen før review. Koden er derfor ikke gjennomgått uavhengig.
@@ -90,15 +162,17 @@ Rapporten har modell, `effort`, `max_tokens`, KI-instruksjonsversjon, dato, `--r
 
 ## Spec Change Log
 
+- **2026-12-07, etter code review (godkjent av Elias):** Matriseraden «Ingen treff» er rettet til regelen i Design Notes og beslutningsgrunnlaget §5.2 (D4, frosset del). Ny sjekkemodus `--sjekk-fasit` (D1). Anker må være minst 10 tegn (D2). TEST-04 skåres som før (FG), og rapporten viser «mulig feil i fasit eller kilde» (D3, ikke avklart med Lars). Kvalitetstall summeres fortsatt ikke på tvers av dokumenter (D5). Flagg uten `--` stopper skriptet uten kall.
+
 ## Review Triage Log
 
 ## Design Notes
 
-**Fasit (per dokument, `testdata/eval/FIKTIV-<navn>.fasit.json`):** `formatversjon`, `dokument { fil, filhash, teksthash, beskrivelse }`, `laget_av`, `dato`, `aktiviteter[]` med `id`, `tittel`, `ansvarsomrade`, `startdato`, `sluttdato`, `kategori` (hver `{ verdi, status: ok|usikker|manglende, akseptert[] }`; datoene har også `datotype: fullstendig|uten-aar|uke|ingen`), `frist`, `kildeankre[]`, `kommentar?`; `ikke_aktiviteter[]?`. Ankre må stå ordrett i teksten etter `sammenligningsnokkel`, ha minst ett per aktivitet og ikke inneholde eller være inneholdt i et annet aktivitets anker. En aktivitet teller som «ufullstendig dato» når en dato ikke er `fullstendig`.
+**Fasit (per dokument, `testdata/eval/FIKTIV-<navn>.fasit.json`):** `formatversjon`, `dokument { fil, filhash, teksthash, beskrivelse }`, `laget_av`, `dato`, `aktiviteter[]` med `id`, `tittel`, `ansvarsomrade`, `startdato`, `sluttdato`, `kategori` (hver `{ verdi, status: ok|usikker|manglende, akseptert[] }`; datoene har også `datotype: fullstendig|uten-aar|uke|ingen`), `frist`, `kildeankre[]`, `kommentar?`; `ikke_aktiviteter[]?`. Ankre må stå ordrett i teksten etter `sammenligningsnokkel`, ha minst ett per aktivitet, være minst 10 tegn og ikke inneholde eller være inneholdt i et annet aktivitets anker. `tittel` og `ansvarsomrade` med status `ok` eller `usikker` må ha verdi, og `akseptert` for kategori må være fra kategorilisten. `npm run eval -- --sjekk-fasit` kontrollerer fasitene og skriver ut hashene for dokumentene direkte i `testdata/`, uten nøkkel og uten analyser. En aktivitet teller som «ufullstendig dato» når en dato ikke er `fullstendig`.
 
-**Matching (Elias' tekniske løsning innenfor testplan §7.1):** nøkkel = `sammenligningsnokkel`. Bare verifiserte utdrag med minst 10 tegn [FORELØPIG] brukes. Et forslag peker på en aktivitet når et utdrag og et anker overlapper (det ene inneholder det andre). Uten ankertreff: lik startdato (verdi eller `akseptert`) og minst ett felles ord på minst 4 tegn i tittelen. Kandidater: 0 = feilaktig, 1 = peker, 2+ = tvetydig. Per aktivitet: ingen peker og ingen tvetydig kandidat = ikke funnet; ingen peker, men tvetydig kandidat = uavklart; ellers funnet. Hovedtreff er det pekende forslaget som kommer først i fast rekkefølge (nøkkel av tittel, startdato, sluttdato, kategori, ansvarsområde, utdrag), uavhengig av riktighet og modellens rekkefølge. Resten er duplikater. Alle pekende forslag feltvurderes; hovedtreff, duplikater og feilaktige rapporteres hver for seg, og falsk sikkerhet telles i alle tre (i et feilaktig forslag teller hvert felt presentert som `ok`).
+**Matching (Elias' tekniske løsning innenfor testplan §7.1):** nøkkel = `sammenligningsnokkel`. Bare verifiserte utdrag med minst 10 tegn [FORELØPIG] brukes. Et forslag peker på en aktivitet når et utdrag og et anker overlapper (det ene inneholder det andre). Uten ankertreff: lik startdato (verdi eller `akseptert`) og minst ett felles ord på minst 4 tegn i tittelen. Kandidater: 0 = feilaktig, 1 = peker, 2+ = tvetydig. Per aktivitet: ingen peker og ingen tvetydig kandidat = ikke funnet; ingen peker, men tvetydig kandidat = uavklart; ellers funnet. Hovedtreff er det pekende forslaget som kommer først i fast rekkefølge (nøkkel av tittel, startdato, sluttdato, kategori, ansvarsområde, utdrag, deretter verdi og status for alle felt), uavhengig av riktighet og modellens rekkefølge. Resten er duplikater. Alle pekende forslag feltvurderes; hovedtreff, duplikater og feilaktige rapporteres hver for seg, og falsk sikkerhet telles i alle tre (i et feilaktig forslag teller hvert felt presentert som `ok`).
 
-**Feltvurdering (verdi og presentert status etter `valider()`, hver for seg):** riktig verdi er lik `verdi` eller `akseptert`; datoer og kategori eksakt, `tittel` og `ansvarsomrade` etter nøkkel; for fasit `manglende` er riktig verdi tom. Presentert `ugyldig` = **FG**. Presentert `manglende`: fasit `manglende` = **R-m**, ellers **FM**. Fasit `manglende` og en verdi: `ok` = **FS**, `usikker` = **FU**. Fasit `ok|usikker`: tekstfelt med annen verdi = **Tekstavvik** (vises side om side, telles ikke som feil før manuell vurdering); riktig verdi: ok/ok = **R**, ok/usikker-fasit = **OS**, usikker/ok-fasit = **OU**, usikker/usikker = **R-m**; feil verdi: `ok` = **FS**, `usikker` = **FU**. Kontrollarbeid per funnet forslag: nødvendige feltendringer = obligatoriske felt med presentert `manglende` eller `ugyldig`, FS eller FU; særskilt kontrollbehov = R-m/OU med `usikker` og ikke-verifiserte utdrag.
+**Feltvurdering (verdi og presentert status etter `valider()`, hver for seg):** riktig verdi er lik `verdi` eller `akseptert`; datoer og kategori eksakt, `tittel` og `ansvarsomrade` etter nøkkel; for fasit `manglende` er riktig verdi tom. Presentert `ugyldig` = **FG**. Presentert `manglende`: fasit `manglende` = **R-m**, ellers **FM**. Fasit `manglende` og en verdi: `ok` = **FS**, `usikker` = **FU**. Fasit `ok|usikker`: tekstfelt med annen verdi = **Tekstavvik** (vises side om side, telles ikke som feil før manuell vurdering); riktig verdi: ok/ok = **R**, ok/usikker-fasit = **OS**, usikker/ok-fasit = **OU**, usikker/usikker = **R-m**; feil verdi: `ok` = **FS**, `usikker` = **FU**. Kontrollarbeid per funnet forslag: nødvendige feltendringer = obligatoriske felt med presentert `manglende` eller `ugyldig`, FS eller FU; særskilt kontrollbehov = R-m/OU med `usikker`, og forslag der et utdrag ikke er verifisert eller mangler. En akseptert kategori regnes verken som feil eller mistet «Annet».
 
 **Måling:** tid per analyse er veggtid rundt `analyse.analyser`, så uttrekk, pause og nytt forsøk er med; tokens er summen av `onBruk`-kallene i kjøringen. Tellingen av stoppårsak ≠ `end_turn` viser om `max_tokens` kutter svar (jf. kommentaren i adapteren).
 

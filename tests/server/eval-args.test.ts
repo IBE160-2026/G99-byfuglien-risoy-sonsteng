@@ -47,6 +47,16 @@ describe('lesArgumenter', () => {
   });
 });
 
+describe('--sjekk-fasit', () => {
+  it('leses uten verdi', () => {
+    expect(lesArgumenter(['--sjekk-fasit'])).toEqual({ runs: 5, sjekkFasit: true });
+  });
+
+  it('avvises med en verdi', () => {
+    expect(lesArgumenter(['--sjekk-fasit=nei'])).toHaveProperty('feil');
+  });
+});
+
 describe('kontrollerMiljo', () => {
   it('godtar nøkkel og modell og gir dem videre', () => {
     expect(kontrollerMiljo({ ANTHROPIC_API_KEY: 'fiktiv-nokkel', ANTHROPIC_MODEL: 'fiktiv-modell' })).toEqual({

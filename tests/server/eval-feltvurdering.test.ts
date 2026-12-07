@@ -229,3 +229,35 @@ describe('tallene for én kjøring', () => {
     expect(tom.ansvarsomradeManglende).toEqual({ antall: 0, avForslag: 0 });
   });
 });
+
+describe('rettelser etter code review (Story 4.4)', () => {
+  const kvalitet = (liste: ReturnType<typeof forslag>[], aktiviteter: ReturnType<typeof fasitAktivitet>[]) =>
+    oppsummerKjoring(liste, aktiviteter, matchForslag(liste, aktiviteter));
+
+  it('regner ikke en akseptert kategori som feil eller mistet «Annet»', () => {
+    const annetAkseptert = fasitAktivitet({ kategori: fasitFelt('Ø', 'usikker', ['A']) });
+    expect(kvalitet([forslag({ id: 1, kategori: felt('A', 'usikker') })], [annetAkseptert]).kategori.annetFeilIForslag).toBe(0);
+    const annetIFasit = fasitAktivitet({ kategori: fasitFelt('A', 'usikker', ['Ø']) });
+    expect(kvalitet([forslag({ id: 1 })], [annetIFasit]).kategori.annetMistet).toBe(0);
+  });
+
+  it('teller hvor mange frister og ufullstendige datoer fasiten har, også når ingen er funnet', () => {
+    const aktiviteter = [
+      fasitAktivitet({ id: 'A1', frist: true }),
+      fasitAktivitet({ id: 'A2', sluttdato: fasitDato('', 'manglende', 'uke'), kildeankre: ['Noe annet i uke 5'] }),
+    ];
+    expect(kvalitet([], aktiviteter).iFasit).toEqual({ frister: 1, ufullstendige: 1 });
+  });
+
+  it('flagger utdragene til kontroll når ett ikke er verifisert, selv om et annet er det', () => {
+    const f = forslag({
+      id: 1,
+      kildeutdrag: [
+        { tekst: 'Skyteøvelse på Rena 14.04.2026', status: 'verifisert' },
+        { tekst: 'Dette står ikke i dokumentet', status: 'ikke verifisert' },
+      ],
+    });
+    expect(vurderForslag(f, fasitAktivitet()).utdragKontroll).toBe(true);
+    expect(kvalitet([f], [fasitAktivitet()]).kontrollarbeid.utdragTilKontroll).toBe(1);
+  });
+});

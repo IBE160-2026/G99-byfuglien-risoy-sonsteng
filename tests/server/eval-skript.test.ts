@@ -8,9 +8,12 @@ import { readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { PROMPT_VERSION } from '../../server/adapters/anthropic/prompt';
+import { AnalyseAvvistError } from '../../server/core/analyse';
+import { LeverandorFeil } from '../../server/core/ports';
+import { sha256, teksthash } from '../../scripts/eval/fasit';
 import { kjorSkript, type SkriptValg } from '../../scripts/eval/skript';
 import type { Bruk } from '../../scripts/eval/typer';
-import { forslag, lagFasitMappe } from './eval-hjelp';
+import { forslag, HASH_A, lagFasitMappe } from './eval-hjelp';
 
 const repoRot = path.resolve(import.meta.dirname, '../..');
 const ENV = { ANTHROPIC_API_KEY: 'fiktiv-nokkel-HEMMELIG', ANTHROPIC_MODEL: 'fiktiv-modell' };
@@ -189,5 +192,99 @@ describe('eval er ikke en del av npm test eller CI', () => {
 
   it('har ingen standardmodell i .env.example', async () => {
     expect(await readFile(path.join(repoRot, '.env.example'), 'utf8')).toMatch(/^ANTHROPIC_MODEL=$/m);
+  });
+});
+
+describe('rettelser etter code review (Story 4.4)', () => {
+  const rapportJson = async (mappe: string) => {
+    const navn = (await readdir(mappe)).find((f) => f.endsWith('.json'))!;
+    return JSON.parse(await readFile(path.join(mappe, navn), 'utf8'));
+  };
+  const somFeiler = (...feil: unknown[]): SkriptValg['lagAnalyse'] => {
+    let nr = 0;
+    return () => ({
+      opptatt: false,
+      analyser: async () => {
+        throw feil[nr++ % feil.length];
+      },
+    });
+  };
+
+  it('gir analysen mappen med KI-instruksjonen', async () => {
+    const m = await lagFasitMappe();
+    rydd = m.rydd;
+    const o = oppsett();
+    await kjorSkript(o.valg(m.rot));
+    expect(o.lagAnalyse).toHaveBeenCalledWith(expect.objectContaining({ promptDir: path.join(m.rot, 'prompts', 'analyse') }));
+  });
+
+  it('fører API-ets feilkode i rapporten og forklarer feilen i utskriften', async () => {
+    const m = await lagFasitMappe();
+    rydd = m.rydd;
+    const o = oppsett({ lagAnalyse: somFeiler(new AnalyseAvvistError('ANALYSIS_TIMEOUT'), new LeverandorFeil('auth', 401)) });
+    await kjorSkript(o.valg(m.rot));
+    const json = await rapportJson(m.rapportDir);
+    expect(json.dokumenter[0].kjoringer.map((k: { kode: string }) => k.kode)).toEqual(['ANALYSIS_TIMEOUT', 'ANALYSIS_FAILED']);
+    expect(o.ut.join('\n')).toMatch(/ANALYSIS_FAILED: auth, HTTP 401 – kontroller ANTHROPIC_API_KEY/);
+  });
+
+  it('peker på ANTHROPIC_MODEL når modellen ikke finnes, og skriver aldri feilteksten', async () => {
+    const m = await lagFasitMappe();
+    rydd = m.rydd;
+    const o = oppsett({ lagAnalyse: somFeiler(new LeverandorFeil('klient', 404), new Error('intern detalj')) });
+    await kjorSkript(o.valg(m.rot));
+    expect(o.ut.join('\n')).toMatch(/klient, HTTP 404 – kontroller ANTHROPIC_MODEL/);
+    expect(o.ut.join('\n')).not.toContain('intern detalj');
+  });
+
+  it('tar prisene fra argumentene til rapporten', async () => {
+    const m = await lagFasitMappe();
+    rydd = m.rydd;
+    const o = oppsett({ argv: ['--runs', '1', '--pris-inn', '2', '--pris-ut', '10'] });
+    await kjorSkript(o.valg(m.rot));
+    expect((await rapportJson(m.rapportDir)).meta.priser).toEqual({ inn: 2, ut: 10 });
+  });
+
+  it.each(['npm_config_runs', 'npm_config_pris_inn', 'npm_config_pris_ut', 'npm_config_sjekk_fasit'])(
+    'stopper uten kall når npm har tatt flagget selv (%s), fordi «--» mangler',
+    async (navn) => {
+      const m = await lagFasitMappe();
+      rydd = m.rydd;
+      const o = oppsett({ argv: [], env: { ...ENV, [navn]: '1' } });
+      expect(await kjorSkript(o.valg(m.rot))).toBe(1);
+      expect(o.feil.join('\n')).toContain('npm run eval --');
+      expect(o.lagAnalyse).not.toHaveBeenCalled();
+    },
+  );
+});
+
+describe('--sjekk-fasit', () => {
+  it('kontrollerer fasitene og skriver ut hashene, uten nøkkel, kall eller rapport', async () => {
+    const m = await lagFasitMappe();
+    rydd = m.rydd;
+    const o = oppsett({ argv: ['--sjekk-fasit'], env: {} });
+    expect(await kjorSkript(o.valg(m.rot))).toBe(0);
+    const ut = o.ut.join('\n');
+    expect(ut).toContain('testdata/FIKTIV-eksempel.docx');
+    expect(ut).toContain(`filhash:  ${sha256(m.bytes)}`);
+    expect(ut).toContain(`teksthash: ${teksthash(m.tekst)}`);
+    expect(ut).toMatch(/1 fasitfil er i orden/);
+    expect(o.lagAnalyse).not.toHaveBeenCalled();
+    expect(await readdir(m.rapportDir)).toEqual([]);
+  });
+
+  it('skriver ut hashene også når fasiten er feil eller mangler', async () => {
+    const m = await lagFasitMappe({ fasit: (f) => (f.dokument.filhash = HASH_A) });
+    rydd = m.rydd;
+    const o = oppsett({ argv: ['--sjekk-fasit'], env: {} });
+    expect(await kjorSkript(o.valg(m.rot))).toBe(1);
+    expect(o.ut.join('\n')).toContain(sha256(m.bytes));
+    expect(o.feil.join('\n')).toMatch(/filhash/);
+
+    await (await import('node:fs/promises')).rm(m.fasitSti);
+    const uten = oppsett({ argv: ['--sjekk-fasit'], env: {} });
+    expect(await kjorSkript(uten.valg(m.rot))).toBe(0);
+    expect(uten.ut.join('\n')).toContain(sha256(m.bytes));
+    expect(uten.ut.join('\n')).toMatch(/Ingen fasitfiler/);
   });
 });

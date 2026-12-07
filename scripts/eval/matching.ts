@@ -5,7 +5,7 @@
  * suggestion is shown as such, never forced into a match.
  */
 import type { Aktivitetsforslag } from '../../shared/api';
-import { sammenligningsnokkel } from '../../shared/tekst';
+import { rensTekst, sammenligningsnokkel } from '../../shared/tekst';
 import type { FasitAktivitet } from './fasit';
 
 /** [FORELØPIG] A shorter excerpt says too little to point at an activity. */
@@ -35,7 +35,7 @@ export interface Matching {
 const nokkel = (tekst: string) => sammenligningsnokkel(tekst);
 
 function ord(tekst: string): Set<string> {
-  const treff = tekst.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
+  const treff = rensTekst(tekst).toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
   return new Set(treff.filter((o) => [...o].length >= MIN_ORD_TEGN));
 }
 
@@ -71,7 +71,11 @@ function kandidater(f: Aktivitetsforslag, aktiviteter: readonly FasitAktivitet[]
     .map((a) => a.id);
 }
 
-/** The fixed order that picks the main match: content only, then the id as the last resort. */
+/**
+ * The fixed order that picks the main match: content only. The id follows the
+ * order of the model's answer, so it only separates suggestions that are scored
+ * the same in every way.
+ */
 function innholdsnokkel(f: Aktivitetsforslag): string {
   return [
     f.tittel.verdi,
@@ -86,11 +90,17 @@ function innholdsnokkel(f: Aktivitetsforslag): string {
 }
 
 function sorter(a: Aktivitetsforslag, b: Aktivitetsforslag): number {
-  const ka = innholdsnokkel(a);
-  const kb = innholdsnokkel(b);
-  if (ka < kb) return -1;
-  if (ka > kb) return 1;
-  return a.id - b.id;
+  return sammenlign(innholdsnokkel(a), innholdsnokkel(b)) || sammenlign(alleFelt(a), alleFelt(b)) || a.id - b.id;
+}
+
+const sammenlign = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
+
+/** Every value and status as given: what separates two suggestions with the same content key. */
+function alleFelt(f: Aktivitetsforslag): string {
+  return JSON.stringify([
+    ...[f.tittel, f.ansvarsomrade, f.startdato, f.sluttdato, f.kategori].map((x) => [x.verdi, x.status]),
+    f.kildeutdrag.map((u) => [u.tekst, u.status]),
+  ]);
 }
 
 export function matchForslag(forslag: readonly Aktivitetsforslag[], aktiviteter: readonly FasitAktivitet[]): Matching {
