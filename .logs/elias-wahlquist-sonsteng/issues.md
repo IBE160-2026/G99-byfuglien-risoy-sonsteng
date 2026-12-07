@@ -84,7 +84,7 @@
 - [ ] 2026-12-07 [story-4-3](985-2026-12-07-10-38-18-story-4-3-prompt-injection.md) — PR #37: godkjenning fra et annet gruppemedlem og grønn CI; ikke merge før #34, bytt deretter base
 - [x] 2026-12-07 [ferdigstilling-og-integrasjon](984-2026-12-07-18-05-01-ferdigstilling-og-integrasjon.md) — Elias: vurdere Approve på #18, #20 og #33 (løst 2026-12-07)
 - [x] 2026-12-07 [ferdigstilling-og-integrasjon](984-2026-12-07-18-05-01-ferdigstilling-og-integrasjon.md) — Elias: vurdere Approve på #17 og #23. (løst 2026-12-07) — #23 godkjent; #17 ført som eget punkt
-- [ ] 2026-12-07 [ferdigstilling-og-integrasjon](984-2026-12-07-18-05-01-ferdigstilling-og-integrasjon.md) — Lars: flette `main` inn i #20; deretter kontrollere godkjenning og CI, og merge.
+- [x] 2026-12-07 [ferdigstilling-og-integrasjon](984-2026-12-07-18-05-01-ferdigstilling-og-integrasjon.md) — Lars: flette `main` inn i #20; deretter kontrollere godkjenning og CI, og merge. (løst 2026-12-07: #20 merget)
 - [x] 2026-12-07 [ferdigstilling-og-integrasjon](984-2026-12-07-18-05-01-ferdigstilling-og-integrasjon.md) — Elias: avgjøre de to correct course-forslagene (analysesperren; eval-komposisjonen). (løst 2026-12-07)
 - [x] 2026-12-07 [ferdigstilling-og-integrasjon](984-2026-12-07-18-05-01-ferdigstilling-og-integrasjon.md) — Elias: kontrollere KI-loggen for ferdigstillingsøkten (løst 2026-12-07: godkjent og lagret i `docs/ki-logg/2026-12-07-ferdigstilling-og-integrasjon.md`)
 - [x] 2026-12-07 [ferdigstilling-og-integrasjon](984-2026-12-07-18-05-01-ferdigstilling-og-integrasjon.md) — Elias: kontrollere KI-loggtilleggene for 4.1 og de to for 4.4. (løst 2026-12-07)
@@ -100,3 +100,5 @@
 - [ ] 2026-12-07 [ferdigstilling-og-integrasjon](984-2026-12-07-18-05-01-ferdigstilling-og-integrasjon.md) — Story 4.3 står `backlog` i `sprint-status.yaml` selv om PR #37 er åpen; settes av `bmad-code-review`.
 - [ ] 2026-12-07 [ferdigstilling-og-integrasjon](984-2026-12-07-18-05-01-ferdigstilling-og-integrasjon.md) — KI-loggutkastet for kveldsøkten (`/tmp/ki-logg-utkast-2026-12-07-kveld.md`) venter på godkjenning.
 - [ ] 2026-12-07 [ferdigstilling-og-integrasjon](984-2026-12-07-18-05-01-ferdigstilling-og-integrasjon.md) — Elias: si fra til Lars på #35 når #37 er merget; instruksjonen `system.v2.md` er bekreftet som frosset versjon, og evalueringen må kjøres med #37 inne.
+- [ ] 2026-12-07 [overvaking-og-review](983-2026-12-07-19-39-00-overvaking-og-review.md) — Elias: ta stilling til #19 (ny arbeidsfordeling og avhengigheter). Etter AGENTS.md krever den gruppevedtak eller delegert godkjenning; bare Lars har godkjent. Avsnitt 5 har også to punkter til deg (`date-fns` i spinen; språkkonvensjonen for filnavn).
+- [ ] 2026-12-07 [overvaking-og-review](983-2026-12-07-19-39-00-overvaking-og-review.md) — KI-loggutkastet for senkveldsøkten (`/tmp/ki-logg-utkast-2026-12-07-senkveld.md`) venter på kontroll; kopier det fra `/tmp` før maskinen startes på nytt.
