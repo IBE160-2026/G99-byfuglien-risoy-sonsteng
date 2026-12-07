@@ -19,19 +19,16 @@ export function hentAktiviteter(store: PlanStore): Promise<Aktivitet[]> {
 }
 
 /**
- * Validates with valider() and stores a new activity with an id made by the
- * server. Notes are normalised with rensTekst() and never shortened.
+ * Validates with valider() and builds a new activity with exactly the stored
+ * fields and an id made by the server. Notes are normalised with rensTekst()
+ * and never shortened. Nothing is stored.
  */
-export async function opprettAktivitet(
-  store: PlanStore,
-  input: AktivitetInput,
-  lagId: () => string = randomUUID,
-): Promise<Aktivitet> {
+export function byggAktivitet(input: AktivitetInput, lagId: () => string = randomUUID): Aktivitet {
   const felter: AktivitetInput = { ...input, merknader: rensTekst(input.merknader) };
   const resultat = valider(felter);
   if (!resultat.gyldig) throw new ValideringsFeil(resultat.feltstatus);
 
-  const aktivitet: Aktivitet = {
+  return {
     id: lagId(),
     tittel: felter.tittel,
     ansvarsomrade: felter.ansvarsomrade,
@@ -40,5 +37,14 @@ export async function opprettAktivitet(
     kategori: felter.kategori,
     merknader: felter.merknader,
   };
+}
+
+/** Builds one activity with byggAktivitet() and stores it. */
+export async function opprettAktivitet(
+  store: PlanStore,
+  input: AktivitetInput,
+  lagId: () => string = randomUUID,
+): Promise<Aktivitet> {
+  const aktivitet = byggAktivitet(input, lagId);
   return store.endre((aktiviteter) => ({ aktiviteter: [...aktiviteter, aktivitet], resultat: aktivitet }));
 }
