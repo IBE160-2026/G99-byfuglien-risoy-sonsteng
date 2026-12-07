@@ -6,7 +6,7 @@ Sambandet er et lokalt, KI-assistert årshjul: troppssjefen ser og vedlikeholder
 
 Repoet inneholder gruppens applikasjon og dokumentasjon av utvikling, testing og kvalitetssikring med KI.
 
-> **Status:** prosjektskjelett (Story 1.1), varig lagring av aktiviteter via API-et (Story 1.2) og fiktive testdokumenter i `testdata/`. Grensesnittet viser ennå bare appskallet: årshjul, skjema, demo-svar og dokumentanalyse er ikke på denne versjonen.
+> **Status:** prosjektskjelett (Story 1.1), varig lagring av aktiviteter via API-et (Story 1.2), fiktive testdokumenter i `testdata/` og dokumentanalyse i API-et (`POST /api/analyze`) med demo-svar (Story 3.1–3.3a). Grensesnittet viser ennå bare appskallet og demo-merket: årshjul, skjema og opplasting er ikke på denne versjonen.
 >
 > Merket **[VENTER PÅ ‹story›]** viser det som ikke finnes eller ikke er kontrollert på denne versjonen ennå. Merkene fjernes før denne READMEen er ferdig.
 
@@ -59,7 +59,7 @@ PORT=3001 npm run demo
 
 ### Slik virker demo-modus
 
-I demo-modus brukes ingen språkmodell. Forslagene er forhåndsdefinerte demo-svar i `testdata/demo/` for testdokumentene i `testdata/`, og dokumentet gjenkjennes på innholdet. Et annet dokument gir en melding og ingen forslag. [VENTER PÅ 3.1: demo-svar og gjenkjenning] [VENTER PÅ 3.3b: meldingen i grensesnittet]
+I demo-modus brukes ingen språkmodell. Forslagene er forhåndsdefinerte demo-svar i `testdata/demo/` for testdokumentene i `testdata/`, og dokumentet gjenkjennes på innholdet. Et annet dokument gir en melding og ingen forslag. [VENTER PÅ 3.3b: meldingen i grensesnittet]
 
 ### Testdokumentene
 
@@ -71,8 +71,8 @@ Alle dokumentene er fiktive og har `FIKTIV` i filnavnet. [testdata/README.md](te
 | `TEST-02_OPORD_VINTERBRO_27_FIKTIV.pdf` | Ordre med relative datoer, faser og årsskifte |
 | `TEST-03_OPO_Vinterutdanning_U49_2027_FIKTIV.docx` | Utdanningsordre med tabell og frister |
 | `TEST-04_ADM_Materiellkontroll_mai_2027_FIKTIV.pdf` | Administrativ ordre om materiellkontroll |
-| `TEKNISK-01_Skannet_oppslag_FIKTIV.pdf` | Skannet PDF uten tekstlag; skal avvises uten forslag [VENTER PÅ 3.3a] |
-| `TEKNISK-02_Orientering_uten_aktiviteter_FIKTIV.docx` | Orientering uten aktiviteter; skal gi melding og ingen forslag [VENTER PÅ 3.1] |
+| `TEKNISK-01_Skannet_oppslag_FIKTIV.pdf` | Skannet PDF uten tekstlag; skal avvises uten forslag |
+| `TEKNISK-02_Orientering_uten_aktiviteter_FIKTIV.docx` | Orientering uten aktiviteter; skal gi melding og ingen forslag |
 
 **Støttede dokumenter i demo-modus** (de som har demo-svar i `testdata/demo/manifest.json`; alle ligger i `testdata/`):
 
