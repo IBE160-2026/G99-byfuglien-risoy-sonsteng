@@ -224,3 +224,57 @@ describe('rettelser etter code review (Story 4.4)', () => {
     expect(tekst).toMatch(/Ukjent nøkkel/);
   });
 });
+
+describe('lesFasit: den godkjente v0.3-formen', () => {
+  /** Same content as lagFasit, laid out the way the approved v0.3 files are. */
+  function v03(endre: (rå: Record<string, any>) => void = () => {}): Record<string, any> {
+    const rå = structuredClone(lagFasit([fasitAktivitet()])) as Record<string, any>;
+    const { fil, filhash, teksthash: tekst, beskrivelse } = rå.dokument;
+    rå.dokument = { fil: fil.replace(/^testdata\//, ''), sha256: tekst, beskrivelse };
+    rå.metadata = { fasitversjon: '0.3', fil_sha256: filhash };
+    endre(rå);
+    return rå;
+  }
+
+  const les = (rå: unknown) => lesFasit(rå, FIL);
+
+  it('leser v0.3 uten å endre verdier: hashene og stien flyttes til sine felt', () => {
+    const forventet = lagFasit([fasitAktivitet()]);
+    expect(les(v03())).toEqual({ fasit: forventet });
+  });
+
+  it('leser null som manglende dato', () => {
+    const manglende = { verdi: null, status: 'manglende', datotype: 'ingen', akseptert: [] };
+    const resultat = les(v03((rå) => (rå.aktiviteter[0].sluttdato = manglende)));
+    expect(resultat).toMatchObject({ fasit: { aktiviteter: [{ sluttdato: { verdi: '', status: 'manglende' } }] } });
+  });
+
+  it('null sammen med status «ok» avvises fortsatt av innholdskontrollen', () => {
+    const resultat = les(v03((rå) => (rå.aktiviteter[0].startdato.verdi = null)));
+    if (!('fasit' in resultat)) throw new Error('forventet lesbar form');
+    const feil = kontrollerFasit(resultat.fasit, { filnavn: FIL, filbytes: BYTES, tekst: TEKST });
+    expect(feil.join('\n')).toContain('felt «startdato»: «» er ikke en gyldig kalenderdato');
+  });
+
+  it('endrer ikke innlest objekt', () => {
+    const rå = v03();
+    const kopi = structuredClone(rå);
+    les(rå);
+    expect(rå).toEqual(kopi);
+  });
+
+  it('filer uten metadata.fasitversjon kontrolleres like strengt som før', () => {
+    expect(les(v03((rå) => delete rå.metadata.fasitversjon))).toHaveProperty('feil');
+    const medNull = structuredClone(lagFasit([fasitAktivitet()])) as Record<string, any>;
+    medNull.aktiviteter[0].sluttdato.verdi = null;
+    expect(les(medNull)).toHaveProperty('feil');
+  });
+
+  it.each([
+    ['dokument mangler', (rå: Record<string, any>) => delete rå.dokument],
+    ['dokument er en tekst', (rå: Record<string, any>) => (rå.dokument = 'x')],
+    ['aktiviteter er et objekt', (rå: Record<string, any>) => (rå.aktiviteter = {})],
+  ])('gir feilmelding og kaster ikke når %s', (_navn, endre) => {
+    expect(les(v03(endre))).toHaveProperty('feil');
+  });
+});

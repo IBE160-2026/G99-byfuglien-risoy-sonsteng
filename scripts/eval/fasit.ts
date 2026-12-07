@@ -104,8 +104,42 @@ function formaterIssue(issue: z.core.$ZodIssue, rå: unknown, filnavn: string): 
   return `${filnavn}: ${stiTekst}: ${issue.message}.`;
 }
 
+function erObjekt(verdi: unknown): verdi is Record<string, unknown> {
+  return typeof verdi === 'object' && verdi !== null && !Array.isArray(verdi);
+}
+
+/**
+ * The approved fasit v0.3 files are kept as they are (Lars Tellef Risøy, 2026-12-07), so their
+ * layout is mapped in memory: only field names and the file path move, and a missing date written
+ * as null is read as ''. Files without metadata.fasitversjon are returned untouched. Anything
+ * unexpected is left for the schema to report.
+ */
+function fraV03(rå: unknown): unknown {
+  if (typeof hent(rå, ['metadata', 'fasitversjon']) !== 'string') return rå;
+  const kopi = structuredClone(rå) as Record<string, unknown>;
+  const filhash = hent(kopi, ['metadata', 'fil_sha256']);
+  delete kopi.metadata;
+  if (erObjekt(kopi.dokument)) {
+    const { sha256: tekst, fil, ...resten } = kopi.dokument;
+    kopi.dokument = {
+      ...resten,
+      fil: typeof fil === 'string' && !fil.includes('/') ? `testdata/${fil}` : fil,
+      filhash: resten.filhash ?? filhash,
+      teksthash: resten.teksthash ?? tekst,
+    };
+  }
+  for (const aktivitet of Array.isArray(kopi.aktiviteter) ? kopi.aktiviteter : []) {
+    for (const felt of ['startdato', 'sluttdato']) {
+      const dato = hent(aktivitet, [felt]);
+      if (erObjekt(dato) && dato.verdi === null) dato.verdi = '';
+    }
+  }
+  return kopi;
+}
+
 /** Shape check: schema, unique activity ids. Does not look at the file or document text. */
-export function lesFasit(rå: unknown, filnavn: string): LesFasitResultat {
+export function lesFasit(innhold: unknown, filnavn: string): LesFasitResultat {
+  const rå = fraV03(innhold);
   const resultat = FasitSchema.safeParse(rå, { error: z.locales.no().localeError });
   if (!resultat.success) {
     return { feil: resultat.error.issues.map((issue) => formaterIssue(issue, rå, filnavn)) };

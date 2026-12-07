@@ -172,7 +172,8 @@ describe('scripts/eval.ts som prosess', () => {
     expect(r.stderr).toContain('ANTHROPIC_API_KEY');
     expect(r.stderr).toContain('ANTHROPIC_MODEL');
     expect(r.stdout).not.toMatch(/analyser skal kjøres/);
-  });
+    // The child process has its own 60 s limit; the default 5 s is too short on Windows.
+  }, 60_000);
 });
 
 describe('eval er ikke en del av npm test eller CI', () => {
