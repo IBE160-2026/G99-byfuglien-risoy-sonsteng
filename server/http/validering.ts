@@ -1,6 +1,31 @@
-/** VALIDATION_FAILED for one activity, with field details (AD-7, AD-17). */
+/** Checks of request bodies and VALIDATION_FAILED with field details (AD-7, AD-17). */
+import type { z } from 'zod';
 import type { FeltfeilDetaljer } from '../../shared/api';
 import { ApiError } from './api-error';
+
+export function erObjekt(verdi: unknown): verdi is Record<string, unknown> {
+  return typeof verdi === 'object' && verdi !== null && !Array.isArray(verdi);
+}
+
+/** Turns zod's structure errors into field details: unknown fields, missing fields, wrong types. */
+export function strukturdetaljer(body: Record<string, unknown>, error: z.ZodError): FeltfeilDetaljer {
+  const felt: FeltfeilDetaljer['felt'] = {};
+  for (const issue of error.issues) {
+    if (issue.code === 'unrecognized_keys') {
+      for (const key of issue.keys) {
+        felt[key] = { status: 'ugyldig', arsak: 'ukjent felt som ikke kan lagres' };
+      }
+      continue;
+    }
+    const key = issue.path[0];
+    if (typeof key !== 'string') continue;
+    felt[key] =
+      body[key] === undefined
+        ? { status: 'manglende', arsak: 'feltet mangler i forespørselen' }
+        : { status: 'ugyldig', arsak: 'feltet må være tekst' };
+  }
+  return { felt };
+}
 
 const FELTNAVN_VISNING: Record<string, string> = {
   tittel: 'tittel',

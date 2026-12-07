@@ -114,6 +114,14 @@ Valg tatt under implementeringen der spesifikasjonen ikke sier noe (ikke gjennom
 - **Ikke endret:** kalenderårvelgeren i F1 (Story 1.3) har eget mønster og omfattes ikke av godkjenningen.
 - **Verifisert (agent):** test først (5 tester feilet før endringen); `npm run typecheck` grønn, `npm test -- --maxWorkers=1` 1180 grønne (43 filer), `npm run build` grønn. Hodeløs Edge mot demoserver på port 3217: ett tabulatorstopp per retning, fokus på sidetittelen etter Enter, målt ved 1920, 1440, 1366, 800, 480 og 360 px. Endringen er ikke gjennomgått med `bmad-code-review`, og manuelle kontroller med tastatur og Narrator må gjøres på nytt.
 
+**2026-12-07 (kveld) – UX-presisering: stabil klikkflate også ved 1366 px.**
+
+- **Observasjon (menneskelig test, G5):** ved 1366 px flyttet knappene seg når månedsnavnet endret seg.
+- **Beslutning:** Lars Tellef Risøy og Sebastian Byfuglien 2026-12-07 (Sebastians godkjenning muntlig, gjengitt av Lars): den stabile klikkflaten videreføres fra 1440 til 1366 px; én knapp og ett tabulatorstopp per retning; pilen kan flytte seg litt inne i knappen.
+- **Endring:** media-spørringen gjelder fra 1366 px. Minstebreddene er redusert til `calc(7.6em + var(--space-target-min))` og `8.25em`, slik at toppfeltet fortsatt får plass på én linje ved 1366 px. Fokuslogikken er uendret.
+- **Verifisert (agent):** test først (1 test feilet); `npm run typecheck`, `npm test` (1312 grønne) og `npm run build` grønne. Hodeløs Edge, demoserver, 13 månedsbytter per bredde: ved 1920, 1440 og 1366 px står begge knappene, «Til årsvisning» og «Ny aktivitet» stille, og lengste navn (173,6 px) får plass i 181 px; ingen horisontal rulling ved 1365, 800, 480 og 360 px.
+- **Gjenstår:** menneskelig etterkontroll (G5) ved 1366 og 1440 px, og `bmad-code-review` i fersk økt.
+
 ## Review Triage Log
 
 Review 2026-12-04, tre lag (BH = Blind Hunter, EC = Edge Case Hunter, VG = Verification Gap). Ingen `high` eller `medium`; ingen `intent_gap` eller `bad_spec`.

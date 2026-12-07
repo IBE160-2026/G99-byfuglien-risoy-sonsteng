@@ -1,35 +1,10 @@
 /** GET and POST /api/activities (AD-17, AR-21). */
 import express from 'express';
-import type { z } from 'zod';
 import { AktivitetInput, type AktiviteterSvar, type FeltfeilDetaljer } from '../../shared/api';
 import { hentAktiviteter, opprettAktivitet } from '../core/aktiviteter';
 import type { PlanStore } from '../core/plan-store';
 import { ApiError } from './api-error';
-import { valideringsfeil } from './validering';
-
-function erObjekt(verdi: unknown): verdi is Record<string, unknown> {
-  return typeof verdi === 'object' && verdi !== null && !Array.isArray(verdi);
-}
-
-/** Turns zod's structure errors into field details: unknown fields, missing fields, wrong types. */
-function strukturdetaljer(body: Record<string, unknown>, error: z.ZodError): FeltfeilDetaljer {
-  const felt: FeltfeilDetaljer['felt'] = {};
-  for (const issue of error.issues) {
-    if (issue.code === 'unrecognized_keys') {
-      for (const key of issue.keys) {
-        felt[key] = { status: 'ugyldig', arsak: 'ukjent felt som ikke kan lagres' };
-      }
-      continue;
-    }
-    const key = issue.path[0];
-    if (typeof key !== 'string') continue;
-    felt[key] =
-      body[key] === undefined
-        ? { status: 'manglende', arsak: 'feltet mangler i forespørselen' }
-        : { status: 'ugyldig', arsak: 'feltet må være tekst' };
-  }
-  return { felt };
-}
+import { erObjekt, strukturdetaljer, valideringsfeil } from './validering';
 
 export function createActivitiesRouter(store: PlanStore): express.Router {
   const router = express.Router();
