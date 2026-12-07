@@ -162,6 +162,23 @@ Code review 2026-12-06 (andre runde; `bmad-code-review`, fire lag som underagent
 
 **Etterkontroll av prosessavvik (2026-12-06).** Reviewen (bmad-code-review, natt til 2026-12-06) hoppet over workflowens CHECKPOINT i steg 1 og HALT-ene i steg 4 under forhåndsgodkjenningen B11, og satte status `review` der steg 6 ville satt `done`. Lars Tellef Risøy valgte 2026-12-06 etterkontroll framfor ny review, og bekreftet samme dag patchhåndteringen (de tre patchene over). Status står som `review` selv om decision-needed (B18) er åpen; det avviker fra workflowen og avklares når Sebastian har tatt stilling til B18.. Statusregelen er presisert av Lars samme dag: når alle patcher og decision-needed er løst, settes `review`; `done` først når prosjektets DoD er oppfylt. Bekreftelsen er lagt fram av KI-agenten som et eget stoppunkt; den er ikke etterkonstruert som om stoppene ble holdt i reviewen.
 
+### Review Findings
+
+Code review 2026-12-07 (`bmad-code-review`, diff `a4140dd..073d2bf`, 8 filer; CHECKPOINT i steg 1 bekreftet av Lars Tellef Risøy). Fire lag: Blind Hunter, Edge Case Hunter (ingen funn), Verification Gap (ingen funn), Acceptance Auditor (ingen brudd på kriteriene, matrisen eller de fryste rammene).
+
+- [x] [Review][Decision] Pilene flytter seg sideveis fra 1440 px når månedsnavnet skifter (low) — pil og navn midtstilles nå samlet i en plass med fast minstebredde; før hadde pilen egen knapp utenfor navneplassen og sto stille. Valg: godta, eller feste pilen i ytterkanten av knappen. [client/src/maned/Manedsnavigasjon.css:15,47-49] **Avgjort av Lars Tellef Risøy 2026-12-07:** «Alternativ 1. Jeg godtar løsningen foreløpig. Kontroller pilenes plassering visuelt under G5 på oppdatert stabel.» Ingen kodeendring. Oppfølging: visuell kontroll av pilenes plassering under G5 (ikke utført).
+- [x] [Review][Patch] `updated: 2026-12-07T21:00` er senere enn commiten som skrev det (`5fceb39`, 20:31) [_bmad-output/planning-artifacts/ux-designs/ux-G99-byfuglien-risoy-sonsteng-2026-11-02/.memlog.md:3]
+- [x] [Review][Patch] Åpent punkt navngir KI-loggutkastet uten plassering; det ligger utenfor repoet i `parallellspor-etterproving-2026-12-06/KI-logg-og-prosess/` [.logs/lars-tellef-risoy/issues.md:117]
+- [x] [Review][Defer] Navigasjonsknappene har ingen hover-markering, så det vises ikke at pil og navn er én kontroll [client/src/maned/Manedsnavigasjon.css:11-28] — deferred: fantes før endringen; ny stil er et UX-valg
+- [x] [Review][Defer] Mocken `key-f2-manedsvisning.html` viser fortsatt fire knapper, og ingen åpent punkt følger det opp [mockups/key-f2-manedsvisning.html] — deferred: endrer et planleggingsartefakt; spinene går foran mocken
+
+**Avvist (4):**
+
+- Narrator mangler i de åpne punktene — `false`: G3 omfatter Narrator (se «Review Findings» 2026-12-06), og Spec Change Log sier at Narrator må gjøres på nytt.
+- Målingene ved seks bredder har ikke noe nedtegnet resultat, og CSS-kommentaren om 1366 px er skrevet for de gamle breddene — første del rettes bare ved å endre spesifikasjonen; andre del `maybe-false` (low om den stemmer: plassene er 4 px smalere hver; avgjøres ved måling i nettleser).
+- Prøvesammenslåingen mangler SHA, og «fra 2.3» er ikke bekreftet — `false` for skaden: radene finnes i `origin/feat/2-3-dagsoversikt` og senere, ikke i 2.2.
+- Beslutningspunktet om `em`-bredder beskriver gammel CSS (9em, nå `calc(9em + var(--space-target-min))`) — rettes bare ved å endre spesifikasjonen; ny verdi står i Spec Change Log 2026-12-07.
+
 ## Design Notes
 
 - **Avgjort av agenten innenfor Lars' utvidede forhåndsgodkjenning 2026-12-02 (ikke gjennomlest):** plasseringen av «Valgt:» (under hjulet, ikke i sektoren), fokus etter «Til årsvisning», spesifikasjonens lengde (ikke talt) og rekkefølgen under.

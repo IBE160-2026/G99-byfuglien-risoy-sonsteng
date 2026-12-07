@@ -114,4 +114,4 @@
 - [ ] 2026-12-07 [manedsnavigasjon-en-knapp-per-retning](972-2026-12-07-20-37-00-manedsnavigasjon-en-knapp-per-retning.md) — synkronisere 2.2–2.6 og integrasjonsbranchene; fjerne «nabonavnet»-radene i App-testen fra 2.3
 - [ ] 2026-12-07 [manedsnavigasjon-en-knapp-per-retning](972-2026-12-07-20-37-00-manedsnavigasjon-en-knapp-per-retning.md) — gjenta G3 og ta G5 og G8 på en stabel med den nye månedsnavigasjonen
 - [ ] 2026-12-07 [manedsnavigasjon-en-knapp-per-retning](972-2026-12-07-20-37-00-manedsnavigasjon-en-knapp-per-retning.md) — skriftlig bekreftelse fra Sebastian på månedsnavigasjonen mangler
-- [ ] 2026-12-07 [manedsnavigasjon-en-knapp-per-retning](972-2026-12-07-20-37-00-manedsnavigasjon-en-knapp-per-retning.md) — kontrollere KI-loggutkastet `KI-LOGG-UTKAST-2026-12-07-manedsnavigasjon.md`
+- [ ] 2026-12-07 [manedsnavigasjon-en-knapp-per-retning](972-2026-12-07-20-37-00-manedsnavigasjon-en-knapp-per-retning.md) — kontrollere KI-loggutkastet `KI-LOGG-UTKAST-2026-12-07-manedsnavigasjon.md` (utenfor repoet: `C:\IBE160 - Programmering med KI\parallellspor-etterproving-2026-12-06\KI-logg-og-prosess\`)
