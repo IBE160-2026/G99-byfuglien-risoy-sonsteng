@@ -21,8 +21,9 @@ export interface AppOptions {
   clientDistDir?: string;
   /**
    * Ports for document analysis, wired by server/main.ts (AD-8): the demo
-   * adapter in demo mode, otherwise a provider that gives MODEL_NOT_CONFIGURED
-   * until Epic 4. Without it, POST /api/analyze is not mounted (tests that only use the plan).
+   * adapter in demo mode, otherwise the Anthropic adapter, or a provider that
+   * gives MODEL_NOT_CONFIGURED without a model. Without it, POST /api/analyze is
+   * not mounted (tests that only use the plan).
    */
   analyse?: AnalyseAdaptere;
 }
