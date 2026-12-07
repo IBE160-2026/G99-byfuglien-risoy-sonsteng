@@ -38,11 +38,13 @@ export function Meldingsstripe({ children, onLukk }: MeldingsstripeProps) {
       if (!vokst) return;
       // Focus may have been moved before the strip took this height; bring it clear.
       const fokus = document.activeElement;
-      if (fokus instanceof HTMLElement && fokus !== document.body && !omrade.contains(fokus)) {
-        const stripe = omrade.getBoundingClientRect();
-        const ramme = fokus.getBoundingClientRect();
-        if (ramme.top - RINGPLASS < stripe.bottom && ramme.bottom > stripe.top) fokus.scrollIntoView?.({ block: 'start' });
-      }
+      // Not only HTML elements: the wheel's sectors are SVG. A dialog lies above the strip.
+      if (!fokus || fokus === document.body || omrade.contains(fokus) || fokus.closest('[role="dialog"]')) return;
+      const stripe = omrade.getBoundingClientRect();
+      // Below the top of the window the strip is in its ordinary place and covers nothing.
+      if (stripe.top > 0) return;
+      const ramme = fokus.getBoundingClientRect();
+      if (ramme.top - RINGPLASS < stripe.bottom && ramme.bottom > stripe.top) fokus.scrollIntoView?.({ block: 'start' });
     };
     mal();
     const observator = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(mal);

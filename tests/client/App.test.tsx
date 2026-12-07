@@ -718,6 +718,17 @@ describe('F2: «Ny aktivitet»', () => {
     expect(document.activeElement).toBe(nyKnapp());
     expect(sidetittel().textContent).toBe('Mars 2026');
   });
+
+  it.each([
+    ['museklikk beholder rulleposisjonen', 1, true],
+    ['tastatur ruller til knappen', 0, false],
+  ])('«Lukk» i meldingen: %s', async (_navn, detail, preventScroll) => {
+    await apneMars();
+    await lagreNy();
+    const fokus = vi.spyOn(nyKnapp(), 'focus');
+    fireEvent.click(lukkStripen(), { detail });
+    expect(fokus).toHaveBeenLastCalledWith({ preventScroll });
+  });
 });
 
 describe('F2: aktivitetene i rutenettet', () => {

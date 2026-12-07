@@ -8,6 +8,9 @@ afterEach(() => {
   cleanup();
   // Also after a failing test, so nothing leaks into the next one.
   vi.useRealTimers();
+  vi.restoreAllMocks();
+  vi.unstubAllGlobals();
+  document.body.innerHTML = '';
 });
 
 describe('Meldingsstripe', () => {
@@ -133,5 +136,76 @@ describe('Meldingsstripe: kontroller i selve stripen og musebruk', () => {
     render(<Meldingsstripe onLukk={onLukk}>Lagret.</Meldingsstripe>);
     fireEvent.click(screen.getByRole('button', { name: 'Lukk' }), { detail: 1 });
     expect(onLukk.mock.calls[0]?.[0]?.detail).toBe(1);
+  });
+});
+
+describe('Meldingsstripe: når fokus skal rulles fram', () => {
+  const ramme = (top: number, bottom: number) => ({ top, bottom }) as DOMRect;
+
+  /** Focuses `element` and gives it and the strip the given positions. */
+  function plasser(element: Element, elementTopp: number, stripeTopp = 0) {
+    (element as HTMLElement).focus();
+    element.scrollIntoView = vi.fn();
+    element.getBoundingClientRect = () => ramme(elementTopp, elementTopp + 40);
+    vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue(ramme(stripeTopp, stripeTopp + 78));
+  }
+
+  it('gjelder også en sektor i årshjulet (SVG)', () => {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    const sektor = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    sektor.setAttribute('tabindex', '0');
+    svg.append(sektor);
+    document.body.append(svg);
+    plasser(sektor, 8);
+    render(<Meldingsstripe onLukk={vi.fn()}>Slettet.</Meldingsstripe>);
+    expect(sektor.scrollIntoView).toHaveBeenCalledTimes(1);
+  });
+
+  it('skjer ikke når stripen står på sin vanlige plass', () => {
+    const knapp = document.createElement('button');
+    document.body.append(knapp);
+    plasser(knapp, 208, 128);
+    render(<Meldingsstripe onLukk={vi.fn()}>Lagret.</Meldingsstripe>);
+    expect(knapp.scrollIntoView).not.toHaveBeenCalled();
+  });
+
+  it('skjer ikke for fokus i en dialog, som ligger over stripen', () => {
+    const dialog = document.createElement('div');
+    dialog.setAttribute('role', 'dialog');
+    const knapp = document.createElement('button');
+    dialog.append(knapp);
+    document.body.append(dialog);
+    plasser(knapp, 8);
+    render(<Meldingsstripe onLukk={vi.fn()}>Lagret.</Meldingsstripe>);
+    expect(knapp.scrollIntoView).not.toHaveBeenCalled();
+  });
+
+  it('gjentas når stripen vokser, ikke ellers, og observatøren kobles fra', () => {
+    let meld = () => {};
+    const disconnect = vi.fn();
+    vi.stubGlobal(
+      'ResizeObserver',
+      class {
+        constructor(kall: () => void) {
+          meld = kall;
+        }
+        observe() {}
+        disconnect = disconnect;
+      },
+    );
+    const hoyde = vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(78);
+    const knapp = document.createElement('button');
+    document.body.append(knapp);
+    plasser(knapp, 8);
+    const { unmount } = render(<Meldingsstripe onLukk={vi.fn()}>Lagret.</Meldingsstripe>);
+    expect(knapp.scrollIntoView).toHaveBeenCalledTimes(1);
+    meld();
+    expect(knapp.scrollIntoView).toHaveBeenCalledTimes(1);
+    hoyde.mockReturnValue(120);
+    meld();
+    expect(knapp.scrollIntoView).toHaveBeenCalledTimes(2);
+    expect(document.documentElement.style.scrollPaddingTop).toBe('128px');
+    unmount();
+    expect(disconnect).toHaveBeenCalledTimes(1);
   });
 });
