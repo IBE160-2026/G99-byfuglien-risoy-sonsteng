@@ -1,4 +1,6 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { Meldingsstripe } from '../../client/src/felles/Meldingsstripe';
 
@@ -58,5 +60,58 @@ describe('Meldingsstripe', () => {
     expect(vi.getTimerCount()).toBe(0);
     vi.advanceTimersByTime(10 * 60_000);
     expect(screen.getByText('Lagret.')).toBeTruthy();
+  });
+});
+
+describe('Meldingsstripe ved rulling', () => {
+  const css = readFileSync(path.resolve(import.meta.dirname, '../../client/src/felles/Meldingsstripe.css'), 'utf8');
+  const rulleavstand = () => document.documentElement.style.scrollPaddingTop;
+
+  it('festes øverst i synsfeltet, over innholdet og under modalen, bare når den har en melding', () => {
+    const { container, rerender } = render(<Meldingsstripe onLukk={vi.fn()}>{null}</Meldingsstripe>);
+    const omrade = container.querySelector('[aria-live="polite"]')!;
+    expect(omrade.className).toBe('');
+    rerender(<Meldingsstripe onLukk={vi.fn()}>Lagret.</Meldingsstripe>);
+    expect(omrade.className).toBe('meldingsstripe-omrade');
+    const regel = /\.meldingsstripe-omrade\s*\{([^}]*)\}/.exec(css)?.[1] ?? '';
+    expect(regel).toContain('position: sticky');
+    expect(regel).toContain('top: 0');
+    const modal = readFileSync(path.resolve(import.meta.dirname, '../../client/src/felles/Modal.css'), 'utf8');
+    const lag = (tekst: string) => Number(/z-index: (\d+)/.exec(tekst)?.[1]);
+    expect(lag(regel)).toBeGreaterThan(2);
+    expect(lag(regel)).toBeLessThan(lag(modal));
+  });
+
+  it('holder rulling til fokus klar av stripen, og rydder opp når den lukkes eller fjernes', () => {
+    vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(77);
+    const { rerender, unmount } = render(<Meldingsstripe onLukk={vi.fn()}>{null}</Meldingsstripe>);
+    expect(rulleavstand()).toBe('');
+    rerender(<Meldingsstripe onLukk={vi.fn()}>Lagret.</Meldingsstripe>);
+    expect(rulleavstand()).toBe('85px');
+    rerender(<Meldingsstripe onLukk={vi.fn()}>{null}</Meldingsstripe>);
+    expect(rulleavstand()).toBe('');
+    rerender(<Meldingsstripe onLukk={vi.fn()}>Slettet.</Meldingsstripe>);
+    unmount();
+    expect(rulleavstand()).toBe('');
+    vi.restoreAllMocks();
+  });
+
+  it.each([
+    ['dekker', 8, 1],
+    ['ikke dekker', 200, 0],
+  ])('ruller et element med fokus fram igjen bare når stripen %s det idet den vises', (_navn, topp, antall) => {
+    const annet = document.createElement('button');
+    annet.scrollIntoView = vi.fn();
+    document.body.append(annet);
+    annet.focus();
+    const ramme = (top: number, bottom: number) => ({ top, bottom }) as DOMRect;
+    vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (this: HTMLElement) {
+      return this === annet ? ramme(topp, topp + 40) : ramme(0, 78);
+    });
+    render(<Meldingsstripe onLukk={vi.fn()}>Slettet.</Meldingsstripe>);
+    expect(annet.scrollIntoView).toHaveBeenCalledTimes(antall);
+    expect(document.activeElement).toBe(annet);
+    annet.remove();
+    vi.restoreAllMocks();
   });
 });
