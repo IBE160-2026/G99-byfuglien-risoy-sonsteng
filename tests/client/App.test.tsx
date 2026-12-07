@@ -870,6 +870,7 @@ describe('F3: aktivitetsdetaljer', () => {
     fyllOgLagre({ tittel: 'Usikker øvelse' });
     await waitFor(() => expect(kall('GET')).toHaveLength(2));
     fireEvent.click(knapp('Avbryt'));
+    fireEvent.click(knapp('Forkast endringene'));
     if (fraRad) fireEvent.click(document.querySelector<HTMLElement>('.manedsrutenett__flere')!);
     const valgt = fraRad
       ? within(dagsoversikten()!).getByRole('button', { name: /^Delta,/ })
