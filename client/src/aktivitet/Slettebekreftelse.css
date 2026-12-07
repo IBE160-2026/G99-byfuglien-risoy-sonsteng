@@ -1,0 +1,7 @@
+/* The deletion confirmation, F5 (Slettebekreftelse.tsx). Messages, reasons and
+   the button row look as in the activity form (AktivitetSkjema.css). */
+
+.slettebekreftelse {
+  /* A long title or file path breaks; the modal never scrolls sideways. */
+  overflow-wrap: anywhere;
+}

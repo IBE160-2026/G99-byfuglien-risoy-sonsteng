@@ -29,8 +29,12 @@ const ovelse: Aktivitet = {
 
 function vis(endring: Partial<Aktivitet> = {}) {
   const onLukk = vi.fn();
-  const resultat = render(<Aktivitetsdetaljer aktivitet={{ ...ovelse, ...endring }} onLukk={onLukk} />);
-  return { ...resultat, onLukk };
+  const onRediger = vi.fn();
+  const onSlett = vi.fn();
+  const resultat = render(
+    <Aktivitetsdetaljer aktivitet={{ ...ovelse, ...endring }} onRediger={onRediger} onSlett={onSlett} onLukk={onLukk} />,
+  );
+  return { ...resultat, onRediger, onSlett, onLukk };
 }
 
 const navnene = () => [...document.querySelectorAll('dl dt')].map((el) => el.textContent);
@@ -49,9 +53,9 @@ describe('aktivitetsdetaljene', () => {
       'Fiktiv tropp 1',
       'Fiktiv merknad.',
     ]);
-    // No identifier, field status, source excerpt or origin: only the list and the button.
+    // No identifier, field status, source excerpt or origin: only the list and the buttons.
     expect(container.textContent).not.toContain(ovelse.id);
-    expect(container.textContent).toBe(`${container.querySelector('dl')!.textContent}Lukk`);
+    expect(container.textContent).toBe(`${container.querySelector('dl')!.textContent}RedigerSlettLukk`);
   });
 
   it.each(KATEGORIER.map((k) => [k.kode, k.navn]))('viser kategori %s som kode og fullt navn', (kode, navn) => {
@@ -114,13 +118,21 @@ describe('aktivitetsdetaljene', () => {
     expect(verdi(navn).textContent).toBe(vist);
   });
 
-  it('har bare «Lukk», som sekundærknapp, og henter ingenting', () => {
-    const { onLukk } = vis();
-    const knapp = screen.getByRole('button');
-    expect(knapp.textContent).toBe('Lukk');
-    expect(knapp.getAttribute('type')).toBe('button');
-    expect(knapp.className).toBe('button button--secondary');
-    fireEvent.click(knapp);
+  it('har «Rediger», «Slett» og «Lukk» i den rekkefølgen, alle som sekundærknapper, og henter ingenting', () => {
+    const { onRediger, onSlett, onLukk } = vis();
+    const [rediger, slett, lukk, ...flere] = screen.getAllByRole('button');
+    expect(flere).toHaveLength(0);
+    expect([rediger!.textContent, slett!.textContent, lukk!.textContent]).toEqual(['Rediger', 'Slett', 'Lukk']);
+    for (const knapp of [rediger!, slett!, lukk!]) {
+      expect(knapp.getAttribute('type')).toBe('button');
+      expect(knapp.className).toContain('button button--secondary');
+    }
+    fireEvent.click(rediger!);
+    expect(onRediger).toHaveBeenCalledTimes(1);
+    fireEvent.click(slett!);
+    expect(onSlett).toHaveBeenCalledTimes(1);
+    expect(onLukk).not.toHaveBeenCalled();
+    fireEvent.click(lukk!);
     expect(onLukk).toHaveBeenCalledTimes(1);
     expect(fetchMock).not.toHaveBeenCalled();
   });

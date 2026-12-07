@@ -1,0 +1,10 @@
+/* The activity modal (AktivitetModal.tsx). Uses only the tokens from styles/global.css (AD-15). */
+
+/* Stands below the buttons of F3. Takes no room while empty; the region itself stays in the document. */
+.aktivitetsmodal__melding > p {
+  margin: var(--space-4) 0 0;
+  padding: var(--space-3);
+  background: var(--color-panel);
+  border: 1px solid var(--color-line-hairline);
+  font: var(--font-label);
+}

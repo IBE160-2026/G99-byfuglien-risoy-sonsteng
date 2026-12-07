@@ -33,3 +33,8 @@
   justify-content: flex-end;
   gap: var(--space-gap);
 }
+
+/* «Rediger» and «Slett» stand together to the left. */
+.aktivitetsdetaljer__slett {
+  margin-right: auto;
+}
