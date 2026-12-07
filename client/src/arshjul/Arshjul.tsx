@@ -3,28 +3,17 @@
  * January from 12 o'clock and the months clockwise. Everything is calculated in
  * real pixels from the diameter, so the text keeps its size when the wheel grows.
  *
- * The wheel is one tab stop with a roving tabindex. The months have no function
- * yet, so they are not buttons; Story 2.1 gives them one.
+ * The wheel is one tab stop with a roving tabindex. Each month is a button that
+ * opens the month view with a click, Enter or Space. The month last visited can
+ * be marked, with the marking also written under the wheel.
  */
 import { useLayoutEffect, useRef, useState, type KeyboardEvent, type RefObject } from 'react';
 import type { Aktivitet } from '../../../shared/api';
+import { manedstittel } from '../felles/manednavn';
 import './Arshjul.css';
 
-/** Short name shown in the wheel, and the full name used in the accessible name. */
-const MANEDER = [
-  ['Jan', 'Januar'],
-  ['Feb', 'Februar'],
-  ['Mar', 'Mars'],
-  ['Apr', 'April'],
-  ['Mai', 'Mai'],
-  ['Jun', 'Juni'],
-  ['Jul', 'Juli'],
-  ['Aug', 'August'],
-  ['Sep', 'September'],
-  ['Okt', 'Oktober'],
-  ['Nov', 'November'],
-  ['Des', 'Desember'],
-] as const;
+/** Short names shown in the wheel, January first. */
+const MANEDER = ['Jan', 'Feb', 'Mar', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Des'] as const;
 
 const GRADER_PER_MANED = 360 / MANEDER.length;
 
@@ -44,24 +33,29 @@ const RINGBREDDE = 3;
 const LUFTRING_UT = HALV_LINJE + RINGBREDDE / 2;
 const FOKUSRING_UT = LUFTRING_UT + RINGBREDDE;
 
-/** The diameter for the room left in the window when `over` px are taken above the wheel. */
-function diameterFor(vindushoyde: number, over: number): number {
-  return Math.min(MAKS_DIAMETER, Math.max(MIN_DIAMETER, vindushoyde - over - MARG_UNDER - 2 * LUFT));
+/** How far inside the sector the border of the marked month lies, so it is seen beside the sector lines. */
+const VALGT_INN = 4;
+
+/** The diameter for the room left in the window when `over` px are taken above the wheel and `under` px below it. */
+function diameterFor(vindushoyde: number, over: number, under = 0): number {
+  return Math.min(MAKS_DIAMETER, Math.max(MIN_DIAMETER, vindushoyde - over - under - MARG_UNDER - 2 * LUFT));
 }
 
 /**
  * Measured from where the wheel actually starts on the page, so the message strip
- * counts whatever its height. Measured after every rendering (the owner renders
- * the wheel again when the strip appears, changes or closes) and when the window
- * changes, which can wrap the text in the strip.
+ * counts whatever its height, and with the height of the text under the wheel.
+ * Measured after every rendering (the owner renders the wheel again when the
+ * strip appears, changes or closes) and when the window changes, which can wrap
+ * the text in the strip.
  */
-function useDiameter(omrade: RefObject<HTMLElement | null>): number {
+function useDiameter(omrade: RefObject<HTMLElement | null>, undertekst: RefObject<HTMLElement | null>): number {
   const [diameter, setDiameter] = useState(() => diameterFor(window.innerHeight, STANDARD_OVER));
   useLayoutEffect(() => {
     function mal() {
       const topp = (omrade.current?.getBoundingClientRect().top ?? 0) + window.scrollY;
+      const under = undertekst.current?.getBoundingClientRect().height ?? 0;
       // 0 means that there is no layout to measure.
-      setDiameter(diameterFor(window.innerHeight, topp > 0 ? topp : STANDARD_OVER));
+      setDiameter(diameterFor(window.innerHeight, topp > 0 ? topp : STANDARD_OVER, under));
     }
     mal();
     window.addEventListener('resize', mal);
@@ -131,12 +125,32 @@ export interface ArshjulEgenskaper {
   tabulatormaned: number;
   /** Called when another month gets the focus. */
   onTabulatormaned: (maned: number) => void;
+  /** Called when a month (1–12) is chosen. */
+  onApneManed: (maned: number) => void;
+  /** The month (1–12) of this year that is marked as last visited, if any. */
+  valgtManed?: number;
+  /** If true when the wheel appears, the month with the tab stop gets the focus. */
+  taFokus?: boolean;
 }
 
-export function Arshjul({ ar, perManed, tabulatormaned, onTabulatormaned }: ArshjulEgenskaper) {
+export function Arshjul({
+  ar,
+  perManed,
+  tabulatormaned,
+  onTabulatormaned,
+  onApneManed,
+  valgtManed,
+  taFokus = false,
+}: ArshjulEgenskaper) {
   const omradeRef = useRef<HTMLDivElement>(null);
-  const diameter = useDiameter(omradeRef);
+  const valgttekstRef = useRef<HTMLParagraphElement>(null);
+  const diameter = useDiameter(omradeRef, valgttekstRef);
   const elementer = useRef<(SVGGElement | null)[]>([]);
+
+  // Only as the wheel appears; a later change must not move the focus.
+  useLayoutEffect(() => {
+    if (taFokus) elementer.current[tabulatormaned - 1]?.focus();
+  }, []);
 
   const side = diameter + 2 * LUFT;
   const midten = side / 2;
@@ -146,9 +160,11 @@ export function Arshjul({ ar, perManed, tabulatormaned, onTabulatormaned }: Arsh
 
   function vedTast(hendelse: KeyboardEvent, maned: number): void {
     if (hendelse.ctrlKey || hendelse.altKey || hendelse.metaKey) return;
-    // Space does nothing yet, but must not scroll the page.
-    if (hendelse.key === ' ') {
+    if (hendelse.key === 'Enter' || hendelse.key === ' ') {
+      // Space must not scroll the page.
       hendelse.preventDefault();
+      // A held key, for example the one that chose «Til årsvisning», opens nothing.
+      if (!hendelse.repeat) onApneManed(maned);
       return;
     }
     const mal = malForTast(hendelse.key, maned);
@@ -158,70 +174,82 @@ export function Arshjul({ ar, perManed, tabulatormaned, onTabulatormaned }: Arsh
   }
 
   return (
-    // role="application" lets the arrow keys reach the wheel also with a screen reader.
-    // The name «Årshjul ‹år›» is [FORELØPIG].
-    <div className="arshjul" ref={omradeRef} role="application" aria-label={`Årshjul ${ar}`}>
-      <svg className="arshjul__svg" width={side} height={side}>
-        <circle className="arshjul__omriss" cx={midten} cy={midten} r={ytre} />
-        {MANEDER.map(([kort], indeks) => {
-          const fra = punkt(midten, indre, indeks * GRADER_PER_MANED);
-          const til = punkt(midten, ytre, indeks * GRADER_PER_MANED);
-          return <line key={kort} className="arshjul__linje" x1={fra.x} y1={fra.y} x2={til.x} y2={til.y} />;
-        })}
-        <circle className="arshjul__sentrum" cx={midten} cy={midten} r={indre} />
-        <text className="arshjul__ar" x={midten} y={midten}>
-          {ar}
-        </text>
-        {MANEDER.map(([kort, fullt], indeks) => {
-          const maned = indeks + 1;
-          const antall = perManed[indeks]?.length ?? 0;
-          const { x, y } = punkt(midten, ytre * 0.71, (indeks + 0.5) * GRADER_PER_MANED);
-          return (
-            <g
-              key={kort}
-              ref={(element) => {
-                elementer.current[indeks] = element;
-              }}
-              className="arshjul__maned"
-              role="img"
-              aria-label={`${fullt} ${ar}, ${antallTekst(antall)}`}
-              tabIndex={maned === tabulatormaned ? 0 : -1}
-              onFocus={() => onTabulatormaned(maned)}
-              onKeyDown={(hendelse) => vedTast(hendelse, maned)}
-            >
-              <path className="arshjul__sektor" d={sektorbane(midten, indre, ytre, indeks)} />
-              <text className="arshjul__navn" x={x} y={y - 37}>
-                {kort}
-              </text>
-              <text className="arshjul__antall" x={x} y={y - 9}>
-                {antall}
-              </text>
-              {antall === 0 && (
-                // Two lines, so the text fits inside the sector at the smallest diameter.
-                <text className="arshjul__ingen">
-                  <tspan x={x} y={y + 19}>
-                    Ingen{' '}
-                  </tspan>
-                  <tspan x={x} y={y + 38}>
-                    aktiviteter
-                  </tspan>
+    <div>
+      {/* role="application" lets the arrow keys reach the wheel also with a screen reader.
+          The name «Årshjul ‹år›» is [FORELØPIG]. */}
+      <div className="arshjul" ref={omradeRef} role="application" aria-label={`Årshjul ${ar}`}>
+        <svg className="arshjul__svg" width={side} height={side}>
+          <circle className="arshjul__omriss" cx={midten} cy={midten} r={ytre} />
+          {MANEDER.map((kort, indeks) => {
+            const fra = punkt(midten, indre, indeks * GRADER_PER_MANED);
+            const til = punkt(midten, ytre, indeks * GRADER_PER_MANED);
+            return <line key={kort} className="arshjul__linje" x1={fra.x} y1={fra.y} x2={til.x} y2={til.y} />;
+          })}
+          <circle className="arshjul__sentrum" cx={midten} cy={midten} r={indre} />
+          <text className="arshjul__ar" x={midten} y={midten}>
+            {ar}
+          </text>
+          {MANEDER.map((kort, indeks) => {
+            const maned = indeks + 1;
+            const valgt = maned === valgtManed;
+            const antall = perManed[indeks]?.length ?? 0;
+            const { x, y } = punkt(midten, ytre * 0.71, (indeks + 0.5) * GRADER_PER_MANED);
+            return (
+              <g
+                key={kort}
+                ref={(element) => {
+                  elementer.current[indeks] = element;
+                }}
+                className="arshjul__maned"
+                role="button"
+                // «Valgt: » in front of the name is [FORELØPIG].
+                aria-label={`${valgt ? 'Valgt: ' : ''}${manedstittel({ ar, maned })}, ${antallTekst(antall)}`}
+                tabIndex={maned === tabulatormaned ? 0 : -1}
+                onFocus={() => onTabulatormaned(maned)}
+                onClick={() => onApneManed(maned)}
+                onKeyDown={(hendelse) => vedTast(hendelse, maned)}
+              >
+                <path className="arshjul__sektor" d={sektorbane(midten, indre, ytre, indeks)} />
+                {valgt && <path className="arshjul__valgt" d={sektorbane(midten, indre, ytre, indeks, -VALGT_INN)} />}
+                <text className="arshjul__navn" x={x} y={y - 37}>
+                  {kort}
                 </text>
-              )}
-            </g>
-          );
-        })}
-        {/* Drawn last, above all sectors. Arshjul.css shows it only at :focus-visible. */}
-        <g className="arshjul__fokuslag" aria-hidden="true">
-          <path
-            className="arshjul__fokusring arshjul__fokusring--luft"
-            d={sektorbane(midten, indre, ytre, tabulatormaned - 1, LUFTRING_UT)}
-          />
-          <path
-            className="arshjul__fokusring arshjul__fokusring--farge"
-            d={sektorbane(midten, indre, ytre, tabulatormaned - 1, FOKUSRING_UT)}
-          />
-        </g>
-      </svg>
+                <text className="arshjul__antall" x={x} y={y - 9}>
+                  {antall}
+                </text>
+                {antall === 0 && (
+                  // Two lines, so the text fits inside the sector at the smallest diameter.
+                  <text className="arshjul__ingen">
+                    <tspan x={x} y={y + 19}>
+                      Ingen{' '}
+                    </tspan>
+                    <tspan x={x} y={y + 38}>
+                      aktiviteter
+                    </tspan>
+                  </text>
+                )}
+              </g>
+            );
+          })}
+          {/* Drawn last, above all sectors. Arshjul.css shows it only at :focus-visible. */}
+          <g className="arshjul__fokuslag" aria-hidden="true">
+            <path
+              className="arshjul__fokusring arshjul__fokusring--luft"
+              d={sektorbane(midten, indre, ytre, tabulatormaned - 1, LUFTRING_UT)}
+            />
+            <path
+              className="arshjul__fokusring arshjul__fokusring--farge"
+              d={sektorbane(midten, indre, ytre, tabulatormaned - 1, FOKUSRING_UT)}
+            />
+          </g>
+        </svg>
+      </div>
+      {valgtManed !== undefined && (
+        <p className="arshjul__valgttekst" ref={valgttekstRef}>
+          {/* «Valgt: » in front of the name is [FORELØPIG]. */}
+          {`Valgt: ${manedstittel({ ar, maned: valgtManed })}`}
+        </p>
+      )}
     </div>
   );
 }
