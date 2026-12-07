@@ -254,7 +254,8 @@ export function AktivitetSkjema(egenskaper: AktivitetSkjemaEgenskaper) {
     const forrige = forBekreftelsen.current;
     if (forrige === null) return;
     forBekreftelsen.current = null;
-    if (forrige instanceof HTMLElement && forrige.isConnected) forrige.focus();
+    // With nothing focused it is the body, which cannot take the focus back.
+    if (forrige instanceof HTMLElement && forrige !== document.body && forrige.isConnected) forrige.focus();
     else kontroller.tittel.current?.focus();
   }, [bekrefter]);
   // In the same commit as the message is shown.
