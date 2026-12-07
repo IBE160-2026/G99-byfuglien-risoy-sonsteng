@@ -48,7 +48,7 @@ Ingen manuelle endringer i KI-leveransen ennå. Elias' føringer i økten: hel s
 
 ## Tillegg 2026-12-05 kl. 17:48 (etter godkjenningen)
 
-Lagt inn etter instruks fra Elias i samme økt. Teksten over er uendret; opplysningene om at ingenting var pushet og at CI ikke var kjørt, gjaldt da den ble godkjent. Ordlyden i tillegget er ikke kontrollert av Elias ennå.
+Lagt inn etter instruks fra Elias i samme økt. Teksten over er uendret; opplysningene om at ingenting var pushet og at CI ikke var kjørt, gjaldt da den ble godkjent. Ordlyden i tillegget er kontrollert og godkjent av Elias 2026-12-07.
 
 Prompt (ordrett):
 
