@@ -211,3 +211,23 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-2-3-dagsoversikt.md`
   summary: Radens tilgjengelige navn i dagsoversikten («tittel, fullt kategorinavn, periode») har ikke den synlige koden «[U]» og skilletegnet «·» (WCAG 2.5.3 «label in name»; low–medium). Samme sak som blokkenes navn i 2.2 (`spec-2-2-aktiviteter-i-manedsrutenettet.md`, åpen decision-needed); ikke ført som egen oppføring for 2.2 her.
   evidence: Funn fra Blind Hunter og Acceptance Auditor. Lars besluttet 2026-12-06 (B19/B20) at tilgjengelige navn for blokker (2.2) og rader (2.3) avklares samlet med Sebastian (UX), særlig forholdet mellom synlig tekst, kategorikoder og WCAG 2.5.3, og at det ikke gjøres kodeendring før avklaringen. Navnet er [FORELØPIG]. Beslutningen regnes ikke som løst.
+
+
+
+## Deferred from: manuell kontroll (2026-12-06) av spec-1-5-opprette-aktivitet-i-skjema.md (testcommit 78f1fee)
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-5-opprette-aktivitet-i-skjema.md`
+  summary: N4 (D3): ved mislykket lagring leser Windows Narrator først sidetittelen «Årshjul – arbeidstittel» fra bakgrunnen, deretter feilmeldingen, selv om skjemaet er åpent (forstyrrende opplesing; lav til medium).
+  evidence: Manuell kontroll av Lars 2026-12-06, Edge 158.0.4370.61, Narrator, commit `78f1fee`. Feilmeldingen ble lest, så AC «kan nås med tastatur og skjermleser» er oppfylt. Automatisk diagnose (Playwright, Edge): DOM-fokus er hele tiden inne i dialogen (`Lagre` → feilmeldingen), bakgrunnen er `inert`, fokus er aldri på `body`. Sannsynlig årsak er Narrators leseposisjon ved programmatisk fokusflytting; ikke bekreftet. Lars' beslutning 2026-12-06: ingen kodeendring nå.
+  status: Utsatt. Følges opp i Story 3.10 (skjermlesersjekklisten). Ansvar: Lars.
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-5-opprette-aktivitet-i-skjema.md`
+  summary: N2 (D2): lagringsbekreftelsen leses automatisk, men med noe forsinkelse når annen opplesing pågår.
+  evidence: Manuell kontroll av Lars 2026-12-06 (Narrator, Edge). D2-rettelsen `d6e211a` virker. Antatt normal køoppførsel i Narrator; ingen handling.
+  status: Notert, ingen handling.
+
+## Deferred from: manuell kontroll (2026-12-06) av spec-1-6-feltvalidering (testcommit 78f1fee)
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-6-feltvalidering-feiloppsummering-og-merknadsgrense.md`
+  summary: N8 (D7): etter «Avbryt» under henting og «Fortsett redigeringen» går Narrator tilbake til bakgrunnen i stedet for skjemaet (lav til medium).
+  evidence: Manuell kontroll av Lars 2026-12-06, Edge 158, Narrator, `78f1fee`. Automatisk diagnose: DOM-fokus går «Hent planen på nytt» → meldingen → «Avbryt» → «Fortsett redigeringen» → «Avbryt», alt inne i dialogen. Antas å ha samme årsak som N4. Lars' beslutning 2026-12-06: ingen kodeendring nå.
+  status: Utsatt. Følges opp i Story 3.10. Ansvar: Lars.

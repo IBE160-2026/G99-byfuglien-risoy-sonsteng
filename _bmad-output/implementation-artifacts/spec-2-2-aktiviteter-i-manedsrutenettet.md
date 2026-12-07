@@ -115,6 +115,8 @@ Sammenlignet 2026-12-05 med `integrasjon/natt-2026-12-04` (ebeb9c8, lokal). 2.1 
 
 Etter `bmad-code-review` 2026-12-06: `npm run typecheck`, `npm test` (1324 grønne) og `npm run build` grønne. Manuelle kontroller er ikke gjort.
 
+**Etterkontroll av prosessavvik (2026-12-06).** Reviewen (7bc7db2, natt til 2026-12-06) hoppet over workflowens CHECKPOINT i steg 1 og HALT-ene i steg 4 under forhåndsgodkjenningen B11, og ble kjørt av samme koordinerende underagent som deretter reviewet 2.3 og 2.4 (2.2 var den første, altså i fersk context). Lars Tellef Risøy valgte 2026-12-06 etterkontroll framfor ny review for 2.2, og bekreftet samme dag patchhåndteringen (de tre patchene over). Decision-needed (B19) avklares samlet med Sebastian (Lars, B19/B20 2026-12-06: ingen kodeendring før avklaring); status står derfor `in-progress`. Statusregelen er presisert av Lars samme dag: når alle patcher og decision-needed er løst, settes `review`; `done` først når prosjektets DoD er oppfylt. Bekreftelsen er lagt fram av KI-agenten som et eget stoppunkt; den er ikke etterkonstruert som om stoppene ble holdt i reviewen.
+
 ## Implementation Notes
 
 **Etter review (2026-12-05):** fem funn rettet. `npm test` 1072 grønne, `npm run typecheck` og `npm run build` grønne. Ikke committet: Lars har bedt om at commit venter på KI-logg og klarsignal; øyeblikksbilde i `refs/snapshots/2-2`. Manuelle kontroller er ikke gjort.

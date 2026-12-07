@@ -103,3 +103,12 @@
 - [ ] 2026-12-05 [re-review-og-ferdigstilling-pr8-10](975-2026-12-05-19-45-00-re-review-og-ferdigstilling-pr8-10.md) — Story 3.1, 3.2 og 3.3a settes til `done` gjennom workflowen når kvalitetsportene er oppfylt.
 - [x] 2026-12-05 [re-review-og-ferdigstilling-pr8-10](975-2026-12-05-19-45-00-re-review-og-ferdigstilling-pr8-10.md) — KI-loggtillegg for push, merge av #8/#9 og utsettelsen av ordlydsgodkjenningen. (løst 2026-12-05)
 - [ ] 2026-12-05 [re-review-og-ferdigstilling-pr8-10](975-2026-12-05-19-45-00-re-review-og-ferdigstilling-pr8-10.md) — Avsluttende status-PR etter merge av #10: story-status gjennom `bmad-code-review`, og KI-logg og sesjonslogg for sluttføringen.
+
+
+- [ ] 2026-12-06 [manuell-kontroll-pr13-14-17](973-2026-12-06-21-30-00-manuell-kontroll-pr13-14-17.md) — Sebastian: aksept av automatiserte nettlesertester som dokumentert verifikasjon, om projektor må gjøres før Approve av #13, endelig [FORELØPIG]-mikrotekst og utsettelsen av N4/N8
+- [x] 2026-12-06 [manuell-kontroll-pr13-14-17](973-2026-12-06-21-30-00-manuell-kontroll-pr13-14-17.md) — legg dokumentasjonen av de manuelle kontrollene (`manuell-kontroll-epic-1.md`, `deferred-work.md`, patch 42) inn i PR-branchene etter Lars' godkjenning (løst 2026-12-06: committet lokalt på #13, #14 og #17; push gjenstår)
+- [x] 2026-12-06 [manuell-kontroll-pr13-14-17](973-2026-12-06-21-30-00-manuell-kontroll-pr13-14-17.md) — kontrollere og godkjenne KI-loggutkastet (`ki-logg-utkast/2026-12-06-manuell-kontroll-pr13-14-17.md`) før det lagres i `docs/ki-logg/` (løst 2026-12-07)
+- [ ] 2026-12-06 [manuell-kontroll-pr13-14-17](973-2026-12-06-21-30-00-manuell-kontroll-pr13-14-17.md) — godkjenne og sende meldingen til Sebastian (`43-melding-sebastian.md`)
+- [ ] 2026-12-06 [manuell-kontroll-pr13-14-17](973-2026-12-06-21-30-00-manuell-kontroll-pr13-14-17.md) — N4 og N8 (Narrator) følges opp i Story 3.10
+- [ ] 2026-12-06 [manuell-kontroll-pr13-14-17](973-2026-12-06-21-30-00-manuell-kontroll-pr13-14-17.md) — merge-rekkefølge #13 → #14 (base til `main`, ny CI) → #17
+- [x] 2026-12-06 [manuell-kontroll-pr13-14-17](973-2026-12-06-21-30-00-manuell-kontroll-pr13-14-17.md) — rydde testmiljøet (worktree `kontroll-1-3-1-5-1-6`, server port 3000, planfil i TEMP) når Lars sier fra (løst 2026-12-06)
