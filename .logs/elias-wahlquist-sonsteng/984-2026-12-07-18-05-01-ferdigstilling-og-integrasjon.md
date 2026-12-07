@@ -1,0 +1,30 @@
+# Ferdigstilling, review og integrasjon mot innlevering
+
+## 2026-12-07 kl. 18:05 — Elias
+
+### Oppgave
+Arbeide selvstendig med review, integrasjon og ferdigstilling: Lars' PR-er, review-funnene på #16, #32, #34 og #35, og gjenværende arbeid i Epic 4. Merge bare PR-er med menneskelig godkjenning.
+
+### Plan
+- Kontrollere GitHub-status, synke egen stabel mot `main`, rette funnene, reviewe i én tråd uten underagenter, prøveintegrere i en kladde-worktree.
+
+### Resultat
+- **Merget:** ingen. Ingen åpen PR hadde godkjenning.
+- **#32:** `main` flettet inn, base byttet til `main`, to testrettelser og utsatt arbeid ført. 517/517.
+- **#34:** synket (562/562), forslag `sprint-change-proposal-2026-12-07-analysesperre.md`, punkt 13 i «Åpne punkter».
+- **#35:** `a806f6f` leser fasit v0.3 uten å endre verdier og gir prosesstesten 60 s; 765/765. KI-loggtillegg (ikke kontrollert) og forslag `sprint-change-proposal-2026-12-07-eval-komposisjon.md`.
+- **#37:** synket med #34, 591/591. **#16:** konflikt løst.
+- CI var grønn på #16, #32, #34, #35 og #37 etter siste push av kode.
+- **Tekniske kommentarer** (ikke godkjenninger) på #16, #17, #18, #20, #23, #29, #32, #33, #34, #35. Anbefalt Approve: #17, #18, #20, #23, #33.
+- **Prøveintegrasjon:** `main` + #32, #34, #35, #37, #20, 2.x-stabelen (#13–#29 uten #22/#23), #24, #33, #18, #16: typecheck og build ok, `npm test` 2147/2147. Kodekonflikt bare i `server/http/activities.ts` (#20 mot #29). #22/#23 har konflikt mot 2.x-stabelen i `App.tsx`, `Arshjul.tsx` og to klienttester og var ikke med.
+- Ingen kjøring mot ekte modell. `sprint-status.yaml` er ikke endret for hånd utover konfliktløsning.
+- Kladde-worktreen `/private/tmp/claude-501/s/488203784485/scratchpad/wt` står igjen (fjernes med `git worktree remove --force`, eller `git worktree prune` etter at mappen er borte).
+
+### Åpne punkter
+- Elias: vurdere Approve på #17, #18, #20, #23 og #33.
+- Elias: avgjøre de to correct course-forslagene (analysesperren; eval-komposisjonen).
+- Elias: kontrollere KI-loggtilleggene for 4.1 og de to for 4.4, og KI-loggutkastet for denne økten (`ki-logg-utkast-2026-12-07-ferdigstilling.md`).
+- Lars: legge fasit v0.3 i `testdata/eval/` og kjøre `npm run eval -- --sjekk-fasit`.
+- Sebastian: svare på Lars' fire spørsmål på #13; #13 blokkerer 3.3b (via 1.5 og 2.1) og 3.4.
+- Før SM-3-kjøringene: commit-hash og terskler i eval-rapportens `meta`, og vurdere `stop_reason` (Story 4.4).
+- Etter merge av #32: bytte base på #34 til `main`, deretter #35 og #37.
