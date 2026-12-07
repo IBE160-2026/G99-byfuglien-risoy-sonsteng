@@ -7,8 +7,14 @@ import path from 'node:path';
 import Anthropic from '@anthropic-ai/sdk';
 import { describe, expect, it, vi } from 'vitest';
 import { EFFORT, type AnthropicClient } from '../../server/adapters/anthropic/index';
+import { createAnthropicAnalysisProvider } from '../../server/adapters/anthropic/index';
+import { createJsonPlanStore } from '../../server/adapters/json-store';
+import { createTextExtractor } from '../../server/adapters/tekstuttrekk/index';
+import { createApp } from '../../server/http/app';
 import { lagEvalAnalyse } from '../../scripts/eval/analyse';
+import { AnalyzeResponse } from '../../shared/api';
 import type { Bruk } from '../../scripts/eval/typer';
+import { closeServer, postBytes, startTestServer } from './helpers';
 import { KONTROLLTEKST, lagDocx } from './kontrolldokumenter';
 
 const promptDir = path.resolve(import.meta.dirname, '../../prompts/analyse');
@@ -58,6 +64,34 @@ describe('lagEvalAnalyse', () => {
     expect(body.model).toBe('fiktiv-modell');
     expect(body.output_config?.effort).toBe(EFFORT);
     expect(JSON.stringify(body.messages)).toContain(KONTROLLTEKST[1]);
+  });
+
+  it('gir nøyaktig de samme forslagene som POST /api/analyze for samme dokument og samme svar fra modellen', async () => {
+    const create = async () => svar();
+    const app = createApp({
+      demoMode: false,
+      // The analyze route never touches the plan, so the file is never created.
+      planStore: createJsonPlanStore({ filsti: path.join(import.meta.dirname, 'finnes-ikke', 'plan.json') }),
+      analyse: {
+        textExtractor: createTextExtractor(),
+        analysisProvider: createAnthropicAnalysisProvider({
+          apiKey: 'fiktiv-nokkel',
+          model: 'fiktiv-modell',
+          promptDir,
+          createClient: () => ({ messages: { create } }),
+        }),
+      },
+    });
+    const { server, port } = await startTestServer(app);
+    try {
+      const res = await postBytes(port, '/api/analyze', lagDocx());
+      expect(res.status, res.body).toBe(200);
+      const fraApi = AnalyzeResponse.parse(JSON.parse(res.body)).forslag;
+      const fraEval = await bygg(create).analyse.analyser(lagDocx(), new AbortController().signal);
+      expect(fraEval).toEqual(fraApi);
+    } finally {
+      await closeServer(server);
+    }
   });
 
   it('melder tokens og stoppårsak til skriptet, uten at forslagene får noe nytt felt', async () => {

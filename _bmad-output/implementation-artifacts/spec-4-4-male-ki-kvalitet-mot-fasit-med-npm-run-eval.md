@@ -60,16 +60,16 @@ Rapporten har modell, `effort`, `max_tokens`, KI-instruksjonsversjon, dato, `--r
 ## Tasks & Acceptance
 
 **Execution (hver rad: test først, se rød av riktig grunn, så grønn):**
-- [ ] `scripts/eval/fasit.ts` + `tests/server/eval-fasit.test.ts` -- skjema og `kontrollerFasit`: alle avvisninger i matrisen, filhash- og teksthashfeil med ulike meldinger
-- [ ] `scripts/eval/matching.ts` + `tests/server/eval-matching.test.ts` -- kandidater, duplikater, tvetydig, uavklart, reserveregel, stokket rekkefølge, ikke-verifiserte utdrag
-- [ ] `scripts/eval/feltvurdering.ts` + `tests/server/eval-feltvurdering.test.ts` -- kodene, datotreff for frister og ufullstendige datoer, kategori inkl. «Annet», andel manglende ansvarsområde, kontrollarbeid
-- [ ] `scripts/eval/statistikk.ts` + `tests/server/eval-statistikk.test.ts` -- variasjon, tid, tregeste og andel av 120 s, tokens, kostnad med og uten priser, feilede kjøringer
-- [ ] `scripts/eval/rapport.ts` + `tests/server/eval-rapport.test.ts` -- Markdown og JSON, filnavn uten overskriving, ingen nøkkel, FS først
-- [ ] `scripts/eval/args.ts`, `kjoring.ts` + tester -- `--runs`, `--pris-inn`, `--pris-ut`, miljøkontroll, kjøring med injisert `analyse` og falsk klokke
-- [ ] `scripts/eval/analyse.ts` + `tests/server/eval-analyse.test.ts` -- `lagEvalAnalyse(...)` bygger `createAnalyse` med uttrekket og Anthropic-adapteren (falsk klient i testen): et testdokument gir de samme behandlede forslagene som API-et
-- [ ] `scripts/eval.ts` + `tests/server/eval-skript.test.ts` -- starter skriptet uten nøkkel: kode 1, norsk melding, ingen nett; CI og `npm test` nevner ikke eval
-- [ ] `server/adapters/anthropic/index.ts` + `tests/server/anthropic-adapter.test.ts` -- `onBruk` per svar, også andre forsøk og ugyldig svar; uten hook uendret
-- [ ] `package.json`, `README.md` -- `eval`-skript; avsnitt om kjøring, flagg, rapporter, fasitkrav og at modellvalget er en åpen gruppebeslutning
+- [x] `scripts/eval/fasit.ts` + `tests/server/eval-fasit.test.ts` -- skjema og `kontrollerFasit`: alle avvisninger i matrisen, filhash- og teksthashfeil med ulike meldinger
+- [x] `scripts/eval/matching.ts` + `tests/server/eval-matching.test.ts` -- kandidater, duplikater, tvetydig, uavklart, reserveregel, stokket rekkefølge, ikke-verifiserte utdrag
+- [x] `scripts/eval/feltvurdering.ts` + `tests/server/eval-feltvurdering.test.ts` -- kodene, datotreff for frister og ufullstendige datoer, kategori inkl. «Annet», andel manglende ansvarsområde, kontrollarbeid
+- [x] `scripts/eval/statistikk.ts` + `tests/server/eval-statistikk.test.ts` -- variasjon, tid, tregeste og andel av 120 s, tokens, kostnad med og uten priser, feilede kjøringer
+- [x] `scripts/eval/rapport.ts` + `tests/server/eval-rapport.test.ts` -- Markdown og JSON, filnavn uten overskriving, ingen nøkkel, FS først
+- [x] `scripts/eval/args.ts`, `kjoring.ts` + tester -- `--runs`, `--pris-inn`, `--pris-ut`, miljøkontroll, kjøring med injisert `analyse` og falsk klokke
+- [x] `scripts/eval/analyse.ts` + `tests/server/eval-analyse.test.ts` -- `lagEvalAnalyse(...)` bygger `createAnalyse` med uttrekket og Anthropic-adapteren (falsk klient i testen): et testdokument gir de samme behandlede forslagene som API-et
+- [x] `scripts/eval.ts` + `tests/server/eval-skript.test.ts` -- starter skriptet uten nøkkel: kode 1, norsk melding, ingen nett; CI og `npm test` nevner ikke eval
+- [x] `server/adapters/anthropic/index.ts` + `tests/server/anthropic-adapter.test.ts` -- `onBruk` per svar, også andre forsøk og ugyldig svar; uten hook uendret
+- [x] `package.json`, `README.md` -- `eval`-skript; avsnitt om kjøring, flagg, rapporter, fasitkrav og at modellvalget er en åpen gruppebeslutning
 
 **Acceptance Criteria:**
 - Given fullførte kjøringer, when rapporten leses, then den viser for hver kjøring og samlet alle tallene i Story 4.4 i `epics.md`, med variasjon, tid, tokens og kostnad etter Boundaries.
@@ -77,6 +77,16 @@ Rapporten har modell, `effort`, `max_tokens`, KI-instruksjonsversjon, dato, `--r
 - Given `.env.example` og koden, when de søkes, then `ANTHROPIC_MODEL` har ingen standardverdi.
 
 ## Implementation Notes
+
+**Hvem skrev hva:** To KI-økter skrev i samme arbeidstre 2026-12-06 uten å vite om hverandre fra start: den interaktive økten (testene og modulene) og en autonom nattøkt (skrev om `scripts/eval/fasit.ts`, la inn README-avsnittet og committet `4ae8d1d` og `29954c0`). Nattøkten stoppet på forbruksgrensen før review. Koden er derfor ikke gjennomgått uavhengig.
+
+**Test først:** Testene ble kjørt røde før modulene fantes (manglende modul, og `onBruk` ikke kalt), deretter grønne. Rettelsen 2026-12-07 av rapporten (side om side, matchingbeskrivelse, feltkoder per kjøring, andel manglende ansvarsområde) var også rød først (6 tester). Testen som sammenligner `lagEvalAnalyse` med `POST /api/analyze` ble skrevet etter koden og var grønn med en gang.
+
+**Valg innenfor specen:** Flyten ligger i `scripts/eval/skript.ts` (testbar med injisert analyse i en midlertidig mappe), `scripts/eval.ts` bare kobler den; innlasting av fasit i `scripts/eval/innlasting.ts`. «Samlet» i rapporten gjelder tid, tokens og kostnad; kvalitetstall summeres ikke på tvers av dokumenter.
+
+**Matrix Test Audit (alle rader dekket av grønne tester):** Miljø mangler, Ugyldig fasit og Ingen fasit: `eval-skript.test.ts` (og `eval-fasit.test.ts`). Entydig treff, Duplikat, Tvetydig, Ingen treff og Annen rekkefølge: `eval-matching.test.ts`. Tom liste: `eval-kjoring.test.ts`. Feilet kjøring: `eval-kjoring.test.ts`, `eval-rapport.test.ts` og `eval-skript.test.ts`.
+
+**Ikke verifisert:** Ingen kjøring mot ekte modell, og ingen kjøring mot ekte fasit (ingen fasitfil er pushet). Første AC i Story 4.4 i `epics.md` (fasitfil per SM-3-dokument, fra Lars) er derfor ikke oppfylt, og de manuelle kontrollene under Verification gjenstår.
 
 ## Spec Change Log
 

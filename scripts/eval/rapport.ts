@@ -7,7 +7,8 @@
 import { mkdir, unlink, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import type { Aktivitetsforslag } from '../../shared/api';
-import { KODER } from './feltvurdering';
+import { type Feltvurdering, KODER, OBLIGATORISKE_FELT } from './feltvurdering';
+import { MIN_ORD_TEGN, MIN_UTDRAG_TEGN } from './matching';
 import { kostnad, summerBruk, tallForKvalitet, tregeste, variasjon, variasjonPerTall, type Priser, type Spenn } from './statistikk';
 import type { DokumentResultat, FeiletKjoring, Kjoring, VellykketKjoring } from './typer';
 
@@ -57,7 +58,7 @@ const TALLRADER: [string, string][] = [
   ['Duplikater', 'duplikater'],
   ['Startdato riktig, alle funnet', 'datoer.alle.startdatoRiktig'],
   ['Sluttdato riktig, alle funnet', 'datoer.alle.sluttdatoRiktig'],
-  ['Startdato riktig, frister (antall)', 'datoer.frister.antall'],
+  ['Funnet frister (antall)', 'datoer.frister.antall'],
   ['Startdato riktig, frister', 'datoer.frister.startdatoRiktig'],
   ['Sluttdato riktig, frister', 'datoer.frister.sluttdatoRiktig'],
   ['Funnet med ufullstendig dato (antall)', 'datoer.ufullstendige.antall'],
@@ -122,18 +123,31 @@ function forslagTittel(forslag: readonly Aktivitetsforslag[], id: number): strin
   return forslag.find((f) => f.id === id)?.tittel.verdi || '(uten tittel)';
 }
 
+/** «tittel» (start til slutt): what is needed to judge a suggestion without a match by hand. */
+function kortForslag(forslag: readonly Aktivitetsforslag[], id: number): string {
+  const f = forslag.find((x) => x.id === id);
+  return `«${forslagTittel(forslag, id)}» (${f?.startdato.verdi || 'uten startdato'} til ${f?.sluttdato.verdi || 'uten sluttdato'})`;
+}
+
+/** One field side by side: the value alone when it equals the fasit, otherwise both, always with the code. */
+function feltCelle(v: Feltvurdering): string {
+  const fasit = v.fasit || '(tom)';
+  const forslag = v.forslag || '(tom)';
+  return fasit === forslag ? `${forslag} (${v.kode})` : `fasit ${fasit}, forslag ${forslag} (${v.kode})`;
+}
+
 function kjoringMarkdown(d: DokumentResultat, k: VellykketKjoring): string {
   const tittelFor = (id: string) => d.fasit.aktiviteter.find((a) => a.id === id)?.tittel.verdi ?? '';
   const linjer: string[] = [`#### Kjøring ${k.nr}`];
-  const avvik = k.kvalitet.vurderinger.flatMap((v) =>
-    Object.entries(v.vurdering.felter)
-      .filter(([, f]) => f.kode !== 'R')
-      .map(([navn, f]) => [`${v.aktivitetId} ${tittelFor(v.aktivitetId)}`, `${v.rolle} (forslag ${v.forslag})`, navn, f.fasit || '(tom)', f.forslag || '(tom)', f.presentert, f.kode]),
-  );
+  const rader = k.kvalitet.vurderinger.map((v) => [
+    `${v.aktivitetId} ${tittelFor(v.aktivitetId)}`,
+    `${v.rolle} (forslag ${v.forslag})`,
+    ...OBLIGATORISKE_FELT.map((felt) => feltCelle(v.vurdering.felter[felt])),
+  ]);
   linjer.push(
-    avvik.length > 0
-      ? tabell(['Aktivitet', 'Rolle', 'Felt', 'Fasit', 'Forslag', 'Presentert', 'Kode'], avvik)
-      : 'Alle felt i de funne forslagene er riktige med riktig status (R).',
+    rader.length > 0
+      ? tabell(['Aktivitet', 'Rolle', 'Tittel', 'Ansvarsområde', 'Startdato', 'Sluttdato', 'Kategori'], rader)
+      : 'Ingen aktiviteter ble funnet i denne kjøringen.',
   );
   const m = k.matching;
   if (m.ikkeFunnet.length > 0) linjer.push(`Ikke funnet: ${m.ikkeFunnet.map((id) => `${id} (${tittelFor(id)})`).join('; ')}.`);
@@ -142,14 +156,26 @@ function kjoringMarkdown(d: DokumentResultat, k: VellykketKjoring): string {
   }
   if (m.tvetydige.length > 0) {
     linjer.push(
-      `Tvetydige forslag, side om side med kandidatene: ${m.tvetydige.map((t) => `forslag ${t.forslag} «${forslagTittel(k.forslag, t.forslag)}» kan være ${t.kandidater.map((id) => `${id} (${tittelFor(id)})`).join(' eller ')}`).join('; ')}.`,
+      `Tvetydige forslag, side om side med kandidatene: ${m.tvetydige.map((t) => `forslag ${t.forslag} ${kortForslag(k.forslag, t.forslag)} kan være ${t.kandidater.map((id) => `${id} (${tittelFor(id)})`).join(' eller ')}`).join('; ')}.`,
     );
   }
   if (m.feilaktige.length > 0) {
-    linjer.push(`Feilaktige forslag (ingen aktivitet i fasiten): ${m.feilaktige.map((id) => `${id} «${forslagTittel(k.forslag, id)}»`).join('; ')}.`);
+    linjer.push(`Feilaktige forslag (ingen aktivitet i fasiten): ${m.feilaktige.map((id) => `${id} ${kortForslag(k.forslag, id)}`).join('; ')}.`);
   }
   return linjer.join('\n\n');
 }
+
+const MATCHING_MARKDOWN = [
+  '## Slik er forslagene matchet',
+  [
+    `- Sammenligningen er deterministisk og uavhengig av rekkefølgen modellen ga forslagene i. Tekst sammenlignes etter sammenligningsnokkel (mellomrom og linjeskift slås sammen), aldri uskarpt.`,
+    `- Et forslag peker på en aktivitet når et verifisert kildeutdrag på minst ${MIN_UTDRAG_TEGN} tegn og et anker i fasiten overlapper (det ene inneholder det andre).`,
+    `- Uten ankertreff: lik startdato og minst ett felles ord på minst ${MIN_ORD_TEGN} tegn i tittelen.`,
+    '- Ingen kandidat gir et feilaktig forslag. To eller flere kandidater gir et tvetydig forslag, som verken er funnet eller feilaktig; en aktivitet som bare har tvetydige kandidater er uavklart.',
+    '- Peker flere forslag på samme aktivitet, er hovedtreff det som kommer først i en fast rekkefølge etter innholdet, uansett hvilket som er riktigst. Resten er duplikater.',
+    '- Gruppen gjør den endelige vurderingen (SM-3) for hånd.',
+  ].join('\n'),
+].join('\n\n');
 
 function dokumentMarkdown(d: DokumentResultat, meta: RapportMeta): string {
   const ok = vellykkede(d);
@@ -173,22 +199,32 @@ function dokumentMarkdown(d: DokumentResultat, meta: RapportMeta): string {
   } else {
     const perKjoring = ok.map((k) => tallForKvalitet(k.kvalitet));
     const v = variasjonPerTall(ok.map((k) => k.kvalitet));
+    const andeler = ok.map((k) => {
+      const { antall, avForslag } = k.kvalitet.ansvarsomradeManglende;
+      return avForslag === 0 ? '0 av 0' : `${antall} av ${avForslag} (${prosent(antall / avForslag)})`;
+    });
+    const koderPerKjoring = (rolle: 'hovedtreff' | 'duplikater', kode: (typeof KODER)[number]) => ok.map((k) => k.kvalitet.koder[rolle][kode]);
     del.push(
       tabell(
         ['Tall', 'Per kjøring', 'Laveste–høyeste'],
-        TALLRADER.map(([navn, nokkel]) => [navn, perKjoring.map((t) => t[nokkel] ?? 0).join(', '), spenn(v[nokkel])]),
+        [
+          ...TALLRADER.map(([navn, nokkel]) => [navn, perKjoring.map((t) => t[nokkel] ?? 0).join(', '), spenn(v[nokkel])]),
+          ['Andel forslag med manglende ansvarsområde', andeler.join(', ')],
+        ],
       ),
       '#### Feltkoder',
       tabell(
-        ['Kode', 'Forklaring', 'Hovedtreff', 'Duplikater'],
+        ['Kode', 'Forklaring', 'Hovedtreff per kjøring', 'Laveste–høyeste', 'Duplikater per kjøring', 'Laveste–høyeste'],
         KODER.map((kode) => [
           kode,
           KODEFORKLARING[kode],
-          spenn(variasjon(ok.map((k) => k.kvalitet.koder.hovedtreff[kode]))),
-          spenn(variasjon(ok.map((k) => k.kvalitet.koder.duplikater[kode]))),
+          koderPerKjoring('hovedtreff', kode).join(', '),
+          spenn(variasjon(koderPerKjoring('hovedtreff', kode))),
+          koderPerKjoring('duplikater', kode).join(', '),
+          spenn(variasjon(koderPerKjoring('duplikater', kode))),
         ]),
       ),
-      '### Forslag mot fasit, bare felt som ikke er riktige (R)',
+      '### Forslag og fasit side om side',
       ...ok.map((k) => kjoringMarkdown(d, k)),
     );
   }
@@ -234,6 +270,7 @@ export function lagRapport(meta: RapportMeta, dokumenter: readonly DokumentResul
     ),
     falskSikkerhetMarkdown(dokumenter),
     ...dokumenter.map((d) => dokumentMarkdown(d, meta)),
+    MATCHING_MARKDOWN,
     '## Samlet for alle dokumenter',
     tidOgTokensMarkdown(alle, meta),
     ...(meta.priser ? [] : ['Kostnad er ikke beregnet: oppgi --pris-inn og --pris-ut (pris per million tokens) for å få den med. Priser er ikke lagt inn i koden.']),

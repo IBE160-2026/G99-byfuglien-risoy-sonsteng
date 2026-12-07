@@ -128,6 +128,45 @@ describe('lagRapport', () => {
   });
 });
 
+describe('side om side og det rapporten må forklare (Story 4.4)', () => {
+  const { markdown } = lagRapport(META, [dokument()]);
+
+  it('viser hver funnet aktivitet med alle fem feltene, også når alt er riktig', () => {
+    expect(markdown).toContain(
+      '| A1 Skyteøvelse | hovedtreff (forslag 1) | Skyteøvelse (R) | 2. tropp (R) | 2026-04-14 (R) | 2026-04-16 (R) | Ø (R) |',
+    );
+  });
+
+  it('viser fasit og forslag ved siden av hverandre der de er ulike', () => {
+    expect(markdown).toContain('| 2026-04-14 (R) | fasit 2026-04-16, forslag 2026-04-18 (FS) |');
+    expect(markdown).toContain('fasit Skyteøvelse, forslag Skyteøvelse på Rena (Tekstavvik)');
+  });
+
+  it('viser datoene til et feilaktig forslag, så det kan vurderes manuelt', () => {
+    const feilaktig = forslag({ id: 9, tittel: felt('Spøkelsesmarsj'), startdato: felt('2026-01-01'), sluttdato: felt('2026-01-02'), kildeutdrag: [] });
+    const med = lagRapport(META, [{ ...dokument(), kjoringer: [byggVellykket(1, [feilaktig], aktiviteter, 1000, [])] }]);
+    expect(med.markdown).toContain('9 «Spøkelsesmarsj» (2026-01-01 til 2026-01-02)');
+  });
+
+  it('forklarer hvordan forslag matches mot fasit', () => {
+    const del = markdown.slice(markdown.indexOf('## Slik er forslagene matchet'));
+    expect(markdown).toContain('## Slik er forslagene matchet');
+    for (const ord of ['kildeutdrag', 'anker', 'startdato', 'hovedtreff', 'tvetydig', '10 tegn']) expect(del, ord).toContain(ord);
+  });
+
+  it('viser feltkodene for hver kjøring, ikke bare spennet', () => {
+    expect(markdown).toMatch(/\| FS \|[^\n]*\| 1, 0, 0 \| 0–1 \|/);
+  });
+
+  it('viser andelen forslag med manglende ansvarsområde i prosent for hver kjøring', () => {
+    const uten = forslag({ id: 2, tittel: felt('Annet'), ansvarsomrade: felt('', 'manglende') });
+    const med = lagRapport(META, [
+      { ...dokument(), kjoringer: [byggVellykket(1, [forslag({ id: 1 }), uten], aktiviteter, 1000, []), byggVellykket(2, [], aktiviteter, 1000, [])] },
+    ]);
+    expect(med.markdown).toContain('| Andel forslag med manglende ansvarsområde | 1 av 2 (50 %), 0 av 0 |');
+  });
+});
+
 describe('rapportFilnavn', () => {
   it('bygger navnet av tidspunkt og modell, uten tegn som er ugyldige i filnavn', () => {
     expect(rapportFilnavn('claude-sonnet-5-5', '2026-12-06T14:30:12.345Z')).toBe('2026-12-06T14-30-12Z_claude-sonnet-5-5');
