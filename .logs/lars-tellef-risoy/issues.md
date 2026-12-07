@@ -110,3 +110,10 @@
 - [ ] 2026-12-06 [manuell-kontroll-pr13-14-17](973-2026-12-06-21-30-00-manuell-kontroll-pr13-14-17.md) — N4 og N8 (Narrator) følges opp i Story 3.10
 - [ ] 2026-12-06 [manuell-kontroll-pr13-14-17](973-2026-12-06-21-30-00-manuell-kontroll-pr13-14-17.md) — merge-rekkefølge #13 → #14 (base til `main`, ny CI) → #17
 - [x] 2026-12-06 [manuell-kontroll-pr13-14-17](973-2026-12-06-21-30-00-manuell-kontroll-pr13-14-17.md) — rydde testmiljøet (worktree `kontroll-1-3-1-5-1-6`, server port 3000, planfil i TEMP) når Lars sier fra (løst 2026-12-06)
+- [x] 2026-12-07 [manedsnavigasjon-en-knapp-per-retning](972-2026-12-07-20-37-00-manedsnavigasjon-en-knapp-per-retning.md) — `bmad-code-review` av `5fceb39` i egen context (løst 2026-12-07)
+- [ ] 2026-12-07 [manedsnavigasjon-en-knapp-per-retning](972-2026-12-07-20-37-00-manedsnavigasjon-en-knapp-per-retning.md) — synkronisere 2.2–2.6 og integrasjonsbranchene; fjerne «nabonavnet»-radene i App-testen fra 2.3
+- [ ] 2026-12-07 [manedsnavigasjon-en-knapp-per-retning](972-2026-12-07-20-37-00-manedsnavigasjon-en-knapp-per-retning.md) — gjenta G3 og ta G5 og G8 på en stabel med den nye månedsnavigasjonen
+- [ ] 2026-12-07 [manedsnavigasjon-en-knapp-per-retning](972-2026-12-07-20-37-00-manedsnavigasjon-en-knapp-per-retning.md) — skriftlig bekreftelse fra Sebastian på månedsnavigasjonen mangler
+- [ ] 2026-12-07 [manedsnavigasjon-en-knapp-per-retning](972-2026-12-07-20-37-00-manedsnavigasjon-en-knapp-per-retning.md) — kontrollere KI-loggutkastet `KI-LOGG-UTKAST-2026-12-07-manedsnavigasjon.md` (utenfor repoet: `C:\IBE160 - Programmering med KI\parallellspor-etterproving-2026-12-06\KI-logg-og-prosess\`)
+- [ ] 2026-12-07 [manedsnavigasjon-en-knapp-per-retning](972-2026-12-07-20-37-00-manedsnavigasjon-en-knapp-per-retning.md) — kontrollere pilenes plassering visuelt under G5 på oppdatert stabel
+- [ ] 2026-12-07 [manedsnavigasjon-en-knapp-per-retning](972-2026-12-07-20-37-00-manedsnavigasjon-en-knapp-per-retning.md) — manuelle kontroller og PR-godkjenning av #21

@@ -2,7 +2,9 @@
  * The month navigation in the top bar of the month view (UX-DR20):
  * «◀ Februar 2026 | Mars 2026 | April 2026 ▶» and «Til årsvisning (2026)». The
  * month in the middle is the page title. It takes the focus when the view opens
- * and whenever the month changes (FR-10, NFR-7).
+ * and whenever the month changes (FR-10, NFR-7). Each arrow and its neighbour
+ * month are one button, so there is one tab stop in each direction. Its
+ * accessible name contains the visible month (WCAG 2.5.3).
  */
 import { useLayoutEffect, useRef } from 'react';
 import { flyttManed, type Maned } from '../../../shared/dato';
@@ -32,18 +34,12 @@ export function Manedsnavigasjon({ ar, maned, onByttManed, onTilArsvisning }: Ma
       <nav className="manedsnavigasjon tabular-nums" aria-label="Måned">
         <button
           type="button"
-          className="manedsnavigasjon__knapp"
+          className="manedsnavigasjon__knapp manedsnavigasjon__nabo"
           aria-label={`Forrige måned: ${manedstittel(forrige)}`}
           onClick={() => onByttManed(forrige)}
         >
           <span aria-hidden="true">◀</span>
-        </button>
-        <button
-          type="button"
-          className="manedsnavigasjon__knapp manedsnavigasjon__nabo"
-          onClick={() => onByttManed(forrige)}
-        >
-          {manedstittel(forrige)}
+          <span>{manedstittel(forrige)}</span>
         </button>
         <span className="manedsnavigasjon__skille" aria-hidden="true">
           |
@@ -65,16 +61,10 @@ export function Manedsnavigasjon({ ar, maned, onByttManed, onTilArsvisning }: Ma
         <button
           type="button"
           className="manedsnavigasjon__knapp manedsnavigasjon__nabo"
-          onClick={() => onByttManed(neste)}
-        >
-          {manedstittel(neste)}
-        </button>
-        <button
-          type="button"
-          className="manedsnavigasjon__knapp"
           aria-label={`Neste måned: ${manedstittel(neste)}`}
           onClick={() => onByttManed(neste)}
         >
+          <span>{manedstittel(neste)}</span>
           <span aria-hidden="true">▶</span>
         </button>
       </nav>
