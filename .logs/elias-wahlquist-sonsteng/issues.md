@@ -73,3 +73,10 @@
 - [ ] 2026-12-05 [story-4-2-spec](987-2026-12-05-17-56-16-story-4-2-spec.md) — Frakobling fra klienten avbryter ikke analysen (`deferred-work.md`); vurderes med F6 i Story 3.3b
 - [ ] 2026-12-05 [story-4-2-spec](987-2026-12-05-17-56-16-story-4-2-spec.md) — Til Sebastians vurdering av `ANALYSIS_TIMEOUT`-teksten: mens et tekstuttrekk henger, gir «Prøv igjen» `ANALYSIS_BUSY`
 - [ ] 2026-12-06 [story-4-2-spec](987-2026-12-05-17-56-16-story-4-2-spec.md) — PR #34 (Story 4.2) er stablet på PR #32: ikke merge før #8–#10 og #32; bytt deretter base til `main` og kontroller CI (ingen sjekker registrert ved opprettelsen)
+- [ ] 2026-12-07 [story-4-3](985-2026-12-07-10-38-18-story-4-3-prompt-injection.md) — Elias etterkontrollerer [VALG 1–6] i specen for Story 4.3
+- [ ] 2026-12-07 [story-4-3](985-2026-12-07-10-38-18-story-4-3-prompt-injection.md) — KI-loggutkastet for økten venter på godkjenning før det lagres i `docs/ki-logg/`
+- [ ] 2026-12-07 [story-4-3](985-2026-12-07-10-38-18-story-4-3-prompt-injection.md) — Story 4.3: push, PR mot `feat/4-2-tidsgrense-retry` og uavhengig code review (workflowen setter `sprint-status.yaml`)
+- [ ] 2026-12-07 [story-4-3](985-2026-12-07-10-38-18-story-4-3-prompt-injection.md) — Lars godkjenner testdokumentet TEKNISK-03 (laget med skript); åpne det i Word
+- [ ] 2026-12-07 [story-4-3](985-2026-12-07-10-38-18-story-4-3-prompt-injection.md) — Story 4.3: F7-rendring, filnavn i «Analyserer …» og fullføring testes etter 3.3b, 3.4 og 3.7b
+- [ ] 2026-12-07 [story-4-3](985-2026-12-07-10-38-18-story-4-3-prompt-injection.md) — Story 4.3: manuell kjøring av TEKNISK-03 mot ekte modell, føres i README under «Ubetrodd innhold»
+
