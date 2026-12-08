@@ -138,6 +138,9 @@ describe('PUT /api/activities/:id (FR-4)', () => {
     expect(feil.code).toBe('NOT_FOUND');
     expect(feil.message).toMatch(/finnes ikke lenger i planen/);
     expect(feil.message).toMatch(/siden på nytt/);
+    // Advice for a lost edit, not the wording for DELETE (error-handler.ts).
+    expect(feil.message).toMatch(/denne lagringen ble ikke utført/);
+    expect(feil.message).toMatch(/Kopier det du vil beholde fra skjemaet/);
     // An earlier call with unknown outcome may have been saved.
     expect(feil.message).not.toMatch(/ingenting er lagret/i);
     expect(readFileSync(fil)).toEqual(foer);

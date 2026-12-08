@@ -1,4 +1,4 @@
-/** Operations on activities (FR-1, FR-2, FR-6, FR-7). Knows only the PlanStore port. */
+/** Operations on activities (FR-1, FR-2, FR-4 to FR-7). Knows only the PlanStore port. */
 import { randomUUID } from 'node:crypto';
 import type { Aktivitet, AktivitetInput } from '../../shared/api';
 import { rensTekst } from '../../shared/tekst';
@@ -53,7 +53,8 @@ export async function opprettAktivitet(
 export class FinnesIkkeFeil extends Error {
   override name = 'FinnesIkkeFeil';
 
-  constructor() {
+  /** `handling` is what could not be done; the answer to the user depends on it. */
+  constructor(readonly handling: 'lagring' | 'sletting' = 'lagring') {
     super('Aktiviteten finnes ikke i planen.');
   }
 }
@@ -68,5 +69,17 @@ export async function oppdaterAktivitet(store: PlanStore, id: string, input: Akt
   return store.endre((aktiviteter) => {
     if (!aktiviteter.some((a) => a.id === id)) throw new FinnesIkkeFeil();
     return { aktiviteter: aktiviteter.map((a) => (a.id === id ? aktivitet : a)), resultat: aktivitet };
+  });
+}
+
+/**
+ * Removes the activity with the id (FR-5). Throws FinnesIkkeFeil inside the
+ * change, so nothing is written then.
+ */
+export async function slettAktivitet(store: PlanStore, id: string): Promise<void> {
+  await store.endre((aktiviteter) => {
+    const igjen = aktiviteter.filter((a) => a.id !== id);
+    if (igjen.length === aktiviteter.length) throw new FinnesIkkeFeil('sletting');
+    return { aktiviteter: igjen, resultat: undefined };
   });
 }

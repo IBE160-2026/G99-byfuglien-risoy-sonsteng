@@ -56,6 +56,9 @@ function fromCoreError(err: unknown): ApiError | undefined {
     return valideringsfeil({ felt: { ...err.feltstatus } });
   }
   if (err instanceof FinnesIkkeFeil) {
+    if (err.handling === 'sletting') {
+      return notFound('Aktiviteten finnes ikke lenger i planen. Last siden på nytt for å se planen slik den er nå.'); // [FORELØPIG]
+    }
     // Says nothing about earlier calls: one with unknown outcome may have been saved. [FORELØPIG]
     return notFound(
       'Aktiviteten finnes ikke lenger i planen, så denne lagringen ble ikke utført. Den kan være slettet i en annen fane. Kopier det du vil beholde fra skjemaet, og last siden på nytt.',

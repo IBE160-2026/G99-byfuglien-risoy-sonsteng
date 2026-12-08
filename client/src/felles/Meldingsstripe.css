@@ -1,5 +1,17 @@
 /* Message strip (DESIGN.md › Meldingsstripe). Uses only the tokens from styles/global.css. */
 
+/* Follows the top of the window when the page is scrolled past it. Above the
+   activity blocks (z-index 1-2), below the modal. */
+.meldingsstripe-omrade {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+}
+
+.meldingsstripe-omrade * {
+  scroll-margin-top: calc(-1 * var(--stripe-rulleplass, 0px));
+}
+
 .meldingsstripe {
   display: flex;
   align-items: center;

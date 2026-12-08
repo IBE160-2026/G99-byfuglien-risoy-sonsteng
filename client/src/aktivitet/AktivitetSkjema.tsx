@@ -25,6 +25,7 @@ import type { Feilkode } from '../../../shared/feilkoder';
 import { FELTNAVN, valider, type AktivitetFelter, type Feltnavn, type Feltstatuser } from '../../../shared/valider';
 import { stoppHoldtEnter } from '../felles/stoppHoldtEnter';
 import { useEtterMuseslipp } from '../felles/useEtterMuseslipp';
+import { utilgjengelig } from '../felles/utilgjengelig';
 import { utforSkriving, type Avklaring, type BekreftetFeil } from '../lagring/lagringsutfall';
 import { hentOgGiVidere, type StartHenting } from '../plan/hentOgGiVidere';
 import { Datofelt } from './felter/Datofelt';
@@ -97,11 +98,6 @@ function erSperret(fase: Fase['navn']): boolean {
  */
 function stoppGjentattInnsending(e: KeyboardEvent) {
   if (e.target instanceof HTMLInputElement || e.target instanceof HTMLSelectElement) stoppHoldtEnter(e);
-}
-
-/** Unavailable, but still focusable, with a visible reason that screen readers get. */
-function utilgjengelig(arsakId: string | undefined) {
-  return arsakId === undefined ? {} : { 'aria-disabled': true, 'aria-describedby': arsakId };
 }
 
 /** The field details from the server that belong to a field in the form. */

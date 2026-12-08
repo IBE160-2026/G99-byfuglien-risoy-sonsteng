@@ -162,3 +162,27 @@ export function avklarRedigering(
   const uendret = forrige !== null && funnet !== undefined && likPlanBortsettFra(forrige, etter);
   return uendret ? { utfall: 'ikke-funnet' } : { utfall: 'uavklart' };
 }
+
+/** What happened to a deletion with unknown outcome. */
+export interface Sletteavklaring {
+  utfall: Avklaring['utfall'];
+}
+
+/**
+ * Decides what happened to a deletion after an unknown outcome. «lagret» means
+ * that the deletion is in the plan.
+ * - lagret: no activity has the id.
+ * - ikke-funnet: the plan, with the activity, is unchanged. It only says the
+ *   activity is still there now, not that the deletion failed.
+ * - uavklart: every other case: the activity or the plan has other changes, or
+ *   the plan before the call is unknown.
+ */
+export function avklarSletting(
+  forrige: readonly Aktivitet[] | null,
+  etter: readonly Aktivitet[],
+  id: string,
+): Sletteavklaring {
+  if (!etter.some((a) => a.id === id)) return { utfall: 'lagret' };
+  const uendret = forrige !== null && likPlanBortsettFra(forrige, etter);
+  return { utfall: uendret ? 'ikke-funnet' : 'uavklart' };
+}

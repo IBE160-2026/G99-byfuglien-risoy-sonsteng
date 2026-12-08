@@ -3,6 +3,7 @@
  *
  * HTTP status codes (not fixed by the spine, used consistently):
  * - 200 OK (GET, PUT /api/activities/:id), 201 Created (POST /api/activities)
+ * - 204 No Content, without a body (DELETE /api/activities/:id)
  * - 400 VALIDATION_FAILED: missing or invalid field, unknown field, wrong type or invalid JSON
  * - 413 VALIDATION_FAILED: request body larger than MAX_JSON_BYTES
  * - 403 VALIDATION_FAILED: wrong Host or Origin (AD-1)

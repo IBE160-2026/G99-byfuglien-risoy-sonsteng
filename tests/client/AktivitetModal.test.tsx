@@ -19,6 +19,9 @@ function vis() {
       visning="detaljer"
       onVisning={() => {}}
       onLukk={onLukk}
+      onSlettet={() => {}}
+      onSlettetEtterLukking={() => {}}
+      ukjenteSlettinger={new Map()}
       idag="2026-03-02"
       aktiviteter={[kurs]}
       onPlanEndret={() => {}}

@@ -1,7 +1,8 @@
 /**
  * F3 «Aktivitetsdetaljer» (UX-DR23): the stored fields of one activity
- * (AD-4), read only and as plain text, with «Rediger» and «Lukk». A value in the plan file that the app
- * does not know, a category code or a date, is shown as it is stored.
+ * (AD-4), read only and as plain text, with «Rediger», «Slett» and «Lukk». A
+ * value in the plan file that the app does not know, a category code or a date,
+ * is shown as it is stored.
  */
 import type { Ref } from 'react';
 import type { Aktivitet } from '../../../shared/api';
@@ -13,7 +14,8 @@ import './Aktivitetsdetaljer.css';
 
 const INGEN_MERKNADER = 'Ingen merknader'; // [FORELØPIG]
 
-const dato = (verdi: string) => (erGyldigDato(verdi) ? formaterDato(verdi) : verdi);
+/** The date as dd.mm.åååå, or as it is stored when it is not a real date. */
+export const visDato = (verdi: string) => (erGyldigDato(verdi) ? formaterDato(verdi) : verdi);
 
 /** «Ø – Øvelser og oppdrag», as in the category list of the form. */
 const kategori = (kode: string) => (erKategorikode(kode) ? `${kode} – ${kategorinavn(kode)}` : kode);
@@ -23,15 +25,18 @@ export interface AktivitetsdetaljerEgenskaper {
   /** The «Rediger» button; focus comes back to it from the form. */
   redigerRef?: Ref<HTMLButtonElement>;
   onRediger: () => void;
+  /** The «Slett» button; focus comes back to it from the confirmation. */
+  slettRef?: Ref<HTMLButtonElement>;
+  onSlett: () => void;
   onLukk: () => void;
 }
 
-export function Aktivitetsdetaljer({ aktivitet, redigerRef, onRediger, onLukk }: AktivitetsdetaljerEgenskaper) {
+export function Aktivitetsdetaljer({ aktivitet, redigerRef, onRediger, slettRef, onSlett, onLukk }: AktivitetsdetaljerEgenskaper) {
   const { tittel, startdato, sluttdato, ansvarsomrade, merknader } = aktivitet;
   const felter: [string, string][] = [
     ['Tittel', tittel],
-    ['Startdato', dato(startdato)],
-    ['Sluttdato', dato(sluttdato)],
+    ['Startdato', visDato(startdato)],
+    ['Sluttdato', visDato(sluttdato)],
     ['Kategori', kategori(aktivitet.kategori)],
     ['Ansvarsområde', ansvarsomrade],
   ];
@@ -52,13 +57,23 @@ export function Aktivitetsdetaljer({ aktivitet, redigerRef, onRediger, onLukk }:
       <div className="aktivitetsdetaljer__handlinger">
         <button
           type="button"
-          className="button button--secondary aktivitetsdetaljer__rediger"
+          className="button button--secondary"
           ref={redigerRef}
           // Focus comes back here from the form; a held Enter must not open it again.
           onKeyDown={stoppHoldtEnter}
           onClick={onRediger}
         >
           Rediger
+        </button>
+        <button
+          type="button"
+          className="button button--secondary aktivitetsdetaljer__slett"
+          ref={slettRef}
+          // Focus comes back here from the confirmation; a held Enter must not open it again.
+          onKeyDown={stoppHoldtEnter}
+          onClick={onSlett}
+        >
+          Slett
         </button>
         <button type="button" className="button button--secondary" onClick={onLukk}>
           Lukk
