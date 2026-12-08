@@ -19,3 +19,9 @@ export const MAX_FILE_BYTES = 10 * 1024 * 1024;
 
 /** Maximum length of the cleaned document text, in code points counted with tellTegn() (TEXT_TOO_LONG). */
 export const MAX_TEXT_CHARS = 100_000;
+
+/** The whole analysis, including a second attempt at the language model, must finish within this (NFR-3). */
+export const ANALYSIS_DEADLINE_MS = 120_000;
+
+/** How long the client waits for the answer before it gives up itself: at least 10 s longer than the deadline. */
+export const ANALYSIS_CLIENT_WAIT_MS = 130_000;
