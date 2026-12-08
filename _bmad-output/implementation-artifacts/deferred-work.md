@@ -119,6 +119,12 @@
   summary: Aktiviteter med ugyldig eller omvendt periode i en håndredigert planfil telles i årshjulet, men vises ikke i rutenettet.
   evidence: `json-store` kontrollerer bare at datoene er strenger.
 
+## Deferred from: bmad-build (2026-12-05) of spec-2-3-dagsoversikt.md
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-2-3-dagsoversikt.md`
+  summary: FR-13-scenariet i testene avviker én dag fra F2-mocken for «Førstehjelpskurs».
+  evidence: Rekkefølgen start, slutt, tittel gir ellers sen start 19.03 og bare tre aktiviteter uten blokk; presiseres i `epics.md` eller mocken ved neste correct-course.
+
 ## Deferred from: bmad-build review (2026-12-03) of spec-1-6-feltvalidering-feiloppsummering-og-merknadsgrense.md
 
 - source_spec: `_bmad-output/implementation-artifacts/spec-1-6-feltvalidering-feiloppsummering-og-merknadsgrense.md`
@@ -181,6 +187,12 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-2-1-zoome-til-manedsvisning-med-iso-uker.md`
   summary: De fire avvikene i 2.1 (heltalls-ISO-uker uten `date-fns`, `isoUke` gir `{ uke, ar }`, `ukerIManed`, tomt rutenett i tom måned) er godkjent av Lars 2026-12-04, men ikke ført i `epics.md` og arkitekturen (low).
   evidence: `epics.md` og senere stories nevner fortsatt `aar` og `ukerIMaaned`; rettes med `bmad-correct-course` før 2.2 bygger på funksjonene. Elias er bare informert; ingen bekreftelse registrert.
+
+## Deferred from: code review of spec-2-3-dagsoversikt.md (2026-12-06, B24)
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-2-3-dagsoversikt.md`
+  summary: Radens tilgjengelige navn i dagsoversikten («tittel, fullt kategorinavn, periode») har ikke den synlige koden «[U]» og skilletegnet «·» (WCAG 2.5.3 «label in name»; low–medium). Samme sak som blokkenes navn i 2.2 (`spec-2-2-aktiviteter-i-manedsrutenettet.md`, åpen decision-needed); ikke ført som egen oppføring for 2.2 her.
+  evidence: Funn fra Blind Hunter og Acceptance Auditor. Lars besluttet 2026-12-06 (B19/B20) at tilgjengelige navn for blokker (2.2) og rader (2.3) avklares samlet med Sebastian (UX), særlig forholdet mellom synlig tekst, kategorikoder og WCAG 2.5.3, og at det ikke gjøres kodeendring før avklaringen. Navnet er [FORELØPIG]. Beslutningen regnes ikke som løst.
 
 ## Deferred from: manuell kontroll (2026-12-06) av spec-1-5-opprette-aktivitet-i-skjema.md (testcommit 78f1fee)
 

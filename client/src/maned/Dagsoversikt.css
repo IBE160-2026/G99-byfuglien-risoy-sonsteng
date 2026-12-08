@@ -1,0 +1,48 @@
+/* Day overview (Dagsoversikt.tsx). Uses only the tokens from styles/global.css (AD-15). */
+
+.dagsoversikt {
+  margin-top: var(--space-3);
+  padding: var(--space-4);
+  background: var(--color-background);
+  border: 1px solid var(--color-line-hairline);
+  border-radius: var(--radius-lg);
+}
+
+.dagsoversikt__tittel {
+  /* The focus ring follows the text, not the whole width. */
+  width: fit-content;
+}
+
+.dagsoversikt__liste {
+  display: grid;
+  row-gap: var(--space-2);
+  margin: 0 0 var(--space-3);
+  padding: 0;
+  list-style: none;
+}
+
+.dagsoversikt__rad {
+  display: block;
+  width: 100%;
+  min-height: var(--space-target-min);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-background);
+  color: var(--color-text);
+  font: var(--font-label);
+  text-align: left;
+  /* A long title breaks; nothing is cut off. */
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.dagsoversikt__radtittel,
+.dagsoversikt__detaljer {
+  display: block;
+}
+
+.dagsoversikt__handlinger {
+  display: flex;
+  justify-content: flex-end;
+}

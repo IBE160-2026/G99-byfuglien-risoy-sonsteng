@@ -6,18 +6,16 @@
  */
 import type { CSSProperties } from 'react';
 import { formaterPeriode } from '../../../shared/dato';
-import { KATEGORIER } from '../../../shared/kategorier';
 import type { ApneAktivitet } from '../aktivitet/apneAktivitet';
+import { kategorinavn } from '../felles/kategorinavn';
 import type { Blokksegment } from './beregnManedsrutenett';
 import './Aktivitetsblokk.css';
 
 /** The accessible name. The wording of the continuation is [FORELØPIG]. */
 function tilgjengeligNavn({ aktivitet, fortsFra, fortsTil, senStart }: Blokksegment): string {
   const { tittel, kategori, startdato, sluttdato } = aktivitet;
-  // A stored category that is not in the list is shown as it is.
-  const kategorinavn = KATEGORIER.find((k) => k.kode === kategori)?.navn ?? kategori;
   // The title and code as they are shown come first, so the name contains the visible text.
-  const deler = [`${tittel} [${kategori}]`, kategorinavn, formaterPeriode(startdato, sluttdato)];
+  const deler = [`${tittel} [${kategori}]`, kategorinavn(kategori), formaterPeriode(startdato, sluttdato)];
   if (senStart) deler.push('startet tidligere');
   else if (fortsFra) deler.push('fortsetter fra forrige uke');
   if (fortsTil) deler.push('fortsetter i neste uke');

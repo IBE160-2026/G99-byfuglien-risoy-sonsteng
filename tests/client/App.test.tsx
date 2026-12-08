@@ -7,7 +7,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { App } from '../../client/src/App';
 import type { Aktivitet } from '../../shared/api';
 import { KLIENT_FRIST_MS } from '../../shared/grenser';
-import { aktivitet, EKSEMPLER, jsonSvar, planSvar, utsatt } from './planeksempler';
+import { aktivitet, EKSEMPLER, FR13_MARS, jsonSvar, planSvar, utsatt } from './planeksempler';
 
 const fetchMock = vi.fn<typeof fetch>();
 
@@ -754,16 +754,113 @@ describe('F2: aktivitetene i rutenettet', () => {
 
   it.each([
     ['blokken', /^Fiktiv aktivitet/],
-    ['«+N flere»', '+1 flere aktivitet onsdag 18. mars 2026'],
-  ])('setter fokus på %s når den velges, også uten fokus fra klikket (Safari), uten nye kall', async (_navn, name) => {
+    ['raden i dagsoversikten', /^Fiktiv aktivitet/],
+  ])('setter fokus på %s når den velges, også uten fokus fra klikket (Safari), uten nye kall', async (hva, name) => {
     await apneMars([aktivitet('2026-03-18'), aktivitet('2026-03-19'), aktivitet('2026-03-18'), aktivitet('2026-03-18')]);
-    const knappen = within(rutenett()!).getAllByRole('button', { name })[0]!;
-    expect(document.activeElement).toBe(sidetittel());
+    if (hva !== 'blokken') fireEvent.click(blokk('+1 flere aktivitet onsdag 18. mars 2026'));
+    const knappen = within(hva === 'blokken' ? rutenett()! : dagsoversikten()!).getAllByRole('button', { name })[0]!;
     fireEvent.click(knappen);
     expect(document.activeElement).toBe(knappen);
-    // The grid is unchanged: the day overview and the details come in later stories.
+    // The details come in Story 2.4.
     expect(sidetittel().textContent).toBe('Mars 2026');
     expect(screen.queryByRole('dialog')).toBeNull();
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+});
+
+const dagsoversikten = () => document.querySelector<HTMLElement>('.dagsoversikt');
+const dagsoverskriften = () => document.querySelector<HTMLElement>('[data-fokusmaal="dagsoversikt"]');
+
+describe('F2: dagsoversikten', () => {
+  const FLERE_12 = '+1 flere aktivitet torsdag 12. mars 2026';
+  const FLERE_18 = '+3 flere aktiviteter onsdag 18. mars 2026';
+
+  async function apneListen() {
+    await startMedLagring(FR13_MARS);
+    fireEvent.click(maned(3));
+    fireEvent.click(flereKnapp(FLERE_18));
+  }
+
+  /** «+N flere» by its name. Looked up directly: a role query over the full month is slow. */
+  const flereKnapp = (name: string) => document.querySelector<HTMLElement>(`button[aria-label="${name}"]`)!;
+  const lukkListen = () => fireEvent.click(within(dagsoversikten()!).getByRole('button', { name: 'Lukk' }));
+
+  it('åpnes fra «+N flere», og Esc og «Lukk» gir fokus tilbake dit, uten nye kall', async () => {
+    await apneListen();
+    expect(dagsoverskriften()!.textContent).toBe('Onsdag 18. mars 2026 – 5 aktiviteter');
+    expect(document.activeElement).toBe(dagsoverskriften());
+    expect(screen.getByRole('main').contains(dagsoversikten())).toBe(true);
+    fireEvent.keyDown(document.activeElement!, { key: 'Escape' });
+    expect(dagsoversikten()).toBeNull();
+    expect(document.activeElement).toBe(flereKnapp(FLERE_18));
+    fireEvent.click(flereKnapp(FLERE_18));
+    fireEvent.click(flereKnapp(FLERE_12));
+    lukkListen();
+    expect(document.activeElement).toBe(flereKnapp(FLERE_12));
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it.each([
+    ['◀', 'Forrige måned: Februar 2026', 'Neste måned: Mars 2026'],
+    ['▶', 'Neste måned: April 2026', 'Forrige måned: Mars 2026'],
+  ])('er lukket etter %s, også når man går tilbake', async (_navn, bort, tilbake) => {
+    await apneListen();
+    fireEvent.click(knapp(bort));
+    expect(dagsoversikten()).toBeNull();
+    expect(document.activeElement).toBe(sidetittel());
+    fireEvent.click(knapp(tilbake));
+    expect(sidetittel().textContent).toBe('Mars 2026');
+    expect(dagsoversikten()).toBeNull();
+  });
+
+  it('er lukket etter «Til årsvisning» og retur til måneden', async () => {
+    await apneListen();
+    tilArsvisning(2026);
+    expect(dagsoversikten()).toBeNull();
+    expect(document.activeElement).toBe(maned(3));
+    fireEvent.click(maned(3));
+    expect(dagsoversikten()).toBeNull();
+  });
+
+  it('består bak «Ny aktivitet», der Esc bare lukker skjemaet', async () => {
+    await apneListen();
+    fireEvent.click(nyKnapp());
+    expect(dagsoversikten()!.closest('[inert]')).not.toBeNull();
+    fireEvent.keyDown(document.activeElement!, { key: 'Escape' });
+    expect(skjemaet()).toBeNull();
+    fireEvent.keyDown(document.activeElement!, { key: 'Escape', repeat: true });
+    expect(dagsoversikten()).not.toBeNull();
+    expect(document.activeElement).toBe(nyKnapp());
+  });
+
+  it('får med en aktivitet som lagres mens den er åpen', async () => {
+    await apneListen();
+    await lagreNy({ startdato: '18.03.2026', sluttdato: '18.03.2026' });
+    expect(dagsoverskriften()!.textContent).toBe('Onsdag 18. mars 2026 – 6 aktiviteter');
+    expect(within(dagsoversikten()!).getByRole('button', { name: /^Skyteøvelse,/ })).toBeTruthy();
+  });
+
+  it('FR-13: fra F1 finnes hver av 20 aktiviteter i mars 2026 som blokk eller som rad', async () => {
+    await start(FR13_MARS);
+    fireEvent.click(maned(3));
+    const navn = (knapper: Iterable<Element>) => [...knapper].map((k) => k.getAttribute('aria-label')!);
+    const blokker = navn(rutenett()!.querySelectorAll('.aktivitetsblokk'));
+    const flere = within(rutenett()!).getAllByRole('button', { name: /^\+\d+ flere/ });
+    expect(navn(flere)).toEqual([FLERE_12, FLERE_18]);
+
+    const rader: string[] = [];
+    for (const knappen of flere) {
+      fireEvent.click(knappen);
+      rader.push(...navn(within(within(dagsoversikten()!).getByRole('list')).getAllByRole('button')));
+    }
+
+    const finnes = (liste: string[], { tittel }: Aktivitet) => liste.some((n) => n.startsWith(`${tittel}, `) || n.startsWith(`${tittel} [`));
+    expect(FR13_MARS).toHaveLength(20);
+    expect(FR13_MARS.filter((a) => finnes(blokker, a))).toHaveLength(16);
+    const utenBlokk = FR13_MARS.filter((a) => !finnes(blokker, a));
+    expect(utenBlokk).toHaveLength(4);
+    expect(utenBlokk.filter((a) => !finnes(rader, a))).toEqual([]);
+    expect(rader).toHaveLength(3 + 5);
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 });
