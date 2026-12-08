@@ -73,6 +73,7 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-3-7a-atomisk-fullforing-pa-serveren.md`
   summary: `strukturdetaljer` mister feltnavnet når det ukjente feltet heter `__proto__`.
   evidence: Prøvd i review 4.12: svaret er `{ indeks, felt: {} }`. Gjelder også `POST /api/activities` og fantes før storyen. Eier: Lars (3.7a-eier; avgjort av Lars 2026-12-06 i code review): rettes i egen oppfølging (`Object.create(null)` og test på begge rutene) etter at `validering.ts`-konflikten mot 2.5/2.6 er løst.
+  status: Rettet 2026-12-07 (`fix/3-7a-proto-feltnavn`), med regresjonstest; venter på review.
 - source_spec: `_bmad-output/implementation-artifacts/spec-3-7a-atomisk-fullforing-pa-serveren.md`
   summary: Filhodet i `shared/api.ts` sier at planen er uendret også ved `INTERNAL_ERROR`.
   evidence: Testen «feil etter vellykket rename» viser at aktivitetene kan være lagret. Eier: Elias.
