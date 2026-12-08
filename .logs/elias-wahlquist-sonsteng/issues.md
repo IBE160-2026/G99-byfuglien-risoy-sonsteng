@@ -70,13 +70,13 @@
 - [x] 2026-12-05 [story-4-1](988-2026-12-05-17-20-03-story-4-1-spec.md) — ordlyden i tillegget til KI-loggen for 4.1 kontrolleres (Elias eller i PR-reviewen) (løst 2026-12-07)
 - [x] 2026-12-05 [story-4-2-spec](987-2026-12-05-17-56-16-story-4-2-spec.md) — CHECKPOINT 1 for specen til Story 4.2 venter på Elias, med valget mellom å beholde hel spec eller splitte (løst 2026-12-05: godkjent med hel spec)
 - [ ] 2026-12-05 [story-4-2-spec](987-2026-12-05-17-56-16-story-4-2-spec.md) — F6-kriteriene i Story 4.2 tas i egen PR etter Story 3.3b; storyen står `in-progress` til da, og Sebastian bør få vite det
-- [ ] 2026-12-05 [story-4-2-spec](987-2026-12-05-17-56-16-story-4-2-spec.md) — Sebastian godkjenner endelig ordlyd for `ANALYSIS_TIMEOUT`
+- [x] 2026-12-05 [story-4-2-spec](987-2026-12-05-17-56-16-story-4-2-spec.md) — Sebastian godkjenner endelig ordlyd for `ANALYSIS_TIMEOUT` (løst 2026-12-08)
 - [x] 2026-12-05 [story-4-2-spec](987-2026-12-05-17-56-16-story-4-2-spec.md) — KI-loggen for Story 4.2 venter på kontroll og godkjenning (løst 2026-12-05: godkjent av Elias)
 - [ ] 2026-12-05 [story-4-2-spec](987-2026-12-05-17-56-16-story-4-2-spec.md) — Story 4.2: manuell kontroll mot ekte modell (tidsbruk mot fristen, og feil nøkkel) er ikke utført
 - [ ] 2026-12-05 [story-4-2-spec](987-2026-12-05-17-56-16-story-4-2-spec.md) — `bmad-code-review` av Story 4.2 i fersk økt, helst av Lars eller Sebastian
 - [ ] 2026-12-05 [story-4-2-spec](987-2026-12-05-17-56-16-story-4-2-spec.md) — Frakobling fra klienten avbryter ikke analysen (`deferred-work.md`); vurderes med F6 i Story 3.3b
 - [ ] 2026-12-05 [story-4-2-spec](987-2026-12-05-17-56-16-story-4-2-spec.md) — Til Sebastians vurdering av `ANALYSIS_TIMEOUT`-teksten: mens et tekstuttrekk henger, gir «Prøv igjen» `ANALYSIS_BUSY`
-- [ ] 2026-12-06 [story-4-2-spec](987-2026-12-05-17-56-16-story-4-2-spec.md) — PR #34 (Story 4.2) er stablet på PR #32: ikke merge før #8–#10 og #32; bytt deretter base til `main` og kontroller CI (ingen sjekker registrert ved opprettelsen)
+- [x] 2026-12-06 [story-4-2-spec](987-2026-12-05-17-56-16-story-4-2-spec.md) — PR #34 (Story 4.2) er stablet på PR #32: ikke merge før #8–#10 og #32; bytt deretter base til `main` og kontroller CI (ingen sjekker registrert ved opprettelsen) (løst 2026-12-08)
 - [ ] 2026-12-07 [story-4-3](985-2026-12-07-10-38-18-story-4-3-prompt-injection.md) — Elias etterkontrollerer [VALG 1–6] i specen for Story 4.3
 - [ ] 2026-12-07 [story-4-3](985-2026-12-07-10-38-18-story-4-3-prompt-injection.md) — KI-loggutkastet for økten venter på godkjenning før det lagres i `docs/ki-logg/`
 - [x] 2026-12-07 [story-4-3](985-2026-12-07-10-38-18-story-4-3-prompt-injection.md) — Story 4.3: push, PR mot `feat/4-2-tidsgrense-retry` og uavhengig code review (workflowen setter `sprint-status.yaml`) (løst 2026-12-07: PR #37; reviewen var ikke `bmad-code-review`, så `sprint-status.yaml` er uendret)
@@ -95,8 +95,8 @@
 - [ ] 2026-12-07 [ferdigstilling-og-integrasjon](984-2026-12-07-18-05-01-ferdigstilling-og-integrasjon.md) — Lars: legge fasit v0.3 i `testdata/eval/` og kjøre `npm run eval -- --sjekk-fasit`.
 - [ ] 2026-12-07 [ferdigstilling-og-integrasjon](984-2026-12-07-18-05-01-ferdigstilling-og-integrasjon.md) — Sebastian: svare på Lars' fire spørsmål på #13; #13 blokkerer 3.3b (via 1.5 og 2.1) og 3.4.
 - [ ] 2026-12-07 [ferdigstilling-og-integrasjon](984-2026-12-07-18-05-01-ferdigstilling-og-integrasjon.md) — Før SM-3-kjøringene: vurdere `stop_reason` (Story 4.4).
-- [ ] 2026-12-07 [ferdigstilling-og-integrasjon](984-2026-12-07-18-05-01-ferdigstilling-og-integrasjon.md) — Etter merge av #32: bytte base på #34 til `main`, deretter #35 og #37.
-- [ ] 2026-12-07 [ferdigstilling-og-integrasjon](984-2026-12-07-18-05-01-ferdigstilling-og-integrasjon.md) — Lars og Sebastian: formell godkjenning av eval-komposisjonen på #35; deretter endre spinen, `AGENTS.md` og `.memlog.md`.
+- [x] 2026-12-07 [ferdigstilling-og-integrasjon](984-2026-12-07-18-05-01-ferdigstilling-og-integrasjon.md) — Etter merge av #32: bytte base på #34 til `main`, deretter #35 og #37. (løst 2026-12-08)
+- [x] 2026-12-07 [ferdigstilling-og-integrasjon](984-2026-12-07-18-05-01-ferdigstilling-og-integrasjon.md) — Lars og Sebastian: formell godkjenning av eval-komposisjonen på #35; deretter endre spinen, `AGENTS.md` og `.memlog.md`. (løst 2026-12-08)
 - [ ] 2026-12-07 [ferdigstilling-og-integrasjon](984-2026-12-07-18-05-01-ferdigstilling-og-integrasjon.md) — Elias: Approve på #17 etter Sebastians avklaringer og D1.
 - [x] 2026-12-07 [ferdigstilling-og-integrasjon](984-2026-12-07-18-05-01-ferdigstilling-og-integrasjon.md) — Elias: svare Lars på #35 om hvilken instruksjonsversjon som fryses (v2, i #37), og si fra når #37 er merget. #35 alene har v1. (løst 2026-12-07: svart; varsel ved merge ført som eget punkt)
 - [ ] 2026-12-07 [ferdigstilling-og-integrasjon](984-2026-12-07-18-05-01-ferdigstilling-og-integrasjon.md) — Elias: vurdere Approve på #13 og #14; Sebastians spørsmål om projektor, automatiske kontroller og mikrotekst står åpne.
@@ -118,5 +118,9 @@
 - [ ] 2026-12-07 [story-4-4-evalueringsverktoy](986-2026-12-07-09-58-00-story-4-4-evalueringsverktoy.md) — Story 4.4: Lars bekrefter TEST-04-håndteringen og får vite om ankerkravet (minst 10 tegn) og `npm run eval -- --sjekk-fasit`
 - [x] 2026-12-07 [story-4-4-evalueringsverktoy](986-2026-12-07-09-58-00-story-4-4-evalueringsverktoy.md) — Story 4.4: rettelsene etter code review er ikke gjennomgått uavhengig (løst 2026-12-07: gjennomgått i ny KI-økt)
 - [x] 2026-12-07 [story-4-4-evalueringsverktoy](986-2026-12-07-09-58-00-story-4-4-evalueringsverktoy.md) — KI-logg for review- og rettingsøkten av Story 4.4 venter på godkjenning (løst 2026-12-07)
-- [ ] 2026-12-07 [story-4-4-evalueringsverktoy](986-2026-12-07-09-58-00-story-4-4-evalueringsverktoy.md) — PR #35 (Story 4.4): review fra et annet gruppemedlem; merges etter #34
+- [x] 2026-12-07 [story-4-4-evalueringsverktoy](986-2026-12-07-09-58-00-story-4-4-evalueringsverktoy.md) — PR #35 (Story 4.4): review fra et annet gruppemedlem; merges etter #34 (løst 2026-12-08)
 - [ ] 2026-12-07 [story-4-4-evalueringsverktoy](986-2026-12-07-09-58-00-story-4-4-evalueringsverktoy.md) — Lars vurderer om et utdrag som bare er en dato, skal kunne peke på en aktivitet i matchingen
+- [ ] 2026-12-08 [nattokt-merge-og-review](982-2026-12-08-02-00-00-nattokt-merge-og-review.md) — Elias: kontrollere KI-loggutkastet for 4.3 (`/tmp/ki-logg-37-utkast.md`), lagre det på #37 og få godkjenning fra Lars eller Sebastian.
+- [ ] 2026-12-08 [nattokt-merge-og-review](982-2026-12-08-02-00-00-nattokt-merge-og-review.md) — Fjerne [FORELØPIG]-merket på `ANALYSIS_TIMEOUT` (teksten er godkjent 7.12).
+- [ ] 2026-12-08 [nattokt-merge-og-review](982-2026-12-08-02-00-00-nattokt-merge-og-review.md) — Lars: bytte base på #40 til `main`; spine, `AGENTS.md` og `.memlog.md` for eval-komposisjonen.
+- [ ] 2026-12-08 [nattokt-merge-og-review](982-2026-12-08-02-00-00-nattokt-merge-og-review.md) — Lars: kodekonflikt mellom #22/#23 og 2.x-stabelen (`App.tsx`, `Arshjul.tsx`, to klienttester).
