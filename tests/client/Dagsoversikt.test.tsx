@@ -78,6 +78,15 @@ describe('dagsoversikten', () => {
     expect(onApneAktivitet.mock.calls).toEqual([[mote.id, rader()[1]]]);
   });
 
+  it('stopper en holdt Enter på en rad, men ikke et nytt trykk eller mellomrom', () => {
+    vis();
+    const rad = rader()[0]!;
+    // A prevented keydown gives no click from the held key; focus comes back here from the details.
+    expect(fireEvent.keyDown(rad, { key: 'Enter', repeat: true })).toBe(false);
+    expect(fireEvent.keyDown(rad, { key: 'Enter' })).toBe(true);
+    expect(fireEvent.keyDown(rad, { key: ' ' })).toBe(true);
+  });
+
   it('viser en tittel med HTML bokstavelig', () => {
     const tittel = '<img src=x onerror=alert(1)>';
     vis({ aktiviteter: [{ ...mote, tittel }] });

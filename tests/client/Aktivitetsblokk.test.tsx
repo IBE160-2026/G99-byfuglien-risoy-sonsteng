@@ -40,6 +40,14 @@ describe('aktivitetsblokken', () => {
     expect(screen.getByRole('button', { name: 'Skyteøvelse [Ø], Øvelser og oppdrag, 24.03.2026' })).toBe(knapp);
   });
 
+  it('stopper en holdt Enter, men ikke et nytt trykk eller mellomrom', () => {
+    const { knapp } = vis(segment());
+    // A prevented keydown gives no click from the held key; focus comes back here from the details.
+    expect(fireEvent.keyDown(knapp, { key: 'Enter', repeat: true })).toBe(false);
+    expect(fireEvent.keyDown(knapp, { key: 'Enter' })).toBe(true);
+    expect(fireEvent.keyDown(knapp, { key: ' ' })).toBe(true);
+  });
+
   it.each(KATEGORIER.map((k) => [k.kode, k.navn]))('henter navnet til kategori %s fra kategorilisten', (kode, navn) => {
     const { knapp } = vis(segment({ kategori: kode }));
     expect(knapp.textContent).toBe(`Skyteøvelse [${kode}]`);

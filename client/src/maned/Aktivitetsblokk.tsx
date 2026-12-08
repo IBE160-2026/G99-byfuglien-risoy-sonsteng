@@ -8,6 +8,7 @@ import type { CSSProperties } from 'react';
 import { formaterPeriode } from '../../../shared/dato';
 import type { ApneAktivitet } from '../aktivitet/apneAktivitet';
 import { kategorinavn } from '../felles/kategorinavn';
+import { stoppHoldtEnter } from '../felles/stoppHoldtEnter';
 import type { Blokksegment } from './beregnManedsrutenett';
 import './Aktivitetsblokk.css';
 
@@ -38,6 +39,7 @@ export function Aktivitetsblokk({ segment, dager, onApneAktivitet }: Aktivitetsb
       aria-label={tilgjengeligNavn(segment)}
       // Row 1 of the week is the dates; the blocks have the two rows under it.
       style={{ gridRow: plass + 2, '--blokk-dager': dager } as CSSProperties}
+      onKeyDown={stoppHoldtEnter}
       onClick={(e) => onApneAktivitet(aktivitet.id, e.currentTarget)}
     >
       {fortsFra && <span className="aktivitetsblokk__forts">← forts. </span>}

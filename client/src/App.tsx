@@ -2,9 +2,10 @@ import { useEffect, useRef, useState } from 'react';
 import type { Aktivitet } from '../../shared/api';
 import { bererAr, idag, type Maned } from '../../shared/dato';
 import { PRODUKTNAVN } from '../../shared/produkt';
-import type { ApneAktivitet } from './aktivitet/apneAktivitet';
+import { AktivitetModal } from './aktivitet/AktivitetModal';
 import { LagretMelding } from './aktivitet/LagretMelding';
 import { NyAktivitetModal } from './aktivitet/NyAktivitetModal';
+import { useApenAktivitet } from './aktivitet/useApenAktivitet';
 import { aktiviteterPerManed } from './arshjul/aktiviteterPerManed';
 import { Arshjul } from './arshjul/Arshjul';
 import { Arvelger } from './arshjul/Arvelger';
@@ -65,19 +66,13 @@ export function App({ klokke }: AppEgenskaper) {
   const [skjemaApent, setSkjemaApent] = useState(false);
   /** The activity the message strip is about; it stays until «Lukk» or a new save. */
   const [lagret, setLagret] = useState<Aktivitet | null>(null);
-  /** The id of the activity last opened. Nothing shows it until Story 2.4. */
-  const [, setApenAktivitet] = useState<string | null>(null);
+  /** The open activity, shown in the one modal for F3–F5. */
+  const aktivitetsmodal = useApenAktivitet(plan.status === 'klar' ? plan.aktiviteter : null);
   /** A saved activity whose message waits for the background to be active again (D2). */
   const [ventendeMelding, setVentendeMelding] = useState<Aktivitet | null>(null);
   const nyAktivitetRef = useRef<HTMLButtonElement>(null);
   /** For controls in the strip that disappear when used. */
   const fokuserNyAktivitet = () => nyAktivitetRef.current?.focus();
-
-  const apneAktivitet: ApneAktivitet = (id, utloser) => {
-    // Safari does not give a button focus when it is clicked.
-    utloser.focus();
-    setApenAktivitet(id);
-  };
 
   /** To the year view of the shown month's year, with that month marked and in focus (FR-10). */
   function tilArsvisning(fra: Maned) {
@@ -157,7 +152,7 @@ export function App({ klokke }: AppEgenskaper) {
               ar={vistManed.ar}
               maned={vistManed.maned}
               aktiviteter={plan.aktiviteter}
-              onApneAktivitet={apneAktivitet}
+              onApneAktivitet={aktivitetsmodal.apneAktivitet}
             />
           ) : (
             <div className="manedsvisning-uten-plan">
@@ -210,6 +205,7 @@ export function App({ klokke }: AppEgenskaper) {
           onLukk={() => setSkjemaApent(false)}
         />
       )}
+      {aktivitetsmodal.apen && <AktivitetModal {...aktivitetsmodal.apen} onLukk={aktivitetsmodal.lukk} />}
     </div>
   );
 }
