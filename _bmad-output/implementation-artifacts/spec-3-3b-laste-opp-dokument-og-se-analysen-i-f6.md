@@ -117,6 +117,7 @@ Grunnlag: `feat/3-3b-opplasting-og-f6`, laget fra `origin/feat/2-1-manedsvisning
 - Correct course 2026-12-08 (godkjent av Sebastian, revisjon 1): `epics.md` 3.3a har nå den godkjente ordlyden for `DEMO_UNKNOWN_DOCUMENT` (med «svaret inneholder ingen forslag») og `ANALYSIS_BUSY`. Øvrig [FORELØPIG]-merking av godkjent ordlyd står i `deferred-work.md`.
 - Manuell verifikasjon 2026-12-08: se Verification › Resultat.
 - `origin/main` med #37 (Story 4.3: bare Anthropic-adapteren og servertester) flettet inn (`0f78eaf`), uten konflikter. Etterpå: `npm run typecheck` grønt, `npm test` 62 filer / 1506 tester grønt, `npm run build` grønt. Den nye testen `klient-uten-html.test.ts` er grønn med 3.3b-klienten. Demo-adapteren er uendret, så de manuelle resultatene gjelder fortsatt.
+- Fellesbasen `origin/integrasjon/base-3-3b` (`0d313b7`) flettet inn (`614b44a`). `App.tsx`: Lars' tilstand for meldingsstripe, F3–F5 og sletting beholdt, og 3.3b-tilstanden for F6/F7 lagt til. PR-diffen mot basen er bare 3.3b. Regresjon R1–R7: R1 automatisk (typecheck, 82 filer / 2276 tester, build); R2–R3 manuelt av Sebastian, OK; R4 automatisk i headless Edge (ingen overlapp eller rulling ved 1366/1440/1536 CSS-px, månedsnavigasjonen stabil, F6 innenfor vinduet ved 1366); R5–R6 dekket av eksisterende tester og R2; R7 ny supplerende regresjonstest for TEKNISK-03 (ikke TDD). Detaljer i protokollen (`G99-review-notes`). **UX-funn til avgjørelse:** toppfeltet går over to linjer ved ≤ 1536 CSS-px (F2 alltid; F1 i demo-modus fra 1440).
 
 ## Spec Change Log
 

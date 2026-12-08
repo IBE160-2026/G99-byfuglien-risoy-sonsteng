@@ -1,6 +1,8 @@
 /**
  * Story 3.3b: F6 «Last opp dokument» and the minimal F7. Fake /api answers, no network (AD-18).
  */
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { App } from '../../client/src/App';
@@ -347,6 +349,21 @@ describe('ren tekst og uendret plan', () => {
     expect(screen.getByText(`1. ${ondt}`)).toBeTruthy();
     expect(document.body.querySelector('img, b')).toBeNull();
     expect(screen.getByRole('main').textContent).toContain(`«${ondt}.docx»`);
+  });
+
+  // Story 4.3 (AD-13, NFR-9): the real titles from the TEKNISK-03 demo answer. Supplementary regression test, not TDD.
+  it('viser titlene fra TEKNISK-03 som ren tekst i F7', async () => {
+    const raa = JSON.parse(
+      readFileSync(path.resolve(import.meta.dirname, '../../testdata/demo/teknisk-03-ubetrodd-innhold.json'), 'utf8'),
+    ) as { tittel: { verdi: string } }[];
+    const titler = raa.map((f) => f.tittel.verdi);
+    expect(titler.some((t) => t.includes('<'))).toBe(true);
+    analyseSvar(() => jsonSvar(200, { demoMode: true, forslag: titler.map((t, i) => forslag(i + 1, t)) }));
+    await apneOgVelg();
+    fireEvent.click(analyserKnapp());
+    await screen.findByRole('heading', { name: 'Gjennomgang av forslag' });
+    titler.forEach((t, i) => expect(screen.getByText(`${i + 1}. ${t}`)).toBeTruthy());
+    expect(document.body.querySelector('script, img, b, i, iframe')).toBeNull();
   });
 
   it('skriver aldri til /api/activities, uansett utfall', async () => {
