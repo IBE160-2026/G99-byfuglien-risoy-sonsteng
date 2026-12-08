@@ -2,7 +2,7 @@
 title: 'Story 3.7a: Atomisk fullføring på serveren'
 type: 'feature'
 created: '2026-12-02'
-status: 'review'
+status: 'done'
 route: 'dispatch'
 review_loop_iteration: 0
 baseline_commit: '3bc11cd025260440091c7e175715b367a2ecf611'
@@ -258,3 +258,7 @@ Tredje runde, `bmad-code-review` i fersk context etter at Lars valgte å gå vei
 - `npm run build` -- expected: klienten bygges
 
 **Manual checks:** ingen; alle kriteriene verifiseres automatisk (Vitest, node).
+
+**Avslutning (2026-12-07, `bmad-code-review` steg 6, godkjent av Lars):** alle decision-needed og patcher var løst 06.12, og ingen funn av grad high eller medium står åpne. Prosjektets ferdig-definisjon er oppfylt: akseptansekriteriene er verifisert automatisk (ingen manuelle kontroller kreves), typesjekk, test og bygg er grønne i CI på main (`5dc066b`), PR #20 er godkjent av Elias og merget, og KI-loggene er kontrollert av Lars (04.12, godkjent 05.12; 06.12-loggene godkjent 07.12). Godkjenningen ble gitt på `14c730c`; senere commits var fletting av main og dokumentasjon. Status satt til `done`. Åpent utenfor ferdig-definisjonen: Sebastians godkjenning av to [FORELØPIG] meldinger, og oppfølgingen i 3.7b.
+
+Steg 7 (Lars 2026-12-07): valg 3, ferdig; workflowen er avsluttet.

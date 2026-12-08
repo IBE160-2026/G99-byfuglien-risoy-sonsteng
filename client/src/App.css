@@ -29,7 +29,30 @@
   padding: var(--space-1) var(--space-2);
 }
 
+/* The vertical padding is part of the wheel's size rule (arshjul/Arshjul.tsx):
+   the wheel measures what stands above it, the top bar and the message strip,
+   and assumes the same padding below. */
 .app-main {
   flex: 1;
-  padding: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+}
+
+/* F1: the text column beside the wheel. */
+.arsvisning {
+  display: flex;
+  /* «safe»: in a narrow window the row starts at the left edge and can be scrolled. */
+  justify-content: safe center;
+  align-items: flex-start;
+  gap: var(--space-6);
+}
+
+.arsvisning__tekst {
+  flex: 0 1 20em;
+  min-width: 12em;
+  /* The server's message may hold a long file path. */
+  overflow-wrap: anywhere;
+}
+
+.arsvisning__status:empty {
+  margin: 0;
 }

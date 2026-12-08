@@ -1,0 +1,9 @@
+/* The link in the saved message. The look comes from .text-link in styles/global.css. */
+
+.lagret-melding__lenke {
+  min-height: var(--space-target-min);
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
