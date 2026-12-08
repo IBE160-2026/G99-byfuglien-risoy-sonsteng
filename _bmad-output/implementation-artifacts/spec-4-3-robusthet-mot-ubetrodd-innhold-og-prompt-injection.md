@@ -70,3 +70,23 @@ Mindre funn, ikke rettet:
 Rettet 2026-12-07 (kveld), bare i testene: `tests/server/anthropic-avgrensning-forsok.test.ts` slår ut når standardkoden ikke bytter med forsøksnummeret, og den omtalte testen har fått navn og innhold som samsvarer. 592 av 592 tester.
 
 Utsatt til 4.3 i `deferred-work.md` og ikke del av akseptansekriteriene: grense for størrelsen på råsvaret og for utpakket dokumentstørrelse. Målingene står der.
+
+### Review Findings
+
+`bmad-code-review` 2026-12-08 av `45155ec` mot `main`, i `full`-modus med fire lag i fersk context. Omfang bekreftet av Lars (steg 1). Dette er første kjøring av workflowen på storyen; den tidligere reviewen (7.12) var ikke denne workflowen, og `bmad-build` ble ikke brukt. Verification Gap fant ingen hull.
+
+- [x] [Review][Patch] Søket etter HTML-/kode-API-er er smalere enn README-påstanden: `Function(` uten `new`, streng til `setTimeout`/`setInterval`, `DOMParser`, filene `.cjs`/`.mts`/`.svg` (low) [tests/server/klient-uten-html.test.ts:9]
+- [x] [Review][Patch] «Planen er uendret» sammenligner «ingen planfil» med «ingen planfil»; legg inn en aktivitet først (low) [tests/server/ubetrodd-innhold.test.ts]
+- [x] [Review][Patch] README sier TEKNISK-03 «kan analyseres i demo-modus» uten å si at det bare går gjennom API-et (low) [README.md]
+- [x] [Review][Patch] `testdata/README.md` sier at TEKNISK-03 venter på godkjenning; Lars godkjente det 2026-12-08 (low) [testdata/README.md:30]
+- [x] [Review][Defer] AC2 (F7), AC3, AC5 (gjennomgangsløpet), AC7 og rendringstesten er ikke oppfylt — deferred: venter på Story 3.3b, 3.4, 3.7b og manuell kjøring mot ekte modell (medium)
+- [x] [Review][Defer] Grenser for råsvarets og utpakket dokuments størrelse har ingen eier eller frist; målt 104 KiB `.docx` til ca. 500 MiB minne — deferred: eldre enn denne endringen (medium) [deferred-work.md]
+
+#### Rejected
+
+- Lagringstesten kaller ikke `/api/analyze` (low): lagringsreglene for ugyldige verdier dekkes av egne tester; ny testflyt er mer enn en direkte retting.
+- Fasit-testen består når `testdata/eval/` er tom (low): AC holder, og testen virker når fasiten publiseres.
+- Oppbrukte avgrensningsforsøk kaster vanlig `Error` (false): kan ikke nås med standardhashen, og feiler høylytt.
+- TEKNISK-03 har ikke et lignende sluttmerke på ny form (low): dekkes av enhetstest i `anthropic-prompt.test.ts`; endring ville opphevet dataeiergodkjenningen.
+- Bygget før avhengighetene, og spec- og sprintstatus er ulike (low): dokumentert prosessavvik; kan ikke rettes i etterkant.
+- Målingene kan ikke gjenskapes (low), og specens review-avsnitt er uklart (retting av specen under review).
