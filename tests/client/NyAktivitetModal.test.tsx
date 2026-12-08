@@ -1649,13 +1649,30 @@ describe('serverens feltfeil', () => {
     expect(beskrivelse(kategori())).not.toContain(TEKST.mislyktesEtterUkjent);
   });
 
-  it('klientfeil etter ukjent utfall gir første felt fokus, og toppmeldingen blir stående', async () => {
-    const { nyttForsok } = await etterUkjentUtfall();
+  it.each([
+    ['ikke funnet', 'ikke funnet', TEKST.ikkeFunnet],
+    ['uavklart', 'uavklart', TEKST.uavklart],
+  ] as const)('klientfeil etter ukjent utfall (%s): fokus til første felt, med advarselen i beskrivelsen', async (_navn, resultat, advarsel) => {
+    const { nyttForsok } = await etterUkjentUtfall(resultat);
     skriv(kategori(), '');
+    skriv(ansvar(), '');
     fireEvent.click(nyttForsok());
     expect(document.activeElement).toBe(kategori());
-    expect(lenker()).toEqual(['Kategori']);
-    expect(toppmelding()).toEqual([TEKST.ikkeFunnet]);
+    expect(lenker()).toEqual(['Kategori', 'Ansvarsområde']);
+    expect(toppmelding()).toEqual([advarsel]);
+    expect(beskrivelse(kategori())).toContain(advarsel);
+    expect(beskrivelse(ansvar())).not.toContain(advarsel);
+  });
+
+  it('klientfeil etter en bekreftet feil som fulgte et ukjent utfall gjentar den gjeldende advarselen', async () => {
+    const { nyttForsok } = await etterUkjentUtfall();
+    fetchMock.mockResolvedValueOnce(skrivefeil());
+    fireEvent.click(nyttForsok());
+    await waitFor(() => expect(toppmelding()).toEqual([TEKST.mislyktesEtterUkjent]));
+    skriv(tittel(), '');
+    fireEvent.click(nyttForsok());
+    expect(document.activeElement).toBe(tittel());
+    expect(beskrivelse(tittel())).toContain(TEKST.mislyktesEtterUkjent);
   });
 });
 
