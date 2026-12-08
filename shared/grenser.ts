@@ -30,3 +30,10 @@ export const MAX_DOCX_UNPACKED_BYTES = 50 * 1024 * 1024;
  * 460 MiB (measured 2026-12-08), while the documents in testdata/ have under 25 000.
  */
 export const MAX_DOCX_TAGS = 300_000;
+
+/**
+ * Maximum number of '=', '&' and whitespace bytes in the unpacked .docx
+ * (DOCUMENT_UNREADABLE). Attributes and entity references cost memory without
+ * a '<'. The documents in testdata/ have at most about 150 000.
+ */
+export const MAX_DOCX_MARKUP = 1_000_000;

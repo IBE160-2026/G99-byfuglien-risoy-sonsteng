@@ -43,3 +43,11 @@ Blind Hunter (underagent uten kontekst), 2026-12-08:
 - low, notert: brukerteksten omtaler PDF.
 - low, rettet: målinger og verifikasjon ført i specen.
 
+
+Etterreview (ny underagent uten kontekst), 2026-12-08, av taggrensen:
+
+- high, rettet: attributter og entiteter omgikk grensene (målt: 900 000 attributter ga 401 MiB med 45 000 elementer). Lagt til `MAX_DOCX_MARKUP` = 1 000 000 for `=`, `&` og blanktegn, med tester.
+- low, notert: svært tabelltunge dokumenter kan nå taggrensen. TEST-03 har ca. 1,7 tagger og 3,8 øvrige markup-tegn per teksttegn, altså ca. 170 000 og 380 000 ved `MAX_TEXT_CHARS`. Ikke prøvd med et stort Word-dokument.
+- low, notert: tegnene telles også i bilder; store ukomprimerte bilder kan gi avvisning.
+
+Grensene gir et begrenset, men ikke lavt, verste tilfelle: anslagsvis rundt 1 GB (ekstrapolert fra målingene, ikke prøvd).

@@ -3,7 +3,7 @@ import mammoth from 'mammoth';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createTextExtractor } from '../../server/adapters/tekstuttrekk/index';
 import { DocumentUnreadableError } from '../../server/core/ports';
-import { MAX_DOCX_TAGS, MAX_DOCX_UNPACKED_BYTES } from '../../shared/grenser';
+import { MAX_DOCX_MARKUP, MAX_DOCX_TAGS, MAX_DOCX_UNPACKED_BYTES } from '../../shared/grenser';
 import { lagDocx } from './kontrolldokumenter';
 
 /** Rewrites a stored control .docx with one extra deflated entry, optionally lying about its size. */
@@ -79,6 +79,24 @@ describe('grense for utpakket størrelse på .docx (punkt 14)', () => {
     await expect(createTextExtractor({ maksTagger: 1_000 }).trekkUt(mange, 'docx')).rejects.toMatchObject(
       OVER_GRENSEN,
     );
+  });
+
+  it.each([
+    ['attributter', '<a ' + 'b="" '.repeat(1_000) + '/>'],
+    ['attributter uten verdi', '<a ' + 'b '.repeat(2_000) + '/>'],
+    ['attributter uten mellomrom', '<a ' + 'b=""'.repeat(2_000) + '/>'],
+    ['entitetsreferanser', '<a>' + '&lt;'.repeat(2_000) + '</a>'],
+  ])('avviser mange %s selv med få tagger', async (_navn, xml) => {
+    const dokument = await medFiler({ 'word/ekstra.xml': Buffer.from(xml) });
+    await expect(createTextExtractor({ maksMarkup: 1_500 }).trekkUt(dokument, 'docx')).rejects.toMatchObject(
+      OVER_GRENSEN,
+    );
+  });
+
+  it('har 1 000 000 som standard for øvrige markup-tegn, og standardgrensen håndheves', async () => {
+    expect(MAX_DOCX_MARKUP).toBe(1_000_000);
+    const mange = await medFiler({ 'word/ekstra.xml': Buffer.from('&'.repeat(MAX_DOCX_MARKUP + 1)) });
+    await expect(createTextExtractor().trekkUt(mange, 'docx')).rejects.toMatchObject(OVER_GRENSEN);
   });
 
   it('summerer filene og godtar nøyaktig grensen', async () => {

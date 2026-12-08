@@ -6,7 +6,7 @@
  */
 import mammoth from 'mammoth';
 import { extractText } from 'unpdf';
-import { MAX_DOCX_TAGS, MAX_DOCX_UNPACKED_BYTES } from '../../../shared/grenser';
+import { MAX_DOCX_MARKUP, MAX_DOCX_TAGS, MAX_DOCX_UNPACKED_BYTES } from '../../../shared/grenser';
 import { type Dokumentformat, DocumentUnreadableError, type TextExtractor } from '../../core/ports';
 import { kontrollerUtpakket } from './utpakket-grense';
 
@@ -57,12 +57,13 @@ async function trekkUtPdf(bytes: Uint8Array): Promise<string> {
 export function createTextExtractor({
   maksUtpakket = MAX_DOCX_UNPACKED_BYTES,
   maksTagger = MAX_DOCX_TAGS,
+  maksMarkup = MAX_DOCX_MARKUP,
 } = {}): TextExtractor {
   return {
     async trekkUt(bytes: Uint8Array, format: Dokumentformat): Promise<string> {
       try {
         if (format === 'pdf') return await trekkUtPdf(bytes);
-        await kontrollerUtpakket(bytes, maksUtpakket, maksTagger);
+        await kontrollerUtpakket(bytes, maksUtpakket, maksTagger, maksMarkup);
         return await trekkUtDocx(bytes);
       } catch (err) {
         throw new DocumentUnreadableError({ cause: err });
