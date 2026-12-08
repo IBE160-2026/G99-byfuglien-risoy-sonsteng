@@ -66,6 +66,13 @@
   box-sizing: border-box;
 }
 
+/* The scrollbar's room is always held, so the page width does not change when it
+   comes and goes. Without it the wheel's measuring can loop without end: the
+   message strip wraps, the wheel shrinks, the scrollbar goes, and so on. */
+html {
+  scrollbar-gutter: stable;
+}
+
 body {
   margin: 0;
   background: var(--color-background);

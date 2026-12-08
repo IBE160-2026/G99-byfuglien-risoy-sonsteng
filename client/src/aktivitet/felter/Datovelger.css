@@ -1,0 +1,58 @@
+/* Date picker. Uses only the tokens from styles/global.css. */
+
+.datovelger {
+  justify-self: start;
+  max-width: 100%;
+  padding: var(--space-3);
+  background: var(--color-background);
+  border: 1px solid var(--color-line-hairline);
+  border-radius: var(--radius-lg);
+}
+
+.datovelger__hode {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+
+.datovelger__maned {
+  font: var(--font-label);
+}
+
+.datovelger__rutenett {
+  border-collapse: collapse;
+}
+
+.datovelger__rutenett th {
+  font: var(--font-label);
+}
+
+.datovelger__rutenett td {
+  padding: 0;
+  text-align: center;
+}
+
+.datovelger__dag {
+  width: var(--space-target-min);
+  height: var(--space-target-min);
+  /* Transparent, so a neighbouring day never paints over the focus ring. */
+  background: transparent;
+  color: var(--color-text);
+  border: 2px solid transparent;
+  border-radius: var(--radius-md);
+  font: var(--font-body);
+  cursor: pointer;
+}
+
+/* Today is marked without being selected: underline and weight, not colour. */
+.datovelger__dag[aria-current="date"] {
+  font: var(--font-label);
+  text-decoration: underline;
+}
+
+.datovelger__dag:hover {
+  background: var(--color-panel);
+  border-color: var(--color-line-strong);
+}
