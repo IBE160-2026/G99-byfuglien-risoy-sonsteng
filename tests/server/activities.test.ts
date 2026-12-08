@@ -84,6 +84,13 @@ describe('GET og POST /api/activities (FR-1, FR-7)', () => {
     expect(tom.merknader).toBe('');
   });
 
+  it('lagrer en merknad i NFD som NFC', async () => {
+    const res = await post({ ...gyldig, merknader: 'Bla\u030Atur' });
+    expect(res.status).toBe(201);
+    expect(Aktivitet.parse(JSON.parse(res.body)).merknader).toBe('Blåtur');
+    expect(JSON.parse(readFileSync(fil, 'utf8')).aktiviteter[0].merknader).toBe('Blåtur');
+  });
+
   it('godtar éndagsaktivitet og aktivitet over årsskiftet', async () => {
     expect((await post({ ...gyldig, sluttdato: gyldig.startdato })).status).toBe(201);
     expect((await post({ ...gyldig, startdato: '2026-12-30', sluttdato: '2027-01-02' })).status).toBe(201);
@@ -132,16 +139,40 @@ describe('GET og POST /api/activities (FR-1, FR-7)', () => {
     });
 
     it.each(['id', 'kildeutdrag'])('ukjent felt %s', async (felt) => {
-      await forventAvvist({ ...gyldig, [felt]: 'x' }, { [felt]: 'ugyldig' });
+      const feil = await forventAvvist({ ...gyldig, [felt]: 'x' }, { [felt]: 'ugyldig' });
+      expect(FeltfeilDetaljer.parse(feil.details).felt[felt]?.arsak).toBe('ukjent felt som ikke kan lagres');
+    });
+
+    it('ukjent felt som heter __proto__ pekes ut med navn', async () => {
+      // Written as text: in an object literal __proto__ sets the prototype instead of adding a field.
+      const res = await rawRequest(port, {
+        method: 'POST',
+        path: '/api/activities',
+        body: JSON.stringify(gyldig).replace('{', '{"__proto__":"x",'),
+      });
+      expect(res.status).toBe(400);
+      const feil = JSON.parse(res.body) as { message: string; details: { felt: object } };
+      expect(Object.keys(feil.details.felt)).toEqual(['__proto__']);
+      expect(feil.message).toContain('«__proto__»');
+      expect(readFileSync(fil, 'utf8')).toBe(foer);
     });
 
     it('felt med feil type', async () => {
-      await forventAvvist({ ...gyldig, tittel: 42, merknader: null }, { tittel: 'ugyldig', merknader: 'ugyldig' });
+      const feil = await forventAvvist(
+        { ...gyldig, tittel: 42, merknader: null },
+        { tittel: 'ugyldig', merknader: 'ugyldig' },
+      );
+      for (const f of Object.values(FeltfeilDetaljer.parse(feil.details).felt)) {
+        expect(f.arsak).toBe('feltet må være tekst');
+      }
     });
 
     it('manglende felt', async () => {
       const { merknader: _m, kategori: _k, ...uten } = gyldig;
-      await forventAvvist(uten, { merknader: 'manglende', kategori: 'manglende' });
+      const feil = await forventAvvist(uten, { merknader: 'manglende', kategori: 'manglende' });
+      for (const f of Object.values(FeltfeilDetaljer.parse(feil.details).felt)) {
+        expect(f.arsak).toBe('feltet mangler i forespørselen');
+      }
     });
 
     it('kropp som er en liste', async () => {

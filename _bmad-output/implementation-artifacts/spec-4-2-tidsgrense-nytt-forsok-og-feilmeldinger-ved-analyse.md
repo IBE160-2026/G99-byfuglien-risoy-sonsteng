@@ -1,0 +1,126 @@
+---
+title: 'Story 4.2: Tidsgrense, nytt forsøk og feilmeldinger ved analyse'
+type: 'feature'
+created: '2026-12-05'
+status: 'done'
+route: 'dispatch'
+review_loop_iteration: 0
+baseline_commit: '58c77cd041df21c9af829d39ff3618160ad576be'
+context:
+  - '{project-root}/_bmad-output/implementation-artifacts/epic-4-context.md'
+---
+
+<frozen-after-approval reason="human-owned intent — do not modify unless human renegotiates">
+
+## Intent
+
+**Problem:** En analyse har ingen frist: henger uttrekket, språkmodellen eller svarkroppen, venter appen og holder analysesperren. En forbigående feil gir straks `ANALYSIS_FAILED`.
+
+**Approach:** Kjernen får én frist på 120 s for hele analysen, høyst ett nytt forsøk ved nettverksfeil, 429 og 5xx, og koden `ANALYSIS_TIMEOUT`. Akseptansekriteriene er server- og `shared`-delen av Story 4.2 i `epics.md`. Beslutning (Elias 2026-12-05): de tre kriteriene om F6 (feiltilstanden, «Prøv igjen», «Lukk»/Esc) og kriteriet om at klientens ventetid gir samme tilstand, tas i en egen PR etter Story 3.3b.
+
+## Boundaries & Constraints
+
+**Always:** Frist og pause kan injiseres (AD-14). Ett `AbortSignal` per analyse dekker begge forsøk. Nytt forsøk ligger bare i `server/core/`, sender samme tekst, og SDK-en beholder `maxRetries: 0`. Bare én analyse kjører om gangen (AD-8). Hver melding står bare i `shared/feilkoder.ts`. `ANALYSIS_TIMEOUT` har meldingen «Analysen tok for lang tid og ble avbrutt. Planen er uendret. Prøv igjen. Demo-modus finnes for støttede testdokumenter.» ([FORELØPIG], godkjennes av Sebastian). Storyen blir stående `in-progress` i `sprint-status.yaml` til F6-delen er levert, også etter gjennomgangen av denne delen. Nøkkel, dokumenttekst og modellsvar logges aldri. Test først (G4).
+
+**Never:** Endringer i `client/` eller andre deler av Story 3.3b. Mer enn ett nytt forsøk. Lesing av `Retry-After`. Avbryt-knapp. Egen tråd eller prosess for tekstuttrekket. Andre nye feilkoder. Endret feilklassifisering i adapteren. Avgrensning av dokumenttekst (4.3), eval (4.4) eller automatisk demo-modus. Ekte språkmodell eller nett i `npm test`.
+
+## I/O & Edge-Case Matrix
+
+| Scenario | Input / State | Expected Output / Behavior | Error Handling |
+|----------|--------------|---------------------------|----------------|
+| Leverandøren henger | Frist nådd, også om leverandøren overser signalet | Signalet avbrytes, sent svar brukes ikke, ny analyse mulig straks | `ANALYSIS_TIMEOUT` |
+| Svarkroppen henger | Svarhodene mottatt | Som over, og lesingen avbrytes | `ANALYSIS_TIMEOUT` |
+| Forbigående, så svar | `nettverk`, `rate_limit` eller `server`, deretter gyldig | Forslag som vanlig, to kall | N/A |
+| Forbigående, så feil | Andre kall feiler også | Aldri et tredje kall | `ANALYSIS_FAILED` |
+| Ikke forbigående | `auth`, `klient`, `ugyldig_svar` eller strukturfeil | Ett kall | `ANALYSIS_FAILED` |
+| Frist under pause eller andre forsøk | Tiden går ut | Samlet tid holder fristen; ingen nye kall | `ANALYSIS_TIMEOUT` |
+| Uttrekket henger | Ikke ferdig ved fristen | Leverandøren kalles aldri. Sperren holdes til uttrekket faktisk er ferdig | `ANALYSIS_TIMEOUT`, deretter `ANALYSIS_BUSY` så lenge det varer |
+| Andre feil | Avvist dokument, ukjent demo-dokument, modell mangler | Uendret, ingen nytt forsøk | Dagens kode |
+
+</frozen-after-approval>
+
+## Code Map
+
+- `server/core/analyse.ts` -- pipeline og sperre; `finally` frigjør i dag når `kjor` er ferdig. Frist hører hit. `AnalyseAdaptere` er veien inn for kort frist i tester.
+- `server/core/forslag.ts` -- `lagAktivitetsforslag` gjør det ene leverandørkallet; nytt forsøk skal bare omslutte det, så strukturkontrollen aldri gir nytt forsøk.
+- `server/core/ports.ts` -- `LeverandorFeil.feiltype` styrer nytt forsøk; uendret.
+- `server/adapters/anthropic/index.ts` -- sender signalet til SDK-en og kaster `signal.reason`; uendret. SDK 1.12.0 (`client.js`, `fetchWithTimeout`) kobler signalet til forespørselens kontroller; at det virker under lesing av svarkroppen skal bevises med test.
+- `server/http/analyze.ts` -- sender et signal som aldri avbrytes; kommentaren oppdateres.
+- `server/http/error-handler.ts` -- `ANALYSESTATUS`, `describeForLog`.
+- `shared/grenser.ts`, `shared/feilkoder.ts` -- konstanter, kode og melding.
+- `shared/api.ts` -- statuslisten i toppkommentaren.
+- `tests/shared/feilkoder.test.ts` -- låser i dag kodelisten og hvilke to meldinger som har demo-setningen.
+- `tests/server/helpers.ts`, `analyze-anthropic.test.ts` -- gjenbruk `postBytes`, falsk klient, loggfangst og kontrolldokumentene.
+- `client/src/` -- har verken opplasting eller F6; røres ikke.
+- `README.md` › «Vanlig modus med språkmodellen»; `deferred-work.md` -- punktene om frist fra 3.1, 3.3a (W1) og 4.1.
+
+## Tasks & Acceptance
+
+**Execution (hver rad: test først, se rød av riktig grunn, så grønn, så refaktorer):**
+- [x] `shared/grenser.ts`, `shared/feilkoder.ts` + `tests/shared/feilkoder.test.ts` -- `ANALYSIS_DEADLINE_MS` = 120 000, `ANALYSIS_CLIENT_WAIT_MS` = 130 000, `ANALYSIS_TIMEOUT` med melding.
+- [x] `server/core/analyse.ts` + `tests/server/analyse-frist.test.ts` -- frist over hele kjeden, sent svar forkastes, sperreregelen i matrisen.
+- [x] `server/core/nytt-forsok.ts` + samme testfil -- ett nytt forsøk etter matrisen, med avbrytbar pause.
+- [x] `server/http/error-handler.ts`, `analyze.ts`, `shared/api.ts` + `tests/server/analyze-frist.test.ts` -- status 504; over HTTP: planfilen byte-lik etter hver feil, ny analyse virker, loggen uten nøkkel og dokumenttekst, og ved `auth` hint om å kontrollere `ANTHROPIC_API_KEY`.
+- [x] `tests/server/anthropic-adapter.test.ts` -- ekte SDK med falsk `fetch` der svarkroppen henger: avbrudd stopper lesingen.
+- [x] `README.md`, `_bmad-output/implementation-artifacts/deferred-work.md` -- beskriv frist og nytt forsøk; oppdater de utsatte punktene, og før F6-kriteriene som utsatt til etter 3.3b.
+
+**Acceptance Criteria:**
+- Given en analyse som feiler med tidsgrense, 401, 429 to ganger eller ugyldig svar, when brukeren fortsetter, then serveren kjører, `GET /api/activities` gir samme plan, og ny analyse virker.
+- Given feilkodene i `shared/`, when meldingene leses, then bare `ANALYSIS_TIMEOUT`, `ANALYSIS_FAILED` og `MODEL_NOT_CONFIGURED` slutter med demo-setningen, og `ANALYSIS_FAILED` har uendret tekst.
+- Given konstantene, when testen sammenligner dem, then klientens ventetid er minst fristen pluss 10 s.
+
+## Implementation Notes
+
+- Implementert direkte i økten; underagenter var bare gitt klarsignal for gjennomgangen. Baseline: 517 tester grønne.
+- Test først: kode-, meldings- og konstanttestene var røde (5) før `shared/` ble endret. Frist og nytt forsøk fikk testene samlet i `analyse-frist.test.ts` (19 røde) før `analyse.ts` og `nytt-forsok.ts`. HTTP-testene var røde (4) før status 504 og logghintet.
+- SDK-testen med hengende svarkropp var grønn fra første kjøring, siden adapteren alt sendte signalet. Prøvd mot mutasjon: uten signalet til SDK-en blir den rød. Falsk `fetch` går mot en lokal server på `127.0.0.1`, så den ekte lesingen av svaret prøves.
+- Leverandøren får nå kjernens sammensatte signal (kallerens og fristen). To eksisterende forventninger er endret: signalidentiteten i `analyse.test.ts` og logglinjen for manglende nøkkel i `analyze-anthropic.test.ts`.
+- 2026-12-05, før gjennomgangen: `npm test` 559 bestått, `npm run typecheck` og `npm run build` ok.
+- 2026-12-05, etter gjennomgangen: tre nye tester for blokkerende uttrekk var røde og ble grønne. `npm test` 562 bestått, `npm run typecheck` og `npm run build` ok. Kjøringen mot ekte modell er ikke gjort.
+- Sprintstatus står bevisst som `in-progress` (ikke `review`) til F6-delen er levert.
+
+## Spec Change Log
+
+- 2026-12-05, CHECKPOINT 1: Elias godkjente specen før implementering («Godkjenn og fortsett»), med hele teksten beholdt selv om den er over 1600 tokens. Samtidig: underagenter tillatt i gjennomgangen etter implementeringen. Ingen push eller innlegg på GitHub uten klarsignal.
+
+## Review Triage Log
+
+Runde 1, 2026-12-05: tre underagenter (BH = blindjeger, EC = kanttilfeller, VG = verifikasjonshull). VG fant ingen verifikasjonshull. BH1 og EC1/EC4 har samme rot, det samme har EC5 og BH5, EC2 og BH6, og EC3 og BH2.
+
+| Funn | Vurdering | Rute | Grunnlag |
+|---|---|---|---|
+| BH1 fristen håndheves ikke når uttrekket blokkerer forbi den | medium | patch | Bekreftet av tre røde tester: teksten ble sendt og svaret godtatt etter fristen. Klokken sjekkes nå etter uttrekket. |
+| BH2 andre forsøk mangler vakt for `signal.reason` | false | avvist | Porten `AnalysisProvider` krever at leverandøren kaster `signal.reason`; begge adapterne gjør det. Utslaget krevde en leverandør som bryter porten. |
+| BH3 adapterens toppkommentar sier ett kall per analyse | low | patch | Stemte ikke lenger. Kommentaren er rettet; ingen kodeendring i adapteren. |
+| BH4 nytt forsøk og tidsavbrudd setter få spor i terminalen | low | avvist | Sluttfeilen logges med type og status, og README sier at en analyse kan gi to kall. Mer logging krever en ny loggvei i kjernen. |
+| BH5 «Prøv igjen» gir `ANALYSIS_BUSY` når uttrekket henger | low | avvist | Både atferden og meldingen står i den frosne delen. Tas med når Sebastian vurderer ordlyden. |
+| BH6 frakobling fra klienten avbryter ikke analysen | low | utsatt | Ruten har aldri avbrutt ved frakobling (siden 3.3a). Ført i `deferred-work.md`. |
+| BH7 ukjente feil klassifiseres som `nettverk` og prøves på nytt | low | avvist | Endret klassifisering i adapteren er utelukket i den frosne delen. Ingen ekstra betalt kall er påvist. |
+| BH8 nytt forsøk ser ikke på gjenstående tid | low | patch | Atferden følger matrisen. README lovet «nøyaktig én gang til»; setningen er rettet. |
+| BH9 kommentar og konstant ligger foran klienten | low | patch | Kommentaren i `feilkoder.ts` er rettet. Egen konstant står, og testen vokter forholdet til fristen. |
+| BH10 opprydding i HTTP-testen avhenger av at kontrollen består | low | patch | Opprydding skjer nå før kontrollen av loggen. |
+| BH11 dokumentasjonen av sperren nevner ikke avbrudd | low | patch | Kommentaren nevner nå både tidsavbrudd og avbrudd. |
+| EC1 synkront arbeid forbi fristen | medium | patch | Som BH1. |
+| EC2 frakobling under analyse, pause eller kall | low | utsatt | Som BH6. |
+| EC3 signal avbrutt under andre forsøk | false | avvist | Som BH2. |
+| EC4 påstanden «sent svar forkastes» holder ikke ved blokkering | medium | patch | Som BH1. |
+| EC5 «ny analyse virker» holder ikke mens uttrekket henger | low | avvist | Som BH5. |
+
+## Design Notes
+
+- Pausen før nytt forsøk er 1 s, fast konstant i kjernen.
+- Fristen starter når kjernen får filen, så uttrekket teller med.
+- Sperren under et hengende uttrekk følger AD-8: uttrekket kan ikke avbrytes, og å slippe sperren ville gitt to analyser samtidig. Et uttrekk som aldri blir ferdig, krever omstart.
+- Kjent grense: synkront regnearbeid i uttrekket utsetter tidtakeren til arbeidet slipper hendelsesløkken.
+- `ANALYSIS_TIMEOUT` får HTTP 504 og kastes som `AnalyseAvvistError`.
+- Branchen er stablet på `feat/4-1-anthropic-analyse`; PR-en får den som base.
+
+## Verification
+
+**Commands:**
+- `npm test` -- alle grønne, uten nøkkel og nett
+- `npm run typecheck` -- ingen feil
+- `npm run build` -- ok
+
+**Manual checks (ikke verifisert før gjort og notert):**
+- Elias, med egen `.env` og fiktivt testdokument: én analyse mot ekte modell, noter tidsbruk mot fristen; én med bevisst feil nøkkel: `ANALYSIS_FAILED`, logghint uten nøkkelverdi.
