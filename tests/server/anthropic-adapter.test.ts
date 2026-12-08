@@ -34,7 +34,7 @@ const FORSLAG = {
   kildeutdrag: ['Skyteøvelse på Rena'],
 };
 
-type Svar = Pick<Anthropic.Message, 'content' | 'stop_reason'>;
+type Svar = Pick<Anthropic.Message, 'content' | 'stop_reason'> & { usage?: Pick<Anthropic.Usage, 'input_tokens' | 'output_tokens'> };
 
 function svar(tekst: string, stopp: Anthropic.StopReason | null = 'end_turn'): Svar {
   return { content: [{ type: 'text', text: tekst, citations: null }], stop_reason: stopp };
@@ -350,5 +350,65 @@ describe('den ekte SDK-en når svarkroppen henger (Story 4.2)', () => {
       server.closeAllConnections();
       await closeServer(server);
     }
+  });
+});
+
+describe('tellehook for tokenbruk (Story 4.4)', () => {
+  const bruk = { input_tokens: 1200, output_tokens: 340 };
+  const medHook = (fake: ReturnType<typeof falsk>, onBruk: (b: unknown) => void) =>
+    createAnthropicAnalysisProvider({ apiKey: NOKKEL, model: MODELL, promptDir, createClient: fake.lagKlient, onBruk });
+
+  it('kalles én gang per mottatt svar med tokens og stoppårsak', async () => {
+    const onBruk = vi.fn();
+    const fake = falsk({ ...gyldigSvar(), usage: bruk });
+    await medHook(fake, onBruk).analyser(TEKST, new AbortController().signal);
+    expect(onBruk).toHaveBeenCalledTimes(1);
+    expect(onBruk).toHaveBeenCalledWith({ innTokens: 1200, utTokens: 340, stoppArsak: 'end_turn' });
+  });
+
+  it('kalles også når svaret er kuttet av max_tokens, og feilen er den samme som uten hook', async () => {
+    const onBruk = vi.fn();
+    const fake = falsk({ ...svar('{"forslag":[', 'max_tokens'), usage: { input_tokens: 10, output_tokens: MAX_TOKENS } });
+    const feil = await leverandorfeil(medHook(fake, onBruk).analyser(TEKST, new AbortController().signal));
+    expect(feil.feiltype).toBe('ugyldig_svar');
+    expect(onBruk).toHaveBeenCalledWith({ innTokens: 10, utTokens: MAX_TOKENS, stoppArsak: 'max_tokens' });
+  });
+
+  it('kalles ikke når kallet kaster, eller når svaret ikke har usage', async () => {
+    const onBruk = vi.fn();
+    await leverandorfeil(
+      medHook(falsk(new Anthropic.APIConnectionError({ message: 'x' })), onBruk).analyser(TEKST, new AbortController().signal),
+    );
+    await medHook(falsk(gyldigSvar()), onBruk).analyser(TEKST, new AbortController().signal);
+    expect(onBruk).not.toHaveBeenCalled();
+  });
+
+  it('teller tokens for et svar som kommer etter at analysen er avbrutt', async () => {
+    const onBruk = vi.fn();
+    const avbrudd = new AbortController();
+    const provider = createAnthropicAnalysisProvider({
+      apiKey: NOKKEL,
+      model: MODELL,
+      promptDir,
+      onBruk,
+      createClient: () => ({
+        messages: {
+          create: async () => {
+            avbrudd.abort(new Error('fristen'));
+            return { ...gyldigSvar(), usage: bruk };
+          },
+        },
+      }),
+    });
+    await expect(provider.analyser(TEKST, avbrudd.signal)).rejects.toThrow('fristen');
+    expect(onBruk).toHaveBeenCalledTimes(1);
+  });
+
+  it('endrer ikke det adapteren returnerer, og en hook som kaster stopper ikke analysen', async () => {
+    const utenHook = await analyser(falsk(gyldigSvar()));
+    const medKastendeHook = await medHook(falsk({ ...gyldigSvar(), usage: bruk }), () => {
+      throw new Error('feil i hook');
+    }).analyser(TEKST, new AbortController().signal);
+    expect(medKastendeHook).toEqual(utenHook);
   });
 });

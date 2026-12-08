@@ -97,7 +97,28 @@ Planen lagres i én JSON-fil (`DATA_FILE`, standard `data/plan.json`). Stien skr
 | `npm run typecheck` | Typesjekk med TypeScript (`tsc --noEmit`). |
 | `npm run build` | Bygger klienten til `client/dist`. |
 
-CI (GitHub Actions) kjører `npm ci`, `npm run typecheck`, `npm test` og `npm run build` på Node 24 og 26.
+CI (GitHub Actions) kjører `npm ci`, `npm run typecheck`, `npm test` og `npm run build` på Node 24 og 26. `npm run eval` er ikke med i CI eller `npm test`: det trenger `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL` og nett, og er et betalt kall per analyse.
+
+### Måle KI-kvalitet mot fasit (`npm run eval`)
+
+`npm run eval` kjører hvert dokument med fasit i `testdata/eval/` gjennom samme analysepipeline som `POST /api/analyze` (`createAnalyse` med tekstuttrekket og Anthropic-adapteren), sammenligner forslagene med fasiten og skriver en rapport (Markdown og JSON) i `eval-rapporter/`. Skriptet velger ingen modell, gir ingen poengsum og rangerer ikke; **modellvalget (`ANTHROPIC_MODEL`) er en åpen gruppebeslutning** som tas ved å lese rapportene, ikke av skriptet.
+
+1. Sett `ANTHROPIC_API_KEY` og `ANTHROPIC_MODEL` i `.env` (som i vanlig modus). Uten dem avslutter skriptet med en norsk melding og kode 1, uten noe kall.
+2. Legg fasitfiler i `testdata/eval/` med navnet `FIKTIV-<navn>.fasit.json`, og det dokumentet de gjelder for (`.docx` eller tekstbasert PDF) under `testdata/`. Formatet er beskrevet under Design Notes i `_bmad-output/implementation-artifacts/spec-4-4-male-ki-kvalitet-mot-fasit-med-npm-run-eval.md`: `filhash` og `teksthash` må stemme med den faktiske filen og det faktiske tekstuttrekket, og hvert anker i `kildeankre` må være minst 10 tegn og stå ordrett i dokumentteksten. Fasitfiler lages og endres bare av testplaneieren (Lars); skriptet skriver aldri til `testdata/eval/`.
+3. Kontroller fasiten uten nøkkel og uten kall til modellen. Kommandoen skriver også ut `filhash` og `teksthash` for dokumentene direkte i `testdata/`, så de kan kopieres inn i en ny fasit:
+
+   ```bash
+   npm run eval -- --sjekk-fasit
+   ```
+
+4. Kjør målingen. Flaggene må stå etter `--`, ellers tar npm dem selv (skriptet stopper da uten kall):
+
+   ```bash
+   npm run eval -- --runs 5 --pris-inn <tall> --pris-ut <tall>
+   ```
+
+   Alle flaggene er valgfrie: `--runs` er 5 per testplan §3, og prisene er per million tokens (begge eller ingen). Kjøringene går etter hverandre, ikke parallelt, og kan ta flere minutter. Feiler et kall, viser utskriften feiltype og HTTP-status.
+5. Rapporten (`eval-rapporter/<tidspunkt>_<modell>.md` og `.json`) viser falsk sikkerhet, treff/ikke-funnet/tvetydig per dokument og kjøring, forslag og fasit side om side, dato- og kategoritreff, tid, tregeste kjøring og andel av 120-sekundersfristen, tokens og eventuell kostnad. Den overskriver aldri en tidligere rapport og inneholder aldri API-nøkkelen.
 
 ### Mappestruktur
 
