@@ -140,7 +140,23 @@ Valgt uten å spørre (synlig bare i koden):
 - Kjørt (PowerShell): `npm run typecheck` grønt, `npm test` 84 filer / 2326 tester grønt, `npm run build` grønt.
 - Ikke gjort: Sebastians manuelle kontroller under Verification (visuelt ved 1366/1920, langt filnavn, gråtoner, Narrator), CI, code review og KI-logg.
 
-**Review i bmad-build 2026-12-08 (iterasjon 1):** Tre lag (Blind Hunter, Edge Case Hunter, Verification Gap) ga 20 funn. Tre ble rettet som patcher (se Review Triage Log): ny `tests/client/gjennomgangstilstand.test.ts`, TEKNISK-03-testen sjekker også dato og kategori, og `TITTEL_MANGLER` er flyttet til `felles/feltverdi.ts` og merket `[FORELØPIG]`. Etter patchene er dette kjørt i PowerShell: `npm run typecheck` grønt, `npm test` 85 filer / 2333 tester grønt, `npm run build` grønt. Ingenting er utsatt til deferred-work. De manuelle kontrollene er fortsatt **ikke verifisert**.
+**Review i bmad-build 2026-12-08 (iterasjon 1):** Tre lag (Blind Hunter, Edge Case Hunter, Verification Gap) ga 20 funn. Tre ble rettet som patcher (se Review Triage Log): ny `tests/client/gjennomgangstilstand.test.ts`, TEKNISK-03-testen sjekker også dato og kategori, og `TITTEL_MANGLER` er flyttet til `felles/feltverdi.ts` og merket `[FORELØPIG]`. Etter patchene er dette kjørt i PowerShell: `npm run typecheck` grønt, `npm test` 85 filer / 2333 tester grønt, `npm run build` grønt. Ingenting er utsatt til deferred-work. De manuelle kontrollene er fortsatt **ikke verifisert**. Reviewen i byggeøkten erstatter ikke en uavhengig `bmad-code-review` i fersk økt.
+
+**Automatisert nettleserverifikasjon 2026-12-08 (KI-agent, headless Edge via CDP, samme tilnærming som 3.3b R4):** Skriptet ligger i `docs/testplan/3-4/f7.mjs`. Resultatene ligger i `docs/testplan/3-4/resultat.json`, og skjermbildene ligger i samme mappe. Kjørt mot `npm run demo` (demo-serveren som allerede kjørte på port 3000, med nybygd klient).
+- Layout ved 1366×768 og 1920×1080 med TEST-01, TEKNISK-03, et filnavn på 199 tegn uten mellomrom, kunstige lange titler, verdier og utdrag uten mellomrom, og skjult oversikt: ingen horisontal rulling, ingen elementer utenfor vinduet og ingen soner med overflyt. Det blir tre soner, eller to når oversikten er skjult.
+- «Aktiv» uten fokus: 2px solid rgb(11, 11, 11) på rgb(243, 245, 248), med teksten «Aktiv · Ubehandlet». Fokusfargen (#C75000) brukes ikke.
+- Tastatur i ekte nettleser:
+  - Pil opp på første og pil ned på siste gjør ingenting.
+  - Pil ned flytter fokus og tabindex uten å aktivere.
+  - Enter og Space aktiverer forslaget («Aktivt forslag 2/3 av 12»), og fokus blir på knappen med `aria-current`.
+  - Tab og Shift+Tab forlater listen, så listen er ett tabulatorstopp.
+  - «Skjul» med Enter: fokus går til «Vis alle forslag (12)» med `aria-expanded="false"`, og det aktive forslaget beholdes.
+  - Space på «Vis alle forslag»: oversikten kommer tilbake, og fokus går til det aktive forslagets knapp.
+  - Fokus står på h1 etter F6 ved alle kjøringene.
+- Planen er uendret: `GET /api/activities` gir samme svar før og etter alle analysene og handlingene.
+- Gråtoner: skjermbilder med Achromatopsia ved 1366 og 1920 (`F7-*-graatoner.png`). Blokkerende felt har heltrukket ramme og usikre felt stiplet ramme.
+- TEKNISK-03 (Vitest): alle nøklene i testdataene (seks felt, der merknader er ett av dem, og kildeutdrag) kontrolleres for hvert forslag, og hele siden kontrolleres for `script`, `img`, `b`, `i` og `iframe`. Filnavnet med HTML dekkes av en egen test (h1 og listen).
+- Gjenstår for Sebastian (ikke verifisert): visuell vurdering av skjermbildene, inkludert at rammene kan skilles i gråtoner, samt Narrator.
 
 ## Spec Change Log
 
