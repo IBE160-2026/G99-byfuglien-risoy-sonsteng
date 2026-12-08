@@ -52,7 +52,7 @@ flowchart LR
   main --> adapters
 ```
 
-Pilene viser lovlig avhengighet. `client/` importerer aldri fra `server/`. `server/core/` importerer aldri fra `server/adapters/` eller Express. Bare `server/main.ts` kobler porter til adaptere.
+Pilene viser lovlig avhengighet. `client/` importerer aldri fra `server/`. `server/core/` importerer aldri fra `server/adapters/` eller Express. Bare `server/main.ts` kobler porter til adaptere. Unntak: `scripts/eval/` kobler Anthropic-adapteren og tekstuttrekket til den samme kjernen for `npm run eval`, som kjøres manuelt og aldri er en del av appen (gruppevedtak 2026-12-07).
 
 ### AD-1 — Systemgrenser og API-nøkkel [ADOPTED]
 

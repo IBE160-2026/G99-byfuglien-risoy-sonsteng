@@ -31,6 +31,7 @@ const ANALYSESTATUS: Readonly<Record<Analysefeilkode, number>> = {
   DEMO_UNKNOWN_DOCUMENT: 422,
   ANALYSIS_FAILED: 502,
   MODEL_NOT_CONFIGURED: 503,
+  ANALYSIS_TIMEOUT: 504,
 };
 
 function analysefeil(code: Analysefeilkode): ApiError {
@@ -130,7 +131,8 @@ export function toErrorResponse(original: unknown): ErrorResponse {
 /** Short description for the log: never stack trace, request body or environment. */
 function describeForLog(err: unknown): string {
   if (err instanceof LeverandorFeil) {
-    return `${err.name} (${err.feiltype}${err.httpStatus === undefined ? '' : `, HTTP ${err.httpStatus}`})`;
+    const hint = err.feiltype === 'auth' ? ' – kontroller ANTHROPIC_API_KEY' : '';
+    return `${err.name} (${err.feiltype}${err.httpStatus === undefined ? '' : `, HTTP ${err.httpStatus}`})${hint}`;
   }
   if (err instanceof Error) {
     const code = (err as { code?: unknown }).code;

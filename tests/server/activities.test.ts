@@ -143,6 +143,20 @@ describe('GET og POST /api/activities (FR-1, FR-7)', () => {
       expect(FeltfeilDetaljer.parse(feil.details).felt[felt]?.arsak).toBe('ukjent felt som ikke kan lagres');
     });
 
+    it('ukjent felt som heter __proto__ pekes ut med navn', async () => {
+      // Written as text: in an object literal __proto__ sets the prototype instead of adding a field.
+      const res = await rawRequest(port, {
+        method: 'POST',
+        path: '/api/activities',
+        body: JSON.stringify(gyldig).replace('{', '{"__proto__":"x",'),
+      });
+      expect(res.status).toBe(400);
+      const feil = JSON.parse(res.body) as { message: string; details: { felt: object } };
+      expect(Object.keys(feil.details.felt)).toEqual(['__proto__']);
+      expect(feil.message).toContain('«__proto__»');
+      expect(readFileSync(fil, 'utf8')).toBe(foer);
+    });
+
     it('felt med feil type', async () => {
       const feil = await forventAvvist(
         { ...gyldig, tittel: 42, merknader: null },

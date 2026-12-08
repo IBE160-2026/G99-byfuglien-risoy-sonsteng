@@ -7,7 +7,7 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-3-1-demo-modus-med-fiktive-testdokumenter-og-demo-svar.md`
   summary: `TextExtractor.trekkUt` tar ikke `AbortSignal`, så et tungt PDF-uttrekk kan ikke avbrytes innenfor analysefristen (antatt medium, ikke verifisert).
   evidence: Avgjøres i Story 3.3a: mål uttrekkstid for en stor PDF under `MAX_FILE_BYTES` mot 120 s-fristen (AD-12).
-  status: Åpen. Videreført 2026-12-05 ved avslutningen av 3.3a: følges opp i Story 4.2 (frist) og Story 4.3 (måling), sammen med W1 og zip-bombe-punktet.
+  status: Delvis håndtert i Story 4.2 (2026-12-05): fristen gir `ANALYSIS_TIMEOUT` også under uttrekket, og sperren holdes til uttrekket er ferdig. Uttrekket kan fortsatt ikke avbrytes, synkront regnearbeid utsetter tidtakeren, og uttrekkstid for en stor PDF er ikke målt. Målingen følges opp i Story 4.3, sammen med W1 og zip-bombe-punktet (videreført 2026-12-05 ved avslutningen av 3.3a).
 - source_spec: `_bmad-output/implementation-artifacts/spec-3-1-demo-modus-med-fiktive-testdokumenter-og-demo-svar.md`
   summary: `sammenligningsnokkel` normaliserer ikke nullbredde-tegn, myk bindestrek eller ligaturer som pdf.js kan gi, så hash og FR-28-verifisering kan feile for PDF (antatt medium, ikke verifisert).
   evidence: Avgjøres når Lars' PDF-er hashes: sammenlign uttrukket tekst fra .docx og PDF av samme innhold. Endring krever `bmad-correct-course` (spinens Tekstnormalisering).
@@ -34,9 +34,11 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-3-3a-analyse-api-med-tydelige-avvisninger.md`
   summary: Et tekstuttrekk som henger, holder analysesperren uten frist (re-review av PR #10, W1).
   evidence: Story 4.2 innfører den samlede analysefristen og må også dekke uttrekket, uten å bryte regelen om én analyse om gangen.
+  status: Håndtert i Story 4.2 (2026-12-05): brukeren får `ANALYSIS_TIMEOUT` ved fristen. Sperren holdes så lenge uttrekket arbeider, så et uttrekk som aldri blir ferdig, krever fortsatt omstart.
 - source_spec: `_bmad-output/implementation-artifacts/spec-4-1-analysere-dokument-med-anthropic-sprakmodellen.md`
   summary: Kallet til språkmodellen har ingen frist før Story 4.2, så et kall eller en svarkropp som henger, holder analysesperren.
   evidence: `server/http/analyze.ts` sender et signal som aldri avbrytes. SDK-ens egen tidsgrense dekker bare `fetch` frem til svarhodene (kontrollert i review av PR #32, `client.js:791-802`); 4.2 må prøve at fristen også dekker lesing av svaret.
+  status: Håndtert i Story 4.2 (2026-12-05): kjernen har egen frist, og en test med ekte SDK mot en lokal server viser at avbruddet også stopper lesingen av svarkroppen.
 - source_spec: `_bmad-output/implementation-artifacts/spec-4-1-analysere-dokument-med-anthropic-sprakmodellen.md`
   summary: Manuell kontroll mot ekte språkmodell er ikke utført (ingen API-nøkkel). Bare et ekte kall viser om API-et godtar `output_config` (effort og JSON-skjema).
   evidence: Specen › Verification › Manual checks. Tas samlet før eval-kjøringen i Story 4.4 og føres der med dato, modell, instruksjonsversjon og utfall.
@@ -293,11 +295,24 @@
   summary: Mocken `key-f2-manedsvisning.html` viser fortsatt fire knapper uten åpent oppfølgingspunkt (lav).
   evidence: Spec Change Log og UX-memloggen 2026-12-07 sier at mocken ikke er endret. Spinene går foran mocken.
 
+- source_spec: `_bmad-output/implementation-artifacts/spec-4-2-tidsgrense-nytt-forsok-og-feilmeldinger-ved-analyse.md`
+  summary: F6-kriteriene i Story 4.2 gjenstår: tilstanden for feilet analyse ved `ANALYSIS_TIMEOUT`, «Prøv igjen» og «Lukk»/Esc med fokusretur, og at klientens ventetid (`ANALYSIS_CLIENT_WAIT_MS`) gir samme tilstand (valgt av Elias 2026-12-05).
+  evidence: F6 bygges i Story 3.3b, som ikke er startet. Tas i egen PR etter 3.3b; Story 4.2 står `in-progress` til da.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-4-2-tidsgrense-nytt-forsok-og-feilmeldinger-ved-analyse.md`
+  summary: Kobler klienten fra under en analyse, avbrytes ikke analysen, så sperren holdes til fristen, og et nytt forsøk kan sende et betalt kall som ingen får svaret på (low).
+  evidence: `server/http/analyze.ts` har siden 3.3a sendt et signal som aldri avbrytes; kjernen støtter allerede avbrudd fra kalleren. Vurderes sammen med F6 i Story 3.3b.
+
+## Deferred from: code review of spec-4-4-male-ki-kvalitet-mot-fasit-med-npm-run-eval.md (2026-12-07)
+
+- Unntaket fra «bare `server/main.ts` kobler porter til adaptere» for `npm run eval` (Elias 2026-12-06) står bare i story-specen. Arkitekturspinen og AGENTS.md er uendret; rettelsen hører til `bmad-correct-course` (medium).
+
 ## Story 3.7a (atomisk fullføring)
 
 - source_spec: `_bmad-output/implementation-artifacts/spec-3-7a-atomisk-fullforing-pa-serveren.md`
   summary: `strukturdetaljer` mister feltnavnet når det ukjente feltet heter `__proto__`.
   evidence: Prøvd i review 4.12: svaret er `{ indeks, felt: {} }`. Gjelder også `POST /api/activities` og fantes før storyen. Eier: Lars (3.7a-eier; avgjort av Lars 2026-12-06 i code review): rettes i egen oppfølging (`Object.create(null)` og test på begge rutene) etter at `validering.ts`-konflikten mot 2.5/2.6 er løst.
+  status: Rettet 2026-12-07 (`fix/3-7a-proto-feltnavn`), med regresjonstest; venter på review.
 - source_spec: `_bmad-output/implementation-artifacts/spec-3-7a-atomisk-fullforing-pa-serveren.md`
   summary: Filhodet i `shared/api.ts` sier at planen er uendret også ved `INTERNAL_ERROR`.
   evidence: Testen «feil etter vellykket rename» viser at aktivitetene kan være lagret. Eier: Elias.
