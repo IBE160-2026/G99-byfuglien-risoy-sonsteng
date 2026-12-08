@@ -119,6 +119,7 @@ Review 2026-12-04, tre lag (BH = Blind Hunter, EC = Edge Case Hunter, VG = Verif
 Review 2026-12-06 (`bmad-code-review`, diffen `origin/feat/1-5-opprette-aktivitet...HEAD` for PR #22, uten mergen av 1.5/main og uten den 2930 linjer lange `FIKTIV-tresifrede-tall.json`). Fire lag kjørt som parallelle underagenter: BH (Blind Hunter), EC (Edge Case Hunter), VG (Verification Gap), AA (Acceptance Auditor). Reviewen er en ny runde; tidligere funn (M1 m.fl.) er ikke gjenåpnet. Ingen `high`; ingen kodeendring er funnet nødvendig.
 
 - [ ] [Review][Decision] Tegnforklaringen står under teksten, ikke «ved siden av hjulet», under 1580 px (og under 1440 × 900) — `epics.md` Story 1.4 og UX-DR14 sier «ved siden av hjulet»; spesifikasjonen (godkjent av Lars 2026-12-03, Design Notes) tillater å legge den under teksten til venstre når bredden ikke rekker. Motsetning mellom artefakter: enten godtas fallbacken og AC-ordlyden presiseres med `bmad-correct-course`, eller layouten endres. Avgjøres ikke i reviewen (AA, low; gjelder 1536 og 1366 px, som er blant de kontrollerte bredden i spesifikasjonen). [`client/src/App.css:64-82`]
+  - 2026-12-08: Lars godtar plasseringen under teksten ved bredder under 1580 px, forutsatt bevart lesbarhet. UX-ansvarlig (Sebastian) har ikke tatt stilling, og ordlyden «ved siden av hjulet» i `epics.md` og UX-DR14 er ikke presisert med `bmad-correct-course`. Punktet står åpent til det er gjort.
 
 **Rejected** (verifisert; ingen patch):
 
