@@ -130,7 +130,8 @@ Sammenlignet 2026-12-05 med `integrasjon/natt-2026-12-04` (ebeb9c8, lokal): 1.3�
 
 Fire lag i ferske contexts (KI). Omfanget og rettingen av relevante funn er bestilt av Lars i nattmandatet; checkpoint i steg 1 er ikke bekreftet særskilt. Status er ikke endret.
 
-- [ ] [Review][Decision] Museklikk på «Lukk» gir fokus til «Ny aktivitet» utenfor synsfeltet — mellomrom/Enter etterpå åpner skjemaet, og neste Tab ruller til toppen. Valg: (1) behold (rulleposisjonen bevares), (2) rull til toppen som før, (3) ikke flytt fokus ved museklikk. Venter på Lars (UX: Sebastian).
+- [x] [Review][Decision] Museklikk på «Lukk» gir fokus til «Ny aktivitet» utenfor synsfeltet — mellomrom/Enter etterpå åpner skjemaet, og neste Tab ruller til toppen. Valg: (1) behold (rulleposisjonen bevares), (2) rull til toppen som før, (3) ikke flytt fokus ved museklikk. Venter på Lars (UX: Sebastian).
+  - 2026-12-08: Lars besluttet alternativ 3 (ikke flytt fokus ved museklikk; tastatur som før). Implementert test først. Lars informerer Sebastian (UX-ansvarlig) i etterkant.
 - [x] [Review][Patch] Fokus på en sektor i årshjulet (SVG) ble ikke rullet fram [client/src/felles/Meldingsstripe.tsx]
 - [x] [Review][Patch] Siden kunne rulle selv om stripen sto på vanlig plass [client/src/felles/Meldingsstripe.tsx]
 - [x] [Review][Patch] Fokus i en dialog kunne rulles uten at noe var dekket [client/src/felles/Meldingsstripe.tsx]

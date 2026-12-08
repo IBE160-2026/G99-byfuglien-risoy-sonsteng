@@ -719,15 +719,26 @@ describe('F2: «Ny aktivitet»', () => {
     expect(sidetittel().textContent).toBe('Mars 2026');
   });
 
-  it.each([
-    ['museklikk beholder rulleposisjonen', 1, true],
-    ['tastatur ruller til knappen', 0, false],
-  ])('«Lukk» i meldingen: %s', async (_navn, detail, preventScroll) => {
+  it('«Lukk» med mus lukker uten å flytte fokus, så ingen skjult knapp får det', async () => {
+    await apneMars();
+    await lagreNy();
+    // A mouse click puts the focus on the button itself, which then disappears with the strip.
+    lukkStripen().focus();
+    const fokus = vi.spyOn(nyKnapp(), 'focus');
+    fireEvent.click(lukkStripen(), { detail: 1 });
+    expect(stripe()).toBeNull();
+    expect(fokus).not.toHaveBeenCalled();
+    expect(document.activeElement).toBe(document.body);
+  });
+
+  it('«Lukk» med tastatur gir fokus til «Ny aktivitet» og ruller dit', async () => {
     await apneMars();
     await lagreNy();
     const fokus = vi.spyOn(nyKnapp(), 'focus');
-    fireEvent.click(lukkStripen(), { detail });
-    expect(fokus).toHaveBeenLastCalledWith({ preventScroll });
+    fireEvent.click(lukkStripen(), { detail: 0 });
+    expect(stripe()).toBeNull();
+    expect(document.activeElement).toBe(nyKnapp());
+    expect(fokus).toHaveBeenCalledTimes(1);
   });
 });
 
@@ -883,7 +894,7 @@ describe('F3: aktivitetsdetaljer', () => {
     if (fraRad) fireEvent.click(document.querySelector<HTMLElement>('.manedsrutenett__flere')!);
     const valgt = fraRad
       ? within(dagsoversikten()!).getByRole('button', { name: /^Delta,/ })
-      : within(rutenett()!).getByRole('button', { name: /^Alfa,/ });
+      : within(rutenett()!).getByRole('button', { name: /^Alfa \[.\],/ });
     fireEvent.click(valgt);
     // The chosen activity is gone, alone or with the rest of the day.
     await act(async () => sen.los(planSvar(!fraRad ? samme.slice(1) : borte === 1 ? samme.slice(0, 3) : [])));
