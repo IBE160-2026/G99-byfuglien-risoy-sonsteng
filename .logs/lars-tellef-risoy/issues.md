@@ -243,3 +243,7 @@
 - [ ] 2026-12-07 [manedsnavigasjon-en-knapp-per-retning](972-2026-12-07-20-37-00-manedsnavigasjon-en-knapp-per-retning.md) — manuelle kontroller og PR-godkjenning av #21
 - [ ] 2026-12-05 [re-review-og-ferdigstilling-pr8-10](975-2026-12-05-19-45-00-re-review-og-ferdigstilling-pr8-10.md) — Avsluttende status-PR etter merge av #10: story-status gjennom `bmad-code-review`, og KI-logg og sesjonslogg for sluttføringen. (ført på `docs/status-story-3-1-3-2-3-3a`; lukkes når status-PR-en er merget)
 - [ ] 2026-12-07 [KI-logg ferdigstilling B17–B28](../../docs/ki-logg/2026-12-06-ferdigstilling-b17-b28.md) — Lars: etterfølgende menneskelig bekreftelse av steg 7 i `bmad-code-review` for Story 2.4 (ikke gjort); behandles ved ferdigstilling av #27
+- [ ] 2026-12-08 [nattokt-sensorens-vei-og-integrasjon](971-2026-12-08-23-12-00-nattokt-sensorens-vei-og-integrasjon.md) — 3.4–3.7b mangler og stopper 3.9, 3.10, C-5, SM-1 og SM-4
+- [ ] 2026-12-08 [nattokt-sensorens-vei-og-integrasjon](971-2026-12-08-23-12-00-nattokt-sensorens-vei-og-integrasjon.md) — #45 mangler bmad-code-review og godkjenning
+- [ ] 2026-12-08 [nattokt-sensorens-vei-og-integrasjon](971-2026-12-08-23-12-00-nattokt-sensorens-vei-og-integrasjon.md) — #51 til gjennomlesing, med valg av SM-4-dokumenter
+- [ ] 2026-12-08 [nattokt-sensorens-vei-og-integrasjon](971-2026-12-08-23-12-00-nattokt-sensorens-vei-og-integrasjon.md) — KI-loggutkastet i nattarbeid-2026-12-09 venter på kontroll
