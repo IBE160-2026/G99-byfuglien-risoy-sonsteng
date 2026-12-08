@@ -64,6 +64,10 @@
   summary: Kobler klienten fra under en analyse, avbrytes ikke analysen, så sperren holdes til fristen, og et nytt forsøk kan sende et betalt kall som ingen får svaret på (low).
   evidence: `server/http/analyze.ts` har siden 3.3a sendt et signal som aldri avbrytes; kjernen støtter allerede avbrudd fra kalleren. Vurderes sammen med F6 i Story 3.3b.
 
+## Deferred from: code review of spec-4-4-male-ki-kvalitet-mot-fasit-med-npm-run-eval.md (2026-12-07)
+
+- Unntaket fra «bare `server/main.ts` kobler porter til adaptere» for `npm run eval` (Elias 2026-12-06) står bare i story-specen. Arkitekturspinen og AGENTS.md er uendret; rettelsen hører til `bmad-correct-course` (medium).
+
 ## Story 3.7a (atomisk fullføring)
 
 - source_spec: `_bmad-output/implementation-artifacts/spec-3-7a-atomisk-fullforing-pa-serveren.md`
