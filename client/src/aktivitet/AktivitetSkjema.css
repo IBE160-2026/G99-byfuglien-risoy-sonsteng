@@ -1,4 +1,4 @@
-/* The form «Ny aktivitet» (F4). Uses only the tokens from styles/global.css. */
+/* The activity form, F4 (AktivitetSkjema.tsx). Uses only the tokens from styles/global.css. */
 
 .ny-aktivitet {
   display: grid;

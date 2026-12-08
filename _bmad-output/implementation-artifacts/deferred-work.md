@@ -179,6 +179,30 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-1-5-opprette-aktivitet-i-skjema.md`
   summary: Låste tekstfelt bruker `readonly`, ikke `aria-disabled` som spesifikasjonens ordlyd.
   evidence: Review PR #14 (Elias, U4). Valget er begrunnet i Design Notes. Ansvar: Lars; presiseres ved `bmad-correct-course`.
+
+## Deferred from: bmad-build (2026-12-05) of spec-2-5-redigere-aktivitet.md
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-2-5-redigere-aktivitet.md`
+  summary: «Aktiviteten kan være lagret» og uavklart-teksten passer dårlig ved redigering.
+  evidence: Mikrotekst; Sebastian.
+- source_spec: `_bmad-output/implementation-artifacts/spec-2-5-redigere-aktivitet.md`
+  summary: Forkasting under henting etter ukjent utfall, så ny redigering, kan overskrive et sent lagret forsøk.
+  evidence: Ingen konfliktkontroll i v1.
+- source_spec: `_bmad-output/implementation-artifacts/spec-2-5-redigere-aktivitet.md`
+  summary: Origin-test for `PUT /api/activities/:id` er `it.todo`.
+  evidence: Må verifiseres før 2.5 settes til `done`; krever PR #10 i `main`. Eier: Lars.
+  status: Lukket 2026-12-06: testen skrevet etter at `main` med PR #10 kom inn (se specen).
+- source_spec: `_bmad-output/implementation-artifacts/spec-2-5-redigere-aktivitet.md`
+  summary: «Endringene er lagret.» kan være utenfor synlig område når fokus går til «Rediger».
+  evidence: Uverifisert; prøves i lavt vindu med lang merknad.
+  status: Lukket 2026-12-06 (B21): bekreftelsen flyttet ned til knappene og rulles til synlig område; H5 (1366×600, Edge) viser meldingen innenfor vinduet. Se specen.
+
+## Deferred from: PR review (2026-12-05) of spec-2-5-redigere-aktivitet.md
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-2-5-redigere-aktivitet.md`
+  summary: Redigeres samme aktivitet i to faner, vinner siste lagring og overskriver den første uten varsel (medium; restrisiko akseptert for v1 av Lars 2026-12-05).
+  evidence: Review PR #28 (Sebastian, M1). `oppdaterAktivitet` erstatter alle felt. Spinen («Samtidige faner»: ingen låsing eller synkronisering i v1) og spesifikasjonens «Never» utelukker versjons- og konfliktkontroll. Dekket av test i `tests/server/activities-put.test.ts`. Restrisikoen dokumenteres i README under Story 3.9.
+
 ## Deferred from: manuell kontroll (2026-12-05) of spec-1-5-opprette-aktivitet-i-skjema.md
 
 - source_spec: `_bmad-output/implementation-artifacts/spec-1-5-opprette-aktivitet-i-skjema.md`
@@ -186,6 +210,11 @@
   evidence: Manuell kontroll av Lars 2026-12-05 i Edge på `d3394eb`, gjentatt test: Narrator leste starten av nettsiden, med årshjulet og «Ny aktivitet», men ikke stripen. D3b (knappenavn i stripen) er ikke særskilt bekreftet. Årsaken er ikke undersøkt. Lars: ingen kodeendring nå; vurderes sammen med de øvrige tilgjengelighetsfunnene før endelig godkjenning. Ansvar: Lars.
   status: Rettet 2026-12-06 under mandat B9 (meldingen settes inn to animasjonsrammer etter at bakgrunnen er aktiv igjen; se specens Spec Change Log). Gjenstår: Narrator-kontroll i Edge og Chrome (D2 og D3b).
 
+## Deferred from: code review (2026-12-06) of spec-2-5-redigere-aktivitet.md
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-2-5-redigere-aktivitet.md`
+  summary: «Avbryt» lukker uten «Forkaste endringene?» når alle felt er tilbakestilt til startverdiene etter ukjent utfall, selv om det tidligere forsøket kan være lagret (low).
+  evidence: Edge Case Hunter. Samme `erEndret`-regel som i 1.5 (`AktivitetSkjema.lukk`); ikke innført av 2.5.
 ## Deferred from: code review of spec-2-2-aktiviteter-i-manedsrutenettet.md (2026-12-06)
 
 - source_spec: `_bmad-output/implementation-artifacts/spec-2-2-aktiviteter-i-manedsrutenettet.md`
@@ -202,6 +231,8 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-2-3-dagsoversikt.md`
   summary: Radens tilgjengelige navn i dagsoversikten («tittel, fullt kategorinavn, periode») har ikke den synlige koden «[U]» og skilletegnet «·» (WCAG 2.5.3 «label in name»; low–medium). Samme sak som blokkenes navn i 2.2 (`spec-2-2-aktiviteter-i-manedsrutenettet.md`, åpen decision-needed); ikke ført som egen oppføring for 2.2 her.
   evidence: Funn fra Blind Hunter og Acceptance Auditor. Lars besluttet 2026-12-06 (B19/B20) at tilgjengelige navn for blokker (2.2) og rader (2.3) avklares samlet med Sebastian (UX), særlig forholdet mellom synlig tekst, kategorikoder og WCAG 2.5.3, og at det ikke gjøres kodeendring før avklaringen. Navnet er [FORELØPIG]. Beslutningen regnes ikke som løst.
+
+
 
 ## Deferred from: manuell kontroll (2026-12-06) av spec-1-5-opprette-aktivitet-i-skjema.md (testcommit 78f1fee)
 

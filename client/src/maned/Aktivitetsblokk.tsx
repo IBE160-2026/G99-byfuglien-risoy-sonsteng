@@ -37,6 +37,8 @@ export function Aktivitetsblokk({ segment, dager, onApneAktivitet }: Aktivitetsb
       type="button"
       className="aktivitetsblokk"
       aria-label={tilgjengeligNavn(segment)}
+      // So focus can find the block again after the activity was moved (useApenAktivitet.ts).
+      data-aktivitetsblokk={aktivitet.id}
       // Row 1 of the week is the dates; the blocks have the two rows under it.
       style={{ gridRow: plass + 2, '--blokk-dager': dager } as CSSProperties}
       onKeyDown={stoppHoldtEnter}

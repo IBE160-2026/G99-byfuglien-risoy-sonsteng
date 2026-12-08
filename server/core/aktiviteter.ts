@@ -48,3 +48,25 @@ export async function opprettAktivitet(
   const aktivitet = byggAktivitet(input, lagId);
   return store.endre((aktiviteter) => ({ aktiviteter: [...aktiviteter, aktivitet], resultat: aktivitet }));
 }
+
+/** No activity in the plan has the id (NOT_FOUND). */
+export class FinnesIkkeFeil extends Error {
+  override name = 'FinnesIkkeFeil';
+
+  constructor() {
+    super('Aktiviteten finnes ikke i planen.');
+  }
+}
+
+/**
+ * Replaces all fields of the activity with the id, which is kept (FR-4). The
+ * input is checked before the lookup. Throws FinnesIkkeFeil inside the change,
+ * so nothing is written then.
+ */
+export async function oppdaterAktivitet(store: PlanStore, id: string, input: AktivitetInput): Promise<Aktivitet> {
+  const aktivitet = byggAktivitet(input, () => id);
+  return store.endre((aktiviteter) => {
+    if (!aktiviteter.some((a) => a.id === id)) throw new FinnesIkkeFeil();
+    return { aktiviteter: aktiviteter.map((a) => (a.id === id ? aktivitet : a)), resultat: aktivitet };
+  });
+}
