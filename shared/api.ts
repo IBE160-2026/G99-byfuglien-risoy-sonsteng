@@ -19,6 +19,7 @@
  * - 422 DOCUMENT_UNREADABLE, NO_TEXT and DEMO_UNKNOWN_DOCUMENT
  * - 502 ANALYSIS_FAILED
  * - 503 MODEL_NOT_CONFIGURED
+ * - 504 ANALYSIS_TIMEOUT
  */
 import { z } from 'zod';
 import { FEILKODER } from './feilkoder';
