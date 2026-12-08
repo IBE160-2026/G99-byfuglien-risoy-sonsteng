@@ -2,7 +2,7 @@
  * The only source of the field statuses «manglende» and «ugyldig» (AD-7).
  * The client uses it for immediate feedback; the server calls it on every write.
  */
-import { erGyldigDato, sammenlignDato } from './dato';
+import { erGyldigDato, sammenlignDato, tolkVisningsdato } from './dato';
 import { erKategorikode } from './kategorier';
 import { MAX_NOTE_CHARS } from './grenser';
 import { tellTegn } from './tekst';
@@ -30,7 +30,7 @@ export const FELTNAVN = [
 
 /**
  * Status for one field that must be fixed. `arsak` is Norwegian text that the
- * client shows after «! Må rettes: Ugyldig – » or «! Må rettes: Manglende – ».
+ * client shows after «! Må rettes: Ugyldig – » or «! Må rettes: Mangler – ».
  */
 export interface Feltfeil {
   status: 'manglende' | 'ugyldig';
@@ -50,30 +50,56 @@ function erTom(verdi: string): boolean {
   return verdi.trim() === '';
 }
 
-function validerDato(verdi: string, feltnavn: string): Feltfeil | undefined {
-  if (erTom(verdi)) return { status: 'manglende', arsak: `${feltnavn} er ikke fylt ut` };
-  if (!erGyldigDato(verdi)) return { status: 'ugyldig', arsak: `${feltnavn} er ikke en gyldig dato` };
-  return undefined;
+export interface Valideringsvalg {
+  /**
+   * How the date fields are written: 'iso' (default, ÅÅÅÅ-MM-DD, always used by
+   * the server) or 'visning' (dd.mm.åååå as typed in the form).
+   */
+  datoformat?: 'iso' | 'visning';
 }
 
-function formaterAntall(antall: number): string {
+/** The date as ÅÅÅÅ-MM-DD, or the status of a field that must be fixed. */
+function validerDato(
+  verdi: string,
+  feltnavn: string,
+  datoformat: NonNullable<Valideringsvalg['datoformat']>,
+): { dato: string } | { feil: Feltfeil } {
+  if (erTom(verdi)) return { feil: { status: 'manglende', arsak: `${feltnavn} er ikke fylt ut` } };
+  if (datoformat === 'visning') {
+    const dato = tolkVisningsdato(verdi);
+    if (dato !== undefined) return { dato };
+    return { feil: { status: 'ugyldig', arsak: 'datoen må være en ekte dato skrevet som dd.mm.åååå' } }; // [FORELØPIG]
+  }
+  if (!erGyldigDato(verdi)) return { feil: { status: 'ugyldig', arsak: `${feltnavn} er ikke en gyldig dato` } };
+  return { dato: verdi };
+}
+
+/** A whole number as written in Norwegian text, also by the counter in the form. */
+export function formaterAntall(antall: number): string {
   // Norwegian thousands separator: non-breaking space, as in «5\u00a0000» (U+00A0).
   return String(antall).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
 }
 
-export function valider(felter: AktivitetFelter): Valideringsresultat {
+/** The status of a required text field that is empty or only whitespace. */
+function manglendeTekst(verdi: string, feltnavn: string): Feltfeil | undefined {
+  if (!erTom(verdi)) return undefined;
+  const arsak = verdi === '' ? `${feltnavn} er ikke fylt ut` : 'feltet kan ikke bare inneholde mellomrom'; // [FORELØPIG]
+  return { status: 'manglende', arsak };
+}
+
+export function valider(felter: AktivitetFelter, { datoformat = 'iso' }: Valideringsvalg = {}): Valideringsresultat {
   const feltstatus: Feltstatuser = {};
 
-  if (erTom(felter.tittel)) feltstatus.tittel = { status: 'manglende', arsak: 'tittel er ikke fylt ut' };
-  if (erTom(felter.ansvarsomrade)) {
-    feltstatus.ansvarsomrade = { status: 'manglende', arsak: 'ansvarsområde er ikke fylt ut' };
-  }
+  const tittel = manglendeTekst(felter.tittel, 'tittel');
+  if (tittel) feltstatus.tittel = tittel;
+  const ansvarsomrade = manglendeTekst(felter.ansvarsomrade, 'ansvarsområde');
+  if (ansvarsomrade) feltstatus.ansvarsomrade = ansvarsomrade;
 
-  const start = validerDato(felter.startdato, 'startdato');
-  if (start) feltstatus.startdato = start;
-  const slutt = validerDato(felter.sluttdato, 'sluttdato');
-  if (slutt) feltstatus.sluttdato = slutt;
-  if (!start && !slutt && sammenlignDato(felter.sluttdato, felter.startdato) < 0) {
+  const start = validerDato(felter.startdato, 'startdato', datoformat);
+  if ('feil' in start) feltstatus.startdato = start.feil;
+  const slutt = validerDato(felter.sluttdato, 'sluttdato', datoformat);
+  if ('feil' in slutt) feltstatus.sluttdato = slutt.feil;
+  if ('dato' in start && 'dato' in slutt && sammenlignDato(slutt.dato, start.dato) < 0) {
     feltstatus.sluttdato = { status: 'ugyldig', arsak: 'sluttdato er før startdato' };
   }
 

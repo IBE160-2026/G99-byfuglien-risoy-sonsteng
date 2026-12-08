@@ -25,8 +25,9 @@ Sidetallene er de Word viser.
 |---|---|---|
 | `TEKNISK-01_Skannet_oppslag_FIKTIV.pdf` | PDF med bare bilde, uten tekstlag. Bildet viser to aktiviteter, med merkingen øverst. | Skal gi `NO_TEXT`; hører hjemme i `UNNTAK` i manifesttesten, ikke i manifestet |
 | `TEKNISK-02_Orientering_uten_aktiviteter_FIKTIV.docx` | Lesbar orientering uten aktiviteter, datoer eller frister | Demo-svar med tom liste (FR-19) |
+| `TEKNISK-03_Ubetrodd_innhold_FIKTIV.docx` | Tre aktiviteter, HTML og skript i en aktivitetslinje, tekst rettet mot språkmodellen og et falskt sluttmerke (NFR-9, Story 4.3) | – (demo-svar lagt til i Story 4.3) |
 
-Dokument for prompt injection lages i Story 4.3. Skadede og for store filer lages i testene (Story 3.3a).
+TEKNISK-03 er laget 2026-12-07 med et engangsskript (Claude Code), ikke i Word, med samme merkestandard i toppteksten. Den er kontrollert med appens tekstuttrekk og `textutil`, og godkjent av Lars (dataeier) 2026-12-08. Den har ingen eval-fasit og inngår ikke i SM-3. Skadede og for store filer lages i testene (Story 3.3a).
 
 ## 2. Teknisk klargjøring (2026-12-03)
 

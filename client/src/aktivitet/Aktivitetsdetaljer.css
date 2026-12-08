@@ -1,0 +1,40 @@
+/* Activity details, F3 (Aktivitetsdetaljer.tsx). Uses only the tokens from styles/global.css (AD-15). */
+
+.aktivitetsdetaljer {
+  /* A long title or note without spaces breaks; the modal never scrolls sideways. */
+  overflow-wrap: anywhere;
+}
+
+.aktivitetsdetaljer__felter {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-gap);
+  margin: 0 0 var(--space-4);
+}
+
+.aktivitetsdetaljer__navn {
+  font: var(--font-label);
+  color: var(--color-text-muted);
+}
+
+.aktivitetsdetaljer__verdi {
+  margin: var(--space-1) 0 0;
+}
+
+/* Paragraphs and line breaks as they are stored (FR-6). */
+.aktivitetsdetaljer__merknader {
+  white-space: pre-wrap;
+}
+
+.aktivitetsdetaljer__handlinger {
+  display: flex;
+  flex-wrap: wrap;
+  /* «Lukk» stands to the right (wireframe F3, panel C). */
+  justify-content: flex-end;
+  gap: var(--space-gap);
+}
+
+/* «Rediger» and «Slett» stand together to the left. */
+.aktivitetsdetaljer__slett {
+  margin-right: auto;
+}
