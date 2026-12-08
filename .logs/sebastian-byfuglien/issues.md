@@ -58,4 +58,4 @@
 - [ ] 2026-12-08 [story-3-3b-klargjoring](998-2026-12-06-19-54-37-story-3-3b-klargjoring.md) — Lars: bekrefte at integrasjon/base-3-3b er stabil (ingen force-push) som PR-base før push og draft-PR
 - [ ] 2026-12-08 [story-3-4-kildeutdrag](997-2026-12-08-19-06-43-story-3-4-kildeutdrag.md) — 3.4: implementering i fersk økt (`bmad-build` med `3-4-gjennomgå-forslag-med-kildeutdrag`), TDD med notert RED
 - [ ] 2026-12-08 [story-3-4-kildeutdrag](997-2026-12-08-19-06-43-story-3-4-kildeutdrag.md) — 3.4: Sebastians manuelle kontroller etter implementeringen (1366/1920 px, gråtoner, Narrator)
-- [ ] 2026-12-08 [story-3-4-kildeutdrag](997-2026-12-08-19-06-43-story-3-4-kildeutdrag.md) — KI-logg for planleggingsøkten 3.4 (utkast, kontroll av gruppemedlem)
+- [ ] 2026-12-08 [story-3-4-kildeutdrag](997-2026-12-08-19-06-43-story-3-4-kildeutdrag.md) — KI-logg for planleggingsøkten 3.4: utkast i `G99-review-notes/ki-logg-utkast-2026-12-08-story-3-4-planlegging.md`; Sebastian fyller inn «Hva vi endret og hvorfor», deretter kontroll av gruppemedlem
