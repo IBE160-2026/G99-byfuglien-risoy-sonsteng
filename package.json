@@ -12,6 +12,7 @@
     "build": "vite build",
     "start": "node --env-file-if-exists=.env --import tsx server/main.ts",
     "demo": "vite build && node --import tsx server/main.ts --demo",
+    "eval": "node --env-file-if-exists=.env --import tsx scripts/eval.ts",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },
