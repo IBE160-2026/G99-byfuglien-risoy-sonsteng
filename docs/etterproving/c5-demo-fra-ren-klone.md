@@ -119,3 +119,21 @@ Kjørt etter `git fetch --all` i et fullstendig (ikke grunt) arbeidstre, over al
 | `git log --all -G` med mønstre for OpenAI-, GitHub-, AWS- og Google-nøkler og private nøkler | Ingen treff |
 
 **Begrensning:** mønstersøk finner bare kjente nøkkelformer. Det beviser ikke at historikken er fri for alle hemmeligheter. Spesifikasjonen for 3.9 og dette dokumentet inneholder selv søkemønsteret `sk-ant-` og vil gi treff etter commit. Kontrollen gjentas på commiten C-5 gjennomføres på.
+
+## Teknisk forkontroll 2026-12-08 (KI-agent, verken C-5 eller intern prøve)
+
+Kjørt av Claude Code på utviklerens egen maskin. Ingen nettleser; kjerneflyten i grensesnittet er ikke prøvd.
+
+Miljø: Windows 11 Pro 10.0.26300, Node.js 24.19.0, npm 11.17.0. Ren klone fra GitHub av `feat/3-9-sensorens-vei`, commit `077c765`, uten `.env` og uten nøkkel. Node.js 26 er ikke prøvd lokalt.
+
+| Kontroll | Resultat |
+| --- | --- |
+| `npm ci` | Fullført; `allow-scripts`-advarsel for `esbuild` |
+| `npm run typecheck` | Grønn |
+| `npm test` | Grønn: 2196 tester i 77 filer |
+| `npm run demo` med `PORT=3131` | Terminalen viser demo-modus og full sti til planfilen; `GET /api/status` gir `{"demoMode":true}`, `GET /` forsiden, `GET /api/activities` tom plan |
+| `POST /api/analyze` med alle sju dokumentene i `testdata/` | TEST-01–04 og TEKNISK-03 gir forslag, TEKNISK-02 tom liste, TEKNISK-01 `NO_TEXT` |
+| `.env` og `data/` | Ignorert; bare `.env.example` er sporet; ingen treff i historikken |
+| `git log --all -G` for lang `sk-ant-`-nøkkel | Ingen treff |
+
+Kontrollen gjentas på commiten C-5 gjennomføres på.
