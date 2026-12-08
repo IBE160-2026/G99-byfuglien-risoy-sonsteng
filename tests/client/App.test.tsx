@@ -732,7 +732,7 @@ describe('F2: aktivitetene i rutenettet', () => {
     await apneMars([]);
     expect(within(rutenett()!).queryAllByRole('button')).toHaveLength(0);
     await lagreNy({ startdato: '24.03.2026', sluttdato: '24.03.2026' });
-    expect(blokk('Skyteøvelse, Øvelser og oppdrag, 24.03.2026').textContent).toBe('Skyteøvelse [Ø]');
+    expect(blokk('Skyteøvelse [Ø], Øvelser og oppdrag, 24.03.2026').textContent).toBe('Skyteøvelse [Ø]');
     expect(status().textContent).toBe('');
     expect(kall('GET')).toHaveLength(1);
   });
@@ -740,7 +740,7 @@ describe('F2: aktivitetene i rutenettet', () => {
   it('teller en aktivitet med flere blokker som én i planen: blokkene hører til samme aktivitet', async () => {
     const lang = aktivitet('2026-03-02', '2026-03-13');
     await apneMars([lang]);
-    const navn = `${lang.tittel}, Utdanning og trening, 02.03.2026–13.03.2026`;
+    const navn = `${lang.tittel} [U], Utdanning og trening, 02.03.2026–13.03.2026`;
     expect(within(rutenett()!).getAllByRole('button').map((b) => b.getAttribute('aria-label'))).toEqual([
       `${navn}, fortsetter i neste uke`,
       `${navn}, fortsetter fra forrige uke`,
@@ -968,7 +968,7 @@ describe('F2: dagsoversikten', () => {
       rader.push(...navn(within(within(dagsoversikten()!).getByRole('list')).getAllByRole('button')));
     }
 
-    const finnes = (liste: string[], { tittel }: Aktivitet) => liste.some((n) => n.startsWith(`${tittel}, `));
+    const finnes = (liste: string[], { tittel }: Aktivitet) => liste.some((n) => n.startsWith(`${tittel}, `) || n.startsWith(`${tittel} [`));
     expect(FR13_MARS).toHaveLength(20);
     expect(FR13_MARS.filter((a) => finnes(blokker, a))).toHaveLength(16);
     const utenBlokk = FR13_MARS.filter((a) => !finnes(blokker, a));
