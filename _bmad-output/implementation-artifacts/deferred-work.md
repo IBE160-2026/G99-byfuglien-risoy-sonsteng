@@ -154,3 +154,9 @@
   summary: Origin-kontrollen er ikke verifisert i en test på denne branchen (N7).
   evidence: PR #10 er ikke i `main`. Etter at #10 er merget, merges `main` inn og `it.todo` erstattes av testen før storyen settes til ferdig. Eier: Lars.
   status: Lukket 2026-12-06: `main` merget inn og testen skrevet (se specen, N7).
+
+## Dokumentasjonsoppfølging: godkjent mikrotekst som fortsatt er merket [FORELØPIG] (notert 2026-12-08)
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-3-3b-laste-opp-dokument-og-se-analysen-i-f6.md`
+  summary: Godkjent ordlyd står fortsatt som [FORELØPIG] i `epics.md` og kodekommentarer: `MODEL_NOT_CONFIGURED` (godkjent uendret av Sebastian 2026-12-06, spec 3.3b › Godkjent ordlyd nr. 3; `epics.md` 3.3a og «Åpne punkter» nr. 5 sier [FORELØPIG, godkjennes av Sebastian]), de to 403-meldingene (godkjent 2026-12-06, nr. 4 og 5) og `ANALYSIS_TIMEOUT` (godkjent av Sebastian 2026-12-08 ifølge hans opplysning; `shared/feilkoder.ts` og `tests/shared/feilkoder.test.ts` sier fortsatt «godkjennes av Sebastian», og «Åpne punkter» nr. 5 regner den som foreløpig) (low).
+  evidence: `DEMO_UNKNOWN_DOCUMENT` og `ANALYSIS_BUSY` er ført i `epics.md` med correct course 2026-12-08 (`sprint-change-proposal-2026-12-08-demo-unknown-ordlyd.md`). De øvrige tas i neste avgrensede `bmad-correct-course`; ingen endring i ordlyd eller atferd, bare merking. `ANALYSIS_TIMEOUT` hører til Story 4.2 (Elias).
