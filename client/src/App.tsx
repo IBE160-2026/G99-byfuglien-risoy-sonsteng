@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { Aktivitet } from '../../shared/api';
 import { bererAr, idag, type Maned } from '../../shared/dato';
 import { PRODUKTNAVN } from '../../shared/produkt';
@@ -40,7 +40,7 @@ function statustekst(plan: Plantilstand, ar: number): string {
 }
 
 /** What the message strip can be about. */
-type Stripemelding = { lagret: Aktivitet } | { slettet: Slettemelding };
+type Stripemelding = { lagret: Aktivitet } | { slettet: Slettemelding } | { forkastet: number };
 
 export interface AppEgenskaper {
   /** Read to find today's date; the system clock unless a test injects another. */
@@ -86,6 +86,12 @@ export function App({ klokke }: AppEgenskaper) {
   /** The review of the suggestions from an analysis (AD-2); null when there is none. The plan is never changed by it. */
   const [gjennomgang, setGjennomgang] = useState<GjennomgangTilstand | null>(null);
   const lastOppRef = useRef<HTMLButtonElement>(null);
+  /** Counts discarded reviews, so every message is new to the live region; focus follows. */
+  const [forkastinger, setForkastinger] = useState(0);
+  // «Forkast gjennomgang» is gone with F7; «Last opp dokument» is back in the same commit. [FORELØPIG]
+  useLayoutEffect(() => {
+    if (forkastinger > 0) lastOppRef.current?.focus();
+  }, [forkastinger]);
   const nyAktivitetRef = useRef<HTMLButtonElement>(null);
   /** For controls in the strip that disappear when used. */
   const fokuserNyAktivitet = () => nyAktivitetRef.current?.focus();
@@ -100,6 +106,16 @@ export function App({ klokke }: AppEgenskaper) {
     const harHjul = plan.status === 'klar';
     setFokusTilHjulet(harHjul);
     if (!harHjul) fokuserNyAktivitet();
+  }
+
+  /** Ends the review without saving: F1 in the chosen calendar year, and nothing is sent (Story 3.8). */
+  function forkastGjennomgangen() {
+    setGjennomgang(null);
+    setVistManed(null);
+    setFokusTilHjulet(false);
+    setStripe(null);
+    setVentendeStripe({ forkastet: forkastinger + 1 });
+    setForkastinger(forkastinger + 1);
   }
 
   // D2: a modal closes and the background stops being inert in one commit. Text
@@ -173,6 +189,7 @@ export function App({ klokke }: AppEgenskaper) {
       <LagretMelding
         aktivitet={meldt}
         slettemelding={stripe && 'slettet' in stripe ? stripe.slettet : null}
+        forkastet={stripe && 'forkastet' in stripe ? stripe.forkastet : null}
         vist={vistManed ?? { ar: valgtAr }}
         // The link disappears when used; the month view puts the focus on its title.
         onApneManed={setVistManed}
@@ -186,7 +203,7 @@ export function App({ klokke }: AppEgenskaper) {
       <main className="app-main">
         {gjennomgang !== null ? (
           // F7. The state lives in App, above the views (AD-2). Leaving F7 and the navigation come with 3.6.
-          <Gjennomgang {...gjennomgang} />
+          <Gjennomgang {...gjennomgang} onForkast={forkastGjennomgangen} />
         ) : vistManed ? (
           // F2. Like the wheel, the grid is never shown without a fetched plan: it would look empty.
           plan.status === 'klar' ? (
@@ -243,6 +260,8 @@ export function App({ klokke }: AppEgenskaper) {
         <AnalyseModal
           onForslag={(resultat) => {
             setGjennomgang(resultat);
+            // A message about an earlier review does not belong to this one.
+            setStripe((s) => (s && 'forkastet' in s ? null : s));
             setAnalyseApen(false);
           }}
           onLukk={() => setAnalyseApen(false)}

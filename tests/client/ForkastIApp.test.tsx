@@ -1,0 +1,107 @@
+/**
+ * Story 3.8: discarding the active review from F7. Fake /api answers, no network (AD-18).
+ */
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { App } from '../../client/src/App';
+import type { Aktivitetsforslag } from '../../shared/api';
+import { EKSEMPLER, jsonSvar, planSvar } from './planeksempler';
+
+const MELDING = 'Gjennomgangen er forkastet. Ingen aktiviteter ble lagret.';
+const fetchMock = vi.fn<typeof fetch>();
+
+const felt = (verdi: string) => ({ verdi, status: 'ok' as const });
+const FORSLAG: Aktivitetsforslag = {
+  id: 1,
+  tittel: felt('Fiktiv skyteøvelse'),
+  ansvarsomrade: felt('1. tropp'),
+  startdato: felt('2027-03-24'),
+  sluttdato: felt('2027-03-25'),
+  kategori: felt('Ø'),
+  merknader: felt(''),
+  kildeutdrag: [{ tekst: 'Fiktivt kildeutdrag', status: 'verifisert' }],
+};
+
+beforeEach(() => {
+  fetchMock.mockReset();
+  fetchMock.mockImplementation((url) =>
+    Promise.resolve(url === '/api/analyze' ? jsonSvar(200, { demoMode: true, forslag: [FORSLAG] }) : planSvar(EKSEMPLER)),
+  );
+  vi.stubGlobal('fetch', (input: RequestInfo | URL, init?: RequestInit) =>
+    input === '/api/status' ? new Promise<Response>(() => {}) : fetchMock(input, init),
+  );
+});
+
+afterEach(() => {
+  cleanup();
+  document.body.replaceChildren();
+  vi.unstubAllGlobals();
+});
+
+const knapp = (navn: string) => screen.getByRole('button', { name: navn });
+
+/** From the year view with 2027 chosen, through F6, to F7. */
+async function tilGjennomgangen() {
+  render(<App klokke={() => new Date(2026, 10, 28, 12, 0)} />);
+  await screen.findByRole('application');
+  const arFor = screen.getByRole('application').getAttribute('aria-label');
+  fireEvent.click(knapp('Last opp dokument'));
+  const fil = new File(['x'], 'FIKTIV_ordre.docx');
+  fireEvent.change(document.querySelector('input[type="file"]')!, { target: { files: [fil] } });
+  fireEvent.click(knapp('Analyser dokumentet'));
+  await screen.findByRole('heading', { level: 1, name: 'Gjennomgang av forslag' });
+  return arFor;
+}
+
+async function forkast() {
+  fireEvent.click(knapp('Forkast gjennomgang'));
+  fireEvent.click(knapp('Forkast uten å lagre'), { detail: 1 });
+  // The message comes two frames after the dialog, as for the other messages (D2).
+  await screen.findByText(MELDING);
+}
+
+describe('forkasting av gjennomgangen i appen', () => {
+  it('«Fortsett gjennomgangen» og Esc beholder F7 uendret', async () => {
+    await tilGjennomgangen();
+    for (const velg of [() => fireEvent.click(knapp('Fortsett gjennomgangen')), () => fireEvent.keyDown(document, { key: 'Escape' })]) {
+      fireEvent.click(knapp('Forkast gjennomgang'));
+      velg();
+      expect(screen.queryByRole('dialog')).toBeNull();
+      expect(screen.getByRole('listitem').textContent).toBe('1. Fiktiv skyteøvelse');
+      expect(document.activeElement).toBe(knapp('Forkast gjennomgang'));
+    }
+    expect(screen.queryByText(MELDING)).toBeNull();
+  });
+
+  it('viser F1 i samme kalenderår med melding, uten flere kall og uten rester av forslagene', async () => {
+    const arFor = await tilGjennomgangen();
+    const kallFor = fetchMock.mock.calls.length;
+
+    await forkast();
+
+    expect((await screen.findByRole('application')).getAttribute('aria-label')).toBe(arFor);
+    expect(screen.queryByRole('heading', { name: 'Gjennomgang av forslag' })).toBeNull();
+    expect(document.body.textContent).not.toMatch(/Fiktiv skyteøvelse|Fiktivt kildeutdrag|FIKTIV_ordre/);
+    expect(screen.queryByText(/DEMO-MODUS/)).toBeNull();
+    expect(fetchMock.mock.calls).toHaveLength(kallFor);
+    // Upload is available again and has the focus, since «Forkast gjennomgang» is gone.
+    expect(document.activeElement).toBe(knapp('Last opp dokument'));
+  });
+
+  it('en ny gjennomgang kan startes og forkastes igjen, og «Lukk» fjerner meldingen', async () => {
+    await tilGjennomgangen();
+    await forkast();
+    fireEvent.click(knapp('Last opp dokument'));
+    fireEvent.change(document.querySelector('input[type="file"]')!, {
+      target: { files: [new File(['x'], 'FIKTIV_ordre.docx')] },
+    });
+    fireEvent.click(knapp('Analyser dokumentet'));
+    await screen.findByRole('heading', { level: 1, name: 'Gjennomgang av forslag' });
+    // An old message does not stand beside a new review.
+    expect(screen.queryByText(MELDING)).toBeNull();
+    await act(async () => {});
+    await forkast();
+    fireEvent.click(knapp('Lukk'));
+    expect(screen.queryByText(MELDING)).toBeNull();
+  });
+});

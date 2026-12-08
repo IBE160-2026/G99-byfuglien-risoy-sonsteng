@@ -5,6 +5,7 @@
  */
 import { useLayoutEffect, useRef } from 'react';
 import type { Aktivitetsforslag } from '../../../shared/api';
+import { ForkastGjennomgang } from './ForkastGjennomgang';
 import './AnalyseModal.css';
 
 export interface GjennomgangTilstand {
@@ -14,7 +15,8 @@ export interface GjennomgangTilstand {
   filnavn: string;
 }
 
-export function Gjennomgang({ forslag, filnavn }: GjennomgangTilstand) {
+/** `onForkast` ends the review without saving anything (Story 3.8). */
+export function Gjennomgang({ forslag, filnavn, onForkast }: GjennomgangTilstand & { onForkast: () => void }) {
   const overskriftRef = useRef<HTMLHeadingElement>(null);
   // A layout effect: F6 returns focus to its opener as it is removed, and this runs after that.
   useLayoutEffect(() => {
@@ -37,6 +39,7 @@ export function Gjennomgang({ forslag, filnavn }: GjennomgangTilstand) {
           </li>
         ))}
       </ol>
+      <ForkastGjennomgang onForkast={onForkast} />
     </section>
   );
 }
