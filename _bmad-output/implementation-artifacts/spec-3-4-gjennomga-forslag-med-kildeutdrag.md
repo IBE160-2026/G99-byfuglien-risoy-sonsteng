@@ -1,0 +1,133 @@
+---
+title: 'Story 3.4: Gjennomgå forslag med kildeutdrag'
+type: 'feature'
+created: '2026-12-08'
+status: 'ready-for-dev'
+route: 'dispatch'
+review_loop_iteration: 0
+context:
+  - '{project-root}/_bmad-output/implementation-artifacts/epic-3-context.md'
+  - '{project-root}/_bmad-output/implementation-artifacts/spec-3-3b-laste-opp-dokument-og-se-analysen-i-f6.md'
+---
+
+<frozen-after-approval reason="human-owned intent — do not modify unless human renegotiates">
+
+## Intent
+
+**Problem:** F7 fra 3.3b viser bare «nr. tittel». Troppssjefen ser verken feltene, feltstatusen eller kildeutdragene, og kan ikke kontrollere et forslag mot dokumentet.
+
+**Approach:** F7 får tre soner: forslagsoversikt, aktivt forslag og kildeutdrag. Telleren står i toppfeltet. Alt er skrivebeskyttet. Aktivt forslag, skjul/vis og behandlingsstatus (alle «Ubehandlet» i denne storyen) ligger i `GjennomgangTilstand` i `App` (AD-2). Merker og teller beregnes fra den tilstanden.
+
+**Beslutninger (Sebastian Byfuglien, UX-ansvarlig, 2026-12-08, før CHECKPOINT 1; ordlyd [FORELØPIG]):**
+- h1 er «Gjennomgang – ‹filnavn›» som i mocken. Linjen «M forslag fra …» fra 3.3b fjernes.
+- Når tittelen mangler, vises «(tittel mangler)» i stedet for tittelen. I oversikten står det «N. (tittel mangler)».
+- Når oversikten er skjult, står «Vis alle forslag (M)» i toppfeltet med `aria-expanded="false"`. Oversiktskolonnen forsvinner, og det blir to soner. «Skjul» har `aria-expanded="true"`.
+- Når et forslag aktiveres fra listen, blir fokus på listeknappen.
+- Hele specen beholdes, selv om den er over 1 600 tokens. Storyen har ett mål.
+- CHECKPOINT 1 (Sebastian, 2026-12-08): «Godkjenn og stopp». Specen er godkjent etter én målrettet spec-review, med alle åtte presiseringene innarbeidet. Implementeringen skjer i en fersk økt med TDD.
+
+## Boundaries & Constraints
+
+**Always:** Akseptansekriteriene i `epics.md` › Story 3.4 er bindende. All tekst fra dokument og modell rendres som ren tekst (AD-13, NFR-9). Årsakene for *manglende*/*ugyldig* kommer fra `valider(felter)` i ISO-format, og vises med `Feltmelding` («! Må rettes: Mangler|Ugyldig – årsak»). Datoer vises med `visDato`, kategorier som «Ø – Øvelser og oppdrag». Farger, rammer og avstander tas bare fra variablene i `global.css`. Aktiv-markeringen er 2 px `--color-line-strong` på `--color-panel` med ordet «Aktiv», aldri oransje. Blokkerende status har heltrukket ramme, usikker status har stiplet ramme. Ny ordlyd uten vedtak merkes `[FORELØPIG]`.
+
+**Never:** Ingen redigering, «Godkjenn»/«Avvis», handlingsrad eller feiloppsummering (3.5). Ingen «Til årshjulet», gjennomgangsindikator eller navigasjon ut av F7 (3.6). Ingen sortering eller filtrering. Ingen endring i `server/` eller `shared/`. Ingen nye avhengigheter.
+
+## I/O & Edge-Case Matrix
+
+| Scenario | Input / State | Expected Output / Behavior | Error Handling |
+|----------|--------------|---------------------------|----------------|
+| Start | Gjennomgang med M forslag | Forslag 1 er aktivt; telleren viser «Godkjent 0 · Avvist 0 · Ubehandlet M» | N/A |
+| Blokkerende felt | `sluttdato` ugyldig (før start) | Heltrukket ramme og «! Må rettes: Ugyldig – sluttdato er før startdato»; merket «! 1 må rettes» | Statusen tas fra forslaget. Årsaken tas fra `valider()` bare når den gir samme status for feltet; ellers vises «! Må rettes: Mangler» eller «! Må rettes: Ugyldig» uten «–» |
+| Lang merknad | Merknad på 5 000 + N tegn, status ugyldig | Hele merknaden og «! Må rettes: Ugyldig – N tegn for mye. …» | N/A |
+| Usikkert felt | status `usikker` | Stiplet ramme og «? Kontroller: Usikker – sammenlign med kildeutdraget»; merket «? Usikker» | N/A |
+| Ugyldig dato | `startdato` = «2026-02-30» | Verdien vises uendret sammen med feltstatusen | N/A |
+| Kildeutdrag | K utdrag, blandet status | «Kildeutdrag (K)», ett kort per utdrag med verifiseringstekst; ett ikke verifisert gir merket «Kilde ikke verifisert» | N/A |
+| Ingen utdrag | `kildeutdrag = []` | Sonen viser «Mangler»; merket «Ingen kilde» | N/A |
+| HTML i tekst | `<b>`, `<script>alert(1)</script>`, lenke | Vises bokstavelig; ingen elementer opprettes | N/A |
+| Tittel mangler | `tittel.verdi = ''` | «N. (tittel mangler)» i oversikten; «(tittel mangler)» som verdi, med feltstatusen | N/A |
+| Skjul | «Skjul» → aktiver et annet forslag | «Vis alle forslag (M)» i toppfeltet; skjult forblir skjult; «Vis alle forslag» gir oversikten tilbake | N/A |
+| Piltaster | Fokus i listen, pil ned/opp | Fokus flyttes uten å gå rundt; Enter/Space/klikk gjør forslaget aktivt; listen er ett tabulatorstopp | N/A |
+
+</frozen-after-approval>
+
+## Code Map
+
+- `client/src/analyse/Gjennomgang.tsx` -- dagens minimale F7 med `GjennomgangTilstand { forslag, demoMode, filnavn }` og fokus på h1 i `useLayoutEffect`. Bygges ut til en container for de tre sonene. Fokus på h1 ved start går via `fokusmal: 'overskrift'` (se Design Notes).
+- `client/src/App.tsx:87,152-189` -- `gjennomgang`-tilstanden, toppfeltet (demo-merket er der allerede) og `<Gjennomgang {...gjennomgang} />`. Telleren skal stå i toppfeltet når `gjennomgang !== null`, og App må sende en oppdateringsfunksjon for aktivt forslag og skjul/vis.
+- `client/src/aktivitet/Aktivitetsdetaljer.tsx:15-18` -- `visDato` og den private `kategori()`. Flyttes til `client/src/felles/feltverdi.ts` og importeres i både F3 og F7.
+- `client/src/aktivitet/felter/Feltmelding.tsx` -- gjenbrukes for «! Må rettes:». Klassene `.felt-gruppe__ramme--feil` og `__melding` i `felter.css` følger mønsteret for blokkerende ramme.
+- `shared/api.ts` -- `Aktivitetsforslag`, `Forslagsfelt`, `Kildeutdrag` (status «verifisert» | «ikke verifisert»; serveren forkaster tomme utdrag, så en tom liste betyr ingen). `shared/valider.ts` -- `valider`, `FELTNAVN`. Ingen av dem endres.
+- `client/src/analyse/AnalyseModal.css` -- har `.gjennomgang__liste`. F7-stilene flyttes til en ny `Gjennomgang.css`.
+- `tests/client/AnalyseF6.test.tsx:199-367` -- seks tester bruker overskriften «Gjennomgang av forslag» og `listitem` = «1. Kurs». De tilpasses den nye F7 og skal fortsatt dekke fokus, demo-merke, ren tekst (TEKNISK-03) og uendret plan.
+- `tests/server/klient-uten-html.test.ts` -- finnes og dekker kravet om å ikke bruke `dangerouslySetInnerHTML`. Ingen ny test trengs for det.
+- Mønster for skjult/synlig og roving tabindex: ingen eksisterende liste med det. `Arshjul.tsx` har ett tabulatorstopp med piltaster (`tabulatormaned`) og er nærmeste forbilde.
+
+## Tasks & Acceptance
+
+**Execution (test først, G4: skriv testen, se den feile av riktig grunn, implementer, refaktorer):**
+- [ ] `tests/client/gjennomgangsberegning.test.ts` + `client/src/analyse/gjennomgangsberegning.ts` -- rene funksjoner: `problemmerker(forslag)` (N må rettes, usikker, ikke verifisert, ingen kilde), `telling(behandling)`, `feltarsak(forslag, felt)` via `valider()`.
+- [ ] `client/src/felles/feltverdi.ts` -- `visDato` og `visKategori` flyttes hit, uendret. `Aktivitetsdetaljer.tsx` og `Slettebekreftelse.tsx:14` importerer dem herfra. Eksisterende F3- og slettetester skal være grønne uten endring.
+- [ ] `tests/client/Gjennomgang.test.tsx` -- tester for hver rad i matrisen og hvert AC i `epics.md` › 3.4, med falske forslag. De skrives før komponentene, og RED-resultatet noteres i Implementation Notes. Telleren, skjul/vis og fokus testes gjennom `<App>` med falsk `/api/analyze`, fordi de ligger i toppfeltet. Gråtonekriteriet automatiseres så langt det går: tekst («Aktiv», statusord, merker) og rammeklasse (heltrukket eller stiplet) per status.
+- [ ] TEKNISK-03 -- råsvaret fra `testdata/demo/teknisk-03-ubetrodd-innhold.json` kjøres gjennom kjernens behandling (`server/core/forslag.ts`), og alle felt, merknader og utdrag i F7 sjekkes som tekst uten `script`, `img`, `b`, `i` og `iframe`. Testen erstatter dagens tittelvariant i `AnalyseF6.test.tsx:355-367`.
+- [ ] `client/src/analyse/Forslagsoversikt.tsx`, `AktivtForslag.tsx`, `Kildeutdragskort.tsx`, `Gjennomgangsteller.tsx`, `Gjennomgang.tsx`, `Gjennomgang.css` -- de tre sonene, ett tabulatorstopp med roving tabindex (`<ol>` med knapper, `aria-current` på det aktive), «Skjul»/«Vis alle forslag (M)», `<dl>`-felter, avsnitt i merknader bevart med `white-space: pre-wrap` (som F3).
+- [ ] `client/src/App.tsx` + `client/src/analyse/gjennomgangstilstand.ts` -- `GjennomgangTilstand`:
+  - Felter: `{ forslag, demoMode, filnavn, aktivId: number, oversiktSkjult: boolean, behandling: Record<number, 'ubehandlet' | 'godkjent' | 'avvist'>, fokusmal: 'overskrift' | 'liste' | 'vis-alle' | null }`. `behandling` har forslags-id som nøkkel.
+  - Starttilstanden lages bare av `startGjennomgang(svar, filnavn)`: `aktivId = forslag[0].id` (invariant: `forslag.length ≥ 1`), alle `ubehandlet`, `fokusmal: 'overskrift'`. F6-callbacken bruker den.
+  - `forslag` er eneste kilde for feltverdiene; 3.5 redigerer der, ikke i en kopi.
+  - Toppfeltet viser telleren og, når oversikten er skjult, «Vis alle forslag (M)».
+- [ ] `tests/client/AnalyseF6.test.tsx` -- tilpasses den nye F7, med samme intensjon:
+  - fokus på h1 «Gjennomgang – ‹filnavn›» etter F6
+  - rekkefølgen, sjekket på listeknappenes tilgjengelige navn
+  - demo-merket
+  - F2 → F7
+  - ren tekst
+  - ingen skriving
+  - ingen gjennomgang ved null forslag eller feil
+
+**Acceptance Criteria:**
+- Gitt `epics.md` › Story 3.4, når kriteriene kontrolleres, så er alle verifisert av automatiske tester, unntatt de manuelle under.
+- Gitt `npm run typecheck`, `npm test` og `npm run build`, så er alle grønne.
+
+## Design Notes
+
+Valgt uten å spørre (synlig bare i koden):
+- `aktivId` lagres og ikke en indeks, slik at 3.5 kan bygge videre.
+- Ingen Home/End, fordi de ikke er spesifisert for F7.
+- Pil ned på siste element og pil opp på første gjør ingenting.
+- Problemmerkene og «N» telles fra feltstatusene i forslaget (serverens `valider()`). I 3.5 beregnes de på nytt etter redigering.
+- Tom merknad med status ok vises som «Ingen merknader», som i F3.
+- Overskriftsnivåer: h1 for siden, h2 for hver sone og h3 for hvert «Utdrag k».
+- Fokus styres med én mekanisme, engangsfeltet `fokusmal` i tilstanden. Den som har målet, fokuserer det i en layout-effekt og nullstiller feltet.
+  - Ved start: `'overskrift'`, slik at h1 tar fokus etter F6.
+  - «Skjul»: `'vis-alle'`, fordi knappen forsvinner.
+  - «Vis alle forslag»: `'liste'`, som gir fokus til det aktive forslagets knapp.
+  - Aktivering fra listen: `null`, slik at fokus blir der det er.
+  - Ellers tar ingen komponent fokus ved montering.
+- Nummerering: «N.» og «Aktivt forslag N av M» bruker N = posisjon + 1 og M = `forslag.length`. Id brukes bare som nøkkel.
+- Skjermleser: den aktive listeknappen har `aria-current="true"`, og navnet inneholder «Aktiv».
+- Tom verdi: serveren tømmer *manglende* verdier (`server/core/forslag.ts:42`). Feltet vises da tomt med `Feltmelding` under. Unntaket er tittel, som viser «(tittel mangler)».
+- Lange tekster: F7 har `overflow-wrap: anywhere`, og sonene har `min-width: 0`. Det gjelder filnavn i h1, titler, verdier og utdrag uten mellomrom.
+- Kolonnene følger mockens forhold `minmax(260px,340fr) minmax(0,760fr) minmax(0,756fr)`. Når oversikten er skjult, blir det to soner. Ingen egne brytpunkter.
+
+## Verification
+
+**Commands:**
+- `npm run typecheck` -- expected: ingen feil
+- `npm test` -- expected: alle grønne, uten nett og API-nøkkel
+- `npm run build` -- expected: klienten bygges
+
+**Manual checks (resultat noteres i Implementation Notes; ikke verifisert før det):**
+- Sebastian, visuelt: `npm run demo` med TEST-01 og TEKNISK-03. Kontroller sonene ved 1366 og 1920 CSS-px, også med et langt filnavn uten mellomrom. Kontroller at «Aktiv» ikke er oransje, og at rammene kan skilles i gråtoner (Edge › Rendering › Achromatopsia).
+- Sebastian, Narrator i Edge: kontroller at «Aktivt forslag N av M», «Aktiv» på listeknappen og telleren blir lest opp.
+
+## Implementation Notes
+
+**Planlegging 2026-12-08 (KI-agent: Claude Code; godkjent av Sebastian Byfuglien ved CHECKPOINT 1, «Godkjenn og stopp»):**
+- `epic-3-context.md` er kompilert på nytt av en subagent, fordi `epics.md` var endret etter forrige versjon.
+- UX-spinene og mocken `key-f7-gjennomgang.html` er gjennomgått. Spinene avgjorde ikke fire spørsmål (h1, manglende tittel, plassering av «Vis alle», fokus). Sebastian har besvart dem, og svarene står under Beslutninger.
+- Én målrettet spec-review (subagent) ga åtte presiseringer, som alle er innarbeidet: tilstandsform og fabrikk, nummerering, reservetekst for årsak, fokusmål, lange tekster, TEKNISK-03 gjennom kjernen, importen i `Slettebekreftelse.tsx`, og intensjonen bak 3.3b-testene.
+- Ingen kode er skrevet, og ingen tester er kjørt.
+
+## Spec Change Log
+
+## Review Triage Log
