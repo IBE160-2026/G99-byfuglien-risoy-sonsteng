@@ -102,7 +102,8 @@ describe('analysepipelinen (AD-8)', () => {
       textExtractor: falskUttrekk('Linje én\r\nLinje to\rslutt'),
       analysisProvider: leverandor,
     }).analyser(docxBytes(), s);
-    expect(leverandor.analyser).toHaveBeenCalledWith('Linje én\nLinje to\nslutt', s);
+    // The core adds its deadline to the signal (Story 4.2), so the provider gets its own signal.
+    expect(leverandor.analyser).toHaveBeenCalledWith('Linje én\nLinje to\nslutt', expect.any(AbortSignal));
   });
 
   it('godtar 10 485 760 byte og avviser 10 485 761 med FILE_TOO_LARGE uten å lese dokumentet', async () => {
