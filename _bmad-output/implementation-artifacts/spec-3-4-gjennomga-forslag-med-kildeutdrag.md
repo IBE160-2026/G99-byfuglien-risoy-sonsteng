@@ -2,7 +2,8 @@
 title: 'Story 3.4: Gjennomgå forslag med kildeutdrag'
 type: 'feature'
 created: '2026-12-08'
-status: 'ready-for-dev'
+status: 'done'
+baseline_commit: 'a7a0f11fc94a76698349574cd7af3c84a1747d1c'
 route: 'dispatch'
 review_loop_iteration: 0
 context:
@@ -65,17 +66,17 @@ context:
 ## Tasks & Acceptance
 
 **Execution (test først, G4: skriv testen, se den feile av riktig grunn, implementer, refaktorer):**
-- [ ] `tests/client/gjennomgangsberegning.test.ts` + `client/src/analyse/gjennomgangsberegning.ts` -- rene funksjoner: `problemmerker(forslag)` (N må rettes, usikker, ikke verifisert, ingen kilde), `telling(behandling)`, `feltarsak(forslag, felt)` via `valider()`.
-- [ ] `client/src/felles/feltverdi.ts` -- `visDato` og `visKategori` flyttes hit, uendret. `Aktivitetsdetaljer.tsx` og `Slettebekreftelse.tsx:14` importerer dem herfra. Eksisterende F3- og slettetester skal være grønne uten endring.
-- [ ] `tests/client/Gjennomgang.test.tsx` -- tester for hver rad i matrisen og hvert AC i `epics.md` › 3.4, med falske forslag. De skrives før komponentene, og RED-resultatet noteres i Implementation Notes. Telleren, skjul/vis og fokus testes gjennom `<App>` med falsk `/api/analyze`, fordi de ligger i toppfeltet. Gråtonekriteriet automatiseres så langt det går: tekst («Aktiv», statusord, merker) og rammeklasse (heltrukket eller stiplet) per status.
-- [ ] TEKNISK-03 -- råsvaret fra `testdata/demo/teknisk-03-ubetrodd-innhold.json` kjøres gjennom kjernens behandling (`server/core/forslag.ts`), og alle felt, merknader og utdrag i F7 sjekkes som tekst uten `script`, `img`, `b`, `i` og `iframe`. Testen erstatter dagens tittelvariant i `AnalyseF6.test.tsx:355-367`.
-- [ ] `client/src/analyse/Forslagsoversikt.tsx`, `AktivtForslag.tsx`, `Kildeutdragskort.tsx`, `Gjennomgangsteller.tsx`, `Gjennomgang.tsx`, `Gjennomgang.css` -- de tre sonene, ett tabulatorstopp med roving tabindex (`<ol>` med knapper, `aria-current` på det aktive), «Skjul»/«Vis alle forslag (M)», `<dl>`-felter, avsnitt i merknader bevart med `white-space: pre-wrap` (som F3).
-- [ ] `client/src/App.tsx` + `client/src/analyse/gjennomgangstilstand.ts` -- `GjennomgangTilstand`:
+- [x] `tests/client/gjennomgangsberegning.test.ts` + `client/src/analyse/gjennomgangsberegning.ts` -- rene funksjoner: `problemmerker(forslag)` (N må rettes, usikker, ikke verifisert, ingen kilde), `telling(behandling)`, `feltarsak(forslag, felt)` via `valider()`.
+- [x] `client/src/felles/feltverdi.ts` -- `visDato` og `visKategori` flyttes hit, uendret. `Aktivitetsdetaljer.tsx` og `Slettebekreftelse.tsx:14` importerer dem herfra. Eksisterende F3- og slettetester skal være grønne uten endring.
+- [x] `tests/client/Gjennomgang.test.tsx` -- tester for hver rad i matrisen og hvert AC i `epics.md` › 3.4, med falske forslag. De skrives før komponentene, og RED-resultatet noteres i Implementation Notes. Telleren, skjul/vis og fokus testes gjennom `<App>` med falsk `/api/analyze`, fordi de ligger i toppfeltet. Gråtonekriteriet automatiseres så langt det går: tekst («Aktiv», statusord, merker) og rammeklasse (heltrukket eller stiplet) per status.
+- [x] TEKNISK-03 -- råsvaret fra `testdata/demo/teknisk-03-ubetrodd-innhold.json` kjøres gjennom kjernens behandling (`server/core/forslag.ts`), og alle felt, merknader og utdrag i F7 sjekkes som tekst uten `script`, `img`, `b`, `i` og `iframe`. Testen erstatter dagens tittelvariant i `AnalyseF6.test.tsx:355-367`.
+- [x] `client/src/analyse/Forslagsoversikt.tsx`, `AktivtForslag.tsx`, `Kildeutdragskort.tsx`, `Gjennomgangsteller.tsx`, `Gjennomgang.tsx`, `Gjennomgang.css` -- de tre sonene, ett tabulatorstopp med roving tabindex (`<ol>` med knapper, `aria-current` på det aktive), «Skjul»/«Vis alle forslag (M)», `<dl>`-felter, avsnitt i merknader bevart med `white-space: pre-wrap` (som F3).
+- [x] `client/src/App.tsx` + `client/src/analyse/gjennomgangstilstand.ts` -- `GjennomgangTilstand`:
   - Felter: `{ forslag, demoMode, filnavn, aktivId: number, oversiktSkjult: boolean, behandling: Record<number, 'ubehandlet' | 'godkjent' | 'avvist'>, fokusmal: 'overskrift' | 'liste' | 'vis-alle' | null }`. `behandling` har forslags-id som nøkkel.
   - Starttilstanden lages bare av `startGjennomgang(svar, filnavn)`: `aktivId = forslag[0].id` (invariant: `forslag.length ≥ 1`), alle `ubehandlet`, `fokusmal: 'overskrift'`. F6-callbacken bruker den.
   - `forslag` er eneste kilde for feltverdiene; 3.5 redigerer der, ikke i en kopi.
   - Toppfeltet viser telleren og, når oversikten er skjult, «Vis alle forslag (M)».
-- [ ] `tests/client/AnalyseF6.test.tsx` -- tilpasses den nye F7, med samme intensjon:
+- [x] `tests/client/AnalyseF6.test.tsx` -- tilpasses den nye F7, med samme intensjon:
   - fokus på h1 «Gjennomgang – ‹filnavn›» etter F6
   - rekkefølgen, sjekket på listeknappenes tilgjengelige navn
   - demo-merket
@@ -128,6 +129,44 @@ Valgt uten å spørre (synlig bare i koden):
 - Én målrettet spec-review (subagent) ga åtte presiseringer, som alle er innarbeidet: tilstandsform og fabrikk, nummerering, reservetekst for årsak, fokusmål, lange tekster, TEKNISK-03 gjennom kjernen, importen i `Slettebekreftelse.tsx`, og intensjonen bak 3.3b-testene.
 - Ingen kode er skrevet, og ingen tester er kjørt.
 
+**Implementering 2026-12-08 (KI-agent: Claude Code, fersk økt):**
+- Refaktorering først: `visDato`, `visKategori` og `INGEN_MERKNADER` flyttet uendret til `client/src/felles/feltverdi.ts`; `Aktivitetsdetaljer.tsx` og `Slettebekreftelse.tsx` importerer derfra. F3- og slettetestene er uendret og grønne.
+- TDD, RED: `gjennomgangsberegning.test.ts` (14) og `Gjennomgang.test.tsx` (36) skrevet før koden. Første kjøring feilet på manglende moduler. Andre kjøring, med tom stub for `gjennomgangsberegning.ts`, `gjennomgangstilstand.ts` på plass og gamle `Gjennomgang.tsx`, ga 12 av 14 og 36 av 36 feilede tester. De to som besto mot stuben, er de negative tilfellene «ingen merker» og «ingen årsak for ok/usikker». GREEN: 50 av 50 etter implementeringen.
+- Nye filer: `client/src/analyse/` `gjennomgangstilstand.ts` (tilstand, `startGjennomgang`, endringene `aktiver`, `skjulOversikt`, `visOversikt`, `fokusHandtert`), `gjennomgangsberegning.ts`, `Forslagsoversikt.tsx`, `AktivtForslag.tsx`, `Kildeutdragskort.tsx`, `Gjennomgangsteller.tsx`, `Gjennomgang.css`. Endret: `Gjennomgang.tsx` (omskrevet), `App.tsx` (tilstand via `startGjennomgang`, `endreGjennomgang`, teller og «Vis alle forslag (M)» i toppfeltet, fokusmål `'vis-alle'`), `AnalyseModal.css` (F7-stilen fjernet).
+- `Feltmelding.tsx` endret: tom `arsak` gir «! Må rettes: Mangler|Ugyldig» uten «–». Det er reserveteksten i matrisen; F4 sender alltid en årsak, så F4 er uendret.
+- Valgt uten å spørre (synlig bare i koden): tom kildeutdragssone har overskriften «Kildeutdrag» uten tall og teksten «Mangler» i en stiplet boks. Behandlingsstatus vises som «Aktiv · Ubehandlet» på det aktive forslaget, som i mocken. Listeknappene har mellomrom mellom delene, slik at det tilgjengelige navnet blir «1. Tittel Aktiv · Ubehandlet ! 1 må rettes». Utdragsteksten vises uten «» rundt. Ny ordlyd er merket `[FORELØPIG]` i koden.
+- Enter og Space: listeknappene er native `<button>`, så nettleseren gjør Enter/Space om til klikk. jsdom gjør ikke det; testen sjekker derfor at elementet er en native knapp og at klikk aktiverer. Den reelle tastaturatferden er en del av Sebastians manuelle kontroll.
+- `AnalyseF6.test.tsx`: overskriften er nå `/^Gjennomgang – /`, rekkefølgen sjekkes på listeknappenes tekst og tilgjengelige navn, HTML-testen sjekker h1, og TEKNISK-03-testen kjører råsvaret gjennom `behandleSvar` (`server/core/forslag.ts`) og kontrollerer tittel, ansvarsområde, merknader og utdrag for hvert forslag. Dokumentteksten i testen er utdragene satt sammen, så alle utdrag blir verifisert. Testen gjelder visning som ren tekst, ikke verifisering.
+- Kjørt (PowerShell): `npm run typecheck` grønt, `npm test` 84 filer / 2326 tester grønt, `npm run build` grønt.
+- Ikke gjort: Sebastians manuelle kontroller under Verification (visuelt ved 1366/1920, langt filnavn, gråtoner, Narrator), CI, code review og KI-logg.
+
+**Review i bmad-build 2026-12-08 (iterasjon 1):** Tre lag (Blind Hunter, Edge Case Hunter, Verification Gap) ga 20 funn. Tre ble rettet som patcher (se Review Triage Log): ny `tests/client/gjennomgangstilstand.test.ts`, TEKNISK-03-testen sjekker også dato og kategori, og `TITTEL_MANGLER` er flyttet til `felles/feltverdi.ts` og merket `[FORELØPIG]`. Etter patchene er dette kjørt i PowerShell: `npm run typecheck` grønt, `npm test` 85 filer / 2333 tester grønt, `npm run build` grønt. Ingenting er utsatt til deferred-work. De manuelle kontrollene er fortsatt **ikke verifisert**.
+
 ## Spec Change Log
 
 ## Review Triage Log
+
+Iterasjon 1 (2026-12-08; lag: Blind Hunter, Edge Case Hunter, Verification Gap).
+
+| # | Lag | Funn | Verdikt | Rute | Begrunnelse |
+|---|-----|------|---------|------|-------------|
+| 1 | VG, BH | `aktiver` bevarer `oversiktSkjult`, men ingen test fastholder det; App-testen «skjult forblir skjult» skjuler på nytt etter aktivering. `gjennomgangstilstand.ts` har ingen enhetstester | medium | patch | Forhåndsverifisert av VG. En egen tilstandstest er triviell og legger ikke til noe offentlig grensesnitt |
+| 2 | ECH, BH | TEKNISK-03-testen sjekker bare tittel, ansvarsområde og merknader, ikke startdato, sluttdato og kategori. Oppgaven sier «alle felt» | low | patch | Bekreftet i `AnalyseF6.test.tsx`. Avvik fra oppgaven; rettes ved å utvide løkka |
+| 3 | BH | `TITTEL_MANGLER` er ikke merket `[FORELØPIG]`, selv om Beslutninger sier at ordlyden er foreløpig. Den importeres i tillegg fra søskenkomponenten | low | patch | Bekreftet. Rettes ved å flytte den til `felles/feltverdi.ts` med markør |
+| 4 | ECH | Dupliserte forslags-id-er gir sammenslått `behandling` | false | avvist | Serveren tildeler id-ene i `behandleSvar` → `behandleForslag(raatt, id, …)`, så de kan ikke dupliseres uten serverfeil |
+| 5 | ECH, BH | `aktivId` uten treff gir stille tilbakefall til indeks 0 | false | avvist | Kan ikke nås i 3.4: `aktiver` kalles bare med id-er fra listen, og `forslag` endres ikke |
+| 6 | ECH | `tabulatorId` peker på en fjernet id når listen endres | false | avvist | `forslag` er uforanderlig i 3.4 |
+| 7 | ECH | Fokusmålene «liste» og «vis-alle» nullstilles uten at noe får fokus, fordi elementet mangler | false | avvist | Knappen rendres i samme commit som målet settes, og layout-effekten kjører etter at ref-en er satt. Testene bekrefter fokus |
+| 8 | ECH | En tittel med bare mellomrom vises tom | false | avvist | `valider()` trimmer, og serveren tømmer verdien når statusen er *manglende* (`server/core/forslag.ts:13`) |
+| 9 | ECH | Piltast med Alt/Ctrl/Shift/Meta svelges | low | avvist | Lite sannsynlig i daglig bruk, og rettingen legger til en ekstra sjekk |
+| 10 | ECH | Tomt filnavn gir en hengende «–» | false | avvist | En valgt fil har alltid et navn, og F6 krever at fil er valgt |
+| 11 | BH | Sprint-status sier `in-progress`, mens specen sier `in-review` | false | avvist | Workflowen setter `review` i sprint-status i et senere steg |
+| 12 | BH | TEKNISK-03 når ikke «ikke verifisert»-kortet | low | avvist | Kortet rendrer `utdrag.tekst` likt for begge statuser, og ren tekst er testet med fiendtlig innhold i `Gjennomgang.test.tsx` |
+| 13 | BH | `erBlokkerende` er typet som `string` og gjentas i `feltarsak` | false | avvist | Ingen konkret skade er påvist; statusene er fortsatt typet via `Forslagsfelt` |
+| 14 | BH | `valider()` kjøres én gang per felt | false | avvist | Ytelsen er neglisjerbar med seks felt, og atferden er riktig |
+| 15 | BH | Ingen layout for smale vinduer (Reflow) | low | avvist | Design Notes: «Ingen egne brytpunkter», og målbredden er fra 1366 px (DESIGN.md). Kolonnene bruker `minmax(0, …)` |
+| 16 | BH | «Skjul» og «Vis alle» mangler `aria-controls` | low | avvist | `aria-controls` har svak støtte i skjermlesere, og rettingen krever nye id-er. Narrator-kontrollen dekker opplesningen |
+| 17 | BH | Telleren er en live region som monteres samtidig som fokus flyttes | low | avvist | Uklart om den leses opp dobbelt, og det ville uansett vært lav alvorlighet. Dekkes av Sebastians Narrator-kontroll |
+| 18 | BH | `key={i}` på kildeutdragskort | false | avvist | Kortene har ingen tilstand, så det har ingen effekt |
+| 19 | BH | Mangler Home/End | false | avvist | Utelatt med vilje (Design Notes) |
+| 20 | BH | F4 med tom årsak er ikke testet | false | avvist | F4-testene (`aktivitetsfelter.test.tsx`, `NyAktivitetModal.test.tsx`) sjekker hele teksten «! Må rettes: … – årsak» og ville fanget at årsaken forsvant |
