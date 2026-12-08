@@ -56,3 +56,6 @@
 - [ ] 2026-12-08 [story-3-3b-klargjoring](998-2026-12-06-19-54-37-story-3-3b-klargjoring.md) — KI-loggutkast 2026-12-08 (`G99-review-notes`): Sebastian fyller inn «Hva vi endret og hvorfor» og prompt 5, deretter kontroll av gruppemedlem
 - [x] 2026-12-08 [story-3-3b-klargjoring](998-2026-12-06-19-54-37-story-3-3b-klargjoring.md) — UX-beslutning: toppfeltet går over to linjer ved ≤ 1536 CSS-px med «Last opp dokument» (F2 alltid, F1 i demo-modus); godta eller endre (løst 2026-12-08: godtatt for v1, se docs/testplan/3-3b-manuell-verifikasjon.md)
 - [ ] 2026-12-08 [story-3-3b-klargjoring](998-2026-12-06-19-54-37-story-3-3b-klargjoring.md) — Lars: bekrefte at integrasjon/base-3-3b er stabil (ingen force-push) som PR-base før push og draft-PR
+- [ ] 2026-12-08 [story-3-4-kildeutdrag](997-2026-12-08-19-06-43-story-3-4-kildeutdrag.md) — 3.4: implementering i fersk økt (`bmad-build` med `3-4-gjennomgå-forslag-med-kildeutdrag`), TDD med notert RED
+- [ ] 2026-12-08 [story-3-4-kildeutdrag](997-2026-12-08-19-06-43-story-3-4-kildeutdrag.md) — 3.4: Sebastians manuelle kontroller etter implementeringen (1366/1920 px, gråtoner, Narrator)
+- [ ] 2026-12-08 [story-3-4-kildeutdrag](997-2026-12-08-19-06-43-story-3-4-kildeutdrag.md) — KI-logg for planleggingsøkten 3.4 (utkast, kontroll av gruppemedlem)
