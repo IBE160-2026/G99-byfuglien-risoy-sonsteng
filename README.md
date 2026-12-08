@@ -6,7 +6,7 @@ Sambandet er et lokalt, KI-assistert årshjul: troppssjefen ser og vedlikeholder
 
 Repoet inneholder gruppens applikasjon og dokumentasjon av utvikling, testing og kvalitetssikring med KI.
 
-> **Status:** prosjektskjelett (Story 1.1), varig lagring av aktiviteter via API-et (Story 1.2) og dokumentanalyse i API-et (`POST /api/analyze`). Årshjul, skjema og opplasting i grensesnittet kommer i senere stories.
+> **Status:** prosjektskjelett (Story 1.1), varig lagring av aktiviteter via API-et (Story 1.2), årshjulet (Story 1.3), der appen viser antall aktiviteter per måned for et valgt kalenderår og man kan bla mellom år, og dokumentanalyse i API-et (`POST /api/analyze`). Kategorifordeling, skjema og opplasting i grensesnittet kommer i senere stories.
 
 ## Krav
 
