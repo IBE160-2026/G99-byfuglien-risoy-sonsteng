@@ -76,7 +76,7 @@ Grunnlag: `feat/3-3b-opplasting-og-f6`, laget fra `origin/feat/2-1-manedsvisning
 - [x] `client/src/analyse/Gjennomgang.tsx` -- minimal F7: overskrift (fokus), «nr. tittel», demo-merke
 - [x] `client/src/App.tsx` -- knapp i toppfelt (F1 og F2), gjennomgangstilstand, fokus tilbake til knappen ved «Lukk»
 - [x] Ordlyd 4 og 5: `server/http/host-check.ts` og `origin-check.ts` med oppdaterte tester; 6a og 6b i `client/src/analyse/`. Disse berører ikke `shared/`.
-- [ ] Ordlyd 1 og 2: `shared/feilkoder.ts` (`ANALYSEMELDINGER`) og `tests/shared/feilkoder.test.ts` -- gjøres sist, og **parkeres** (noteres i Implementation Notes) hvis Elias ikke har svart om #34. `MODEL_NOT_CONFIGURED` og `ANALYSIS_FAILED` endres ikke. *(parkert: ikke gjort, venter på Elias om #34)*
+- [x] Ordlyd 1 og 2: `shared/feilkoder.ts` (`ANALYSEMELDINGER`) og `tests/shared/feilkoder.test.ts` -- gjøres sist, og **parkeres** (noteres i Implementation Notes) hvis Elias ikke har svart om #34. `MODEL_NOT_CONFIGURED` og `ANALYSIS_FAILED` endres ikke. *(gjort 2026-12-08 etter at #34 er merget)*
 - [x] Denne specen -- noter innarbeidet ordlyd og Sebastians manuelle kontroller
 
 **Testplan (gjenbruk `fakeApi.ts`; ingen nytt rammeverk):**
@@ -106,6 +106,13 @@ Grunnlag: `feat/3-3b-opplasting-og-f6`, laget fra `origin/feat/2-1-manedsvisning
 - Rekkefølge: koden ble skrevet før `AnalyseF6.test.tsx` (avvik fra «test først»; testene gikk grønt første gang og er ikke kontrollert mot mutasjon). Servertestene for 4 og 5 ble endret før koden.
 - Kjørt (PowerShell; Git Bash med `/c/`-sti gir «failed to find the runner» i Vitest): `npm run typecheck` grønt, `npm run build` grønt, `npm test` grønt etter justering av tabulatorrekkefølgen i `App.test.tsx`.
 - Ikke gjort: Sebastians manuelle kontroller under Verification (demo-dokumenter, Narrator, nettlesere) og CI.
+
+**Videreføring 2026-12-08 (KI-agent: Claude Code, mandat fra Sebastian):**
+- `origin/main` (#16–#41, inkl. #34) flettet inn (`55a4830`). Konflikter bare i dokumentasjon/status: `sprint-status.yaml` (3.1, 3.2, 3.3a = `done` fra main; 3.3b = `review`), `deferred-work.md` og `.logs/lars-tellef-risoy/issues.md` (begge sider beholdt), `README.md` (statussetningene slått sammen).
+- Ordlyd 1 og 2 innarbeidet nå som #34 er merget. TDD: `tests/shared/feilkoder.test.ts` endret til ordrett godkjent tekst → RED (2 feilet, 9 bestått) → `shared/feilkoder.ts` → GREEN (11 bestått). Ingen andre meldinger endret.
+- Regresjonsrad for `ANALYSIS_TIMEOUT` (504) i `AnalyseF6.test.tsx`: serverens melding, «Prøv igjen» primær, samme fil sendes på nytt. Karakteriseringstest (grønn første gang). Klientens ventegrense (`ANALYSIS_CLIENT_WAIT_MS`) er fortsatt Elias' 4.2-F6 og ikke rørt.
+- Avvik å føre: `epics.md` (Story 3.3a, [FORELØPIG]) sier at `DEMO_UNKNOWN_DOCUMENT` skal si at «ingen forslag er laget»; den godkjente ordlyden sier det ikke. Presisering fra UX-ansvarlig; `epics.md` er ikke endret.
+- Kjørt (PowerShell): `npm run typecheck` grønt, `npm test` 59 filer / 1476 tester grønt, `npm run build` grønt.
 
 ## Spec Change Log
 

@@ -249,6 +249,8 @@ describe('feil', () => {
     ['ANALYSIS_FAILED', 502],
     ['MODEL_NOT_CONFIGURED', 503],
     ['ANALYSIS_BUSY', 409],
+    // Server deadline from Story 4.2 (#34); the client wait limit stays with 4.2-F6.
+    ['ANALYSIS_TIMEOUT', 504],
   ] as const)('%s: serverens melding, «Prøv igjen» primær og «Lukk» sekundær, samme fil sendes én gang til', async (kode, status) => {
     const melding = ANALYSEMELDINGER[kode];
     analyseSvar(() => jsonSvar(status, { code: kode, message: melding }));
