@@ -2,17 +2,21 @@ import { useEffect, useRef, useState } from 'react';
 import type { Aktivitet } from '../../shared/api';
 import { bererAr, idag, type Maned } from '../../shared/dato';
 import { PRODUKTNAVN } from '../../shared/produkt';
+import { AktivitetModal } from './aktivitet/AktivitetModal';
 import { LagretMelding } from './aktivitet/LagretMelding';
 import { NyAktivitetModal } from './aktivitet/NyAktivitetModal';
 import { AnalyseModal } from './analyse/AnalyseModal';
 import { Gjennomgang, type GjennomgangTilstand } from './analyse/Gjennomgang';
+import type { Slettemelding, UkjentSletting } from './aktivitet/Slettebekreftelse';
+import { useApenAktivitet } from './aktivitet/useApenAktivitet';
 import { aktiviteterPerManed } from './arshjul/aktiviteterPerManed';
 import { Arshjul } from './arshjul/Arshjul';
 import { Arvelger } from './arshjul/Arvelger';
+import { Tegnforklaring } from './arshjul/Tegnforklaring';
 import { DemoMerke, useDemoModus } from './DemoMerke';
 import { Statusomrade } from './felles/Statusomrade';
 import { Manedsnavigasjon } from './maned/Manedsnavigasjon';
-import { Manedsrutenett } from './maned/Manedsrutenett';
+import { Manedsvisning } from './maned/Manedsvisning';
 import { usePlan, type Plantilstand } from './plan/usePlan';
 import './App.css';
 
@@ -35,6 +39,9 @@ function statustekst(plan: Plantilstand, ar: number): string {
   return '';
 }
 
+/** What the message strip can be about. */
+type Stripemelding = { lagret: Aktivitet } | { slettet: Slettemelding };
+
 export interface AppEgenskaper {
   /** Read to find today's date; the system clock unless a test injects another. */
   klokke?: () => Date;
@@ -45,9 +52,10 @@ export interface AppEgenskaper {
  * Spacing). There is no router: App holds the choice between the year view (F1)
  * and the month view (F2), and owns the plan, the selected calendar year and the
  * month last visited, so they survive changes of view and nothing is fetched
- * again. Later stories add actions to the top bar, the review indicator under
- * it, and more views in main. DOM order gives the tab order calendar year picker
- * or month navigation → «Ny aktivitet» → main content (UX-DR39).
+ * again. It also owns the open activity. Later stories add actions to the top
+ * bar, the review indicator under it, and more views in main. DOM order gives
+ * the tab order calendar year picker or month navigation → «Ny aktivitet» → main
+ * content (UX-DR39).
  */
 export function App({ klokke }: AppEgenskaper) {
   // Shown only when the server reports demoMode: true (AD-10).
@@ -63,10 +71,17 @@ export function App({ klokke }: AppEgenskaper) {
   const [fokusTilHjulet, setFokusTilHjulet] = useState(false);
   const { plan, settAktiviteter, startHenting } = usePlan();
   const [skjemaApent, setSkjemaApent] = useState(false);
-  /** The activity the message strip is about; it stays until «Lukk» or a new save. */
-  const [lagret, setLagret] = useState<Aktivitet | null>(null);
-  /** A saved activity whose message waits for the background to be active again (D2). */
-  const [ventendeMelding, setVentendeMelding] = useState<Aktivitet | null>(null);
+  /** What the message strip is about; it stays until «Lukk» or a new message. */
+  const [stripe, setStripe] = useState<Stripemelding | null>(null);
+  const lagret = stripe && 'lagret' in stripe ? stripe.lagret : null;
+  /** Deletions with unknown outcome, kept while the app runs (Slettebekreftelse.tsx). */
+  const [ukjenteSlettinger] = useState(() => new Map<string, UkjentSletting>());
+  /** The open activity, shown in the one modal for F3–F5. */
+  const aktivitetsmodal = useApenAktivitet(plan.status === 'klar' ? plan.aktiviteter : null);
+  /** As it is in the plan now, so the message follows a later edit of the activity. */
+  const meldt = lagret && ((plan.status === 'klar' && plan.aktiviteter.find((a) => a.id === lagret.id)) || lagret);
+  /** A message that waits for the background to be active again (D2). */
+  const [ventendeStripe, setVentendeStripe] = useState<Stripemelding | null>(null);
   const [analyseApen, setAnalyseApen] = useState(false);
   /** The review of the suggestions from an analysis (AD-2); null when there is none. The plan is never changed by it. */
   const [gjennomgang, setGjennomgang] = useState<GjennomgangTilstand | null>(null);
@@ -87,20 +102,22 @@ export function App({ klokke }: AppEgenskaper) {
     if (!harHjul) fokuserNyAktivitet();
   }
 
-  // D2: the form closes and the background stops being inert in one commit. Text
+  // D2: a modal closes and the background stops being inert in one commit. Text
   // put into the live region in that same frame meets a region that is new to the
   // accessibility tree, and Narrator did not read it. The message therefore comes
   // two animation frames later, when the region is back in the tree.
+  const aktivitetsmodalApen = aktivitetsmodal.apen !== null;
   useEffect(() => {
-    if (ventendeMelding === null || skjemaApent) return;
+    // Also while another activity's modal is open: the strip is inert behind it.
+    if (ventendeStripe === null || skjemaApent || aktivitetsmodalApen) return;
     let ramme = requestAnimationFrame(() => {
       ramme = requestAnimationFrame(() => {
-        setLagret(ventendeMelding);
-        setVentendeMelding(null);
+        setStripe(ventendeStripe);
+        setVentendeStripe(null);
       });
     });
     return () => cancelAnimationFrame(ramme);
-  }, [ventendeMelding, skjemaApent]);
+  }, [ventendeStripe, skjemaApent, aktivitetsmodalApen]);
 
   return (
     <div className="app">
@@ -154,13 +171,16 @@ export function App({ klokke }: AppEgenskaper) {
       </header>
       {/* Always rendered, so its live region announces a new message. */}
       <LagretMelding
-        aktivitet={lagret}
+        aktivitet={meldt}
+        slettemelding={stripe && 'slettet' in stripe ? stripe.slettet : null}
         vist={vistManed ?? { ar: valgtAr }}
         // The link disappears when used; the month view puts the focus on its title.
         onApneManed={setVistManed}
-        onLukk={() => {
-          fokuserNyAktivitet();
-          setLagret(null);
+        onLukk={(hendelse) => {
+          // The strip follows the scrolling, so «Ny aktivitet» may be out of sight. A mouse click
+          // leaves the focus alone; the keyboard (detail 0) gets it back there and scrolls to it.
+          if (hendelse.detail === 0) nyAktivitetRef.current?.focus();
+          setStripe(null);
         }}
       />
       <main className="app-main">
@@ -170,7 +190,12 @@ export function App({ klokke }: AppEgenskaper) {
         ) : vistManed ? (
           // F2. Like the wheel, the grid is never shown without a fetched plan: it would look empty.
           plan.status === 'klar' ? (
-            <Manedsrutenett ar={vistManed.ar} maned={vistManed.maned} aktiviteter={plan.aktiviteter} />
+            <Manedsvisning
+              ar={vistManed.ar}
+              maned={vistManed.maned}
+              aktiviteter={plan.aktiviteter}
+              onApneAktivitet={aktivitetsmodal.apneAktivitet}
+            />
           ) : (
             <div className="manedsvisning-uten-plan">
               <Statusomrade className="arsvisning__status" tekst={plan.status === 'henter' ? HENTER_PLANEN : ''} />
@@ -195,16 +220,22 @@ export function App({ klokke }: AppEgenskaper) {
             </div>
             {/* Never shown without a fetched plan: zeros would look like an empty plan. */}
             {plan.status === 'klar' && (
-              <Arshjul
-                ar={valgtAr}
-                perManed={aktiviteterPerManed(plan.aktiviteter, valgtAr)}
-                tabulatormaned={tabulatormaned}
-                onTabulatormaned={setTabulatormaned}
-                onApneManed={(maned) => setVistManed({ ar: valgtAr, maned })}
-                valgtManed={sistBesokt?.ar === valgtAr ? sistBesokt.maned : undefined}
-                taFokus={fokusTilHjulet}
-              />
+              <div className="arsvisning__hjul">
+                <Arshjul
+                  ar={valgtAr}
+                  perManed={aktiviteterPerManed(plan.aktiviteter, valgtAr)}
+                  tabulatormaned={tabulatormaned}
+                  onTabulatormaned={setTabulatormaned}
+                  onApneManed={(maned) => setVistManed({ ar: valgtAr, maned })}
+                  valgtManed={sistBesokt?.ar === valgtAr ? sistBesokt.maned : undefined}
+                  taFokus={fokusTilHjulet}
+                />
+              </div>
             )}
+            {/* Always shown (UX-DR14). App.css places it beside the wheel, or under the text. */}
+            <div className="arsvisning__tegnforklaring">
+              <Tegnforklaring />
+            </div>
           </div>
         )}
       </main>
@@ -226,9 +257,31 @@ export function App({ klokke }: AppEgenskaper) {
           startHenting={startHenting}
           onLagret={(aktivitet) => {
             setSkjemaApent(false);
-            setVentendeMelding(aktivitet);
+            setVentendeStripe({ lagret: aktivitet });
           }}
           onLukk={() => setSkjemaApent(false)}
+        />
+      )}
+      {/* An activity is only open when the plan is fetched. */}
+      {aktivitetsmodal.apen && plan.status === 'klar' && (
+        <AktivitetModal
+          {...aktivitetsmodal.apen}
+          onVisning={aktivitetsmodal.byttVisning}
+          onLukk={aktivitetsmodal.lukk}
+          onSlettet={(slettet) => {
+            // The modal closes in this commit; the message comes when the background is active (D2).
+            setVentendeStripe({ slettet });
+            aktivitetsmodal.lukkEtterSletting();
+          }}
+          // An open modal for the deleted activity closes by itself (useApenAktivitet.ts).
+          // Another modal may be open, so this message waits too (D2).
+          onSlettetEtterLukking={(slettet) => setVentendeStripe({ slettet })}
+          ukjenteSlettinger={ukjenteSlettinger}
+          idag={idag(klokke)}
+          startmaned={vistManed ?? undefined}
+          aktiviteter={plan.aktiviteter}
+          onPlanEndret={settAktiviteter}
+          startHenting={startHenting}
         />
       )}
     </div>

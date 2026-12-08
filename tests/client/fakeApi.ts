@@ -69,6 +69,6 @@ export async function avbrytUbesvarteKall(): Promise<void> {
   await new Promise((ferdig) => setTimeout(ferdig, 0));
 }
 
-export function kallMed(fetchMock: FetchMock, metode: 'GET' | 'POST') {
+export function kallMed(fetchMock: FetchMock, metode: 'GET' | 'POST' | 'PUT' | 'DELETE') {
   return fetchMock.mock.calls.filter(([, init]) => (init?.method ?? 'GET') === metode);
 }

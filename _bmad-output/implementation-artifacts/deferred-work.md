@@ -58,6 +58,23 @@
   evidence: Avgjøres i Story 3.3b (eget akseptansekriterium i `epics.md`), sammen med punktene om README-henvisningen og plasseringen av meldingstekster.
   status: Åpen, overført til Story 3.3b 2026-12-05. Elias Wahlquist Sønsteng og Sebastian Byfuglien har godkjent utsettelsen; meddelt av Lars Tellef Risøy 2026-12-05. Det er ikke funnet skriftlig godkjenning fra dem i PR #8–10.
 
+## Story 3.7a (atomisk fullføring)
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-3-7a-atomisk-fullforing-pa-serveren.md`
+  summary: `strukturdetaljer` mister feltnavnet når det ukjente feltet heter `__proto__`.
+  evidence: Prøvd i review 4.12: svaret er `{ indeks, felt: {} }`. Gjelder også `POST /api/activities` og fantes før storyen. Eier: Lars (3.7a-eier; avgjort av Lars 2026-12-06 i code review): rettes i egen oppfølging (`Object.create(null)` og test på begge rutene) etter at `validering.ts`-konflikten mot 2.5/2.6 er løst.
+- source_spec: `_bmad-output/implementation-artifacts/spec-3-7a-atomisk-fullforing-pa-serveren.md`
+  summary: Filhodet i `shared/api.ts` sier at planen er uendret også ved `INTERNAL_ERROR`.
+  evidence: Testen «feil etter vellykket rename» viser at aktivitetene kan være lagret. Eier: Elias.
+  status: Lukket 2026-12-06: Elias rettet filhodet i 5779329 (2026-12-05), kommet inn med main-mergen; det står nå «500 INTERNAL_ERROR: unknown outcome; a change may have been saved». Verifisert i `shared/api.ts` på 062939a.
+- source_spec: `_bmad-output/implementation-artifacts/spec-3-7a-atomisk-fullforing-pa-serveren.md`
+  summary: Meldingene fra `error-handler.ts` som når `/api/review/commit`, passer ikke for fullføringen: `INTERNAL_ERROR` ber brukeren prøve igjen (kan gi dobbel lagring), `STORE_WRITE_FAILED` sier at planen er uendret, 413 ber om en mindre endring, og ugyldig JSON ber om omlasting (gjennomgangen går tapt).
+  evidence: 3.7b må bruke egne tekster og behandle `INTERNAL_ERROR` som ukjent utfall. Dobbel lagring ved ukjent utfall dekkes av 3.7b-kriteriene i `epics.md`: ingen automatisk gjentakelse, sperret knapp mens kallet pågår og til planen er hentet, og sammenligning av planen (lagret / ikke funnet / uavklart). Kriteriene sier ikke hva klienten viser ved `VALIDATION_FAILED` uten `details` (413, ugyldig JSON, 403); det avgjøres i 3.7b av Sebastian, sammen med ordlyden. Eiere: Sebastian (3.7b, ordlyd) og Elias (feilhåndtereren).
+- source_spec: `_bmad-output/implementation-artifacts/spec-3-7a-atomisk-fullforing-pa-serveren.md`
+  summary: Origin-kontrollen er ikke verifisert i en test på denne branchen (N7).
+  evidence: PR #10 er ikke i `main`. Etter at #10 er merget, merges `main` inn og `it.todo` erstattes av testen før storyen settes til ferdig. Eier: Lars.
+  status: Lukket 2026-12-06: `main` merget inn og testen skrevet (se specen, N7).
+
 ## Story 1.3 (årshjulet)
 
 - source_spec: `_bmad-output/implementation-artifacts/spec-1-3-arshjul-antall-per-maned-og-kalenderar.md`
@@ -107,6 +124,120 @@
   summary: Enkelte lange tester passerer tidvis fristen på 5 s når maskinen er belastet (`App` «1999 og 2100», `Arvelger` «ingen grense», servertesten med 20 samtidige `POST`).
   evidence: Observert 4.12 i flere fulle kjøringer, også på utgangspunktet uten 2.1; grønt ved ny kjøring og med lengre frist. Kan gjøre CI rød. Eier: Lars (klienttestene).
 
+## Deferred from: bmad-build (2026-12-05) of spec-2-2-aktiviteter-i-manedsrutenettet.md
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-2-2-aktiviteter-i-manedsrutenettet.md`
+  summary: Layout for blokker over flere dager (bredde, linjer, z-rekkefølge) har ingen utført test.
+  evidence: jsdom gjør ingen layout; må kontrolleres manuelt i Edge og Chrome før 2.2 settes til `done`. Eier: Lars.
+- source_spec: `_bmad-output/implementation-artifacts/spec-2-2-aktiviteter-i-manedsrutenettet.md`
+  summary: Skjermleser i tabellnavigasjon kan oppfatte dag 2 og utover av en flerdagsaktivitet som ledig.
+  evidence: Uverifisert (middels hvis det stemmer): prøves med Narrator; ved funn avgjør Sebastian og Lars tekst eller struktur.
+- source_spec: `_bmad-output/implementation-artifacts/spec-2-2-aktiviteter-i-manedsrutenettet.md`
+  summary: Aktiviteter med ugyldig eller omvendt periode i en håndredigert planfil telles i årshjulet, men vises ikke i rutenettet.
+  evidence: `json-store` kontrollerer bare at datoene er strenger.
+
+## Deferred from: bmad-build (2026-12-05) of spec-2-3-dagsoversikt.md
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-2-3-dagsoversikt.md`
+  summary: FR-13-scenariet i testene avviker én dag fra F2-mocken for «Førstehjelpskurs».
+  evidence: Rekkefølgen start, slutt, tittel gir ellers sen start 19.03 og bare tre aktiviteter uten blokk; presiseres i `epics.md` eller mocken ved neste correct-course.
+
+## Deferred from: bmad-build (2026-12-05) of spec-2-4-apne-aktivitetsdetaljer.md
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-2-4-apne-aktivitetsdetaljer.md`
+  summary: Fokusretur når den åpne aktiviteten flyttes til en annen dag (ny knapp i DOM).
+  evidence: Gjelder fra 2.5: slå opp aktiviteten på nytt før reservefokus.
+- source_spec: `_bmad-output/implementation-artifacts/spec-2-4-apne-aktivitetsdetaljer.md`
+  summary: Narrator kan lese bare «Aktivitetsdetaljer» ved åpning.
+  evidence: Uverifisert; prøves manuelt. Eier: Lars.
+
+## Deferred from: bmad-build review (2026-12-03) of spec-1-6-feltvalidering-feiloppsummering-og-merknadsgrense.md
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-6-feltvalidering-feiloppsummering-og-merknadsgrense.md`
+  summary: Avklares lagringsutfallet mens «Forkaste endringene?» står, får meldingen øverst ikke fokus, og den blir kanskje ikke lest opp når skjemaet vises igjen (maybe-false; medium hvis det stemmer, ikke verifisert).
+  evidence: Fokus kan ikke settes på skjult innhold. Avgjøres ved å prøve i Windows Narrator: «Avbryt» under henting, vent på svaret, «Fortsett redigeringen».
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-6-feltvalidering-feiloppsummering-og-merknadsgrense.md`
+  summary: Omlasting, lukking av fanen og tilbakeknappen forkaster et endret eller uavklart skjema uten spørsmål (low).
+  evidence: Ingen `beforeunload`-håndtering i klienten; slik også i 1.5. Story 1.6 gjelder «Avbryt» og Esc.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-6-feltvalidering-feiloppsummering-og-merknadsgrense.md`
+  summary: Observert ustabilitet i `tests/client/NyAktivitetModal.test.tsx` (løst 2026-12-03: ubesvarte skrivekall nådde klientfristen i en senere test; se «Review Findings» i spesifikasjonen).
+  evidence: Sett én gang 2026-12-03 under retting etter review: to tester som bruker `lagreMedUkjentUtfall` (den nye «Lagre likevel»-testen for holdt Enter og «etter ukjent utfall (etter «ikke funnet»)») fikk to GET-kall der ett var ventet. Ikke gjenskapt i 10 kjøringer av filen eller i full kjøring (742 tester).
+
+## Deferred from: code review (2026-12-03) of spec-1-6-feltvalidering-feiloppsummering-og-merknadsgrense.md
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-6-feltvalidering-feiloppsummering-og-merknadsgrense.md`
+  summary: Enter i et første felt som selv har feil, flytter ikke fokus; skjermleser får kanskje ikke vite at lagringen stoppet (maybe-false; medium hvis det stemmer, ikke verifisert).
+  evidence: `focus()` på elementet som alt har fokus gir ingen hendelse, og oppsummeringen har ingen `aria-live`. Prøves i Windows Narrator: Enter i tomt «Tittel».
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-6-feltvalidering-feiloppsummering-og-merknadsgrense.md`
+  summary: Tillegg til punktet om utfall bak «Forkaste endringene?»: fokus kan gå tilbake til knappen som nå heter «Lagre likevel» (maybe-false; medium, ikke verifisert).
+  evidence: Advarselen står synlig øverst. Skal fokus heller til meldingen, må matriseraden «Fortsette» forhandles på nytt.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-6-feltvalidering-feiloppsummering-og-merknadsgrense.md`
+  summary: I Safari kan datovelgeren lukkes straks etter museklikk på velgerknappen (maybe-false; medium hvis det stemmer, ikke verifisert).
+  evidence: Safari gir ikke knapper fokus ved klikk; fokus går trolig til dialogen, og den utsatte lukkingen kjører etter klikket. Prøves i Safari-stikkprøven (AD-12). Mulig rettelse: gi knappen fokus ved `mousedown`.
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-3-arshjul-antall-per-maned-og-kalenderar.md`
+  summary: Klikk på en måned med mus flytter hjulets tabulatorstopp, og testen med `fireEvent.click` fanger det ikke.
+  evidence: Review PR #13 (Elias, A2). Ikke et AC-brudd; ingen synlig ring. Ansvar: Lars. Oppfølging: manuell kontroll E3; avgjøres sammen med Story 2.1, som gjør månedene aktiverbare.
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-5-opprette-aktivitet-i-skjema.md`
+  summary: Meldingsstripens `aria-live` omfatter også knappene, så de kan leses opp i hver kunngjøring.
+  evidence: Review PR #14 (Elias, A2; Sebastian, punkt 4). Ikke-blokkerende til bekreftet i Narrator (Lars 4.12: ingen spekulativ rettelse). Ansvar: Lars. Oppfølging: manuell kontroll D3b.
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-5-opprette-aktivitet-i-skjema.md`
+  summary: Ukedagsnavn, månedsoverskrift og dagknappenes etikett i datovelgeren er ikke merket [FORELØPIG].
+  evidence: Review PR #14 (Elias, A4). Bare merking av mikrotekst. Ansvar: Sebastian, i samlet gjennomgang av mikrotekst i 1.3–1.6.
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-5-opprette-aktivitet-i-skjema.md`
+  summary: 413 viser «Lagringsforsøket mislyktes. Prøv igjen.» uten årsak, og et nytt forsøk gir samme svar.
+  evidence: Review PR #14 (Elias, U1). Hører til åpent punkt 9 (grense for tittel). Ansvar: Lars, ved avklaring av punkt 9.
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-5-opprette-aktivitet-i-skjema.md`
+  summary: Datoinntasting godtar bare `dd.mm.åååå`, og datovelgeren mangler Home/End/PageUp/PageDown.
+  evidence: Review PR #14 (Elias, U3). AC krever bare piltaster, Enter og Esc. Ansvar: Lars; senere forbedring.
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-5-opprette-aktivitet-i-skjema.md`
+  summary: Låste tekstfelt bruker `readonly`, ikke `aria-disabled` som spesifikasjonens ordlyd.
+  evidence: Review PR #14 (Elias, U4). Valget er begrunnet i Design Notes. Ansvar: Lars; presiseres ved `bmad-correct-course`.
+
+## Deferred from: bmad-build (2026-12-05) of spec-2-5-redigere-aktivitet.md
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-2-5-redigere-aktivitet.md`
+  summary: «Aktiviteten kan være lagret» og uavklart-teksten passer dårlig ved redigering.
+  evidence: Mikrotekst; Sebastian.
+- source_spec: `_bmad-output/implementation-artifacts/spec-2-5-redigere-aktivitet.md`
+  summary: Forkasting under henting etter ukjent utfall, så ny redigering, kan overskrive et sent lagret forsøk.
+  evidence: Ingen konfliktkontroll i v1.
+- source_spec: `_bmad-output/implementation-artifacts/spec-2-5-redigere-aktivitet.md`
+  summary: Origin-test for `PUT /api/activities/:id` er `it.todo`.
+  evidence: Må verifiseres før 2.5 settes til `done`; krever PR #10 i `main`. Eier: Lars.
+  status: Lukket 2026-12-06: testen skrevet etter at `main` med PR #10 kom inn (se specen).
+- source_spec: `_bmad-output/implementation-artifacts/spec-2-5-redigere-aktivitet.md`
+  summary: «Endringene er lagret.» kan være utenfor synlig område når fokus går til «Rediger».
+  evidence: Uverifisert; prøves i lavt vindu med lang merknad.
+  status: Lukket 2026-12-06 (B21): bekreftelsen flyttet ned til knappene og rulles til synlig område; H5 (1366×600, Edge) viser meldingen innenfor vinduet. Se specen.
+
+## Deferred from: bmad-build (2026-12-05) of spec-2-6-slette-aktivitet-med-bekreftelse.md
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-2-6-slette-aktivitet-med-bekreftelse.md`
+  summary: Origin-test for `DELETE /api/activities/:id` er `it.todo`.
+  evidence: Må verifiseres før 2.6 settes til `done`; krever PR #10 i `main`. Eier: Lars.
+  status: Lukket 2026-12-06: testen skrevet etter at `main` med PR #10 kom inn (se specen).
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-2-6-slette-aktivitet-med-bekreftelse.md`
+  summary: `epics.md` nevner en egen visning «slettefeil», og F5-wireframen har anførselstegn i slettemeldingen; koden følger matrisen og `epics.md`-ordlyden.
+  evidence: Føres ved `bmad-correct-course`.
+- source_spec: `_bmad-output/implementation-artifacts/spec-2-6-slette-aktivitet-med-bekreftelse.md`
+  summary: Bekreftes slettingen etter «Avbryt», kan fokus gå til dagsoversiktens overskrift selv om F3 ble åpnet fra rutenettet.
+  evidence: Sjeldent forløp; vurderes ved manuell kontroll.
+
+## Deferred from: PR review (2026-12-05) of spec-2-5-redigere-aktivitet.md
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-2-5-redigere-aktivitet.md`
+  summary: Redigeres samme aktivitet i to faner, vinner siste lagring og overskriver den første uten varsel (medium; restrisiko akseptert for v1 av Lars 2026-12-05).
+  evidence: Review PR #28 (Sebastian, M1). `oppdaterAktivitet` erstatter alle felt. Spinen («Samtidige faner»: ingen låsing eller synkronisering i v1) og spesifikasjonens «Never» utelukker versjons- og konfliktkontroll. Dekket av test i `tests/server/activities-put.test.ts`. Restrisikoen dokumenteres i README under Story 3.9.
+## Samlet oppgave: validering av planfilen ved lesing (besluttet utsatt 2026-12-05)
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-4-kategorifordeling-og-tegnforklaring.md`
+  summary: `json-store` godtar ved lesing ugyldige eller omvendte datoer, kategorier utenfor listen og dupliserte id-er, så en håndredigert planfil kan gi feil antall, skjulte aktiviteter eller feil oppslag (medium). Løses samlet på lagringsnivå, ikke i visningskomponentene.
+  evidence: Review PR #13, #22 (M1), #25 og #27 (Sebastian). Foreslått løsning, støttet av Lars 2026-12-05: valider ved lesing med reglene i `shared/` og svar `STORE_CORRUPT` uten å overskrive filen; regresjonstest for hvert tilfelle. Presisering av AD-3 som avklares med Elias (arkitektur). Erstatter de enkeltvise punktene om dette. Ingen implementering nå. Bare håndredigerte filer rammes.
 
 ## Deferred from: manuell kontroll (2026-12-05) of spec-1-5-opprette-aktivitet-i-skjema.md
 
@@ -115,15 +246,56 @@
   evidence: Manuell kontroll av Lars 2026-12-05 i Edge på `d3394eb`, gjentatt test: Narrator leste starten av nettsiden, med årshjulet og «Ny aktivitet», men ikke stripen. D3b (knappenavn i stripen) er ikke særskilt bekreftet. Årsaken er ikke undersøkt. Lars: ingen kodeendring nå; vurderes sammen med de øvrige tilgjengelighetsfunnene før endelig godkjenning. Ansvar: Lars.
   status: Rettet 2026-12-06 under mandat B9 (meldingen settes inn to animasjonsrammer etter at bakgrunnen er aktiv igjen; se specens Spec Change Log). Gjenstår: Narrator-kontroll i Edge og Chrome (D2 og D3b).
 
+## Deferred from: code review (2026-12-06) of spec-2-5-redigere-aktivitet.md
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-2-5-redigere-aktivitet.md`
+  summary: «Avbryt» lukker uten «Forkaste endringene?» når alle felt er tilbakestilt til startverdiene etter ukjent utfall, selv om det tidligere forsøket kan være lagret (low).
+  evidence: Edge Case Hunter. Samme `erEndret`-regel som i 1.5 (`AktivitetSkjema.lukk`); ikke innført av 2.5.
+## Deferred from: code review of spec-2-2-aktiviteter-i-manedsrutenettet.md (2026-12-06)
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-2-2-aktiviteter-i-manedsrutenettet.md`
+  summary: Den samlede KI-loggen `docs/ki-logg/2026-12-05-implementering-2-2-til-2-6.md` sier «ucommittet» og «ingenting pushet» og dekker flere stories enn 2.2 (low, dokumentasjon).
+  evidence: Funn fra Blind Hunter og Acceptance Auditor; commitene b3fd1f7 og 16bf8d4 er pushet. Må rettes av gruppemedlemmet som kontrollerer KI-loggen før landing.
 ## Deferred from: code review of spec-2-1-zoome-til-manedsvisning-med-iso-uker.md (2026-12-06)
 
 - source_spec: `_bmad-output/implementation-artifacts/spec-2-1-zoome-til-manedsvisning-med-iso-uker.md`
   summary: De fire avvikene i 2.1 (heltalls-ISO-uker uten `date-fns`, `isoUke` gir `{ uke, ar }`, `ukerIManed`, tomt rutenett i tom måned) er godkjent av Lars 2026-12-04, men ikke ført i `epics.md` og arkitekturen (low).
   evidence: `epics.md` og senere stories nevner fortsatt `aar` og `ukerIMaaned`; rettes med `bmad-correct-course` før 2.2 bygger på funksjonene. Elias er bare informert; ingen bekreftelse registrert.
 
-- source_spec: `_bmad-output/implementation-artifacts/spec-3-3b-laste-opp-dokument-og-se-analysen-i-f6.md`
-  summary: Med F7 aktiv i F2 finnes to `h1` (månedsoverskriften i toppfeltet og «Gjennomgang av forslag»).
-  evidence: `Manedsnavigasjon.tsx:52` ligger i toppfeltet, mens `Gjennomgang.tsx` rendrer `h1` i `main`. Midlertidig F7 uten vei ut; rettes sammen med navigasjon i 3.6.
+## Deferred from: code review of spec-2-3-dagsoversikt.md (2026-12-06, B24)
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-2-3-dagsoversikt.md`
+  summary: Radens tilgjengelige navn i dagsoversikten («tittel, fullt kategorinavn, periode») har ikke den synlige koden «[U]» og skilletegnet «·» (WCAG 2.5.3 «label in name»; low–medium). Samme sak som blokkenes navn i 2.2 (`spec-2-2-aktiviteter-i-manedsrutenettet.md`, åpen decision-needed); ikke ført som egen oppføring for 2.2 her.
+  evidence: Funn fra Blind Hunter og Acceptance Auditor. Lars besluttet 2026-12-06 (B19/B20) at tilgjengelige navn for blokker (2.2) og rader (2.3) avklares samlet med Sebastian (UX), særlig forholdet mellom synlig tekst, kategorikoder og WCAG 2.5.3, og at det ikke gjøres kodeendring før avklaringen. Navnet er [FORELØPIG]. Beslutningen regnes ikke som løst.
+
+
+
+## Deferred from: manuell kontroll (2026-12-06) av spec-1-5-opprette-aktivitet-i-skjema.md (testcommit 78f1fee)
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-5-opprette-aktivitet-i-skjema.md`
+  summary: N4 (D3): ved mislykket lagring leser Windows Narrator først sidetittelen «Årshjul – arbeidstittel» fra bakgrunnen, deretter feilmeldingen, selv om skjemaet er åpent (forstyrrende opplesing; lav til medium).
+  evidence: Manuell kontroll av Lars 2026-12-06, Edge 158.0.4370.61, Narrator, commit `78f1fee`. Feilmeldingen ble lest, så AC «kan nås med tastatur og skjermleser» er oppfylt. Automatisk diagnose (Playwright, Edge): DOM-fokus er hele tiden inne i dialogen (`Lagre` → feilmeldingen), bakgrunnen er `inert`, fokus er aldri på `body`. Sannsynlig årsak er Narrators leseposisjon ved programmatisk fokusflytting; ikke bekreftet. Lars' beslutning 2026-12-06: ingen kodeendring nå.
+  status: Utsatt. Følges opp i Story 3.10 (skjermlesersjekklisten). Ansvar: Lars.
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-5-opprette-aktivitet-i-skjema.md`
+  summary: N2 (D2): lagringsbekreftelsen leses automatisk, men med noe forsinkelse når annen opplesing pågår.
+  evidence: Manuell kontroll av Lars 2026-12-06 (Narrator, Edge). D2-rettelsen `d6e211a` virker. Antatt normal køoppførsel i Narrator; ingen handling.
+  status: Notert, ingen handling.
+
+## Deferred from: manuell kontroll (2026-12-06) av spec-1-6-feltvalidering (testcommit 78f1fee)
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-6-feltvalidering-feiloppsummering-og-merknadsgrense.md`
+  summary: N8 (D7): etter «Avbryt» under henting og «Fortsett redigeringen» går Narrator tilbake til bakgrunnen i stedet for skjemaet (lav til medium).
+  evidence: Manuell kontroll av Lars 2026-12-06, Edge 158, Narrator, `78f1fee`. Automatisk diagnose: DOM-fokus går «Hent planen på nytt» → meldingen → «Avbryt» → «Fortsett redigeringen» → «Avbryt», alt inne i dialogen. Antas å ha samme årsak som N4. Lars' beslutning 2026-12-06: ingen kodeendring nå.
+  status: Utsatt. Følges opp i Story 3.10. Ansvar: Lars.
+
+## Deferred from: code review (2026-12-07) of spec-2-1-zoome-til-manedsvisning-med-iso-uker
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-2-1-zoome-til-manedsvisning-med-iso-uker.md`
+  summary: Navigasjonsknappene i månedsnavigasjonen har ingen hover-markering, så det vises ikke at pil og månedsnavn er én kontroll (lav).
+  evidence: `client/src/maned/Manedsnavigasjon.css` har gjennomsiktig kant, bakgrunnsfarge og ingen `:hover`-regel. Fantes også med fire knapper; ny stil er et UX-valg.
+- source_spec: `_bmad-output/implementation-artifacts/spec-2-1-zoome-til-manedsvisning-med-iso-uker.md`
+  summary: Mocken `key-f2-manedsvisning.html` viser fortsatt fire knapper uten åpent oppfølgingspunkt (lav).
+  evidence: Spec Change Log og UX-memloggen 2026-12-07 sier at mocken ikke er endret. Spinene går foran mocken.
 
 - source_spec: `_bmad-output/implementation-artifacts/spec-4-2-tidsgrense-nytt-forsok-og-feilmeldinger-ved-analyse.md`
   summary: F6-kriteriene i Story 4.2 gjenstår: tilstanden for feilet analyse ved `ANALYSIS_TIMEOUT`, «Prøv igjen» og «Lukk»/Esc med fokusretur, og at klientens ventetid (`ANALYSIS_CLIENT_WAIT_MS`) gir samme tilstand (valgt av Elias 2026-12-05).
@@ -156,6 +328,12 @@
   summary: Origin-kontrollen er ikke verifisert i en test på denne branchen (N7).
   evidence: PR #10 er ikke i `main`. Etter at #10 er merget, merges `main` inn og `it.todo` erstattes av testen før storyen settes til ferdig. Eier: Lars.
   status: Lukket 2026-12-06: `main` merget inn og testen skrevet (se specen, N7).
+
+## Story 3.3b (opplasting og F6)
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-3-3b-laste-opp-dokument-og-se-analysen-i-f6.md`
+  summary: Med F7 aktiv i F2 finnes to `h1` (månedsoverskriften i toppfeltet og «Gjennomgang av forslag»).
+  evidence: `Manedsnavigasjon.tsx:52` ligger i toppfeltet, mens `Gjennomgang.tsx` rendrer `h1` i `main`. Midlertidig F7 uten vei ut; rettes sammen med navigasjon i 3.6.
 
 ## Dokumentasjonsoppfølging: godkjent mikrotekst som fortsatt er merket [FORELØPIG] (notert 2026-12-08)
 

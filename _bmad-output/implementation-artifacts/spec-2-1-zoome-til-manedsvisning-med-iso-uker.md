@@ -102,6 +102,36 @@ Valg tatt under implementeringen der spesifikasjonen ikke sier noe (ikke gjennom
 
 **2026-12-04 – godkjent ved CHECKPOINT 1 av Lars Tellef Risøy.** «Story 2.1 ved CHECKPOINT 1, inkludert spesifikasjonen, samtlige dokumenterte avvik, heltallsbasert ISO-ukeberegning, fokushåndtering og stabling på 1.5. Dokumenter nødvendige presiseringer gjennom bmad-correct-course. Ingen ny forhåndsbekreftelse fra Elias er nødvendig innenfor vedtatt arkitektur.» Godkjenningen erstatter vilkåret om arkitekturavklaring 2026-12-03. Kontrollert: `date-fns` står i arkitekturspinens teknologitabell, ikke i noen AD-regel; AD-5 følges. Elias informeres; ingen bekreftelse fra Elias er registrert.
 
+**2026-12-07 – UX-presisering: én knapp per retning i månedsnavigasjonen.**
+
+- **Observasjon (menneskelig test, Lars Tellef Risøy):** månedsnavnet og pilen i samme retning utfører samme handling. Kontrollert mot koden: fire knapper og fire tabulatorstopp i alle bredder.
+- **Beslutning:** Lars Tellef Risøy 2026-12-07. Venstrepil og forrige månedsnavn er én knapp, neste månedsnavn og høyrepil er én knapp. Gjeldende måned er fortsatt sidetittel.
+- **Godkjenning fra UX-ansvarlig:** Sebastian Byfuglien har gitt **muntlig** godkjenning samme dag til å endre dette, gjengitt av Lars. Ingen skriftlig bekreftelse fra Sebastian foreligger.
+- **Begrunnelse:** fjerner dobbeltheten, gir ett tabulatorstopp per retning og større klikkmål, og pilen kan ikke brytes bort fra navnet i smale vinduer.
+- **Vurdering:** presisering innenfor vedtatte rammer. `epics.md` Story 2.1 og UX-DR20, `DESIGN.md` og `EXPERIENCE.md` › Periodenavigasjon fastsetter formen «◀ Februar 2026 | Mars 2026 | April 2026 ▶», navigasjon med ◀/▶ og tilgjengelige navn, ikke antall knapper. Ingen AC- eller PRD-endring (FR-10). Mocken `key-f2-manedsvisning.html` viser fortsatt fire knapper og er ikke endret.
+- **Tilgjengelige navn** er uendret («Forrige måned: Februar 2026», «Neste måned: April 2026») og inneholder den synlige teksten (WCAG 2.5.3). De egne navneknappene, med bare månedsnavnet som navn, finnes ikke lenger. «◀», «▶» og «nabonavn» i oppgaver og kriterier over viser nå til delene av samme knapp.
+- **Stil:** minstebredden fra 1440 px er `calc(9em + var(--space-target-min))`, siden knappen også holder pilen. Beslutningspunktet om `em`-bredder under «Review Findings» er fortsatt åpent.
+- **Ikke endret:** kalenderårvelgeren i F1 (Story 1.3) har eget mønster og omfattes ikke av godkjenningen.
+- **Verifisert (agent):** test først (5 tester feilet før endringen); `npm run typecheck` grønn, `npm test -- --maxWorkers=1` 1180 grønne (43 filer), `npm run build` grønn. Hodeløs Edge mot demoserver på port 3217: ett tabulatorstopp per retning, fokus på sidetittelen etter Enter, målt ved 1920, 1440, 1366, 800, 480 og 360 px. Endringen er ikke gjennomgått med `bmad-code-review`, og manuelle kontroller med tastatur og Narrator må gjøres på nytt.
+
+**2026-12-07 (kveld) – UX-presisering: stabil klikkflate også ved 1366 px.**
+
+- **Observasjon (menneskelig test, G5):** ved 1366 px flyttet knappene seg når månedsnavnet endret seg.
+- **Beslutning:** Lars Tellef Risøy og Sebastian Byfuglien 2026-12-07 (Sebastians godkjenning muntlig, gjengitt av Lars): den stabile klikkflaten videreføres fra 1440 til 1366 px; én knapp og ett tabulatorstopp per retning; pilen kan flytte seg litt inne i knappen.
+- **Endring:** media-spørringen gjelder fra 1366 px. Minstebreddene er redusert til `calc(7.6em + var(--space-target-min))` og `8.25em`, slik at produktnavn, navigasjon og knapper fortsatt får plass på én linje ved 1366 px (demo-merket brytes til linje 2; marginen er noen få px). Fokuslogikken er uendret.
+- **Verifisert (agent):** test først (1 test feilet); `npm run typecheck`, `npm test` (1312 grønne) og `npm run build` grønne. Hodeløs Edge, demoserver, 13 månedsbytter per bredde: ved 1920, 1440 og 1366 px står begge knappene, «Til årsvisning» og «Ny aktivitet» stille, og lengste navn (173,6 px) får plass i 181 px; ingen horisontal rulling ved 1365, 800, 480 og 360 px.
+- **Gjenstår:** menneskelig etterkontroll (G5) ved 1366 og 1440 px, og `bmad-code-review` i fersk økt.
+
+### Review Findings (bmad-code-review 2026-12-07, `403e3bb`)
+
+Fire lag i ferske contexts (KI). Omfanget og rettingen av relevante funn er bestilt av Lars i nattmandatet; checkpoint i steg 1 er ikke bekreftet særskilt. Status er ikke endret.
+
+- [x] [Review][Patch] Testen godtok hvilken som helst `em`-bredde [tests/client/Manedsnavigasjon.test.tsx] — nedre grense lagt til
+- [x] [Review][Patch] CSS-kommentaren lovet mer enn målt (demo-merket brytes) og testkommentaren hadde en udokumentert påstand
+- [ ] [Review][Defer] Layout kan bare verifiseres i nettleser — dekkes av G5-etterkontrollen (1366, 1440 og 1920 px, med rullefelt, også pilplasseringen)
+
+**Avvist:** under 1366 CSS-px (også ved skalering) flytter knappene seg fortsatt (utenfor godkjenningen); memlog-datofelt (kosmetisk). Det åpne beslutningspunktet om `em`-bredder gjelder nå 7.6em/8.25em fra 1366 px.
+
 ## Review Triage Log
 
 Review 2026-12-04, tre lag (BH = Blind Hunter, EC = Edge Case Hunter, VG = Verification Gap). Ingen `high` eller `medium`; ingen `intent_gap` eller `bad_spec`.
@@ -150,6 +180,23 @@ Code review 2026-12-06 (andre runde; `bmad-code-review`, fire lag som underagent
 
 **Etterkontroll av prosessavvik (2026-12-06).** Reviewen (bmad-code-review, natt til 2026-12-06) hoppet over workflowens CHECKPOINT i steg 1 og HALT-ene i steg 4 under forhåndsgodkjenningen B11, og satte status `review` der steg 6 ville satt `done`. Lars Tellef Risøy valgte 2026-12-06 etterkontroll framfor ny review, og bekreftet samme dag patchhåndteringen (de tre patchene over). Status står som `review` selv om decision-needed (B18) er åpen; det avviker fra workflowen og avklares når Sebastian har tatt stilling til B18.. Statusregelen er presisert av Lars samme dag: når alle patcher og decision-needed er løst, settes `review`; `done` først når prosjektets DoD er oppfylt. Bekreftelsen er lagt fram av KI-agenten som et eget stoppunkt; den er ikke etterkonstruert som om stoppene ble holdt i reviewen.
 
+### Review Findings
+
+Code review 2026-12-07 (`bmad-code-review`, diff `a4140dd..073d2bf`, 8 filer; CHECKPOINT i steg 1 bekreftet av Lars Tellef Risøy). Fire lag: Blind Hunter, Edge Case Hunter (ingen funn), Verification Gap (ingen funn), Acceptance Auditor (ingen brudd på kriteriene, matrisen eller de fryste rammene).
+
+- [x] [Review][Decision] Pilene flytter seg sideveis fra 1440 px når månedsnavnet skifter (low) — pil og navn midtstilles nå samlet i en plass med fast minstebredde; før hadde pilen egen knapp utenfor navneplassen og sto stille. Valg: godta, eller feste pilen i ytterkanten av knappen. [client/src/maned/Manedsnavigasjon.css:15,47-49] **Avgjort av Lars Tellef Risøy 2026-12-07:** «Alternativ 1. Jeg godtar løsningen foreløpig. Kontroller pilenes plassering visuelt under G5 på oppdatert stabel.» Ingen kodeendring. Oppfølging: visuell kontroll av pilenes plassering under G5 (ikke utført).
+- [x] [Review][Patch] `updated: 2026-12-07T21:00` er senere enn commiten som skrev det (`5fceb39`, 20:31) [_bmad-output/planning-artifacts/ux-designs/ux-G99-byfuglien-risoy-sonsteng-2026-11-02/.memlog.md:3]
+- [x] [Review][Patch] Åpent punkt navngir KI-loggutkastet uten plassering; det ligger utenfor repoet i `parallellspor-etterproving-2026-12-06/KI-logg-og-prosess/` [.logs/lars-tellef-risoy/issues.md:117]
+- [x] [Review][Defer] Navigasjonsknappene har ingen hover-markering, så det vises ikke at pil og navn er én kontroll [client/src/maned/Manedsnavigasjon.css:11-28] — deferred: fantes før endringen; ny stil er et UX-valg
+- [x] [Review][Defer] Mocken `key-f2-manedsvisning.html` viser fortsatt fire knapper, og ingen åpent punkt følger det opp [mockups/key-f2-manedsvisning.html] — deferred: endrer et planleggingsartefakt; spinene går foran mocken
+
+**Avvist (4):**
+
+- Narrator mangler i de åpne punktene — `false`: G3 omfatter Narrator (se «Review Findings» 2026-12-06), og Spec Change Log sier at Narrator må gjøres på nytt.
+- Målingene ved seks bredder har ikke noe nedtegnet resultat, og CSS-kommentaren om 1366 px er skrevet for de gamle breddene — første del rettes bare ved å endre spesifikasjonen; andre del `maybe-false` (low om den stemmer: plassene er 4 px smalere hver; avgjøres ved måling i nettleser).
+- Prøvesammenslåingen mangler SHA, og «fra 2.3» er ikke bekreftet — `false` for skaden: radene finnes i `origin/feat/2-3-dagsoversikt` og senere, ikke i 2.2.
+- Beslutningspunktet om `em`-bredder beskriver gammel CSS (9em, nå `calc(9em + var(--space-target-min))`) — rettes bare ved å endre spesifikasjonen; ny verdi står i Spec Change Log 2026-12-07.
+
 ## Design Notes
 
 - **Avgjort av agenten innenfor Lars' utvidede forhåndsgodkjenning 2026-12-02 (ikke gjennomlest):** plasseringen av «Valgt:» (under hjulet, ikke i sektoren), fokus etter «Til årsvisning», spesifikasjonens lengde (ikke talt) og rekkefølgen under.
@@ -181,3 +228,5 @@ Endrer levert atferd: lenken «Gå til ‹år›» fra Story 1.5 erstattes av «
 - Bare tastatur: F1 → F2 → over årsskiftet → F1; synlig fokus og tabulatorrekkefølge; ingen fokusring etter museklikk
 - Windows Narrator: sidetittel, navigasjonsknapper, kolonne- og radoverskrifter, markert måned
 - NFR-6: visningsbytte under 1 s med testmengden i testplanen (OQ-10, åpen)
+
+Steg 7 (Lars 2026-12-07): valg 3, ferdig; workflowen er avsluttet. Status beholdes som `review`.

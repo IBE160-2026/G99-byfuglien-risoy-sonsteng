@@ -45,7 +45,8 @@
 .arshjul__ar,
 .arshjul__navn,
 .arshjul__antall,
-.arshjul__ingen {
+.arshjul__ingen,
+.arshjul__ovrige {
   fill: var(--color-text);
   text-anchor: middle;
   dominant-baseline: central;
@@ -63,7 +64,8 @@
   font: var(--font-wheel-count);
 }
 
-.arshjul__ingen {
+.arshjul__ingen,
+.arshjul__ovrige {
   font: var(--font-metadata);
   fill: var(--color-text-muted);
 }
@@ -72,8 +74,31 @@
 .arshjul__ar,
 .arshjul__navn,
 .arshjul__antall,
-.arshjul__ingen {
+.arshjul__ingen,
+.arshjul__ovrige {
   font-variant-numeric: tabular-nums;
+}
+
+/* The badges' area is wider than the badges; the pointer goes to the sector under it.
+   Visible overflow: a code or a number is never cut, also with enlarged text. */
+.arshjul__merkeflate {
+  overflow: visible;
+  pointer-events: none;
+}
+
+.arshjul__merker {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-1);
+  height: 100%;
+}
+
+/* In the wheel only: half a step more than --space-1 at the sides, so two badges with
+   three digits fit side by side in a sector. Never squeezed narrower than the text. */
+.arshjul__merker .kategorimerke {
+  flex: none;
+  padding: 0 calc(var(--space-1) * 1.5);
 }
 
 /* The global focus style would draw a rectangle around the sector; the ring below replaces it. */

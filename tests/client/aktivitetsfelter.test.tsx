@@ -1,5 +1,5 @@
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { Datofelt } from '../../client/src/aktivitet/felter/Datofelt';
 import { Kategorifelt } from '../../client/src/aktivitet/felter/Kategorifelt';
@@ -11,6 +11,14 @@ import { KATEGORIER } from '../../shared/kategorier';
 afterEach(() => {
   cleanup();
 });
+
+/** Releases the mouse button and lets what waited for it happen. */
+async function slipp(slik: () => void = () => fireEvent.mouseUp(document.body)) {
+  slik();
+  await act(() => new Promise<void>((ferdig) => setTimeout(ferdig, 0)));
+}
+
+const teller = () => screen.getByText(/ · maks 5.000 tegn$/);
 
 describe('Tekstfelt', () => {
   it('har synlig etikett, viser startverdien og melder endringer', () => {
@@ -131,7 +139,7 @@ describe('sperrede felt', () => {
     const felt = screen.getByRole<HTMLTextAreaElement>('textbox');
     expect(felt.readOnly).toBe(true);
     expect(felt.hasAttribute('disabled')).toBe(false);
-    expect(felt.getAttribute('aria-describedby')).toBe(ARSAK);
+    expect(felt.getAttribute('aria-describedby')).toBe(`${teller().id} ${ARSAK}`);
     fireEvent.change(felt, { target: { value: 'Endret' } });
     expect(onEndre).not.toHaveBeenCalled();
     expect(felt.value).toBe('a\n\nb');
@@ -337,6 +345,15 @@ describe('Datofelt med datovelger', () => {
     apneVelger();
     const rader = within(screen.getByRole('grid')).getAllByRole('row');
     expect([...rader[0]!.querySelectorAll('th')].map((th) => th.textContent)).toEqual(['Ma', 'Ti', 'On', 'To', 'Fr', 'Lø', 'Sø']);
+    expect([...rader[0]!.querySelectorAll('th')].map((th) => th.getAttribute('abbr'))).toEqual([
+      'mandag',
+      'tirsdag',
+      'onsdag',
+      'torsdag',
+      'fredag',
+      'lørdag',
+      'søndag',
+    ]);
     expect([...rader[1]!.querySelectorAll('td')].map((td) => td.textContent)).toEqual(['', '1', '2', '3', '4', '5', '6']);
     expect(within(screen.getByRole('grid')).getAllByRole('button')).toHaveLength(31);
     expect(rader.every((rad) => rad.children.length === 7)).toBe(true);
@@ -444,7 +461,7 @@ describe('Datofelt med datovelger', () => {
     expect(onLukk).toHaveBeenCalledTimes(1);
   });
 
-  it('lukkes av et nytt trykk på knappen, av klikk utenfor og når fokus går ut av feltet', () => {
+  it('lukkes av et nytt trykk på knappen, av klikk utenfor og når fokus går ut av feltet', async () => {
     render(
       <>
         <ProveDatofelt />
@@ -459,6 +476,9 @@ describe('Datofelt med datovelger', () => {
     fireEvent.mouseDown(screen.getByText('Desember 2026'));
     expect(velger()).not.toBeNull();
     fireEvent.mouseDown(utenfor);
+    // The picker is in the document flow: closing it before the release would move what is pressed.
+    expect(velger()).not.toBeNull();
+    await slipp();
     expect(velger()).toBeNull();
     apneVelger();
     // Some browsers give no target when a button is pressed with the mouse.
@@ -531,7 +551,7 @@ describe('Datofelt med datovelger', () => {
 
   it.each(['2. desember 2026', 'Neste måned'])(
     'holder fokus i modalen ved museklikk på bakgrunnen med fokus på «%s» i velgeren',
-    (navn) => {
+    async (navn) => {
       render(
         <Modal tittel="Prøve" onLukk={vi.fn()}>
           <ProveDatofelt />
@@ -541,12 +561,13 @@ describe('Datofelt med datovelger', () => {
       screen.getByRole('button', { name: navn }).focus();
       // The layer prevents the default action, so only the code moves focus.
       expect(fireEvent.mouseDown(screen.getByRole('dialog').parentElement!)).toBe(false);
+      await slipp();
       expect(velger()).toBeNull();
       expect(document.activeElement).toBe(velgerknapp());
     },
   );
 
-  it('flytter ikke fokus som står utenfor velgeren når den lukkes av et klikk utenfor', () => {
+  it('flytter ikke fokus som står utenfor velgeren når den lukkes av et klikk utenfor', async () => {
     render(
       <>
         <ProveDatofelt />
@@ -556,6 +577,7 @@ describe('Datofelt med datovelger', () => {
     fireEvent.click(velgerknapp());
     datofelt().focus();
     fireEvent.mouseDown(screen.getByRole('button', { name: 'Utenfor' }));
+    await slipp();
     expect(velger()).toBeNull();
     expect(document.activeElement).toBe(datofelt());
   });
@@ -573,5 +595,151 @@ describe('Datofelt med datovelger', () => {
     expect(datofelt().getAttribute('aria-describedby')).toBe(
       screen.getByText('! Må rettes: Mangler – startdato er ikke fylt ut').id,
     );
+  });
+});
+
+describe('forlatt felt (Story 1.6)', () => {
+  const felter = [
+    ['Tekstfelt', 'textbox', (p: object) => <Tekstfelt etikett="Felt" verdi="" onEndre={vi.fn()} {...p} />],
+    ['Kategorifelt', 'combobox', (p: object) => <Kategorifelt etikett="Felt" verdi="" onEndre={vi.fn()} {...p} />],
+    ['Merknadsfelt', 'textbox', (p: object) => <Merknadsfelt etikett="Felt" verdi="" onEndre={vi.fn()} {...p} />],
+    ['Datofelt', 'textbox', (p: object) => <Datofelt etikett="Felt" feltnavn="startdato" idag="2026-12-02" verdi="" onEndre={vi.fn()} {...p} />],
+  ] as const;
+
+  it.each(felter)('%s gir kontrollen til ref og melder fra når fokus går ut', (_navn, rolle, felt) => {
+    const onForlat = vi.fn();
+    const ref = vi.fn();
+    render(
+      <>
+        {felt({ onForlat, ref })}
+        <button type="button">Utenfor</button>
+      </>,
+    );
+    const kontroll = screen.getByRole(rolle, { name: 'Felt' });
+    expect(ref).toHaveBeenLastCalledWith(kontroll);
+    const utenfor = screen.getByRole('button', { name: 'Utenfor' });
+    act(() => kontroll.focus());
+    act(() => utenfor.focus());
+    expect(onForlat).toHaveBeenCalledExactlyOnceWith(utenfor);
+    // Focus lost to the page is also leaving.
+    act(() => kontroll.focus());
+    act(() => kontroll.blur());
+    expect(onForlat).toHaveBeenLastCalledWith(null);
+    expect(onForlat).toHaveBeenCalledTimes(2);
+  });
+
+  it.each(felter)('%s er ikke forlatt når bare vinduet mister fokus', (_navn, rolle, felt) => {
+    const onForlat = vi.fn();
+    render(felt({ onForlat }));
+    const kontroll = screen.getByRole(rolle, { name: 'Felt' });
+    act(() => kontroll.focus());
+    // The browser sends blur, but the element stays the active one.
+    fireEvent.focusOut(kontroll, { relatedTarget: null });
+    expect(onForlat).not.toHaveBeenCalled();
+  });
+
+  it('datofeltet er ikke forlatt mellom tekst, datovelgerknapp og velger', () => {
+    const onForlat = vi.fn();
+    const onEndre = vi.fn();
+    render(
+      <>
+        <Datofelt etikett="Startdato (obligatorisk)" feltnavn="startdato" idag={IDAG} verdi="" onEndre={onEndre} onForlat={onForlat} />
+        <button type="button">Utenfor</button>
+      </>,
+    );
+    act(() => datofelt().focus());
+    act(() => velgerknapp().focus());
+    fireEvent.click(velgerknapp()); // the picker takes focus
+    trykk('ArrowDown');
+    act(() => screen.getByRole('button', { name: 'Neste måned' }).focus());
+    fireEvent.click(dag('9. desember 2026'));
+    expect(onEndre).toHaveBeenCalledExactlyOnceWith('09.12.2026');
+    expect(velger()).toBeNull();
+    expect(document.activeElement).toBe(velgerknapp());
+    act(() => datofelt().focus());
+    expect(onForlat).not.toHaveBeenCalled();
+    act(() => screen.getByRole('button', { name: 'Utenfor' }).focus());
+    expect(onForlat).toHaveBeenCalledTimes(1);
+  });
+
+  it.each([
+    ['mouseup', () => fireEvent.mouseUp(document.body)],
+    // The list of a select can keep the mouseup: the next sign of a released button is enough.
+    ['en bevegelse uten knapp nede', () => fireEvent.mouseMove(document.body, { buttons: 0 })],
+    ['et tastetrykk', () => fireEvent.keyDown(document.body, { key: 'a' })],
+  ])('datovelgeren lukkes først etter %s når fokus går ut mens museknappen er nede', async (_navn, slik) => {
+    render(
+      <>
+        <ProveDatofelt />
+        <button type="button">Utenfor</button>
+      </>,
+    );
+    const utenfor = screen.getByRole('button', { name: 'Utenfor' });
+    apneVelger();
+    fireEvent.mouseDown(utenfor, { buttons: 1 });
+    act(() => utenfor.focus());
+    fireEvent.mouseMove(utenfor, { buttons: 1 });
+    expect(velger()).not.toBeNull();
+    slik();
+    // The click comes right after the release, before anything may move.
+    expect(velger()).not.toBeNull();
+    await slipp(() => undefined);
+    expect(velger()).toBeNull();
+  });
+});
+
+describe('museklikk i feltgruppen (Story 1.6)', () => {
+  const feil = { status: 'ugyldig', arsak: 'x' } as const;
+  /** The dialog around the form can take focus; it must not count as a control of the field. */
+  const iDialog = (felt: ReactNode) => render(<div tabIndex={-1}>{felt}</div>);
+  /** False when the default action, moving focus, is prevented. */
+  const trykkPa = (element: Element) => fireEvent.mouseDown(element);
+
+  it.each([
+    ['Tekstfelt', 'textbox', <Tekstfelt etikett="Felt" verdi="" onEndre={vi.fn()} feil={feil} />],
+    ['Kategorifelt', 'combobox', <Kategorifelt etikett="Felt" verdi="" onEndre={vi.fn()} feil={feil} />],
+    ['Merknadsfelt', 'textbox', <Merknadsfelt etikett="Felt" verdi="" onEndre={vi.fn()} feil={feil} />],
+    ['Datofelt', 'textbox', <Datofelt etikett="Felt" feltnavn="startdato" idag="2026-12-02" verdi="" onEndre={vi.fn()} feil={feil} />],
+  ] as const)('%s: etikett, melding og ramme flytter ikke fokus; kontrollen virker som før', (_navn, rolle, felt) => {
+    const { container } = iDialog(felt);
+    expect(trykkPa(screen.getByText('Felt'))).toBe(false);
+    expect(trykkPa(screen.getByText('! Må rettes: Ugyldig – x'))).toBe(false);
+    expect(trykkPa(container.querySelector('.felt-gruppe')!)).toBe(false);
+    expect(trykkPa(container.querySelector('.felt-gruppe__ramme')!)).toBe(false);
+    const teller = container.querySelector('.felt-gruppe__teller');
+    if (teller) expect(trykkPa(teller)).toBe(false);
+    expect(trykkPa(screen.getByRole(rolle, { name: 'Felt' }))).toBe(true);
+  });
+
+  it('datovelgerknappen, tegnet i den og dagene i velgeren virker som før', () => {
+    iDialog(<ProveDatofelt />);
+    expect(trykkPa(velgerknapp())).toBe(true);
+    expect(trykkPa(velgerknapp().firstElementChild!)).toBe(true);
+    fireEvent.click(velgerknapp());
+    expect(trykkPa(dag('3. desember 2026'))).toBe(true);
+    expect(trykkPa(screen.getByRole('button', { name: 'Neste måned' }))).toBe(true);
+  });
+});
+
+describe('tegnteller (Story 1.6)', () => {
+  const merknad = (verdi: string, resten: object = {}) => <Merknadsfelt etikett="Merknader (valgfritt)" verdi={verdi} onEndre={vi.fn()} {...resten} />;
+
+  it('står under feltet i metadata-typografi, beskriver det og annonseres ikke', () => {
+    const { rerender } = render(merknad(''));
+    const felt = screen.getByRole('textbox');
+    expect(teller().textContent).toBe('0 tegn · maks 5\u00a0000 tegn');
+    expect(teller().classList.contains('metadata')).toBe(true);
+    expect(teller().closest('[aria-live], [role="status"], [role="alert"]')).toBeNull();
+    expect(felt.getAttribute('aria-describedby')).toBe(teller().id);
+    expect(felt.compareDocumentPosition(teller()) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    rerender(merknad('a'.repeat(5120)));
+    expect(teller().textContent).toBe('120 tegn over grensen · maks 5\u00a0000 tegn');
+  });
+
+  it('beskriver feltet sammen med feltmeldingen og sperreårsaken, i den rekkefølgen', () => {
+    const feil = { status: 'ugyldig', arsak: 'x' } as const;
+    render(merknad('', { feil, sperretArsakId: ARSAK }));
+    const melding = screen.getByText('! Må rettes: Ugyldig – x');
+    expect(screen.getByRole('textbox').getAttribute('aria-describedby')).toBe(`${teller().id} ${melding.id} ${ARSAK}`);
   });
 });

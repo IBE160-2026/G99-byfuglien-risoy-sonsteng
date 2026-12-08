@@ -1,7 +1,9 @@
+import type { ComponentProps } from 'react';
 import type { Aktivitet } from '../../../shared/api';
 import { bererAr, bererManed, formaterPeriode, manedFor, type Maned } from '../../../shared/dato';
 import { manedOgAr } from '../felles/manednavn';
 import { Meldingsstripe } from '../felles/Meldingsstripe';
+import type { Slettemelding } from './Slettebekreftelse';
 import './LagretMelding.css';
 
 /** The period shown: a calendar year, or one month of it in the month view. */
@@ -11,24 +13,31 @@ export interface VistPeriode {
 }
 
 interface LagretMeldingProps {
-  /** The activity just saved, or null when there is no message. */
+  /** The activity just saved, or null when there is no such message. */
   aktivitet: Aktivitet | null;
+  /** What happened to a deleted activity; the owner gives at most one of the two messages. */
+  slettemelding?: Slettemelding | null;
   vist: VistPeriode;
   /** Opens the month view. */
   onApneManed: (maned: Maned) => void;
-  onLukk: () => void;
+  onLukk: ComponentProps<typeof Meldingsstripe>['onLukk'];
 }
 
 /**
- * The message strip after a new activity. Render it permanently. It is worked
- * out from the shown period, so the added sentence and the link follow the view
- * and disappear when a period with the activity is shown.
+ * The message strip after a new or a deleted activity, one live region for both.
+ * Render it permanently. The message about a new activity is worked out from the
+ * shown period, so the added sentence and the link follow the view and disappear
+ * when a period with the activity is shown.
  */
-export function LagretMelding({ aktivitet, vist, onApneManed, onLukk }: LagretMeldingProps) {
+export function LagretMelding({ aktivitet, slettemelding, vist, onApneManed, onLukk }: LagretMeldingProps) {
   return (
     <Meldingsstripe onLukk={onLukk}>
       {/* Keyed, so a new save is new content to the live region also when the text is the same. */}
-      {aktivitet && <Innhold key={aktivitet.id} aktivitet={aktivitet} vist={vist} onApneManed={onApneManed} />}
+      {slettemelding ? (
+        <span key={`slettet-${slettemelding.id}`}>{slettemelding.tekst}</span>
+      ) : (
+        aktivitet && <Innhold key={aktivitet.id} aktivitet={aktivitet} vist={vist} onApneManed={onApneManed} />
+      )}
     </Meldingsstripe>
   );
 }

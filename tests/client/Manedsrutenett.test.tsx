@@ -1,8 +1,8 @@
-import { cleanup, render, screen, within } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { renderToString } from 'react-dom/server';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { Manedsrutenett } from '../../client/src/maned/Manedsrutenett';
 import type { Aktivitet } from '../../shared/api';
 import { aktivitet } from './planeksempler';
@@ -11,8 +11,27 @@ afterEach(() => {
   cleanup();
 });
 
-function vis(ar: number, maned: number, aktiviteter: Aktivitet[] = []) {
-  return render(<Manedsrutenett ar={ar} maned={maned} aktiviteter={aktiviteter} />);
+const ingenting = () => {};
+
+function rutenett(ar: number, maned: number, aktiviteter: Aktivitet[] = [], kall: Partial<Kall> = {}) {
+  return (
+    <Manedsrutenett
+      ar={ar}
+      maned={maned}
+      aktiviteter={aktiviteter}
+      onApneAktivitet={kall.apneAktivitet ?? ingenting}
+      onApneDag={kall.apneDag ?? ingenting}
+    />
+  );
+}
+
+interface Kall {
+  apneAktivitet: (id: string, utloser: HTMLElement) => void;
+  apneDag: (dato: string, utloser: HTMLElement) => void;
+}
+
+function vis(ar: number, maned: number, aktiviteter: Aktivitet[] = [], kall: Partial<Kall> = {}) {
+  return render(rutenett(ar, maned, aktiviteter, kall));
 }
 
 const tabell = () => screen.getByRole('table');
@@ -95,11 +114,162 @@ describe('månedsrutenettet', () => {
     expect(radMed(dato)).toBe(uke);
   });
 
-  it('har ingen knapper eller aktiviteter (Story 2.2)', () => {
-    const enAktivitet = aktivitet('2026-03-18');
-    vis(2026, 3, [enAktivitet]);
+  it('har ingen knapper i en tom måned', () => {
+    vis(2026, 3);
     expect(within(tabell()).queryAllByRole('button')).toHaveLength(0);
-    expect(document.body.textContent).not.toContain(enAktivitet.tittel);
+  });
+});
+
+const med = (tittel: string, startdato: string, sluttdato: string = startdato): Aktivitet => ({
+  ...aktivitet(startdato, sluttdato),
+  tittel,
+  kategori: 'Ø',
+});
+
+const celle = (dato: string) => tabell().querySelector(`time[datetime="${dato}"]`)!.closest('td')!;
+const knapper = (element: Element) => [...element.querySelectorAll('button')];
+const tekster = (element: Element) => knapper(element).map((k) => k.textContent);
+/** The number of days a block covers, as the style reads it. */
+const dager = (k: HTMLElement) => Number(k.style.getPropertyValue('--blokk-dager'));
+
+describe('månedsrutenettet: aktiviteter', () => {
+  it('viser «Skyteøvelse [Ø]» i cellen 24.03 i uke 13, med tilgjengelig navn', () => {
+    vis(2026, 3, [med('Skyteøvelse', '2026-03-24')]);
+    const blokk = screen.getByRole('button', { name: 'Skyteøvelse [Ø], Øvelser og oppdrag, 24.03.2026' });
+    expect(blokk.textContent).toBe('Skyteøvelse [Ø]');
+    expect(blokk.closest('td')).toBe(celle('2026-03-24'));
+    expect(radMed('2026-03-24')).toBe('Uke 13');
+    expect(within(tabell()).getAllByRole('button')).toEqual([blokk]);
+  });
+
+  it('har én blokk per ukerad i startdagens celle, over bare dagene i raden', () => {
+    vis(2026, 3, [med('Vinterøvelse', '2026-03-02', '2026-03-13')]);
+    expect(tekster(celle('2026-03-02'))).toEqual(['Vinterøvelse [Ø] forts. →']);
+    expect(tekster(celle('2026-03-09'))).toEqual(['← forts. Vinterøvelse [Ø]']);
+    expect(knapper(tabell()).map(dager)).toEqual([7, 5]);
+  });
+
+  it.each([
+    ['2026-09-29', '2026-10-02', [[2026, 9], [2026, 10]], 'Uke 40'],
+    ['2026-12-30', '2027-01-02', [[2026, 12], [2027, 1]], 'Uke 53'],
+  ] as const)('viser %s–%s over alle fire dager i begge månedene', (startdato, sluttdato, maneder, uke) => {
+    const aktiviteter = [med('Over skillet', startdato, sluttdato)];
+    for (const [ar, maned] of maneder) {
+      vis(ar, maned, aktiviteter);
+      const [blokk, ...flere] = knapper(tabell());
+      expect(flere).toEqual([]);
+      expect(blokk!.closest('td')).toBe(celle(startdato));
+      expect(radMed(startdato)).toBe(uke);
+      expect(dager(blokk!)).toBe(4);
+      cleanup();
+    }
+  });
+
+  it('viser ikke en aktivitet som bare ligger i nabomånedens dager (M6-1)', () => {
+    vis(2026, 3, [med('April', '2026-04-01', '2026-04-02')]);
+    expect(within(tabell()).queryAllByRole('button')).toHaveLength(0);
+  });
+
+  it.each([
+    [2, 2, []],
+    [3, 2, ['+1 flere']],
+    [5, 2, ['+3 flere']],
+  ])('%i aktiviteter på en dag gir %i blokker og knappene %j', (antall, blokker, flere) => {
+    vis(2026, 3, Array.from({ length: antall }, (_, n) => med(`A${n}`, '2026-03-18')));
+    const alle = tekster(celle('2026-03-18'));
+    expect(alle.slice(0, blokker)).toEqual(['A0 [Ø]', 'A1 [Ø]']);
+    expect(alle.slice(blokker)).toEqual(flere);
+    expect(within(tabell()).getAllByRole('button')).toHaveLength(alle.length);
+  });
+
+  it.each([
+    [5, '2026-03-18', '+3 flere aktiviteter onsdag 18. mars 2026'],
+    [3, '2026-03-12', '+1 flere aktivitet torsdag 12. mars 2026'],
+    [4, '2026-03-02', '+2 flere aktiviteter mandag 2. mars 2026'],
+    [4, '2026-03-01', '+2 flere aktiviteter søndag 1. mars 2026'],
+  ])('%i aktiviteter %s gir knappen «%s»', (antall, dato, navn) => {
+    vis(2026, 3, Array.from({ length: antall }, () => aktivitet(dato)));
+    const knapp = screen.getByRole('button', { name: navn });
+    expect(knapp.getAttribute('type')).toBe('button');
+    expect(knapp.closest('td')).toBe(celle(dato));
+  });
+
+  it('har ingen «+N flere» på dager utenfor måneden', () => {
+    vis(2026, 3, [1, 2, 3].map((n) => med(`A${n}`, '2026-02-28', '2026-03-01')));
+    expect(tekster(celle('2026-02-28'))).toEqual(['A1 [Ø]', 'A2 [Ø]']);
+    expect(tekster(celle('2026-03-01'))).toEqual(['+1 flere']);
+  });
+
+  it('har knappene i datorekkefølge: ukerad, mandag–søndag, blokker og så «+N flere»', () => {
+    vis(2026, 3, [
+      med('Sen', '2026-03-18'),
+      med('Lang', '2026-03-17', '2026-03-19'),
+      med('Tidlig', '2026-03-18'),
+      med('Skjult', '2026-03-18'),
+      med('Forst', '2026-03-03'),
+      med('Torsdag', '2026-03-19'),
+    ]);
+    expect(tekster(tabell())).toEqual([
+      'Forst [Ø]',
+      'Lang [Ø]',
+      'Sen [Ø]',
+      '+2 flere',
+      'Torsdag [Ø]',
+    ]);
+    // The tab order is the order in the document.
+    expect(knapper(tabell()).every((k) => !k.hasAttribute('tabindex'))).toBe(true);
+  });
+
+  it('legger blokkene i hver sin linje, den første i rekkefølgen øverst', () => {
+    vis(2026, 3, [med('B', '2026-03-18'), med('A', '2026-03-18'), med('C', '2026-03-18')]);
+    expect(knapper(celle('2026-03-18')).map((k) => [k.textContent, k.style.gridRow])).toEqual([
+      ['A [Ø]', '2'],
+      ['B [Ø]', '3'],
+      ['+1 flere', ''],
+    ]);
+  });
+
+  it('sier i ord at en blokk med sen start har startet tidligere', () => {
+    vis(2026, 3, [med('P', '2026-03-09'), med('Q', '2026-03-09'), med('X', '2026-03-09', '2026-03-11'), med('Y', '2026-03-11')]);
+    expect(tekster(celle('2026-03-09'))).toEqual(['P [Ø]', 'Q [Ø]', '+1 flere']);
+    expect(tekster(celle('2026-03-10'))).toEqual(['← forts. X [Ø]']);
+    expect(tekster(celle('2026-03-11'))).toEqual(['Y [Ø]']);
+    expect(knapper(celle('2026-03-10'))[0]!.getAttribute('aria-label')).toBe(
+      'X [Ø], Øvelser og oppdrag, 09.03.2026–11.03.2026, startet tidligere',
+    );
+  });
+
+  it('kaller onApneAktivitet og onApneDag med knappen som utløste dem', () => {
+    const apneAktivitet = vi.fn();
+    const apneDag = vi.fn();
+    const planen = [med('A', '2026-03-18'), med('B', '2026-03-18'), med('C', '2026-03-18')];
+    vis(2026, 3, planen, { apneAktivitet, apneDag });
+    const [a, , flere] = knapper(celle('2026-03-18'));
+    fireEvent.click(a!);
+    expect(apneAktivitet.mock.calls).toEqual([[planen[0]!.id, a]]);
+    fireEvent.click(flere!);
+    expect(apneDag.mock.calls).toEqual([['2026-03-18', flere]]);
+    expect(apneAktivitet).toHaveBeenCalledTimes(1);
+  });
+
+  it('har tabellrollene uttrykkelig, så de beholdes når stilen legger radene som rutenett', () => {
+    vis(2026, 3);
+    expect(tabell().getAttribute('role')).toBe('table');
+    expect([...tabell().querySelectorAll('thead, tbody')].map((e) => e.getAttribute('role'))).toEqual(['rowgroup', 'rowgroup']);
+    expect([...tabell().querySelectorAll('tr')].every((e) => e.getAttribute('role') === 'row')).toBe(true);
+    expect([...tabell().querySelectorAll('thead th')].every((e) => e.getAttribute('role') === 'columnheader')).toBe(true);
+    expect([...tabell().querySelectorAll('tbody th')].every((e) => e.getAttribute('role') === 'rowheader')).toBe(true);
+    expect([...tabell().querySelectorAll('td')].every((e) => e.getAttribute('role') === 'cell')).toBe(true);
+  });
+
+  it('oppdaterer blokkene når planen byttes', () => {
+    const forste = med('A', '2026-03-18');
+    const { rerender } = vis(2026, 3, [forste]);
+    const blokk = knapper(tabell())[0]!;
+    rerender(rutenett(2026, 3, [med('0 før', '2026-03-18'), forste]));
+    expect(tekster(tabell())).toEqual(['0 før [Ø]', 'A [Ø]']);
+    // Keyed by id: the same button stays.
+    expect(knapper(tabell())[1]).toBe(blokk);
   });
 });
 
@@ -126,7 +296,7 @@ describe('månedsrutenettet: tom måned', () => {
 
   it('har status-området før teksten settes inn', () => {
     const forsteVisning = document.createElement('div');
-    forsteVisning.innerHTML = renderToString(<Manedsrutenett ar={2026} maned={3} aktiviteter={[]} />);
+    forsteVisning.innerHTML = renderToString(rutenett(2026, 3));
     const omrade = forsteVisning.querySelector('[role="status"]');
     expect(omrade).not.toBeNull();
     expect(omrade?.textContent).toBe('');
@@ -137,7 +307,7 @@ describe('månedsrutenettet: tom måned', () => {
     const { rerender } = vis(2026, 3, aktiviteter);
     const omrade = status();
     expect(omrade.textContent).toBe('');
-    rerender(<Manedsrutenett ar={2027} maned={1} aktiviteter={aktiviteter} />);
+    rerender(rutenett(2027, 1, aktiviteter));
     expect(status()).toBe(omrade);
     expect(omrade.textContent).toBe('Ingen aktiviteter er lagt inn i januar 2027.');
   });
@@ -160,6 +330,28 @@ describe('månedsrutenettet: stil', () => {
     expect(css).not.toMatch(/font-size|font-family|font-weight/);
     expect(css).not.toContain('--color-focus');
     expect(css).not.toMatch(/animation|transition/);
+  });
+
+  const regel = (velger: RegExp) => velger.exec(css)?.[1] ?? '';
+
+  it('lar radene vokse med innholdet og klipper ingenting, heller ikke fokusringen', () => {
+    expect(regel(/\.manedsrutenett tr\s*\{([^}]*)\}/)).toContain('display: grid');
+    expect(regel(/\.manedsrutenett__dag\s*\{([^}]*)\}/)).toContain('grid-template-rows: subgrid');
+    expect(css).not.toMatch(/overflow: hidden|text-overflow|line-clamp/);
+    expect(css).not.toMatch(/(?<!min-)height: /);
+  });
+
+  it('har «+N flere» med klikkmål på minst 44 px', () => {
+    const flere = regel(/\.manedsrutenett__flere\s*\{([^}]*)\}/);
+    expect(flere).toContain('min-height: var(--space-target-min)');
+    expect(flere).toContain('min-width: var(--space-target-min)');
+  });
+
+  it('tegner fokusringen til «+N flere» over blokken over', () => {
+    const fokus = regel(/\.manedsrutenett__flere:focus-visible\s*\{([^}]*)\}/);
+    expect(fokus).toContain('position: relative');
+    // The blocks have z-index 1.
+    expect(fokus).toContain('z-index: 2');
   });
 
   it('har tabulære tall i rutenettet', () => {
