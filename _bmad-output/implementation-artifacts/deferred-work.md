@@ -128,7 +128,7 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-4-2-tidsgrense-nytt-forsok-og-feilmeldinger-ved-analyse.md`
   summary: F6-kriteriene i Story 4.2 gjenstår: tilstanden for feilet analyse ved `ANALYSIS_TIMEOUT`, «Prøv igjen» og «Lukk»/Esc med fokusretur, og at klientens ventetid (`ANALYSIS_CLIENT_WAIT_MS`) gir samme tilstand (valgt av Elias 2026-12-05).
   evidence: F6 bygges i Story 3.3b, som ikke er startet. Tas i egen PR etter 3.3b; Story 4.2 står `in-progress` til da.
-  status: Oppdatert 2026-12-08 (Sebastian): 3.3b er implementert på `feat/3-3b-opplasting-og-f6` (PR #13, status `review`, ikke merget). F6 viser i dag serverens `ANALYSIS_TIMEOUT`-melding med «Prøv igjen»; klientens ventetid og 4.2-kriteriene for F6 er fortsatt Elias' og gjenstår.
+  status: Oppdatert 2026-12-08 (Sebastian): 3.3b er implementert på `feat/3-3b-opplasting-og-f6` (status `review`; ingen PR ennå, branchen er stablet på #13 → #14 → #21). F6 viser i dag serverens `ANALYSIS_TIMEOUT`-melding med «Prøv igjen»; klientens ventetid og 4.2-kriteriene for F6 er fortsatt Elias' og gjenstår.
 
 - source_spec: `_bmad-output/implementation-artifacts/spec-4-2-tidsgrense-nytt-forsok-og-feilmeldinger-ved-analyse.md`
   summary: Kobler klienten fra under en analyse, avbrytes ikke analysen, så sperren holdes til fristen, og et nytt forsøk kan sende et betalt kall som ingen får svaret på (low).
