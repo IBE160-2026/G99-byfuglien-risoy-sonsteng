@@ -135,7 +135,7 @@ const dager = (k: HTMLElement) => Number(k.style.getPropertyValue('--blokk-dager
 describe('månedsrutenettet: aktiviteter', () => {
   it('viser «Skyteøvelse [Ø]» i cellen 24.03 i uke 13, med tilgjengelig navn', () => {
     vis(2026, 3, [med('Skyteøvelse', '2026-03-24')]);
-    const blokk = screen.getByRole('button', { name: 'Skyteøvelse, Øvelser og oppdrag, 24.03.2026' });
+    const blokk = screen.getByRole('button', { name: 'Skyteøvelse [Ø], Øvelser og oppdrag, 24.03.2026' });
     expect(blokk.textContent).toBe('Skyteøvelse [Ø]');
     expect(blokk.closest('td')).toBe(celle('2026-03-24'));
     expect(radMed('2026-03-24')).toBe('Uke 13');
@@ -235,7 +235,7 @@ describe('månedsrutenettet: aktiviteter', () => {
     expect(tekster(celle('2026-03-10'))).toEqual(['← forts. X [Ø]']);
     expect(tekster(celle('2026-03-11'))).toEqual(['Y [Ø]']);
     expect(knapper(celle('2026-03-10'))[0]!.getAttribute('aria-label')).toBe(
-      'X, Øvelser og oppdrag, 09.03.2026–11.03.2026, startet tidligere',
+      'X [Ø], Øvelser og oppdrag, 09.03.2026–11.03.2026, startet tidligere',
     );
   });
 

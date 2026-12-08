@@ -58,8 +58,8 @@ describe('dagsoversikten', () => {
   it('har fullt kategorinavn i radens tilgjengelige navn', () => {
     vis();
     expect(rader().map((rad) => rad.getAttribute('aria-label'))).toEqual([
-      'Førstehjelpskurs, Utdanning og trening, 18.03.2026 – 19.03.2026',
-      'Koordineringsmøte, Møter og planlegging, 18.03.2026',
+      'Førstehjelpskurs, 18.03.2026 – 19.03.2026 · [U], Utdanning og trening',
+      'Koordineringsmøte, 18.03.2026 · [M], Møter og planlegging',
     ]);
   });
 
