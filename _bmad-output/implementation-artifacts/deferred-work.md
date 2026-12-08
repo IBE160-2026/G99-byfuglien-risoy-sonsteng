@@ -340,3 +340,9 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-3-3b-laste-opp-dokument-og-se-analysen-i-f6.md`
   summary: Godkjent ordlyd står fortsatt som [FORELØPIG] i `epics.md` og kodekommentarer: `MODEL_NOT_CONFIGURED` (godkjent uendret av Sebastian 2026-12-06, spec 3.3b › Godkjent ordlyd nr. 3; `epics.md` 3.3a og «Åpne punkter» nr. 5 sier [FORELØPIG, godkjennes av Sebastian]), de to 403-meldingene (godkjent 2026-12-06, nr. 4 og 5) og `ANALYSIS_TIMEOUT` (godkjent av Sebastian 2026-12-08 ifølge hans opplysning; `shared/feilkoder.ts` og `tests/shared/feilkoder.test.ts` sier fortsatt «godkjennes av Sebastian», og «Åpne punkter» nr. 5 regner den som foreløpig) (low).
   evidence: `DEMO_UNKNOWN_DOCUMENT` og `ANALYSIS_BUSY` er ført i `epics.md` med correct course 2026-12-08 (`sprint-change-proposal-2026-12-08-demo-unknown-ordlyd.md`). De øvrige tas i neste avgrensede `bmad-correct-course`; ingen endring i ordlyd eller atferd, bare merking. `ANALYSIS_TIMEOUT` hører til Story 4.2 (Elias).
+
+## Deferred from: code review of spec-3-4-gjennomga-forslag-med-kildeutdrag.md (2026-12-08)
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-3-4-gjennomga-forslag-med-kildeutdrag.md`
+  summary: Verdiformatet i `GjennomgangTilstand.forslag` (ISO) passer ikke uten videre til F4-feltene som 3.5 skal bruke; skrives tastet tekst inn i `forslag`, kan `feltarsak` gi en annen status enn den lagrede og vise «! Må rettes: Ugyldig» uten årsak (medium, gjelder 3.5).
+  evidence: `client/src/analyse/gjennomgangstilstand.ts:18` lagrer ISO; `client/src/aktivitet/felter/Datofelt.tsx:20-21` holder teksten slik den er tastet. Avklares med Elias før CHECKPOINT 1 for 3.5: ISO kontra visningsformat, én autoritativ kilde for redigerbare verdier, validering og årsakstekster, markering av felt endret av bruker, fokusmål etter godkjenning/avvisning. Ført som «Åpne punkter» nr. 14 i `epics.md`. Beslutning: DEFER (Sebastian Byfuglien, 2026-12-08).

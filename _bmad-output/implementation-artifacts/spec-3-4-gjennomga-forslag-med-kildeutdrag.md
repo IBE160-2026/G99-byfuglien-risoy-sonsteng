@@ -162,9 +162,19 @@ Valgt uten å spørre (synlig bare i koden):
 - **Narrator: godkjent** av Sebastian Byfuglien 2026-12-08. Sebastian rapporterer at alle seks manuelle kontrollpunktene for Narrator i Edge er kontrollert og godkjent. De dekker blant annet opplesningen av «Aktivt forslag N av M», «Aktiv» på listeknappen og telleren. Ordrette skjermleserutsagn er ikke gjengitt, og kontrollpunktene er ikke listet enkeltvis her.
 - Alle de manuelle kontrollene under Verification er dermed utført og godkjent. Det gjenstår uavhengig `bmad-code-review` i fersk økt, PR, CI og kontroll av KI-loggen.
 
+**Uavhengig code review 2026-12-08 (KI-agent: Claude Code, fersk økt; triage av Sebastian Byfuglien):** Fire lag (Blind Hunter, Edge Case Hunter, Verification Gap, Acceptance Auditor) mot `159bb36..8c41670`. Se Review Triage Log, iterasjon 2, og Review Findings.
+- D1 rettet etter TDD: forventningene i `gjennomgangsberegning.test.ts` og `Gjennomgang.test.tsx` ble endret til F4-teksten og feilet av riktig grunn (fikk «startdato er ikke en gyldig dato») før `feltarsak` ble endret. En ny test fastholder at forslaget ikke endres, og en annen at «sluttdato er før startdato» er uendret med visningsformatet.
+- P1: ny test i `Gjennomgang.test.tsx` for alle tre behandlingsstatusene, med id-er i en annen rekkefølge enn posisjonene, og for telleren «Godkjent 1 · Avvist 1 · Ubehandlet 1» og «Godkjent 1 · Avvist 2 · Ubehandlet 3». Mutasjonskontroll: å bytte om «Godkjent»/«Avvist» i `BEHANDLINGSORD`, og å bytte om plassene i teller-malen, fikk hver for seg testen til å feile. Begge endringene ble tilbakestilt.
+- P2: `docs/testplan/3-3b-manuell-verifikasjon.md` har fått en merknad om F7 etter 3.4 ved steg 2.3. Den opprinnelige teksten og resultatene for 3.3b er bevart.
+- Manuell verifikasjon er ikke gjentatt. D1 endrer bare årsaksteksten for ugyldig dato, og demo-svarene har ingen ugyldige datoer (bare *manglende* og *usikker*, jf. `testdata/demo/forventet-feltstatus.json`). Årsaken «… er ikke fylt ut» er lik i begge formater, så de godkjente skjermbildene viser samme tekst som før. P1 og P2 endrer bare tester og dokumentasjon.
+- Kjørt i PowerShell etter rettelsene: berørte tester (`gjennomgangsberegning`, `Gjennomgang`, `AnalyseF6`) 87 grønne; `npm run typecheck` grønt; `npm test` 85 filer / 2335 tester grønt; `npm run build` grønt.
+- Status: `status: 'done'` i specens frontmatter er workflowens implementeringsstatus (satt av `bmad-build`). Storyen står `review` i `sprint-status.yaml` til definisjonen av ferdig i AGENTS.md er oppfylt (PR godkjent av et annet gruppemedlem, grønn CI og kontrollert KI-logg).
+
 **UX-beslutning 2026-12-08 (Sebastian Byfuglien, UX-ansvarlig):** De fire valgene under Beslutninger, som var merket «ordlyd [FORELØPIG]», er fastsatt som endelige (h1, «(tittel mangler)», «Vis alle forslag (M)» i toppfeltet, fokus i listen ved aktivering). Beslutningen er ført i UX-`.memlog.md` (`_bmad-output/planning-artifacts/ux-designs/ux-G99-byfuglien-risoy-sonsteng-2026-11-02/.memlog.md`). Teksten i den frosne seksjonen er bevart som historikk. [FORELØPIG]-markørene for h1, «Vis alle forslag» og `TITTEL_MANGLER` er fjernet i koden. Funksjonaliteten er uendret, og endringen gjelder bare kommentarer, så testene er ikke kjørt på nytt.
 
 ## Spec Change Log
+
+- 2026-12-08, code review (triage D1, besluttet av Sebastian Byfuglien): kriteriet i `epics.md` › 3.4 («samme årsakstekster som `valider()` gir i F4») styrer foran formuleringen «i ISO-format» i den frosne seksjonen *Boundaries & Constraints*, som er bevart som historikk. `feltarsak` viser nå datoene som med `visDato` og validerer med visningsformatet, slik F4 gjør. Ugyldig dato gir derfor «! Må rettes: Ugyldig – datoen må være en ekte dato skrevet som dd.mm.åååå». Feltverdiene og feltstatusene i forslaget er uendret.
 
 ## Review Triage Log
 
@@ -179,16 +189,54 @@ Iterasjon 1 (2026-12-08; lag: Blind Hunter, Edge Case Hunter, Verification Gap).
 | 5 | ECH, BH | `aktivId` uten treff gir stille tilbakefall til indeks 0 | false | avvist | Kan ikke nås i 3.4: `aktiver` kalles bare med id-er fra listen, og `forslag` endres ikke |
 | 6 | ECH | `tabulatorId` peker på en fjernet id når listen endres | false | avvist | `forslag` er uforanderlig i 3.4 |
 | 7 | ECH | Fokusmålene «liste» og «vis-alle» nullstilles uten at noe får fokus, fordi elementet mangler | false | avvist | Knappen rendres i samme commit som målet settes, og layout-effekten kjører etter at ref-en er satt. Testene bekrefter fokus |
-| 8 | ECH | En tittel med bare mellomrom vises tom | false | avvist | `valider()` trimmer, og serveren tømmer verdien når statusen er *manglende* (`server/core/forslag.ts:13`) |
+| 8 | ECH | En tittel med bare mellomrom vises tom | false | avvist | `valider()` trimmer, og serveren tømmer verdien når statusen er *manglende* (`server/core/forslag.ts:13`). *Korrigert i code review 2026-12-08: riktig sted er `server/core/forslag.ts:42` (`lagFelt`), og `valider()` trimmer ikke verdien, men behandler en verdi med bare mellomrom som tom (`erTom`). Konklusjonen står.* |
 | 9 | ECH | Piltast med Alt/Ctrl/Shift/Meta svelges | low | avvist | Lite sannsynlig i daglig bruk, og rettingen legger til en ekstra sjekk |
 | 10 | ECH | Tomt filnavn gir en hengende «–» | false | avvist | En valgt fil har alltid et navn, og F6 krever at fil er valgt |
 | 11 | BH | Sprint-status sier `in-progress`, mens specen sier `in-review` | false | avvist | Workflowen setter `review` i sprint-status i et senere steg |
 | 12 | BH | TEKNISK-03 når ikke «ikke verifisert»-kortet | low | avvist | Kortet rendrer `utdrag.tekst` likt for begge statuser, og ren tekst er testet med fiendtlig innhold i `Gjennomgang.test.tsx` |
 | 13 | BH | `erBlokkerende` er typet som `string` og gjentas i `feltarsak` | false | avvist | Ingen konkret skade er påvist; statusene er fortsatt typet via `Forslagsfelt` |
 | 14 | BH | `valider()` kjøres én gang per felt | false | avvist | Ytelsen er neglisjerbar med seks felt, og atferden er riktig |
-| 15 | BH | Ingen layout for smale vinduer (Reflow) | low | avvist | Design Notes: «Ingen egne brytpunkter», og målbredden er fra 1366 px (DESIGN.md). Kolonnene bruker `minmax(0, …)` |
+| 15 | BH | Ingen layout for smale vinduer (Reflow) | low | avvist | Design Notes: «Ingen egne brytpunkter», og målbredden er fra 1366 px (DESIGN.md). Kolonnene bruker `minmax(0, …)`. *Korrigert i code review 2026-12-08: DESIGN.md:327 sier «vurdert i 1920 × 1080 … Ingen mobilbrytpunkter»; 1366 px står i DESIGN.md bare for periodenavigasjonen (linje 388). Konklusjonen står, med «Ingen mobilbrytpunkter» som grunnlag.* |
 | 16 | BH | «Skjul» og «Vis alle» mangler `aria-controls` | low | avvist | `aria-controls` har svak støtte i skjermlesere, og rettingen krever nye id-er. Narrator-kontrollen dekker opplesningen |
 | 17 | BH | Telleren er en live region som monteres samtidig som fokus flyttes | low | avvist | Uklart om den leses opp dobbelt, og det ville uansett vært lav alvorlighet. Dekkes av Sebastians Narrator-kontroll |
 | 18 | BH | `key={i}` på kildeutdragskort | false | avvist | Kortene har ingen tilstand, så det har ingen effekt |
 | 19 | BH | Mangler Home/End | false | avvist | Utelatt med vilje (Design Notes) |
 | 20 | BH | F4 med tom årsak er ikke testet | false | avvist | F4-testene (`aktivitetsfelter.test.tsx`, `NyAktivitetModal.test.tsx`) sjekker hele teksten «! Må rettes: … – årsak» og ville fanget at årsaken forsvant |
+
+Iterasjon 2 (2026-12-08; uavhengig `bmad-code-review` i fersk økt; lag: Blind Hunter (BH), Edge Case Hunter (ECH), Verification Gap (VG), Acceptance Auditor (AA); diff `159bb36..8c41670` uten `.logs/`). Rutene for D1, D2, P1 og P2 er besluttet av Sebastian Byfuglien.
+
+| # | Lag | Funn | Verdikt | Rute | Begrunnelse |
+|---|-----|------|---------|------|-------------|
+| 21 | AA | Årsaken for ugyldig dato er ISO-teksten («startdato er ikke en gyldig dato»), ikke F4-teksten; kriteriet krever samme årsakstekster som i F4 (`epics.md:1540`) | low | patch (D1, alt. B) | Rettet i `gjennomgangsberegning.ts` med `visDato` og visningsformatet; regresjonstest feilet før rettelsen. Se Spec Change Log |
+| 22 | AA | Verdiformatet i `forslag` (ISO) passer ikke til F4s `Datofelt` i 3.5; mangler «endret av bruker» og fokusmål for overskriften | medium | defer (D2) | Ingen feil i 3.4. «Åpne punkter» nr. 14 i `epics.md` og `deferred-work.md`; avklares med Elias før CHECKPOINT 1 for 3.5 |
+| 23 | VG | «Godkjent»/«Avvist» på linje 2 og en teller som ikke står på null vises aldri i en test | low | patch (P1) | Ny test; mutasjonskontroll bekrefter at ombytting fanges |
+| 24 | ECH | `docs/testplan/3-3b-manuell-verifikasjon.md:28` beskriver F7 slik den var før 3.4 | low | patch (P2) | Merknad for regresjonstesting lagt til; historikken er bevart |
+| 25 | AA | Begrunnelsen for #8 og #15 har faktiske feil | low | patch | Korrigert i radene, med opprinnelig tekst bevart |
+| 26 | AA | En tittel med bare mellomrom får «tittel er ikke fylt ut», ikke F4s «feltet kan ikke bare inneholde mellomrom» | low | avvist | Serveren tømmer verdien (`forslag.ts:42`), så teksten beskriver det som vises. Sjeldent tilfelle |
+| 27 | BH, AA | Specen sier `done`, sprint-status `review` | false | avvist | `done` er workflowens implementeringsstatus; `review` beholdes til definisjonen av ferdig er oppfylt (se Implementation Notes) |
+| 28 | BH | Testene er ikke kjørt etter kommentarendringen | false | avvist | Kjørt på `8c41670` i reviewen: typecheck, 85 filer / 2333 tester og build grønne |
+| 29 | BH | Ingen KI-loggoppføring for 3.4 | prosess | avvist | Ikke en kodefeil, men et krav i definisjonen av ferdig; KI-loggen er et utkast utenfor repoet til et gruppemedlem har kontrollert den (definisjonen av ferdig) |
+| 30 | BH | `testplan.md` lenker ikke til `docs/testplan/3-4/` | false | avvist | Den lenker heller ikke til 3.3b-mappen; ingen etablert praksis |
+| 31 | BH | Narrator: «seks kontrollpunkter», men Verification lister tre | low | avvist | Rettingen er å endre specens historikk; godkjenningen er Sebastians egen rapport |
+| 32 | BH | Memlog-oppføringen sier at den frosne specen viser til den | low | avvist | Memlog er bare til å legge til; henvisningen finnes i Implementation Notes |
+| 33 | BH | `epic-3-context.md` mistet krav-id-er og merknaden om `forventet-feltstatus` | false | avvist | Kompilert på nytt fra `epics.md`, der merknaden heller ikke står; konteksten er et hjelpedokument |
+| 34 | BH | Ny brukertekst (kildeutdragsstatus, «? Kontroller», teller) uten kilde | false | avvist | Ordlyden står i UX-DR33/UX-DR34 og i specens matrise |
+| 35 | BH | Forholdet mellom kolonnene ved to soner er ikke dokumentert | false | avvist | Ingen skade; «to soner» står i Design Notes |
+| 36 | BH | Merkene har 2 px ramme, feltene 4 px | low | avvist | UX-DR7 gjelder feltmeldinger, ikke merker; visuelt godkjent av UX-ansvarlig |
+| 37 | BH | Telleren teller nøklene i `behandling`, oversikten bruker `?? 'ubehandlet'` | low | avvist | Kan ikke skje: `startGjennomgang` fyller ut alle id-er; rettingen krever ny parameter. Vurderes i 3.5 (nr. 22) |
+| 38 | BH, ECH | `f7.mjs`: ingen try/finally, ingen tidsavbrudd, ignorert `tilF7`, ingen sjekk av argument, ingen feil ved unntak på siden | low | avvist | Skriptet samler bevis; resultatene og skjermbildene er gjennomgått og godkjent |
+| 39 | BH | `resultat.json` mangler SHA og bestått-vurdering; `start.fokus` er BODY | low | avvist | Fokus på h1 er dokumentert separat og dekket av Vitest; kjøringen er akseptert av Sebastian |
+| 40 | BH | `<ol>` og `<section>` har samme `aria-labelledby` | low | avvist | Gyldig ARIA; gir høyst gjentatt opplesning. Bryter ingen kriterier (NFR-7, UX-DR32, UX-DR39) eller WCAG-krav |
+| 41 | BH | `Feltmelding`-id-en i F7 refereres ikke | false | avvist | Meldingen står i samme `<dd>` som verdien og er knyttet til `<dt>` via `<dl>`-strukturen (WCAG 1.3.1); det finnes ikke noe inndatafelt å beskrive |
+| 42 | ECH | Landemerket `<section aria-labelledby>` rundt hele F7 er fjernet | low | avvist | F7 ligger i `<main>` (`App.tsx:221`) med h1 og tre navngitte regioner (h2). Bryter ikke WCAG 1.3.1/2.4.1 eller noe kriterium |
+| 43 | ECH | F7 krasjer med `forslag = []` | false | avvist | Stoppet i `analyser.ts:53`; invarianten `forslag.length ≥ 1` er dokumentert |
+| 44 | ECH | Eksakt `getByText` i AnalyseF6 er skjør | false | avvist | Testdataene er faste, og testen er grønn |
+
+### Review Findings
+
+- [x] [Review][Decision→Patch] Årsakstekst for ugyldig dato som i F4 [client/src/analyse/gjennomgangsberegning.ts:57] — rettet (D1, alt. B)
+- [x] [Review][Defer] Verdiformat og autoritativ kilde for redigerbare verdier i 3.5 [client/src/analyse/gjennomgangstilstand.ts:18] — deferred: avklares med Elias før CHECKPOINT 1 for 3.5 («Åpne punkter» nr. 14)
+- [x] [Review][Patch] Test for «Godkjent»/«Avvist» og teller som ikke står på null [tests/client/Gjennomgang.test.tsx] — rettet (P1)
+- [x] [Review][Patch] Manuell prosedyre for 3.3b beskriver gammel F7 [docs/testplan/3-3b-manuell-verifikasjon.md:28] — rettet (P2)
+- [x] [Review][Patch] Faktiske feil i begrunnelsene for #8 og #15 — korrigert
+- Avvist: nr. 26–44 i tabellen over, med begrunnelse.

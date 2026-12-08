@@ -89,7 +89,7 @@ describe('feltarsak', () => {
     expect(feltarsak(f, 'kategori')).toBeUndefined();
   });
 
-  it('årsaken fra valider() i ISO-format', () => {
+  it('årsaken fra valider(), som i F4', () => {
     const f = forslag({ sluttdato: { verdi: '2026-03-20', status: 'ugyldig' } });
     expect(feltarsak(f, 'sluttdato')).toEqual({ status: 'ugyldig', arsak: 'sluttdato er før startdato' });
   });
@@ -99,9 +99,23 @@ describe('feltarsak', () => {
     expect(feltarsak(f, 'ansvarsomrade')).toEqual({ status: 'manglende', arsak: 'ansvarsområde er ikke fylt ut' });
   });
 
-  it('ugyldig dato', () => {
+  it('ugyldig dato gir samme årsak som i F4, og forslaget endres ikke', () => {
     const f = forslag({ startdato: { verdi: '2026-02-30', status: 'ugyldig' } });
-    expect(feltarsak(f, 'startdato')).toEqual({ status: 'ugyldig', arsak: 'startdato er ikke en gyldig dato' });
+    const før = structuredClone(f);
+    expect(feltarsak(f, 'startdato')).toEqual({
+      status: 'ugyldig',
+      arsak: 'datoen må være en ekte dato skrevet som dd.mm.åååå',
+    });
+    expect(f).toEqual(før);
+  });
+
+  it('gyldige ISO-datoer tolkes som i F4, så sluttdato før startdato har samme årsak', () => {
+    const f = forslag({
+      startdato: { verdi: '2026-03-24', status: 'ok' },
+      sluttdato: { verdi: '2026-03-20', status: 'ugyldig' },
+    });
+    expect(feltarsak(f, 'sluttdato')).toEqual({ status: 'ugyldig', arsak: 'sluttdato er før startdato' });
+    expect(feltarsak(f, 'startdato')).toBeUndefined();
   });
 
   it('merknad over grensen gir antall tegn for mye', () => {

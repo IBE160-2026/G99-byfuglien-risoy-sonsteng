@@ -5,6 +5,7 @@
  */
 import type { Aktivitetsforslag } from '../../../shared/api';
 import { FELTNAVN, valider, type Feltfeil, type Feltnavn } from '../../../shared/valider';
+import { visDato } from '../felles/feltverdi';
 import type { Behandling } from './gjennomgangstilstand';
 
 export interface Problemmerke {
@@ -46,14 +47,22 @@ export function telling(behandling: Record<number, Behandling>): Telling {
 
 /**
  * The status and reason under a field that is «manglende» or «ugyldig». The
- * status comes from the suggestion; the reason from valider() on the values
- * (ISO dates) only when it gives the same status for the field, and is empty
- * otherwise. Undefined for a field that is «ok» or «usikker».
+ * status comes from the suggestion; the reason from valider() only when it
+ * gives the same status for the field, and is empty otherwise. Undefined for a
+ * field that is «ok» or «usikker».
+ *
+ * The reasons are the same as in F4 (epics.md › 3.4): the dates are shown as
+ * with visDato (a real ISO date as dd.mm.åååå, anything else as stored) and
+ * checked with the display format. The suggestion itself is not changed.
  */
 export function feltarsak(forslag: Aktivitetsforslag, felt: Feltnavn): Feltfeil | undefined {
   const { status } = forslag[felt];
   if (status !== 'manglende' && status !== 'ugyldig') return undefined;
-  const verdier = Object.fromEntries(FELTNAVN.map((navn) => [navn, forslag[navn].verdi])) as Record<Feltnavn, string>;
-  const fraValider = valider(verdier).feltstatus[felt];
+  const somVist = (navn: Feltnavn) => {
+    const { verdi } = forslag[navn];
+    return navn === 'startdato' || navn === 'sluttdato' ? visDato(verdi) : verdi;
+  };
+  const verdier = Object.fromEntries(FELTNAVN.map((navn) => [navn, somVist(navn)])) as Record<Feltnavn, string>;
+  const fraValider = valider(verdier, { datoformat: 'visning' }).feltstatus[felt];
   return fraValider?.status === status ? fraValider : { status, arsak: '' };
 }

@@ -10,6 +10,7 @@ import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testi
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { App } from '../../client/src/App';
 import { Gjennomgang } from '../../client/src/analyse/Gjennomgang';
+import { Gjennomgangsteller } from '../../client/src/analyse/Gjennomgangsteller';
 import { startGjennomgang, type GjennomgangTilstand } from '../../client/src/analyse/gjennomgangstilstand';
 import type { Aktivitetsforslag, Feltstatus } from '../../shared/api';
 import { EKSEMPLER, jsonSvar, planSvar } from './planeksempler';
@@ -98,6 +99,25 @@ describe('forslagsoversikten', () => {
     expect(andre!.querySelector('.forslagsoversikt__navn')!.textContent).toBe('2. Kurs');
     expect(første!.querySelector('.forslagsoversikt__behandling')!.textContent).toBe('Aktiv · Ubehandlet');
     expect(andre!.querySelector('.forslagsoversikt__behandling')!.textContent).toBe('Ubehandlet');
+  });
+
+  it('alle tre behandlingsstatusene vises på riktig forslag, og telleren teller hver for seg', () => {
+    // Ids out of order, so a mix-up of id and position is caught too.
+    const liste = [forslag(7, 'Skytedag'), forslag(3, 'Kurs'), forslag(5, 'Øvelse')];
+    const tilstand: GjennomgangTilstand = {
+      ...startGjennomgang({ demoMode: false, forslag: liste }, 'Ordre_FIKTIV.docx'),
+      behandling: { 7: 'godkjent', 3: 'avvist', 5: 'ubehandlet' },
+    };
+    render(<Gjennomgang tilstand={tilstand} onEndre={() => {}} />);
+    const ord = listeknapper().map((k) => k.querySelector('.forslagsoversikt__behandling')!.textContent);
+    expect(ord).toEqual(['Aktiv · Godkjent', 'Avvist', 'Ubehandlet']);
+
+    render(<Gjennomgangsteller behandling={tilstand.behandling} />);
+    expect(screen.getByRole('status').textContent).toBe('Godkjent 1 · Avvist 1 · Ubehandlet 1');
+    cleanup();
+    // Different counts in each slot, so swapping two of them is caught.
+    render(<Gjennomgangsteller behandling={{ 1: 'avvist', 2: 'ubehandlet', 3: 'avvist', 4: 'ubehandlet', 5: 'ubehandlet', 6: 'godkjent' }} />);
+    expect(screen.getByRole('status').textContent).toBe('Godkjent 1 · Avvist 2 · Ubehandlet 3');
   });
 
   it('nummeret er posisjonen i listen, ikke id-en', () => {
@@ -229,7 +249,7 @@ describe('det aktive forslaget', () => {
     vis([forslag(1, 'Skytedag', { startdato: felt('2026-02-30', 'ugyldig') })]);
     const start = feltIAktivt('Startdato');
     expect(start.querySelector('.aktivt-forslag__verdi')!.textContent).toBe('2026-02-30');
-    expect(start.textContent).toContain('! Må rettes: Ugyldig – startdato er ikke en gyldig dato');
+    expect(start.textContent).toContain('! Må rettes: Ugyldig – datoen må være en ekte dato skrevet som dd.mm.åååå');
   });
 
   it('merknader med bevarte avsnitt som ren tekst', () => {
