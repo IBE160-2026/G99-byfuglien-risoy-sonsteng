@@ -85,3 +85,7 @@
   summary: Origin-kontrollen er ikke verifisert i en test på denne branchen (N7).
   evidence: PR #10 er ikke i `main`. Etter at #10 er merget, merges `main` inn og `it.todo` erstattes av testen før storyen settes til ferdig. Eier: Lars.
   status: Lukket 2026-12-06: `main` merget inn og testen skrevet (se specen, N7).
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-docx-utpakket-grense.md`
+  summary: `.docx`-delen av zip-bombe-punktet fra 3.3a er håndtert; PDF har ingen tilsvarende minnegrense, og tekstuttrekket kan ikke avbrytes.
+  evidence: `server/adapters/tekstuttrekk/index.ts` kontrollerer bare `.docx`; verken `unpdf` eller mammoth får et `AbortSignal`.
