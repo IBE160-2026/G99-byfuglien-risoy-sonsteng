@@ -68,6 +68,19 @@ En analyse har en samlet frist på 120 sekunder, medregnet tekstuttrekket og et 
 
 Selve tekstuttrekket kan ikke avbrytes. Er det ikke ferdig når fristen går ut, svarer appen `ANALYSIS_BUSY` på nye analyser til det er ferdig. Blir det aldri ferdig, må appen startes på nytt.
 
+### Ubetrodd innhold
+
+Tekst i dokumenter og svar fra språkmodellen behandles som ubetrodd. Et dokument kan inneholde HTML, skript eller tekst som prøver å styre modellen.
+
+- Dokumentteksten sendes uendret, mellom merker med en kode dokumentet ikke inneholder, så det kan ikke avslutte avgrensningen selv. Instruksjonen sier at alt mellom merkene er data.
+- Modellen kan likevel la seg påvirke. Derfor kontrollerer appen svaret selv: ukjent struktur avvises, en kategori utenfor listen blir *manglende*, en ugyldig dato blir *ugyldig*, og et kildeutdrag som ikke står i dokumentet blir «Ikke verifisert». «Verifisert» betyr bare at teksten finnes i dokumentet.
+- Analysen lagrer ingenting. Det modellen markerer som sikkert, er ikke dermed riktig.
+- Klienten viser innhold som ren tekst; en test stopper API-er som tolker tekst som HTML eller kode.
+
+Testdokumentet `testdata/TEKNISK-03_Ubetrodd_innhold_FIKTIV.docx` har slik kode og slike instruksjoner, og kan analyseres i demo-modus.
+
+**Manuell kontroll mot ekte språkmodell er ikke gjort ennå** (Story 4.3). Den skal føres her med dato, modell, versjon av KI-instruksjonen, hva modellen returnerte, at koden ble vist som tekst, og at ingen aktivitet ble lagret uten godkjenning og fullføring. Gjennomgangen av forslag i appen er ikke bygget ennå.
+
 ### Lagring
 
 Planen lagres i én JSON-fil (`DATA_FILE`, standard `data/plan.json`). Stien skrives i terminalen ved oppstart. Mappen opprettes ved første lagring, og en manglende eller tom fil betyr en tom plan.
