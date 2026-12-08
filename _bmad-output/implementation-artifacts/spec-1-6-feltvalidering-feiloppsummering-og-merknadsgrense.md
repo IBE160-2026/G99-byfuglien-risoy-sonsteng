@@ -142,7 +142,7 @@ Etter rettelsene: `npm test` 742 grønne (26 filer), `npm run typecheck` og `npm
 - «Endret» = `rensTekst(verdi)` avviker fra `rensTekst(startverdi)`.
 - Under bekreftelsen er modaltittelen «Forkaste endringene?» (wireframe F2). Skjemaet forblir montert i en skjult omslags-`div` (ikke `.ny-aktivitet`, der `display: grid` overstyrer `hidden`). Forklaringen knyttes til «Fortsett redigeringen». Avklares utfallet som *lagret* imens, lukkes modalen som i 1.5.
 - Oppsummeringen står over skjemaet, under en eventuell toppmelding: `role="group"` navngitt av tittelen, understrekede lenker uten pil, ingen `aria-live`.
-- Ved klientfeil etter ukjent utfall får første felt fokus, og toppmeldingen blir stående.
+- Ved klientfeil etter ukjent utfall får første felt fokus, og toppmeldingen blir stående. Feltet tar advarselen med i `aria-describedby`, som ved serverfeil (besluttet av Lars 2026-12-08, D1 fra Elias' review; test først, ikke uavhengig gjennomgått).
 
 **Avgjort av agenten innenfor Lars' utvidede forhåndsgodkjenning 2026-12-02 (ikke gjennomlest):** fokus ved serverens feltfeil etter ukjent utfall (advarselen beholdt fokus; opphevet av Lars 2026-12-04, se «Spec Change Log»); egen bekreftelsestekst etter ukjent utfall; spesifikasjonen beholdes samlet selv om den trolig overstiger 1600 token (ikke talt).
 
