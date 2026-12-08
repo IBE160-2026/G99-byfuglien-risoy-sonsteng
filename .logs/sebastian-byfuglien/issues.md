@@ -62,4 +62,4 @@
 - [ ] 2026-12-08 [story-3-4-kildeutdrag](997-2026-12-08-19-06-43-story-3-4-kildeutdrag.md) — 3.4: `bmad-code-review` i fersk økt (helst annet gruppemedlem), deretter PR og CI
 - [ ] 2026-12-08 [story-3-4-kildeutdrag](997-2026-12-08-19-06-43-story-3-4-kildeutdrag.md) — KI-logg for implementeringsøkten 3.4: utkast godkjennes av gruppemedlem før lagring
 - [ ] 2026-12-08 [story-3-4-kildeutdrag](997-2026-12-08-19-06-43-story-3-4-kildeutdrag.md) — 3.4: Sebastians samlede UX-vurdering av skjermbildene i docs/testplan/3-4/ og Narrator
-- [ ] 2026-12-08 [story-3-4-kildeutdrag](997-2026-12-08-19-06-43-story-3-4-kildeutdrag.md) — 3.4: avgjør om «(tittel mangler)» er endelig (spec sier «ordlyd [FORELØPIG]»); i så fall presisering i .memlog.md og fjern markøren
+- [x] 2026-12-08 [story-3-4-kildeutdrag](997-2026-12-08-19-06-43-story-3-4-kildeutdrag.md) — 3.4: avgjør om «(tittel mangler)» er endelig (spec sier «ordlyd [FORELØPIG]»); i så fall presisering i .memlog.md og fjern markøren (løst 2026-12-08: fastsatt som endelig, c6758ff)
