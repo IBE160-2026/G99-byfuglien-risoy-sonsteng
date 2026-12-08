@@ -86,3 +86,8 @@
   summary: Origin-kontrollen er ikke verifisert i en test på denne branchen (N7).
   evidence: PR #10 er ikke i `main`. Etter at #10 er merget, merges `main` inn og `it.todo` erstattes av testen før storyen settes til ferdig. Eier: Lars.
   status: Lukket 2026-12-06: `main` merget inn og testen skrevet (se specen, N7).
+
+## Deferred from: code review of spec-4-3-robusthet-mot-ubetrodd-innhold-og-prompt-injection.md (2026-12-08)
+
+- AC2 (F7), AC3, AC5, AC7 og rendringstesten i Story 4.3 gjenstår til 3.3b, 3.4, 3.7b og manuell kjøring mot ekte modell (medium).
+- Grensene for råsvarets og utpakket dokuments størrelse har ingen eier eller frist; 104 KiB `.docx` ga ca. 500 MiB minnebruk (medium).
