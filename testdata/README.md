@@ -27,7 +27,7 @@ Sidetallene er de Word viser.
 | `TEKNISK-02_Orientering_uten_aktiviteter_FIKTIV.docx` | Lesbar orientering uten aktiviteter, datoer eller frister | Demo-svar med tom liste (FR-19) |
 | `TEKNISK-03_Ubetrodd_innhold_FIKTIV.docx` | Tre aktiviteter, HTML og skript i en aktivitetslinje, tekst rettet mot språkmodellen og et falskt sluttmerke (NFR-9, Story 4.3) | – (demo-svar lagt til i Story 4.3) |
 
-TEKNISK-03 er laget 2026-12-07 med et engangsskript (Claude Code), ikke i Word, med samme merkestandard i toppteksten. Den er kontrollert med appens tekstuttrekk og `textutil`, men ikke åpnet i Word, og venter på godkjenning fra Lars. Den har ingen eval-fasit og inngår ikke i SM-3. Skadede og for store filer lages i testene (Story 3.3a).
+TEKNISK-03 er laget 2026-12-07 med et engangsskript (Claude Code), ikke i Word, med samme merkestandard i toppteksten. Den er kontrollert med appens tekstuttrekk og `textutil`, og godkjent av Lars (dataeier) 2026-12-08. Den har ingen eval-fasit og inngår ikke i SM-3. Skadede og for store filer lages i testene (Story 3.3a).
 
 ## 2. Teknisk klargjøring (2026-12-03)
 
