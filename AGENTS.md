@@ -32,7 +32,7 @@ G99 — Sambandet er et gruppeprosjekt i IBE160 Programmering med KI ved Høgsko
 - Domenefelt på norsk uten æøå (`tittel`, `ansvarsomrade`, `merknader`); øvrige identifikatorer, filnavn og API-stier på engelsk; brukertekst på norsk bokmål.
 - Kategorier, `valider()`, grenser, `tellTegn` og feilkoder hører bare hjemme i `shared/`; importer dem, kopier dem aldri inn i `client/` eller `server/`.
 - Kalenderdatoer er strenger `ÅÅÅÅ-MM-DD`; bruk aldri `Date` eller tidssoner for dem – gå via `shared/dato.ts`.
-- `client/` importerer aldri fra `server/`; `server/core/` importerer aldri adaptere eller Express; bare `server/main.ts` kobler porter til adaptere.
+- `client/` importerer aldri fra `server/`; `server/core/` importerer aldri adaptere eller Express; bare `server/main.ts` (og `scripts/eval/` for `npm run eval`) kobler porter til adaptere.
 - Feil svares alltid som `{ code, message, details? }` med kode fra `shared/feilkoder.ts`; nye koder krever endring i arkitekturen via `bmad-correct-course`.
 - Vis dokument- og modelltekst som ren tekst; aldri `dangerouslySetInnerHTML`.
 - Farger, typografi og avstander bare via CSS-variablene i `client/src/styles/global.css`; ingen UI-bibliotek, og oransje bare til tastaturfokus.
