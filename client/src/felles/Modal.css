@@ -1,0 +1,28 @@
+/* Modal (DESIGN.md › Modal/dialog). Uses only the tokens from styles/global.css. */
+
+.modal-lag {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: var(--space-5) var(--space-3);
+  /* Dimming is made from the text colour; there is no separate token [VALIDERES]. */
+  background: color-mix(in srgb, var(--color-text) 55%, transparent);
+}
+
+.modal {
+  width: 100%;
+  max-width: 880px;
+  padding: var(--space-panel-padding);
+  background: var(--color-background);
+  border: 1px solid var(--color-line-hairline);
+  border-radius: var(--radius-lg);
+}
+
+.modal__tittel {
+  margin-bottom: var(--space-4);
+}

@@ -1,6 +1,7 @@
 /**
  * AnalysisProvider backed by the Anthropic API (Story 4.1, AD-9). The only
- * module that imports the SDK. One request per analysis and no retries; the
+ * module that imports the SDK. One request per call and no retries here (the
+ * core makes the single second attempt, server/core/nytt-forsok.ts); the
  * instructions go in the system part and the document text as delimited data.
  * The answer is returned raw and judged by the core. Nothing is logged here.
  */
@@ -8,7 +9,7 @@ import Anthropic from '@anthropic-ai/sdk';
 import { z } from 'zod';
 import { RaattSvar } from '../../../shared/raaskjema';
 import { type AnalysisProvider, LeverandorFeil } from '../../core/ports';
-import { fyllMal, lagBrukermelding, lesMal } from './prompt';
+import { fyllMal, lagAvgrensning, lagBrukermelding, lesMal } from './prompt';
 
 export const ANTHROPIC_BASE_URL = 'https://api.anthropic.com';
 /** Room for thinking and the answer, and below the SDK's limit for non-streaming calls. Evaluated in `npm run eval`. */
@@ -19,14 +20,23 @@ export const EFFORT = 'medium';
 /** Structured output needs an object at the root; the list is RaattSvar from shared/, never a copy (AD-16). */
 const { $schema: _utkast, ...SVARSKJEMA } = z.toJSONSchema(z.strictObject({ forslag: RaattSvar }));
 
+/** The answer as the adapter reads it; `usage` is optional so fakes without it still fit. */
+export type AnthropicSvar = Pick<Anthropic.Message, 'content' | 'stop_reason'> & {
+  usage?: Pick<Anthropic.Usage, 'input_tokens' | 'output_tokens'>;
+};
+
 /** The part of the SDK client the adapter uses, so tests can pass a fake one. */
 export interface AnthropicClient {
   messages: {
-    create(
-      body: Anthropic.MessageCreateParamsNonStreaming,
-      options: { signal: AbortSignal },
-    ): PromiseLike<Pick<Anthropic.Message, 'content' | 'stop_reason'>>;
+    create(body: Anthropic.MessageCreateParamsNonStreaming, options: { signal: AbortSignal }): PromiseLike<AnthropicSvar>;
   };
+}
+
+/** Tokens and stop reason of one received answer (Story 4.4). Counts only; no text. */
+export interface Tokenbruk {
+  innTokens: number;
+  utTokens: number;
+  stoppArsak: string | null;
 }
 
 export interface AnthropicProviderOptions {
@@ -36,6 +46,12 @@ export interface AnthropicProviderOptions {
   model: string;
   promptDir: string;
   createClient?: (apiKey: string) => AnthropicClient;
+  /**
+   * Called once for every answer received, also a cut or unusable one, with
+   * counts only. Used by `npm run eval` to measure tokens; the API does not set
+   * it. A failure in the hook never affects the analysis.
+   */
+  onBruk?: (bruk: Tokenbruk) => void;
 }
 
 /**
@@ -77,7 +93,7 @@ function klassifiser(err: unknown): LeverandorFeil {
  * The list in «forslag», still unchecked. Only a complete answer (`end_turn`)
  * is read, so a cut or refused answer never becomes a partial list.
  */
-function lesForslag(svar: Pick<Anthropic.Message, 'content' | 'stop_reason'>): unknown {
+function lesForslag(svar: AnthropicSvar): unknown {
   // Optional access: an empty or malformed HTTP body must also end as «ugyldig_svar».
   if (svar?.stop_reason !== 'end_turn' || !Array.isArray(svar.content)) throw new LeverandorFeil('ugyldig_svar');
   const tekst = svar.content.flatMap((blokk) => (blokk?.type === 'text' ? [blokk.text] : [])).join('');
@@ -91,8 +107,18 @@ function lesForslag(svar: Pick<Anthropic.Message, 'content' | 'stop_reason'>): u
   return json.forslag;
 }
 
+function meldBruk(svar: AnthropicSvar, onBruk: ((bruk: Tokenbruk) => void) | undefined): void {
+  const usage = svar?.usage;
+  if (onBruk === undefined || typeof usage?.input_tokens !== 'number' || typeof usage.output_tokens !== 'number') return;
+  try {
+    onBruk({ innTokens: usage.input_tokens, utTokens: usage.output_tokens, stoppArsak: svar.stop_reason ?? null });
+  } catch {
+    // Measuring must never change the result of an analysis.
+  }
+}
+
 export function createAnthropicAnalysisProvider(options: AnthropicProviderOptions): AnalysisProvider {
-  const { apiKey, model, promptDir } = options;
+  const { apiKey, model, promptDir, onBruk } = options;
   const lagKlient = options.createClient ?? createClient;
   // Created at the first analysis, so a missing key never stops the startup.
   let klient: AnthropicClient | undefined;
@@ -101,7 +127,8 @@ export function createAnthropicAnalysisProvider(options: AnthropicProviderOption
     async analyser(tekst: string, signal: AbortSignal): Promise<unknown> {
       signal.throwIfAborted();
       if (apiKey === undefined) throw new LeverandorFeil('auth');
-      const system = fyllMal(await lesMal(promptDir));
+      const avgrensning = lagAvgrensning(tekst);
+      const system = fyllMal(await lesMal(promptDir), avgrensning);
 
       let svar;
       try {
@@ -111,7 +138,7 @@ export function createAnthropicAnalysisProvider(options: AnthropicProviderOption
             model,
             max_tokens: MAX_TOKENS,
             system,
-            messages: [{ role: 'user', content: lagBrukermelding(tekst) }],
+            messages: [{ role: 'user', content: lagBrukermelding(tekst, avgrensning) }],
             output_config: { effort: EFFORT, format: { type: 'json_schema', schema: SVARSKJEMA } },
           },
           { signal },
@@ -120,6 +147,8 @@ export function createAnthropicAnalysisProvider(options: AnthropicProviderOption
         signal.throwIfAborted();
         throw klassifiser(err);
       }
+      // Counted before the abort check: the tokens of a received answer are spent either way.
+      meldBruk(svar, onBruk);
       signal.throwIfAborted();
       return lesForslag(svar);
     },

@@ -26,11 +26,12 @@ export function closeServer(server: Server): Promise<void> {
  */
 export function rawRequest(
   port: number,
-  options: { method?: string; path: string; host?: string | null; body?: string; contentType?: string },
+  options: { method?: string; path: string; host?: string | null; body?: string; contentType?: string; origin?: string },
 ): Promise<RawResponse> {
   return new Promise((resolve, reject) => {
     const headers: Record<string, string> = {};
     if (options.host !== null) headers.Host = options.host ?? `127.0.0.1:${port}`;
+    if (options.origin !== undefined) headers.Origin = options.origin;
     if (options.body !== undefined) {
       headers['Content-Type'] = options.contentType ?? 'application/json';
       headers['Content-Length'] = String(Buffer.byteLength(options.body));
