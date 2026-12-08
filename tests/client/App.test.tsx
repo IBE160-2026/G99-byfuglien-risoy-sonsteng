@@ -723,6 +723,51 @@ describe('F2: «Ny aktivitet»', () => {
   });
 });
 
+describe('F2: aktivitetene i rutenettet', () => {
+  const blokk = (name: string | RegExp) => within(rutenett()!).getByRole('button', { name });
+
+  async function apneMars(aktiviteter: Aktivitet[]) {
+    await startMedLagring(aktiviteter);
+    fireEvent.click(maned(3));
+  }
+
+  it('viser en aktivitet som lagres fra F2, uten omlasting', async () => {
+    await apneMars([]);
+    expect(within(rutenett()!).queryAllByRole('button')).toHaveLength(0);
+    await lagreNy({ startdato: '24.03.2026', sluttdato: '24.03.2026' });
+    expect(blokk('Skyteøvelse [Ø], Øvelser og oppdrag, 24.03.2026').textContent).toBe('Skyteøvelse [Ø]');
+    expect(status().textContent).toBe('');
+    expect(kall('GET')).toHaveLength(1);
+  });
+
+  it('teller en aktivitet med flere blokker som én i planen: blokkene hører til samme aktivitet', async () => {
+    const lang = aktivitet('2026-03-02', '2026-03-13');
+    await apneMars([lang]);
+    const navn = `${lang.tittel} [U], Utdanning og trening, 02.03.2026–13.03.2026`;
+    expect(within(rutenett()!).getAllByRole('button').map((b) => b.getAttribute('aria-label'))).toEqual([
+      `${navn}, fortsetter i neste uke`,
+      `${navn}, fortsetter fra forrige uke`,
+    ]);
+    tilArsvisning(2026);
+    expect(antall()).toEqual(i(3));
+  });
+
+  it.each([
+    ['blokken', /^Fiktiv aktivitet/],
+    ['«+N flere»', '+1 flere aktivitet onsdag 18. mars 2026'],
+  ])('setter fokus på %s når den velges, også uten fokus fra klikket (Safari), uten nye kall', async (_navn, name) => {
+    await apneMars([aktivitet('2026-03-18'), aktivitet('2026-03-19'), aktivitet('2026-03-18'), aktivitet('2026-03-18')]);
+    const knappen = within(rutenett()!).getAllByRole('button', { name })[0]!;
+    expect(document.activeElement).toBe(sidetittel());
+    fireEvent.click(knappen);
+    expect(document.activeElement).toBe(knappen);
+    // The grid is unchanged: the day overview and the details come in later stories.
+    expect(sidetittel().textContent).toBe('Mars 2026');
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+});
+
 describe('F2 uten hentet plan (åpnet fra meldingen)', () => {
   /** Saves while the first fetch is unanswered, so is the one after it, and opens the month from the message. */
   async function apneUtenPlan() {

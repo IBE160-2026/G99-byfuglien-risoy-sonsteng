@@ -44,8 +44,15 @@ export function Manedsnavigasjon({ ar, maned, onByttManed, onTilArsvisning }: Ma
         <span className="manedsnavigasjon__skille" aria-hidden="true">
           |
         </span>
-        {/* Focusable by script only: it is not a tab stop. */}
-        <h1 className="manedsnavigasjon__tittel page-title" ref={tittelRef} tabIndex={-1} aria-current="page">
+        {/* Focusable by script only: it is not a tab stop. data-fokusmaal lets other
+            parts of the month view find it when their own return target is gone. */}
+        <h1
+          className="manedsnavigasjon__tittel page-title"
+          ref={tittelRef}
+          tabIndex={-1}
+          aria-current="page"
+          data-fokusmaal="maned"
+        >
           {manedstittel({ ar, maned })}
         </h1>
         <span className="manedsnavigasjon__skille" aria-hidden="true">
