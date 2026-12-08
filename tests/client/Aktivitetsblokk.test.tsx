@@ -37,23 +37,23 @@ describe('aktivitetsblokken', () => {
     const { knapp } = vis(segment());
     expect(knapp.textContent).toBe('Skyteøvelse [Ø]');
     expect(knapp.getAttribute('type')).toBe('button');
-    expect(screen.getByRole('button', { name: 'Skyteøvelse, Øvelser og oppdrag, 24.03.2026' })).toBe(knapp);
+    expect(screen.getByRole('button', { name: 'Skyteøvelse [Ø], Øvelser og oppdrag, 24.03.2026' })).toBe(knapp);
   });
 
   it.each(KATEGORIER.map((k) => [k.kode, k.navn]))('henter navnet til kategori %s fra kategorilisten', (kode, navn) => {
     const { knapp } = vis(segment({ kategori: kode }));
     expect(knapp.textContent).toBe(`Skyteøvelse [${kode}]`);
-    expect(knapp.getAttribute('aria-label')).toBe(`Skyteøvelse, ${navn}, 24.03.2026`);
+    expect(knapp.getAttribute('aria-label')).toBe(`Skyteøvelse [${kode}], ${navn}, 24.03.2026`);
   });
 
   it('viser en ukjent kategori i planfilen slik den er lagret', () => {
     const { knapp } = vis(segment({ kategori: 'X' }));
     expect(knapp.textContent).toBe('Skyteøvelse [X]');
-    expect(knapp.getAttribute('aria-label')).toBe('Skyteøvelse, X, 24.03.2026');
+    expect(knapp.getAttribute('aria-label')).toBe('Skyteøvelse [X], X, 24.03.2026');
   });
 
   const PERIODE = { startdato: '2026-03-02', sluttdato: '2026-03-13' };
-  const PERIODENAVN = 'Skyteøvelse, Øvelser og oppdrag, 02.03.2026–13.03.2026';
+  const PERIODENAVN = 'Skyteøvelse [Ø], Øvelser og oppdrag, 02.03.2026–13.03.2026';
 
   it.each([
     ['fortsetter i neste uke', { fortsTil: true }, 'Skyteøvelse [Ø] forts. →', 'fortsetter i neste uke'],

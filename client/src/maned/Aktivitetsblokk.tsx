@@ -16,7 +16,8 @@ function tilgjengeligNavn({ aktivitet, fortsFra, fortsTil, senStart }: Blokksegm
   const { tittel, kategori, startdato, sluttdato } = aktivitet;
   // A stored category that is not in the list is shown as it is.
   const kategorinavn = KATEGORIER.find((k) => k.kode === kategori)?.navn ?? kategori;
-  const deler = [tittel, kategorinavn, formaterPeriode(startdato, sluttdato)];
+  // The title and code as they are shown come first, so the name contains the visible text.
+  const deler = [`${tittel} [${kategori}]`, kategorinavn, formaterPeriode(startdato, sluttdato)];
   if (senStart) deler.push('startet tidligere');
   else if (fortsFra) deler.push('fortsetter fra forrige uke');
   if (fortsTil) deler.push('fortsetter i neste uke');
