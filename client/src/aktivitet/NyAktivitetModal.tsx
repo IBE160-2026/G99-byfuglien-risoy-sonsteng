@@ -276,7 +276,11 @@ export function NyAktivitetModal({ idag, startmaned, aktiviteter, onPlanEndret, 
     setVisning(nyVisning);
     if (!resultat.gyldig) {
       const forste = forsteFeil(nyVisning.meldinger);
-      if (forste) feltfokus.current = { navn: forste };
+      if (forste) {
+        feltfokus.current = { navn: forste };
+        // As after the server's field errors: the field repeats the warning.
+        if (harUkjentForsok.current) setVarsletFelt(forste);
+      }
       // The warnings after an unknown outcome stay; an ordinary failure does not.
       if (na === 'feilet' && !harUkjentForsok.current) byttFase({ navn: 'skjema' });
       return;
@@ -392,7 +396,8 @@ export function NyAktivitetModal({ idag, startmaned, aktiviteter, onPlanEndret, 
   const melding = toppmelding(fase);
   const usikkert = fase.navn !== 'feilet';
   const meldinger = visning.meldinger;
-  const varsel = (navn: Feltnavn) => (fase.navn === 'feilet' && varsletFelt === navn ? meldingId : undefined);
+  // Any top message that stays while «Lagre» is possible: after a failure and after an unknown outcome.
+  const varsel = (navn: Feltnavn) => (varsletFelt === navn && melding.length > 0 && !erSperret(fase.navn) ? meldingId : undefined);
 
   return (
     <Modal
