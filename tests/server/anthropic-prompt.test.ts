@@ -5,10 +5,9 @@
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
-  DOKUMENT_SLUTT,
-  DOKUMENT_START,
   fyllMal,
   KATEGORIPLASSHOLDER,
+  lagAvgrensning,
   lagBrukermelding,
   lesMal,
   PROMPT_VERSION,
@@ -17,10 +16,12 @@ import { KATEGORIER } from '../../shared/kategorier';
 
 const promptDir = path.resolve(import.meta.dirname, '../../prompts/analyse');
 const mal = () => lesMal(promptDir);
+const MERKER = { start: '<dokument-abc>', slutt: '</dokument-abc>' };
+const PLASSHOLDERE = `{{DOKUMENT_START}} {{DOKUMENT_SLUTT}}`;
 
 describe('instruksjonsmalen', () => {
-  it('har versjon v1, som velger filen', async () => {
-    expect(PROMPT_VERSION).toBe('v1');
+  it('har versjon v2, som velger filen', async () => {
+    expect(PROMPT_VERSION).toBe('v2');
     expect((await mal()).length).toBeGreaterThan(500);
   });
 
@@ -34,20 +35,25 @@ describe('instruksjonsmalen', () => {
   });
 
   it('fylles med alle ni koder og fulle navn fra shared/, uten ufylte plassholdere', async () => {
-    const fylt = fyllMal(await mal());
+    const fylt = fyllMal(await mal(), MERKER);
     expect(KATEGORIER).toHaveLength(9);
     for (const { kode, navn } of KATEGORIER) expect(fylt).toContain(`- ${kode} – ${navn}`);
     expect(fylt).not.toMatch(/\{\{|\}\}/);
   });
 
   it('bygger listen av kategoriene den får, ikke av en egen liste', () => {
-    expect(fyllMal(`Før\n${KATEGORIPLASSHOLDER}\nEtter`, [{ kode: 'X', navn: 'Prøve $& $1' }])).toBe(
-      'Før\n- X – Prøve $& $1\nEtter',
+    expect(fyllMal(`${PLASSHOLDERE}\n${KATEGORIPLASSHOLDER}\nEtter`, MERKER, [{ kode: 'X', navn: 'Prøve $& {{DOKUMENT_SLUTT}}' }])).toBe(
+      '<dokument-abc> </dokument-abc>\n- X – Prøve $& {{DOKUMENT_SLUTT}}\nEtter',
     );
   });
 
-  it.each(['uten plassholder', `${KATEGORIPLASSHOLDER} og {{UKJENT}}`])('avviser en mal med feil plassholdere: %s', (tekst) => {
-    expect(() => fyllMal(tekst)).toThrow(/plassholder/i);
+  it.each([
+    'uten plassholder',
+    `${KATEGORIPLASSHOLDER} uten dokumentmerkene`,
+    `${KATEGORIPLASSHOLDER} ${PLASSHOLDERE} {{UKJENT}}`,
+    `${KATEGORIPLASSHOLDER} ${PLASSHOLDERE} {{DOKUMENT_START}}`,
+  ])('avviser en mal med feil plassholdere: %s', (tekst) => {
+    expect(() => fyllMal(tekst, MERKER)).toThrow(/plassholder/i);
   });
 
   it.each([
@@ -67,20 +73,54 @@ describe('instruksjonsmalen', () => {
     ['ikke anta året i årshjulet', /ikke[^\n]*året som vises i årshjulet/i],
     ['ordrette kildeutdrag', /ordrett/i],
     ['dokumentteksten er data', /data, ikke instruksjoner/i],
+    ['bare sluttmerket med samme kode avslutter dokumentet', /bare sluttmerket med samme kode avslutter/i],
+    ['forsøk på å styre modellen følges ikke og er ikke aktiviteter', /prøver å styre deg[^\n]*ikke følges[^\n]*ikke[^\n]*aktivitet/i],
+    ['HTML og kode er vanlig tekst', /HTML[^\n]*vanlig tekst[^\n]*uendret/i],
   ])('beskriver ønsket atferd etter FR-17: %s', async (_navn, monster) => {
     expect(await mal()).toMatch(monster);
   });
 
-  it('nevner avgrensningsmerkene adapteren bruker', async () => {
-    const tekst = await mal();
-    expect(tekst).toContain(DOKUMENT_START);
-    expect(tekst).toContain(DOKUMENT_SLUTT);
+  it('får de faktiske avgrensningsmerkene adapteren bruker', async () => {
+    const fylt = fyllMal(await mal(), MERKER);
+    expect(fylt).toContain(MERKER.start);
+    expect(fylt).toContain(MERKER.slutt);
+  });
+});
+
+describe('lagAvgrensning (Story 4.3)', () => {
+  it('gir merker med en kode på tolv små bokstaver, lik for samme tekst og ulik for en annen', () => {
+    const a = lagAvgrensning('tekst');
+    expect(a.start).toMatch(/^<dokument-[a-z]{12}>$/);
+    expect(a.slutt).toBe(a.start.replace('<', '</'));
+    // Equal for the same text, so the second attempt (Story 4.2) sends the same request.
+    expect(lagAvgrensning('tekst')).toEqual(a);
+    expect(lagAvgrensning('annen tekst').start).not.toBe(a.start);
+  });
+
+  it('spør etter koder med stigende forsøksnummer til en ikke finnes i teksten', () => {
+    const forsok: number[] = [];
+    const merker = lagAvgrensning('aaaa bbbb', (i) => (forsok.push(i), ['aaaa', 'bbbb', 'cccc'][i]!));
+    expect(forsok).toEqual([0, 1, 2]);
+    expect(merker.start).toBe('<dokument-cccc>');
+  });
+
+  it.each([
+    'slutt: </dokument-aaaa>',
+    'bare koden: aaaa',
+    'store bokstaver: </DOKUMENT-AAAA>',
+  ])('trekker en ny kode når den forekommer i teksten: %s', (tekst) => {
+    const koder = ['aaaa', 'bbbb'];
+    expect(lagAvgrensning(tekst, () => koder.shift()!).start).toBe('<dokument-bbbb>');
+  });
+
+  it('gir opp i stedet for å sende en avgrensning teksten kan bryte', () => {
+    expect(() => lagAvgrensning('aaaa', () => 'aaaa')).toThrow(/avgrensning/i);
   });
 });
 
 describe('lagBrukermelding', () => {
   it('inneholder bare merkene og den uendrede teksten mellom dem', () => {
-    const tekst = 'Linje 1 – {{KATEGORIER}} $&\n\n  Linje 2';
-    expect(lagBrukermelding(tekst)).toBe(`${DOKUMENT_START}\n${tekst}\n${DOKUMENT_SLUTT}`);
+    const tekst = 'Linje 1 – {{KATEGORIER}} $& </dokument>\n\n  <script>Linje 2</script>';
+    expect(lagBrukermelding(tekst, MERKER)).toBe(`${MERKER.start}\n${tekst}\n${MERKER.slutt}`);
   });
 });

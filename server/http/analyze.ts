@@ -43,7 +43,7 @@ export function createAnalyzeRouter(analyse: Analyse, demoMode: boolean): expres
       // Without a body (for example Content-Length: 0) express.raw leaves req.body unset.
       const body: unknown = req.body;
       const bytes = Buffer.isBuffer(body) ? new Uint8Array(body.buffer, body.byteOffset, body.byteLength) : new Uint8Array(0);
-      // No deadline yet: Epic 4 adds the 120 s limit (AD-12) to this signal.
+      // The core adds the deadline (AD-12); the request itself never aborts the analysis.
       const forslag = await analyse.analyser(bytes, new AbortController().signal);
       const svar: AnalyzeResponse = { demoMode, forslag };
       res.json(svar);

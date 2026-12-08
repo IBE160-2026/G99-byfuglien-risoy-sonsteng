@@ -2,7 +2,8 @@
  * Request and response shapes for the API, used by both client and server (AD-17).
  *
  * HTTP status codes (not fixed by the spine, used consistently):
- * - 200 OK, 201 Created (POST /api/activities)
+ * - 200 OK (GET, PUT /api/activities/:id), 201 Created (POST /api/activities)
+ * - 204 No Content, without a body (DELETE /api/activities/:id)
  * - 400 VALIDATION_FAILED: missing or invalid field, unknown field, wrong type or invalid JSON
  * - 413 VALIDATION_FAILED: request body larger than MAX_JSON_BYTES
  * - 403 VALIDATION_FAILED: wrong Host or Origin (AD-1)
@@ -18,6 +19,7 @@
  * - 422 DOCUMENT_UNREADABLE, NO_TEXT and DEMO_UNKNOWN_DOCUMENT
  * - 502 ANALYSIS_FAILED
  * - 503 MODEL_NOT_CONFIGURED
+ * - 504 ANALYSIS_TIMEOUT
  */
 import { z } from 'zod';
 import { FEILKODER } from './feilkoder';
@@ -29,7 +31,7 @@ export const StatusSvar = z.strictObject({
 export type StatusSvar = z.infer<typeof StatusSvar>;
 
 /**
- * Body of POST /api/activities: an activity without `id`. Every field is text;
+ * Body of POST /api/activities and PUT /api/activities/:id: an activity without `id`. Every field is text;
  * value rules (empty, real date, date order, category list, note limit) are
  * checked by valider(), not here. Unknown fields such as `id` or
  * `kildeutdrag` are rejected.

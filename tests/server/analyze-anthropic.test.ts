@@ -146,7 +146,9 @@ describe('POST /api/analyze i vanlig modus med språkmodellen', () => {
     const [body] = create.mock.calls[0]!;
     const renset = rensTekst(await createTextExtractor().trekkUt(lagDocx(), 'docx'));
     expect(renset).toContain(KONTROLLTEKST[1]);
-    expect(body.messages).toEqual([{ role: 'user', content: lagBrukermelding(renset) }]);
+    const start = (body.messages[0]!.content as string).split('\n')[0]!;
+    expect(start).toMatch(/^<dokument-[a-z]{12}>$/);
+    expect(body.messages).toEqual([{ role: 'user', content: lagBrukermelding(renset, { start, slutt: start.replace('<', '</') }) }]);
     const sendt = JSON.stringify(body);
     for (const bit of ['Eksisterende aktivitet', 'Hemmelig ordre', encodeURIComponent(FILNAVN), NOKKEL]) {
       expect(sendt).not.toContain(bit);
@@ -207,7 +209,7 @@ describe('POST /api/analyze i vanlig modus uten nøkkel eller modell', () => {
     feil(await postBytes(port, '/api/analyze', new Uint8Array(dokument)), 502, 'ANALYSIS_FAILED');
     expect(lagKlient).not.toHaveBeenCalled();
     expect(await readFile(planfil, 'utf8').catch(() => '(ingen planfil)')).toBe(forPlan);
-    expect(loggtekst()).toBe('Serverfeil ved POST /api/analyze: LeverandorFeil (auth)');
+    expect(loggtekst()).toBe('Serverfeil ved POST /api/analyze: LeverandorFeil (auth) – kontroller ANTHROPIC_API_KEY');
   });
 
   it.each([
