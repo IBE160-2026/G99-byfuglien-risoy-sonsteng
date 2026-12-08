@@ -42,6 +42,10 @@
 - [ ] 2026-12-06 [story-3-3b-klargjoring](998-2026-12-06-19-54-37-story-3-3b-klargjoring.md) — formell Approve på #13, #14 og #17 avventer dokumenterte kvalitetsporter
 - [ ] 2026-12-06 [story-3-3b-klargjoring](998-2026-12-06-19-54-37-story-3-3b-klargjoring.md) — KI-loggutkast for økten (docs/ki-logg) må lages og kontrolleres av et gruppemedlem
 - [ ] 2026-12-06 [story-3-3b-klargjoring](998-2026-12-06-19-54-37-story-3-3b-klargjoring.md) — 3.3b: Sebastians manuelle kontroller (`npm run demo`, Narrator, nettlesere) er ikke gjort
-- [ ] 2026-12-06 [story-3-3b-klargjoring](998-2026-12-06-19-54-37-story-3-3b-klargjoring.md) — 3.3b: ordlyd 1 og 2 i `shared/feilkoder.ts` parkert til Elias har avklart #34
+- [x] 2026-12-06 [story-3-3b-klargjoring](998-2026-12-06-19-54-37-story-3-3b-klargjoring.md) — 3.3b: ordlyd 1 og 2 i `shared/feilkoder.ts` parkert til Elias har avklart #34 (løst 2026-12-08: innarbeidet med TDD, fc30d68)
 - [ ] 2026-12-06 [story-3-3b-klargjoring](998-2026-12-06-19-54-37-story-3-3b-klargjoring.md) — 3.3b: code review i fersk økt av annet gruppemedlem, PR og grønn CI
 - [ ] 2026-12-06 [story-3-3b-klargjoring](998-2026-12-06-19-54-37-story-3-3b-klargjoring.md) — 3.3b: F7 har ingen vei ut og to `h1` i F2; rettes i 3.6 (deferred-work)
+- [ ] 2026-12-08 [story-3-3b-klargjoring](998-2026-12-06-19-54-37-story-3-3b-klargjoring.md) — 3.3b: rettelsene R1–R6 fra review av PR #13 er ikke gjort i denne økten
+- [ ] 2026-12-08 [story-3-3b-klargjoring](998-2026-12-06-19-54-37-story-3-3b-klargjoring.md) — `epics.md` (3.3a, [FORELØPIG]) krever «ingen forslag er laget» i `DEMO_UNKNOWN_DOCUMENT`; godkjent ordlyd sier det ikke. Føres via `bmad-correct-course` eller noteres som presisering
+- [ ] 2026-12-08 [story-3-3b-klargjoring](998-2026-12-06-19-54-37-story-3-3b-klargjoring.md) — `deferred-work.md` (fra main): analysen avbrytes ikke når klienten kobler fra, så sperren holdes til fristen; «vurderes sammen med F6 i 3.3b» – avgjør om det tas i 3.3b eller 4.2-F6 (Elias)
+- [ ] 2026-12-08 [story-3-3b-klargjoring](998-2026-12-06-19-54-37-story-3-3b-klargjoring.md) — `deferred-work.md` (fra main) sier fortsatt at 3.3b «ikke er startet»; oppdateres av eier (Elias) ved neste anledning
