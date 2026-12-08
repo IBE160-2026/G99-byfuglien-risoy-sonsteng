@@ -207,7 +207,7 @@ describe('POST /api/analyze i vanlig modus uten nøkkel eller modell', () => {
     feil(await postBytes(port, '/api/analyze', new Uint8Array(dokument)), 502, 'ANALYSIS_FAILED');
     expect(lagKlient).not.toHaveBeenCalled();
     expect(await readFile(planfil, 'utf8').catch(() => '(ingen planfil)')).toBe(forPlan);
-    expect(loggtekst()).toBe('Serverfeil ved POST /api/analyze: LeverandorFeil (auth)');
+    expect(loggtekst()).toBe('Serverfeil ved POST /api/analyze: LeverandorFeil (auth) – kontroller ANTHROPIC_API_KEY');
   });
 
   it.each([
