@@ -27,3 +27,17 @@ Autonom nattøkt: merge egne godkjente PR-er etter Lars sine merges, klargjøre 
 - Fjerne [FORELØPIG]-merket på `ANALYSIS_TIMEOUT`.
 - Lars: bytte base på #40 til `main`; spine, `AGENTS.md` og `.memlog.md` oppdateres der.
 - Lars: løse kodekonflikten mellom #22/#23 og 2.x-stabelen.
+
+## 2026-12-08 morgen — Elias
+
+### Oppgave
+Lagre de godkjente KI-loggene og klargjøre #37 for Lars.
+
+### Plan
+- Lagre loggene i `docs/ki-logg/`, pushe og kommentere #37.
+
+### Resultat
+- `2026-12-07-story-4-3-implementasjon.md` og `2026-12-08-nattokt-merge-og-review.md` lagret, kontrollert av Elias.
+
+### Åpne punkter
+- #37 venter på godkjenning fra Lars eller Sebastian.

@@ -78,7 +78,7 @@
 - [ ] 2026-12-05 [story-4-2-spec](987-2026-12-05-17-56-16-story-4-2-spec.md) — Til Sebastians vurdering av `ANALYSIS_TIMEOUT`-teksten: mens et tekstuttrekk henger, gir «Prøv igjen» `ANALYSIS_BUSY`
 - [x] 2026-12-06 [story-4-2-spec](987-2026-12-05-17-56-16-story-4-2-spec.md) — PR #34 (Story 4.2) er stablet på PR #32: ikke merge før #8–#10 og #32; bytt deretter base til `main` og kontroller CI (ingen sjekker registrert ved opprettelsen) (løst 2026-12-08)
 - [ ] 2026-12-07 [story-4-3](985-2026-12-07-10-38-18-story-4-3-prompt-injection.md) — Elias etterkontrollerer [VALG 1–6] i specen for Story 4.3
-- [ ] 2026-12-07 [story-4-3](985-2026-12-07-10-38-18-story-4-3-prompt-injection.md) — KI-loggutkastet for økten venter på godkjenning før det lagres i `docs/ki-logg/`
+- [x] 2026-12-07 [story-4-3](985-2026-12-07-10-38-18-story-4-3-prompt-injection.md) — KI-loggutkastet for økten venter på godkjenning før det lagres i `docs/ki-logg/` (løst 2026-12-08)
 - [x] 2026-12-07 [story-4-3](985-2026-12-07-10-38-18-story-4-3-prompt-injection.md) — Story 4.3: push, PR mot `feat/4-2-tidsgrense-retry` og uavhengig code review (workflowen setter `sprint-status.yaml`) (løst 2026-12-07: PR #37; reviewen var ikke `bmad-code-review`, så `sprint-status.yaml` er uendret)
 - [ ] 2026-12-07 [story-4-3](985-2026-12-07-10-38-18-story-4-3-prompt-injection.md) — Lars godkjenner testdokumentet TEKNISK-03 (laget med skript); åpne det i Word
 - [ ] 2026-12-07 [story-4-3](985-2026-12-07-10-38-18-story-4-3-prompt-injection.md) — Story 4.3: F7-rendring, filnavn i «Analyserer …» og fullføring testes etter 3.3b, 3.4 og 3.7b
@@ -120,7 +120,8 @@
 - [x] 2026-12-07 [story-4-4-evalueringsverktoy](986-2026-12-07-09-58-00-story-4-4-evalueringsverktoy.md) — KI-logg for review- og rettingsøkten av Story 4.4 venter på godkjenning (løst 2026-12-07)
 - [x] 2026-12-07 [story-4-4-evalueringsverktoy](986-2026-12-07-09-58-00-story-4-4-evalueringsverktoy.md) — PR #35 (Story 4.4): review fra et annet gruppemedlem; merges etter #34 (løst 2026-12-08)
 - [ ] 2026-12-07 [story-4-4-evalueringsverktoy](986-2026-12-07-09-58-00-story-4-4-evalueringsverktoy.md) — Lars vurderer om et utdrag som bare er en dato, skal kunne peke på en aktivitet i matchingen
-- [ ] 2026-12-08 [nattokt-merge-og-review](982-2026-12-08-02-00-00-nattokt-merge-og-review.md) — Elias: kontrollere KI-loggutkastet for 4.3 (`/tmp/ki-logg-37-utkast.md`), lagre det på #37 og få godkjenning fra Lars eller Sebastian.
+- [x] 2026-12-08 [nattokt-merge-og-review](982-2026-12-08-02-00-00-nattokt-merge-og-review.md) — Elias: kontrollere KI-loggutkastet for 4.3 (`/tmp/ki-logg-37-utkast.md`), lagre det på #37 og få godkjenning fra Lars eller Sebastian. (loggen lagret 2026-12-08; godkjenning føres som eget punkt)
+- [ ] 2026-12-08 [nattokt-merge-og-review](982-2026-12-08-02-00-00-nattokt-merge-og-review.md) — Lars eller Sebastian: godkjenne #37; deretter merge og si fra på #35.
 - [ ] 2026-12-08 [nattokt-merge-og-review](982-2026-12-08-02-00-00-nattokt-merge-og-review.md) — Fjerne [FORELØPIG]-merket på `ANALYSIS_TIMEOUT` (teksten er godkjent 7.12).
 - [ ] 2026-12-08 [nattokt-merge-og-review](982-2026-12-08-02-00-00-nattokt-merge-og-review.md) — Lars: bytte base på #40 til `main`; spine, `AGENTS.md` og `.memlog.md` for eval-komposisjonen.
 - [ ] 2026-12-08 [nattokt-merge-og-review](982-2026-12-08-02-00-00-nattokt-merge-og-review.md) — Lars: kodekonflikt mellom #22/#23 og 2.x-stabelen (`App.tsx`, `Arshjul.tsx`, to klienttester).
