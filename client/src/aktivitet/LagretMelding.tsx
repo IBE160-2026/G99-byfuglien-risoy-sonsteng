@@ -1,45 +1,66 @@
+import type { ComponentProps } from 'react';
 import type { Aktivitet } from '../../../shared/api';
-import { bererAr, formaterPeriode } from '../../../shared/dato';
+import { bererAr, bererManed, formaterPeriode, manedFor, type Maned } from '../../../shared/dato';
+import { manedOgAr } from '../felles/manednavn';
 import { Meldingsstripe } from '../felles/Meldingsstripe';
+import type { Slettemelding } from './Slettebekreftelse';
 import './LagretMelding.css';
 
+/** The period shown: a calendar year, or one month of it in the month view. */
+export interface VistPeriode {
+  ar: number;
+  maned?: number;
+}
+
 interface LagretMeldingProps {
-  /** The activity just saved, or null when there is no message. */
+  /** The activity just saved, or null when there is no such message. */
   aktivitet: Aktivitet | null;
-  /** The calendar year shown. */
-  valgtAr: number;
-  onByttAr: (ar: number) => void;
-  onLukk: () => void;
+  /** What happened to a deleted activity; the owner gives at most one of the two messages. */
+  slettemelding?: Slettemelding | null;
+  vist: VistPeriode;
+  /** Opens the month view. */
+  onApneManed: (maned: Maned) => void;
+  onLukk: ComponentProps<typeof Meldingsstripe>['onLukk'];
 }
 
 /**
- * The message strip after a new activity. Render it permanently. It is worked
- * out from the shown year, so the link disappears when the year is shown.
+ * The message strip after a new or a deleted activity, one live region for both.
+ * Render it permanently. The message about a new activity is worked out from the
+ * shown period, so the added sentence and the link follow the view and disappear
+ * when a period with the activity is shown.
  */
-export function LagretMelding({ aktivitet, valgtAr, onByttAr, onLukk }: LagretMeldingProps) {
+export function LagretMelding({ aktivitet, slettemelding, vist, onApneManed, onLukk }: LagretMeldingProps) {
   return (
     <Meldingsstripe onLukk={onLukk}>
       {/* Keyed, so a new save is new content to the live region also when the text is the same. */}
-      {aktivitet && <Innhold key={aktivitet.id} aktivitet={aktivitet} valgtAr={valgtAr} onByttAr={onByttAr} />}
+      {slettemelding ? (
+        <span key={`slettet-${slettemelding.id}`}>{slettemelding.tekst}</span>
+      ) : (
+        aktivitet && <Innhold key={aktivitet.id} aktivitet={aktivitet} vist={vist} onApneManed={onApneManed} />
+      )}
     </Meldingsstripe>
   );
 }
 
-function Innhold({ aktivitet, valgtAr, onByttAr }: { aktivitet: Aktivitet } & Pick<LagretMeldingProps, 'valgtAr' | 'onByttAr'>) {
+type InnholdProps = { aktivitet: Aktivitet } & Pick<LagretMeldingProps, 'vist' | 'onApneManed'>;
+
+function Innhold({ aktivitet, vist, onApneManed }: InnholdProps) {
   const { tittel, startdato, sluttdato } = aktivitet;
-  const vises = bererAr(startdato, sluttdato, valgtAr);
-  const startar = Number(startdato.slice(0, 4));
+  const { ar, maned } = vist;
+  const vises = maned === undefined ? bererAr(startdato, sluttdato, ar) : bererManed(startdato, sluttdato, ar, maned);
+  const periode = maned === undefined ? String(ar) : manedOgAr({ ar, maned });
+  const startmaned = manedFor(startdato);
   return (
     <>
       <span>
         {`Aktiviteten «${tittel}» er lagret (${formaterPeriode(startdato, sluttdato)}).`}
-        {!vises && ` Den vises ikke i ${valgtAr}.` /* [FORELØPIG] */}
+        {!vises && ` Den vises ikke i ${periode}.` /* [FORELØPIG] */}
       </span>
       {!vises && (
         <>
           {' '}
-          <button type="button" className="text-link lagret-melding__lenke" onClick={() => onByttAr(startar)}>
-            {`Gå til ${startar}` /* [FORELØPIG] */}
+          <button type="button" className="text-link lagret-melding__lenke" onClick={() => onApneManed(startmaned)}>
+            {`Gå til ${manedOgAr(startmaned)} →` /* [FORELØPIG] */}
           </button>
         </>
       )}

@@ -8,14 +8,14 @@ interface ModalProps {
   onLukk: () => void;
   /** Esc does nothing while true. */
   escSperret?: boolean;
-  /** Gets focus when the modal opens; otherwise the first control. */
-  initialFokus?: RefObject<HTMLElement | null>;
+  /** Gets focus when the modal opens, or the dialog itself with 'dialog'; otherwise the first control. */
+  initialFokus?: RefObject<HTMLElement | null> | 'dialog';
   children: ReactNode;
 }
 
 function tabulatorstopp(rot: HTMLElement): HTMLElement[] {
   const kandidater = rot.querySelectorAll<HTMLElement>('a[href], button, input, select, textarea, [tabindex]');
-  return [...kandidater].filter((el) => el.tabIndex >= 0 && !el.matches(':disabled'));
+  return [...kandidater].filter((el) => el.tabIndex >= 0 && !el.matches(':disabled') && !el.closest('[hidden]'));
 }
 
 /**
@@ -42,7 +42,9 @@ export function Modal({ tittel, onLukk, escSperret = false, initialFokus, childr
     const bakgrunn = [...document.body.children].filter((el) => el !== lag && !el.hasAttribute('inert'));
     for (const el of bakgrunn) el.setAttribute('inert', '');
     const forste = () => tabulatorstopp(dialog)[0] ?? dialog;
-    (initialFokus?.current ?? forste()).focus();
+    // Without preventScroll, a dialog taller than the window could open scrolled past its title.
+    if (initialFokus === 'dialog') dialog.focus({ preventScroll: true });
+    else (initialFokus?.current ?? forste()).focus();
 
     function vedTast(e: KeyboardEvent) {
       if (e.defaultPrevented) return;

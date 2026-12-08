@@ -13,9 +13,10 @@ interface ProveProps {
   escSperret?: boolean;
   onLukk?: () => void;
   medStartfokus?: boolean;
+  paDialogen?: boolean;
 }
 
-function Prove({ escSperret, onLukk, medStartfokus }: ProveProps) {
+function Prove({ escSperret, onLukk, medStartfokus, paDialogen }: ProveProps) {
   const [apen, setApen] = useState(false);
   const andre = useRef<HTMLInputElement>(null);
   const slukEsc = (e: KeyboardEvent) => {
@@ -34,7 +35,7 @@ function Prove({ escSperret, onLukk, medStartfokus }: ProveProps) {
         <Modal
           tittel="Prøvemodal"
           escSperret={escSperret}
-          initialFokus={medStartfokus ? andre : undefined}
+          initialFokus={paDialogen ? 'dialog' : medStartfokus ? andre : undefined}
           onLukk={() => {
             onLukk?.();
             setApen(false);
@@ -80,6 +81,22 @@ describe('Modal', () => {
     cleanup();
     apne({ medStartfokus: true });
     expect(document.activeElement).toBe(felt('Andre'));
+  });
+
+  it('kan gi innledende fokus til selve dialogen, uten å rulle forbi toppen av et langt innhold', () => {
+    const fokus = vi.spyOn(HTMLElement.prototype, 'focus');
+    const { utloser } = apne({ paDialogen: true });
+    const dialog = screen.getByRole('dialog');
+    expect(document.activeElement).toBe(dialog);
+    expect(fokus.mock.contexts.at(-1)).toBe(dialog);
+    expect(fokus.mock.calls.at(-1)).toEqual([{ preventScroll: true }]);
+    fokus.mockRestore();
+    // Tab goes on to the first control as usual; Shift+Tab wraps to the last.
+    expect(trykk('Tab')).toBe(true);
+    expect(trykk('Tab', { shiftKey: true })).toBe(false);
+    expect(document.activeElement).toBe(siste());
+    trykk('Escape');
+    expect(document.activeElement).toBe(utloser);
   });
 
   it('holder fokus inne: Tab fra siste går til første, Shift+Tab fra første til siste', () => {
@@ -202,5 +219,28 @@ describe('Modal', () => {
     felt('Egen Esc').focus();
     trykk('Escape');
     expect(onLukk).not.toHaveBeenCalled();
+  });
+
+  it('regner ikke skjulte elementer som tabulatorstopp', () => {
+    render(
+      <Modal tittel="Prøve" onLukk={vi.fn()}>
+        <div hidden>
+          <input aria-label="Skjult først" />
+        </div>
+        <button type="button">Synlig</button>
+        <button type="button">Synlig sist</button>
+        <div hidden>
+          <input aria-label="Skjult sist" />
+        </div>
+      </Modal>,
+    );
+    const synlig = screen.getByRole('button', { name: 'Synlig' });
+    const sist = screen.getByRole('button', { name: 'Synlig sist' });
+    expect(document.activeElement).toBe(synlig);
+    sist.focus();
+    expect(trykk('Tab')).toBe(false);
+    expect(document.activeElement).toBe(synlig);
+    expect(trykk('Tab', { shiftKey: true })).toBe(false);
+    expect(document.activeElement).toBe(sist);
   });
 });

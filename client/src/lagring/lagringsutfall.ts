@@ -99,7 +99,8 @@ export function utforSkriving<T>(kall: Skrivekall<T>): Promise<Skriveutfall<T>> 
   }, ukjent);
 }
 
-export type Opprettingsavklaring =
+/** What happened to a write with unknown outcome. */
+export type Avklaring =
   | { utfall: 'lagret'; aktivitet: Aktivitet }
   | { utfall: 'ikke-funnet' }
   | { utfall: 'uavklart' };
@@ -119,7 +120,7 @@ export function avklarOppretting(
   forrige: readonly Aktivitet[] | null,
   etter: readonly Aktivitet[],
   innsendt: AktivitetInput,
-): Opprettingsavklaring {
+): Avklaring {
   if (forrige === null) return { utfall: 'uavklart' };
 
   const forrigeEtterId = new Map(forrige.map((a) => [a.id, a]));
@@ -128,12 +129,60 @@ export function avklarOppretting(
   const [funnet] = treff;
   if (funnet !== undefined && treff.length === 1) return { utfall: 'lagret', aktivitet: funnet };
 
-  const uendret =
-    nye.length === 0 &&
+  return likPlanBortsettFra(forrige, etter) ? { utfall: 'ikke-funnet' } : { utfall: 'uavklart' };
+}
+
+function likPlanBortsettFra(forrige: readonly Aktivitet[], etter: readonly Aktivitet[]): boolean {
+  const forrigeEtterId = new Map(forrige.map((a) => [a.id, a]));
+  return (
     etter.length === forrige.length &&
     etter.every((a) => {
       const gammel = forrigeEtterId.get(a.id);
       return gammel !== undefined && likeFelt(gammel, a);
-    });
+    })
+  );
+}
+
+/**
+ * Decides what happened to a changed activity after an unknown outcome.
+ * - lagret: the activity with the id has the submitted fields (compared after rensTekst).
+ * - ikke-funnet: the plan, with the activity's old values, is unchanged. It only
+ *   says the change is not in the plan now, not that saving failed.
+ * - uavklart: every other case: the activity is gone or has other values, the
+ *   plan has other changes, or the plan before the call is unknown.
+ */
+export function avklarRedigering(
+  forrige: readonly Aktivitet[] | null,
+  etter: readonly Aktivitet[],
+  id: string,
+  innsendt: AktivitetInput,
+): Avklaring {
+  const funnet = etter.find((a) => a.id === id);
+  if (funnet !== undefined && likeFelt(funnet, innsendt)) return { utfall: 'lagret', aktivitet: funnet };
+  const uendret = forrige !== null && funnet !== undefined && likPlanBortsettFra(forrige, etter);
   return uendret ? { utfall: 'ikke-funnet' } : { utfall: 'uavklart' };
+}
+
+/** What happened to a deletion with unknown outcome. */
+export interface Sletteavklaring {
+  utfall: Avklaring['utfall'];
+}
+
+/**
+ * Decides what happened to a deletion after an unknown outcome. «lagret» means
+ * that the deletion is in the plan.
+ * - lagret: no activity has the id.
+ * - ikke-funnet: the plan, with the activity, is unchanged. It only says the
+ *   activity is still there now, not that the deletion failed.
+ * - uavklart: every other case: the activity or the plan has other changes, or
+ *   the plan before the call is unknown.
+ */
+export function avklarSletting(
+  forrige: readonly Aktivitet[] | null,
+  etter: readonly Aktivitet[],
+  id: string,
+): Sletteavklaring {
+  if (!etter.some((a) => a.id === id)) return { utfall: 'lagret' };
+  const uendret = forrige !== null && likPlanBortsettFra(forrige, etter);
+  return { utfall: uendret ? 'ikke-funnet' : 'uavklart' };
 }

@@ -8,6 +8,8 @@
 
 .app-header {
   display: flex;
+  /* The month navigation is wide; in a narrow window what does not fit moves to a new line. */
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--space-gap);
   min-height: calc(var(--space-target-min) + 2 * var(--space-3));
@@ -96,4 +98,10 @@
 
 .arsvisning__status:empty {
   margin: 0;
+}
+
+/* F2 while there is no plan to draw. */
+.manedsvisning-uten-plan {
+  /* The server's message may hold a long file path. */
+  overflow-wrap: anywhere;
 }

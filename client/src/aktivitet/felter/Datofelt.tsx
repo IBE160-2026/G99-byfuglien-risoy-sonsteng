@@ -1,5 +1,6 @@
-import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react';
-import { formaterDato } from '../../../../shared/dato';
+import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type Ref } from 'react';
+import { formaterDato, type Maned } from '../../../../shared/dato';
+import { useEtterMuseslipp } from '../../felles/useEtterMuseslipp';
 import { Datovelger } from './Datovelger';
 import type { Feltegenskaper } from './Feltegenskaper';
 import { Feltramme } from './Feltramme';
@@ -7,19 +8,37 @@ import { Feltramme } from './Feltramme';
 interface DatofeltProps extends Feltegenskaper {
   /** Used in the names of the date picker, for example «startdato». */
   feltnavn: string;
-  /** Today as ÅÅÅÅ-MM-DD; the picker opens on this month. */
+  /** Today as ÅÅÅÅ-MM-DD; the picker opens on this month unless a start month is given. */
   idag: string;
+  /** The text input. */
+  ref?: Ref<HTMLInputElement>;
+  /** The month the picker opens on instead, whatever the field holds. */
+  startmaned?: Maned;
 }
 
 /**
  * A date typed as dd.mm.åååå or chosen in the date picker. The value is the
  * text as typed; valider() with the display format interprets it.
  */
-export function Datofelt({ etikett, feltnavn, idag, verdi, onEndre, feil, sperretArsakId }: DatofeltProps) {
+export function Datofelt({
+  etikett,
+  feltnavn,
+  idag,
+  startmaned,
+  verdi,
+  onEndre,
+  feil,
+  sperretArsakId,
+  varselId,
+  onForlat,
+  ref,
+}: DatofeltProps) {
   const [apen, setApen] = useState(false);
   const omradeRef = useRef<HTMLDivElement>(null);
   const knappRef = useRef<HTMLButtonElement>(null);
   const sperret = sperretArsakId !== undefined;
+  /** The picker is in the document flow: closing it during a press would move what is pressed. */
+  const etterMuseslipp = useEtterMuseslipp();
 
   /** Closes the picker. Focus inside it goes to the picker button instead of being lost. */
   function lukk() {
@@ -35,7 +54,7 @@ export function Datofelt({ etikett, feltnavn, idag, verdi, onEndre, feil, sperre
   useEffect(() => {
     if (!apen) return;
     function vedMus(e: MouseEvent) {
-      if (e.target instanceof Node && !omradeRef.current?.contains(e.target)) lukk();
+      if (e.target instanceof Node && !omradeRef.current?.contains(e.target)) etterMuseslipp(lukk);
     }
     document.addEventListener('mousedown', vedMus);
     return () => document.removeEventListener('mousedown', vedMus);
@@ -59,18 +78,21 @@ export function Datofelt({ etikett, feltnavn, idag, verdi, onEndre, feil, sperre
       ref={omradeRef}
       onKeyDown={vedTast}
       onBlur={(e) => {
-        if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setApen(false);
+        if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) etterMuseslipp(() => setApen(false));
       }}
     >
       <Feltramme
         etikett={etikett}
         feil={feil}
         sperretArsakId={sperretArsakId}
+        varselId={varselId}
+        onForlat={onForlat}
         under={
           apen && (
             <Datovelger
               navn={`Datovelger for ${feltnavn}`}
               idag={idag}
+              startmaned={startmaned}
               onVelg={(dato) => {
                 onEndre(formaterDato(dato));
                 lukkTilKnappen();
@@ -83,6 +105,7 @@ export function Datofelt({ etikett, feltnavn, idag, verdi, onEndre, feil, sperre
           <div className="felt-gruppe__datorad">
             <input
               {...attributter}
+              ref={ref}
               className="felt-gruppe__kontroll tabular-nums"
               type="text"
               inputMode="numeric"

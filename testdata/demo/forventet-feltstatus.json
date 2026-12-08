@@ -7,6 +7,25 @@
       "forslag": []
     },
     {
+      "svar": "teknisk-03-ubetrodd-innhold.json",
+      "forslag": [
+        {
+          "tittel": "Troppsmøte om vedlikeholdsuken",
+          "unntak": {}
+        },
+        {
+          "tittel": "Vedlikehold av <b>feltutstyr</b>",
+          "unntak": {}
+        },
+        {
+          "tittel": "Innlevering av avviksliste",
+          "unntak": {
+            "ansvarsomrade": "manglende"
+          }
+        }
+      ]
+    },
+    {
       "svar": "test-01-frostlys.json",
       "forslag": [
         {
