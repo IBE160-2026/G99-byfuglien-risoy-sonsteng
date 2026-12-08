@@ -789,15 +789,28 @@ describe('F2: «Ny aktivitet»', () => {
     expect(sidetittel().textContent).toBe('Mars 2026');
   });
 
-  it.each([
-    ['museklikk beholder rulleposisjonen', 1, true],
-    ['tastatur ruller til knappen', 0, false],
-  ])('«Lukk» i meldingen: %s', async (_navn, detail, preventScroll) => {
+  it('«Lukk» med mus lukker uten å flytte fokus, så ingen skjult knapp får det', async () => {
+    await apneMars();
+    await lagreNy();
+    // A mouse click puts the focus on the button itself, which then disappears with the strip.
+    lukkStripen().focus();
+    const fokus = vi.spyOn(nyKnapp(), 'focus');
+    fireEvent.click(lukkStripen(), { detail: 1 });
+    expect(stripe()).toBeNull();
+    expect(fokus).not.toHaveBeenCalled();
+    expect(document.activeElement).toBe(document.body);
+  });
+
+  it('«Lukk» med tastatur gir fokus til «Ny aktivitet» og ruller dit', async () => {
     await apneMars();
     await lagreNy();
     const fokus = vi.spyOn(nyKnapp(), 'focus');
-    fireEvent.click(lukkStripen(), { detail });
-    expect(fokus).toHaveBeenLastCalledWith({ preventScroll });
+    fireEvent.click(lukkStripen(), { detail: 0 });
+    expect(stripe()).toBeNull();
+    expect(document.activeElement).toBe(nyKnapp());
+    expect(fokus).toHaveBeenCalledTimes(1);
+    // No preventScroll: the keyboard user must see where the focus went.
+    expect(fokus.mock.calls[0]).toEqual([]);
   });
 });
 
@@ -813,7 +826,7 @@ describe('F2: aktivitetene i rutenettet', () => {
     await apneMars([]);
     expect(within(rutenett()!).queryAllByRole('button')).toHaveLength(0);
     await lagreNy({ startdato: '24.03.2026', sluttdato: '24.03.2026' });
-    expect(blokk('Skyteøvelse, Øvelser og oppdrag, 24.03.2026').textContent).toBe('Skyteøvelse [Ø]');
+    expect(blokk('Skyteøvelse [Ø], Øvelser og oppdrag, 24.03.2026').textContent).toBe('Skyteøvelse [Ø]');
     expect(status().textContent).toBe('');
     expect(kall('GET')).toHaveLength(1);
   });
@@ -821,7 +834,7 @@ describe('F2: aktivitetene i rutenettet', () => {
   it('teller en aktivitet med flere blokker som én i planen: blokkene hører til samme aktivitet', async () => {
     const lang = aktivitet('2026-03-02', '2026-03-13');
     await apneMars([lang]);
-    const navn = `${lang.tittel}, Utdanning og trening, 02.03.2026–13.03.2026`;
+    const navn = `${lang.tittel} [U], Utdanning og trening, 02.03.2026–13.03.2026`;
     expect(within(rutenett()!).getAllByRole('button').map((b) => b.getAttribute('aria-label'))).toEqual([
       `${navn}, fortsetter i neste uke`,
       `${navn}, fortsetter fra forrige uke`,
@@ -953,7 +966,7 @@ describe('F3: aktivitetsdetaljer', () => {
     if (fraRad) fireEvent.click(document.querySelector<HTMLElement>('.manedsrutenett__flere')!);
     const valgt = fraRad
       ? within(dagsoversikten()!).getByRole('button', { name: /^Delta,/ })
-      : within(rutenett()!).getByRole('button', { name: /^Alfa,/ });
+      : within(rutenett()!).getByRole('button', { name: /^Alfa \[.\],/ });
     fireEvent.click(valgt);
     // The chosen activity is gone, alone or with the rest of the day.
     await act(async () => sen.los(planSvar(!fraRad ? samme.slice(1) : borte === 1 ? samme.slice(0, 3) : [])));
@@ -1049,7 +1062,7 @@ describe('F2: dagsoversikten', () => {
       rader.push(...navn(within(within(dagsoversikten()!).getByRole('list')).getAllByRole('button')));
     }
 
-    const finnes = (liste: string[], { tittel }: Aktivitet) => liste.some((n) => n.startsWith(`${tittel}, `));
+    const finnes = (liste: string[], { tittel }: Aktivitet) => liste.some((n) => n.startsWith(`${tittel}, `) || n.startsWith(`${tittel} [`));
     expect(FR13_MARS).toHaveLength(20);
     expect(FR13_MARS.filter((a) => finnes(blokker, a))).toHaveLength(16);
     const utenBlokk = FR13_MARS.filter((a) => !finnes(blokker, a));

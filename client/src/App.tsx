@@ -153,8 +153,9 @@ export function App({ klokke }: AppEgenskaper) {
         // The link disappears when used; the month view puts the focus on its title.
         onApneManed={setVistManed}
         onLukk={(hendelse) => {
-          // The strip follows the scrolling; a mouse click must not throw the user to the top.
-          nyAktivitetRef.current?.focus({ preventScroll: hendelse.detail > 0 });
+          // The strip follows the scrolling, so «Ny aktivitet» may be out of sight. A mouse click
+          // leaves the focus alone; the keyboard (detail 0) gets it back there and scrolls to it.
+          if (hendelse.detail === 0) nyAktivitetRef.current?.focus();
           setStripe(null);
         }}
       />

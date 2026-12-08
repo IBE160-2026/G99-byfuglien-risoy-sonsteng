@@ -122,6 +122,7 @@ Sammenlignet 2026-12-05 med `integrasjon/natt-2026-12-04` (ebeb9c8, lokal): 1.3�
 - **Observasjon (menneskelig test, H7 B):** etter sletting fra dagsoversikten lå bekreftelsen utenfor synsfeltet.
 - **Beslutning:** Lars Tellef Risøy og Sebastian Byfuglien 2026-12-07 (Sebastians godkjenning muntlig, gjengitt av Lars). UX-presisering; PRD, AC og AD er uendret.
 - **Endring:** den felles `Meldingsstripe` er `position: sticky` øverst. Mens den vises er sidens `scroll-padding-top` lik stripens høyde pluss 8 px til fokusringen, og et element som alt har fokus bak stripen rulles fram. Utseende, varighet og aria-live er uendret, og fokus går samme sted som før etter «Lukk»; ved museklikk rulles det ikke dit (se beslutningspunktet under).
+- **Endret 2026-12-08 (Lars):** museklikk på «Lukk» flytter ikke lenger fokus; tastatur som før. Gjelder foran formuleringen over om at fokus går samme sted.
 - **Verifisert (agent):** test først; `npm run typecheck`, `npm test` (1876 grønne) og `npm run build`. Hodeløs Edge 1366 × 650 og 480 × 700, sletting fra dagsoversikten med tastatur: stripen øverst, 60 Shift+Tab og 60 Tab uten dekket fokus, stripen på vanlig plass under toppfeltet etter rulling opp. Nettleserprøven fant at overskriften ble dekket; rettet før commit.
 - **Uavhengig review (KI-underagent, fersk context, ikke full `bmad-code-review`):** to middels og ett lavt funn, alle rettet: fokus på stripens egne kontroller rullet siden (negativ `scroll-margin-top`); museklikk på «Lukk» kastet brukeren til toppen (`preventScroll` ved mus, fokusregelen uendret); en høyere melding kunne dekke fokus (kontrollen kjøres når stripen vokser). 1878 tester grønne; hodeløs Edge bekreftet at rulleposisjonen står.
 - **Gjenstår:** menneskelig etterkontroll (H7 A/B, lagret-melding, Narrator-opplesing uendret) og `bmad-code-review` i fersk økt. Manglende fokusring i ekte Chrome (eget åpent avvik) er ikke berørt.
@@ -130,7 +131,8 @@ Sammenlignet 2026-12-05 med `integrasjon/natt-2026-12-04` (ebeb9c8, lokal): 1.3�
 
 Fire lag i ferske contexts (KI). Omfanget og rettingen av relevante funn er bestilt av Lars i nattmandatet; checkpoint i steg 1 er ikke bekreftet særskilt. Status er ikke endret.
 
-- [ ] [Review][Decision] Museklikk på «Lukk» gir fokus til «Ny aktivitet» utenfor synsfeltet — mellomrom/Enter etterpå åpner skjemaet, og neste Tab ruller til toppen. Valg: (1) behold (rulleposisjonen bevares), (2) rull til toppen som før, (3) ikke flytt fokus ved museklikk. Venter på Lars (UX: Sebastian).
+- [x] [Review][Decision] Museklikk på «Lukk» gir fokus til «Ny aktivitet» utenfor synsfeltet — mellomrom/Enter etterpå åpner skjemaet, og neste Tab ruller til toppen. Valg: (1) behold (rulleposisjonen bevares), (2) rull til toppen som før, (3) ikke flytt fokus ved museklikk. Venter på Lars (UX: Sebastian).
+  - 2026-12-08: Lars besluttet alternativ 3 (ikke flytt fokus ved museklikk; tastatur som før). Implementert test først. Lars informerer Sebastian (UX-ansvarlig) i etterkant.
 - [x] [Review][Patch] Fokus på en sektor i årshjulet (SVG) ble ikke rullet fram [client/src/felles/Meldingsstripe.tsx]
 - [x] [Review][Patch] Siden kunne rulle selv om stripen sto på vanlig plass [client/src/felles/Meldingsstripe.tsx]
 - [x] [Review][Patch] Fokus i en dialog kunne rulles uten at noe var dekket [client/src/felles/Meldingsstripe.tsx]
