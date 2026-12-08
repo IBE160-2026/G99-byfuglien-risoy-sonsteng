@@ -593,6 +593,18 @@ describe('ukjent utfall', () => {
     expect(beskrevet).toContain(TEKST.mislyktesEtterUkjent);
   });
 
+  it('klientfeil etterpå gir feltet fokus, med advarselen for skjermleser og uten nytt skrivekall', async () => {
+    await ukjent(planSvar(kurs, annen));
+    await ikkeFunnet();
+    skriv(/^Tittel/, '');
+    fireEvent.click(lagre());
+    expect(document.activeElement).toBe(tittel());
+    expect(toppmelding()).toEqual([TEKST.ikkeFunnet]);
+    const beskrevet = tittel().getAttribute('aria-describedby')!.split(' ').map((id) => document.getElementById(id)?.textContent);
+    expect(beskrevet).toContain(TEKST.ikkeFunnet);
+    expect(puts()).toHaveLength(1);
+  });
+
   it('forkasting etterpå sier at et forsøk kan være lagret, og F3 viser planen slik den er', async () => {
     await ukjent(planSvar(kurs, annen));
     await ikkeFunnet();
