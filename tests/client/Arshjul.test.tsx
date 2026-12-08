@@ -11,7 +11,15 @@ import { aktivitet } from './planeksempler';
 afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
+  vi.restoreAllMocks();
 });
+
+/** jsdom has no layout; this places the wheel `topp()` px below the top of the window. */
+function plasserHjulet(topp: () => number): void {
+  vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function (this: Element) {
+    return { top: this.classList.contains('arshjul') ? topp() : 0 } as DOMRect;
+  });
+}
 
 const KORT = ['Jan', 'Feb', 'Mar', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Des'];
 const FULLT = [
@@ -181,6 +189,44 @@ describe('årshjulet: geometri', () => {
     expect(diameter()).toBe(ventet);
     // Air around the circle, so the focus ring is not clipped.
     expect(Number(svg().getAttribute('width'))).toBeGreaterThanOrEqual(ventet + 14);
+  });
+
+  // 93 px: top bar and margin. 171 px: a message strip of 78 px in between.
+  it.each([
+    [1000, 93, 875],
+    [1000, 171, 797],
+    [1000, 213, 755],
+    [1000, 400, 720],
+    [1200, 93, 900],
+    [1200, 171, 900],
+  ])('vindushøyde %i px med hjulet %i px nede gir diameteren %i px', (hoyde, topp, ventet) => {
+    vi.stubGlobal('innerHeight', hoyde);
+    plasserHjulet(() => topp);
+    render(<Hjul />);
+    expect(diameter()).toBe(ventet);
+  });
+
+  it('måler fra toppen av siden, ikke av vinduet, når siden er rullet', () => {
+    vi.stubGlobal('innerHeight', 1000);
+    vi.stubGlobal('scrollY', 100);
+    plasserHjulet(() => 71);
+    render(<Hjul />);
+    expect(diameter()).toBe(797);
+  });
+
+  it('måler på nytt ved ny rendring og ved endret vindu', () => {
+    vi.stubGlobal('innerHeight', 1000);
+    let topp = 93;
+    plasserHjulet(() => topp);
+    const { rerender } = render(<Hjul />);
+    topp = 171;
+    rerender(<Hjul ar={2027} />);
+    expect(diameter()).toBe(797);
+    topp = 213;
+    act(() => {
+      window.dispatchEvent(new Event('resize'));
+    });
+    expect(diameter()).toBe(755);
   });
 
   it('følger endret vindushøyde', () => {
