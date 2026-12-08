@@ -79,6 +79,8 @@ context:
 
 **2026-12-05 (dag) – NFR-6-avviket oppdatert mot PR #18 og #23 (KI-agent).** Ikke godkjent; status er `draft`.
 
+**2026-12-08 – sjekklisten oppdatert mot `main` `acc188b` (KI-agent, nattoppdrag fra Lars).** Merker for merget funksjonalitet er fjernet, tidligere menneskelige kontroller (K1–K6) er vist til uten å fylle resultatceller, de utsatte skjermleserfunnene (2.2, 2.4, N4, N8) har fått egne punkter (F2-14, F3-12, F4-18, F4-19), og avsnitt 4.1 gir en kort runde som kan tas nå. Agentprøve (ikke ført i sjekklisten): axe 0 brudd i F6, F7 og forkastingsdialogen i integrert bygg med #45–#48; F1 har `label-content-name-mismatch` på hjulets månedssektorer (synlig «Jan», navn «Januar 2026, …»).
+
 ## Review Triage Log
 
 ## Verification
