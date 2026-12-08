@@ -9,22 +9,25 @@ export function erObjekt(verdi: unknown): verdi is Record<string, unknown> {
 
 /** Turns zod's structure errors into field details: unknown fields, missing fields, wrong types. */
 export function strukturdetaljer(body: Record<string, unknown>, error: z.ZodError): FeltfeilDetaljer {
-  const felt: FeltfeilDetaljer['felt'] = {};
+  // A Map, since assigning «__proto__» to an object would set its prototype and lose the field.
+  const felt = new Map<string, FeltfeilDetaljer['felt'][string]>();
   for (const issue of error.issues) {
     if (issue.code === 'unrecognized_keys') {
       for (const key of issue.keys) {
-        felt[key] = { status: 'ugyldig', arsak: 'ukjent felt som ikke kan lagres' };
+        felt.set(key, { status: 'ugyldig', arsak: 'ukjent felt som ikke kan lagres' });
       }
       continue;
     }
     const key = issue.path[0];
     if (typeof key !== 'string') continue;
-    felt[key] =
+    felt.set(
+      key,
       body[key] === undefined
         ? { status: 'manglende', arsak: 'feltet mangler i forespørselen' }
-        : { status: 'ugyldig', arsak: 'feltet må være tekst' };
+        : { status: 'ugyldig', arsak: 'feltet må være tekst' },
+    );
   }
-  return { felt };
+  return { felt: Object.fromEntries(felt) };
 }
 
 const FELTNAVN_VISNING: Record<string, string> = {
@@ -38,7 +41,7 @@ const FELTNAVN_VISNING: Record<string, string> = {
 
 /** Norwegian message that names the fields that must be fixed. */
 export function valideringsmelding(felt: readonly string[]): string {
-  const navn = felt.map((f) => FELTNAVN_VISNING[f] ?? `«${f}»`);
+  const navn = felt.map((f) => (Object.hasOwn(FELTNAVN_VISNING, f) ? FELTNAVN_VISNING[f]! : `«${f}»`));
   const liste = navn.length > 1 ? `${navn.slice(0, -1).join(', ')} og ${navn.at(-1)}` : (navn[0] ?? '');
   return `Aktiviteten ble ikke lagret fordi ${navn.length > 1 ? 'disse feltene' : 'dette feltet'} må rettes: ${liste}. Planen er uendret.`;
 }
