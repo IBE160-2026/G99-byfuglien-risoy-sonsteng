@@ -63,4 +63,4 @@
 - [ ] 2026-12-08 [story-3-4-kildeutdrag](997-2026-12-08-19-06-43-story-3-4-kildeutdrag.md) — KI-logg for implementeringsøkten 3.4: utkast godkjennes av gruppemedlem før lagring
 - [x] 2026-12-08 [story-3-4-kildeutdrag](997-2026-12-08-19-06-43-story-3-4-kildeutdrag.md) — 3.4: Sebastians samlede UX-vurdering av skjermbildene i docs/testplan/3-4/ og Narrator (visuelt godkjent 2026-12-08, 36e43d0; Narrator gjenstår, se ny linje)
 - [x] 2026-12-08 [story-3-4-kildeutdrag](997-2026-12-08-19-06-43-story-3-4-kildeutdrag.md) — 3.4: avgjør om «(tittel mangler)» er endelig (spec sier «ordlyd [FORELØPIG]»); i så fall presisering i .memlog.md og fjern markøren (løst 2026-12-08: fastsatt som endelig, c6758ff)
-- [ ] 2026-12-08 [story-3-4-kildeutdrag](997-2026-12-08-19-06-43-story-3-4-kildeutdrag.md) — 3.4: Narrator-kontroll (Sebastian); resultat føres i specen
+- [x] 2026-12-08 [story-3-4-kildeutdrag](997-2026-12-08-19-06-43-story-3-4-kildeutdrag.md) — 3.4: Narrator-kontroll (Sebastian); resultat føres i specen (løst 2026-12-08: godkjent, 76faf40)
