@@ -243,3 +243,8 @@
 - [ ] 2026-12-07 [manedsnavigasjon-en-knapp-per-retning](972-2026-12-07-20-37-00-manedsnavigasjon-en-knapp-per-retning.md) — manuelle kontroller og PR-godkjenning av #21
 - [ ] 2026-12-05 [re-review-og-ferdigstilling-pr8-10](975-2026-12-05-19-45-00-re-review-og-ferdigstilling-pr8-10.md) — Avsluttende status-PR etter merge av #10: story-status gjennom `bmad-code-review`, og KI-logg og sesjonslogg for sluttføringen. (ført på `docs/status-story-3-1-3-2-3-3a`; lukkes når status-PR-en er merget)
 - [ ] 2026-12-07 [KI-logg ferdigstilling B17–B28](../../docs/ki-logg/2026-12-06-ferdigstilling-b17-b28.md) — Lars: etterfølgende menneskelig bekreftelse av steg 7 i `bmad-code-review` for Story 2.4 (ikke gjort); behandles ved ferdigstilling av #27
+- [ ] 2026-12-08 [kveld-merge-og-ferdigstilling](971-2026-12-08-22-59-09-kveld-merge-og-ferdigstilling.md) — Ny Approve på #22 (deretter #23); Approve på #49
+- [ ] 2026-12-08 [kveld-merge-og-ferdigstilling](971-2026-12-08-22-59-09-kveld-merge-og-ferdigstilling.md) — #42 venter på Sebastian; deretter done for 2.2, 2.3, 2.6
+- [ ] 2026-12-08 [kveld-merge-og-ferdigstilling](971-2026-12-08-22-59-09-kveld-merge-og-ferdigstilling.md) — formell NFR-6 for 1.3, 2.1, 2.4; visuell sjekk av 1.4 sammen med 2.x
+- [ ] 2026-12-08 [kveld-merge-og-ferdigstilling](971-2026-12-08-22-59-09-kveld-merge-og-ferdigstilling.md) — menneskelig kontroll av KI-loggene parallellspor, ettermiddag og kveld 08.12
+- [ ] 2026-12-08 [kveld-merge-og-ferdigstilling](971-2026-12-08-22-59-09-kveld-merge-og-ferdigstilling.md) — fasit v0.3: faglig sluttgodkjenning og skåringsavklaring
