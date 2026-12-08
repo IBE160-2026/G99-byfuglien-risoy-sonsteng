@@ -1,6 +1,6 @@
 # Sprint Change Proposal 2026-12-08: tre UX-avklaringer
 
-**Status:** Forslag. Venter på godkjenning av Lars. Formell gruppegodkjenning er et åpent punkt (se §5).
+**Status:** Innholdet godkjent av Lars 2026-12-08 og ført inn. Formell gruppegodkjenning er et åpent punkt (se §5).
 **Modus:** batch.
 
 ## 1. Utløsende forhold
