@@ -74,18 +74,26 @@ function validerDato(
   return { dato: verdi };
 }
 
-function formaterAntall(antall: number): string {
+/** A whole number as written in Norwegian text, also by the counter in the form. */
+export function formaterAntall(antall: number): string {
   // Norwegian thousands separator: non-breaking space, as in «5\u00a0000» (U+00A0).
   return String(antall).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
+}
+
+/** The status of a required text field that is empty or only whitespace. */
+function manglendeTekst(verdi: string, feltnavn: string): Feltfeil | undefined {
+  if (!erTom(verdi)) return undefined;
+  const arsak = verdi === '' ? `${feltnavn} er ikke fylt ut` : 'feltet kan ikke bare inneholde mellomrom'; // [FORELØPIG]
+  return { status: 'manglende', arsak };
 }
 
 export function valider(felter: AktivitetFelter, { datoformat = 'iso' }: Valideringsvalg = {}): Valideringsresultat {
   const feltstatus: Feltstatuser = {};
 
-  if (erTom(felter.tittel)) feltstatus.tittel = { status: 'manglende', arsak: 'tittel er ikke fylt ut' };
-  if (erTom(felter.ansvarsomrade)) {
-    feltstatus.ansvarsomrade = { status: 'manglende', arsak: 'ansvarsområde er ikke fylt ut' };
-  }
+  const tittel = manglendeTekst(felter.tittel, 'tittel');
+  if (tittel) feltstatus.tittel = tittel;
+  const ansvarsomrade = manglendeTekst(felter.ansvarsomrade, 'ansvarsområde');
+  if (ansvarsomrade) feltstatus.ansvarsomrade = ansvarsomrade;
 
   const start = validerDato(felter.startdato, 'startdato', datoformat);
   if ('feil' in start) feltstatus.startdato = start.feil;
