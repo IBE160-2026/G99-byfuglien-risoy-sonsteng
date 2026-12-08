@@ -155,6 +155,7 @@ Dette erstatter regelen i beslutningsgrunnlaget avsnitt 5.2 punkt 4 om å vurder
 - Dokumentets hash (filen) og hashen av normalisert uttrukket tekst holdes atskilt. Teksthasher og kildeankre låses først når tekstuttrekket er stabilt; linjeskiftproblemet i .docx-uttrekket følges opp av Elias (`testdata/README.md` avsnitt 2).
 - Testdokumenter, demo-svar og faglig fasit holdes adskilt.
 - Eval-fasiten skal være ferdig innen 6.12. Status 2026-12-07: versjon 0.3 er godkjent av Lars; den legges i `testdata/eval/` når verktøyet (Story 4.4) leser den.
+- Besluttet av Lars 2026-12-07: KI-instruksjonen for analysen (`prompts/analyse/`) fryses før den faglige fasiten publiseres i repoet og brukes i evalueringen.
 
 ## 8. SM-2: verifikasjon av MVP-kravene
 
