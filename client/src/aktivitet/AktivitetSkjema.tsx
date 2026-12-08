@@ -188,7 +188,7 @@ export function AktivitetSkjema(egenskaper: AktivitetSkjemaEgenskaper) {
   const [fase, setFase] = useState<Fase>({ navn: 'skjema' });
   /** True once an attempt in this form ended «uavklart»: every later attempt must be confirmed. */
   const [maBekreftes, setMaBekreftes] = useState(false);
-  /** The field that got focus from the server's details while the warning about an earlier attempt stands. */
+  /** The field that got focus from a field error (client or server) while the warning about an earlier attempt stands. */
   const [varsletFelt, setVarsletFelt] = useState<Feltnavn | null>(null);
   /** Increased each time the message at the top shall take focus. */
   const [meldingsfokus, setMeldingsfokus] = useState(0);
