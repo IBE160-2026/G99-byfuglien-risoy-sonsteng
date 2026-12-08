@@ -72,6 +72,12 @@ afterEach(() => {
   vi.unstubAllEnvs();
 });
 
+/** The markers the adapter chose for this request. */
+function merkerI(body: Anthropic.MessageCreateParamsNonStreaming) {
+  const start = (body.messages[0]!.content as string).split('\n')[0]!;
+  return { start, slutt: start.replace('<', '</') };
+}
+
 describe('forespørselen', () => {
   it('har instruksjonene i system, bare dokumentteksten i brukermeldingen og modellen fra konfigurasjonen', async () => {
     const fake = falsk(gyldigSvar());
@@ -83,8 +89,9 @@ describe('forespørselen', () => {
     expect(body.model).toBe(MODELL);
     expect(body.max_tokens).toBe(MAX_TOKENS);
     expect(MAX_TOKENS).toBe(16_000);
-    expect(body.system).toBe(fyllMal(await lesMal(promptDir)));
-    expect(body.messages).toEqual([{ role: 'user', content: lagBrukermelding(TEKST) }]);
+    const merker = merkerI(body);
+    expect(body.system).toBe(fyllMal(await lesMal(promptDir), merker));
+    expect(body.messages).toEqual([{ role: 'user', content: lagBrukermelding(TEKST, merker) }]);
     expect(JSON.stringify(body)).not.toContain(NOKKEL);
   });
 
