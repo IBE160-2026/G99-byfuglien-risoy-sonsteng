@@ -83,6 +83,8 @@ context:
 
 **2026-12-05 (dag) – avhengigheten til demo-manifestet oppdatert (KI-agent).** Ikke godkjent; status er `draft`.
 
+**2026-12-08 – README oppdatert mot `main` `acc188b` (KI-agent, nattoppdrag fra Lars).** `main` (til og med #29) er merget inn. README starter nå med sensorens vei: demo-modus, hva som kan prøves i grensesnittet, testdokumentene (TEKNISK-03 lagt til) og hvor dokumentasjonen ligger. Gjenværende merker: 1.4, #23, 3.3b–3.8. Teknisk forkontroll fra ren klone av `077c765` er ført i C-5-dokumentet. Avklart: TEKNISK-01 gir `NO_TEXT`. README-oppgaven står fortsatt åpen til merkene er fjernet; ingen review er kjørt.
+
 ## Review Triage Log
 
 ## Verification
