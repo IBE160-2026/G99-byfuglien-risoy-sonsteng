@@ -17,9 +17,29 @@
   stroke-width: 2px;
 }
 
+.arshjul__maned {
+  cursor: pointer;
+}
+
 /* Paints nothing: it gives each month the whole sector as its area. */
 .arshjul__sektor {
   fill: transparent;
+}
+
+/* The month last visited (UX-DR4): neutral marking inside the sector, never the focus colour. */
+.arshjul__valgt {
+  fill: var(--color-panel);
+  stroke: var(--color-line-strong);
+  stroke-width: 2px;
+}
+
+/* Under the wheel. Its height counts in the wheel's size rule (Arshjul.tsx), so it has no margin. */
+.arshjul__valgttekst {
+  margin: 0;
+  padding-top: var(--space-2);
+  text-align: center;
+  font: var(--font-label);
+  font-variant-numeric: tabular-nums;
 }
 
 .arshjul__ar,

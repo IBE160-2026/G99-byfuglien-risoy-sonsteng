@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type Ref } from 'react';
-import { formaterDato } from '../../../../shared/dato';
+import { formaterDato, type Maned } from '../../../../shared/dato';
 import { useEtterMuseslipp } from '../../felles/useEtterMuseslipp';
 import { Datovelger } from './Datovelger';
 import type { Feltegenskaper } from './Feltegenskaper';
@@ -8,17 +8,31 @@ import { Feltramme } from './Feltramme';
 interface DatofeltProps extends Feltegenskaper {
   /** Used in the names of the date picker, for example «startdato». */
   feltnavn: string;
-  /** Today as ÅÅÅÅ-MM-DD; the picker opens on this month. */
+  /** Today as ÅÅÅÅ-MM-DD; the picker opens on this month unless a start month is given. */
   idag: string;
   /** The text input. */
   ref?: Ref<HTMLInputElement>;
+  /** The month the picker opens on instead, whatever the field holds. */
+  startmaned?: Maned;
 }
 
 /**
  * A date typed as dd.mm.åååå or chosen in the date picker. The value is the
  * text as typed; valider() with the display format interprets it.
  */
-export function Datofelt({ etikett, feltnavn, idag, verdi, onEndre, feil, sperretArsakId, varselId, onForlat, ref }: DatofeltProps) {
+export function Datofelt({
+  etikett,
+  feltnavn,
+  idag,
+  startmaned,
+  verdi,
+  onEndre,
+  feil,
+  sperretArsakId,
+  varselId,
+  onForlat,
+  ref,
+}: DatofeltProps) {
   const [apen, setApen] = useState(false);
   const omradeRef = useRef<HTMLDivElement>(null);
   const knappRef = useRef<HTMLButtonElement>(null);
@@ -78,6 +92,7 @@ export function Datofelt({ etikett, feltnavn, idag, verdi, onEndre, feil, sperre
             <Datovelger
               navn={`Datovelger for ${feltnavn}`}
               idag={idag}
+              startmaned={startmaned}
               onVelg={(dato) => {
                 onEndre(formaterDato(dato));
                 lukkTilKnappen();
