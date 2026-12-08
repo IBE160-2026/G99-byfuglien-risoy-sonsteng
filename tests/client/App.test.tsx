@@ -872,7 +872,7 @@ describe('F3: aktivitetsdetaljer', () => {
     if (fraRad) fireEvent.click(document.querySelector<HTMLElement>('.manedsrutenett__flere')!);
     const valgt = fraRad
       ? within(dagsoversikten()!).getByRole('button', { name: /^Delta,/ })
-      : within(rutenett()!).getByRole('button', { name: /^Alfa,/ });
+      : within(rutenett()!).getByRole('button', { name: /^Alfa \[.\],/ });
     fireEvent.click(valgt);
     // The chosen activity is gone, alone or with the rest of the day.
     await act(async () => sen.los(planSvar(!fraRad ? samme.slice(1) : borte === 1 ? samme.slice(0, 3) : [])));
