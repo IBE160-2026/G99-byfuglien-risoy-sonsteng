@@ -157,6 +157,9 @@ Valgt uten å spørre (synlig bare i koden):
 - Gråtoner: skjermbilder med Achromatopsia ved 1366 og 1920 (`F7-*-graatoner.png`). Blokkerende felt har heltrukket ramme og usikre felt stiplet ramme.
 - TEKNISK-03 (Vitest): alle nøklene i testdataene (seks felt, der merknader er ett av dem, og kildeutdrag) kontrolleres for hvert forslag, og hele siden kontrolleres for `script`, `img`, `b`, `i` og `iframe`. Filnavnet med HTML dekkes av en egen test (h1 og listen).
 - Gjenstår for Sebastian (ikke verifisert): visuell vurdering av skjermbildene, inkludert at rammene kan skilles i gråtoner, samt Narrator.
+- Sebastian har akseptert nettleserverifikasjonen 2026-12-08, inkludert at kjøringen brukte den eksisterende demo-serveren på port 3000.
+
+**UX-beslutning 2026-12-08 (Sebastian Byfuglien, UX-ansvarlig):** De fire valgene under Beslutninger, som var merket «ordlyd [FORELØPIG]», er fastsatt som endelige (h1, «(tittel mangler)», «Vis alle forslag (M)» i toppfeltet, fokus i listen ved aktivering). Beslutningen er ført i UX-`.memlog.md` (`_bmad-output/planning-artifacts/ux-designs/ux-G99-byfuglien-risoy-sonsteng-2026-11-02/.memlog.md`). Teksten i den frosne seksjonen er bevart som historikk. [FORELØPIG]-markørene for h1, «Vis alle forslag» og `TITTEL_MANGLER` er fjernet i koden. Funksjonaliteten er uendret, og endringen gjelder bare kommentarer, så testene er ikke kjørt på nytt.
 
 ## Spec Change Log
 

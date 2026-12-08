@@ -197,7 +197,6 @@ export function App({ klokke }: AppEgenskaper) {
             aria-expanded="false"
             onClick={() => endreGjennomgang(visOversikt)}
           >
-            {/* [FORELØPIG] */}
             {`Vis alle forslag (${gjennomgang.forslag.length})`}
           </button>
         )}

@@ -13,4 +13,4 @@ export const visKategori = (kode: string) => (erKategorikode(kode) ? `${kode} �
 export const INGEN_MERKNADER = 'Ingen merknader'; // [FORELØPIG]
 
 /** Shown in F7 instead of a title that is missing. */
-export const TITTEL_MANGLER = '(tittel mangler)'; // [FORELØPIG]
+export const TITTEL_MANGLER = '(tittel mangler)'; // Endelig: UX-beslutning 2026-12-08 (UX-.memlog.md)

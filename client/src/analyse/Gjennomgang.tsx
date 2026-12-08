@@ -45,7 +45,6 @@ export function Gjennomgang({ tilstand, onEndre }: GjennomgangEgenskaper) {
 
   return (
     <div className="gjennomgang">
-      {/* [FORELØPIG] */}
       <h1 className="page-title gjennomgang__overskrift" ref={overskriftRef} tabIndex={-1}>
         {`Gjennomgang – ${filnavn}`}
       </h1>
