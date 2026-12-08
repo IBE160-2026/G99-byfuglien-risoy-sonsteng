@@ -12,10 +12,12 @@ import {
   createClient,
   MAX_TOKENS,
 } from '../../server/adapters/anthropic/index';
+import { createAnalyse } from '../../server/core/analyse';
 import { fyllMal, lagBrukermelding, lesMal } from '../../server/adapters/anthropic/prompt';
 import { AnalysisFailedError, lagAktivitetsforslag } from '../../server/core/forslag';
 import { LeverandorFeil } from '../../server/core/ports';
 import { RaattForslag } from '../../shared/raaskjema';
+import { closeServer, startTestServer } from './helpers';
 
 const promptDir = path.resolve(import.meta.dirname, '../../prompts/analyse');
 const NOKKEL = 'fiktiv-nokkel-for-test';
@@ -296,5 +298,50 @@ describe('den ekte SDK-en mot en falsk fetch', () => {
     const err = await leverandorfeil(medFetch(hent).analyser(TEKST, new AbortController().signal));
     expect([err.feiltype, err.httpStatus]).toEqual(['server', 500]);
     expect(hent).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('den ekte SDK-en når svarkroppen henger (Story 4.2)', () => {
+  it('fristen gir ANALYSIS_TIMEOUT, og avbruddet stopper lesingen av svaret', async () => {
+    let lukket = false;
+    let meldLukket!: () => void;
+    const forbindelseLukket = new Promise<void>((resolve) => (meldLukket = resolve));
+    // A local server that sends the headers and the start of the body, and then stalls.
+    const { server, port } = await startTestServer((_req, res) => {
+      res.on('close', () => {
+        lukket = true;
+        meldLukket();
+      });
+      res.writeHead(200, { 'content-type': 'application/json' });
+      res.write('{"id":"msg_fiktiv",');
+    });
+    let hodeMottatt = false;
+    // The fake fetch always goes to the local server, never to Anthropic.
+    const hent = vi.fn(async (_url: Parameters<typeof fetch>[0], init?: RequestInit) => {
+      const respons = await fetch(`http://127.0.0.1:${port}/v1/messages`, init);
+      hodeMottatt = true;
+      return respons;
+    });
+    const analyse = createAnalyse({
+      textExtractor: { trekkUt: async () => TEKST },
+      analysisProvider: createAnthropicAnalysisProvider({
+        apiKey: NOKKEL,
+        model: MODELL,
+        promptDir,
+        createClient: (apiKey) => createClient(apiKey, { fetch: hent }),
+      }),
+      fristMs: 1_000,
+    });
+    try {
+      const loftet = analyse.analyser(new Uint8Array([0x50, 0x4b]), new AbortController().signal);
+      await expect(loftet).rejects.toMatchObject({ code: 'ANALYSIS_TIMEOUT' });
+      expect(hodeMottatt).toBe(true);
+      await forbindelseLukket;
+      expect(lukket).toBe(true);
+      expect(hent).toHaveBeenCalledTimes(1);
+    } finally {
+      server.closeAllConnections();
+      await closeServer(server);
+    }
   });
 });

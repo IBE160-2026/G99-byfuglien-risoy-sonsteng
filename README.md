@@ -58,8 +58,15 @@ Konkret modell er ikke valgt ennå. Gruppen velger den etter kvalitetsmålingen 
 - Uten `ANTHROPIC_MODEL` får du melding om at språkmodellen ikke er satt opp. Mangler eller avvises nøkkelen, feiler analysen. Appen går aldri over til demo-modus av seg selv.
 - Til språkmodellen sendes bare instruksjonene i `prompts/analyse/` med kategorilisten, og teksten fra dokumentet. Filnavnet og aktivitetene i planen sendes ikke. Bruk bare fiktive dokumenter.
 - Forespørselen har i tillegg tekniske opplysninger: nøkkelen, modellnavnet og SDK-ens opplysninger om versjon og operativsystem. Er `ANTHROPIC_CUSTOM_HEADERS` satt i miljøet, sendes de headerne også.
-- Feiler en analyse, viser terminalen feiltype og eventuell HTTP-status, for eksempel `LeverandorFeil (klient, HTTP 404)` når modellnavnet er feil.
-- Hver analyse er ett betalt kall på kontoen nøkkelen tilhører. Tidsgrense og nytt forsøk ved feil kommer i Story 4.2.
+- Feiler en analyse, viser terminalen feiltype og eventuell HTTP-status, for eksempel `LeverandorFeil (klient, HTTP 404)` når modellnavnet er feil. Avvises nøkkelen (HTTP 401 eller 403) eller mangler den, ber terminalen deg kontrollere `ANTHROPIC_API_KEY`.
+- Ved nettverksfeil, HTTP 429 eller 5xx prøver appen høyst én gang til, etter ett sekund og bare hvis tidsgrensen ikke går ut først. Andre feil gir ikke nytt forsøk.
+- Hver analyse er ett betalt kall på kontoen nøkkelen tilhører, eller to når det blir et nytt forsøk.
+
+#### Tidsgrense
+
+En analyse har en samlet frist på 120 sekunder, medregnet tekstuttrekket og et eventuelt nytt forsøk. Går fristen ut, avbrytes kallet til språkmodellen, og svaret er `ANALYSIS_TIMEOUT`. Planen er uendret. Fristen gjelder også i demo-modus.
+
+Selve tekstuttrekket kan ikke avbrytes. Er det ikke ferdig når fristen går ut, svarer appen `ANALYSIS_BUSY` på nye analyser til det er ferdig. Blir det aldri ferdig, må appen startes på nytt.
 
 ### Lagring
 
