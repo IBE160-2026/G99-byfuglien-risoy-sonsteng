@@ -6,6 +6,11 @@
       "svar": "teknisk-02-uten-aktiviteter.json"
     },
     {
+      "dokument": "TEKNISK-03_Ubetrodd_innhold_FIKTIV.docx",
+      "sha256": "77ff262454f940cc4c4b1063b63765321e07f0876fe58fa7a2ac073987ef652c",
+      "svar": "teknisk-03-ubetrodd-innhold.json"
+    },
+    {
       "dokument": "TEST-01_EXREG_FROSTLYS_FIKTIV.docx",
       "sha256": "808dc97a7fcc9dfa2e1583c1c73b597c4578270ae645dc660a4eac2fca3f1b65",
       "svar": "test-01-frostlys.json"
