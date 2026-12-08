@@ -739,6 +739,8 @@ describe('F2: «Ny aktivitet»', () => {
     expect(stripe()).toBeNull();
     expect(document.activeElement).toBe(nyKnapp());
     expect(fokus).toHaveBeenCalledTimes(1);
+    // No preventScroll: the keyboard user must see where the focus went.
+    expect(fokus.mock.calls[0]).toEqual([]);
   });
 });
 
