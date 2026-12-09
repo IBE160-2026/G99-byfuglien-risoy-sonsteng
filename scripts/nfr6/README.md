@@ -1,4 +1,4 @@
-﻿# NFR-6: automatisk analyse av Performance-spor
+# NFR-6: automatisk analyse av Performance-spor
 
 Hjelpeverktøy for testplan §3.2 (NFR-6, under 1 s). De vedtatte målekravene er uendret: 5 navigasjonstyper × 3 målinger × Edge og Chrome = 30 målinger, alle under 1 s, høyeste verdi per type rapporteres, ingen forkastes. Verktøyet erstatter bare den tidkrevende avlesningen av rammer. **Metoden er foreløpig og ikke godkjent av testplaneier før kalibreringen er gjort.**
 

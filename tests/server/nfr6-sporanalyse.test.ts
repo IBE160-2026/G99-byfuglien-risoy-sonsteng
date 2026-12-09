@@ -1,4 +1,4 @@
-﻿import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { analyser, lesEvents, rammer, type SporHendelse } from '../../scripts/nfr6/analyser-spor';
 
 // Syntetisk, forenklet spor med samme form som et Chromium-spor (µs). Ingen ekte data.
