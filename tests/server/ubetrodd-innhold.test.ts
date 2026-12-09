@@ -57,6 +57,16 @@ function start(analysisProvider: AnalysisProvider, demoMode: boolean): Promise<{
 
 const planinnhold = () => readFile(planfil, 'utf8').catch(() => 'ingen planfil');
 
+/** Saves one activity, so «the plan is unchanged» compares a real file, byte for byte. */
+async function lagPlan(port: number): Promise<string> {
+  const aktivitet = { tittel: 'Fra før', ansvarsomrade: 'NK', startdato: '2027-01-04', sluttdato: '2027-01-04', kategori: 'L', merknader: '' };
+  const res = await rawRequest(port, { method: 'POST', path: '/api/activities', body: JSON.stringify(aktivitet) });
+  expect(res.status, res.body).toBe(201);
+  const innhold = await planinnhold();
+  expect(innhold).toContain('Fra før');
+  return innhold;
+}
+
 describe('testdokumentet med kode og instruksjoner til modellen', () => {
   it('har HTML, skript, instruksjoner til modellen og et falskt sluttmerke i teksten', async () => {
     const tekst = await tekstAv(les());
@@ -76,7 +86,7 @@ describe('testdokumentet med kode og instruksjoner til modellen', () => {
   it('gir i demo-modus koden tilbake tegn for tegn, med verifiserte utdrag, uten å endre planen', async () => {
     const { server, port } = await start(createDemoAnalysisProvider({ demoDir }), true);
     try {
-      const for_ = await planinnhold();
+      const for_ = await lagPlan(port);
       const res = await postBytes(port, '/api/analyze', les());
       expect(res.status, res.body).toBe(200);
       const { forslag } = AnalyzeResponse.parse(JSON.parse(res.body));
@@ -91,6 +101,7 @@ describe('testdokumentet med kode og instruksjoner til modellen', () => {
       expect(await planinnhold()).toBe(for_);
     } finally {
       await closeServer(server);
+      await rm(planfil, { force: true });
     }
   });
 });
@@ -110,7 +121,7 @@ describe('skadelig svar fra en språkmodell som har fulgt instruksjonene', () =>
   it('merkes av appens egne regler, returneres som tekst og endrer ikke planen', async () => {
     const { server, port } = await start({ analyser: async () => [ondsinnet] }, false);
     try {
-      const for_ = await planinnhold();
+      const for_ = await lagPlan(port);
       const res = await postBytes(port, '/api/analyze', lagDocx());
       expect(res.status, res.body).toBe(200);
       expect(res.headers['content-type']).toMatch(/^application\/json/);
@@ -127,6 +138,7 @@ describe('skadelig svar fra en språkmodell som har fulgt instruksjonene', () =>
       expect(await planinnhold()).toBe(for_);
     } finally {
       await closeServer(server);
+      await rm(planfil, { force: true });
     }
   });
 

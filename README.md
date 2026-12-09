@@ -6,7 +6,7 @@ Sambandet er et lokalt, KI-assistert årshjul: troppssjefen ser og vedlikeholder
 
 Repoet inneholder gruppens applikasjon og dokumentasjon av utvikling, testing og kvalitetssikring med KI.
 
-> **Status:** prosjektskjelett (Story 1.1), varig lagring av aktiviteter via API-et (Story 1.2) og dokumentanalyse i API-et (`POST /api/analyze`). Årshjul, skjema og opplasting i grensesnittet kommer i senere stories.
+> **Status:** prosjektskjelett (Story 1.1), varig lagring av aktiviteter via API-et (Story 1.2), årshjulet (Story 1.3), skjemaet «Ny aktivitet» med feltvalidering (Story 1.5 og 1.6), månedsvisningen (Story 2.1), aktivitetene i månedsrutenettet (Story 2.2), dagsoversikten (Story 2.3), aktivitetsdetaljene (Story 2.4), redigering av aktiviteter (Story 2.5) og sletting med bekreftelse (Story 2.6). Appen viser antall aktiviteter per måned for et valgt kalenderår, og man kan bla mellom år. Man kan åpne en måned med norske ukenumre (ISO 8601) og bla mellom månedene. Aktivitetene vises som blokker over dagene de berører, med kategorikode og merking når de fortsetter; har en dag flere enn to, står resten bak «+N flere», som åpner en liste under rutenettet med alle aktivitetene den dagen. En blokk eller en rad åpner aktivitetens detaljer i en modal (tittel, datoer, kategori, ansvarsområde og merknader), og «Rediger» bytter innholdet i samme modal til skjemaet, der alle feltene kan endres og lagres med de samme reglene som for nye aktiviteter. «Slett» viser en bekreftelse i samme modal; en slettet aktivitet fjernes fra alle perioder den berører, og slettingen kan ikke angres. Nye aktiviteter kan opprettes i et skjema som viser feil ved forlatt felt og i en feiloppsummering, teller tegnene i merknadene og spør før «Avbryt» eller Esc forkaster endringer. Kategorifordeling kommer i senere stories. Dokumentanalyse finnes i API-et (`POST /api/analyze`); opplasting i grensesnittet kommer senere.
 
 ## Krav
 
@@ -77,7 +77,7 @@ Tekst i dokumenter og svar fra språkmodellen behandles som ubetrodd. Et dokumen
 - Analysen lagrer ingenting. Det modellen markerer som sikkert, er ikke dermed riktig.
 - Klienten viser innhold som ren tekst; en test stopper API-er som tolker tekst som HTML eller kode.
 
-Testdokumentet `testdata/TEKNISK-03_Ubetrodd_innhold_FIKTIV.docx` har slik kode og slike instruksjoner, og kan analyseres i demo-modus.
+Testdokumentet `testdata/TEKNISK-03_Ubetrodd_innhold_FIKTIV.docx` har slik kode og slike instruksjoner, og kan analyseres i demo-modus. Foreløpig går det bare gjennom API-et; opplasting i grensesnittet kommer med Story 3.3b.
 
 **Manuell kontroll mot ekte språkmodell er ikke gjort ennå** (Story 4.3). Den skal føres her med dato, modell, versjon av KI-instruksjonen, hva modellen returnerte, at koden ble vist som tekst, og at ingen aktivitet ble lagret uten godkjenning og fullføring. Gjennomgangen av forslag i appen er ikke bygget ennå.
 

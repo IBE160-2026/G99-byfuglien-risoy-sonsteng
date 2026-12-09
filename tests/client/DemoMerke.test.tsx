@@ -43,7 +43,8 @@ describe('demo-modus-merket (AD-10, UX-DR30)', () => {
     const merke = await screen.findByText(MERKETEKST);
     expect(within(merke).queryAllByRole('button')).toHaveLength(0);
     expect(within(merke).queryAllByRole('link')).toHaveLength(0);
-    expect(within(screen.getByRole('banner')).queryAllByRole('button')).toHaveLength(0);
+    // The top bar's only buttons belong to the calendar year picker (Story 1.3).
+    expect(within(screen.getByRole('banner')).queryByRole('button', { name: /lukk|skjul|fjern/i })).toBeNull();
   });
 
   it('vises ikke når serveren svarer demoMode: false', async () => {
@@ -87,15 +88,22 @@ describe('demo-modus-merket (AD-10, UX-DR30)', () => {
   });
 
   it('viser F1 uten merke og uten lastetekst før svaret kommer, og merket kommer til ved demoMode: true', async () => {
+    // The plan (Story 1.3) is fetched; only GET /api/status is still waiting.
     let svar: (res: Response) => void = () => {};
-    stubFetch(() => new Promise<Response>((resolve) => (svar = resolve)));
+    vi.stubGlobal('fetch', (input: RequestInfo | URL) =>
+      input === '/api/status'
+        ? new Promise<Response>((resolve) => (svar = resolve))
+        : Promise.resolve(jsonSvar({ activities: [] })),
+    );
     const { container } = render(<App />);
+    await ventPaSvar();
 
     expect(screen.getByRole('heading', { level: 1, name: 'Årshjulet' })).toBeTruthy();
     expect(screen.queryByText(MERKETEKST)).toBeNull();
     expect(screen.queryByText(/laster|henter|vent/i)).toBeNull();
     expect(screen.queryAllByRole('progressbar')).toHaveLength(0);
-    expect(screen.queryAllByRole('status')).toHaveLength(0);
+    // The plan's own status region (Story 1.3) says nothing about the mode.
+    for (const status of screen.queryAllByRole('status')) expect(status.textContent).not.toMatch(/demo|modus/i);
     expect(container.querySelector('[aria-busy="true"]')).toBeNull();
 
     await act(async () => {

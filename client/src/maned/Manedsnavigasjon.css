@@ -1,0 +1,56 @@
+/* Month navigation (Manedsnavigasjon.tsx). Uses only the tokens from styles/global.css (AD-15). */
+
+.manedsnavigasjon {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+  font: var(--font-label);
+  font-variant-numeric: tabular-nums;
+}
+
+.manedsnavigasjon__knapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  min-width: var(--space-target-min);
+  min-height: var(--space-target-min);
+  padding: 0 var(--space-2);
+  border: 2px solid transparent;
+  border-radius: var(--radius-full);
+  background: var(--color-background);
+  color: var(--color-text);
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* The page title; its typography comes from .page-title in styles/global.css. */
+.manedsnavigasjon__tittel {
+  text-align: center;
+  /* With the gap, room for the focus ring, so it does not cover the separators. */
+  margin: 0 var(--space-1);
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-md);
+  white-space: nowrap;
+}
+
+.manedsnavigasjon__skille {
+  color: var(--color-text-muted);
+}
+
+/* From 1366 px the three month slots keep a width that holds the longest month
+   names, so what follows them does not move when the month changes. In em, as
+   the two font sizes differ. The widths are set so that the product name, the
+   navigation and the buttons still fit on one line at 1366 px (the demo badge
+   wraps); narrower windows size the slots by their text. */
+@media (min-width: 1366px) {
+  .manedsnavigasjon__nabo {
+    min-width: calc(7.6em + var(--space-target-min));
+  }
+
+  .manedsnavigasjon__tittel {
+    min-width: 8.25em;
+  }
+}
