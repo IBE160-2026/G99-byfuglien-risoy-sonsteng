@@ -2,7 +2,7 @@
 
 > Faktisk testprotokoll for Story 3.3b (branch `feat/3-3b-opplasting-og-f6`), ført 2026-12-08. Manuelle resultater er rapportert av Sebastian Byfuglien og ført av KI-agenten (Claude Code). Ingen kontroll er registrert som bestått uten Sebastians bekreftelse. Sammendrag i specens Verification › Resultat.
 
-Branch `feat/3-3b-opplasting-og-f6`, commit `fc30d68` eller senere. Resultat noteres per steg (OK / avvik + beskrivelse) og føres i specens Implementation Notes. Det automatiske er allerede dekket (typecheck, 1476 tester, build, mutasjonskontroll); her kontrolleres bare det som krever nettleser, skjermleser og ekte server.
+Branch `feat/3-3b-opplasting-og-f6`. Steg 0–8 ble kjørt på commit `fc30d68`; da var det automatiske dekket med typecheck, 1476 tester, build og mutasjonskontroll. Regresjonskontrollen R1–R7 ble kjørt på `614b44a` med 2275 tester, se nederst. Resultat noteres per steg (OK / avvik + beskrivelse) og føres i specens Implementation Notes. Her kontrolleres bare det som krever nettleser, skjermleser og ekte server.
 
 ## 0. Forberedelse
 
@@ -111,16 +111,7 @@ For hvert av `testdata/TEST-01_EXREG_FROSTLYS_FIKTIV.docx`, `TEST-02_OPORD_VINTE
 - Steg 8 bekrefter at planfilen ikke ble opprettet. Endring av en eksisterende plan er ikke prøvd manuelt; det dekkes av den automatiske testen «skriver aldri til /api/activities».
 - Skjermbildene (4b, 4c, 7.3) ligger hos Sebastian og ikke i repoet.
 
-| Steg | Edge | Chrome | Firefox | Merknad |
-|---|---|---|---|---|
-| 1 | | | – | |
-| 2 | | | | |
-| 3 | | – | – | |
-| 4 | | | | |
-| 5 | | | – | |
-| 6 | | – | – | |
-| 7 | – | | | |
-| 8 | | | | |
+Resultatene per steg og nettleser står i loggen over. Den tomme tabellen per nettleser er fjernet etter code review 2026-12-09 (P5).
 
 ## Regresjonskontroll etter integrasjon av fellesbasen (`614b44a`)
 

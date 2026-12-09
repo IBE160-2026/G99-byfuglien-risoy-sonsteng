@@ -118,6 +118,9 @@ describe('åpning av F6', () => {
     fireEvent.click(within(dialog()).getByRole('button', { name: 'Lukk' }));
     expect(screen.queryByRole('dialog')).toBeNull();
     expect(document.activeElement).toBe(lastOpp());
+    // The user is still in F2, where the upload started (review 2026-12-09, P3).
+    expect(screen.queryByRole('application')).toBeNull();
+    expect(screen.getByRole('navigation', { name: 'Måned' })).toBeTruthy();
   });
 
   it('en holdt Enter-tast gjentar ikke «Last opp dokument»', async () => {
@@ -188,6 +191,12 @@ describe('analyse', () => {
     expect(status.textContent).toContain('Dette kan ta litt tid. Analysen avsluttes automatisk hvis den ikke gir svar.');
     expect(within(dialog()).getByRole('progressbar')).toBeTruthy();
     expect(within(dialog()).queryByRole('button', { name: /Lukk|Avbryt/ })).toBeNull();
+    // NFR-7: unavailable with a visible reason tied to the controls (review 2026-12-09, P2).
+    const pagar = within(dialog()).getByText('Analysen pågår. «Analyser dokumentet» er utilgjengelig til appen har svart.');
+    for (const knapp of [analyserKnapp(), velgFil()]) {
+      expect(erUtilgjengelig(knapp)).toBe(true);
+      expect(knapp.getAttribute('aria-describedby')?.split(' ')).toContain(pagar.id);
+    }
 
     fireEvent.keyDown(document, { key: 'Escape' });
     expect(screen.getByRole('dialog')).toBeTruthy();
@@ -305,6 +314,20 @@ describe('feil', () => {
     expect(within(dialog()).getByRole('button', { name: 'Lukk' })).toBeTruthy();
   });
 
+  it.each([
+    'Forespørselen ble avvist fordi appen er åpnet på en annen adresse. Åpne appen på adressen terminalen viser, og prøv igjen. Planen er uendret.',
+    'Forespørselen ble avvist fordi den ikke kom fra appens egen side. Åpne appen direkte i nettleseren på adressen terminalen viser, og prøv igjen. Planen er uendret.',
+  ])('403 VALIDATION_FAILED (%s): meldingen ordrett, «Prøv igjen» og «Lukk», ingen kode (review 2026-12-09, P1)', async (melding) => {
+    analyseSvar(() => jsonSvar(403, { code: 'VALIDATION_FAILED', message: melding }));
+    await apneOgVelg();
+    fireEvent.click(analyserKnapp());
+    expect(await within(dialog()).findByText(melding)).toBeTruthy();
+    expect(within(dialog()).getByRole('button', { name: 'Prøv igjen' })).toBeTruthy();
+    expect(within(dialog()).getByRole('button', { name: 'Lukk' })).toBeTruthy();
+    expect(dialog().textContent).not.toContain('VALIDATION_FAILED');
+    expect(dialog().textContent).not.toContain(MELDING_UGYLDIG_SVAR);
+  });
+
   it('avvist fetch gir melding 6a og «Prøv igjen»', async () => {
     fetchMock.mockImplementation((url) =>
       url === '/api/analyze' ? Promise.reject(new TypeError('Failed to fetch')) : Promise.resolve(planSvar(EKSEMPLER)),
@@ -397,19 +420,27 @@ describe('ren tekst og uendret plan', () => {
   });
 
   it('skriver aldri til /api/activities, uansett utfall', async () => {
-    for (const svar of [
-      () => jsonSvar(200, { demoMode: false, forslag: [forslag(1, 'Kurs')] }),
-      () => jsonSvar(200, { demoMode: false, forslag: [] }),
-      () => jsonSvar(502, { code: 'ANALYSIS_FAILED', message: ANALYSEMELDINGER.ANALYSIS_FAILED }),
-      () => new Response('<html>', { status: 502 }),
-    ]) {
+    // Each outcome is awaited before the check, and the wheel is the same afterwards (review 2026-12-09, P4).
+    for (const [svar, utfall] of [
+      [() => jsonSvar(200, { demoMode: false, forslag: [forslag(1, 'Kurs')] }), null],
+      [() => jsonSvar(200, { demoMode: false, forslag: [] }), 'Fant ingen aktiviteter i «FIKTIV_ordre.docx». Planen er uendret.'],
+      [() => jsonSvar(502, { code: 'ANALYSIS_FAILED', message: ANALYSEMELDINGER.ANALYSIS_FAILED }), ANALYSEMELDINGER.ANALYSIS_FAILED],
+      [() => new Response('<html>', { status: 502 }), MELDING_UGYLDIG_SVAR],
+    ] as const) {
       fetchMock.mockReset();
       analyseSvar(svar);
-      await apneOgVelg();
+      await start();
+      const hjulFor = screen.getByRole('application').textContent;
+      fireEvent.click(lastOpp());
+      velg(fil());
       fireEvent.click(analyserKnapp());
-      await act(async () => {
-        await new Promise((r) => setTimeout(r, 0));
-      });
+      if (utfall === null) {
+        await screen.findByRole('heading', { name: 'Gjennomgang av forslag' });
+      } else {
+        await within(dialog()).findByText(utfall);
+        fireEvent.click(within(dialog()).getByRole('button', { name: 'Lukk' }));
+        expect(screen.getByRole('application').textContent).toBe(hjulFor);
+      }
       const skriving = fetchMock.mock.calls.filter(
         ([url, init]) => String(url).startsWith('/api/activities') && (init?.method ?? 'GET') !== 'GET',
       );

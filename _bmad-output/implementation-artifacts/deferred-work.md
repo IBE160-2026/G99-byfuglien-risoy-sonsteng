@@ -355,3 +355,15 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-docx-utpakket-grense.md`
   summary: `.docx`-delen av zip-bombe-punktet fra 3.3a er håndtert; PDF har ingen tilsvarende minnegrense, og tekstuttrekket kan ikke avbrytes.
   evidence: `server/adapters/tekstuttrekk/index.ts` kontrollerer bare `.docx`; verken `unpdf` eller mammoth får et `AbortSignal`.
+
+## Deferred from: code review of spec-3-3b-laste-opp-dokument-og-se-analysen-i-f6.md (2026-12-09)
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-3-3b-laste-opp-dokument-og-se-analysen-i-f6.md`
+  summary: `epic-3-context.md` er komprimert og sier at «Prøv igjen» bare er primær ved `ANALYSIS_FAILED`/`MODEL_NOT_CONFIGURED`. Det strider mot beslutning B i 3.3b. Konteksten mangler også at for stor fil avvises straks, «Analyserer «filnavn» …» i aria-live, at dokumentet aldri lagres i nettleseren, og WCAG 1.4.3 (low).
+  evidence: Det er agentkontekst; `epics.md` styrer. Rettes ved neste kompilering av epic-3-konteksten.
+- source_spec: `_bmad-output/implementation-artifacts/spec-3-3b-laste-opp-dokument-og-se-analysen-i-f6.md`
+  summary: Under aktiv gjennomgang er «Last opp dokument» skjult (`App.tsx`, `gjennomgang === null && …`). UX-DR31 og AC-en i 3.6 krever at den er synlig, men utilgjengelig, med forklaring (low).
+  evidence: 3.3b viser bare F7 uten vei ut. Overgangen fra skjult til utilgjengelig gjøres i 3.6.
+- source_spec: `_bmad-output/implementation-artifacts/spec-3-3b-laste-opp-dokument-og-se-analysen-i-f6.md`
+  summary: Kommentaren over `MODEL_NOT_CONFIGURED` i `shared/feilkoder.ts` sier fortsatt «[FORELØPIG, godkjennes av Sebastian]». I tillegg sier `deferred-work.md` (3.3b-punktet) fortsatt «ingen PR ennå» (low).
+  evidence: Samles med «Dokumentasjonsoppfølging: godkjent mikrotekst som fortsatt er merket [FORELØPIG]» over.
