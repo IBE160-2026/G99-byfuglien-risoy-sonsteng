@@ -125,3 +125,10 @@
 - [ ] 2026-12-08 [nattokt-merge-og-review](982-2026-12-08-02-00-00-nattokt-merge-og-review.md) — Fjerne [FORELØPIG]-merket på `ANALYSIS_TIMEOUT` (teksten er godkjent 7.12).
 - [ ] 2026-12-08 [nattokt-merge-og-review](982-2026-12-08-02-00-00-nattokt-merge-og-review.md) — Lars: bytte base på #40 til `main`; spine, `AGENTS.md` og `.memlog.md` for eval-komposisjonen.
 - [ ] 2026-12-08 [nattokt-merge-og-review](982-2026-12-08-02-00-00-nattokt-merge-og-review.md) — Lars: kodekonflikt mellom #22/#23 og 2.x-stabelen (`App.tsx`, `Arshjul.tsx`, to klienttester).
+- [ ] 2026-12-08 [arkitekturlogg](../../_bmad-output/planning-artifacts/architecture/architecture-G99-byfuglien-risoy-sonsteng-2026-11-22/.memlog.md) — Story 3.5 (besvart til Sebastian): bare ISO (`ÅÅÅÅ-MM-DD`/`null`) i gjennomgangstilstanden; `Datofelt` fra F4 gjenbrukes med ISO inn/ut og tekstbuffer under redigering, ugyldig input blokkerer fullføring; `isUserModified` utledes mot uforanderlig `initialSnapshot`
+- [ ] 2026-12-08 [arkitekturlogg](../../_bmad-output/planning-artifacts/architecture/architecture-G99-byfuglien-risoy-sonsteng-2026-11-22/.memlog.md) — avklar med Sebastian: dagens `Datofelt` tar og gir visningstekst (`dd.mm.åååå`), ikke ISO; Story 3.5 trenger en innpakning som også melder ugyldig tekst til fullføringssperren
+
+- [ ] 2026-12-09 [kveld-og-natt](981-2026-12-09-07-30-00-kveld-og-natt-pr-stabel-og-3-8.md) — Godkjenning fra annet gruppemedlem for #46, #47 og #50; #48 etter at #45 er merget
+- [ ] 2026-12-09 [kveld-og-natt](981-2026-12-09-07-30-00-kveld-og-natt-pr-stabel-og-3-8.md) — bmad-code-review og manuell fokus-/skjermleser-sjekk av Story 3.8
+- [ ] 2026-12-09 [kveld-og-natt](981-2026-12-09-07-30-00-kveld-og-natt-pr-stabel-og-3-8.md) — Elias godkjenner kostnad/modell for live `npm run eval`; Lars publiserer eval-fasit v0.3
+- [ ] 2026-12-09 [kveld-og-natt](981-2026-12-09-07-30-00-kveld-og-natt-pr-stabel-og-3-8.md) — KI-loggutkast for natten (`/tmp/ki-logg-utkast-2026-12-09-natt.md`) må kontrolleres før lagring

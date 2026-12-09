@@ -306,6 +306,7 @@
   summary: Kobler klienten fra under en analyse, avbrytes ikke analysen, så sperren holdes til fristen, og et nytt forsøk kan sende et betalt kall som ingen får svaret på (low).
   evidence: `server/http/analyze.ts` har siden 3.3a sendt et signal som aldri avbrytes; kjernen støtter allerede avbrudd fra kalleren. Vurderes sammen med F6 i Story 3.3b.
   status: Vurdert 2026-12-08 (Sebastian, 3.3b-eier): implementeres ikke i 3.3b. 3.3b forbyr serverendringer, klientfrist og avbryt-knapp, og F6 kan ikke lukkes under analysen, så ingen 3.3b-kriterier brytes. Anbefalt fulgt opp i Story 4.2 (Elias); ansvaret er ikke bekreftet av Elias ennå.
+  status: Håndtert 2026-12-08 på serveren: `server/http/analyze.ts` avbryter analysen når tilkoblingen lukkes før svaret er sendt (`tests/server/analyze-frakobling.test.ts`). Et pågående tekstuttrekk kan fortsatt ikke avbrytes og holder sperren til det er ferdig (AD-8).
 
 ## Deferred from: code review of spec-4-4-male-ki-kvalitet-mot-fasit-med-npm-run-eval.md (2026-12-07)
 

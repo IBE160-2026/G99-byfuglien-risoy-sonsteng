@@ -37,3 +37,15 @@ describe('3.7b mot den ekte gjennomgangstilstanden (3.4/3.5)', () => {
     expect(hindringstekst(grunnlag(t))).toBe('Kan ikke gå til oppsummering ennå: 1 godkjent forslag har felt som må rettes.');
   });
 });
+
+describe('to adaptere, samme resultat (3.5 sin `tilGjennomgangForslag(t)` og 3.7b sin)', () => {
+  it('gir identisk grunnlag også med redigering, avvisning og ugyldig dato', async () => {
+    const { tilGjennomgangForslag: fra35 } = await import('../../client/src/analyse/gjennomgangsberegning');
+    let t = startGjennomgang({ demoMode: true, forslag: [forslag(1, 'A'), forslag(2, 'B'), forslag(3, 'C')] }, 'x_FIKTIV.docx');
+    t = endreFelt(1, 'tittel', 'Rettet')(t);
+    t = endreFelt(2, 'sluttdato', null, '31.02.2026')(t);
+    t = godkjenn(1)(t);
+    t = avvis(3)(t);
+    expect(grunnlag(t)).toEqual(fra35(t));
+  });
+});
