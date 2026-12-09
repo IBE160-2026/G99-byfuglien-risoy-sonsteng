@@ -243,3 +243,6 @@
 - [ ] 2026-12-07 [manedsnavigasjon-en-knapp-per-retning](972-2026-12-07-20-37-00-manedsnavigasjon-en-knapp-per-retning.md) — manuelle kontroller og PR-godkjenning av #21
 - [ ] 2026-12-05 [re-review-og-ferdigstilling-pr8-10](975-2026-12-05-19-45-00-re-review-og-ferdigstilling-pr8-10.md) — Avsluttende status-PR etter merge av #10: story-status gjennom `bmad-code-review`, og KI-logg og sesjonslogg for sluttføringen. (ført på `docs/status-story-3-1-3-2-3-3a`; lukkes når status-PR-en er merget)
 - [ ] 2026-12-07 [KI-logg ferdigstilling B17–B28](../../docs/ki-logg/2026-12-06-ferdigstilling-b17-b28.md) — Lars: etterfølgende menneskelig bekreftelse av steg 7 i `bmad-code-review` for Story 2.4 (ikke gjort); behandles ved ferdigstilling av #27
+- [ ] 2026-12-09 [nfr6-sporanalyse](971-2026-12-09-10-50-00-nfr6-sporanalyse.md) — kalibrere sporanalysen mot manuelle opptak og godkjenne metoden
+- [ ] 2026-12-09 [nfr6-sporanalyse](971-2026-12-09-10-50-00-nfr6-sporanalyse.md) — formell NFR-6-maling (30) pa main etter #22, med scripts/nfr6/maal-spor.mjs
+- [ ] 2026-12-09 [nfr6-sporanalyse](971-2026-12-09-10-50-00-nfr6-sporanalyse.md) — apne PR for test/nfr6-sporanalyse
