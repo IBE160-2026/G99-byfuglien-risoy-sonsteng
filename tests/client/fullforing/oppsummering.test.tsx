@@ -1,0 +1,226 @@
+﻿import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import type { Aktivitet } from '../../../shared/api';
+import { GaTilOppsummering } from '../../../client/src/fullforing/GaTilOppsummering';
+import { Oppsummering, type FullforingResultat } from '../../../client/src/fullforing/Oppsummering';
+import type { Behandling, GjennomgangForslag } from '../../../client/src/fullforing/regler';
+
+const grunn = { tittel: 'FIKTIV øvelse', ansvarsomrade: 'S3', startdato: '2026-03-10', sluttdato: '2026-03-12', kategori: 'Ø', merknader: '' };
+let nr = 0;
+const f = (behandling: Behandling, verdier: Partial<typeof grunn> = {}): GjennomgangForslag => ({ id: ++nr, behandling, verdier: { ...grunn, ...verdier } });
+const uuid = (n: string) => `00000000-0000-4000-8000-${n.padStart(12, '0')}`;
+const akt = (id: string, felt: Partial<typeof grunn> = {}): Aktivitet => ({ id: uuid(id), ...grunn, ...felt });
+const json = (status: number, kropp: unknown) => new Response(JSON.stringify(kropp), { status, headers: { 'Content-Type': 'application/json' } });
+const feil = (status: number, code: string, message: string, details?: unknown) => json(status, { code, message, ...(details !== undefined && { details }) });
+
+type Handler = (url: string, init?: RequestInit) => Promise<Response> | Response;
+let kall: { url: string; metode: string; kropp?: string }[];
+function falskApi(h: Handler) {
+  kall = [];
+  vi.stubGlobal('fetch', (url: string, init?: RequestInit) => {
+    kall.push({ url, metode: init?.method ?? 'GET', kropp: init?.body as string | undefined });
+    return Promise.resolve(h(url, init));
+  });
+}
+const commitKall = () => kall.filter((k) => k.url === '/api/review/commit');
+
+const godkjente = [f('godkjent', { tittel: 'A' }), f('godkjent', { tittel: 'B', startdato: '2026-12-30', sluttdato: '2027-01-02' }), f('avvist'), f('avvist')];
+const planFor = [akt('1', { tittel: 'Gammel' })];
+
+function vis(forslag = godkjente) {
+  const onFullfort = vi.fn<(r: FullforingResultat) => void>();
+  const onTilbake = vi.fn<() => void>();
+  render(<Oppsummering forslag={forslag} valgtAr={2026} planFor={planFor} onTilbake={onTilbake} onFullfort={onFullfort} onTilArshjulet={() => {}} />);
+  return { onFullfort, onTilbake };
+}
+const beskrivelse = (el: HTMLElement) => document.getElementById(el.getAttribute('aria-describedby') ?? '')?.textContent ?? '';
+const fullforKnapp = () => screen.getByRole('button', { name: 'Fullfør og lagre' });
+
+beforeEach(() => {
+  nr = 0;
+});
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+});
+
+describe('«Gå til oppsummering» i F7', () => {
+  it('er utilgjengelig med synlig årsak og gjør ingenting når den velges', async () => {
+    const onGaTil = vi.fn();
+    render(<GaTilOppsummering forslag={[f('ubehandlet'), f('godkjent', { tittel: '' })]} onGaTil={onGaTil} />);
+    const knapp = screen.getByRole('button', { name: 'Gå til oppsummering' });
+    expect(knapp.getAttribute('aria-disabled')).toBe('true');
+    expect(beskrivelse(knapp)).toBe('Kan ikke gå til oppsummering ennå: 1 forslag er ikke behandlet. 1 godkjent forslag har felt som må rettes.');
+    fireEvent.click(knapp);
+    expect(onGaTil).not.toHaveBeenCalled();
+  });
+
+  it('oppdaterer årsaken når valg endres og åpner når ingenting hindrer', async () => {
+    const onGaTil = vi.fn();
+    const { rerender } = render(<GaTilOppsummering forslag={[f('ubehandlet')]} onGaTil={onGaTil} />);
+    rerender(<GaTilOppsummering forslag={[f('avvist'), f('godkjent')]} onGaTil={onGaTil} />);
+    const knapp = screen.getByRole('button', { name: 'Gå til oppsummering' });
+    expect(knapp.hasAttribute('aria-disabled')).toBe(false);
+    fireEvent.click(knapp);
+    expect(onGaTil).toHaveBeenCalledOnce();
+  });
+});
+
+describe('F8', () => {
+  it('viser tall, kalenderår og påminnelsen, med fokus på overskriften', () => {
+    falskApi(() => json(200, {}));
+    vis();
+    expect(document.activeElement).toBe(screen.getByRole('heading', { name: 'Oppsummering' }));
+    expect(screen.getByText('2 aktiviteter lagres · 2 forslag forkastes')).toBeTruthy();
+    expect(screen.getByText('Gjelder kalenderår: 2026 og 2027')).toBeTruthy();
+    expect(screen.getByText('Appen kontrollerer ikke om aktivitetene allerede finnes i planen. Mulige duplikater må du sjekke selv.')).toBeTruthy();
+  });
+
+  it('«Tilbake til gjennomgangen» sender ingen kall', async () => {
+    falskApi(() => json(200, {}));
+    const { onTilbake } = vis();
+    fireEvent.click(screen.getByRole('button', { name: 'Tilbake til gjennomgangen' }));
+    expect(onTilbake).toHaveBeenCalledOnce();
+    expect(kall).toHaveLength(0);
+  });
+});
+
+describe('fullføring', () => {
+  it('sender ett kall med bare de godkjente og sperrer knappen mens det pågår (dobbeltklikk gir ett kall)', async () => {
+    let slipp: (r: Response) => void = () => {};
+    falskApi((url) => (url === '/api/review/commit' ? new Promise<Response>((r) => (slipp = r)) as unknown as Response : json(200, { aktiviteter: planFor })));
+    vis();
+    const knapp = fullforKnapp();
+    fireEvent.click(knapp);
+    fireEvent.click(knapp);
+    expect(commitKall()).toHaveLength(1);
+    expect(commitKall()[0]).toMatchObject({ metode: 'POST' });
+    expect(JSON.parse(commitKall()[0]!.kropp!)).toEqual({ aktiviteter: [{ ...grunn, tittel: 'A' }, { ...grunn, tittel: 'B', startdato: '2026-12-30', sluttdato: '2027-01-02' }] });
+    expect(knapp.getAttribute('aria-disabled')).toBe('true');
+    slipp(json(500, { code: 'STORE_WRITE_FAILED', message: 'x' }));
+  });
+
+  it('ved lagret: henter planen, og gir melding, kalenderår og plan til eieren', async () => {
+    const nyPlan = [...planFor, akt('2', { tittel: 'A' }), akt('3', { tittel: 'B', startdato: '2026-12-30', sluttdato: '2027-01-02' })];
+    falskApi((url) => (url === '/api/review/commit' ? json(200, { aktiviteter: nyPlan.slice(1) }) : json(200, { aktiviteter: nyPlan })));
+    const { onFullfort } = vis();
+    fireEvent.click(fullforKnapp());
+    await waitFor(() => expect(onFullfort).toHaveBeenCalledOnce());
+    expect(onFullfort).toHaveBeenCalledWith({ melding: '2 aktiviteter er lagret. De gjelder 2026 og 2027.', nyttValgtAr: 2026, plan: nyPlan });
+  });
+
+  it('bruker planen pluss svaret når hentingen etterpå feiler', async () => {
+    const lagret = [akt('2', { tittel: 'A' }), akt('3', { tittel: 'B' })];
+    falskApi((url) => (url === '/api/review/commit' ? json(200, { aktiviteter: lagret }) : feil(500, 'INTERNAL_ERROR', 'x')));
+    const { onFullfort } = vis([f('godkjent', { tittel: 'A' }), f('godkjent', { tittel: 'B' })]);
+    fireEvent.click(fullforKnapp());
+    await waitFor(() => expect(onFullfort).toHaveBeenCalledOnce());
+    expect(onFullfort.mock.calls[0]![0].plan).toEqual([...planFor, ...lagret]);
+  });
+
+  it('bruker entallsform for én aktivitet', async () => {
+    falskApi((url) => (url === '/api/review/commit' ? json(200, { aktiviteter: [akt('2')] }) : json(200, { aktiviteter: [...planFor, akt('2')] })));
+    const { onFullfort } = vis([f('godkjent'), f('avvist')]);
+    fireEvent.click(fullforKnapp());
+    await waitFor(() => expect(onFullfort).toHaveBeenCalled());
+    expect(onFullfort.mock.calls[0]![0].melding).toBe('1 aktivitet er lagret. Den gjelder 2026.');
+  });
+
+  it('ved bare avviste forslag: ingen kall, gjennomgangen avsluttes med melding om at ingenting ble lagret', async () => {
+    falskApi(() => json(200, {}));
+    const { onFullfort } = vis([f('avvist'), f('avvist')]);
+    expect(screen.getByText('0 aktiviteter lagres · 2 forslag forkastes')).toBeTruthy();
+    fireEvent.click(fullforKnapp());
+    expect(onFullfort).toHaveBeenCalledWith({ melding: 'Ingen aktiviteter ble lagret.', nyttValgtAr: 2026, plan: null });
+    expect(kall).toHaveLength(0);
+  });
+});
+
+describe('bekreftet lagringsfeil', () => {
+  it.each(['STORE_WRITE_FAILED', 'STORE_CORRUPT', 'VALIDATION_FAILED'])('%s: blir i F8 uten suksessmelding, og kan prøve igjen', async (code) => {
+    falskApi(() => feil(code === 'VALIDATION_FAILED' ? 400 : 500, code, 'Planfilen er skadet.', code === 'VALIDATION_FAILED' ? { aktiviteter: [{ indeks: 1, felt: { sluttdato: { status: 'ugyldig', arsak: 'før start' } } }] } : undefined));
+    const { onFullfort } = vis();
+    fireEvent.click(fullforKnapp());
+    const varsel = await screen.findByRole('alert');
+    expect(varsel.textContent).toContain('Lagringen mislyktes. Ingen aktiviteter er lagret. Valgene dine er beholdt. Prøv igjen.');
+    if (code === 'STORE_CORRUPT') expect(varsel.textContent).toContain('Planfilen er skadet.');
+    if (code === 'VALIDATION_FAILED') expect(varsel.textContent).toContain('Det gjelder forslag 2 (Sluttdato).');
+    expect(onFullfort).not.toHaveBeenCalled();
+    expect(screen.queryByText(/aktiviteter? er lagret\. D/)).toBeNull();
+    expect(fullforKnapp().hasAttribute('aria-disabled')).toBe(false);
+    fireEvent.click(fullforKnapp());
+    await waitFor(() => expect(commitKall()).toHaveLength(2));
+  });
+});
+
+describe('manglende svar', () => {
+  const nettfeil = (url: string) => (url === '/api/review/commit' ? Promise.reject(new TypeError('nett')) : undefined);
+
+  it('uten lesbart svar: usikker beskjed, ingen gjentakelse, knappen sperret til planen er hentet', async () => {
+    falskApi((url) => nettfeil(url) as unknown as Response);
+    const { onFullfort } = vis();
+    fireEvent.click(fullforKnapp());
+    expect(await screen.findByText(/Aktivitetene kan være lagret/)).toBeTruthy();
+    expect(screen.getByText(/Kontroller planen før du prøver igjen/)).toBeTruthy();
+    expect(commitKall()).toHaveLength(1);
+    expect(kall.filter((k) => k.url === '/api/activities')).toHaveLength(1);
+    expect(fullforKnapp().getAttribute('aria-disabled')).toBe('true');
+    expect(beskrivelse(fullforKnapp())).toMatch(/utilgjengelig til planen er hentet på nytt/);
+    fireEvent.click(fullforKnapp());
+    expect(commitKall()).toHaveLength(1);
+    expect(onFullfort).not.toHaveBeenCalled();
+    expect(screen.queryByText(/Ingen aktiviteter er lagret/)).toBeNull();
+    expect(screen.getByRole('button', { name: 'Hent planen på nytt' })).toBeTruthy();
+  });
+
+  it('INTERNAL_ERROR behandles som manglende svar', async () => {
+    falskApi((url) => (url === '/api/review/commit' ? feil(500, 'INTERNAL_ERROR', 'x') : feil(500, 'INTERNAL_ERROR', 'x')));
+    vis();
+    fireEvent.click(fullforKnapp());
+    expect(await screen.findByText(/Aktivitetene kan være lagret/)).toBeTruthy();
+    expect(screen.queryByText(/Ingen aktiviteter er lagret/)).toBeNull();
+  });
+
+  it('«Hent planen på nytt» hentes bare på brukerens valg, og svarer ikke serveren beholdes tilstanden', async () => {
+    falskApi((url) => (url === '/api/review/commit' ? Promise.reject(new TypeError('nett')) as unknown as Response : Promise.reject(new TypeError('nett')) as unknown as Response));
+    vis();
+    fireEvent.click(fullforKnapp());
+    expect(await screen.findByText(/Kontroller at appen kjører/)).toBeTruthy();
+    expect(kall.filter((k) => k.url === '/api/activities')).toHaveLength(1);
+    fireEvent.click(screen.getByRole('button', { name: 'Hent planen på nytt' }));
+    await waitFor(() => expect(kall.filter((k) => k.url === '/api/activities')).toHaveLength(2));
+    expect(fullforKnapp().getAttribute('aria-disabled')).toBe('true');
+  });
+
+  const sendt = [f('godkjent', { tittel: 'A' }), f('godkjent', { tittel: 'B' })];
+  const oppsett = (planEtter: Aktivitet[]) =>
+    falskApi((url) => (url === '/api/review/commit' ? (Promise.reject(new TypeError('nett')) as unknown as Response) : json(200, { aktiviteter: planEtter })));
+
+  it('lagret: alle godkjente finnes som nye og planen er ellers uendret → behandles som vellykket', async () => {
+    oppsett([...planFor, akt('2', { tittel: 'A' }), akt('3', { tittel: 'B' })]);
+    const { onFullfort } = vis(sendt);
+    fireEvent.click(fullforKnapp());
+    await waitFor(() => expect(onFullfort).toHaveBeenCalledOnce());
+    expect(onFullfort.mock.calls[0]![0].melding).toBe('2 aktiviteter er lagret. De gjelder 2026.');
+  });
+
+  it('ikke funnet: sier at aktivitetene ikke finnes, aldri «bekreftet mislykket», og kan prøve på nytt', async () => {
+    oppsett([...planFor]);
+    vis(sendt);
+    fireEvent.click(fullforKnapp());
+    expect(await screen.findByText(/Aktivitetene finnes ikke i planen nå/)).toBeTruthy();
+    expect(screen.queryByText(/Ingen aktiviteter er lagret/)).toBeNull();
+    expect(fullforKnapp().hasAttribute('aria-disabled')).toBe(false);
+  });
+
+  it('uavklart: ber om kontroll av årshjulet, og nytt forsøk krever bekreftelse', async () => {
+    oppsett([...planFor, akt('2', { tittel: 'A' })]);
+    vis(sendt);
+    fireEvent.click(fullforKnapp());
+    expect(await screen.findByText(/Kontroller årshjulet selv/)).toBeTruthy();
+    expect(screen.getByRole('button', { name: '← Til årshjulet' })).toBeTruthy();
+    expect(fullforKnapp().getAttribute('aria-disabled')).toBe('true');
+    fireEvent.click(screen.getByRole('checkbox', { name: /Jeg har kontrollert planen/ }));
+    expect(fullforKnapp().hasAttribute('aria-disabled')).toBe(false);
+  });
+});
