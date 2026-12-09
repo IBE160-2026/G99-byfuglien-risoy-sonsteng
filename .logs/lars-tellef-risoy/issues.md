@@ -248,3 +248,6 @@
 - [ ] 2026-12-08 [kveld-merge-og-ferdigstilling](971-2026-12-08-22-59-09-kveld-merge-og-ferdigstilling.md) — formell NFR-6 for 1.3, 2.1, 2.4; visuell sjekk av 1.4 sammen med 2.x
 - [ ] 2026-12-08 [kveld-merge-og-ferdigstilling](971-2026-12-08-22-59-09-kveld-merge-og-ferdigstilling.md) — menneskelig kontroll av KI-loggene parallellspor, ettermiddag og kveld 08.12
 - [ ] 2026-12-08 [kveld-merge-og-ferdigstilling](971-2026-12-08-22-59-09-kveld-merge-og-ferdigstilling.md) — fasit v0.3: faglig sluttgodkjenning og skåringsavklaring
+- [ ] 2026-12-10 [kveld-merge-og-ferdigstilling](971-2026-12-08-22-59-09-kveld-merge-og-ferdigstilling.md) — Elias: ny Approve på #22, #42, #49, #56 og bekrefte datotekst i #55
+- [ ] 2026-12-10 [kveld-merge-og-ferdigstilling](971-2026-12-08-22-59-09-kveld-merge-og-ferdigstilling.md) — manuell kontroll av #55 og #57 før Approve
+- [ ] 2026-12-10 [kveld-merge-og-ferdigstilling](971-2026-12-08-22-59-09-kveld-merge-og-ferdigstilling.md) — NFR-6 kalibrering N3–N5 og Chrome utsatt

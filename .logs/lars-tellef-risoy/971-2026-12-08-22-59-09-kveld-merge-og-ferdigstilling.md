@@ -21,3 +21,22 @@ Lukke egne stories i Epic 1 og 2 og 3.7a, merge godkjente PR-er og ferdigstille 
 - Formell NFR-6 for 1.3, 2.1, 2.4; visuell sjekk av 1.4 sammen med 2.x.
 - Tre KI-logger venter på menneskelig kontroll.
 - Fasit v0.3: faglig sluttgodkjenning og Elias' svar om skåringen.
+
+## 2026-12-10 kl. 00:01 — Lars Tellef Risøy
+
+### Oppgave
+Fortsette 09.–10.12: KI-loggkontroll, review av #46 og #50, NFR-6-kalibrering og frigjøring av PR-stabelen.
+
+### Plan
+- Fire logger til godkjent; push til #49; review #46/#50; NFR-6 N1–N2; beslutningspakke for stabelen.
+
+### Resultat
+- Ni KI-logger godkjent og lagt i #49 (`51153e1`, CI grønn). #46 og #50 merget etter Lars' Approve; kommentarer lagt på begge.
+- UX-godkjenning fra Sebastian ført i UX-memlog på #42 (`a65099b`).
+- NFR-6 Edge, kalibrering: N1 ≈ 376 ms (INP 336,3 + ramme), N2 ≈ 106 ms (INP, ramme ikke avlest). Ikke formell måling; appen stoppet av minnepress.
+- Beslutningspakke: `nattarbeid-2026-12-09/92-BESLUTNINGSPAKKE-10.12.md`. D3 (3.3b) er rettet i #57 (kontrollert i kode).
+
+### Åpne punkter
+- Elias: ny Approve på #22, #42, #49, #56; bekrefte `datotekst` i #55; skåringssvar for fasit v0.3.
+- Manuell kontroll av #55 og #57 (Sebastian) før Approve.
+- NFR-6: N3–N5 og Chrome utsatt; formell måling senere.
