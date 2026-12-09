@@ -4,7 +4,7 @@
  * `onFullfort` with the plan to show, the calendar year for F1 and the message for the strip; the
  * owner then ends the review. Nothing is ever repeated automatically, and nothing is stored in the browser.
  */
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { Aktivitet } from '../../../shared/api';
 import { utilgjengelig } from '../felles/utilgjengelig';
 import { hentPlan } from '../plan/hentPlan';
@@ -18,15 +18,20 @@ import {
   fullforKall,
   lagretMelding,
 } from './fullfor';
-import { avklarFullforing, formaterAr, kalenderarEtterFullforing, oppsummer, tilCommitKropp, type GjennomgangForslag } from './regler';
+import { avklarFullforing, formaterAr, hindringstekst, kalenderarEtterFullforing, oppsummer, tilCommitKropp, type GjennomgangForslag } from './regler';
 
 export interface FullforingResultat {
   /** For the message strip. */
   melding: string;
   /** The calendar year F1 shows. */
   nyttValgtAr: number;
-  /** The plan fetched or known after the commit; null when no call was made. */
+  /**
+   * The plan fetched or known after the commit; null when it is not known: no call was made (the plan is
+   * unchanged), or the commit succeeded but the plan could not be fetched (`trengerHenting`).
+   */
   plan: Aktivitet[] | null;
+  /** True when the commit succeeded but the plan must be fetched again by the owner. */
+  trengerHenting: boolean;
 }
 
 interface OppsummeringProps {
@@ -36,8 +41,8 @@ interface OppsummeringProps {
   planFor: readonly Aktivitet[] | null;
   onTilbake: () => void;
   onFullfort: (resultat: FullforingResultat) => void;
-  /** «← Til årshjulet», for checking the plan while the review stays active. */
-  onTilArshjulet?: () => void;
+  /** «← Til årshjulet»: the «uavklart» message sends the user there to check the plan, so it is required. */
+  onTilArshjulet: () => void;
 }
 
 type Tilstand =
@@ -51,6 +56,15 @@ export function Oppsummering({ forslag, valgtAr, planFor, onTilbake, onFullfort,
   const [tilstand, setTilstand] = useState<Tilstand>({ fase: 'klar' });
   const [bekreftetNyttForsok, setBekreftetNyttForsok] = useState(false);
   const underveis = useRef(false);
+  /** One plan fetch at a time, and nothing after the user has left F8. */
+  const henter = useRef(false);
+  const montert = useRef(true);
+  useEffect(() => {
+    montert.current = true;
+    return () => {
+      montert.current = false;
+    };
+  }, []);
   /** The plan a commit is compared with: the plan before the first call, then the latest one fetched. */
   const basis = useRef<readonly Aktivitet[] | null>(planFor);
   useLayoutEffect(() => {
@@ -58,17 +72,28 @@ export function Oppsummering({ forslag, valgtAr, planFor, onTilbake, onFullfort,
   }, []);
 
   const { lagres, forkastes, ar } = oppsummer(forslag);
+  /** Defence in depth: F8 never sends proposals that F7's «Gå til oppsummering» would have stopped. */
+  const ikkeKlar = forslag.length === 0 ? 'Gjennomgangen har ingen forslag.' : hindringstekst(forslag);
   const kropp = tilCommitKropp(forslag);
   const sendte = forslag.filter((f) => f.behandling === 'godkjent');
 
-  function ferdig(plan: Aktivitet[]) {
-    onFullfort({ melding: lagretMelding(lagres, ar), nyttValgtAr: kalenderarEtterFullforing(valgtAr, kropp.aktiviteter), plan });
+  function ferdig(plan: Aktivitet[] | null) {
+    onFullfort({
+      melding: lagretMelding(lagres, ar),
+      nyttValgtAr: kalenderarEtterFullforing(valgtAr, kropp.aktiviteter),
+      plan,
+      trengerHenting: plan === null,
+    });
   }
 
   /** Fetches the plan once and compares it with the plan before the call. */
   async function hentOgAvklar() {
+    if (henter.current) return;
+    henter.current = true;
     setTilstand({ fase: 'usikker', plan: 'henter' });
     const utfall = await hentPlan();
+    henter.current = false;
+    if (!montert.current) return;
     if (utfall.utfall !== 'hentet') return setTilstand({ fase: 'usikker', plan: 'ikke-hentet' });
     const avklaring = avklarFullforing(basis.current, utfall.aktiviteter, kropp.aktiviteter);
     if (avklaring === 'lagret') return ferdig(utfall.aktiviteter);
@@ -79,19 +104,21 @@ export function Oppsummering({ forslag, valgtAr, planFor, onTilbake, onFullfort,
   }
 
   async function fullfor() {
-    if (underveis.current) return;
+    if (underveis.current || henter.current || ikkeKlar !== null) return;
     if (lagres === 0) {
-      return onFullfort({ melding: MELDING_INGEN_LAGRET, nyttValgtAr: valgtAr, plan: null });
+      return onFullfort({ melding: MELDING_INGEN_LAGRET, nyttValgtAr: valgtAr, plan: null, trengerHenting: false });
     }
     underveis.current = true;
+    setBekreftetNyttForsok(false);
     setTilstand({ fase: 'sender' });
     try {
       const utfall = await fullforKall(kropp);
       if (utfall.utfall === 'lagret') {
         // The plan is fetched again; if that fails, the plan is what it was plus what the server saved.
         const hentet = await hentPlan();
-        const plan = hentet.utfall === 'hentet' ? hentet.aktiviteter : [...(basis.current ?? []), ...utfall.svar.aktiviteter];
-        return ferdig(plan);
+        if (hentet.utfall === 'hentet') return ferdig(hentet.aktiviteter);
+        // Without a fetched plan, the plan before plus what the server saved is only known when the plan before is.
+        return ferdig(basis.current === null ? null : [...basis.current, ...utfall.svar.aktiviteter]);
       }
       if (utfall.utfall === 'bekreftet-feil') {
         return setTilstand({ fase: 'bekreftet-feil', tekst: bekreftetFeiltekst(utfall, sendte) });
@@ -110,7 +137,8 @@ export function Oppsummering({ forslag, valgtAr, planFor, onTilbake, onFullfort,
       : usikker === 'uavklart' && !bekreftetNyttForsok
         ? 'Bekreft at du har kontrollert planen før du prøver igjen.'
         : null;
-  const sperret = sender || arsak !== null;
+  const sperretArsak = ikkeKlar ?? arsak;
+  const sperret = sender || sperretArsak !== null;
 
   return (
     <section className="oppsummering" aria-labelledby="oppsummering-overskrift">
@@ -127,6 +155,8 @@ export function Oppsummering({ forslag, valgtAr, planFor, onTilbake, onFullfort,
         Appen kontrollerer ikke om aktivitetene allerede finnes i planen. Mulige duplikater må du sjekke selv.
       </p>
 
+      {/* [FORELØPIG] Always present, so the text is announced when it appears. */}
+      <p role="status">{sender ? 'Lagrer …' : ''}</p>
       {tilstand.fase === 'bekreftet-feil' && <p role="alert">{tilstand.tekst}</p>}
       {usikker !== null && (
         <div role="alert">
@@ -148,7 +178,7 @@ export function Oppsummering({ forslag, valgtAr, planFor, onTilbake, onFullfort,
         <button
           type="button"
           className="button button--primary"
-          {...utilgjengelig(sperret ? (sender ? undefined : 'oppsummering-arsak') : undefined)}
+          {...utilgjengelig(sperretArsak !== null ? 'oppsummering-arsak' : undefined)}
           aria-disabled={sperret || undefined}
           onClick={() => {
             if (!sperret) void fullfor();
@@ -156,9 +186,9 @@ export function Oppsummering({ forslag, valgtAr, planFor, onTilbake, onFullfort,
         >
           Fullfør og lagre
         </button>
-        {arsak !== null && (
+        {sperretArsak !== null && (
           <span id="oppsummering-arsak" className="metadata">
-            {arsak}
+            {sperretArsak}
           </span>
         )}
         {usikker === 'ikke-hentet' && (
@@ -166,14 +196,12 @@ export function Oppsummering({ forslag, valgtAr, planFor, onTilbake, onFullfort,
             Hent planen på nytt
           </button>
         )}
-        <button type="button" className="button button--secondary" disabled={sender} onClick={onTilbake}>
+        <button type="button" className="button button--secondary" disabled={sender || usikker === 'henter'} onClick={onTilbake}>
           Tilbake til gjennomgangen
         </button>
-        {onTilArshjulet && (
-          <button type="button" className="button button--secondary" onClick={onTilArshjulet}>
-            ← Til årshjulet
-          </button>
-        )}
+        <button type="button" className="button button--secondary" disabled={sender || usikker === 'henter'} onClick={onTilArshjulet}>
+          ← Til årshjulet
+        </button>
       </div>
     </section>
   );

@@ -108,7 +108,7 @@ export type Avklaring =
   | { utfall: 'ikke-funnet' }
   | { utfall: 'uavklart' };
 
-export function likeFelt(a: AktivitetInput, b: AktivitetInput): boolean {
+function likeFelt(a: AktivitetInput, b: AktivitetInput): boolean {
   return FELTNAVN.every((felt) => rensTekst(a[felt]) === rensTekst(b[felt]));
 }
 

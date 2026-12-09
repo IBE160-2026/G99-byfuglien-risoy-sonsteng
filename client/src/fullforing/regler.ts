@@ -8,7 +8,7 @@
  * decision 2026-12-08). The review state may hold more; it only has to satisfy this.
  */
 import type { Aktivitet, AktivitetInput, Aktivitetsforslag } from '../../../shared/api';
-import { bererAr } from '../../../shared/dato';
+import { bererAr, erGyldigDato } from '../../../shared/dato';
 import { rensTekst } from '../../../shared/tekst';
 import { FELTNAVN, valider, type Feltnavn } from '../../../shared/valider';
 import { likPlanBortsettFra } from '../lagring/lagringsutfall';
@@ -88,6 +88,7 @@ export function hindringstekst(forslag: readonly GjennomgangForslag[]): string |
 
 /** The years an activity touches, ascending. Dates are ISO and valid when this is called. */
 function arIPerioden(startdato: string, sluttdato: string): number[] {
+  if (!erGyldigDato(startdato) || !erGyldigDato(sluttdato)) return [];
   const fra = Number(startdato.slice(0, 4));
   const til = Number(sluttdato.slice(0, 4));
   return Array.from({ length: til - fra + 1 }, (_, i) => fra + i);
@@ -120,7 +121,7 @@ export function formaterAr(ar: readonly number[]): string {
 /** The calendar year F1 shows after a successful commit. */
 export function kalenderarEtterFullforing(valgtAr: number, nye: readonly AktivitetInput[]): number {
   if (nye.some((a) => bererAr(a.startdato, a.sluttdato, valgtAr))) return valgtAr;
-  const forste = [...nye].sort((a, b) => (a.startdato < b.startdato ? -1 : a.startdato > b.startdato ? 1 : 0))[0];
+  const forste = nye.filter((a) => erGyldigDato(a.startdato)).sort((a, b) => (a.startdato < b.startdato ? -1 : a.startdato > b.startdato ? 1 : 0))[0];
   return forste === undefined ? valgtAr : Number(forste.startdato.slice(0, 4));
 }
 

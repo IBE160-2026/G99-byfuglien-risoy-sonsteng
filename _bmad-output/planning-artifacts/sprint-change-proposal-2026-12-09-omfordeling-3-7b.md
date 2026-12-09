@@ -3,7 +3,7 @@
 Utarbeidet av Claude Code (Sonnet 5.5) for Lars Tellef Risøy. Modus: batch, fordi beslutningen er tatt og ingen alternativer skal vurderes. Dette er ikke gruppevedtak.
 
 ## 1. Utløser
-Story 3.7b (klientdelen av fullføringen) ligger på kritisk sti til C-5 (3.9, 3.10, SM-1, SM-4) og står hos Sebastian i `sprint-plan.md`. Per 2026-12-09 finnes verken branch eller PR for 3.7b, 3.4, 3.5 eller 3.6 (kontrollert på `origin`; bare 3.3b, 3.8 og 3.7a/4.x-brancher finnes). Lars besluttet 2026-12-09 at han overtar 3.7b, og informerer gruppen senere.
+Story 3.7b (klientdelen av fullføringen) ligger på kritisk sti til C-5 (3.9, 3.10, SM-1, SM-4) og står hos Sebastian i `sprint-plan.md`. Per 2026-12-09 formiddag fantes verken branch eller PR for 3.7b, 3.4, 3.5 eller 3.6 på `origin`. Senere samme dag ble 3.4 pushet (PR #53, stablet på 3.3b); 3.5, 3.6 og 3.7b finnes fortsatt ikke. Lars besluttet 2026-12-09 at han overtar 3.7b, og informerer gruppen senere.
 
 ## 2. Konsekvensanalyse
 - **PRD og arkitektur:** ingen endring. Ingen AD, krav eller akseptansekriterier endres.
@@ -29,3 +29,6 @@ Fordeling endres uten å endre scope. Lars er etter `sprint-plan.md` allerede gi
 
 ## 6. Handoff
 Omfang: **mindre**. Utføres av Lars (Developer). Suksess: 3.7b er koblet til 3.5/3.6, code review og godkjenning er gjennomført, og 3.9/3.10 er frigjort.
+
+## 7. Status
+Forslaget er **ikke godkjent** og omfordelingen er **ikke gjennomført**. Lars har besluttet overtakelsen, men Sebastian er ikke informert, og den formelle omfordelingen og informasjonen håndteres av Lars. `sprint-plan.md` og `sprint-status.yaml` er ikke endret.
