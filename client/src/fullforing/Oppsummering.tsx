@@ -51,6 +51,8 @@ export function Oppsummering({ forslag, valgtAr, planFor, onTilbake, onFullfort,
   const [tilstand, setTilstand] = useState<Tilstand>({ fase: 'klar' });
   const [bekreftetNyttForsok, setBekreftetNyttForsok] = useState(false);
   const underveis = useRef(false);
+  /** The plan a commit is compared with: the plan before the first call, then the latest one fetched. */
+  const basis = useRef<readonly Aktivitet[] | null>(planFor);
   useLayoutEffect(() => {
     overskriftRef.current?.focus();
   }, []);
@@ -68,8 +70,10 @@ export function Oppsummering({ forslag, valgtAr, planFor, onTilbake, onFullfort,
     setTilstand({ fase: 'usikker', plan: 'henter' });
     const utfall = await hentPlan();
     if (utfall.utfall !== 'hentet') return setTilstand({ fase: 'usikker', plan: 'ikke-hentet' });
-    const avklaring = avklarFullforing(planFor, utfall.aktiviteter, kropp.aktiviteter);
+    const avklaring = avklarFullforing(basis.current, utfall.aktiviteter, kropp.aktiviteter);
     if (avklaring === 'lagret') return ferdig(utfall.aktiviteter);
+    // A new attempt is judged against what the plan looks like now (a change from another tab included).
+    basis.current = utfall.aktiviteter;
     setBekreftetNyttForsok(false);
     setTilstand({ fase: 'usikker', plan: avklaring });
   }
@@ -86,7 +90,7 @@ export function Oppsummering({ forslag, valgtAr, planFor, onTilbake, onFullfort,
       if (utfall.utfall === 'lagret') {
         // The plan is fetched again; if that fails, the plan is what it was plus what the server saved.
         const hentet = await hentPlan();
-        const plan = hentet.utfall === 'hentet' ? hentet.aktiviteter : [...(planFor ?? []), ...utfall.svar.aktiviteter];
+        const plan = hentet.utfall === 'hentet' ? hentet.aktiviteter : [...(basis.current ?? []), ...utfall.svar.aktiviteter];
         return ferdig(plan);
       }
       if (utfall.utfall === 'bekreftet-feil') {

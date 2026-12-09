@@ -223,4 +223,23 @@ describe('manglende svar', () => {
     fireEvent.click(screen.getByRole('checkbox', { name: /Jeg har kontrollert planen/ }));
     expect(fullforKnapp().hasAttribute('aria-disabled')).toBe(false);
   });
+
+  it('et nytt forsøk etter uavklart sammenlignes med planen slik den var da (ikke planen før første kall)', async () => {
+    const annen = akt('9', { tittel: 'Fra annen fane' });
+    let commit = 0;
+    let plan: Aktivitet[] = [...planFor, annen];
+    falskApi((url) => {
+      if (url === '/api/activities') return json(200, { aktiviteter: plan });
+      commit++;
+      if (commit === 2) plan = [...plan, akt('2', { tittel: 'A' }), akt('3', { tittel: 'B' })];
+      return Promise.reject(new TypeError('nett')) as unknown as Response;
+    });
+    const { onFullfort } = vis(sendt);
+    fireEvent.click(fullforKnapp());
+    expect(await screen.findByText(/Kontroller årshjulet selv/)).toBeTruthy();
+    fireEvent.click(screen.getByRole('checkbox', { name: /Jeg har kontrollert planen/ }));
+    fireEvent.click(fullforKnapp());
+    await waitFor(() => expect(onFullfort).toHaveBeenCalledOnce());
+    expect(onFullfort.mock.calls[0]![0].melding).toBe('2 aktiviteter er lagret. De gjelder 2026.');
+  });
 });
