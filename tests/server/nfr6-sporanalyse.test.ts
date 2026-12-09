@@ -43,6 +43,12 @@ describe('NFR-6 sporanalyse', () => {
     expect(r).toMatchObject({ ok: true, hendelseTimingMs: 88 });
   });
 
+  it('kontrollmålet er den lengste Event Timing i interaksjonen (click, ikke bare pointerdown)', () => {
+    const et = (type: string, duration: number) => ev('EventTiming', 'b', 1_000_500, { args: { data: { type, duration } } });
+    const r = analyser([...grunn, et('pointerdown', 12), et('pointerup', 64), et('click', 64), et('pointermove', 900)]);
+    expect(r).toMatchObject({ ok: true, hendelseTimingMs: 64 });
+  });
+
   it('gir tydelig feil uten inndata, uten oppdatering eller uten presentert ramme', () => {
     expect(analyser([ev('PrePaint', 'X', 5)])).toMatchObject({ ok: false });
     expect(analyser([dispatch('click', 10)])).toMatchObject({ ok: false });

@@ -8,6 +8,8 @@ import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
 export const INNDATA_TYPER = ['pointerdown', 'mousedown', 'keydown', 'click'];
+/** Event Timing-typer som hører til én interaksjon (kontrollmålet). */
+const KONTROLL_TYPER = ['pointerdown', 'pointerup', 'mousedown', 'mouseup', 'click', 'keydown', 'keyup'];
 /** Stille periode (µs) uten ny prepaint som avslutter «oppdateringen». */
 export const STILLE_US = 400_000;
 const ENDRINGSMERKE = 'nfr6-endring';
@@ -78,8 +80,17 @@ export function analyser(events: SporHendelse[]): Analyse {
     .sort((a, b) => a.slutt - b.slutt)[0];
   if (!ramme) return { ok: false, grunn: 'Fant ingen presentert ramme etter siste endring (sporet er kuttet for tidlig?).' };
 
-  // Kontrollmål: Event Timing for samme inndata (8 ms oppløsning), hvis finnes.
-  const et = sorter.filter((e) => e.name === 'EventTiming' && e.ph === 'b' && e.args?.data?.type === inndata.args.data.type);
+  // Kontrollmål: Event Timing (8 ms oppløsning). Handlingen er hele museklikket/tastetrykket, og det er
+  // «click»/«keyup»-behandlingen som utløser oppdateringen, ikke «pointerdown». Derfor tas den lengste
+  // varigheten blant inndatahendelsene i samme interaksjon (innen 1 s etter første inndata).
+  const et = sorter.filter(
+    (e) =>
+      e.name === 'EventTiming' &&
+      e.ph === 'b' &&
+      KONTROLL_TYPER.includes(String(e.args?.data?.type)) &&
+      e.ts >= inndata.ts - 100_000 &&
+      e.ts <= inndata.ts + 1_000_000,
+  );
   const hendelseTimingMs = et.length ? Math.max(...et.map((e) => Number(e.args.data.duration))) : null;
   return { ok: true, ms: Math.round((ramme.slutt - inndata.ts) / 100) / 10, metode, inndataType: String(inndata.args.data.type), hendelseTimingMs };
 }
