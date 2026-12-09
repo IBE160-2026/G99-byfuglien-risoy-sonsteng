@@ -346,3 +346,12 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-3-4-gjennomga-forslag-med-kildeutdrag.md`
   summary: Verdiformatet i `GjennomgangTilstand.forslag` (ISO) passer ikke uten videre til F4-feltene som 3.5 skal bruke; skrives tastet tekst inn i `forslag`, kan `feltarsak` gi en annen status enn den lagrede og vise «! Må rettes: Ugyldig» uten årsak (medium, gjelder 3.5).
   evidence: `client/src/analyse/gjennomgangstilstand.ts:18` lagrer ISO; `client/src/aktivitet/felter/Datofelt.tsx:20-21` holder teksten slik den er tastet. Avklares med Elias før CHECKPOINT 1 for 3.5: ISO kontra visningsformat, én autoritativ kilde for redigerbare verdier, validering og årsakstekster, markering av felt endret av bruker, fokusmål etter godkjenning/avvisning. Ført som «Åpne punkter» nr. 14 i `epics.md`. Beslutning: DEFER (Sebastian Byfuglien, 2026-12-08).
+
+## Deferred from: code review of spec-4-3-robusthet-mot-ubetrodd-innhold-og-prompt-injection.md (2026-12-08)
+
+- AC2 (F7), AC3, AC5, AC7 og rendringstesten i Story 4.3 gjenstår til 3.3b, 3.4, 3.7b og manuell kjøring mot ekte modell (medium).
+- Grensene for råsvarets og utpakket dokuments størrelse har ingen eier eller frist; 104 KiB `.docx` ga ca. 500 MiB minnebruk (medium).
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-docx-utpakket-grense.md`
+  summary: `.docx`-delen av zip-bombe-punktet fra 3.3a er håndtert; PDF har ingen tilsvarende minnegrense, og tekstuttrekket kan ikke avbrytes.
+  evidence: `server/adapters/tekstuttrekk/index.ts` kontrollerer bare `.docx`; verken `unpdf` eller mammoth får et `AbortSignal`.
