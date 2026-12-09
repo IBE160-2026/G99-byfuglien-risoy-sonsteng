@@ -2,7 +2,7 @@
 title: 'Story 3.6: Gjennomgangen holdes aktiv på tvers av visninger'
 type: 'feature'
 created: '2026-12-09'
-status: 'draft'
+status: 'in-progress'
 route: 'dispatch'
 review_loop_iteration: 0
 context:
@@ -17,6 +17,8 @@ context:
 **Problem:** F7 har ingen vei ut. Mens en gjennomgang er aktiv, virker årsvelgeren og månedsnavigasjonen på en skjult visning, F7 har to `h1` sammen med F2, og «Last opp dokument» er skjult i stedet for utilgjengelig med forklaring. Troppssjefen kan ikke sjekke planen midt i gjennomgangen.
 
 **Approach:** `App` får én tilstand som sier om F7 vises. Gjennomgangstilstanden er uendret og delt med 3.7b og 3.8. F7 får «← Til årshjulet» i toppfeltet, og F1 og F2 får en gjennomgangsindikator med «Gå til gjennomgangen». «Last opp dokument» er synlig og utilgjengelig med synlig årsak knyttet til knappen. Alt følger EXPERIENCE.md og F7-mocken.
+
+**CHECKPOINT 1 (Sebastian, 2026-12-09): «Godkjenn og fortsett».** Hele specen beholdes.
 
 **Beslutninger (Sebastian Byfuglien, 2026-12-09, grunnlaget godkjent i tråd med UX-mocken; mindre presiseringer delegert):**
 - F7 er den eneste visningen med sitt eget toppfelt, som i F7-mocken: tittelen, «← Til årshjulet», «Vis alle forslag (M)» og telleren. Årsvelger, månedsnavigasjon, «Ny aktivitet» og «Last opp dokument» vises ikke i F7. Dermed er det én `h1`, og årsbytte skjer i F1.
