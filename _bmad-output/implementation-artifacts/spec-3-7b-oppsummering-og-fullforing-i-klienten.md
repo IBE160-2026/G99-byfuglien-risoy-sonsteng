@@ -77,3 +77,5 @@ Alle tekster i `fullfor.ts` som ikke står ordrett i `epics.md` er [FORELØPIG]:
 | Komponentene ikke nåbare i appen (Edge, Verification Gap, Acceptance) | Kjent, avgrenset i spesifikasjonen |
 
 **Menneskelig godkjenning:** ikke gjort. PR #54 krever godkjenning fra et annet gruppemedlem og grønn CI.
+
+**Integrasjon med 3.5 (2026-12-09 kveld):** 3.5 (PR #55, stablet på 3.4) flytter redigerte verdier til `redigering[id].verdier` og gjør `forslag` til et uendret øyeblikksbilde. Adapteren `tilGjennomgangForslag` leser derfor `redigering` (rettet etter at 3.5 ble pushet). Prøveintegrasjon på `integrasjon/3-7b-3-5` (3.7b + 3.5 + 3.4 + 3.3b): typecheck, 2463 tester og build grønne, med tre integrasjonstester mot den ekte tilstanden. 3.6 (visningsbytte i `App`) finnes ikke ennå, så koblingen i `App` venter fortsatt.
