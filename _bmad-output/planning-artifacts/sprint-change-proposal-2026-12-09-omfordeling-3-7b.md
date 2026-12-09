@@ -30,5 +30,7 @@ Fordeling endres uten å endre scope. Lars er etter `sprint-plan.md` allerede gi
 ## 6. Handoff
 Omfang: **mindre**. Utføres av Lars (Developer). Suksess: 3.7b er koblet til 3.5/3.6, code review og godkjenning er gjennomført, og 3.9/3.10 er frigjort.
 
-## 7. Status
-Forslaget er **ikke godkjent** og omfordelingen er **ikke gjennomført**. Lars har besluttet overtakelsen, men Sebastian er ikke informert, og den formelle omfordelingen og informasjonen håndteres av Lars. `sprint-plan.md` og `sprint-status.yaml` er ikke endret.
+## 7. Status (oppdatert 2026-12-09 kveld)
+- **Sebastian er informert og har godkjent fordelingen** i kommentar på PR #45 (2026-12-09 kl. 18:25 UTC, https://github.com/IBE160-2026/G99-byfuglien-risoy-sonsteng/pull/45#issuecomment-7561505028): Lars har 3.7a, 3.7b, 3.9 og 3.10; Sebastian 3.3b–3.6; Elias Epic 4 og 3.8. Avklaring 1 og 2 i tabellen over er dermed oppfylt etter Lars' beslutning.
+- Lars har besluttet å føre omfordelingen i `sprint-plan.md` (PR #56, venter på godkjenning fra et annet gruppemedlem). `sprint-status.yaml` har ingen eierfelt og er ikke endret.
+- Avklaring 3 (grensesnitt mot 3.5): løst; 3.5 leverer `tilGjennomgangForslag(t)` med samme form. Avklaring 4 og 5 (review, ordlyd) er åpne.

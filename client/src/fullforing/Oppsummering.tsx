@@ -67,10 +67,18 @@ export function Oppsummering({ forslag, valgtAr, planFor, onTilbake, onFullfort,
   }, []);
   /** The plan a commit is compared with: the plan before the first call, then the latest one fetched. */
   const basis = useRef<readonly Aktivitet[] | null>(planFor);
+  // Binding integration requirement: `planFor` is the plan the owner shows now. Before a commit is sent, or
+  // after a confirmed failure, the comparison basis follows it; once the outcome is unknown, the basis is the
+  // last plan this component fetched itself (see hentOgAvklar).
+  const planForRef = useRef(planFor);
   useLayoutEffect(() => {
     overskriftRef.current?.focus();
   }, []);
 
+  if (planForRef.current !== planFor) {
+    planForRef.current = planFor;
+    if (tilstand.fase === 'klar' || tilstand.fase === 'bekreftet-feil') basis.current = planFor;
+  }
   const { lagres, forkastes, ar } = oppsummer(forslag);
   /** Defence in depth: F8 never sends proposals that F7's «Gå til oppsummering» would have stopped. */
   const ikkeKlar = forslag.length === 0 ? 'Gjennomgangen har ingen forslag.' : hindringstekst(forslag);

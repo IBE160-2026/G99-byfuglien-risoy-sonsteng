@@ -330,4 +330,49 @@ describe('rettinger etter uavhengig review', () => {
     fireEvent.click(screen.getByRole('button', { name: '← Til årshjulet' }));
     expect(onTilArshjulet).toHaveBeenCalledOnce();
   });
+
+});
+
+describe('stabil planFor (bindende integrasjonskrav)', () => {
+  const sendt = [f('godkjent', { tittel: 'A' })];
+  const annen = akt('9', { tittel: 'Fra annen fane' });
+
+  function visMed(plan: readonly Aktivitet[]) {
+    const onFullfort = vi.fn<(r: FullforingResultat) => void>();
+    const props = { forslag: sendt, valgtAr: 2026, onTilbake: () => {}, onFullfort, onTilArshjulet: () => {} };
+    const r = render(<Oppsummering {...props} planFor={plan} />);
+    return { onFullfort, byttPlan: (ny: readonly Aktivitet[]) => r.rerender(<Oppsummering {...props} planFor={ny} />) };
+  }
+
+  it('en plan som endres mens F8 vises (før kallet) brukes som sammenligningsgrunnlag, ikke planen ved montering', async () => {
+    falskApi((url) => (url === '/api/review/commit' ? (Promise.reject(new TypeError('nett')) as unknown as Response) : json(200, { aktiviteter: [...planFor, annen, akt('2', { tittel: 'A' })] })));
+    const { onFullfort, byttPlan } = visMed(planFor);
+    byttPlan([...planFor, annen]);
+    fireEvent.click(fullforKnapp());
+    await waitFor(() => expect(onFullfort).toHaveBeenCalledOnce());
+    expect(onFullfort.mock.calls[0]![0].melding).toBe('1 aktivitet er lagret. Den gjelder 2026.');
+  });
+
+  it('uten bytte av planFor ville samme svar vært uavklart (viser at kravet har effekt)', async () => {
+    falskApi((url) => (url === '/api/review/commit' ? (Promise.reject(new TypeError('nett')) as unknown as Response) : json(200, { aktiviteter: [...planFor, annen, akt('2', { tittel: 'A' })] })));
+    const { onFullfort } = visMed(planFor);
+    fireEvent.click(fullforKnapp());
+    expect(await screen.findByText(/Kontroller årshjulet selv/)).toBeTruthy();
+    expect(onFullfort).not.toHaveBeenCalled();
+  });
+
+  it('en planFor-endring etter at utfallet er ukjent endrer ikke grunnlaget (siste hentede plan gjelder)', async () => {
+    let hentinger = 0;
+    falskApi((url) => {
+      if (url === '/api/review/commit') return Promise.reject(new TypeError('nett')) as unknown as Response;
+      hentinger++;
+      return json(200, { aktiviteter: [...planFor] });
+    });
+    const { onFullfort, byttPlan } = visMed(planFor);
+    fireEvent.click(fullforKnapp());
+    expect(await screen.findByText(/Aktivitetene finnes ikke i planen nå/)).toBeTruthy();
+    byttPlan([...planFor, annen, akt('2', { tittel: 'A' })]);
+    expect(onFullfort).not.toHaveBeenCalled();
+    expect(hentinger).toBe(1);
+  });
 });

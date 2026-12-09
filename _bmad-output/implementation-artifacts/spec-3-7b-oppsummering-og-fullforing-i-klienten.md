@@ -79,3 +79,16 @@ Alle tekster i `fullfor.ts` som ikke står ordrett i `epics.md` er [FORELØPIG]:
 **Menneskelig godkjenning:** ikke gjort. PR #54 krever godkjenning fra et annet gruppemedlem og grønn CI.
 
 **Integrasjon med 3.5 (2026-12-09 kveld):** 3.5 (PR #55, stablet på 3.4) flytter redigerte verdier til `redigering[id].verdier` og gjør `forslag` til et uendret øyeblikksbilde. Adapteren `tilGjennomgangForslag` leser derfor `redigering` (rettet etter at 3.5 ble pushet). Prøveintegrasjon på `integrasjon/3-7b-3-5` (3.7b + 3.5 + 3.4 + 3.3b): typecheck, 2463 tester og build grønne, med tre integrasjonstester mot den ekte tilstanden. 3.6 (visningsbytte i `App`) finnes ikke ennå, så koblingen i `App` venter fortsatt.
+
+## Beslutninger fra Lars Tellef Risøy, 2026-12-09 (kveld)
+
+- **TDD-avviket** (tester samtidig med koden, ingen notert RED) er akseptert som **prosessavvik**.
+- **Falskt «lagret»** (utsatt funn) er akseptert som restrisiko, **forutsatt** at situasjonen ikke kan gi tap av andre data eller forslag. Kontrollert: «lagret» krever at de nye aktivitetene i planen er nøyaktig forslagene som ble sendt (felt for felt, som multisett) og at resten av planen er uendret. Selv når en annen aktør har lagt dem inn, inneholder planen derfor allerede akkurat innholdet til de godkjente forslagene; ingen andre data berøres, og ingen forslag går tapt med annet innhold. Det som kan skje, er at en forsinket skriving fra kallet senere lander og gir duplikater, ikke tap; F8 sier uansett at duplikater må sjekkes (påminnelsen i F8). Forutsetningen er dermed oppfylt etter min vurdering; Lars har godkjent risikoen på dette grunnlaget.
+- **D3** i #45 (opplasting skjult, ikke utilgjengelig med årsak under gjennomgang) er akseptert midlertidig og **skal rettes i 3.6** før relevant funksjonalitet regnes som ferdig.
+- **Omfordelingen** er ført i `sprint-plan.md` (PR #56) med henvisning til Sebastians godkjenning på #45 (kommentar 2026-12-09 kl. 18:25 UTC). `sprint-status.yaml` har ingen eierfelt og er ikke endret.
+
+## Bindende integrasjonskrav ved koblingen i `App`
+
+1. **Stabil `planFor`:** `Oppsummering` får alltid planen `App` viser (`plan.aktiviteter`) som `planFor`. Komponenten følger `planFor` frem til kallet er sendt (og etter bekreftet feil); fra utfallet er ukjent, gjelder siste plan komponenten selv har hentet. Testet i `tests/client/fullforing/oppsummering.test.tsx` («stabil planFor»). Ved koblingen skal det i tillegg finnes en App-test: en plan som endres mens F8 vises, gir riktig utfall (ikke falskt «lagret»/«uavklart»).
+2. **Én adapter:** 3.5 sin `tilGjennomgangForslag(t)` (`gjennomgangsberegning.ts`) brukes, og adapteren i `fullforing/regler.ts` (med testene sine) fjernes når 3.5 er på `main`. Integrasjonstesten på `integrasjon/3-7b-3-5` viser at de gir identisk resultat.
+3. **D3/3.6:** 3.6 skal gjøre «Last opp dokument» synlig men utilgjengelig med synlig årsak (UX-DR31) før noe regnes som ferdig.
