@@ -435,7 +435,7 @@ describe('ren tekst og uendret plan', () => {
       velg(fil());
       fireEvent.click(analyserKnapp());
       if (utfall === null) {
-        await screen.findByRole('heading', { name: 'Gjennomgang av forslag' });
+        await screen.findByRole('heading', { name: F7_OVERSKRIFT });
       } else {
         await within(dialog()).findByText(utfall);
         fireEvent.click(within(dialog()).getByRole('button', { name: 'Lukk' }));
