@@ -7,11 +7,11 @@
 import { useEffect, useId, useImperativeHandle, useLayoutEffect, useRef, useState, type Ref, type RefObject } from 'react';
 import { z } from 'zod';
 import type { Aktivitet } from '../../../shared/api';
+import { visDato } from '../felles/feltverdi';
 import { stoppHoldtEnter } from '../felles/stoppHoldtEnter';
 import { utilgjengelig } from '../felles/utilgjengelig';
 import { avklarSletting, utforSkriving, type BekreftetFeil } from '../lagring/lagringsutfall';
 import { hentOgGiVidere, type StartHenting } from '../plan/hentOgGiVidere';
-import { visDato } from './Aktivitetsdetaljer';
 import './AktivitetSkjema.css';
 import './Slettebekreftelse.css';
 

@@ -1,0 +1,225 @@
+/* F7 «Gjennomgang» (Story 3.4, mock key-f7-gjennomgang.html). Uses only the tokens from styles/global.css (AD-15).
+   Status is told by text and frame type, never by colour alone; orange is only for keyboard focus. */
+
+.gjennomgang {
+  /* File names, titles, values and excerpts may be long and without spaces. */
+  overflow-wrap: anywhere;
+}
+
+.gjennomgang__soner {
+  display: grid;
+  gap: var(--space-gap);
+  align-items: start;
+}
+
+.gjennomgang__soner--tre {
+  grid-template-columns: minmax(260px, 340fr) minmax(0, 760fr) minmax(0, 756fr);
+}
+
+.gjennomgang__soner--to {
+  grid-template-columns: minmax(0, 940fr) minmax(0, 932fr);
+}
+
+.gjennomgang__sone {
+  min-width: 0;
+  padding: var(--space-3) var(--space-4) var(--space-4);
+  background: var(--color-background);
+  border: 1px solid var(--color-line-hairline);
+  border-radius: var(--radius-lg);
+}
+
+.gjennomgang__sonehode {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.gjennomgang__sonehode h2 {
+  margin: 0;
+}
+
+/* The counter in the top bar. */
+.gjennomgangsteller {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--space-target-min);
+  margin: 0;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-md);
+  font: var(--font-label);
+}
+
+/* Suggestion overview */
+.forslagsoversikt__liste {
+  display: grid;
+  row-gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.forslagsoversikt__forslag {
+  display: block;
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-background);
+  color: var(--color-text);
+  border: 1px solid var(--color-line-hairline);
+  border-radius: var(--radius-md);
+  font: var(--font-body);
+  text-align: left;
+  cursor: pointer;
+}
+
+/* Active: 2 px strong line on the panel surface and the word «Aktiv» – never orange.
+   The padding is 1 px smaller, so the text does not move. */
+.forslagsoversikt__forslag--aktiv {
+  padding: calc(var(--space-2) - 1px) calc(var(--space-3) - 1px);
+  background: var(--color-panel);
+  border: 2px solid var(--color-line-strong);
+}
+
+.forslagsoversikt__navn {
+  display: block;
+  font: var(--font-label);
+}
+
+.forslagsoversikt__linje2 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+  margin-top: var(--space-1);
+}
+
+.forslagsoversikt__forslag--aktiv .forslagsoversikt__behandling {
+  font-weight: 600;
+}
+
+/* Problem badges: the text carries the meaning, the frame supports it. */
+.forslagsoversikt__merke {
+  display: inline-block;
+  padding: 0 var(--space-1);
+  border-radius: var(--radius-md);
+  font: var(--font-label);
+}
+
+.forslagsoversikt__merke--ma-rettes {
+  color: var(--color-status-blocking-text);
+  background: var(--color-status-blocking-bg);
+  border: 2px solid var(--color-status-blocking-line);
+}
+
+.forslagsoversikt__merke--usikker {
+  color: var(--color-status-uncertain-text);
+  background: var(--color-status-uncertain-bg);
+  border: 1px dashed var(--color-status-uncertain-line);
+}
+
+.forslagsoversikt__merke--kilde {
+  color: var(--color-text);
+  background: var(--color-background);
+  border: 1px dashed var(--color-text-muted);
+}
+
+/* Active suggestion (Story 3.5): a form with the F4 fields; frames and messages come from felter.css. */
+.aktivt-forslag .feiloppsummering {
+  margin-bottom: var(--space-4);
+}
+
+.aktivt-forslag__skjema {
+  display: grid;
+  gap: var(--space-gap-lg);
+}
+
+.aktivt-forslag__rad {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  align-items: start;
+  gap: var(--space-gap-lg);
+}
+
+/* The status, the reason «Godkjenn» is unavailable, and the two actions, right under the fields. */
+.aktivt-forslag__handlingsomrade {
+  margin-top: var(--space-4);
+  font: var(--font-label);
+}
+
+.aktivt-forslag__behandling,
+.aktivt-forslag__hinder {
+  margin: 0 0 var(--space-3);
+}
+
+.aktivt-forslag__handlinger {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-gap);
+}
+
+/* The announcement after a choice and «Alle forslag er behandlet.» The region is never hidden: it must
+   stay in the accessibility tree to be read. */
+.gjennomgang__kunngjoring,
+.gjennomgang__alle-behandlet {
+  margin: 0 0 var(--space-3);
+  font: var(--font-label);
+}
+
+/* Source excerpts */
+.kildeutdrag__liste {
+  display: grid;
+  row-gap: var(--space-3);
+}
+
+.kildeutdrag__mangler {
+  margin: 0;
+  padding: var(--space-3);
+  border: 1px dashed var(--color-text-muted);
+  border-radius: var(--radius-md);
+  font: var(--font-label);
+}
+
+.kildeutdragskort {
+  padding: var(--space-3);
+  background: var(--color-background);
+  border-radius: var(--radius-md);
+}
+
+.kildeutdragskort--verifisert {
+  border: 1px solid var(--color-line-hairline);
+}
+
+.kildeutdragskort--ikke-verifisert {
+  border: 1px dashed var(--color-text-muted);
+}
+
+.kildeutdragskort__overskrift {
+  margin: 0 0 var(--space-2);
+  font: var(--font-label);
+}
+
+.kildeutdragskort__status {
+  margin: 0 0 var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  font: var(--font-label);
+}
+
+.kildeutdragskort--verifisert .kildeutdragskort__status {
+  border: 1px solid var(--color-line-strong);
+}
+
+.kildeutdragskort--ikke-verifisert .kildeutdragskort__status {
+  border: 1px dashed var(--color-text-muted);
+}
+
+.kildeutdragskort__tekst {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-panel);
+  border-radius: var(--radius-md);
+  white-space: pre-wrap;
+}

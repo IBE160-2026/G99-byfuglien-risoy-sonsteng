@@ -1,15 +1,26 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { Aktivitet } from '../../shared/api';
 import { bererAr, idag, type Maned } from '../../shared/dato';
 import { PRODUKTNAVN } from '../../shared/produkt';
 import { AktivitetModal } from './aktivitet/AktivitetModal';
 import { LagretMelding } from './aktivitet/LagretMelding';
 import { NyAktivitetModal } from './aktivitet/NyAktivitetModal';
+import { AnalyseModal } from './analyse/AnalyseModal';
+import { Gjennomgang } from './analyse/Gjennomgang';
+import { Gjennomgangsteller } from './analyse/Gjennomgangsteller';
+import {
+  fokusHandtert,
+  startGjennomgang,
+  visOversikt,
+  type GjennomgangTilstand,
+  type Gjennomgangsendring,
+} from './analyse/gjennomgangstilstand';
 import type { Slettemelding, UkjentSletting } from './aktivitet/Slettebekreftelse';
 import { useApenAktivitet } from './aktivitet/useApenAktivitet';
 import { aktiviteterPerManed } from './arshjul/aktiviteterPerManed';
 import { Arshjul } from './arshjul/Arshjul';
 import { Arvelger } from './arshjul/Arvelger';
+import { Tegnforklaring } from './arshjul/Tegnforklaring';
 import { DemoMerke, useDemoModus } from './DemoMerke';
 import { Statusomrade } from './felles/Statusomrade';
 import { Manedsnavigasjon } from './maned/Manedsnavigasjon';
@@ -79,6 +90,16 @@ export function App({ klokke }: AppEgenskaper) {
   const meldt = lagret && ((plan.status === 'klar' && plan.aktiviteter.find((a) => a.id === lagret.id)) || lagret);
   /** A message that waits for the background to be active again (D2). */
   const [ventendeStripe, setVentendeStripe] = useState<Stripemelding | null>(null);
+  const [analyseApen, setAnalyseApen] = useState(false);
+  /** The review of the suggestions from an analysis (AD-2); null when there is none. The plan is never changed by it. */
+  const [gjennomgang, setGjennomgang] = useState<GjennomgangTilstand | null>(null);
+  /** The active suggestion, «Skjul»/«Vis alle forslag», the values, the choices and the focus target change only through this. */
+  const endreGjennomgang = useCallback(
+    (endring: Gjennomgangsendring) => setGjennomgang((g) => (g === null ? g : endring(g))),
+    [],
+  );
+  const visAlleRef = useRef<HTMLButtonElement>(null);
+  const lastOppRef = useRef<HTMLButtonElement>(null);
   const nyAktivitetRef = useRef<HTMLButtonElement>(null);
   /** For controls in the strip that disappear when used. */
   const fokuserNyAktivitet = () => nyAktivitetRef.current?.focus();
@@ -112,6 +133,14 @@ export function App({ klokke }: AppEgenskaper) {
     return () => cancelAnimationFrame(ramme);
   }, [ventendeStripe, skjemaApent, aktivitetsmodalApen]);
 
+  // «Skjul» in F7 disappears when used; «Vis alle forslag» in the top bar takes the focus (fokusmal, Story 3.4).
+  const fokusmal = gjennomgang?.fokusmal ?? null;
+  useLayoutEffect(() => {
+    if (fokusmal !== 'vis-alle') return;
+    visAlleRef.current?.focus();
+    endreGjennomgang(fokusHandtert);
+  }, [fokusmal, endreGjennomgang]);
+
   return (
     <div className="app">
       <header className="app-header">
@@ -142,7 +171,38 @@ export function App({ klokke }: AppEgenskaper) {
         >
           Ny aktivitet
         </button>
-        {demoModus && <DemoMerke />}
+        {/* Not while a review is active: it would replace it (the indicator and a reason come with 3.6). */}
+        {gjennomgang === null && (
+          <button
+            type="button"
+            className="button button--secondary"
+            ref={lastOppRef}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' && e.repeat) e.preventDefault();
+            }}
+            onClick={() => {
+              // The modal returns focus to the element that has it now.
+              lastOppRef.current?.focus();
+              setAnalyseApen(true);
+            }}
+          >
+            Last opp dokument
+          </button>
+        )}
+        {gjennomgang?.oversiktSkjult && (
+          <button
+            type="button"
+            className="button button--secondary"
+            ref={visAlleRef}
+            aria-expanded="false"
+            onClick={() => endreGjennomgang(visOversikt)}
+          >
+            {`Vis alle forslag (${gjennomgang.forslag.length})`}
+          </button>
+        )}
+        {/* Always visible while a review is active (FR-21). */}
+        {gjennomgang !== null && <Gjennomgangsteller behandling={gjennomgang.behandling} />}
+        {(gjennomgang?.demoMode ?? demoModus) && <DemoMerke />}
       </header>
       {/* Always rendered, so its live region announces a new message. */}
       <LagretMelding
@@ -159,7 +219,10 @@ export function App({ klokke }: AppEgenskaper) {
         }}
       />
       <main className="app-main">
-        {vistManed ? (
+        {gjennomgang !== null ? (
+          // F7. The state lives in App, above the views (AD-2). Leaving F7 and the navigation come with 3.6.
+          <Gjennomgang tilstand={gjennomgang} idag={idag(klokke)} onEndre={endreGjennomgang} />
+        ) : vistManed ? (
           // F2. Like the wheel, the grid is never shown without a fetched plan: it would look empty.
           plan.status === 'klar' ? (
             <Manedsvisning
@@ -192,19 +255,34 @@ export function App({ klokke }: AppEgenskaper) {
             </div>
             {/* Never shown without a fetched plan: zeros would look like an empty plan. */}
             {plan.status === 'klar' && (
-              <Arshjul
-                ar={valgtAr}
-                perManed={aktiviteterPerManed(plan.aktiviteter, valgtAr)}
-                tabulatormaned={tabulatormaned}
-                onTabulatormaned={setTabulatormaned}
-                onApneManed={(maned) => setVistManed({ ar: valgtAr, maned })}
-                valgtManed={sistBesokt?.ar === valgtAr ? sistBesokt.maned : undefined}
-                taFokus={fokusTilHjulet}
-              />
+              <div className="arsvisning__hjul">
+                <Arshjul
+                  ar={valgtAr}
+                  perManed={aktiviteterPerManed(plan.aktiviteter, valgtAr)}
+                  tabulatormaned={tabulatormaned}
+                  onTabulatormaned={setTabulatormaned}
+                  onApneManed={(maned) => setVistManed({ ar: valgtAr, maned })}
+                  valgtManed={sistBesokt?.ar === valgtAr ? sistBesokt.maned : undefined}
+                  taFokus={fokusTilHjulet}
+                />
+              </div>
             )}
+            {/* Always shown (UX-DR14). App.css places it beside the wheel, or under the text. */}
+            <div className="arsvisning__tegnforklaring">
+              <Tegnforklaring />
+            </div>
           </div>
         )}
       </main>
+      {analyseApen && (
+        <AnalyseModal
+          onForslag={(resultat) => {
+            setGjennomgang(startGjennomgang(resultat, resultat.filnavn));
+            setAnalyseApen(false);
+          }}
+          onLukk={() => setAnalyseApen(false)}
+        />
+      )}
       {skjemaApent && (
         <NyAktivitetModal
           idag={idag(klokke)}

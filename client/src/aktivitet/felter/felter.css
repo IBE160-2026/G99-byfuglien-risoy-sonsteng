@@ -23,6 +23,21 @@
   border-radius: var(--radius-md);
 }
 
+/* «Kontroller» (Story 3.5): 1 px dashed frame, not blocking; told apart from «Må rettes» without colour. */
+.felt-gruppe__ramme--usikker {
+  padding: var(--space-2);
+  background: var(--color-status-uncertain-bg);
+  border: 1px dashed var(--color-status-uncertain-line);
+  border-radius: var(--radius-md);
+}
+
+.felt-gruppe__kontrollmelding {
+  margin: 0;
+  color: var(--color-status-uncertain-text);
+  font: var(--font-label);
+  overflow-wrap: anywhere;
+}
+
 /* The counter under the notes; typography and colour from .metadata. */
 .felt-gruppe__teller {
   margin: 0;
