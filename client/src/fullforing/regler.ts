@@ -23,17 +23,19 @@ export interface GjennomgangForslag {
 }
 
 /**
- * The review state of Story 3.4 (`GjennomgangTilstand.forslag` and `.behandling`) as this story needs it.
- * The suggestions are the only source of the field values (3.5 edits them there).
+ * The review state of Stories 3.4/3.5 (`GjennomgangTilstand`) as this story needs it. Since 3.5 the edited
+ * values are in `redigering[id].verdier` (dates ISO or null) and `forslag` is the unchanged analysis answer,
+ * so the values come from `redigering`, with the answer only as the fallback for a suggestion never edited.
  */
 export function tilGjennomgangForslag(
   forslag: readonly Aktivitetsforslag[],
   behandling: Readonly<Record<number, Behandling>>,
+  redigering: Readonly<Record<number, { verdier: GjennomgangForslag['verdier'] }>> = {},
 ): GjennomgangForslag[] {
   return forslag.map((f) => ({
     id: f.id,
     behandling: behandling[f.id] ?? 'ubehandlet',
-    verdier: {
+    verdier: redigering[f.id]?.verdier ?? {
       tittel: f.tittel.verdi,
       ansvarsomrade: f.ansvarsomrade.verdi,
       startdato: f.startdato.verdi,

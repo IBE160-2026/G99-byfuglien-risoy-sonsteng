@@ -148,4 +148,12 @@ describe('tilGjennomgangForslag (fra gjennomgangstilstanden i 3.4)', () => {
     expect(r.map((x) => [x.id, x.behandling, x.verdier.tittel])).toEqual([[1, 'godkjent', 'A'], [2, 'ubehandlet', 'B']]);
     expect(tilCommitKropp(r).aktiviteter).toEqual([{ tittel: 'A', ansvarsomrade: 'S3', startdato: '2026-03-10', sluttdato: '2026-03-12', kategori: 'Ø', merknader: '' }]);
   });
+
+  it('bruker de redigerte verdiene i `redigering` (3.5), ikke øyeblikksbildet i `forslag`', () => {
+    const rediger = { verdier: { ...gyldig, tittel: 'Rettet tittel', startdato: null } };
+    const r = tilGjennomgangForslag([forslag(1, 'Original'), forslag(2, 'B')], { 1: 'godkjent', 2: 'godkjent' }, { 1: rediger });
+    expect(r[0]!.verdier).toEqual(rediger.verdier);
+    expect(r[1]!.verdier.tittel).toBe('B');
+    expect(hindringer(r)).toEqual({ ubehandlet: 0, medFeil: 1 });
+  });
 });
