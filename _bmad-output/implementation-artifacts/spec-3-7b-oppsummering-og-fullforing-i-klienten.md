@@ -30,6 +30,7 @@ Gjennomgangstilstanden (3.5/3.6) finnes ikke på `main` og er Sebastians. Derfor
 | Rene regler: hindringer og årsak, F8-tall og år, commit-kropp, kalenderårregel, avklaring (multisett) | Ferdig, testet |
 | `Oppsummering` (F8) med kall, sperret knapp, bekreftet feil, manglende svar, avklaring | Ferdig, komponenttestet mot falske `/api`-svar |
 | `GaTilOppsummering` (F7-knapp med årsak) | Ferdig, komponenttestet |
+| `tilGjennomgangForslag`: adapter fra `GjennomgangTilstand` i 3.4 (`forslag` + `behandling`). Prøvemerget med `origin/feat/3-4-kildeutdrag` (lokalt, ikke pushet): ren merge, typecheck, 2394 tester og build grønne | Ferdig |
 | Kobling i `App` (vise F7/F8, avslutte gjennomgangen, melding i stripen, sette år, plan) og knappen i F7 | **Venter på 3.5/3.6** (gjennomgangstilstanden i `App`) |
 | «Last opp dokument» tilgjengelig igjen, indikator borte, ingen nettleserlagring | Hører til koblingen i `App`/3.6 |
 | Ny måling av manuell kontroll (tastatur, skjermleser) | Gjenstår etter koblingen |
