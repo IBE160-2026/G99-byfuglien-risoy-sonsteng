@@ -147,6 +147,16 @@ Grunnlag: `feat/3-3b-opplasting-og-f6`, laget fra `origin/feat/2-1-manedsvisning
 | Tester med `setTimeout(0)` kan være tomme | blind | low | avvist | Negative påstander dekkes også av øvrige tester. |
 | KI-logg mangler i diffen | blind | false | avvist | Føres etter økten (CLAUDE.md), ikke i diff. |
 | Fokusrekkefølge i ekte nettleser | edge | maybe-false | manuell kontroll | Dekkes av Sebastians manuelle kontroll i Verification. |
+| **Iterasjon 2: uavhengig `bmad-code-review` 2026-12-09** (fire lag: Blind Hunter, Edge Case Hunter, Verification Gap, Acceptance Auditor; diff `0d313b7...159bb36`; triage av Sebastian Byfuglien) | | | | |
+| P1: 403 `VALIDATION_FAILED` i F6 er ikke testet | verification-gap | medium | patch | To rader (Host og Origin): meldingen ordrett, «Prøv igjen» og «Lukk», ingen kode. Mutasjon (403 → 6b) ble fanget. |
+| P2: `aria-disabled`/`aria-describedby` under analysen er ikke testet | verification-gap | medium | patch | Påstander for «Analyser dokumentet» og «Velg fil» med årsaken «Analysen pågår.». Mutasjon (uten `aria-describedby`) ble fanget. |
+| P3: «Lukk» fra F2 sjekker ikke at F2 er beholdt | verification-gap | low | patch | Testen sjekker at det ikke finnes noe hjul, og at månedsnavigasjonen vises. |
+| P4: «planen i App er uendret» er ikke dekket | verification-gap, blind | low | patch | Testen venter på hvert utfall og sammenligner årshjulet før og etter. |
+| P5: Testprotokollen er utdatert og har en tom tabell | acceptance | low | patch | Toppteksten er oppdatert, og den tomme tabellen er fjernet. |
+| D1: `epic-3-context.md` er komprimert og avviker fra 3.3b (bl.a. «Prøv igjen») | acceptance | low | defer | Agentkontekst; `epics.md` styrer. Rettes ved neste kompilering (`deferred-work.md`). |
+| D2: [FORELØPIG] i kommentaren til `MODEL_NOT_CONFIGURED` og i `deferred-work.md:303` | blind | low | defer | Samles i den eksisterende dokumentasjonsoppfølgingen i `deferred-work.md`. |
+| D3: «Last opp dokument» er skjult, ikke synlig men utilgjengelig, under gjennomgang | acceptance | low | defer | Hører til 3.6 (UX-DR31). Ført som eget punkt i `deferred-work.md`. |
+| 18 andre funn (BOM allerede fjernet i `49d69ae`, `id` som nummer, blank tittel, holdt Enter mot filvelgeren, serverens `message`, 403-tekster i `server/`, `fakeApi.ts`, `topbar.mjs`, spec-metadata, umerket mikrotekst o.a.) | alle | low/false | avvist | Begrunnelser i review-rapporten. Holdt Enter fra «Last opp dokument» mot filvelgeren er ikke reprodusert i nettleser. Rettelsen (`e.repeat`-sperre) kan tas i 3.10. |
 
 ## Design Notes
 
