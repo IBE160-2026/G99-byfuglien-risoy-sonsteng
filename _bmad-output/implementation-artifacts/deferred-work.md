@@ -373,3 +373,9 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-3-3b-laste-opp-dokument-og-se-analysen-i-f6.md`
   summary: Kommentaren over `MODEL_NOT_CONFIGURED` i `shared/feilkoder.ts` sier fortsatt «[FORELØPIG, godkjennes av Sebastian]». I tillegg sier `deferred-work.md` (3.3b-punktet) fortsatt «ingen PR ennå» (low).
   evidence: Samles med «Dokumentasjonsoppfølging: godkjent mikrotekst som fortsatt er merket [FORELØPIG]» over.
+
+## Deferred from: code review of spec-3-6-gjennomgangen-holdes-aktiv-pa-tvers-av-visninger.md (2026-12-09)
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-3-6-gjennomgangen-holdes-aktiv-pa-tvers-av-visninger.md`
+  summary: Går brukeren fra F7 til F1 mens planen ikke er hentet (henter eller feil), finnes det ingen hjul som kan ta fokus, og fokus faller til `body` (low).
+  evidence: `tilArsvisning` løser det med «Ny aktivitet», men den knappen finnes ikke i F7. Trenger en fokusvei, for eksempel «Gå til gjennomgangen». Tas i 3.10 (tastaturkontroll).

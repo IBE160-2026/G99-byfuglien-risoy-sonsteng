@@ -229,7 +229,7 @@ describe('analyse', () => {
     // The same as accessible names, so a screen reader hears number, title and «Aktiv».
     navn.forEach((n) => expect(screen.getByRole('button', { name: n })).toBeTruthy());
     expect(screen.queryByText(/DEMO-MODUS/)).toBeNull();
-    // No upload button while a review is active, and no write to the plan.
+    // No upload button in F7 (its own top bar, 3.6), and no write to the plan.
     expect(screen.queryByRole('button', { name: 'Last opp dokument' })).toBeNull();
     const skriving = fetchMock.mock.calls.filter(
       ([url, init]) => url !== '/api/analyze' && ['POST', 'PUT', 'DELETE'].includes(init?.method ?? ''),

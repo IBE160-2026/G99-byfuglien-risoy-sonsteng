@@ -2,7 +2,8 @@
 title: 'Story 3.6: Gjennomgangen holdes aktiv på tvers av visninger'
 type: 'feature'
 created: '2026-12-09'
-status: 'in-progress'
+status: 'done'
+baseline_commit: '518d3594922df739944fa3fd6d5dd39802d5827b'
 route: 'dispatch'
 review_loop_iteration: 0
 context:
@@ -74,9 +75,28 @@ context:
 
 ## Implementation Notes
 
+- RED: `tests/client/GjennomgangPaTvers.test.tsx` skrevet først; 11 av 12 feilet (manglet «← Til årshjulet», indikator, årsvelger vistes i F7).
+- Endret eksisterende test: `AnalyseF6.test.tsx` › «forslag: F6 lukkes, F7 viser overskrift …» (kommentaren: ingen opplastingsknapp i F7; assertion uendret).
+- `Arshjul.tsx` er uendret: den måler `getBoundingClientRect().top` etter hver rendering, så indikatoren regnes med automatisk. Manuell kontroll ved 1366/1920 px gjenstår.
+
 ## Spec Change Log
 
 ## Review Triage Log
+
+| Funn | Kilde | Verdikt | Rute | Begrunnelse |
+|---|---|---|---|---|
+| «Til årshjulet» fra F2 er bare testet med standardåret | verification-gap | medium | patch | Testen bytter først til 2025 og forventer «Årshjul 2025» etter returen. |
+| Fokus faller til body når planen ikke er hentet (F7 → F1 uten hjul) | edge | low | defer | Tab fra toppen når indikatoren og knappen. Rettelsen krever en ny fokusvei, siden «Ny aktivitet» ikke finnes i F7. Ført i `deferred-work.md`. |
+| Indikatoren annonserer ikke endret N (montert først i F1/F2) | blind, edge, verification-gap | false | avvist | `Statusomrade` monteres tom og får teksten etterpå, så teksten annonseres ved hver visning. N endres bare i F7, der indikatoren ikke vises. Kommentaren i komponenten er i samsvar med dette. |
+| Årsaken «Fullfør eller forkast …» peker på handlinger som ikke finnes ennå | blind | false | avvist | Ordlyden er ordrett fra `epics.md` (3.6). Fullføring og forkasting leveres av 3.7b og 3.8. |
+| `OPPLASTING_SPERRET` uten [FORELØPIG] | blind | false | avvist | Teksten er ordrett fra et vedtatt AC, ikke foreløpig. |
+| `visGjennomgang` nullstilles ikke når gjennomgangen avsluttes | blind, edge | low | avvist | Er avklart i Design Notes: den settes ved start, og 3.8 nullstiller den i `forkastGjennomgangen`. Ingen vei til en stale verdi i denne storyen. |
+| «0 av 0 forslag» | blind, edge | false | avvist | `startGjennomgang` krever minst ett forslag. |
+| `sistBesokt`/`tabulatormaned` er uendret etter «Til årshjulet» | edge | low | avvist | Hjulet markerer sist besøkte måned, som er ønsket etter F2. |
+| Andre veier til `setAnalyseApen` | edge | false | avvist | Det finnes én vei (knappen), og den er sperret under gjennomgang. |
+| Indikator uten landemerke eller navn | blind | low | avvist | Teksten er selve navnet, og `role="status"` gir riktig opplesning. |
+| Toppfeltet kan bli trangt ved smale bredder | blind | maybe-false | avvist | Toppfeltet har `flex-wrap`. Settes av manuell kontroll ved 1366 og 1920 px (Verification). |
+| Posisjonsbaserte spørringer i testene, uparentesert filter, utydelig test | blind | low | avvist | Samme mønster som eksisterende tester. Ingen feil. |
 
 ## Design Notes
 
