@@ -22,30 +22,6 @@ export interface GjennomgangForslag {
   verdier: Record<Feltnavn, string | null>;
 }
 
-/**
- * The review state of Stories 3.4/3.5 (`GjennomgangTilstand`) as this story needs it. Since 3.5 the edited
- * values are in `redigering[id].verdier` (dates ISO or null) and `forslag` is the unchanged analysis answer,
- * so the values come from `redigering`, with the answer only as the fallback for a suggestion never edited.
- */
-export function tilGjennomgangForslag(
-  forslag: readonly Aktivitetsforslag[],
-  behandling: Readonly<Record<number, Behandling>>,
-  redigering: Readonly<Record<number, { verdier: GjennomgangForslag['verdier'] }>> = {},
-): GjennomgangForslag[] {
-  return forslag.map((f) => ({
-    id: f.id,
-    behandling: behandling[f.id] ?? 'ubehandlet',
-    verdier: redigering[f.id]?.verdier ?? {
-      tittel: f.tittel.verdi,
-      ansvarsomrade: f.ansvarsomrade.verdi,
-      startdato: f.startdato.verdi,
-      sluttdato: f.sluttdato.verdi,
-      kategori: f.kategori.verdi,
-      merknader: f.merknader.verdi,
-    },
-  }));
-}
-
 function tilInput(verdier: GjennomgangForslag['verdier']): AktivitetInput {
   return {
     tittel: verdier.tittel ?? '',
