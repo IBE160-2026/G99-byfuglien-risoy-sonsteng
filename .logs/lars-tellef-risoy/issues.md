@@ -243,3 +243,5 @@
 - [ ] 2026-12-07 [manedsnavigasjon-en-knapp-per-retning](972-2026-12-07-20-37-00-manedsnavigasjon-en-knapp-per-retning.md) — manuelle kontroller og PR-godkjenning av #21
 - [ ] 2026-12-05 [re-review-og-ferdigstilling-pr8-10](975-2026-12-05-19-45-00-re-review-og-ferdigstilling-pr8-10.md) — Avsluttende status-PR etter merge av #10: story-status gjennom `bmad-code-review`, og KI-logg og sesjonslogg for sluttføringen. (ført på `docs/status-story-3-1-3-2-3-3a`; lukkes når status-PR-en er merget)
 - [ ] 2026-12-07 [KI-logg ferdigstilling B17–B28](../../docs/ki-logg/2026-12-06-ferdigstilling-b17-b28.md) — Lars: etterfølgende menneskelig bekreftelse av steg 7 i `bmad-code-review` for Story 2.4 (ikke gjort); behandles ved ferdigstilling av #27
+- [ ] 2026-12-09 [story-3-7b-klient](970-2026-12-09-12-30-00-story-3-7b-klient.md) — informere Sebastian om overtakelsen av 3.7b og føre den i sprint-plan.md
+- [ ] 2026-12-09 [story-3-7b-klient](970-2026-12-09-12-30-00-story-3-7b-klient.md) — samordne GjennomgangForslag med Sebastian, koble 3.7b i App etter 3.5/3.6, code review, godkjenne ordlyd
