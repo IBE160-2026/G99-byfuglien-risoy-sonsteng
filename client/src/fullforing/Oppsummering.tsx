@@ -43,6 +43,8 @@ interface OppsummeringProps {
   onFullfort: (resultat: FullforingResultat) => void;
   /** «← Til årshjulet»: the «uavklart» message sends the user there to check the plan, so it is required. */
   onTilArshjulet: () => void;
+  /** A plan this component fetched after an unknown outcome, so the owner shows what the user is told to check. */
+  onPlanHentet?: (plan: Aktivitet[]) => void;
 }
 
 type Tilstand =
@@ -51,7 +53,7 @@ type Tilstand =
   | { fase: 'bekreftet-feil'; tekst: string }
   | { fase: 'usikker'; plan: 'henter' | 'ikke-hentet' | 'ikke-funnet' | 'uavklart' };
 
-export function Oppsummering({ forslag, valgtAr, planFor, onTilbake, onFullfort, onTilArshjulet }: OppsummeringProps) {
+export function Oppsummering({ forslag, valgtAr, planFor, onTilbake, onFullfort, onTilArshjulet, onPlanHentet }: OppsummeringProps) {
   const overskriftRef = useRef<HTMLHeadingElement>(null);
   const [tilstand, setTilstand] = useState<Tilstand>({ fase: 'klar' });
   const [bekreftetNyttForsok, setBekreftetNyttForsok] = useState(false);
@@ -104,6 +106,7 @@ export function Oppsummering({ forslag, valgtAr, planFor, onTilbake, onFullfort,
     if (!montert.current) return;
     if (utfall.utfall !== 'hentet') return setTilstand({ fase: 'usikker', plan: 'ikke-hentet' });
     const avklaring = avklarFullforing(basis.current, utfall.aktiviteter, kropp.aktiviteter);
+    if (avklaring !== 'lagret') onPlanHentet?.(utfall.aktiviteter);
     if (avklaring === 'lagret') return ferdig(utfall.aktiviteter);
     // A new attempt is judged against what the plan looks like now (a change from another tab included).
     basis.current = utfall.aktiviteter;

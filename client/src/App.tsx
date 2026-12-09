@@ -149,6 +149,7 @@ export function App({ klokke }: AppEgenskaper) {
     setVisGjennomgang(false);
     setVisOppsummering(false);
     setVistManed(null);
+    setSistBesokt(null);
     setFokusTilHjulet(false);
     setStripe(null);
     setVentendeStripe({ forkastet: forkastinger + 1 });
@@ -325,6 +326,7 @@ export function App({ klokke }: AppEgenskaper) {
             }}
             onFullfort={fullforGjennomgang}
             onTilArshjulet={tilArshjuletFraGjennomgang}
+            onPlanHentet={settAktiviteter}
           />
         ) : erF7 ? (
           // F7. The state lives in App, above the views (AD-2); `visGjennomgang` only chooses what is shown (3.6).
@@ -385,6 +387,8 @@ export function App({ klokke }: AppEgenskaper) {
         <AnalyseModal
           onForslag={(resultat) => {
             setGjennomgang(startGjennomgang(resultat, resultat.filnavn));
+            setVisOppsummering(false);
+            setVentendeStripe(null);
             // A message about an earlier review does not belong to this one.
             setStripe((s) => (s && ('forkastet' in s || 'fullfort' in s) ? null : s));
             setVisGjennomgang(true);

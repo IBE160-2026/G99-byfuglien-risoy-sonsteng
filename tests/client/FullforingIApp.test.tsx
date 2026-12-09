@@ -59,7 +59,7 @@ let commit: Commit;
 const commitKall = () => fetchMock.mock.calls.filter(([url]) => url === '/api/review/commit');
 const commitKropp = (i = 0) => JSON.parse(commitKall()[i]![1]!.body as string) as { aktiviteter: Record<string, string>[] };
 
-async function tilF7() {
+async function tilF7(fraManed = false) {
   plan = [...EKSEMPLER];
   fetchMock.mockImplementation((url, init) => {
     if (url === '/api/analyze') return Promise.resolve(jsonSvar(200, { demoMode: false, forslag: FORSLAG }));
@@ -68,6 +68,7 @@ async function tilF7() {
   });
   render(<App klokke={KLOKKE} />);
   await screen.findByRole('application');
+  if (fraManed) fireEvent.click(screen.getByRole('button', { name: /^Mars 2026, \d+ aktivitet/ }));
   fireEvent.click(screen.getByRole('button', { name: 'Last opp dokument' }));
   fireEvent.change(document.querySelector<HTMLInputElement>('input[type="file"]')!, {
     target: { files: [new File(['x'], 'Ordre_FIKTIV.docx')] },
@@ -209,5 +210,87 @@ describe('F7 → F8 → lagring → F1', () => {
     expect(commitKall()).toHaveLength(0);
     fireEvent.click(screen.getByRole('button', { name: 'Gå til gjennomgangen' }));
     expect(await screen.findByText('Godkjent 2 · Avvist 1 · Ubehandlet 0')).toBeTruthy();
+  });
+
+  it('uavklart utfall: planen som ble hentet vises i årshjulet (ikke den gamle)', async () => {
+    commit = () => {
+      plan = [...EKSEMPLER, { ...lagret(FORSLAG[0]!, 201, 'Fra en annen aktør'), startdato: '2026-01-10', sluttdato: '2026-01-11' }];
+      return Promise.reject(new TypeError('nett')) as unknown as Response;
+    };
+    await tilF7();
+    await behandleAlle();
+    fireEvent.click(gaTilOppsummering());
+    await screen.findByRole('heading', { name: 'Oppsummering' });
+    fireEvent.click(fullfor());
+    expect(await screen.findByText(/Kontroller årshjulet selv/)).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: '← Til årshjulet' }));
+    expect(await screen.findByRole('button', { name: /^Januar 2026, 2 aktiviteter: Ø 1/ })).toBeTruthy();
+  });
+
+  it('bare forslag fra 2027 godkjent: F1 viser 2027', async () => {
+    commit = () => {
+      plan = [...EKSEMPLER, lagret(FORSLAG[2]!, 301)];
+      return jsonSvar(200, { aktiviteter: plan.slice(-1) });
+    };
+    await tilF7();
+    avvis();
+    avvis();
+    godkjenn();
+    await waitFor(() => expect(gaTilOppsummering().hasAttribute('aria-disabled')).toBe(false));
+    fireEvent.click(gaTilOppsummering());
+    await screen.findByRole('heading', { name: 'Oppsummering' });
+    fireEvent.click(fullfor());
+    expect(await screen.findByText(/1 aktivitet er lagret\. Den gjelder 2027\./)).toBeTruthy();
+    expect(screen.getByRole('application').getAttribute('aria-label')).toMatch(/2027/);
+  });
+
+  it('alle avvist: «Fullfør» gir «Ingen aktiviteter ble lagret.» uten kall og avslutter gjennomgangen', async () => {
+    commit = () => jsonSvar(200, { aktiviteter: [] });
+    await tilF7();
+    avvis();
+    avvis();
+    avvis();
+    await waitFor(() => expect(gaTilOppsummering().hasAttribute('aria-disabled')).toBe(false));
+    fireEvent.click(gaTilOppsummering());
+    await screen.findByRole('heading', { name: 'Oppsummering' });
+    fireEvent.click(fullfor());
+    expect(await screen.findByText('Ingen aktiviteter ble lagret.')).toBeTruthy();
+    expect(commitKall()).toHaveLength(0);
+    expect(screen.queryByText(/Gjennomgang pågår/)).toBeNull();
+  });
+
+  it('gjennomgangen åpnet fra månedsvisningen: fullføring gir F1 (årshjulet)', async () => {
+    commit = () => {
+      plan = sluttplan();
+      return jsonSvar(200, { aktiviteter: plan.slice(-2) });
+    };
+    await tilF7(true);
+    await behandleAlle();
+    fireEvent.click(gaTilOppsummering());
+    await screen.findByRole('heading', { name: 'Oppsummering' });
+    fireEvent.click(fullfor());
+    expect(await screen.findByRole('heading', { level: 1, name: 'Årshjulet' })).toBeTruthy();
+  });
+
+  it('commit lagret, men plan-henting feiler: planen blir planen før pluss det serveren lagret', async () => {
+    let planhentinger = 0;
+    commit = () => {
+      plan = sluttplan();
+      return jsonSvar(200, { aktiviteter: plan.slice(-2) });
+    };
+    await tilF7();
+    await behandleAlle();
+    fireEvent.click(gaTilOppsummering());
+    await screen.findByRole('heading', { name: 'Oppsummering' });
+    const gammel = fetchMock.getMockImplementation()!;
+    fetchMock.mockImplementation((url, init) => {
+      if (url === '/api/activities' && commitKall().length > 0 && ++planhentinger === 1) return Promise.reject(new TypeError('nett'));
+      return gammel(url, init);
+    });
+    fireEvent.click(fullfor());
+    expect(await screen.findByRole('heading', { level: 1, name: 'Årshjulet' })).toBeTruthy();
+    expect(planhentinger).toBe(1);
+    const mars = sluttplan().filter((a) => a.startdato <= '2026-03-31' && a.sluttdato >= '2026-03-01').length;
+    expect(await screen.findByRole('button', { name: new RegExp(`^Mars 2026, ${mars} aktivitet`) })).toBeTruthy();
   });
 });
