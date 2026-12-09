@@ -355,3 +355,9 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-docx-utpakket-grense.md`
   summary: `.docx`-delen av zip-bombe-punktet fra 3.3a er håndtert; PDF har ingen tilsvarende minnegrense, og tekstuttrekket kan ikke avbrytes.
   evidence: `server/adapters/tekstuttrekk/index.ts` kontrollerer bare `.docx`; verken `unpdf` eller mammoth får et `AbortSignal`.
+
+## Deferred from: code review of spec-3-5-redigere-godkjenne-og-avvise-forslag.md (2026-12-09)
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-3-5-redigere-godkjenne-og-avvise-forslag.md`
+  summary: Å velge en dato i datovelgeren i F7 (`ForslagsDatofelt`), at en åpen velger ikke følger med til neste forslag, og `kontroll` kontra `feil` i `Feltramme` har ingen egne tester (low).
+  evidence: Datovelgeren er F4s og dekket der; F7 bruker `key={aktivt.id}`. Tas i 3.10 eller manuell kontroll.

@@ -2,7 +2,8 @@
 title: 'Story 3.5: Redigere, godkjenne og avvise forslag'
 type: 'feature'
 created: '2026-12-09'
-status: 'ready-for-dev'
+status: 'done'
+baseline_commit: 'f2c1c60345b82fe5055907415473f1800e1d0aac'
 route: 'dispatch'
 review_loop_iteration: 0
 context:
@@ -68,10 +69,10 @@ context:
 ## Tasks & Acceptance
 
 **Execution (test først for hvert punkt; RED noteres i Implementation Notes):**
-- [ ] `tests/client/gjennomgangstilstand.test.ts`, `tests/client/gjennomgangsberegning.test.ts` -- utvid først med matrisen (unntatt fokus og aria-live), avhengig dato, tilbakestilling, ugyldig KI-dato, uferdig dato over bytte, omgjøring begge veier, videregang inkludert «ingen igjen» og `tilGjennomgangForslag`. Implementer deretter tilstand og beregning.
-- [ ] `tests/client/Gjennomgang.test.tsx` -- komponenttester: redigering fjerner KI-status, «Godkjenn» sperret med årsak og fokuslenker, godkjenning med usikkert felt, avvisning uten dialog, omgjøring, videregang med fokus og kunngjøring, ingen `maxlength`, ingen kall til lagrings-API (fetch-spion), ingen «godkjenn alle». 3.4-tester som forutsetter skrivebeskyttede verdier erstattes, og hvert erstattet testnavn føres i Implementation Notes.
-- [ ] `client/src/analyse/*`, `client/src/App.tsx`, `client/src/aktivitet/felter/Feltramme.tsx`, `Feltegenskaper.ts`, `client/src/aktivitet/Feiloppsummering.tsx`, CSS -- implementer til grønt.
-- [ ] Regresjon: alle eksisterende F4-tester (`tests/client/*Skjema*`, `Rediger*`, `NyAktivitet*`, `Datofelt*`) er grønne uten endring.
+- [x] `tests/client/gjennomgangstilstand.test.ts`, `tests/client/gjennomgangsberegning.test.ts` -- utvid først med matrisen (unntatt fokus og aria-live), avhengig dato, tilbakestilling, ugyldig KI-dato, uferdig dato over bytte, omgjøring begge veier, videregang inkludert «ingen igjen» og `tilGjennomgangForslag`. Implementer deretter tilstand og beregning.
+- [x] `tests/client/Gjennomgang.test.tsx` -- komponenttester: redigering fjerner KI-status, «Godkjenn» sperret med årsak og fokuslenker, godkjenning med usikkert felt, avvisning uten dialog, omgjøring, videregang med fokus og kunngjøring, ingen `maxlength`, ingen kall til lagrings-API (fetch-spion), ingen «godkjenn alle». 3.4-tester som forutsetter skrivebeskyttede verdier erstattes, og hvert erstattet testnavn føres i Implementation Notes.
+- [x] `client/src/analyse/*`, `client/src/App.tsx`, `client/src/aktivitet/felter/Feltramme.tsx`, `Feltegenskaper.ts`, `client/src/aktivitet/Feiloppsummering.tsx`, CSS -- implementer til grønt.
+- [x] Regresjon: alle eksisterende F4-tester (`tests/client/*Skjema*`, `Rediger*`, `NyAktivitet*`, `Datofelt*`) er grønne uten endring.
 
 **Acceptance Criteria:**
 - Gitt en gjennomgang med redigerte, godkjente og avviste forslag, når `tilGjennomgangForslag` kalles, da gir den alle forslag i rekkefølge med `behandling` og verdier der datoene er ISO eller `null`.
@@ -80,9 +81,80 @@ context:
 
 ## Implementation Notes
 
+**Implementering 2026-12-09 (KI-agent: Claude Code, subagent i fersk økt):**
+- TDD, RED for de rene funksjonene: de utvidede `gjennomgangstilstand.test.ts` og `gjennomgangsberegning.test.ts` ga 46 feilede og 37 beståtte tester (sammen med `feltvisning.test.ts`). Feilene skyldtes manglende eksporter (`endreFelt`, `godkjenn`, `avvis`, `forslagstilstand` osv.). GREEN: 55 av 55.
+- TDD, RED for komponentene: `Gjennomgang.test.tsx` ga 53 av 53 feilede tester. De gamle komponentene krasjet mot den nye tilstanden og signaturen til `problemmerker`. RED-en skyldes altså krasj og ikke manglende atferd i hver test. GREEN: 53 av 53, etter én testrettelse (se under).
+- Tilstand (`gjennomgangstilstand.ts`):
+  - `forslag` er det uforanderlige øyeblikksbildet. Nytt: `redigering` per id `{ verdier, datotekst, besokt }`, `kunngjoring: { tekst, nr } | null` og `Fokusmal` `'aktivt-forslag'`.
+  - Nye endringer: `endreFelt(id, felt, verdi, datotekst?)`, `forlatFelt`, `godkjenn` (gjør ingenting når `hindertekst` ≠ null) og `avvis`. `ALLE_BEHANDLET` er [FORELØPIG].
+- Beregning (`gjennomgangsberegning.ts`):
+  - Nytt: `startredigering`, `forslagstilstand`, `visningsverdier`, `erEndret`, `effektivStatus` (som i Design Notes), `godkjenningshinder`, `hindertekst`, `nesteUbehandlede`, `tilGjennomgangForslag` og en lokal `GjennomgangForslag` med samme form som i 3.7b.
+  - `feltarsak` og `problemmerker` tar nå `Forslagstilstand`.
+- Komponenter:
+  - `AktivtForslag.tsx` er skrevet om til et skjema.
+  - `ForslagsDatofelt.tsx` er ny.
+  - `Gjennomgang.tsx` har fått `idag`, `Statusomrade` for kunngjøringen, «Alle forslag er behandlet.» og fokus på h2.
+  - `Forslagsoversikt.tsx` tar `tilstand`; tittel og merker følger gjeldende verdier.
+  - `App.tsx` sender `idag`.
+  - F4-komponentene `Feltegenskaper`/`Feltramme` (og `Tekstfelt`, `Datofelt`, `Kategorifelt`, `Merknadsfelt` sender videre) har fått valgfri `kontroll`, og `Feiloppsummering` valgfri `tittel`.
+  - CSS: `felt-gruppe__ramme--usikker` og `__kontrollmelding` i `felter.css`. De skrivebeskyttede stilene i `Gjennomgang.css` er erstattet med skjemastiler.
+- Valgt uten å spørre (synlig bare i koden):
+  - Endring av et felt fjerner det fra `besokt`. Meldingen for et endret felt vises da først når feltet forlates på nytt, som i F4, og blinker ikke mens brukeren skriver.
+  - Feiloppsummeringen lister feltene som viser «! Må rettes» nå, ikke felt som er endret og ikke forlatt. Sperren og årsaken ved «Godkjenn» følger effektiv status ved hver gjengivelse, så de to kan avvike en kort stund mens brukeren skriver.
+  - Statusteksten ved knappene er «Status: Ubehandlet|Godkjent|Avvist» [FORELØPIG].
+  - Ved «ingen igjen» er kunngjøringen «Forslag N er … Alle forslag er behandlet.». Fokus går til h2 «Aktivt forslag N av M» også da.
+  - `Statusomrade` får `key={kunngjoring.nr}`, slik at samme tekst leses opp på nytt ved gjentatt valg.
+  - `AktivtForslag` har `key={aktivId}`, slik at en åpen datovelger ikke følger med til neste forslag. `useEtterMuseslipp` ligger derfor i `Gjennomgang`, slik at «forlatt» ikke går tapt når et nytt forslag velges med musen.
+  - En tittel med bare mellomrom vises som «(tittel mangler)» i oversikten.
+  - Datovelgeren åpner på `idag`, ikke på forslagets måned.
+- Erstattede 3.4-tester (forutsatte skrivebeskyttede verdier):
+  - `Gjennomgang.test.tsx`:
+    - «har ingen redigering, handlinger, sortering eller filtrering» → «3.5: én «Godkjenn» og én «Avvis», ingen «godkjenn alle» …»
+    - «alle feltene, dato som dd.mm.åååå og kategori med navn» → «3.5: feltene fra F4 med etiketter …»
+    - «en ugyldig dato vises uendret sammen med feltstatusen» → «3.5: en ugyldig KI-dato vises uendret med «! Må rettes»»
+    - «merknader med bevarte avsnitt som ren tekst» → «3.5: merknader med bevarte avsnitt»
+    - «blokkerende felt: heltrukket ramme …» → «3.5: blokkerende felt …» (klassen `felt-gruppe__ramme--feil`)
+    - «manglende felt: tomt med …» → «3.5: manglende felt …»
+    - «uten «–» når valider() ikke gir samme status» → «3.5: uten «–» når bare KI-statusen sier «manglende»». Etter Design Notes gjelder ikke KI-status *ugyldig* lenger når `valider()` godtar verdien.
+    - «lang merknad: hele teksten og «N tegn for mye»» → «3.5: KI-merknad på 5 001 tegn …»
+    - «usikkert felt: stiplet ramme og «? Kontroller:»» → «3.5: usikkert felt …, som beskriver feltet»
+    - «tittel mangler: «(tittel mangler)» som verdi …» → «3.5: tittel mangler: tomt felt med feltstatusen; oversikten viser «(tittel mangler)»»
+    - «HTML i felt, merknader og utdrag vises bokstavelig» → «3.5: HTML i felt …»
+    - «felt som er ok …» og «viser det forslaget som er aktivt» leser nå kontrollene.
+    - «alle tre behandlingsstatusene …»: `cleanup()` før telleren rendres, fordi F7 nå har sin egen statusregion.
+  - `gjennomgangsberegning.test.ts`: «uten årsak når valider() gir en annen status enn forslaget» → «KI-status «manglende» på et uendret felt gjelder …». De andre testene bruker nå `forslagstilstand(startGjennomgang(…))`.
+  - `AnalyseF6.test.tsx` (TEKNISK-03): leser verdiene fra kontrollene, ikke som tekst i sonen.
+- F4-testene (`NyAktivitet*`, `Rediger*`, `aktivitetsfelter`, `Feiloppsummering` m.fl.) er ikke endret og er grønne.
+- Kjørt (PowerShell): `npm run typecheck` grønt; `npm run build` grønt; `npm test` 86 filer / 2402 tester grønt.
+  - I en tidligere fullkjøring fikk to tester tidsavbrudd på 5 s under høy last: `AnalyseF6` › «knappen finnes i F1 og F2 …» og `App.test` › F5 «fra dagsoversikten …». Begge filene var grønne kjørt alene (178/178), og hele suiten var grønn i neste fullkjøring.
+- Ikke gjort: Sebastians manuelle kontroller (Edge/Chrome ved 1366/1920 og Narrator), uavhengig `bmad-code-review`, PR, CI, KI-logg og sesjonslogg. Statusen i `sprint-status.yaml` er ikke endret.
+
 ## Spec Change Log
 
 ## Review Triage Log
+
+| Funn | Kilde | Verdikt | Rute | Begrunnelse |
+|---|---|---|---|---|
+| Ikke-ISO KI-dato (`ugyldig`, f.eks. «24.03.2026») ble `ok` og kunne godkjennes, mens 3.7b fikk `null` | edge, blind | medium | patch | Statusen `ugyldig` beholdes for en dato som er `null` i tilstanden. Annen `ugyldig` avgjøres av `valider()`, slik at avhengig sluttdato fortsatt forsvinner når startdato rettes. Test lagt til. |
+| Oppsummeringen og årsaken ved «Godkjenn» kunne nevne ulike felt | edge, blind | medium | patch | Oppsummeringen bruker `godkjenningshinder`, som «Godkjenn». Feltmeldingene venter fortsatt til feltet er forlatt. Test lagt til. |
+| Oversiktens tittel følger redigering (test mangler) | verification-gap | medium | patch | Ny test, også for en tittel med bare mellomrom. |
+| Utsatt feltmelding for endret felt (test mangler) | verification-gap | medium | patch | Ny test: ingen «Må rettes» før feltet er forlatt, sperret «Godkjenn» med en gang. |
+| `kontroll`-prop for dato og merknader (test mangler) | verification-gap | medium | patch | Test over startdato, sluttdato og merknader. |
+| Valgfri merknad med KI-status `manglende` blokkerer | edge | false | avvist | Serveren gir aldri `manglende` for merknader: `lagFelt(…, 'ok', feil)` og AC i 3.2 («manglende eller tom merknad er gyldig»). |
+| Ukjent KI-kategori gir tom nedtrekksliste | blind | false | avvist | Kategori utenfor listen er alltid `manglende` med tom verdi fra serveren, så den kan ikke nå klienten. |
+| `vi.stubGlobal('fetch')` fjernes ikke | blind | false | avvist | `afterEach` kaller `vi.unstubAllGlobals()` (Gjennomgang.test.tsx:24). |
+| Samme valg på nytt annonserer og går videre | blind, edge | low | avvist | Er spesifisert: «velge den gjeldende handlingen på nytt registreres som et vanlig valg». |
+| Dobbel tekst etter siste valg | blind | low | avvist | Aria-live annonserer hendelsen, og avsnittet viser varig tilstand. Fjerning ville gi ny logikk uten påvist skade. |
+| Layout-hopp når usikker ramme fjernes under redigering | blind | low | avvist | Ramme og bakgrunn er designvalg fra specen; ingen målt skade. |
+| `valider()` kalles mange ganger per gjengivelse | blind | low | avvist | Seks felt og få forslag; ikke merkbart. Memoisering gir mer kode. |
+| Død mapping `VALGORD` | blind | low | avvist | Bærer [FORELØPIG]-merkingen av kunngjøringsteksten. |
+| Caret hopper når en leniet dato formateres under skriving | edge | low | avvist | `tolkVisningsdato` godtar bare nøyaktig dd.mm.åååå, så teksten er uendret når den tolkes. |
+| Foreldet id gir TypeError | edge | low | avvist | Ingen vei til en id som ikke finnes; ikke vist. |
+| Ubehandlede mellomrom/CRLF i `tilGjennomgangForslag` | edge | low | avvist | 3.7b sender tekst som skrevet (`regler.ts`) og `valider()` trimmer. |
+| Omgjøring hopper til annet forslag | edge | low | avvist | Er spesifisert (neste ubehandlede etter valg). |
+| `INGEN_MERKNADER`/«(tittel mangler)» vises ikke i skjemaet | edge | low | avvist | Feltene er redigerbare kontroller; oversikten beholder «(tittel mangler)». |
+| Datovelger, `Feltramme` og F4-regresjon uten egne tester | blind, verification-gap | low | defer | Datovelgeren er F4s egen og testet der; føres i `deferred-work.md`. F4-testene er grønne uendret. |
+| «Overskriften» ved «ingen igjen» kan bety h1 | edge | low | avvist | Specen sier h2 «Aktivt forslag N av M» i AC (3.5), og koden følger den. |
 
 ## Design Notes
 

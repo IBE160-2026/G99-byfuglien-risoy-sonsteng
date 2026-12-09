@@ -384,13 +384,17 @@ describe('ren tekst og uendret plan', () => {
       fireEvent.click(within(screen.getByRole('list', { name: /^Forslag/ })).getAllByRole('button')[i]!);
       const aktivt = screen.getByRole('region', { name: `Aktivt forslag ${i + 1} av ${behandlet.length}` });
       const kilder = screen.getByRole('region', { name: /^Kildeutdrag/ });
-      for (const n of ['tittel', 'ansvarsomrade', 'merknader'] as const) {
-        if (f[n].verdi !== '') expect(within(aktivt).getByText(f[n].verdi)).toBeTruthy();
-      }
-      // As displayed; empty values are skipped.
-      for (const vist of [visDato(f.startdato.verdi), visDato(f.sluttdato.verdi), visKategori(f.kategori.verdi)]) {
-        if (vist !== '') expect(within(aktivt).getAllByText(vist).length).toBeGreaterThan(0);
-      }
+      // Story 3.5: the values stand in the F4 controls, as text.
+      const verdi = (etikett: string) => (within(aktivt).getByLabelText(etikett) as HTMLInputElement).value;
+      expect(verdi('Tittel (obligatorisk)')).toBe(f.tittel.verdi);
+      expect(verdi('Ansvarsområde (obligatorisk)')).toBe(f.ansvarsomrade.verdi);
+      expect(verdi('Merknader (valgfritt)')).toBe(f.merknader.verdi);
+      // As displayed: a real date as dd.mm.åååå, anything else as it came.
+      expect(verdi('Startdato (obligatorisk)')).toBe(visDato(f.startdato.verdi));
+      expect(verdi('Sluttdato (obligatorisk)')).toBe(visDato(f.sluttdato.verdi));
+      const kategori = within(aktivt).getByLabelText('Kategori (obligatorisk)') as HTMLSelectElement;
+      expect(kategori.value).toBe(f.kategori.verdi);
+      if (f.kategori.verdi !== '') expect(kategori.selectedOptions[0]!.textContent).toBe(visKategori(f.kategori.verdi));
       f.kildeutdrag.forEach((u) => expect(within(kilder).getByText(u.tekst)).toBeTruthy());
       expect(document.body.querySelector('script, img, b, i, iframe')).toBeNull();
     });
