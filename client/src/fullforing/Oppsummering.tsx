@@ -1,4 +1,4 @@
-﻿/**
+/**
  * F8: summary and commit of a review (Story 3.7b). Owns the commit call and its outcomes; the review
  * state itself belongs to Stories 3.5/3.6 and comes in as `forslag`. When the commit is done it calls
  * `onFullfort` with the plan to show, the calendar year for F1 and the message for the strip; the

@@ -1,4 +1,4 @@
-﻿import { utilgjengelig } from '../felles/utilgjengelig';
+import { utilgjengelig } from '../felles/utilgjengelig';
 import { hindringstekst, type GjennomgangForslag } from './regler';
 
 /**

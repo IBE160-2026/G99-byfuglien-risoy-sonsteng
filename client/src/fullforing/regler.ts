@@ -1,4 +1,4 @@
-﻿/**
+/**
  * The pure rules of the review commit (Story 3.7b): what blocks the summary, what F8 shows, the
  * body of POST /api/review/commit, the calendar year F1 shows afterwards, and what happened to a
  * commit with unknown outcome. No React, no fetch.

@@ -1,4 +1,4 @@
-﻿---
+---
 title: 'Story 3.7b: Oppsummering og fullføring i klienten'
 type: 'feature'
 created: '2026-12-09'

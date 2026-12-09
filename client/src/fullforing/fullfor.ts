@@ -1,4 +1,4 @@
-﻿/** The commit call and the texts about its outcome (Story 3.7b). One call, never repeated. */
+/** The commit call and the texts about its outcome (Story 3.7b). One call, never repeated. */
 import { CommitFeilDetaljer, CommitResponse, type AktivitetInput } from '../../../shared/api';
 import { utforSkriving, type BekreftetFeil, type Skriveutfall } from '../lagring/lagringsutfall';
 import { formaterAr, type GjennomgangForslag } from './regler';

@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Save outcomes (Story 1.5; reused by editing, deletion and the review commit).
  *
  * A write call ends in one of three ways:

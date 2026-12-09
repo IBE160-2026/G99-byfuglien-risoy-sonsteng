@@ -1,4 +1,4 @@
-﻿# Sprint Change Proposal 2026-12-09: omfordeling av Story 3.7b
+# Sprint Change Proposal 2026-12-09: omfordeling av Story 3.7b
 
 Utarbeidet av Claude Code (Sonnet 5.5) for Lars Tellef Risøy. Modus: batch, fordi beslutningen er tatt og ingen alternativer skal vurderes. Dette er ikke gruppevedtak.
 
