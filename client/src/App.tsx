@@ -56,7 +56,7 @@ function statustekst(plan: Plantilstand, ar: number): string {
 }
 
 /** What the message strip can be about. */
-type Stripemelding = { lagret: Aktivitet } | { slettet: Slettemelding } | { fullfort: Slettemelding };
+type Stripemelding = { lagret: Aktivitet } | { slettet: Slettemelding } | { fullfort: Slettemelding } | { forkastet: number };
 
 export interface AppEgenskaper {
   /** Read to find today's date; the system clock unless a test injects another. */
@@ -114,6 +114,8 @@ export function App({ klokke }: AppEgenskaper) {
   const erF7 = iGjennomgang && !visOppsummering;
   const erF8 = iGjennomgang && visOppsummering;
   const fullforTeller = useRef(0);
+  /** Counts discarded reviews, so every message is new to the live region; focus follows. */
+  const [forkastinger, setForkastinger] = useState(0);
   const opplastingArsakId = useId();
   const visAlleRef = useRef<HTMLButtonElement>(null);
   const lastOppRef = useRef<HTMLButtonElement>(null);
@@ -139,6 +141,18 @@ export function App({ klokke }: AppEgenskaper) {
     setVisOppsummering(false);
     setVistManed(null);
     setFokusTilHjulet(plan.status === 'klar');
+  }
+
+  /** Ends the review without saving: F1 in the chosen calendar year, and nothing is sent (Story 3.8). */
+  function forkastGjennomgangen() {
+    setGjennomgang(null);
+    setVisGjennomgang(false);
+    setVisOppsummering(false);
+    setVistManed(null);
+    setFokusTilHjulet(false);
+    setStripe(null);
+    setVentendeStripe({ forkastet: forkastinger + 1 });
+    setForkastinger(forkastinger + 1);
   }
 
   /** The commit is done (or nothing was saved): the review ends, F1 shows the year, the strip tells what happened. */
@@ -173,6 +187,11 @@ export function App({ klokke }: AppEgenskaper) {
     });
     return () => cancelAnimationFrame(ramme);
   }, [ventendeStripe, skjemaApent, aktivitetsmodalApen]);
+
+  // «Forkast gjennomgang» is gone with F7; «Last opp dokument» is back in the same commit. [FORELØPIG]
+  useLayoutEffect(() => {
+    if (forkastinger > 0) lastOppRef.current?.focus();
+  }, [forkastinger]);
 
   // «Skjul» in F7 disappears when used; «Vis alle forslag» in the top bar takes the focus (fokusmal, Story 3.4).
   const fokusmal = gjennomgang?.fokusmal ?? null;
@@ -282,6 +301,7 @@ export function App({ klokke }: AppEgenskaper) {
         aktivitet={meldt}
         // One slot for every text message: a deleted activity or a completed review.
         slettemelding={stripe && 'slettet' in stripe ? stripe.slettet : stripe && 'fullfort' in stripe ? stripe.fullfort : null}
+        forkastet={stripe && 'forkastet' in stripe ? stripe.forkastet : null}
         vist={vistManed ?? { ar: valgtAr }}
         // The link disappears when used; the month view puts the focus on its title.
         onApneManed={setVistManed}
@@ -308,7 +328,7 @@ export function App({ klokke }: AppEgenskaper) {
           />
         ) : erF7 ? (
           // F7. The state lives in App, above the views (AD-2); `visGjennomgang` only chooses what is shown (3.6).
-          <Gjennomgang tilstand={gjennomgang} idag={idag(klokke)} onEndre={endreGjennomgang} />
+          <Gjennomgang tilstand={gjennomgang} idag={idag(klokke)} onEndre={endreGjennomgang} onForkast={forkastGjennomgangen} />
         ) : vistManed ? (
           // F2. Like the wheel, the grid is never shown without a fetched plan: it would look empty.
           plan.status === 'klar' ? (
@@ -365,6 +385,8 @@ export function App({ klokke }: AppEgenskaper) {
         <AnalyseModal
           onForslag={(resultat) => {
             setGjennomgang(startGjennomgang(resultat, resultat.filnavn));
+            // A message about an earlier review does not belong to this one.
+            setStripe((s) => (s && ('forkastet' in s || 'fullfort' in s) ? null : s));
             setVisGjennomgang(true);
             setAnalyseApen(false);
           }}
