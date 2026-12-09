@@ -340,3 +340,12 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-3-3b-laste-opp-dokument-og-se-analysen-i-f6.md`
   summary: Godkjent ordlyd står fortsatt som [FORELØPIG] i `epics.md` og kodekommentarer: `MODEL_NOT_CONFIGURED` (godkjent uendret av Sebastian 2026-12-06, spec 3.3b › Godkjent ordlyd nr. 3; `epics.md` 3.3a og «Åpne punkter» nr. 5 sier [FORELØPIG, godkjennes av Sebastian]), de to 403-meldingene (godkjent 2026-12-06, nr. 4 og 5) og `ANALYSIS_TIMEOUT` (godkjent av Sebastian 2026-12-08 ifølge hans opplysning; `shared/feilkoder.ts` og `tests/shared/feilkoder.test.ts` sier fortsatt «godkjennes av Sebastian», og «Åpne punkter» nr. 5 regner den som foreløpig) (low).
   evidence: `DEMO_UNKNOWN_DOCUMENT` og `ANALYSIS_BUSY` er ført i `epics.md` med correct course 2026-12-08 (`sprint-change-proposal-2026-12-08-demo-unknown-ordlyd.md`). De øvrige tas i neste avgrensede `bmad-correct-course`; ingen endring i ordlyd eller atferd, bare merking. `ANALYSIS_TIMEOUT` hører til Story 4.2 (Elias).
+
+## Deferred from: code review of spec-4-3-robusthet-mot-ubetrodd-innhold-og-prompt-injection.md (2026-12-08)
+
+- AC2 (F7), AC3, AC5, AC7 og rendringstesten i Story 4.3 gjenstår til 3.3b, 3.4, 3.7b og manuell kjøring mot ekte modell (medium).
+- Grensene for råsvarets og utpakket dokuments størrelse har ingen eier eller frist; 104 KiB `.docx` ga ca. 500 MiB minnebruk (medium).
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-docx-utpakket-grense.md`
+  summary: `.docx`-delen av zip-bombe-punktet fra 3.3a er håndtert; PDF har ingen tilsvarende minnegrense, og tekstuttrekket kan ikke avbrytes.
+  evidence: `server/adapters/tekstuttrekk/index.ts` kontrollerer bare `.docx`; verken `unpdf` eller mammoth får et `AbortSignal`.
