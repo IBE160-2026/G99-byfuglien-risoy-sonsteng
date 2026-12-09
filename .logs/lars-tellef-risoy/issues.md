@@ -246,3 +246,4 @@
 - [ ] 2026-12-09 [story-3-7b-klient](970-2026-12-09-12-30-00-story-3-7b-klient.md) — informere Sebastian om overtakelsen av 3.7b og føre den i sprint-plan.md
 - [ ] 2026-12-09 [story-3-7b-klient](970-2026-12-09-12-30-00-story-3-7b-klient.md) — samordne GjennomgangForslag med Sebastian, koble 3.7b i App etter 3.5/3.6, code review, godkjenne ordlyd
 - [ ] 2026-12-09 [story-3-7b-klient](970-2026-12-09-12-30-00-story-3-7b-klient.md) — beslutte utsatte 3.7b-funn (falskt «lagret», planFor); godkjenne #45 (merge etter #22)
+- [ ] 2026-12-09 [story-3-7b-klient](970-2026-12-09-12-30-00-story-3-7b-klient.md) — #22 trenger ny review av konfliktløsningen (3b443e5) før merge; deretter #45 → #53 → #55; PR #56 trenger godkjenning
