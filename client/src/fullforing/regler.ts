@@ -7,7 +7,7 @@
  * the processing status and the current values with dates in ISO form or null (architecture
  * decision 2026-12-08). The review state may hold more; it only has to satisfy this.
  */
-import type { Aktivitet, AktivitetInput } from '../../../shared/api';
+import type { Aktivitet, AktivitetInput, Aktivitetsforslag } from '../../../shared/api';
 import { bererAr } from '../../../shared/dato';
 import { rensTekst } from '../../../shared/tekst';
 import { FELTNAVN, valider, type Feltnavn } from '../../../shared/valider';
@@ -20,6 +20,28 @@ export interface GjennomgangForslag {
   behandling: Behandling;
   /** Current values; a date that is empty or not yet valid is null or ''. */
   verdier: Record<Feltnavn, string | null>;
+}
+
+/**
+ * The review state of Story 3.4 (`GjennomgangTilstand.forslag` and `.behandling`) as this story needs it.
+ * The suggestions are the only source of the field values (3.5 edits them there).
+ */
+export function tilGjennomgangForslag(
+  forslag: readonly Aktivitetsforslag[],
+  behandling: Readonly<Record<number, Behandling>>,
+): GjennomgangForslag[] {
+  return forslag.map((f) => ({
+    id: f.id,
+    behandling: behandling[f.id] ?? 'ubehandlet',
+    verdier: {
+      tittel: f.tittel.verdi,
+      ansvarsomrade: f.ansvarsomrade.verdi,
+      startdato: f.startdato.verdi,
+      sluttdato: f.sluttdato.verdi,
+      kategori: f.kategori.verdi,
+      merknader: f.merknader.verdi,
+    },
+  }));
 }
 
 function tilInput(verdier: GjennomgangForslag['verdier']): AktivitetInput {

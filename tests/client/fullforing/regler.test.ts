@@ -8,6 +8,7 @@ import {
   kalenderarEtterFullforing,
   oppsummer,
   tilCommitKropp,
+  tilGjennomgangForslag,
   type Behandling,
   type GjennomgangForslag,
 } from '../../../client/src/fullforing/regler';
@@ -126,5 +127,25 @@ describe('avklarFullforing (utfall uten svar)', () => {
   it('sammenligner etter rensTekst (CRLF og NFC)', () => {
     const med: AktivitetInput[] = [{ ...gyldig, merknader: 'a\r\nb' }];
     expect(avklarFullforing([], [akt('2', { merknader: 'a\nb' })], med)).toBe('lagret');
+  });
+});
+
+describe('tilGjennomgangForslag (fra gjennomgangstilstanden i 3.4)', () => {
+  const felt = (verdi: string) => ({ verdi, status: 'ok' as const });
+  const forslag = (id: number, tittel: string) => ({
+    id,
+    tittel: felt(tittel),
+    ansvarsomrade: felt('S3'),
+    startdato: felt('2026-03-10'),
+    sluttdato: felt('2026-03-12'),
+    kategori: felt('Ø'),
+    merknader: felt(''),
+    kildeutdrag: [],
+  });
+
+  it('henter verdier fra forslagene og behandling per id, ubehandlet når den mangler', () => {
+    const r = tilGjennomgangForslag([forslag(1, 'A'), forslag(2, 'B')], { 1: 'godkjent' });
+    expect(r.map((x) => [x.id, x.behandling, x.verdier.tittel])).toEqual([[1, 'godkjent', 'A'], [2, 'ubehandlet', 'B']]);
+    expect(tilCommitKropp(r).aktiviteter).toEqual([{ tittel: 'A', ansvarsomrade: 'S3', startdato: '2026-03-10', sluttdato: '2026-03-12', kategori: 'Ø', merknader: '' }]);
   });
 });
