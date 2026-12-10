@@ -1,10 +1,21 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import type { Aktivitet } from '../../shared/api';
 import { bererAr, idag, type Maned } from '../../shared/dato';
 import { PRODUKTNAVN } from '../../shared/produkt';
 import { AktivitetModal } from './aktivitet/AktivitetModal';
 import { LagretMelding } from './aktivitet/LagretMelding';
 import { NyAktivitetModal } from './aktivitet/NyAktivitetModal';
+import { AnalyseModal } from './analyse/AnalyseModal';
+import { Gjennomgang } from './analyse/Gjennomgang';
+import { Gjennomgangsindikator } from './analyse/Gjennomgangsindikator';
+import { Gjennomgangsteller } from './analyse/Gjennomgangsteller';
+import {
+  fokusHandtert,
+  startGjennomgang,
+  visOversikt,
+  type GjennomgangTilstand,
+  type Gjennomgangsendring,
+} from './analyse/gjennomgangstilstand';
 import type { Slettemelding, UkjentSletting } from './aktivitet/Slettebekreftelse';
 import { useApenAktivitet } from './aktivitet/useApenAktivitet';
 import { aktiviteterPerManed } from './arshjul/aktiviteterPerManed';
@@ -13,6 +24,7 @@ import { Arvelger } from './arshjul/Arvelger';
 import { Tegnforklaring } from './arshjul/Tegnforklaring';
 import { DemoMerke, useDemoModus } from './DemoMerke';
 import { Statusomrade } from './felles/Statusomrade';
+import { utilgjengelig } from './felles/utilgjengelig';
 import { Manedsnavigasjon } from './maned/Manedsnavigasjon';
 import { Manedsvisning } from './maned/Manedsvisning';
 import { usePlan, type Plantilstand } from './plan/usePlan';
@@ -25,6 +37,8 @@ function feilmelding({ code, message }: Extract<Plantilstand, { status: 'feil' }
   if (code === 'STORE_CORRUPT') return message;
   return `${message} Last siden på nytt for å hente planen igjen.`;
 }
+
+const OPPLASTING_SPERRET = 'Opplasting er sperret mens en gjennomgang pågår. Fullfør eller forkast gjennomgangen først.';
 
 const HENTER_PLANEN = 'Henter planen …'; // [FORELØPIG]
 
@@ -80,6 +94,20 @@ export function App({ klokke }: AppEgenskaper) {
   const meldt = lagret && ((plan.status === 'klar' && plan.aktiviteter.find((a) => a.id === lagret.id)) || lagret);
   /** A message that waits for the background to be active again (D2). */
   const [ventendeStripe, setVentendeStripe] = useState<Stripemelding | null>(null);
+  const [analyseApen, setAnalyseApen] = useState(false);
+  /** The review of the suggestions from an analysis (AD-2); null when there is none. The plan is never changed by it. */
+  const [gjennomgang, setGjennomgang] = useState<GjennomgangTilstand | null>(null);
+  /** The active suggestion, «Skjul»/«Vis alle forslag», the values, the choices and the focus target change only through this. */
+  const endreGjennomgang = useCallback(
+    (endring: Gjennomgangsendring) => setGjennomgang((g) => (g === null ? g : endring(g))),
+    [],
+  );
+  /** True when F7 is shown; false in F1/F2 while a review is active. Only a choice of view, not part of the review. */
+  const [visGjennomgang, setVisGjennomgang] = useState(false);
+  const erF7 = gjennomgang !== null && visGjennomgang;
+  const opplastingArsakId = useId();
+  const visAlleRef = useRef<HTMLButtonElement>(null);
+  const lastOppRef = useRef<HTMLButtonElement>(null);
   const nyAktivitetRef = useRef<HTMLButtonElement>(null);
   /** For controls in the strip that disappear when used. */
   const fokuserNyAktivitet = () => nyAktivitetRef.current?.focus();
@@ -113,38 +141,113 @@ export function App({ klokke }: AppEgenskaper) {
     return () => cancelAnimationFrame(ramme);
   }, [ventendeStripe, skjemaApent, aktivitetsmodalApen]);
 
+  // «Skjul» in F7 disappears when used; «Vis alle forslag» in the top bar takes the focus (fokusmal, Story 3.4).
+  const fokusmal = gjennomgang?.fokusmal ?? null;
+  useLayoutEffect(() => {
+    if (fokusmal !== 'vis-alle') return;
+    visAlleRef.current?.focus();
+    endreGjennomgang(fokusHandtert);
+  }, [fokusmal, endreGjennomgang]);
+
   return (
     <div className="app">
       <header className="app-header">
         <span className="app-header__product">{PRODUKTNAVN}</span>
-        {vistManed ? (
-          <Manedsnavigasjon
-            ar={vistManed.ar}
-            maned={vistManed.maned}
-            onByttManed={setVistManed}
-            onTilArsvisning={() => tilArsvisning(vistManed)}
-          />
-        ) : (
-          <Arvelger valgtAr={valgtAr} onByttAr={setValgtAr} />
+        {erF7 && (
+          // F7 has its own top bar (3.6): no year picker, month navigation, «Ny aktivitet» or «Last opp dokument».
+          <button
+            type="button"
+            className="button button--secondary"
+            onClick={() => {
+              // F1 for the year chosen in F1, also when the review was opened from F2; the wheel takes the focus.
+              setVisGjennomgang(false);
+              setVistManed(null);
+              setFokusTilHjulet(plan.status === 'klar');
+            }}
+          >
+            ← Til årshjulet
+          </button>
         )}
-        <button
-          type="button"
-          className="button button--primary"
-          ref={nyAktivitetRef}
-          onKeyDown={(e) => {
-            // Focus comes here from the form and the message strip; a held Enter must not open the form.
-            if (e.key === 'Enter' && e.repeat) e.preventDefault();
-          }}
-          onClick={() => {
-            // The modal returns focus to the element that has it now.
-            fokuserNyAktivitet();
-            setSkjemaApent(true);
-          }}
-        >
-          Ny aktivitet
-        </button>
-        {demoModus && <DemoMerke />}
+        {!erF7 &&
+          (vistManed ? (
+            <Manedsnavigasjon
+              ar={vistManed.ar}
+              maned={vistManed.maned}
+              onByttManed={setVistManed}
+              onTilArsvisning={() => tilArsvisning(vistManed)}
+            />
+          ) : (
+            <Arvelger valgtAr={valgtAr} onByttAr={setValgtAr} />
+          ))}
+        {!erF7 && (
+          <button
+            type="button"
+            className="button button--primary"
+            ref={nyAktivitetRef}
+            onKeyDown={(e) => {
+              // Focus comes here from the form and the message strip; a held Enter must not open the form.
+              if (e.key === 'Enter' && e.repeat) e.preventDefault();
+            }}
+            onClick={() => {
+              // The modal returns focus to the element that has it now.
+              fokuserNyAktivitet();
+              setSkjemaApent(true);
+            }}
+          >
+            Ny aktivitet
+          </button>
+        )}
+        {!erF7 && (
+          <div className="app-header__opplasting">
+            <button
+              type="button"
+              className="button button--secondary"
+              ref={lastOppRef}
+              // While a review is active an upload would replace it: unavailable with a visible reason (3.6).
+              {...utilgjengelig(gjennomgang !== null ? opplastingArsakId : undefined)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' && e.repeat) e.preventDefault();
+              }}
+              onClick={() => {
+                if (gjennomgang !== null) return;
+                // The modal returns focus to the element that has it now.
+                lastOppRef.current?.focus();
+                setAnalyseApen(true);
+              }}
+            >
+              Last opp dokument
+            </button>
+            {gjennomgang !== null && (
+              <p className="app-header__arsak" id={opplastingArsakId}>
+                {OPPLASTING_SPERRET}
+              </p>
+            )}
+          </div>
+        )}
+        {erF7 && gjennomgang.oversiktSkjult && (
+          <button
+            type="button"
+            className="button button--secondary"
+            ref={visAlleRef}
+            aria-expanded="false"
+            onClick={() => endreGjennomgang(visOversikt)}
+          >
+            {`Vis alle forslag (${gjennomgang.forslag.length})`}
+          </button>
+        )}
+        {/* Always visible while a review is active (FR-21). */}
+        {erF7 && <Gjennomgangsteller behandling={gjennomgang.behandling} />}
+        {(gjennomgang?.demoMode ?? demoModus) && <DemoMerke />}
       </header>
+      {gjennomgang !== null && !visGjennomgang && (
+        <Gjennomgangsindikator
+          behandling={gjennomgang.behandling}
+          onGaTil={() => {
+            setVisGjennomgang(true);
+            endreGjennomgang((g) => ({ ...g, fokusmal: 'overskrift' }));
+          }}
+        />
+      )}
       {/* Always rendered, so its live region announces a new message. */}
       <LagretMelding
         aktivitet={meldt}
@@ -160,7 +263,10 @@ export function App({ klokke }: AppEgenskaper) {
         }}
       />
       <main className="app-main">
-        {vistManed ? (
+        {erF7 ? (
+          // F7. The state lives in App, above the views (AD-2); `visGjennomgang` only chooses what is shown (3.6).
+          <Gjennomgang tilstand={gjennomgang} idag={idag(klokke)} onEndre={endreGjennomgang} />
+        ) : vistManed ? (
           // F2. Like the wheel, the grid is never shown without a fetched plan: it would look empty.
           plan.status === 'klar' ? (
             <Manedsvisning
@@ -212,6 +318,16 @@ export function App({ klokke }: AppEgenskaper) {
           </div>
         )}
       </main>
+      {analyseApen && (
+        <AnalyseModal
+          onForslag={(resultat) => {
+            setGjennomgang(startGjennomgang(resultat, resultat.filnavn));
+            setVisGjennomgang(true);
+            setAnalyseApen(false);
+          }}
+          onLukk={() => setAnalyseApen(false)}
+        />
+      )}
       {skjemaApent && (
         <NyAktivitetModal
           idag={idag(klokke)}

@@ -9,6 +9,8 @@ interface FeiloppsummeringProps {
   /** A link is chosen; the owner moves focus to the field. */
   onVelg: (navn: Feltnavn) => void;
   ref?: Ref<HTMLDivElement>;
+  /** The heading; without it «! N felt må rettes før lagring:» as in F4. */
+  tittel?: string;
 }
 
 /**
@@ -16,12 +18,12 @@ interface FeiloppsummeringProps {
  * Story 2.5 and 3.5). It is not announced by itself: the owner moves focus to
  * the first field, which has its own message.
  */
-export function Feiloppsummering({ feil, onVelg, ref }: FeiloppsummeringProps) {
+export function Feiloppsummering({ feil, onVelg, ref, tittel }: FeiloppsummeringProps) {
   const tittelId = useId();
   return (
     <div className="feiloppsummering" role="group" aria-labelledby={tittelId} ref={ref}>
       <p className="feiloppsummering__tittel" id={tittelId}>
-        {oppsummeringstittel(feil.length)}
+        {tittel ?? oppsummeringstittel(feil.length)}
       </p>
       <ul className="feiloppsummering__liste">
         {feil.map(({ navn, etikett }) => (
