@@ -1,0 +1,1081 @@
+{
+  "formatversjon": 1,
+  "dokument": {
+    "fil": "TEST-04_ADM_Materiellkontroll_mai_2027_FIKTIV.pdf",
+    "sha256": "b0df9866c270c626c53d0052c8fb3cf9d407ee163f19da247d889ee3730f5af9",
+    "beskrivelse": "ADM-ordre for materiellkontroll og halvårsoppfølging (PDF). Mange tropps- og fristdatoer, datoer uten årstall, uker, og en omvendt datoperiode (kildefeil)."
+  },
+  "metadata": {
+    "dokumentfil": "TEST-04_ADM_Materiellkontroll_mai_2027_FIKTIV.pdf",
+    "fil_sha256": "97bcc09a0f1a3c841b8c6276b61a92f45a5b2dc283380428e3626c64c79ac9a4",
+    "tekst_sha256_sammenligningsnokkel": "b0df9866c270c626c53d0052c8fb3cf9d407ee163f19da247d889ee3730f5af9",
+    "tegn_renset": 7787,
+    "tekst_hash_status": "foreløpig / ulåst (testplan §7.2)",
+    "tekstgrunnlag": "TEST-04_ADM_Materiellkontroll_mai_2027_FIKTIV.uttrukket.txt",
+    "fasitversjon": "0.3",
+    "status": "faglig godkjent av Lars Tellef Risøy 2026-12-06; teknisk avklaring med Elias avventer",
+    "utarbeidet_med": "Menneskelig godkjent, KI-assistert og kvalitetssikret referansefasit (Claude-utkast og -revisjoner, ChatGPT som beslutningsstøtte, faglige beslutninger F1–F29 av Lars). Ikke uavhengig av KI. Ingen demo-svar, manifest eller modellresultater brukt.",
+    "formatnotater": [
+      "Maskinlesbar fasit følger beslutningsgrunnlag §4 + testplan §7; faglige vurderingsnotat, grensetilfeller, merknader, kildefeil og begrunnelser for utelatelser ligger i TEST-0X.kontrollgrunnlag.json.",
+      "Statuser: ok, usikker, manglende. ugyldig brukes ikke (§4.1, B23). Kildefeil (D24) bevart som dokumentet står."
+    ],
+    "faglig_status": "godkjent",
+    "faglig_godkjent_av": "Lars Tellef Risøy",
+    "dato_godkjenning": "2026-12-06",
+    "beslutningsgrunnlag": "F1–F29",
+    "antall_aktiviteter_totalt": 91,
+    "antall_aktiviteter_fordeling": "20/24/20/27",
+    "teknisk_status": "avventer avklaring med Elias",
+    "publiseringsstatus": "ikke publisert",
+    "merknad_endringer": "Ingen ytterligere faglige endringer uten Lars sin godkjenning."
+  },
+  "laget_av": "Lars Tellef Risøy (faglig eier), KI-assistert",
+  "dato": "2026-12-06",
+  "aktiviteter": [
+    {
+      "id": "D1",
+      "tittel": {
+        "verdi": "Materiellkontroll, regnskapspliktig telling og halvårsoppfølging",
+        "status": "ok",
+        "akseptert": [
+          "Opptellingsforretning",
+          "Materiellkontroll og halvårsoppfølging"
+        ]
+      },
+      "ansvarsomrade": {
+        "verdi": "KP1",
+        "status": "ok",
+        "akseptert": [
+          "Kompani 1"
+        ]
+      },
+      "startdato": {
+        "verdi": "2027-04-26",
+        "status": "ok",
+        "datotype": "fullstendig",
+        "akseptert": []
+      },
+      "sluttdato": {
+        "verdi": "2027-06-11",
+        "status": "ok",
+        "datotype": "fullstendig",
+        "akseptert": []
+      },
+      "kategori": {
+        "verdi": "L",
+        "status": "ok",
+        "akseptert": []
+      },
+      "frist": false,
+      "kildeankre": [
+        "KP1 skal i perioden 26.04.–11.06.2027 gjennomføre materiellkontroll, regnskapspliktig telling og administrativ halvårsoppfølging"
+      ]
+    },
+    {
+      "id": "D2",
+      "tittel": {
+        "verdi": "Administrativt koordineringsmøte",
+        "status": "ok",
+        "akseptert": [
+          "Koordineringsmøte"
+        ]
+      },
+      "ansvarsomrade": {
+        "verdi": "Adm.bef",
+        "status": "ok",
+        "akseptert": [
+          "Adm. bef"
+        ]
+      },
+      "startdato": {
+        "verdi": "2027-04-19",
+        "status": "ok",
+        "datotype": "fullstendig",
+        "akseptert": []
+      },
+      "sluttdato": {
+        "verdi": "2027-04-19",
+        "status": "ok",
+        "datotype": "fullstendig",
+        "akseptert": []
+      },
+      "kategori": {
+        "verdi": "M",
+        "status": "ok",
+        "akseptert": []
+      },
+      "frist": false,
+      "kildeankre": [
+        "Fasen forberedes gjennom et administrativt koordineringsmøte mandag 19.04.2027.",
+        "Gjennomfør administrativt koordineringsmøte 19.04 kl. 1000 og støtt troppene under egenkontrollen."
+      ]
+    },
+    {
+      "id": "D3",
+      "tittel": {
+        "verdi": "Egenkontroll TR1",
+        "status": "ok",
+        "akseptert": [
+          "Intern egenkontroll TR1"
+        ]
+      },
+      "ansvarsomrade": {
+        "verdi": "TR1",
+        "status": "ok",
+        "akseptert": []
+      },
+      "startdato": {
+        "verdi": "2027-04-26",
+        "status": "ok",
+        "datotype": "fullstendig",
+        "akseptert": []
+      },
+      "sluttdato": {
+        "verdi": "2027-04-30",
+        "status": "ok",
+        "datotype": "fullstendig",
+        "akseptert": []
+      },
+      "kategori": {
+        "verdi": "E",
+        "status": "ok",
+        "akseptert": [
+          "L"
+        ]
+      },
+      "frist": false,
+      "kildeankre": [
+        "Gjennomfør intern egenkontroll 26.–30.04.2027."
+      ]
+    },
+    {
+      "id": "D4",
+      "tittel": {
+        "verdi": "Egenkontroll TR2",
+        "status": "ok",
+        "akseptert": [
+          "Intern egenkontroll TR2"
+        ]
+      },
+      "ansvarsomrade": {
+        "verdi": "TR2",
+        "status": "ok",
+        "akseptert": []
+      },
+      "startdato": {
+        "verdi": "2027-05-03",
+        "status": "ok",
+        "datotype": "fullstendig",
+        "akseptert": []
+      },
+      "sluttdato": {
+        "verdi": "2027-05-07",
+        "status": "ok",
+        "datotype": "fullstendig",
+        "akseptert": []
+      },
+      "kategori": {
+        "verdi": "E",
+        "status": "ok",
+        "akseptert": [
+          "L"
+        ]
+      },
+      "frist": false,
+      "kildeankre": [
+        "Gjennomfør intern egenkontroll 03.–07.05.2027."
+      ]
+    },
+    {
+      "id": "D5",
+      "tittel": {
+        "verdi": "Egenkontroll TR3 (ved behov)",
+        "status": "ok",
+        "akseptert": [
+          "Egenkontroll TR3"
+        ]
+      },
+      "ansvarsomrade": {
+        "verdi": "TR3",
+        "status": "ok",
+        "akseptert": []
+      },
+      "startdato": {
+        "verdi": null,
+        "status": "manglende",
+        "datotype": "uke",
+        "akseptert": []
+      },
+      "sluttdato": {
+        "verdi": null,
+        "status": "manglende",
+        "datotype": "uke",
+        "akseptert": []
+      },
+      "kategori": {
+        "verdi": "E",
+        "status": "ok",
+        "akseptert": [
+          "L"
+        ]
+      },
+      "frist": false,
+      "kildeankre": [
+        "Gjennomfør egenkontroll i uke 18 ved behov.",
+        "TR3 gjennomfører egenkontroll i uke 18 ved behov."
+      ]
+    },
+    {
+      "id": "D6",
+      "tittel": {
+        "verdi": "Egenkontroll og avstemming av kursmateriell",
+        "status": "ok",
+        "akseptert": [
+          "Egenkontroll av kursmateriell"
+        ]
+      },
+      "ansvarsomrade": {
+        "verdi": "Utdanningsansvarlig",
+        "status": "ok",
+        "akseptert": []
+      },
+      "startdato": {
+        "verdi": "2027-05-07",
+        "status": "ok",
+        "datotype": "fullstendig",
+        "akseptert": []
+      },
+      "sluttdato": {
+        "verdi": "2027-05-07",
+        "status": "ok",
+        "datotype": "fullstendig",
+        "akseptert": []
+      },
+      "kategori": {
+        "verdi": "E",
+        "status": "ok",
+        "akseptert": [
+          "L"
+        ]
+      },
+      "frist": true,
+      "kildeankre": [
+        "Utdanningsansvarlig avstemmer sitt kursmateriell innen 07.05.2027.",
+        "Gjennomfør egenkontroll av kursmateriell innen 07.05.2027."
+      ]
+    },
+    {
+      "id": "D7",
+      "tittel": {
+        "verdi": "Hovedtelling TR1",
+        "status": "ok",
+        "akseptert": [
+          "Telling TR1",
+          "Regnskapspliktig telling TR1"
+        ]
+      },
+      "ansvarsomrade": {
+        "verdi": "Adm.bef",
+        "status": "ok",
+        "akseptert": [
+          "Adm. bef"
+        ]
+      },
+      "startdato": {
+        "verdi": "2027-05-10",
+        "status": "ok",
+        "datotype": "uten-aar",
+        "akseptert": []
+      },
+      "sluttdato": {
+        "verdi": "2027-05-12",
+        "status": "ok",
+        "datotype": "uten-aar",
+        "akseptert": []
+      },
+      "kategori": {
+        "verdi": "L",
+        "status": "ok",
+        "akseptert": []
+      },
+      "frist": false,
+      "kildeankre": [
+        "Still klar til hovedtelling 10.05 kl. 0900. Telling gjennomføres frem til 12.05.",
+        "10.–12.05 – Hovedtelling TR1."
+      ]
+    },
+    {
+      "id": "D8",
+      "tittel": {
+        "verdi": "Levere signerte tellelister TR1",
+        "status": "ok",
+        "akseptert": [
+          "Tellelister TR1"
+        ]
+      },
+      "ansvarsomrade": {
+        "verdi": "TR1",
+        "status": "ok",
+        "akseptert": []
+      },
+      "startdato": {
+        "verdi": "2027-05-14",
+        "status": "ok",
+        "datotype": "fullstendig",
+        "akseptert": []
+      },
+      "sluttdato": {
+        "verdi": "2027-05-14",
+        "status": "ok",
+        "datotype": "fullstendig",
+        "akseptert": []
+      },
+      "kategori": {
+        "verdi": "F",
+        "status": "ok",
+        "akseptert": []
+      },
+      "frist": true,
+      "kildeankre": [
+        "Lever signerte tellelister til adm.ass NLT 14.05.2027.",
+        "NLT 14.05 tellelister TR1."
+      ]
+    },
+    {
+      "id": "D9",
+      "tittel": {
+        "verdi": "Hovedtelling TR2",
+        "status": "ok",
+        "akseptert": [
+          "Telling TR2",
+          "Regnskapspliktig telling TR2"
+        ]
+      },
+      "ansvarsomrade": {
+        "verdi": "Adm.bef",
+        "status": "ok",
+        "akseptert": [
+          "Adm. bef"
+        ]
+      },
+      "startdato": {
+        "verdi": "2027-05-18",
+        "status": "ok",
+        "datotype": "uten-aar",
+        "akseptert": []
+      },
+      "sluttdato": {
+        "verdi": "2027-05-20",
+        "status": "ok",
+        "datotype": "uten-aar",
+        "akseptert": []
+      },
+      "kategori": {
+        "verdi": "L",
+        "status": "ok",
+        "akseptert": []
+      },
+      "frist": false,
+      "kildeankre": [
+        "Still klar til hovedtelling 18.05 kl. 0900. Telling gjennomføres frem til 20.05.",
+        "18.–20.05 – Hovedtelling TR2."
+      ]
+    },
+    {
+      "id": "D10",
+      "tittel": {
+        "verdi": "Levere signerte tellelister TR2",
+        "status": "ok",
+        "akseptert": [
+          "Tellelister TR2"
+        ]
+      },
+      "ansvarsomrade": {
+        "verdi": "TR2",
+        "status": "ok",
+        "akseptert": []
+      },
+      "startdato": {
+        "verdi": "2027-05-21",
+        "status": "ok",
+        "datotype": "fullstendig",
+        "akseptert": []
+      },
+      "sluttdato": {
+        "verdi": "2027-05-21",
+        "status": "ok",
+        "datotype": "fullstendig",
+        "akseptert": []
+      },
+      "kategori": {
+        "verdi": "F",
+        "status": "ok",
+        "akseptert": []
+      },
+      "frist": true,
+      "kildeankre": [
+        "Lever signerte tellelister til adm.ass NLT 21.05.2027.",
+        "NLT 21.05 tellelister TR2."
+      ]
+    },
+    {
+      "id": "D11",
+      "tittel": {
+        "verdi": "Hovedtelling TR3",
+        "status": "ok",
+        "akseptert": [
+          "Telling TR3",
+          "Regnskapspliktig telling TR3"
+        ]
+      },
+      "ansvarsomrade": {
+        "verdi": "Adm.bef",
+        "status": "ok",
+        "akseptert": [
+          "Adm. bef"
+        ]
+      },
+      "startdato": {
+        "verdi": "2027-05-24",
+        "status": "ok",
+        "datotype": "fullstendig",
+        "akseptert": []
+      },
+      "sluttdato": {
+        "verdi": "2027-05-26",
+        "status": "ok",
+        "datotype": "fullstendig",
+        "akseptert": []
+      },
+      "kategori": {
+        "verdi": "L",
+        "status": "ok",
+        "akseptert": []
+      },
+      "frist": false,
+      "kildeankre": [
+        "Still klar til hovedtelling 24.05 kl. 0900. Telling gjennomføres frem til 26.05.2027.",
+        "24.–26.05 – Hovedtelling TR3."
+      ]
+    },
+    {
+      "id": "D12",
+      "tittel": {
+        "verdi": "Levere signerte tellelister TR3",
+        "status": "ok",
+        "akseptert": [
+          "Tellelister TR3"
+        ]
+      },
+      "ansvarsomrade": {
+        "verdi": "TR3",
+        "status": "ok",
+        "akseptert": []
+      },
+      "startdato": {
+        "verdi": "2027-05-28",
+        "status": "ok",
+        "datotype": "fullstendig",
+        "akseptert": []
+      },
+      "sluttdato": {
+        "verdi": "2027-05-28",
+        "status": "ok",
+        "datotype": "fullstendig",
+        "akseptert": []
+      },
+      "kategori": {
+        "verdi": "F",
+        "status": "ok",
+        "akseptert": []
+      },
+      "frist": true,
+      "kildeankre": [
+        "Lever signerte tellelister til adm.ass NLT 28.05.2027.",
+        "NLT 28.05 tellelister TR3."
+      ]
+    },
+    {
+      "id": "D13",
+      "tittel": {
+        "verdi": "Telling av felles undervisningsmateriell",
+        "status": "ok",
+        "akseptert": [
+          "Telling felles undervisningsmateriell"
+        ]
+      },
+      "ansvarsomrade": {
+        "verdi": "Adm.bef",
+        "status": "ok",
+        "akseptert": [
+          "Adm. bef"
+        ]
+      },
+      "startdato": {
+        "verdi": "2027-05-27",
+        "status": "ok",
+        "datotype": "fullstendig",
+        "akseptert": []
+      },
+      "sluttdato": {
+        "verdi": "2027-05-27",
+        "status": "ok",
+        "datotype": "fullstendig",
+        "akseptert": []
+      },
+      "kategori": {
+        "verdi": "L",
+        "status": "ok",
+        "akseptert": []
+      },
+      "frist": false,
+      "kildeankre": [
+        "Felles undervisningsmateriell i Lønnvik undervisningsbygg telles 27. mai.",
+        "Still med oppdaterte lister under telling av felles undervisningsmateriell 27.05.2027.",
+        "27.05 – Telling felles undervisningsmateriell."
+      ]
+    },
+    {
+      "id": "D14",
+      "tittel": {
+        "verdi": "Reservedag for eventuell gjenstående telling",
+        "status": "ok",
+        "akseptert": [
+          "Reservedag for telling"
+        ]
+      },
+      "ansvarsomrade": {
+        "verdi": "",
+        "status": "manglende",
+        "akseptert": []
+      },
+      "startdato": {
+        "verdi": "2027-05-28",
+        "status": "ok",
+        "datotype": "uten-aar",
+        "akseptert": []
+      },
+      "sluttdato": {
+        "verdi": "2027-05-28",
+        "status": "ok",
+        "datotype": "uten-aar",
+        "akseptert": []
+      },
+      "kategori": {
+        "verdi": "L",
+        "status": "ok",
+        "akseptert": []
+      },
+      "frist": false,
+      "kildeankre": [
+        "Det er avsatt 28. mai til eventuell gjenstående telling."
+      ]
+    },
+    {
+      "id": "D15",
+      "tittel": {
+        "verdi": "Sammenstilling av tellelister og avviksoversikter",
+        "status": "ok",
+        "akseptert": [
+          "Sammenstilling av tellelister"
+        ]
+      },
+      "ansvarsomrade": {
+        "verdi": "Adm.bef",
+        "status": "ok",
+        "akseptert": [
+          "Adm. bef"
+        ]
+      },
+      "startdato": {
+        "verdi": "2027-05-31",
+        "status": "ok",
+        "akseptert": [],
+        "datotype": "ingen"
+      },
+      "sluttdato": {
+        "verdi": null,
+        "status": "manglende",
+        "datotype": "ingen",
+        "akseptert": []
+      },
+      "kategori": {
+        "verdi": "L",
+        "status": "ok",
+        "akseptert": []
+      },
+      "frist": false,
+      "kildeankre": [
+        "Fasen innledes med sammenstilling av tellelister.",
+        "Sammenstill avviksoversikter og tellelister fra troppene."
+      ]
+    },
+    {
+      "id": "D16",
+      "tittel": {
+        "verdi": "Melde status på uavklarte avvik til adm.bef",
+        "status": "ok",
+        "akseptert": [
+          "Status på avvik til adm.bef"
+        ]
+      },
+      "ansvarsomrade": {
+        "verdi": "Troppene",
+        "status": "ok",
+        "akseptert": [
+          "TR1, TR2 og TR3"
+        ]
+      },
+      "startdato": {
+        "verdi": "2027-06-04",
+        "status": "ok",
+        "datotype": "uten-aar",
+        "akseptert": []
+      },
+      "sluttdato": {
+        "verdi": "2027-06-04",
+        "status": "ok",
+        "datotype": "uten-aar",
+        "akseptert": []
+      },
+      "kategori": {
+        "verdi": "F",
+        "status": "ok",
+        "akseptert": []
+      },
+      "frist": true,
+      "kildeankre": [
+        "Troppene følger opp uavklarte avvik og melder status til adm.bef innen 4. juni.",
+        "Følg opp avvik og meld status til adm.bef innen 4. juni."
+      ]
+    },
+    {
+      "id": "D17",
+      "tittel": {
+        "verdi": "Melde behov for supplering av kursmateriell",
+        "status": "ok",
+        "akseptert": [
+          "Behov for supplering av kursmateriell"
+        ]
+      },
+      "ansvarsomrade": {
+        "verdi": "Utdanningsansvarlig",
+        "status": "ok",
+        "akseptert": []
+      },
+      "startdato": {
+        "verdi": "2027-06-04",
+        "status": "ok",
+        "datotype": "fullstendig",
+        "akseptert": []
+      },
+      "sluttdato": {
+        "verdi": "2027-06-04",
+        "status": "ok",
+        "datotype": "fullstendig",
+        "akseptert": []
+      },
+      "kategori": {
+        "verdi": "F",
+        "status": "ok",
+        "akseptert": []
+      },
+      "frist": true,
+      "kildeankre": [
+        "Meld behov for supplering av kursmateriell til adm.bef innen 04.06.2027."
+      ]
+    },
+    {
+      "id": "D18",
+      "tittel": {
+        "verdi": "Gjennomgang av status på ferie og avspasering (personellmøte)",
+        "status": "ok",
+        "akseptert": [
+          "Personellmøte NK KP"
+        ]
+      },
+      "ansvarsomrade": {
+        "verdi": "NK KP",
+        "status": "ok",
+        "akseptert": []
+      },
+      "startdato": {
+        "verdi": "2027-06-07",
+        "status": "ok",
+        "datotype": "fullstendig",
+        "akseptert": []
+      },
+      "sluttdato": {
+        "verdi": "2027-06-07",
+        "status": "ok",
+        "datotype": "fullstendig",
+        "akseptert": []
+      },
+      "kategori": {
+        "verdi": "P",
+        "status": "ok",
+        "akseptert": []
+      },
+      "frist": false,
+      "kildeankre": [
+        "NK KP gjennomgår status på ferie og avspasering med troppssjefene mandag 07.06.2027.",
+        "071000 JUN 27 – Personellmøte NK KP."
+      ]
+    },
+    {
+      "id": "D19",
+      "tittel": {
+        "verdi": "Felles AAR for opptellingsforretningen",
+        "status": "ok",
+        "akseptert": [
+          "AAR opptellingsforretning",
+          "Felles AAR"
+        ]
+      },
+      "ansvarsomrade": {
+        "verdi": "Adm.bef",
+        "status": "usikker",
+        "akseptert": [
+          "Adm. bef"
+        ]
+      },
+      "startdato": {
+        "verdi": "2027-06-08",
+        "status": "ok",
+        "datotype": "fullstendig",
+        "akseptert": []
+      },
+      "sluttdato": {
+        "verdi": "2027-06-08",
+        "status": "ok",
+        "datotype": "fullstendig",
+        "akseptert": []
+      },
+      "kategori": {
+        "verdi": "E",
+        "status": "ok",
+        "akseptert": []
+      },
+      "frist": false,
+      "kildeankre": [
+        "Felles AAR gjennomføres tirsdag 08.06.2027.",
+        "081300 JUN 27 – AAR opptellingsforretning, møterom Nordgløtt."
+      ]
+    },
+    {
+      "id": "D20",
+      "tittel": {
+        "verdi": "Fremleggelse av samlet materiellstatus for KP-sjef",
+        "status": "ok",
+        "akseptert": [
+          "Samlet materiellstatus for KP-sjef"
+        ]
+      },
+      "ansvarsomrade": {
+        "verdi": "Adm.bef",
+        "status": "ok",
+        "akseptert": [
+          "Adm. bef"
+        ]
+      },
+      "startdato": {
+        "verdi": "2027-06-09",
+        "status": "ok",
+        "datotype": "fullstendig",
+        "akseptert": []
+      },
+      "sluttdato": {
+        "verdi": "2027-06-09",
+        "status": "ok",
+        "datotype": "fullstendig",
+        "akseptert": []
+      },
+      "kategori": {
+        "verdi": "M",
+        "status": "ok",
+        "akseptert": []
+      },
+      "frist": false,
+      "kildeankre": [
+        "Adm.bef legger frem samlet status for KP-sjef 9. juni.",
+        "Legg frem samlet materiellstatus for KP-sjef 09.06.2027."
+      ]
+    },
+    {
+      "id": "D21",
+      "tittel": {
+        "verdi": "Føre gjenstående arbeidstid",
+        "status": "ok",
+        "akseptert": [
+          "Føre arbeidstid"
+        ]
+      },
+      "ansvarsomrade": {
+        "verdi": "Alle ansatte",
+        "status": "ok",
+        "akseptert": [
+          "Ansatte"
+        ]
+      },
+      "startdato": {
+        "verdi": "2027-06-09",
+        "status": "ok",
+        "datotype": "fullstendig",
+        "akseptert": []
+      },
+      "sluttdato": {
+        "verdi": "2027-06-09",
+        "status": "ok",
+        "datotype": "fullstendig",
+        "akseptert": []
+      },
+      "kategori": {
+        "verdi": "P",
+        "status": "ok",
+        "akseptert": []
+      },
+      "frist": true,
+      "kildeankre": [
+        "Alle ansatte fører gjenstående arbeidstid innen 09.06.2027."
+      ]
+    },
+    {
+      "id": "D22",
+      "tittel": {
+        "verdi": "Godkjenne arbeidstid",
+        "status": "ok",
+        "akseptert": [
+          "Linjeleder godkjenner arbeidstid"
+        ]
+      },
+      "ansvarsomrade": {
+        "verdi": "Linjeleder",
+        "status": "ok",
+        "akseptert": []
+      },
+      "startdato": {
+        "verdi": "2027-06-11",
+        "status": "ok",
+        "datotype": "fullstendig",
+        "akseptert": []
+      },
+      "sluttdato": {
+        "verdi": "2027-06-11",
+        "status": "ok",
+        "datotype": "fullstendig",
+        "akseptert": []
+      },
+      "kategori": {
+        "verdi": "F",
+        "status": "ok",
+        "akseptert": []
+      },
+      "frist": true,
+      "kildeankre": [
+        "Linjeleder godkjenner innen 11.06.2027."
+      ]
+    },
+    {
+      "id": "D23",
+      "tittel": {
+        "verdi": "Halvårssamtaler med ansatte",
+        "status": "ok",
+        "akseptert": [
+          "Halvårssamtaler"
+        ]
+      },
+      "ansvarsomrade": {
+        "verdi": "Troppene",
+        "status": "ok",
+        "akseptert": [
+          "TR1, TR2 og TR3"
+        ]
+      },
+      "startdato": {
+        "verdi": null,
+        "status": "manglende",
+        "datotype": "uke",
+        "akseptert": []
+      },
+      "sluttdato": {
+        "verdi": null,
+        "status": "manglende",
+        "datotype": "uke",
+        "akseptert": []
+      },
+      "kategori": {
+        "verdi": "P",
+        "status": "ok",
+        "akseptert": []
+      },
+      "frist": false,
+      "kildeankre": [
+        "Troppene gjennomfører planlagte halvårssamtaler med ansatte i uke 23. Tidspunkt koordineres internt."
+      ]
+    },
+    {
+      "id": "D24",
+      "tittel": {
+        "verdi": "Rydd og vask av arbeidsrom",
+        "status": "ok",
+        "akseptert": [
+          "Rydd og vask av egne arbeidsrom"
+        ]
+      },
+      "ansvarsomrade": {
+        "verdi": "Troppene",
+        "status": "ok",
+        "akseptert": [
+          "TR1, TR2 og TR3"
+        ]
+      },
+      "startdato": {
+        "verdi": "2027-06-02",
+        "status": "ok",
+        "datotype": "fullstendig",
+        "akseptert": []
+      },
+      "sluttdato": {
+        "verdi": "2027-06-01",
+        "status": "ok",
+        "datotype": "fullstendig",
+        "akseptert": []
+      },
+      "kategori": {
+        "verdi": "L",
+        "status": "usikker",
+        "akseptert": []
+      },
+      "frist": false,
+      "kildeankre": [
+        "Troppene sørger selv for rydd og vask av egne arbeidsrom 02.–01.06.2027."
+      ]
+    },
+    {
+      "id": "D25",
+      "tittel": {
+        "verdi": "Distribuere felles mal for tellelister og avviksoversikt",
+        "status": "ok",
+        "akseptert": [
+          "Mal for tellelister og avviksoversikt"
+        ]
+      },
+      "ansvarsomrade": {
+        "verdi": "Adm.bef",
+        "status": "ok",
+        "akseptert": [
+          "Adm. bef"
+        ]
+      },
+      "startdato": {
+        "verdi": null,
+        "status": "manglende",
+        "datotype": "ingen",
+        "akseptert": []
+      },
+      "sluttdato": {
+        "verdi": null,
+        "status": "manglende",
+        "datotype": "ingen",
+        "akseptert": []
+      },
+      "kategori": {
+        "verdi": "M",
+        "status": "usikker",
+        "akseptert": [
+          "L"
+        ]
+      },
+      "frist": false,
+      "kildeankre": [
+        "Felles mal for tellelister og avviksoversikt distribueres av adm.bef i forkant av fase 1."
+      ]
+    },
+    {
+      "id": "D26",
+      "tittel": {
+        "verdi": "Frist for administrativ halvårsoppfølging",
+        "status": "ok",
+        "akseptert": [
+          "Administrativ halvårsoppfølging",
+          "Frist administrativ halvårsoppfølging"
+        ]
+      },
+      "ansvarsomrade": {
+        "verdi": "",
+        "status": "manglende",
+        "akseptert": []
+      },
+      "startdato": {
+        "verdi": "2027-06-11",
+        "status": "ok",
+        "akseptert": [],
+        "datotype": "uten-aar"
+      },
+      "sluttdato": {
+        "verdi": "2027-06-11",
+        "status": "ok",
+        "akseptert": [],
+        "datotype": "uten-aar"
+      },
+      "kategori": {
+        "verdi": "F",
+        "status": "ok",
+        "akseptert": []
+      },
+      "frist": true,
+      "kildeankre": [
+        "11.06 – Frist godkjenning av arbeidstid og administrativ halvårsoppfølging."
+      ]
+    },
+    {
+      "id": "D27",
+      "tittel": {
+        "verdi": "Oversende samlet tellegrunnlag og status til S-4",
+        "status": "ok",
+        "akseptert": [
+          "Tellegrunnlag og status til S-4"
+        ]
+      },
+      "ansvarsomrade": {
+        "verdi": "",
+        "status": "manglende",
+        "akseptert": []
+      },
+      "startdato": {
+        "verdi": null,
+        "status": "manglende",
+        "akseptert": [],
+        "datotype": "ingen"
+      },
+      "sluttdato": {
+        "verdi": null,
+        "status": "manglende",
+        "akseptert": [],
+        "datotype": "ingen"
+      },
+      "kategori": {
+        "verdi": "L",
+        "status": "ok",
+        "akseptert": []
+      },
+      "frist": false,
+      "kildeankre": [
+        "Samlet tellegrunnlag og status oversendes S-4."
+      ]
+    }
+  ],
+  "ikke_aktiviteter": [
+    "Fase 1 – Forberedelser og intern egenkontroll (uke 17–18).",
+    "Fase 2 – Regnskapspliktig telling (10.–28.05.2027).",
+    "Fase 3 – Avvikshåndtering og halvårsoppfølging (31.05.–11.06.2027).",
+    "Uke 17–18 – Intern egenkontroll iht. pkt. 3.3.",
+    "Led hovedtelling iht. tidsplan i pkt. 3.4.",
+    "Det er ikke nødvendig å avbryte pågående utdanning for å hente inn ordinært utlånt materiell.",
+    "Eventuelle behov for transport mellom undervisningsbyggene meldes adm.bef.",
+    "Innkjøpsbehov som følger av opptellingsforretningen meldes samlet.",
+    "Gjenstående administrative saker følges opp frem til halvårsoppfølging.",
+    "Ordinær arbeidstid legges til grunn.",
+    "04.06 – Frist status avvik og behov for supplering."
+  ]
+}

@@ -40,8 +40,8 @@ development_status:
   1-2-varig-lagring-av-aktiviteter-med-felles-validering: done
   1-3-årshjul-med-antall-aktiviteter-per-måned-og-valg-av-kalender: review
   1-4-kategorifordeling-og-tegnforklaring-i-årshjulet: in-progress
-  1-5-opprette-aktivitet-i-skjema: review
-  1-6-feltvalidering-feiloppsummering-og-merknadsgrense-i-skjemaet: review
+  1-5-opprette-aktivitet-i-skjema: done
+  1-6-feltvalidering-feiloppsummering-og-merknadsgrense-i-skjemaet: done
   epic-1-retrospective: optional
 
   epic-2: in-progress
@@ -49,7 +49,7 @@ development_status:
   2-2-aktiviteter-i-månedsrutenettet-også-over-måneds-og-årsskifte: in-progress
   2-3-dagsoversikt-for-dager-med-mange-aktiviteter: in-progress
   2-4-åpne-aktivitetsdetaljer: review
-  2-5-redigere-aktivitet: review
+  2-5-redigere-aktivitet: done
   2-6-slette-aktivitet-med-bekreftelse: review
   epic-2-retrospective: optional
 
