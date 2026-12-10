@@ -19,9 +19,23 @@ describe('NFR-6 sporanalyse', () => {
     ...ramme('0x2', 1_070_000, 1_090_000, 'STATE_PRESENTED_ALL'),
   ];
 
-  it('måler fra inndata til slutten av første presenterte ramme etter siste oppdatering', () => {
+  it('måler fra click (som utløser oppdateringen) til slutten av første presenterte ramme etter siste oppdatering', () => {
     const r = analyser(grunn);
-    expect(r).toMatchObject({ ok: true, ms: 90, inndataType: 'pointerdown' });
+    expect(r).toMatchObject({ ok: true, ms: 80, inndataType: 'click' });
+  });
+
+  it('holdetiden mellom pointerdown og click regnes ikke med, og uten click innen 1 s brukes pointerdown', () => {
+    const manuell = [dispatch('pointerdown', 1_000_000), dispatch('click', 1_084_000), ev('PrePaint', 'X', 1_090_000), ...ramme('0x1', 1_130_000, 1_165_000, 'STATE_PRESENTED_ALL')];
+    expect(analyser(manuell)).toMatchObject({ ok: true, ms: 81, inndataType: 'click' });
+    const utenClick = [dispatch('pointerdown', 1_000_000), ev('PrePaint', 'X', 1_090_000), ...ramme('0x1', 1_130_000, 1_165_000, 'STATE_PRESENTED_ALL')];
+    expect(analyser(utenClick)).toMatchObject({ ok: true, ms: 165, inndataType: 'pointerdown' });
+    const forSent = [dispatch('pointerdown', 1_000_000), dispatch('click', 2_500_000), ev('PrePaint', 'X', 2_510_000), ...ramme('0x1', 2_520_000, 2_540_000, 'STATE_PRESENTED_ALL')];
+    expect(analyser(forSent)).toMatchObject({ ok: true, inndataType: 'pointerdown' });
+  });
+
+  it('tastetrykk uten click måles fra keydown', () => {
+    const tast = [dispatch('keydown', 1_000_000), ev('PrePaint', 'X', 1_020_000), ...ramme('0x1', 1_030_000, 1_050_000, 'STATE_PRESENTED_ALL')];
+    expect(analyser(tast)).toMatchObject({ ok: true, ms: 50, inndataType: 'keydown' });
   });
 
   it('bruker siste «nfr6-endring»-merke når det finnes', () => {
@@ -30,12 +44,12 @@ describe('NFR-6 sporanalyse', () => {
       ev('nfr6-endring', 'I', 1_095_000),
       ...ramme('0x3', 1_090_000, 1_120_000, 'STATE_PRESENTED_ALL'),
     ]);
-    expect(r).toMatchObject({ ok: true, ms: 120 });
+    expect(r).toMatchObject({ ok: true, ms: 110 });
   });
 
   it('starter ved nfr6-start-merket og ignorerer tidligere inndata', () => {
     const r = analyser([dispatch('pointerdown', 10), ev('nfr6-start', 'I', 500_000), ...grunn.map((e) => ({ ...e, ts: e.ts + 500_000 }))]);
-    expect(r).toMatchObject({ ok: true, ms: 90 });
+    expect(r).toMatchObject({ ok: true, ms: 80 });
   });
 
   it('rapporterer EventTiming som kontrollmål', () => {

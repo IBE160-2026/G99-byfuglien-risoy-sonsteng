@@ -12,6 +12,8 @@ export const INNDATA_TYPER = ['pointerdown', 'mousedown', 'keydown', 'click'];
 const KONTROLL_TYPER = ['pointerdown', 'pointerup', 'mousedown', 'mouseup', 'click', 'keydown', 'keyup'];
 /** Stille periode (µs) uten ny prepaint som avslutter «oppdateringen». */
 export const STILLE_US = 400_000;
+/** Lengste tid fra «pointerdown» til «click» som regnes som samme handling. */
+const KLIKK_VINDU_US = 1_000_000;
 const ENDRINGSMERKE = 'nfr6-endring';
 const STARTMERKE = 'nfr6-start';
 
@@ -55,7 +57,14 @@ export function rammer(events: SporHendelse[]) {
 export function analyser(events: SporHendelse[]): Analyse {
   const sorter = [...events].sort((a, b) => a.ts - b.ts);
   const fra = sorter.find((e) => e.name === STARTMERKE)?.ts ?? -Infinity;
-  const inndata = sorter.find((e) => e.name === 'EventDispatch' && e.ts >= fra && INNDATA_TYPER.includes(e.args?.data?.type));
+  const forste = sorter.find((e) => e.name === 'EventDispatch' && e.ts >= fra && INNDATA_TYPER.includes(e.args?.data?.type));
+  // Det er «click» som utløser oppdateringen, ikke «pointerdown». Holdetiden mellom nedtrykk og slipp (et menneske holder
+  // typisk 80–100 ms) er ikke systemets ventetid, så tellingen starter ved «click» når den kommer innen 1 s. Tastetrykk
+  // måles fra «keydown». Uten «click» innen 1 s brukes den første inndatahendelsen.
+  const klikk = forste && ['pointerdown', 'mousedown'].includes(forste.args?.data?.type)
+    ? sorter.find((e) => e.name === 'EventDispatch' && e.args?.data?.type === 'click' && e.ts >= forste.ts && e.ts <= forste.ts + KLIKK_VINDU_US)
+    : undefined;
+  const inndata = klikk ?? forste;
   if (!inndata) return { ok: false, grunn: 'Fant ingen inndatahendelse (pointerdown/mousedown/keydown/click) i sporet.' };
 
   let endringTs: number;

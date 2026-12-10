@@ -31,3 +31,11 @@ Skriptet starter appen (må være bygget) med en kopi av planfilen, åpner synli
 | Vurdering av at funn er reelle (for eksempel kald første handling) | Menneske |
 
 Spor tatt med tracing er litt tregere enn uten (overhead i CDP-sporingen); det gjelder også manuelle opptak i ytelsesfanen, så tallene er sammenlignbare med testplanens metode.
+
+## Startpunkt, merker og kalibrering (besluttet av Lars 2026-12-10)
+
+- **Startpunkt:** tellingen starter ved `click` (som utløser oppdateringen), ikke ved `pointerdown`. Holdetiden mellom nedtrykk og slipp (ca. 84 ms i et manuelt opptak) er ikke systemets ventetid. Kommer det ikke noe `click` innen 1 s etter `pointerdown`, brukes `pointerdown`. Tastetrykk måles fra `keydown`.
+- **Automatiske opptak (`maal-spor.mjs`)** har DOM-merker (`nfr6-start`, `nfr6-endring`): sluttpunktet er den første presenterte rammen etter siste DOM-endring. **Manuelle eksporterte opptak** har ingen merker; verktøyet bruker da siste `PrePaint` i en sammenhengende oppdatering (opphold over 400 ms avslutter). Den fallbacken kan fange senere, urelaterte oppdateringer (for eksempel DevTools-skjermbilder) og gir da for høy tid. Slå av «Screenshots» i ytelsesfanen før manuelle opptak.
+- **Kalibreringsgrunnlag (Edge, N3, 2026-12-10):** i Lars' manuelle opptak slutter rammen som presenterer oppdateringen 164,8 ms etter `pointerdown`, og `click` startet ved 84,1 ms. 84,1 + Event Timing 80,678 ms = 164,78 ms: rammedeteksjonen stemmer med nettleserens egen måling innen 0,1 ms. Verktøyets fallback ga likevel 357,1 ms for dette sporet (ved start ved `click`; 448,4 ms ved start ved `pointerdown`) fordi et senere PrePaint ble regnet med.
+- **Begrensning:** samsvar i rammetid mellom verktøyet og Event Timing viser at *rammen som presenterer oppdateringen* er funnet riktig. Det er ikke bevis for at hele brukergrensesnittet er ferdig tegnet; det avgjøres av DOM-merket (automatisk) eller av en manuell vurdering av at målvisningen er komplett (testplan §3.2, kolonnen «Målingen er ferdig når»).
+- Etter at startpunktet ble endret ga de 30 eksisterende automatiske sporene (09.12) 2–7 ms lavere tider; høyeste per type er fortsatt langt under 1 s.
