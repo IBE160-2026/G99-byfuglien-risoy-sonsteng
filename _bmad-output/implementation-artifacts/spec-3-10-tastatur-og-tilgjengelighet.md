@@ -100,3 +100,5 @@ context:
 - H10 (Narrator, `bc90898`): i tabellnavigasjon leses ikke en flerdagsaktivitet på dag 2 og utover, så dagen kan virke ledig. Vurdert av Lars som forbedringsmulighet, ikke brudd på akseptansekriteriene i 2.2 eller NFR-7. Eier: Lars. Ingen kodeendring vedtatt.
 - 2.5, Narrator på «advarsel sammen med feltfeil»: **uverifisert**, utsatt hit (godkjent av Lars 2026-12-07). Automatiske tester dekker innholdet, ikke opplesningen. Eier: Lars.
 - H11: slettemeldingen leses med betydelig forsinkelse (etter sidetittel og innhold øverst). Meldingen kunngjøres, så kravet er oppfylt. Ses sammen med N2. Eier: Lars.
+
+**2026-12-10 – sjekklisten oppdatert mot `main` `821ad1d` (KI-agent, nattmandat fra Lars).** `main` flettet inn. Markører for 1.4 og 3.3b–3.6 fjernet (merket betyr ikke at noe er kontrollert); gjenværende merker gjelder 3.7b og 3.8 (PR #58). Nytt avsnitt 1.2 viser Sebastians M1–M7 (M7 delvis, avvik A1) med forbehold. Ingen kontroll er markert som bestått utover det Sebastian har rapportert. Formell sluttverifikasjon av samlet produkt venter til #58 er merget.

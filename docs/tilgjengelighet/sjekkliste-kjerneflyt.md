@@ -19,7 +19,7 @@ Gjennomføringen krever at Story 3.8 er merget (og dermed 3.6; 3.7b trengs for F
 - Brukes det flere maskiner, utførere eller commiter, føres en ny kolonne i tabellen i avsnitt 2, og cellen får nummeret (for eksempel `· Ø2`).
 - Et resultat notert tidligere (for eksempel i `manuell-kontroll-epic-1.md`, kontrollene for Story 1.3, 1.5 og 1.6) kan henvises til bare hvis koden det gjelder er uendret siden commiten det ble kontrollert på. Cellen får da opprinnelig dato, oppløsning, filnavn, punkt-id og commit. Agentprøver kan ikke gjenbrukes.
 - Punkt-id-ene er stabile. Nye punkter får neste ledige nummer, og utgåtte nummer gjenbrukes ikke.
-- `[VENTER PÅ ‹story›]` betyr at flaten eller funksjonen ikke fantes på `main` (sist oppdatert 08.12, commit `acc188b`). Merket fjernes når storyen er merget. At merket er fjernet, betyr ikke at noe er kontrollert.
+- `[VENTER PÅ ‹story›]` betyr at flaten eller funksjonen ikke fantes på `main` (sist oppdatert 10.12, `main` `821ad1d`, som har 1.4 og 3.3b–3.6; gjenværende merker gjelder 3.7b og 3.8 i PR #58). Merket fjernes når storyen er merget. At merket er fjernet, betyr ikke at noe er kontrollert.
 - Tekster merket [FORELØPIG] kan ha fått ny ordlyd. Da gjelder story-spesifikasjonen, og kontrollen gjelder at innholdet står i tekst.
 
 ### 1.1 Tidligere menneskelige kontroller
@@ -32,6 +32,22 @@ Resultatene under er Lars' manuelle kontroller 08.12 av testbygget `0d313b7` (de
 | K2–K4: sletting og fokus | Edge | Bestått | F5-01, F5-09 |
 | K5: lagret-melding og museklikk på «Lukk» | Edge | Bestått | F3 |
 | K6: fokusring på månedsoverskriften etter sletting med tastatur | Chrome | Bestått | F5-09 |
+
+### 1.2 Manuelle kontroller 10.12 (Sebastian, #58-bygget `e2ae060`)
+
+Kilde: `docs/testplan/manuell-kontrollrunde-2026-12-10.md` (kommer på `main` med PR #58). Kolonnen «Gjelder» er en omtrentlig kobling og må bekreftes når punktene i avsnitt 4 føres. Koden i `client/`, `shared/` og `server/` er uendret mellom `e2ae060` og `main` + #58-head `184691b` (ingen diff 10.12), så resultatene gjelder fortsatt. De er Sebastians egne observasjoner; Lars har bekreftet at M1–M6 står. De erstatter ikke radene i avsnitt 4 før de er ført dit av den som kontrollerte.
+
+| Kontroll | Nettleser | Resultat | Gjelder |
+|---|---|---|---|
+| M1: hjul mot gjennomgangsindikator, tabulatorrekkefølge, 1366 og 1920 px | Edge og Chrome | Bestått | F1-08, F7 (til dels) |
+| M2: «Last opp dokument» utilgjengelig under gjennomgang, årsak som tekst | Edge og Chrome | Bestått | F7 |
+| M3: Narrator, indikator og årsak ved «Last opp dokument» | Edge, Narrator | Bestått | F1-10, F7 |
+| M4: skjema i midtsone, fokusring, fokus på «Aktivt forslag» | Edge og Chrome | Bestått | F7 |
+| M5: Narrator, «Forslag N er godkjent.», årsaker ved sperret «Godkjenn» | Edge, Narrator | Bestått | F7 |
+| M6: datotekst | Edge og Chrome | Bestått | F7 |
+| M7: Narrator, forkastdialog, F8, «Fullfør og lagre» | Edge, Narrator | **Delvis**: alt bestått unntatt at «Lagrer …» ikke ble annonsert (avvik A1, ikke avklart) | F8, F1-10 |
+
+Mangler fortsatt: A1 (treg nettverksforbindelse), projektor, kontrast, gråtoner, klikkmål, 125 %-skalering og øvrige punkter i avsnitt 4. Ingenting av dette er markert som bestått.
 
 ## 2. Gjennomføringsmiljø
 
@@ -58,7 +74,7 @@ Kjør fra roten av repoet i PowerShell, alltid mot en kopi av en fiktiv planfil:
 ```powershell
 npm ci
 $kopi = Join-Path $env:TEMP 'sambandet-kontroll.json'
-Copy-Item docs/testplan/planfiler/FIKTIV-20-aktiviteter-sju-kategorier.json $kopi   # [VENTER PÅ 1.4]
+Copy-Item docs/testplan/planfiler/FIKTIV-20-aktiviteter-sju-kategorier.json $kopi   #
 $env:DATA_FILE = $kopi
 npm run demo
 ```
@@ -82,20 +98,20 @@ npm run demo
 
 Punkt 01–10 er de samme på hver flate: 01 tastatur, 02 fokusring, 03 kontrast, 04 etiketter, 05 feil og årsaker i tekst, 06 gråtoner, 07 klikkmål, 08 tabulatorrekkefølge, 09 fokusretur, 10 annonsering. Fra 11 kommer punkter som bare gjelder flaten. Grunnlaget for 08–10 er EXPERIENCE.md › Accessibility Floor.
 
-### F1 Årsvisning [VENTER PÅ 1.4]
+### F1 Årsvisning
 
 | ID | Gjør | Forventet | Edge | Chrome |
 |---|---|---|---|---|
-| F1-01 | Bruk kalenderårvelger, hjul, «Ny aktivitet», «Last opp dokument» [VENTER PÅ 3.3b] og «Gå til gjennomgangen» [VENTER PÅ 3.6] med bare tastatur. I hjulet: piltaster, Home, End, Enter og Space | Alt virker; piltastene flytter bare fokus; Home gir januar og End desember; Enter og Space åpner måneden | | |
+| F1-01 | Bruk kalenderårvelger, hjul, «Ny aktivitet», «Last opp dokument» og «Gå til gjennomgangen» med bare tastatur. I hjulet: piltaster, Home, End, Enter og Space | Alt virker; piltastene flytter bare fokus; Home gir januar og End desember; Enter og Space åpner måneden | | |
 | F1-02 | Tab gjennom flaten, piltaster rundt hele hjulet; klikk deretter en måned og en knapp med mus | Hel ring rundt alle tolv sektorer og øvrige kontroller; siden ruller ikke av piltastene; ingen ring etter museklikk | | |
 | F1-03 | Mål parene for F1 i avsnitt 6 | Alle oppfyller kravet | | |
 | F1-04 | Se på årvelger, hjul, tegnforklaring og forklaringen av månedstallene | Året og månedene er navngitt i tekst; tegnforklaringen har overskrift og alle ni koder med fulle navn; ◀/▶ har tilgjengelige navn med året de går til | | |
-| F1-05 | Vis et tomt år; uleselig planfil (skriv `ikke json` i kopien, start på nytt); stoppet server og last på nytt; under aktiv gjennomgang [VENTER PÅ 3.6] | Forståelig norsk melding i tekst, aldri et hjul med nuller ved feil; årsaken til sperret «Last opp dokument» står synlig | | |
+| F1-05 | Vis et tomt år; uleselig planfil (skriv `ikke json` i kopien, start på nytt); stoppet server og last på nytt; under aktiv gjennomgang | Forståelig norsk melding i tekst, aldri et hjul med nuller ved feil; årsaken til sperret «Last opp dokument» står synlig | | |
 | F1-06 | Gråtoner: velg et år, kom tilbake fra en måned | Valgt år, «Valgt: ‹måned år›», kategorikoder og antall forstås | | |
 | F1-07 | Mål årvelger, knapper, sektorer, tekstlenken «Gå til …» og «Lukk» i meldingsstripen | Minst 44 px | | |
-| F1-08 | Tab fra adressefeltet | Toppfelt (kalenderår, «Ny aktivitet», «Last opp dokument») → gjennomgangsindikator [VENTER PÅ 3.6] → hovedinnhold; hjulet er ett tabulatorstopp | | |
-| F1-09 | Opprett en aktivitet og lukk skjemaet; lukk F6 [VENTER PÅ 3.3b]; kom tilbake fra en måned | Fokus på «Ny aktivitet» eller tilsvarende varig element; på «Last opp dokument» etter F6; tabulatorstoppet i hjulet er sist besøkte måned | | |
-| F1-10 | Narrator: lagre en aktivitet; se indikatoren etter et valg i gjennomgangen [VENTER PÅ 3.6]; fullfør og forkast [VENTER PÅ 3.7b, 3.8] | Meldingsstripen og indikatorteksten leses; fokus flyttes ikke til meldingen | | – |
+| F1-08 | Tab fra adressefeltet | Toppfelt (kalenderår, «Ny aktivitet», «Last opp dokument») → gjennomgangsindikator → hovedinnhold; hjulet er ett tabulatorstopp | | |
+| F1-09 | Opprett en aktivitet og lukk skjemaet; lukk F6; kom tilbake fra en måned | Fokus på «Ny aktivitet» eller tilsvarende varig element; på «Last opp dokument» etter F6; tabulatorstoppet i hjulet er sist besøkte måned | | |
+| F1-10 | Narrator: lagre en aktivitet; se indikatoren etter et valg i gjennomgangen; fullfør og forkast [VENTER PÅ 3.7b, 3.8] | Meldingsstripen og indikatorteksten leses; fokus flyttes ikke til meldingen | | – |
 | F1-11 | Narrator: piltaster i hjulet; velg et tomt år | Hver måned leses med navn, år, antall og hele fordelingen; meldingen om tomt år leses | | – |
 | F1-12 | Narrator: er det forståelig hvor kategorikodene forklares? (reviewfunn fra Story 1.4, ikke rettet) | Vurdering noteres | | – |
 | F1-13 | Klikk en måned med mus, kom tilbake, bruk Tab og Shift+Tab (review PR #13) | Klikket flytter tabulatorstoppet uten synlig ring; vurder om det er akseptabelt | | |
@@ -109,12 +125,12 @@ Punkt 01–10 er de samme på hver flate: 01 tastatur, 02 fokusring, 03 kontrast
 | F2-02 | Tab gjennom navigasjon, sidetittel, aktivitetsblokker, «+N flere» og dagsoversikt; klikk deretter med mus | Hel ring, ikke avkuttet i cellene; ingen ring etter museklikk | | |
 | F2-03 | Mål parene for F2 i avsnitt 6 | Alle oppfyller kravet | | |
 | F2-04 | Se på navigasjon, kolonne- og radoverskrifter og dagsoversikten | «Uke», Man–Søn og ukenumre i tekst; ◀/▶ navngir måneden de går til; overskrift med dato og antall | | |
-| F2-05 | Vis en tom måned; under aktiv gjennomgang [VENTER PÅ 3.6] | Tydelig tekst om at ingen aktiviteter er lagt inn; synlig årsak ved sperret «Last opp dokument» | | |
+| F2-05 | Vis en tom måned; under aktiv gjennomgang | Tydelig tekst om at ingen aktiviteter er lagt inn; synlig årsak ved sperret «Last opp dokument» | | |
 | F2-06 | Gråtoner | Kategorikode i hver blokk og rad; fortsettelse («forts. →», «← forts.») og dager utenfor måneden kan skilles | | |
 | F2-07 | Mål navigasjonsknapper, aktivitetsblokker, «+N flere», rader og «Lukk» | Minst 44 px | | |
-| F2-08 | Tab fra toppfeltet | Toppfelt og månedsnavigasjon → gjennomgangsindikator [VENTER PÅ 3.6] → blokker og «+N flere» i datorekkefølge (ukerad for ukerad, mandag–søndag) | | |
-| F2-09 | Åpne og lukk dagsoversikten med Esc og «Lukk»; bytt måned; opprett en aktivitet fra F2; lukk F6 [VENTER PÅ 3.3b] | Fokus til «+N flere» som åpnet listen; til sidetittelen etter bytte; til «Ny aktivitet» etter oppretting; til «Last opp dokument» etter F6 | | |
-| F2-10 | Narrator: lagre en aktivitet utenfor vist måned; indikatoren [VENTER PÅ 3.6] | Meldingsstripen og indikatorteksten leses | | – |
+| F2-08 | Tab fra toppfeltet | Toppfelt og månedsnavigasjon → gjennomgangsindikator → blokker og «+N flere» i datorekkefølge (ukerad for ukerad, mandag–søndag) | | |
+| F2-09 | Åpne og lukk dagsoversikten med Esc og «Lukk»; bytt måned; opprett en aktivitet fra F2; lukk F6 | Fokus til «+N flere» som åpnet listen; til sidetittelen etter bytte; til «Ny aktivitet» etter oppretting; til «Last opp dokument» etter F6 | | |
+| F2-10 | Narrator: lagre en aktivitet utenfor vist måned; indikatoren | Meldingsstripen og indikatorteksten leses | | – |
 | F2-11 | Narrator: sidetittel, navigasjon, rutenett, blokker, «+N flere», dagsoversiktens overskrift og rader | Fullt kategorinavn og fortsettelse leses; knappenes navn sier dag og antall | | – |
 | F2-12 | Narrator: dager utenfor måneden («23.2») og bytte av måned mens en meldingsstripe står åpen (reviewfunn fra Story 2.1) | Vurder om det leses forståelig og uten urimelig forstyrrelse | | – |
 | F2-14 | Narrator: tabellnavigasjon (Ctrl+Alt+piltaster) over en aktivitet som går over flere dager (utsatt funn, Story 2.2) | Dag 2 og utover oppfattes ikke som ledig. Gjør de det, bekreftes funnet | | – |
@@ -176,7 +192,7 @@ Punkt 01–10 er de samme på hver flate: 01 tastatur, 02 fokusring, 03 kontrast
 | F5-09 | Avbryt; slett fra rutenett; slett fra dagsoversikt med og uten gjenværende aktiviteter | Fokus på «Slett» i F3 etter avbrudd; ellers dagsoversiktens overskrift eller månedsoverskriften, aldri meldingen | | |
 | F5-10 | Narrator: åpne bekreftelsen; fremkall feil; slett | Bekreftelsesteksten leses ved åpning; feilmeldingen og «‹Tittel› er slettet.» leses | | – |
 
-### F6 Opplasting og analyse [VENTER PÅ 3.3b]
+### F6 Opplasting og analyse
 
 | ID | Gjør | Forventet | Edge | Chrome |
 |---|---|---|---|---|
@@ -191,7 +207,7 @@ Punkt 01–10 er de samme på hver flate: 01 tastatur, 02 fokusring, 03 kontrast
 | F6-09 | Åpne fra F1 og F2; «Lukk» | «Velg fil» får fokus ved åpning; «Lukk» gir fokus til «Last opp dokument» i flaten opplastingen startet | | |
 | F6-10 | Narrator: årsaken ved «Analyser dokumentet»; analyser; resultat uten aktiviteter og med feil; analyse med forslag | Statusteksten «Analyserer «‹filnavn›» …» og resultatet leses; ved forslag får overskriften i F7 fokus og leses | | – |
 
-### F7 Gjennomgang [VENTER PÅ 3.4, 3.5, 3.6]
+### F7 Gjennomgang
 
 | ID | Gjør | Forventet | Edge | Chrome |
 |---|---|---|---|---|
@@ -238,21 +254,21 @@ Kilde: D = DESIGN.md, E = EXPERIENCE.md, «Videreført» = E › Videreført ett
 
 | ID | Kilde | Gjør | Forventet eller vurdering | Edge | Chrome |
 |---|---|---|---|---|---|
-| V-01 | E › Kategoriliste (F1-raden); D › Colors, Årshjulsirkel, Kategorimerke; Videreført | 1920 × 1080: vurder størrelse, plassering og lesbarhet av kategorimerkene i hjulet, også bokstavstørrelsen [VENTER PÅ 1.4] | Koder og antall leses uten anstrengelse; ingen overlapp eller kryssing av sektorgrenser | | |
-| V-02 | E › Kategoriliste; D › Årshjulsirkel; Videreført | Samme for restindikatoren «+N øvrige aktiviteter», også med `FIKTIV-tresifrede-tall.json` [VENTER PÅ 1.4] | Lesbar, tall kappes ikke, og det går fram at måneden har mer enn merkene viser | | |
-| V-03 | E › Kategoriliste; D › Colors, Årshjulsirkel; Videreført | Samme for tegnforklaringen ved siden av hjulet; Edge også 1440 × 900, 1366, 1024 og 800 bredde [VENTER PÅ 1.4] | Alltid synlig eller nåbar, kompakt og lesbar | | |
-| V-04 | E › State Patterns, F1 «Mange aktiviteter i én måned» | Mars 2026 med 20 aktiviteter [VENTER PÅ 1.4] | Antall «20», to merker og rest er lesbare og overlapper ikke | | |
+| V-01 | E › Kategoriliste (F1-raden); D › Colors, Årshjulsirkel, Kategorimerke; Videreført | 1920 × 1080: vurder størrelse, plassering og lesbarhet av kategorimerkene i hjulet, også bokstavstørrelsen | Koder og antall leses uten anstrengelse; ingen overlapp eller kryssing av sektorgrenser | | |
+| V-02 | E › Kategoriliste; D › Årshjulsirkel; Videreført | Samme for restindikatoren «+N øvrige aktiviteter», også med `FIKTIV-tresifrede-tall.json` | Lesbar, tall kappes ikke, og det går fram at måneden har mer enn merkene viser | | |
+| V-03 | E › Kategoriliste; D › Colors, Årshjulsirkel; Videreført | Samme for tegnforklaringen ved siden av hjulet; Edge også 1440 × 900, 1366, 1024 og 800 bredde | Alltid synlig eller nåbar, kompakt og lesbar | | |
+| V-04 | E › State Patterns, F1 «Mange aktiviteter i én måned» | Mars 2026 med 20 aktiviteter | Antall «20», to merker og rest er lesbare og overlapper ikke | | |
 | V-05 | E › Deaktivert kontroll med årsak; Videreført | For hver rad i tabell 5.1: noter om `disabled` eller `aria-disabled` brukes, og prøv med tastatur og Narrator | Se tabell 5.1; punktet består når alle radene består | | |
 | V-06 | D › Colors (kontrasttabellen, fokus mot deaktivert flate ~3,0:1); Videreført | Sett fokus på en utilgjengelig kontroll som kan få fokus, eller på en kontroll mot deaktivert flate. Finnes ingen slik tilstand, noter det | Ringen er tydelig synlig. Ved tvil måles den med TPGi Colour Contrast Analyser (veiledende 3:1) | | |
-| V-07 | D › Valgt/aktiv-markering; Videreført | Se «Valgt:»/«Aktiv» (F1, F7) ved siden av «! Må rettes»-rammen, også i gråtoner [VENTER PÅ 3.5] | Valgt og feil forveksles ikke; teksten bærer forskjellen | | |
-| V-08 | D › Feiloppsummering | Vurder rammen rundt feiloppsummeringen i F4 og F7 [VENTER PÅ 3.5] | Oppsummeringen skiller seg tydelig ut og leses som feil | | |
+| V-07 | D › Valgt/aktiv-markering; Videreført | Se «Valgt:»/«Aktiv» (F1, F7) ved siden av «! Må rettes»-rammen, også i gråtoner | Valgt og feil forveksles ikke; teksten bærer forskjellen | | |
+| V-08 | D › Feiloppsummering | Vurder rammen rundt feiloppsummeringen i F4 og F7 | Oppsummeringen skiller seg tydelig ut og leses som feil | | |
 | V-09 | D › Kategorimerke | Vurder pillens kant og flate i F1, F2 og F3 | Merket oppfattes som merke, ikke som knapp eller status | | |
-| V-10 | D › Kildeutdragskort | Vurder heltrukken og stiplet kant og «Mangler» i F7, også i gråtoner [VENTER PÅ 3.4] | Statusene skilles; statusord og forklaring står alltid | | |
+| V-10 | D › Kildeutdragskort | Vurder heltrukken og stiplet kant og «Mangler» i F7, også i gråtoner | Statusene skilles; statusord og forklaring står alltid | | |
 | V-11 | D › Elevation & Depth; Videreført (visuelle detaljer) | Vurder dempingen bak modalene i F3–F6 og forkastingsdialogen | Modalen skiller seg tydelig fra bakgrunnen | | |
 | V-12 | Videreført (visuelle detaljer: rammer og kanter) | Vurder hårlinjekanter på paneler, modaler, meldingsstripe, dagsoversikt og rutenett | Flatene kan skilles uten skygge | | |
 | V-13 | D › Demo-modus-merke; Videreført | Se merket i toppfeltet på F1–F8 | Samme faste tekst med stiplet ramme på alle flater; synlig, kan ikke lukkes, skjuler ikke noe | | |
-| V-14 | D › Fremdriftsindikator; Videreført | Se indikatoren under en analyse; bruk eventuelt forsinkelse i DevTools › Network (ikke prøvd) [VENTER PÅ 3.3b] | Tydelig at noe pågår, uten prosent eller tidsestimat; synlig i gråtoner; statustekst ved | | |
-| V-15 | D › Layout & Spacing, F7 (kolonnebredder) | F7 i 1920 × 1080 og 125 %, oversikten vist og skjult [VENTER PÅ 3.4] | Alle tre soner har brukbar bredde; verdier og utdrag er lesbare | | |
+| V-14 | D › Fremdriftsindikator; Videreført | Se indikatoren under en analyse; bruk eventuelt forsinkelse i DevTools › Network (ikke prøvd) | Tydelig at noe pågår, uten prosent eller tidsestimat; synlig i gråtoner; statustekst ved | | |
+| V-15 | D › Layout & Spacing, F7 (kolonnebredder) | F7 i 1920 × 1080 og 125 %, oversikten vist og skjult | Alle tre soner har brukbar bredde; verdier og utdrag er lesbare | | |
 | V-16 | E › Accessibility Floor (tastaturmodellen og fokusretur); Videreført (tastaturflyt) | Hele UJ-1 med bare tastatur i demo-modus: last opp, gjennomgå, rediger, godkjenn, avvis, fullfør, se resultatet i F1 og F2; deretter en egen runde med forkasting [VENTER PÅ 3.8] | Gjennomført uten mus; fokus alltid synlig og aldri tapt | | |
 | V-17 | Som V-16 | UJ-2 (opprett, rediger, slett) og UJ-3 (år, måned, aktivitet) med bare tastatur | Som over; ingen nye hurtigtaster trengs | | |
 | V-18 | E › Accessibility Floor (annonsering); Videreført (skjermleser) | UJ-1 med Narrator [VENTER PÅ 3.8] | Meldingsstripe, indikator, analysestatus, analyseresultat og slettebekreftelse (UJ-2) leses; flyten kan følges | | – |
@@ -348,20 +364,20 @@ F1, F7 og F8 vises på projektor eller storskjerm (1920 × 1080; ekte projektor 
 
 | ID | Flate | Vurder | Edge | Chrome |
 |---|---|---|---|---|
-| P-01 | F1 [VENTER PÅ 1.4] | Tekst: månedsnavn, antall, år, toppfelt, forklaringer | | |
-| P-02 | F1 [VENTER PÅ 1.4] | Kategorimerker, bokstavstørrelsen og restindikatoren | | |
+| P-01 | F1 | Tekst: månedsnavn, antall, år, toppfelt, forklaringer | | |
+| P-02 | F1 | Kategorimerker, bokstavstørrelsen og restindikatoren | | |
 | P-03 | F1 | Fokusring rundt sektor og knapper | | |
-| P-04 | F1 [VENTER PÅ 3.6] | Statusmarkeringer: valgt år og måned, indikator, meldingsstripe, demo-modus-merke | | |
-| P-05 | F7 [VENTER PÅ 3.5] | Tekst: felt, oversikt, teller, kildeutdrag | | |
-| P-06 | F7 [VENTER PÅ 3.4] | Kategori (kode og fullt navn) | | |
-| P-07 | F7 [VENTER PÅ 3.5] | Fokusring | | |
-| P-08 | F7 [VENTER PÅ 3.5] | Statusmarkeringer: «! Må rettes», «? Kontroller», problemmerker, «Aktiv», kildeutdragets status | | |
+| P-04 | F1 | Statusmarkeringer: valgt år og måned, indikator, meldingsstripe, demo-modus-merke | | |
+| P-05 | F7 | Tekst: felt, oversikt, teller, kildeutdrag | | |
+| P-06 | F7 | Kategori (kode og fullt navn) | | |
+| P-07 | F7 | Fokusring | | |
+| P-08 | F7 | Statusmarkeringer: «! Må rettes», «? Kontroller», problemmerker, «Aktiv», kildeutdragets status | | |
 | P-09 | F8 [VENTER PÅ 3.7b] | Tekst i oppsummering og forkastingsdialog | | |
 | P-10 | F8 [VENTER PÅ 3.7b] | Kategorimerker: F8 viser ingen kategori etter spinen; noter om det stemmer | | |
 | P-11 | F8 [VENTER PÅ 3.7b, 3.8] | Fokusring | | |
 | P-12 | F8 [VENTER PÅ 3.7b] | Statusmarkeringer: primær og sperret knapp, feilmelding, demping bak dialogen | | |
-| P-13 | F7 [VENTER PÅ 3.5] | Fokusring mot deaktivert flate (V-06) | | |
-| P-14 | F1 [VENTER PÅ 1.4] | Tegnforklaringens størrelse og plassering | | |
+| P-13 | F7 | Fokusring mot deaktivert flate (V-06) | | |
+| P-14 | F1 | Tegnforklaringens størrelse og plassering | | |
 
 ## 8. Stikkprøve i Firefox og Safari (AD-12)
 
