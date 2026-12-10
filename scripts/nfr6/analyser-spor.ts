@@ -65,6 +65,12 @@ export function analyser(events: SporHendelse[]): Analyse {
     ? sorter.find((e) => e.name === 'EventDispatch' && e.args?.data?.type === 'click' && e.ts >= forste.ts && e.ts <= forste.ts + KLIKK_VINDU_US)
     : undefined;
   const inndata = klikk ?? forste;
+  // Klikkets egen input delay (fra operativsystemets tidsstempel til «click» kjøres) er en del av ventetiden brukeren opplever.
+  // Event Timing for «click» bærer det tidsstempelet; det brukes som start når det ligger rett før «click»-dispatchen.
+  const klikkTid = inndata && inndata.args?.data?.type === 'click'
+    ? sorter.filter((e) => e.name === 'EventTiming' && e.ph === 'b' && e.args?.data?.type === 'click' && e.ts <= inndata.ts && e.ts >= inndata.ts - 100_000).pop()
+    : undefined;
+  const startTs = klikkTid?.ts ?? inndata?.ts;
   if (!inndata) return { ok: false, grunn: 'Fant ingen inndatahendelse (pointerdown/mousedown/keydown/click) i sporet.' };
 
   let endringTs: number;
@@ -101,7 +107,7 @@ export function analyser(events: SporHendelse[]): Analyse {
       e.ts <= inndata.ts + 1_000_000,
   );
   const hendelseTimingMs = et.length ? Math.max(...et.map((e) => Number(e.args.data.duration))) : null;
-  return { ok: true, ms: Math.round((ramme.slutt - inndata.ts) / 100) / 10, metode, inndataType: String(inndata.args.data.type), hendelseTimingMs };
+  return { ok: true, ms: Math.round((ramme.slutt - (startTs ?? inndata.ts)) / 100) / 10, metode, inndataType: String(inndata.args.data.type), hendelseTimingMs };
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {

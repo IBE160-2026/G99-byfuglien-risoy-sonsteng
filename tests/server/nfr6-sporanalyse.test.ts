@@ -33,6 +33,13 @@ describe('NFR-6 sporanalyse', () => {
     expect(analyser(forSent)).toMatchObject({ ok: true, inndataType: 'pointerdown' });
   });
 
+  it('starter ved klikkets tidsstempel (Event Timing) når det finnes, slik at klikkets input delay regnes med, men ikke holdetiden', () => {
+    const med = [dispatch('pointerdown', 1_000_000), ev('EventTiming', 'b', 1_080_000, { args: { data: { type: 'click', duration: 90 } } }), dispatch('click', 1_090_000), ev('PrePaint', 'X', 1_100_000), ...ramme('0x1', 1_130_000, 1_170_000, 'STATE_PRESENTED_ALL')];
+    expect(analyser(med)).toMatchObject({ ok: true, ms: 90, inndataType: 'click' }); // 1 170 000 − 1 080 000, ikke 80
+    const fjern = [dispatch('pointerdown', 1_000_000), ev('EventTiming', 'b', 500_000, { args: { data: { type: 'click', duration: 90 } } }), dispatch('click', 1_090_000), ev('PrePaint', 'X', 1_100_000), ...ramme('0x1', 1_130_000, 1_170_000, 'STATE_PRESENTED_ALL')];
+    expect(analyser(fjern)).toMatchObject({ ms: 80 }); // en Event Timing langt før klikket brukes ikke
+  });
+
   it('tastetrykk uten click måles fra keydown', () => {
     const tast = [dispatch('keydown', 1_000_000), ev('PrePaint', 'X', 1_020_000), ...ramme('0x1', 1_030_000, 1_050_000, 'STATE_PRESENTED_ALL')];
     expect(analyser(tast)).toMatchObject({ ok: true, ms: 50, inndataType: 'keydown' });

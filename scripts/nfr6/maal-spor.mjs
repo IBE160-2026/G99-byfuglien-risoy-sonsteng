@@ -88,7 +88,7 @@ try {
   }
   await page.getByRole('application').getByRole('button').nth(11).click();
   await page.waitForTimeout(800);
-  for (const [retning, til, ar, mnd] of [['Neste', 'Januar 2027', 2027, 1], ['Neste', 'Februar 2027', 2027, 2], ['Forrige', 'Januar 2027', 2027, 1]]) {
+  for (const [retning, til, ar, mnd] of [['Neste', 'Januar 2027', 2027, 1], ['Forrige', 'Desember 2026', 2026, 12], ['Neste', 'Januar 2027', 2027, 1]]) {
     await mal('N4', `${retning.toLowerCase()} måned → ${til}`, () => page.getByRole('navigation', { name: 'Måned' }).getByRole('button', { name: new RegExp(`^${retning} måned`) }).click(),
       { funksjon: manedFerdig, forventet: forventetManed(PLAN, ar, mnd) });
   }
