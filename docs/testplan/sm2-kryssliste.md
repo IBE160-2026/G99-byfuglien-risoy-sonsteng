@@ -57,3 +57,66 @@ Testplanen avsnitt 8. Generert 2026-12-08 fra `epics.md`, `sprint-status.yaml` o
 | C-6 | Lokal enkeltbrukerløsning uten innlogging | 1.1 (done) |  |  | |
 | C-7 | Dokument, dokumenttekst og kildeutdrag lagres ikke | 3.3a (done), 3.7a (done), 3.7b (backlog) | `server/analyse-ingen-skriving.test.ts`, `server/analyze-http.test.ts` |  | |
 | C-8 | Brukergrensesnitt på norsk bokmål | 1.1 (done) |  | Gjennomgang i SM-1 | |
+
+## Statusvurdering 2026-12-11 (forslag, ikke gruppeverifisert)
+
+Grunnlag: BMAD-status i `sprint-status.yaml` på `main` 2026-12-11 og krav-id-søk i `tests/` (pekepinn, ikke bevis). Rutenettet erstatter ikke «Resultat»-kolonnen over, som fylles ut av et gruppemedlem.
+
+- **Verifisert (automatisk):** alle tilknyttede stories er done og automatiske tester nevner kravet. Menneskelige sluttkontroller (SM-1, SM-4, C-5, formell NFR-6) gjenstår der de er påkrevd.
+- **Delvis:** minst én story er ikke done, eller kravet har en manuell kontroll som ikke er ført.
+- **Avventer:** minst én tilknyttet story er ikke bygget (backlog).
+
+| Krav | Vurdering | Grunnlag og det som gjenstår |
+| --- | --- | --- |
+| FR-1 | Verifisert (automatisk) | Alle stories done og tester nevner kravet |
+| FR-2 | Delvis | Story ikke done: 3.5 (review) |
+| FR-3 | Delvis | Story ikke done: 2.4 (review); ingen automatisk test funnet ved søk |
+| FR-4 | Verifisert (automatisk) | Alle stories done og tester nevner kravet |
+| FR-5 | Delvis | Story ikke done: 2.6 (review) |
+| FR-6 | Delvis | Story ikke done: 2.4 (review), 3.5 (review) |
+| FR-7 | Delvis | Story ikke done: 3.6 (review) |
+| FR-8 | Avventer | Story ikke bygget på main: 3.7b |
+| FR-9 | Avventer | Story ikke bygget på main: 3.7b |
+| FR-10 | Delvis | Story ikke done: 2.1 (review), 2.2 (in-progress); ingen automatisk test funnet ved søk |
+| FR-11 | Delvis | Story ikke done: 1.3 (review), 2.2 (in-progress), 2.6 (review) |
+| FR-12 | Delvis | Story ikke done: 1.4 (in-progress), 2.2 (in-progress), 2.3 (in-progress), 2.4 (review); ingen automatisk test funnet ved søk |
+| FR-13 | Delvis | Story ikke done: 1.4 (in-progress), 2.2 (in-progress), 2.3 (in-progress) |
+| FR-14 | Delvis | Story ikke done: 1.3 (review), 2.1 (review); ingen automatisk test funnet ved søk |
+| FR-15 | Avventer | Story ikke bygget på main: 3.8 |
+| FR-16 | Avventer | Story ikke bygget på main: 3.7b |
+| FR-17 | Delvis | Story ikke done: 4.1 (review), 4.4 (in-progress) |
+| FR-18 | Delvis | Story ikke done: 3.3b (review) |
+| FR-19 | Delvis | Story ikke done: 3.3b (review) |
+| FR-20 | Delvis | Story ikke done: 3.3b (review), 4.1 (review), 4.2 (in-progress) |
+| FR-21 | Delvis | Story ikke done: 3.4 (review); ingen automatisk test funnet ved søk |
+| FR-22 | Delvis | Story ikke done: 3.5 (review); ingen automatisk test funnet ved søk |
+| FR-23 | Avventer | Story ikke bygget på main: 3.7b |
+| FR-24 | Avventer | Story ikke bygget på main: 3.7b, 3.8 |
+| FR-25 | Avventer | Story ikke bygget på main: 3.7b |
+| FR-26 | Avventer | Story ikke bygget på main: 3.7b, 3.8 |
+| FR-27 | Delvis | Story ikke done: 3.4 (review); ingen automatisk test funnet ved søk |
+| FR-28 | Delvis | Story ikke done: 3.4 (review), 4.3 (in-progress) |
+| FR-29 | Avventer | Story ikke bygget på main: 3.7b, 3.8 |
+| FR-30 | Delvis | Story ikke done: 3.4 (review) |
+| NFR-1 | Avventer | Story ikke bygget på main: 3.7b |
+| NFR-2 | Delvis | Story ikke done: 4.1 (review), 4.2 (in-progress) |
+| NFR-3 | Delvis | Story ikke done: 4.2 (in-progress), 4.4 (in-progress) |
+| NFR-4 | Avventer | Story ikke bygget på main: 3.7b |
+| NFR-5 | Delvis | Story ikke done: 3.3b (review); ingen automatisk test funnet ved søk |
+| NFR-6 | Delvis | Story ikke done: 1.3 (review), 2.1 (review), 2.4 (review); ingen automatisk test funnet ved søk |
+| NFR-7 | Avventer | Story ikke bygget på main: 3.8 |
+| NFR-8 | Avventer | Story ikke bygget på main: 3.9 |
+| NFR-9 | Delvis | Story ikke done: 2.2 (in-progress), 2.3 (in-progress), 2.4 (review), 3.3b (review), 3.4 (review), 4.1 (review), 4.3 (in-progress) |
+| NFR-10 | Delvis | Story ikke done: 2.1 (review), 2.2 (in-progress), 4.1 (review), 4.2 (in-progress), 4.3 (in-progress); ingen automatisk test funnet ved søk |
+| C-1 | Avventer | Story ikke bygget på main: 3.9 |
+| C-2 | Delvis | Story ikke done: 4.1 (review), 4.4 (in-progress); ingen automatisk test funnet ved søk |
+| C-3 | Delvis | Story ikke done: 4.1 (review), 4.3 (in-progress) |
+| C-4 | Avventer | Story ikke bygget på main: 3.9 |
+| C-5 | Avventer | Story ikke bygget på main: 3.9 |
+| C-6 | Delvis | Alle stories done, men ingen test funnet ved søk på krav-id |
+| C-7 | Avventer | Story ikke bygget på main: 3.7b |
+| C-8 | Delvis | Automatiske tester finnes, men manuell kontroll er ikke ført: Gjennomgang i SM-1 |
+
+Sammendrag: Verifisert (automatisk) 2, Delvis 29, Avventer 17 av 48 krav.
+
+**Forhold rutenettet ikke fanger:** NFR-6 hviler på formell måling (automatisert metode godkjent, kjøres etter at samlet produkt er på `main`); NFR-7 og NFR-8 krever sjekklisten i 3.10; C-5 krever ekstern prøve; FR-12 og FR-13 henger på 1.4 (in-progress, projektorkontroll F9 ikke gjort); SM-1 og SM-4 er menneskelige tester som ikke er gjennomført.
