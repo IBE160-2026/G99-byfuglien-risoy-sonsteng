@@ -2,7 +2,7 @@
 title: 'Story 2.5: Redigere aktivitet'
 type: 'feature'
 created: '2026-12-04'
-status: 'review'
+status: 'done'
 baseline_commit: '62a687cc5f97fca668955766617e71a6605efdc6'
 route: 'dispatch'
 review_loop_iteration: 0
@@ -168,3 +168,5 @@ Blind Hunter, Edge Case Hunter og Verification Gap, 2026-12-05 (KI-review i bygg
 **Manual checks** (story-eier; ikke verifisert før resultat er notert):
 - Edge og Chrome: F3 → F4 → F3 med tastatur; synlig fokus; lagringsfeil og stoppet server; endring over årsskiftet; endringen finnes etter omstart
 - Narrator: «Endringene er lagret.», advarsel sammen med feltfeil, «Forkaste endringene?»
+
+**Avslutning (2026-12-08, godkjent av Lars):** Narrator-opplesningen av advarsel sammen med feltfeil er uverifisert og følges i Story 3.10; at endringen finnes etter omstart er verifisert automatisk (`activities-put.test.ts`). Ferdigkriteriene i AGENTS.md er oppfylt: akseptansekriteriene er verifisert automatisk eller manuelt med resultat notert, CI på `main` er grønn (`acc188b`), #28 er godkjent av Elias og merget, og KI-loggene for storyarbeidet er kontrollert. Parallellsporloggen (#36), som dekker synk- og dokumentasjonsmerger, venter fortsatt på kontroll. Sprintstatus: `done`.

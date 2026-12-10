@@ -1,0 +1,836 @@
+{
+  "formatversjon": 1,
+  "dokument": {
+    "fil": "TEST-03_OPO_Vinterutdanning_U49_2027_FIKTIV.docx",
+    "sha256": "0d726f3cf402c6f36121a36199db6505f69b13bd8f6689bcb65bb4bd1d294f0a",
+    "beskrivelse": "OPO for vinterutdanning uke 49 2027 (.docx). Mange frister; relativ dato (fredag); TBD-opplysning; dagsprogram i vedlegg som er flatet ut."
+  },
+  "metadata": {
+    "dokumentfil": "TEST-03_OPO_Vinterutdanning_U49_2027_FIKTIV.docx",
+    "fil_sha256": "b0aa0978bcf2fb3b46cbc4b17012195797a194cff3c61ba5fbb3ed6266f89c65",
+    "tekst_sha256_sammenligningsnokkel": "0d726f3cf402c6f36121a36199db6505f69b13bd8f6689bcb65bb4bd1d294f0a",
+    "tegn_renset": 8717,
+    "tekst_hash_status": "foreløpig / ulåst (testplan §7.2)",
+    "tekstgrunnlag": "TEST-03_OPO_Vinterutdanning_U49_2027_FIKTIV.uttrukket.txt",
+    "fasitversjon": "0.3",
+    "status": "faglig godkjent av Lars Tellef Risøy 2026-12-06; teknisk avklaring med Elias avventer",
+    "utarbeidet_med": "Menneskelig godkjent, KI-assistert og kvalitetssikret referansefasit (Claude-utkast og -revisjoner, ChatGPT som beslutningsstøtte, faglige beslutninger F1–F29 av Lars). Ikke uavhengig av KI. Ingen demo-svar, manifest eller modellresultater brukt.",
+    "formatnotater": [
+      "Maskinlesbar fasit følger beslutningsgrunnlag §4 + testplan §7; faglige vurderingsnotat, grensetilfeller, merknader, kildefeil og begrunnelser for utelatelser ligger i TEST-0X.kontrollgrunnlag.json.",
+      "Statuser: ok, usikker, manglende. ugyldig brukes ikke (§4.1, B23). Kildefeil (D24) bevart som dokumentet står."
+    ],
+    "faglig_status": "godkjent",
+    "faglig_godkjent_av": "Lars Tellef Risøy",
+    "dato_godkjenning": "2026-12-06",
+    "beslutningsgrunnlag": "F1–F29",
+    "antall_aktiviteter_totalt": 91,
+    "antall_aktiviteter_fordeling": "20/24/20/27",
+    "teknisk_status": "avventer avklaring med Elias",
+    "publiseringsstatus": "ikke publisert",
+    "merknad_endringer": "Ingen ytterligere faglige endringer uten Lars sin godkjenning."
+  },
+  "laget_av": "Lars Tellef Risøy (faglig eier), KI-assistert",
+  "dato": "2026-12-06",
+  "aktiviteter": [
+    {
+      "id": "C1",
+      "tittel": {
+        "verdi": "Vinterutdanning",
+        "status": "ok",
+        "akseptert": [
+          "Felles vinterutdanning",
+          "Vinterutdanning uke 49"
+        ]
+      },
+      "ansvarsomrade": {
+        "verdi": "ØVKP",
+        "status": "ok",
+        "akseptert": [
+          "Øvingskompaniet"
+        ]
+      },
+      "startdato": {
+        "verdi": "2027-12-07",
+        "status": "ok",
+        "datotype": "fullstendig",
+        "akseptert": []
+      },
+      "sluttdato": {
+        "verdi": "2027-12-09",
+        "status": "ok",
+        "datotype": "fullstendig",
+        "akseptert": []
+      },
+      "kategori": {
+        "verdi": "U",
+        "status": "ok",
+        "akseptert": []
+      },
+      "frist": false,
+      "kildeankre": [
+        "ØVKP skal gjennomføre vinterutdanning for ansatte og soldater 7.–9. desember 2027",
+        "Fase 2 – Gjennomføring (07.–09.12.2027)."
+      ]
+    },
+    {
+      "id": "C2",
+      "tittel": {
+        "verdi": "Instruktør- og koordineringsmøte",
+        "status": "ok",
+        "akseptert": [
+          "Instruktør- og koordineringsmøtet"
+        ]
+      },
+      "ansvarsomrade": {
+        "verdi": "Øvingsleder",
+        "status": "ok",
+        "akseptert": [
+          "ØL",
+          "Øvingsleder (ØL)"
+        ]
+      },
+      "startdato": {
+        "verdi": "2027-12-06",
+        "status": "ok",
+        "datotype": "fullstendig",
+        "akseptert": []
+      },
+      "sluttdato": {
+        "verdi": "2027-12-06",
+        "status": "ok",
+        "datotype": "fullstendig",
+        "akseptert": []
+      },
+      "kategori": {
+        "verdi": "M",
+        "status": "ok",
+        "akseptert": []
+      },
+      "frist": false,
+      "kildeankre": [
+        "Fasen avsluttes med instruktør- og koordineringsmøte mandag 06.12.2027 i Nordgløtt undervisningsbygg",
+        "Gjennomfør instruktør- og koordineringsmøte mandag 06.12.2027.",
+        "Kontaktliste for instruktører distribueres på instruktør- og koordineringsmøtet 06.12.2027."
+      ]
+    },
+    {
+      "id": "C3",
+      "tittel": {
+        "verdi": "Beslutningspunkt om utendørsdel",
+        "status": "ok",
+        "akseptert": [
+          "Beslutningspunkt utendørsdel"
+        ]
+      },
+      "ansvarsomrade": {
+        "verdi": "Øvingsleder",
+        "status": "ok",
+        "akseptert": [
+          "ØL"
+        ]
+      },
+      "startdato": {
+        "verdi": "2027-12-08",
+        "status": "ok",
+        "datotype": "fullstendig",
+        "akseptert": []
+      },
+      "sluttdato": {
+        "verdi": "2027-12-08",
+        "status": "ok",
+        "datotype": "fullstendig",
+        "akseptert": []
+      },
+      "kategori": {
+        "verdi": "M",
+        "status": "usikker",
+        "akseptert": []
+      },
+      "frist": false,
+      "kildeankre": [
+        "Beslutningspunkt. Onsdag 08.12.2027 beslutter ØL om utendørsdelen gjennomføres som planlagt"
+      ]
+    },
+    {
+      "id": "C4",
+      "tittel": {
+        "verdi": "Kartlegge vinterinstruktører",
+        "status": "ok",
+        "akseptert": [
+          "Kartlegging av vinterinstruktører"
+        ]
+      },
+      "ansvarsomrade": {
+        "verdi": "Utd.bef",
+        "status": "ok",
+        "akseptert": [
+          "Utdanningsbefal"
+        ]
+      },
+      "startdato": {
+        "verdi": "2027-11-12",
+        "status": "ok",
+        "datotype": "fullstendig",
+        "akseptert": []
+      },
+      "sluttdato": {
+        "verdi": "2027-11-12",
+        "status": "ok",
+        "datotype": "fullstendig",
+        "akseptert": []
+      },
+      "kategori": {
+        "verdi": "P",
+        "status": "ok",
+        "akseptert": []
+      },
+      "frist": true,
+      "kildeankre": [
+        "Kartlegg kompaniets vinterinstruktører innen 12.11.2027"
+      ]
+    },
+    {
+      "id": "C5",
+      "tittel": {
+        "verdi": "Utarbeide dagsprogram, leksjonsplan og pakkplan",
+        "status": "ok",
+        "akseptert": [
+          "Dagsprogram, leksjonsplan og pakkplan"
+        ]
+      },
+      "ansvarsomrade": {
+        "verdi": "Utd.bef",
+        "status": "ok",
+        "akseptert": [
+          "Utdanningsbefal"
+        ]
+      },
+      "startdato": {
+        "verdi": "2027-11-19",
+        "status": "ok",
+        "datotype": "fullstendig",
+        "akseptert": []
+      },
+      "sluttdato": {
+        "verdi": "2027-11-19",
+        "status": "ok",
+        "datotype": "fullstendig",
+        "akseptert": []
+      },
+      "kategori": {
+        "verdi": "M",
+        "status": "ok",
+        "akseptert": []
+      },
+      "frist": true,
+      "kildeankre": [
+        "Utarbeid detaljert dagsprogram, leksjonsplan og felles pakkplan innen 19.11.2027."
+      ]
+    },
+    {
+      "id": "C6",
+      "tittel": {
+        "verdi": "Legge frem samlet status og erfaringer for Sjef ØVKP",
+        "status": "ok",
+        "akseptert": [
+          "Samlet status for Sjef ØVKP"
+        ]
+      },
+      "ansvarsomrade": {
+        "verdi": "Utd.bef",
+        "status": "ok",
+        "akseptert": [
+          "Utdanningsbefal"
+        ]
+      },
+      "startdato": {
+        "verdi": "2027-12-22",
+        "status": "ok",
+        "datotype": "fullstendig",
+        "akseptert": []
+      },
+      "sluttdato": {
+        "verdi": "2027-12-22",
+        "status": "ok",
+        "datotype": "fullstendig",
+        "akseptert": []
+      },
+      "kategori": {
+        "verdi": "F",
+        "status": "ok",
+        "akseptert": []
+      },
+      "frist": true,
+      "kildeankre": [
+        "Sammenstill troppenes rapporter og legg frem samlet status, gjenstående MÅ-utdanning per tropp og erfaringer for Sjef ØVKP innen 22.12.2027."
+      ]
+    },
+    {
+      "id": "C7",
+      "tittel": {
+        "verdi": "Avklare funksjoner som må ivaretas under gjennomføringen",
+        "status": "ok",
+        "akseptert": [
+          "Avklare funksjoner"
+        ]
+      },
+      "ansvarsomrade": {
+        "verdi": "NK KP",
+        "status": "ok",
+        "akseptert": []
+      },
+      "startdato": {
+        "verdi": "2027-11-10",
+        "status": "ok",
+        "datotype": "fullstendig",
+        "akseptert": []
+      },
+      "sluttdato": {
+        "verdi": "2027-11-10",
+        "status": "ok",
+        "datotype": "fullstendig",
+        "akseptert": []
+      },
+      "kategori": {
+        "verdi": "M",
+        "status": "ok",
+        "akseptert": []
+      },
+      "frist": true,
+      "kildeankre": [
+        "Avklar innen 10.11.2027 hvilke funksjoner som må ivaretas under gjennomføringen, og meld dette til troppene og Utd.bef."
+      ]
+    },
+    {
+      "id": "C8",
+      "tittel": {
+        "verdi": "Avklare undervisningsområde",
+        "status": "ok",
+        "akseptert": [
+          "Undervisningsområde avklares"
+        ]
+      },
+      "ansvarsomrade": {
+        "verdi": "Øvingsleder",
+        "status": "ok",
+        "akseptert": [
+          "ØL"
+        ]
+      },
+      "startdato": {
+        "verdi": "2027-12-03",
+        "status": "ok",
+        "datotype": "fullstendig",
+        "akseptert": []
+      },
+      "sluttdato": {
+        "verdi": "2027-12-03",
+        "status": "ok",
+        "datotype": "fullstendig",
+        "akseptert": []
+      },
+      "kategori": {
+        "verdi": "M",
+        "status": "ok",
+        "akseptert": []
+      },
+      "frist": true,
+      "kildeankre": [
+        "Avklar undervisningsområde sammen med hovedinstruktørene innen 03.12.2027."
+      ]
+    },
+    {
+      "id": "C9",
+      "tittel": {
+        "verdi": "Utarbeide og fremlegge risikovurdering",
+        "status": "ok",
+        "akseptert": [
+          "Risikovurdering"
+        ]
+      },
+      "ansvarsomrade": {
+        "verdi": "Øvingsleder",
+        "status": "ok",
+        "akseptert": [
+          "ØL"
+        ]
+      },
+      "startdato": {
+        "verdi": "2027-12-03",
+        "status": "ok",
+        "datotype": "fullstendig",
+        "akseptert": []
+      },
+      "sluttdato": {
+        "verdi": "2027-12-03",
+        "status": "ok",
+        "datotype": "fullstendig",
+        "akseptert": []
+      },
+      "kategori": {
+        "verdi": "F",
+        "status": "ok",
+        "akseptert": []
+      },
+      "frist": true,
+      "kildeankre": [
+        "Utarbeid risikovurdering og fremlegg den for godkjenning innen 03.12.2027."
+      ]
+    },
+    {
+      "id": "C10",
+      "tittel": {
+        "verdi": "Melde deltakere til Utd.bef",
+        "status": "ok",
+        "akseptert": [
+          "Meld deltakere"
+        ]
+      },
+      "ansvarsomrade": {
+        "verdi": "Troppene",
+        "status": "ok",
+        "akseptert": [
+          "TR1, TR2 og TR3",
+          "Troppene (TR1, TR2 og TR3)"
+        ]
+      },
+      "startdato": {
+        "verdi": "2027-11-12",
+        "status": "ok",
+        "datotype": "fullstendig",
+        "akseptert": []
+      },
+      "sluttdato": {
+        "verdi": "2027-11-12",
+        "status": "ok",
+        "datotype": "fullstendig",
+        "akseptert": []
+      },
+      "kategori": {
+        "verdi": "F",
+        "status": "ok",
+        "akseptert": []
+      },
+      "frist": true,
+      "kildeankre": [
+        "Meld deltakere til Utd.bef innen 12.11.2027 med kategori (ansatt/soldat) og kjent vinterkompetansenivå."
+      ]
+    },
+    {
+      "id": "C11",
+      "tittel": {
+        "verdi": "KTS av personlig vinterutrustning",
+        "status": "ok",
+        "akseptert": [
+          "Kontroll av personlig vinterutrustning"
+        ]
+      },
+      "ansvarsomrade": {
+        "verdi": "Troppene",
+        "status": "ok",
+        "akseptert": [
+          "TR1, TR2 og TR3"
+        ]
+      },
+      "startdato": {
+        "verdi": "2027-12-03",
+        "status": "ok",
+        "datotype": "fullstendig",
+        "akseptert": []
+      },
+      "sluttdato": {
+        "verdi": "2027-12-03",
+        "status": "ok",
+        "datotype": "fullstendig",
+        "akseptert": []
+      },
+      "kategori": {
+        "verdi": "L",
+        "status": "ok",
+        "akseptert": [
+          "E"
+        ]
+      },
+      "frist": true,
+      "kildeankre": [
+        "Gjennomfør KTS av personlig vinterutrustning innen 03.12.2027.",
+        "Troppene kontrollerer personlig utrustning og gjør seg KTS."
+      ]
+    },
+    {
+      "id": "C12",
+      "tittel": {
+        "verdi": "Registrere og rapportere gjennomførte leksjoner",
+        "status": "ok",
+        "akseptert": [
+          "Rapportere gjennomførte leksjoner"
+        ]
+      },
+      "ansvarsomrade": {
+        "verdi": "Troppene",
+        "status": "ok",
+        "akseptert": [
+          "TR1, TR2 og TR3"
+        ]
+      },
+      "startdato": {
+        "verdi": "2027-12-17",
+        "status": "ok",
+        "datotype": "fullstendig",
+        "akseptert": []
+      },
+      "sluttdato": {
+        "verdi": "2027-12-17",
+        "status": "ok",
+        "datotype": "fullstendig",
+        "akseptert": []
+      },
+      "kategori": {
+        "verdi": "F",
+        "status": "ok",
+        "akseptert": []
+      },
+      "frist": true,
+      "kildeankre": [
+        "Registrer gjennomførte leksjoner per person og rapporter innen 17.12.2027 til Utd.bef, jf. SO 27004."
+      ]
+    },
+    {
+      "id": "C13",
+      "tittel": {
+        "verdi": "Forpleining: matpakker for utendørsutdanningen",
+        "status": "ok",
+        "akseptert": [
+          "Forpleining med matpakker",
+          "Matpakker for utendørsutdanningen"
+        ]
+      },
+      "ansvarsomrade": {
+        "verdi": "Adm.bef",
+        "status": "ok",
+        "akseptert": [
+          "Adm. bef"
+        ]
+      },
+      "startdato": {
+        "verdi": "2027-12-08",
+        "status": "ok",
+        "datotype": "uten-aar",
+        "akseptert": []
+      },
+      "sluttdato": {
+        "verdi": "2027-12-09",
+        "status": "ok",
+        "datotype": "uten-aar",
+        "akseptert": []
+      },
+      "kategori": {
+        "verdi": "L",
+        "status": "ok",
+        "akseptert": []
+      },
+      "frist": false,
+      "kildeankre": [
+        "Planlegg forpleining, herunder matpakker for utendørsutdanningen fra onsdag 08.12 til torsdag 09.12.",
+        "Forpleining. Ordinær forpleining tirsdag. Matpakker onsdag og torsdag."
+      ]
+    },
+    {
+      "id": "C14",
+      "tittel": {
+        "verdi": "Melde soldatene ut av ordinær lunsjservering",
+        "status": "ok",
+        "akseptert": [
+          "Utmelding fra lunsjservering"
+        ]
+      },
+      "ansvarsomrade": {
+        "verdi": "Troppene",
+        "status": "ok",
+        "akseptert": [
+          "TR1, TR2 og TR3"
+        ]
+      },
+      "startdato": {
+        "verdi": null,
+        "status": "manglende",
+        "akseptert": [],
+        "datotype": "ingen"
+      },
+      "sluttdato": {
+        "verdi": null,
+        "status": "manglende",
+        "akseptert": [],
+        "datotype": "ingen"
+      },
+      "kategori": {
+        "verdi": "P",
+        "status": "ok",
+        "akseptert": []
+      },
+      "frist": false,
+      "kildeankre": [
+        "Meld soldatene ut av ordinær lunsjservering fra onsdag 08.12 til torsdag 09.12."
+      ]
+    },
+    {
+      "id": "C15",
+      "tittel": {
+        "verdi": "Re-KTS og erfaringsgjennomgang",
+        "status": "ok",
+        "akseptert": [
+          "Re-KTS",
+          "Re-KTS og erfaringsgjennomgang i lag"
+        ]
+      },
+      "ansvarsomrade": {
+        "verdi": "Øvingsleder",
+        "status": "usikker",
+        "akseptert": [
+          "ØL"
+        ]
+      },
+      "startdato": {
+        "verdi": "2027-12-10",
+        "status": "usikker",
+        "akseptert": [
+          "2027-12-09"
+        ],
+        "datotype": "ingen"
+      },
+      "sluttdato": {
+        "verdi": "2027-12-10",
+        "status": "usikker",
+        "akseptert": [
+          "2027-12-09"
+        ],
+        "datotype": "ingen"
+      },
+      "kategori": {
+        "verdi": "L",
+        "status": "ok",
+        "akseptert": [
+          "E"
+        ]
+      },
+      "frist": false,
+      "kildeankre": [
+        "Fase 3 starter fredag morgen med Re-KTS av lagsmateriell og personlig utrustning, før det gjennomføres erfaringsgjennomgang i lagene.",
+        "Re-KTS og innlevering",
+        "Erfaringsgjennomgang i lag"
+      ]
+    },
+    {
+      "id": "C16",
+      "tittel": {
+        "verdi": "Orientere instruktørene om sikkerhetsbestemmelser",
+        "status": "ok",
+        "akseptert": [
+          "Orientering om sikkerhetsbestemmelser"
+        ]
+      },
+      "ansvarsomrade": {
+        "verdi": "Øvingsleder",
+        "status": "ok",
+        "akseptert": [
+          "ØL"
+        ]
+      },
+      "startdato": {
+        "verdi": null,
+        "status": "manglende",
+        "datotype": "ingen",
+        "akseptert": []
+      },
+      "sluttdato": {
+        "verdi": null,
+        "status": "manglende",
+        "datotype": "ingen",
+        "akseptert": []
+      },
+      "kategori": {
+        "verdi": "M",
+        "status": "usikker",
+        "akseptert": [
+          "U"
+        ]
+      },
+      "frist": false,
+      "kildeankre": [
+        "ØL orienterer instruktørene om sikkerhetsbestemmelser før oppstart."
+      ]
+    },
+    {
+      "id": "C17",
+      "tittel": {
+        "verdi": "Evaluering av utdanningen",
+        "status": "ok",
+        "akseptert": [
+          "Evaluering av vinterutdanningen",
+          "Evaluering"
+        ]
+      },
+      "ansvarsomrade": {
+        "verdi": "",
+        "status": "manglende",
+        "akseptert": []
+      },
+      "startdato": {
+        "verdi": "2027-12-10",
+        "status": "usikker",
+        "akseptert": [],
+        "datotype": "ingen"
+      },
+      "sluttdato": {
+        "verdi": "2027-12-10",
+        "status": "usikker",
+        "akseptert": [],
+        "datotype": "ingen"
+      },
+      "kategori": {
+        "verdi": "E",
+        "status": "ok",
+        "akseptert": []
+      },
+      "frist": false,
+      "kildeankre": [
+        "Fasen avsluttes med evaluering av utdanningen."
+      ]
+    },
+    {
+      "id": "C18",
+      "tittel": {
+        "verdi": "Utarbeide registreringsliste for gjennomførte leksjoner",
+        "status": "ok",
+        "akseptert": [
+          "Registreringsliste for gjennomførte leksjoner"
+        ]
+      },
+      "ansvarsomrade": {
+        "verdi": "Utd.bef",
+        "status": "ok",
+        "akseptert": [
+          "Utdanningsbefal"
+        ]
+      },
+      "startdato": {
+        "verdi": null,
+        "status": "manglende",
+        "akseptert": [],
+        "datotype": "ingen"
+      },
+      "sluttdato": {
+        "verdi": null,
+        "status": "manglende",
+        "akseptert": [],
+        "datotype": "ingen"
+      },
+      "kategori": {
+        "verdi": "M",
+        "status": "ok",
+        "akseptert": []
+      },
+      "frist": false,
+      "kildeankre": [
+        "Utarbeid registreringsliste for gjennomførte leksjoner per person."
+      ]
+    },
+    {
+      "id": "C19",
+      "tittel": {
+        "verdi": "Planlegge og gjennomføre gjenstående MÅ-utdanning",
+        "status": "ok",
+        "akseptert": [
+          "Gjenstående MÅ-utdanning",
+          "Planlegge gjenstående MÅ-utdanning"
+        ]
+      },
+      "ansvarsomrade": {
+        "verdi": "Troppene",
+        "status": "ok",
+        "akseptert": [
+          "TR1, TR2 og TR3"
+        ]
+      },
+      "startdato": {
+        "verdi": null,
+        "status": "manglende",
+        "akseptert": [],
+        "datotype": "ingen"
+      },
+      "sluttdato": {
+        "verdi": null,
+        "status": "manglende",
+        "akseptert": [],
+        "datotype": "ingen"
+      },
+      "kategori": {
+        "verdi": "U",
+        "status": "ok",
+        "akseptert": []
+      },
+      "frist": false,
+      "kildeankre": [
+        "Planlegg gjenstående MÅ-utdanning iht. SO 27004, slik at den er gjennomført før neste vinterkurs.",
+        "Gjenstående MÅ-utdanning gjennomføres av troppene iht. SO 27004."
+      ]
+    },
+    {
+      "id": "C20",
+      "tittel": {
+        "verdi": "Kontroll av personlig utrustning",
+        "status": "ok",
+        "akseptert": [
+          "Kontroll av personlig utrustning (Fase 2)"
+        ]
+      },
+      "ansvarsomrade": {
+        "verdi": "",
+        "status": "manglende",
+        "akseptert": []
+      },
+      "startdato": {
+        "verdi": "2027-12-07",
+        "status": "ok",
+        "akseptert": [],
+        "datotype": "ingen"
+      },
+      "sluttdato": {
+        "verdi": "2027-12-07",
+        "status": "ok",
+        "akseptert": [],
+        "datotype": "ingen"
+      },
+      "kategori": {
+        "verdi": "L",
+        "status": "ok",
+        "akseptert": [
+          "E"
+        ]
+      },
+      "frist": false,
+      "kildeankre": [
+        "Deretter gjennomføres kontroll av personlig utrustning.",
+        "Kontroll av personlig utrustning"
+      ]
+    }
+  ],
+  "ikke_aktiviteter": [
+    "Alt personell skal ha grunnleggende vinterkompetanse.",
+    "Vinterutdanningen gjennomføres i tre faser.",
+    "Fase 1 – Forberedelser (frem til 06.12.2027).",
+    "Fase 2 starter tirsdag inne i garnison med fellesleksjoner om ledelse, bekledning og egenomsorg.",
+    "Onsdag formiddag benyttes til å utbedre mangler og til fellesleksjoner om kaldvær, ernæring og væskeinntak.",
+    "Torsdag gjennomføres repetisjon og praktiske oppgaver i lagsrammen.",
+    "Fasen avsluttes med at troppene gjør seg klar til Re-KTS og tørker personlig utrustning og vått materiell.",
+    "Gjennomfør vinterutdanning iht. pkt. 3.2.",
+    "Beslutt gjennomføring av utendørsdelen iht. pkt. 3.2.",
+    "Led gjennomføringen på vegne av Sjef ØVKP.",
+    "Koordiner transportbehov med troppene.",
+    "Støtt troppene med supplering av personlig vinterutrustning og undervisningsmateriell.",
+    "Koordiner vinterutdanningen mot kompaniets øvrige utdanningsaktiviteter.",
+    "Still vinterinstruktører til disposisjon iht. Utd.befs fordeling.",
+    "Personell som ikke deltar, skal gjennomføre tilsvarende utdanning i troppens regi.",
+    "Hovedinstruktørene forbereder og gjennomfører fellesleksjoner og demonstrasjoner."
+  ]
+}
