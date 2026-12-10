@@ -316,3 +316,4 @@ Rettingen av krasjen hadde en feilende test først. De tre testhullene er prøvd
 - low: stripen annonseres ved årbytte; gammel lagringsmelding blir stående (den navngir aktiviteten); bakgrunnen kan rulle; måling bare ved ny rendring og vindusendring.
 - low: modalen lukkes under «henter» og svaret viser at aktiviteten er lagret, uten melding — matrisen fastsetter lukking uten melding.
 
+**Avslutning (2026-12-08, godkjent av Lars):** N4 og projektor følges i Story 3.10. Ferdigkriteriene i AGENTS.md er oppfylt: akseptansekriteriene er verifisert automatisk eller manuelt med resultat notert, CI på `main` er grønn (`acc188b`), #14 er godkjent av Elias og merget, og KI-loggene for storyarbeidet er kontrollert. Parallellsporloggen (#36), som dekker synk- og dokumentasjonsmerger, venter fortsatt på kontroll. Sprintstatus: `done`.

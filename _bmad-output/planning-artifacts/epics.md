@@ -147,14 +147,14 @@ Dette dokumentet bryter ned kravene i PRD-en, UX-spesifikasjonen (DESIGN.md + EX
 - UX-DR7: Feltstatusmelding direkte under feltet: «! Må rettes:» + årsak (4 px heltrukken ramme, blokkerende) og «? Kontroller:» + årsak (1 px stiplet ramme, ikke-blokkerende); validering ved forlatt felt og ved lagring; avhengige felt vurderes på nytt.
 - UX-DR8: Feiloppsummering øverst («! N felt må rettes før lagring:»), feltnavn som lenker som flytter fokus; i F4 flyttes fokus til første relevante feil.
 - UX-DR9: Modal/dialog: én aktiv modal om gangen; F3, F4 og F5 deler modal (F4/F5 erstatter innholdet); fokus holdes inne og returneres til utløsende element; Esc = trygt valg (ikke under analyse i F6); trygt valg først/til venstre, destruktiv handling til høyre; dempet bakgrunn.
-- UX-DR10: Meldingsstripe i full bredde under toppfeltet, aria-live, flytter ikke fokus, forsvinner ikke automatisk, «Lukk».
+- UX-DR10: Meldingsstripe i full bredde under toppfeltet, aria-live, flytter ikke fokus, forsvinner ikke automatisk, «Lukk». «Lukk» med tastatur gir fokus til «Ny aktivitet»; museklikk lukker uten å flytte fokus, og rulleposisjonen beholdes (besluttet av Lars 2026-12-08).
 - UX-DR11: Kategorimerke: pille med bokstavkode (og antall i F1); ingen kategorifarger.
 - UX-DR12: Tekstlenke: understreket; pil bare når lenken bytter flate.
 
 **F1 Årsvisning**
 
 - UX-DR13: Årshjulsirkel: SVG-sirkel med 12 like sektorer, januar øverst, med klokka; per sektor månedsnavn, antall unike aktiviteter og inntil to kategorimerker (største kategorier, likt antall sortert Ø, U, S, M, P, L, E, F, A) + «+N øvrige aktiviteter» slik at merketall + N = månedens antall; måned med 0 viser «0» og «Ingen aktiviteter»; kalenderåret i sentrum (aldri sum); forklaring av at summen av månedstall kan overstige antall aktiviteter.
-- UX-DR14: Alltid synlig, kompakt tegnforklaring med alle ni koder og fulle navn ved siden av hjulet.
+- UX-DR14: Alltid synlig, kompakt tegnforklaring med alle ni koder og fulle navn ved siden av hjulet; ved vindusbredder under 1580 px kan den stå under teksten, uten overlapp og med bevart lesbarhet (besluttet av Lars 2026-12-08; gruppegodkjenning åpen).
 - UX-DR15: Hjulets tastaturmodell: ett tabulatorstopp, piltaster flytter fokus mellom måneder, Home/End = januar/desember, Enter/Space åpner F2; klikk åpner F2 direkte; tilgjengelig navn per måned med hele fordelingen («Mars 2026, 20 aktiviteter: U 4, M 4, …»).
 - UX-DR16: Kalenderårvelger «◀ 2025 | 2026 | 2027 ▶» uten fast grense; sist besøkte måned nøytralt markert ved retur fra F2.
 - UX-DR17: Tomt kalenderår: hjulet beholder 12 måneder med «0» og meldingen «Ingen aktiviteter er lagt inn i ‹år›».
@@ -164,7 +164,7 @@ Dette dokumentet bryter ned kravene i PRD-en, UX-spesifikasjonen (DESIGN.md + EX
 - UX-DR18: Månedsrutenett: ukenummerkolonne + mandag–søndag; alle ISO-uker som berører måneden; dager utenfor måneden i panelfarge med dempet dato; bare aktiviteter som berører kalendermåneden (M6-1).
 - UX-DR19: Aktivitetsblokk «Tittel [Kode]»; maks to per dag, deretter knappen «+N flere»; flerukesaktiviteter som én blokk per ukerad med «forts. →» / «← forts.», telles én gang.
 - UX-DR20: Månedsnavigasjon «◀ Februar 2026 | Mars 2026 | April 2026 ▶» + «Til årsvisning (2026)»; direkte visningsbytte uten zoomanimasjon; tydelig overskrift og fokus.
-- UX-DR21: Dagsoversikt: utvidbar liste i F2 (ikke modal), overskrift «Onsdag 18. mars 2026 – 5 aktiviteter», rad = tittel / datoer · kode, fullt kategorinavn i tilgjengelig tekst, «Lukk»; Esc/Lukk gir fokus tilbake til «+N flere».
+- UX-DR21: Dagsoversikt: utvidbar liste i F2 (ikke modal), overskrift «Onsdag 18. mars 2026 – 5 aktiviteter», rad = tittel / datoer · kode, samme tekst og fullt kategorinavn i tilgjengelig navn, «Lukk»; Esc/Lukk gir fokus tilbake til «+N flere».
 - UX-DR22: Tom måned: rutenettet vises med tydelig melding.
 
 **F3–F5 Aktivitetsdetaljer, skjema, sletting**
@@ -573,7 +573,7 @@ So that troppsledelsen ser hva som skjer når, også på projektor og uten farge
 
 **Given** F1
 **When** hjulet vises
-**Then** en alltid synlig, kompakt tegnforklaring med overskrift står ved siden av hjulet og viser alle ni kodene med fulle navn i kategorilistens rekkefølge, også når valgt år er tomt
+**Then** en alltid synlig, kompakt tegnforklaring med overskrift står ved siden av hjulet og viser alle ni kodene med fulle navn i kategorilistens rekkefølge, også når valgt år er tomt; ved vindusbredder under 1580 px kan den stå under teksten, uten overlapp og med bevart lesbarhet (besluttet av Lars 2026-12-08; gruppegodkjenning åpen)
 
 **Given** kategorimerkene
 **When** de vises
@@ -875,7 +875,7 @@ So that jeg ser hva som skjer hvilke dager, også for øvelser som går over fle
 **Given** en lagret aktivitet «Skyteøvelse», kategori Ø, 24.03.2026–24.03.2026
 **When** F2 viser mars 2026
 **Then** dagcellen 24.03 i «Uke 13» viser blokken «Skyteøvelse [Ø]»
-**And** blokken har et tilgjengelig navn med tittel, fullt kategorinavn og datoer, f.eks. «Skyteøvelse, Øvelser og oppdrag, 24.03.2026»
+**And** blokken har et tilgjengelig navn med tittel og kategorikode slik de vises, deretter fullt kategorinavn og datoer, f.eks. «Skyteøvelse [Ø], Øvelser og oppdrag, 24.03.2026»
 
 **Given** aktiviteten «Vinterøvelse» (Ø) 02.03.2026–13.03.2026
 **When** F2 viser mars 2026
@@ -952,7 +952,7 @@ So that jeg finner hver aktivitet selv når dagen har flere enn to.
 **Given** dagsoversikten for 18.03.2026 er åpen
 **When** radene vises
 **Then** hver rad har tittel på første linje og datoer og kode på neste, f.eks. «Førstehjelpskurs» / «18.03.2026 – 19.03.2026 · [U]» og «Koordineringsmøte» / «18.03.2026 · [M]»
-**And** radens tilgjengelige tekst har fullt kategorinavn (f.eks. «Utdanning og trening»)
+**And** radens tilgjengelige navn har de to synlige linjene med kategorikoden, deretter fullt kategorinavn, f.eks. «Førstehjelpskurs, 18.03.2026 – 19.03.2026 · [U], Utdanning og trening»
 **And** hver rad er et fokuserbart element som kan nås med Tab
 
 **Given** dagsoversikten er åpnet fra «+3 flere»
@@ -1412,8 +1412,8 @@ So that jeg enten får aktivitetsforslag eller vet hva som er galt, uten at plan
 **Then** svaret har formen `{ code, message }`, og `message` er den norske teksten for koden fra feilkodemodulen i `shared/`, som klienten også bruker:
 - `FILE_TOO_LARGE` og `TEXT_TOO_LONG`: «Dokumentet er for stort til å behandles. Velg et mindre dokument.»
 - `UNSUPPORTED_FORMAT`, `DOCUMENT_UNREADABLE` og `NO_TEXT`: «Dokumentet kan ikke leses. Skannede PDF-er og bilder støttes ikke. Bruk .docx eller tekstbasert PDF.»
-- `DEMO_UNKNOWN_DOCUMENT`: melding om at dokumentet ikke er et støttet testdokument i demo-modus, at ingen forslag er laget og at planen er uendret [FORELØPIG]
-- `ANALYSIS_BUSY`: melding om at en annen analyse pågår, og at brukeren kan prøve igjen [FORELØPIG]
+- `DEMO_UNKNOWN_DOCUMENT`: «Dokumentet støttes ikke i demo-modus. Planen er uendret. Velg et av de fiktive testdokumentene i mappen «testdata».» (godkjent av Sebastian 2026-12-06, Story 3.3b); svaret inneholder ingen forslag
+- `ANALYSIS_BUSY`: «En annen analyse pågår. Vent til den er ferdig, og velg «Prøv igjen». Planen er uendret.» (godkjent av Sebastian 2026-12-06, Story 3.3b)
 - `ANALYSIS_FAILED`: «Analysen kunne ikke gjennomføres. Språkmodellen svarte ikke eller ga et ugyldig svar. Planen er uendret. Demo-modus finnes for støttede testdokumenter.»
 - `MODEL_NOT_CONFIGURED`: én samordnet melding som sier at språkmodellen ikke er satt opp, viser til README for modell og API-nøkkel, sier at planen er uendret og avsluttes med «Demo-modus finnes for støttede testdokumenter.» (for eksempel «Analysen kunne ikke gjennomføres fordi språkmodellen ikke er satt opp. Se README for hvordan du setter modell og API-nøkkel. Planen er uendret. Demo-modus finnes for støttede testdokumenter.» [FORELØPIG, godkjennes av Sebastian]); samme tekst brukes i Story 4.1 og 4.2
 **And** ingen melding er bare en teknisk kode, og bare `ANALYSIS_TIMEOUT`, `ANALYSIS_FAILED` og `MODEL_NOT_CONFIGURED` har setningen om demo-modus
@@ -2198,7 +2198,7 @@ So that gruppen har et etterprøvbart grunnlag for SM-3 og for å velge modell.
 | 2 | Konkret modell (`ANTHROPIC_MODEL`) velges etter `npm run eval`. Story 4.4 leverer bare måleverktøyet; modellen låses ved beslutningspunktet etter Story 4.4 i sprintplanen (Sprint 2). Antall dokumenter er nå samkjørt: 3–4 med fasit i `testdata/eval/` (spinen oppdatert 2026-11-28). | 4.1, 4.4 | Gruppen |
 | 3 | **Avklart 2026-11-22:** UX Finalize er gjennomført; telleren viser «· maks 5 000 tegn» (Story 1.6). | 1.6, 3.5 | – |
 | 4 | Testplan v1 finnes (`docs/testplan/testplan.md`). Testmengde for NFR-6 og `--runs` står som [FORSLAG] til eieren har fastsatt dem. | 1.3, 2.1, 2.4, 3.10, 4.4 | Lars |
-| 5 | Demo-merket og setningen om demo-modus er godkjent (2026-11-22). Meldinger uten vedtatt tekst er fortsatt [FORELØPIG]: bl.a. `DEMO_UNKNOWN_DOCUMENT`, `ANALYSIS_BUSY`, `ANALYSIS_TIMEOUT`, den samordnede `MODEL_NOT_CONFIGURED`, ukjent lagringsutfall (1.5, 2.5, 2.6, 3.7b) og tom måned. Godkjenningen for `DEMO_UNKNOWN_DOCUMENT`, `ANALYSIS_BUSY`, `MODEL_NOT_CONFIGURED` og 403-meldingene er flyttet fra 3.3a til 3.3b (2026-12-05). | 1.x–4.2 | Sebastian |
+| 5 | Demo-merket og setningen om demo-modus er godkjent (2026-11-22). Meldinger uten vedtatt tekst er fortsatt [FORELØPIG]: bl.a. `ANALYSIS_TIMEOUT`, den samordnede `MODEL_NOT_CONFIGURED`, ukjent lagringsutfall (1.5, 2.5, 2.6, 3.7b) og tom måned. Godkjenningen for `DEMO_UNKNOWN_DOCUMENT`, `ANALYSIS_BUSY`, `MODEL_NOT_CONFIGURED` og 403-meldingene er flyttet fra 3.3a til 3.3b (2026-12-05). `DEMO_UNKNOWN_DOCUMENT` og `ANALYSIS_BUSY` er godkjent av Sebastian 2026-12-06 og ført i 3.3a (correct course 2026-12-08). | 1.x–4.2 | Sebastian |
 | 10 | **Avklart 2026-11-30 (godkjent av Lars):** egen melding ved nøkkelfeil implementeres ikke i v1; nøkkelfeil gir `ANALYSIS_FAILED` med den generelle meldingen, som endelig UX tillater. Ingen ny feilkode. | 3.3a, 4.1 | – |
 | 12 | **Løst 2026-12-01 i PR #7:** `tellTegn(t)` teller nå kodepunkter i `rensTekst(t)`, med tester. Opprinnelig punkt: Story 1.2 ble merget (PR #5) før presiseringen av `tellTegn` 2026-11-30, og `tellTegn` i `shared/tekst.ts` teller fortsatt før NFC. Serveren påvirkes ikke (merknader normaliseres med `rensTekst` før validering), men telleren i klienten gjør det. Oppfølging: `tellTegn` tilpasses til å telle kodepunkter i `rensTekst(t)`, med tester, før Story 1.6 ferdigstilles. | 1.2, 1.6 | Elias |
 | 11 | Innleveringsfrist (dato, klokkeslett og innhold, inkludert refleksjonsrapport) og hvert medlems kapasitet er ikke avklart (A1, A2). Sprintplanen er en målplan til dette er avklart. | Alle | Gruppen |
@@ -2208,3 +2208,4 @@ So that gruppen har et etterprøvbart grunnlag for SM-3 og for å velge modell.
 | 7 | **Avklart 2026-11-28 (gruppevedtak):** demo-svar i `testdata/demo/` (kan ha bevisste *ugyldig*-kanttilfeller) og ren SM-3-fasit i `testdata/eval/` er adskilt (AD-11). Presisert 2026-12-05 (Lars Tellef Risøy): «bevisste kanttilfeller» gjelder dem som er introdusert i demo-svarene; relevante feil i kildedokumentene inngår i fasiten. Demo-flyten viser fortsatt ikke «Ikke verifisert»; den tilstanden dekkes av automatiske tester. | 3.1, 3.2, 4.3, 4.4 | – |
 | 8 | **Avklart 2026-11-28 (gruppevedtak):** `scripts/`, `eval-rapporter/`, `testdata/demo/` og `testdata/eval/` står i Structural Seed. Matchingregelen mot fasit avgjøres i Story 4.4 og dokumenteres i rapporten. | 4.3, 4.4 | – |
 | 9 | Mindre presiseringer som mangler i kildene: HTTP-statuskoder (foreslått i 1.2), feilkode for avvist Host (403) og for stor JSON-kropp (413), øvre grense for tittel/ansvarsområde, trimming av felt, om piltaster i hjulet går rundt fra desember til januar, kalenderår etter forkasting når brukeren har byttet år. | 1.1, 1.2, 1.3, 3.8 | Elias/Sebastian |
+| 14 | **Utsatt fra code review av 3.4 (2026-12-08, triage av Sebastian Byfuglien):** Før CHECKPOINT 1 for 3.5 godkjennes, avklares med Elias (arkitektur): (1) ISO-format eller redigerbart visningsformat (dd.mm.åååå) for verdiene i `GjennomgangTilstand.forslag`, siden F4s `Datofelt` holder teksten slik den er tastet; (2) én autoritativ kilde for redigerbare feltverdier; (3) validering og konsistente årsakstekster som i F4 (`feltarsak` bruker visningsformatet fra 3.4); (4) markering av felt endret av bruker; (5) fokusmål etter «Godkjenn» og «Avvis» (`Fokusmal` har ingen verdi for «Aktivt forslag N av M»). Implementeres ikke i 3.4. | 3.5 | Elias |

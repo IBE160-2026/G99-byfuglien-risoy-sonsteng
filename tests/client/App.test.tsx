@@ -7,7 +7,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { App } from '../../client/src/App';
 import type { Aktivitet } from '../../shared/api';
 import { KLIENT_FRIST_MS } from '../../shared/grenser';
-import { aktivitet, EKSEMPLER, FR13_MARS, jsonSvar, planSvar, utsatt } from './planeksempler';
+import { KATEGORIER } from '../../shared/kategorier';
+import { aktivitet, EKSEMPLER, FR13_MARS, fordelt, jsonSvar, planSvar, utsatt } from './planeksempler';
 
 const fetchMock = vi.fn<typeof fetch>();
 
@@ -72,9 +73,6 @@ async function vent(ms = 0): Promise<void> {
     await vi.advanceTimersByTimeAsync(ms);
   });
 }
-
-/** For tests that click through many years: they take seconds, and passed the default 5 s on a loaded machine. */
-const LANG_FRIST_MS = 20_000;
 
 describe('app shell', () => {
   it('shows the product name in the top bar', async () => {
@@ -218,7 +216,7 @@ describe('F1: månedstall', () => {
 
   it('bøyer entall i det tilgjengelige navnet, og viser «0» og «Ingen aktiviteter» i tomme måneder', async () => {
     await start([aktivitet('2026-03-15')]);
-    expect(screen.getByRole('button', { name: 'Mars 2026, 1 aktivitet' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Mars 2026, 1 aktivitet: U 1' })).toBeTruthy();
     const juli = screen.getByRole('button', { name: 'Juli 2026, 0 aktiviteter' });
     expect(juli.textContent).toContain('0');
     expect(juli.textContent).toContain('Ingen aktiviteter');
@@ -250,6 +248,75 @@ describe('F1: månedstall', () => {
   });
 });
 
+describe('F1: tegnforklaring', () => {
+  const forklaringen = () => screen.getByRole('complementary', { name: 'Tegnforklaring' });
+  const rader = () =>
+    within(forklaringen())
+      .getAllByRole('listitem')
+      .map((rad) => [...rad.children].map((del) => del.textContent).join(' – '));
+  const ALLE = KATEGORIER.map((k) => `${k.kode} – ${k.navn}`);
+
+  it('står ved siden av hjulet, utenfor tekstkolonnen, med alle ni kodene', async () => {
+    await start();
+    expect(rader()).toEqual(ALLE);
+    expect(rader()).toHaveLength(9);
+    const rad = hjulet().closest('.arsvisning') as HTMLElement;
+    expect(rad.contains(forklaringen())).toBe(true);
+    expect(forklaringen().closest('.arsvisning__tekst')).toBeNull();
+    // After the wheel in reading order; it has nothing to focus, so the tab order is unchanged.
+    expect(hjulet().compareDocumentPosition(forklaringen()) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(forklaringen().querySelectorAll('a, button, input, [tabindex]')).toHaveLength(0);
+  });
+
+  it('legger hjul og tegnforklaring i hver sin ramme rett i raden, der stilarket plasserer dem', async () => {
+    await start();
+    const rad = document.querySelector('.arsvisning') as HTMLElement;
+    const hjulramme = rad.querySelector(':scope > .arsvisning__hjul') as HTMLElement;
+    const tegnramme = rad.querySelector(':scope > .arsvisning__tegnforklaring') as HTMLElement;
+    // The wheel component adds its own wrapper (2.1) for the text under the wheel, so the frame is the grandparent.
+    expect(hjulet().closest('.arsvisning__hjul')).toBe(hjulramme);
+    expect(forklaringen().parentElement).toBe(tegnramme);
+  });
+
+  it('vises mens planen hentes', async () => {
+    fetchMock.mockImplementation(() => new Promise<Response>(() => {}));
+    render(<App klokke={NOVEMBER_2026} />);
+    ingenHjul();
+    expect(rader()).toEqual(ALLE);
+    // The stylesheet removes the wheel's column when its wrapper is absent.
+    expect(document.querySelector('.arsvisning__hjul')).toBeNull();
+  });
+
+  it('vises når hentingen feiler', async () => {
+    fetchMock.mockImplementation(() => Promise.reject(new TypeError('Failed to fetch')));
+    render(<App klokke={NOVEMBER_2026} />);
+    await screen.findByRole('alert');
+    ingenHjul();
+    expect(rader()).toEqual(ALLE);
+    expect(document.querySelector('.arsvisning__hjul')).toBeNull();
+  });
+
+  it('vises i et tomt år, og er den samme i alle år', async () => {
+    await start([aktivitet('2026-03-15')]);
+    const element = forklaringen();
+    ga(2027);
+    expect(status().textContent).toBe('Ingen aktiviteter er lagt inn i 2027');
+    expect(forklaringen()).toBe(element);
+    expect(rader()).toEqual(ALLE);
+  });
+
+  it('er lik for samme plan i en ny økt, sammen med koder og sortering i hjulet', async () => {
+    const plan = fordelt({ U: 4, M: 4, Ø: 3, F: 3, P: 2, L: 2, E: 2 });
+    const navn = () => maneder().map((m) => m.getAttribute('aria-label'));
+    await start(plan);
+    const forste = { navn: navn(), rader: rader() };
+    expect(forste.navn[2]).toBe('Mars 2026, 20 aktiviteter: U 4, M 4, Ø 3, F 3, P 2, L 2, E 2');
+    cleanup();
+    await start([...plan].reverse());
+    expect({ navn: navn(), rader: rader() }).toEqual(forste);
+  });
+});
+
 describe('F1: kalenderår', () => {
   it('bytter hjul og velger med ◀, ▶ og nabotallene, uten nye kall', async () => {
     await start();
@@ -276,7 +343,7 @@ describe('F1: kalenderår', () => {
     expect(screen.getByRole('application', { name: 'Årshjul 2100' })).toBeTruthy();
     expect(maneder()).toHaveLength(12);
     expect(fetchMock).toHaveBeenCalledTimes(1);
-  }, LANG_FRIST_MS);
+  });
 
   it('beholder tabulatorstoppet på sist fokuserte måned etter bytte av år', async () => {
     await start();
@@ -475,6 +542,7 @@ describe('F2: åpne måneden fra årshjulet', () => {
       'Neste måned: April 2026',
       'Til årsvisning (2026)',
       'Ny aktivitet',
+      'Last opp dokument',
     ]);
     expect(header.contains(sidetittel())).toBe(true);
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
@@ -523,7 +591,7 @@ describe('F2: til årsvisningen', () => {
     expect(valgtAr()).toBe('2027');
     expect(screen.getByRole('application', { name: 'Årshjul 2027' })).toBeTruthy();
     expect(valgttekst()).toBe('Valgt: Januar 2027');
-    expect(maned(1).getAttribute('aria-label')).toBe('Valgt: Januar 2027, 2 aktiviteter');
+    expect(maned(1).getAttribute('aria-label')).toBe('Valgt: Januar 2027, 2 aktiviteter: U 2');
     expect(maned(1).querySelector('.arshjul__valgt')).not.toBeNull();
     expect(tabulatorstopp()).toEqual([maned(1)]);
     expect(document.activeElement).toBe(maned(1));
@@ -1886,6 +1954,27 @@ describe('F1: stil', () => {
     expect(rad).toContain('justify-content: safe center');
     expect(rad).not.toMatch(/flex-wrap|flex-direction/);
     expect(/\.arsvisning__tekst\s*\{([^}]*)\}/.exec(css)?.[1]).toContain('min-width: 12em');
+  });
+
+  it('har hjulet i egen kolonne, med tegnforklaringen under teksten eller til høyre for hjulet', () => {
+    expect(/\.arsvisning\s*\{([^}]*)\}/.exec(css)?.[1]).toContain('grid-template-columns: minmax(12em, 20em) auto');
+    // The wheel spans the rows of the text and the key.
+    expect(/\.arsvisning__hjul\s*\{([^}]*)\}/.exec(css)?.[1]).toContain('grid-area: 1 / 2 / span 2');
+    // Narrow: under the text in the first column. Wide: a third column, beside the wheel.
+    expect(/\.arsvisning__tegnforklaring\s*\{([^}]*)\}/.exec(css)?.[1]).toContain('grid-area: 2 / 1');
+    // The condition and the rules of the media query, and nothing after it.
+    const [, vilkar = '', bred = ''] = /@media([^{]*)\{((?:[^{}]*\{[^{}]*\})*)\s*\}/.exec(css) ?? [];
+    expect(vilkar.trim()).toBe('(min-width: 1580px), (min-width: 1440px) and (max-height: 900px)');
+    expect(/\.arsvisning\s*\{([^}]*)\}/.exec(bred)?.[1]).toContain('grid-template-columns: minmax(12em, 20em) auto auto');
+    expect(/\.arsvisning__tegnforklaring\s*\{([^}]*)\}/.exec(bred)?.[1]).toContain('grid-area: 1 / 3');
+  });
+
+  it('fjerner hjulets kolonne uten hjul, så teksten og tegnforklaringen står sammen', () => {
+    const uten = String.raw`\.arsvisning:not\(:has\(\.arsvisning__hjul\)\)`;
+    const rad = new RegExp(`${uten}\\s*\\{([^}]*)\\}`).exec(css)?.[1];
+    expect(rad?.trim()).toBe('grid-template-columns: minmax(12em, 20em);');
+    const forklaring = new RegExp(`${uten}\\s+\\.arsvisning__tegnforklaring\\s*\\{([^}]*)\\}`).exec(css)?.[1];
+    expect(forklaring?.trim()).toBe('grid-area: 2 / 1;');
   });
 
   it('bruker bare farger fra global.css og aldri fokusfargen', () => {

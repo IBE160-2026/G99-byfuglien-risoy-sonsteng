@@ -1,0 +1,2705 @@
+{
+  "schemaVersion": 1,
+  "aktiviteter": [
+    {
+      "id": "f1000000-0000-4000-8300-000000000001",
+      "tittel": "FIKTIV øvelse 001",
+      "ansvarsomrade": "Fiktivt lag 1",
+      "startdato": "2025-01-01",
+      "sluttdato": "2025-01-01",
+      "kategori": "Ø",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000002",
+      "tittel": "FIKTIV øvelse 002",
+      "ansvarsomrade": "Fiktivt lag 2",
+      "startdato": "2025-01-05",
+      "sluttdato": "2025-01-05",
+      "kategori": "Ø",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000003",
+      "tittel": "FIKTIV evaluering 003",
+      "ansvarsomrade": "Fiktivt lag 3",
+      "startdato": "2025-01-14",
+      "sluttdato": "2025-01-14",
+      "kategori": "E",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000004",
+      "tittel": "FIKTIV evaluering 004",
+      "ansvarsomrade": "Fiktiv troppsstab",
+      "startdato": "2025-01-18",
+      "sluttdato": "2025-01-18",
+      "kategori": "E",
+      "merknader": "FIKTIV merknad: oppdiktet testtekst uten virkelig innhold."
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000005",
+      "tittel": "FIKTIV planmøte 005",
+      "ansvarsomrade": "Fiktiv materiellansvarlig",
+      "startdato": "2025-01-23",
+      "sluttdato": "2025-01-23",
+      "kategori": "M",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000006",
+      "tittel": "FIKTIV planmøte 006",
+      "ansvarsomrade": "Fiktivt lag 1",
+      "startdato": "2025-01-27",
+      "sluttdato": "2025-01-27",
+      "kategori": "M",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000007",
+      "tittel": "FIKTIV øvelse 007",
+      "ansvarsomrade": "Fiktivt lag 2",
+      "startdato": "2025-01-29",
+      "sluttdato": "2025-02-03",
+      "kategori": "Ø",
+      "merknader": "FIKTIV merknad, avsnitt 1: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 2: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 3: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 4: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 5: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 6: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 7: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 8: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 9: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 10: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 11: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 12: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 13: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 14: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 15: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 16: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 17: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 18: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 19: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 20: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 21: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 22: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 23: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 24: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivit"
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000008",
+      "tittel": "FIKTIV utdanningsøkt 008",
+      "ansvarsomrade": "Fiktivt lag 3",
+      "startdato": "2025-02-08",
+      "sluttdato": "2025-02-08",
+      "kategori": "U",
+      "merknader": "FIKTIV merknad: oppdiktet testtekst uten virkelig innhold."
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000009",
+      "tittel": "FIKTIV frist 009",
+      "ansvarsomrade": "Fiktiv troppsstab",
+      "startdato": "2025-02-08",
+      "sluttdato": "2025-02-08",
+      "kategori": "F",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000010",
+      "tittel": "FIKTIV velferdstiltak 010",
+      "ansvarsomrade": "Fiktiv materiellansvarlig",
+      "startdato": "2025-02-08",
+      "sluttdato": "2025-02-08",
+      "kategori": "P",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000011",
+      "tittel": "FIKTIV frist 011",
+      "ansvarsomrade": "Fiktivt lag 1",
+      "startdato": "2025-02-08",
+      "sluttdato": "2025-02-08",
+      "kategori": "F",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000012",
+      "tittel": "FIKTIV velferdstiltak 012",
+      "ansvarsomrade": "Fiktivt lag 2",
+      "startdato": "2025-02-08",
+      "sluttdato": "2025-02-10",
+      "kategori": "P",
+      "merknader": "FIKTIV merknad: oppdiktet testtekst uten virkelig innhold."
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000013",
+      "tittel": "FIKTIV utdanningsøkt 013",
+      "ansvarsomrade": "Fiktivt lag 3",
+      "startdato": "2025-02-08",
+      "sluttdato": "2025-02-10",
+      "kategori": "U",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000014",
+      "tittel": "FIKTIV aktivitet 014",
+      "ansvarsomrade": "Fiktiv troppsstab",
+      "startdato": "2025-03-01",
+      "sluttdato": "2025-03-01",
+      "kategori": "A",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000015",
+      "tittel": "FIKTIV materiellkontroll 015",
+      "ansvarsomrade": "Fiktiv materiellansvarlig",
+      "startdato": "2025-03-06",
+      "sluttdato": "2025-03-06",
+      "kategori": "L",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000016",
+      "tittel": "FIKTIV materiellkontroll 016",
+      "ansvarsomrade": "Fiktivt lag 1",
+      "startdato": "2025-03-10",
+      "sluttdato": "2025-03-10",
+      "kategori": "L",
+      "merknader": "FIKTIV merknad: oppdiktet testtekst uten virkelig innhold."
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000017",
+      "tittel": "FIKTIV oppstilling 017",
+      "ansvarsomrade": "Fiktivt lag 2",
+      "startdato": "2025-03-15",
+      "sluttdato": "2025-03-15",
+      "kategori": "S",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000018",
+      "tittel": "FIKTIV oppstilling 018",
+      "ansvarsomrade": "Fiktivt lag 3",
+      "startdato": "2025-03-19",
+      "sluttdato": "2025-03-19",
+      "kategori": "S",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000019",
+      "tittel": "FIKTIV aktivitet 019",
+      "ansvarsomrade": "Fiktiv troppsstab",
+      "startdato": "2025-03-28",
+      "sluttdato": "2025-03-28",
+      "kategori": "A",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000020",
+      "tittel": "FIKTIV planmøte 020",
+      "ansvarsomrade": "Fiktiv materiellansvarlig",
+      "startdato": "2025-04-04",
+      "sluttdato": "2025-04-08",
+      "kategori": "M",
+      "merknader": "FIKTIV merknad: oppdiktet testtekst uten virkelig innhold."
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000021",
+      "tittel": "FIKTIV øvelse 021",
+      "ansvarsomrade": "Fiktivt lag 1",
+      "startdato": "2025-04-10",
+      "sluttdato": "2025-04-11",
+      "kategori": "Ø",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000022",
+      "tittel": "FIKTIV evaluering 022",
+      "ansvarsomrade": "Fiktivt lag 2",
+      "startdato": "2025-04-16",
+      "sluttdato": "2025-04-20",
+      "kategori": "E",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000023",
+      "tittel": "FIKTIV planmøte 023",
+      "ansvarsomrade": "Fiktivt lag 3",
+      "startdato": "2025-04-22",
+      "sluttdato": "2025-04-23",
+      "kategori": "M",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000024",
+      "tittel": "FIKTIV øvelse 024",
+      "ansvarsomrade": "Fiktiv troppsstab",
+      "startdato": "2025-04-22",
+      "sluttdato": "2025-04-26",
+      "kategori": "Ø",
+      "merknader": "FIKTIV merknad: oppdiktet testtekst uten virkelig innhold."
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000025",
+      "tittel": "FIKTIV evaluering 025",
+      "ansvarsomrade": "Fiktiv materiellansvarlig",
+      "startdato": "2025-04-28",
+      "sluttdato": "2025-04-29",
+      "kategori": "E",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000026",
+      "tittel": "FIKTIV utdanningsøkt 026",
+      "ansvarsomrade": "Fiktivt lag 1",
+      "startdato": "2025-04-28",
+      "sluttdato": "2025-05-02",
+      "kategori": "U",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000027",
+      "tittel": "FIKTIV velferdstiltak 027",
+      "ansvarsomrade": "Fiktivt lag 2",
+      "startdato": "2025-05-02",
+      "sluttdato": "2025-05-02",
+      "kategori": "P",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000028",
+      "tittel": "FIKTIV utdanningsøkt 028",
+      "ansvarsomrade": "Fiktivt lag 3",
+      "startdato": "2025-05-11",
+      "sluttdato": "2025-05-11",
+      "kategori": "U",
+      "merknader": "FIKTIV merknad: oppdiktet testtekst uten virkelig innhold."
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000029",
+      "tittel": "FIKTIV utdanningsøkt 029",
+      "ansvarsomrade": "Fiktiv troppsstab",
+      "startdato": "2025-05-15",
+      "sluttdato": "2025-05-15",
+      "kategori": "U",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000030",
+      "tittel": "FIKTIV frist 030",
+      "ansvarsomrade": "Fiktiv materiellansvarlig",
+      "startdato": "2025-05-20",
+      "sluttdato": "2025-05-20",
+      "kategori": "F",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000031",
+      "tittel": "FIKTIV frist 031",
+      "ansvarsomrade": "Fiktivt lag 1",
+      "startdato": "2025-05-24",
+      "sluttdato": "2025-05-24",
+      "kategori": "F",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000032",
+      "tittel": "FIKTIV velferdstiltak 032",
+      "ansvarsomrade": "Fiktivt lag 2",
+      "startdato": "2025-05-29",
+      "sluttdato": "2025-05-29",
+      "kategori": "P",
+      "merknader": "FIKTIV merknad: oppdiktet testtekst uten virkelig innhold."
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000033",
+      "tittel": "FIKTIV oppstilling 033",
+      "ansvarsomrade": "Fiktivt lag 3",
+      "startdato": "2025-06-06",
+      "sluttdato": "2025-06-06",
+      "kategori": "S",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000034",
+      "tittel": "FIKTIV materiellkontroll 034",
+      "ansvarsomrade": "Fiktiv troppsstab",
+      "startdato": "2025-06-06",
+      "sluttdato": "2025-06-08",
+      "kategori": "L",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000035",
+      "tittel": "FIKTIV aktivitet 035",
+      "ansvarsomrade": "Fiktiv materiellansvarlig",
+      "startdato": "2025-06-12",
+      "sluttdato": "2025-06-14",
+      "kategori": "A",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000036",
+      "tittel": "FIKTIV materiellkontroll 036",
+      "ansvarsomrade": "Fiktivt lag 1",
+      "startdato": "2025-06-18",
+      "sluttdato": "2025-06-18",
+      "kategori": "L",
+      "merknader": "FIKTIV merknad: oppdiktet testtekst uten virkelig innhold."
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000037",
+      "tittel": "FIKTIV oppstilling 037",
+      "ansvarsomrade": "Fiktivt lag 2",
+      "startdato": "2025-06-24",
+      "sluttdato": "2025-06-26",
+      "kategori": "S",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000038",
+      "tittel": "FIKTIV aktivitet 038",
+      "ansvarsomrade": "Fiktivt lag 3",
+      "startdato": "2025-06-30",
+      "sluttdato": "2025-06-30",
+      "kategori": "A",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000039",
+      "tittel": "FIKTIV øvelse 039",
+      "ansvarsomrade": "Fiktiv troppsstab",
+      "startdato": "2025-07-03",
+      "sluttdato": "2025-07-03",
+      "kategori": "Ø",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000040",
+      "tittel": "FIKTIV øvelse 040",
+      "ansvarsomrade": "Fiktiv materiellansvarlig",
+      "startdato": "2025-07-07",
+      "sluttdato": "2025-07-07",
+      "kategori": "Ø",
+      "merknader": "FIKTIV merknad: oppdiktet testtekst uten virkelig innhold."
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000041",
+      "tittel": "FIKTIV evaluering 041",
+      "ansvarsomrade": "Fiktivt lag 1",
+      "startdato": "2025-07-12",
+      "sluttdato": "2025-07-12",
+      "kategori": "E",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000042",
+      "tittel": "FIKTIV evaluering 042",
+      "ansvarsomrade": "Fiktivt lag 2",
+      "startdato": "2025-07-16",
+      "sluttdato": "2025-07-16",
+      "kategori": "E",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000043",
+      "tittel": "FIKTIV planmøte 043",
+      "ansvarsomrade": "Fiktivt lag 3",
+      "startdato": "2025-07-25",
+      "sluttdato": "2025-07-25",
+      "kategori": "M",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000044",
+      "tittel": "FIKTIV planmøte 044",
+      "ansvarsomrade": "Fiktiv troppsstab",
+      "startdato": "2025-07-29",
+      "sluttdato": "2025-07-29",
+      "kategori": "M",
+      "merknader": "FIKTIV merknad: oppdiktet testtekst uten virkelig innhold."
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000045",
+      "tittel": "FIKTIV velferdstiltak 045",
+      "ansvarsomrade": "Fiktiv materiellansvarlig",
+      "startdato": "2025-08-01",
+      "sluttdato": "2025-08-05",
+      "kategori": "P",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000046",
+      "tittel": "FIKTIV velferdstiltak 046",
+      "ansvarsomrade": "Fiktivt lag 1",
+      "startdato": "2025-08-05",
+      "sluttdato": "2025-08-06",
+      "kategori": "P",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000047",
+      "tittel": "FIKTIV utdanningsøkt 047",
+      "ansvarsomrade": "Fiktivt lag 2",
+      "startdato": "2025-08-10",
+      "sluttdato": "2025-08-11",
+      "kategori": "U",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000048",
+      "tittel": "FIKTIV utdanningsøkt 048",
+      "ansvarsomrade": "Fiktivt lag 3",
+      "startdato": "2025-08-14",
+      "sluttdato": "2025-08-18",
+      "kategori": "U",
+      "merknader": "FIKTIV merknad: oppdiktet testtekst uten virkelig innhold."
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000049",
+      "tittel": "FIKTIV frist 049",
+      "ansvarsomrade": "Fiktiv troppsstab",
+      "startdato": "2025-08-19",
+      "sluttdato": "2025-08-19",
+      "kategori": "F",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000050",
+      "tittel": "FIKTIV frist 050",
+      "ansvarsomrade": "Fiktiv materiellansvarlig",
+      "startdato": "2025-08-23",
+      "sluttdato": "2025-08-23",
+      "kategori": "F",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000051",
+      "tittel": "FIKTIV oppstilling 051",
+      "ansvarsomrade": "Fiktivt lag 1",
+      "startdato": "2025-09-03",
+      "sluttdato": "2025-09-03",
+      "kategori": "S",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000052",
+      "tittel": "FIKTIV aktivitet 052",
+      "ansvarsomrade": "Fiktivt lag 2",
+      "startdato": "2025-09-09",
+      "sluttdato": "2025-09-09",
+      "kategori": "A",
+      "merknader": "FIKTIV merknad: oppdiktet testtekst uten virkelig innhold."
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000053",
+      "tittel": "FIKTIV materiellkontroll 053",
+      "ansvarsomrade": "Fiktivt lag 3",
+      "startdato": "2025-09-15",
+      "sluttdato": "2025-09-15",
+      "kategori": "L",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000054",
+      "tittel": "FIKTIV oppstilling 054",
+      "ansvarsomrade": "Fiktiv troppsstab",
+      "startdato": "2025-09-21",
+      "sluttdato": "2025-09-21",
+      "kategori": "S",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000055",
+      "tittel": "FIKTIV aktivitet 055",
+      "ansvarsomrade": "Fiktiv materiellansvarlig",
+      "startdato": "2025-09-27",
+      "sluttdato": "2025-09-27",
+      "kategori": "A",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000056",
+      "tittel": "FIKTIV materiellkontroll 056",
+      "ansvarsomrade": "Fiktivt lag 1",
+      "startdato": "2025-09-27",
+      "sluttdato": "2025-09-27",
+      "kategori": "L",
+      "merknader": "FIKTIV merknad: oppdiktet testtekst uten virkelig innhold."
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000057",
+      "tittel": "FIKTIV oppstilling 057",
+      "ansvarsomrade": "Fiktivt lag 2",
+      "startdato": "2025-09-29",
+      "sluttdato": "2025-10-02",
+      "kategori": "S",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000058",
+      "tittel": "FIKTIV øvelse 058",
+      "ansvarsomrade": "Fiktivt lag 3",
+      "startdato": "2025-10-02",
+      "sluttdato": "2025-10-02",
+      "kategori": "Ø",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000059",
+      "tittel": "FIKTIV øvelse 059",
+      "ansvarsomrade": "Fiktiv troppsstab",
+      "startdato": "2025-10-06",
+      "sluttdato": "2025-10-08",
+      "kategori": "Ø",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000060",
+      "tittel": "FIKTIV evaluering 060",
+      "ansvarsomrade": "Fiktiv materiellansvarlig",
+      "startdato": "2025-10-15",
+      "sluttdato": "2025-10-15",
+      "kategori": "E",
+      "merknader": "FIKTIV merknad: oppdiktet testtekst uten virkelig innhold."
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000061",
+      "tittel": "FIKTIV evaluering 061",
+      "ansvarsomrade": "Fiktivt lag 1",
+      "startdato": "2025-10-19",
+      "sluttdato": "2025-10-21",
+      "kategori": "E",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000062",
+      "tittel": "FIKTIV planmøte 062",
+      "ansvarsomrade": "Fiktivt lag 2",
+      "startdato": "2025-10-24",
+      "sluttdato": "2025-10-26",
+      "kategori": "M",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000063",
+      "tittel": "FIKTIV planmøte 063",
+      "ansvarsomrade": "Fiktivt lag 3",
+      "startdato": "2025-10-28",
+      "sluttdato": "2025-10-28",
+      "kategori": "M",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000064",
+      "tittel": "FIKTIV velferdstiltak 064",
+      "ansvarsomrade": "Fiktiv troppsstab",
+      "startdato": "2025-11-05",
+      "sluttdato": "2025-11-05",
+      "kategori": "P",
+      "merknader": "FIKTIV merknad: oppdiktet testtekst uten virkelig innhold."
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000065",
+      "tittel": "FIKTIV utdanningsøkt 065",
+      "ansvarsomrade": "Fiktiv materiellansvarlig",
+      "startdato": "2025-11-11",
+      "sluttdato": "2025-11-11",
+      "kategori": "U",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000066",
+      "tittel": "FIKTIV frist 066",
+      "ansvarsomrade": "Fiktivt lag 1",
+      "startdato": "2025-11-11",
+      "sluttdato": "2025-11-11",
+      "kategori": "F",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000067",
+      "tittel": "FIKTIV velferdstiltak 067",
+      "ansvarsomrade": "Fiktivt lag 2",
+      "startdato": "2025-11-17",
+      "sluttdato": "2025-11-17",
+      "kategori": "P",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000068",
+      "tittel": "FIKTIV utdanningsøkt 068",
+      "ansvarsomrade": "Fiktivt lag 3",
+      "startdato": "2025-11-23",
+      "sluttdato": "2025-11-23",
+      "kategori": "U",
+      "merknader": "FIKTIV merknad: oppdiktet testtekst uten virkelig innhold."
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000069",
+      "tittel": "FIKTIV frist 069",
+      "ansvarsomrade": "Fiktiv troppsstab",
+      "startdato": "2025-11-29",
+      "sluttdato": "2025-11-29",
+      "kategori": "F",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000070",
+      "tittel": "FIKTIV aktivitet 070",
+      "ansvarsomrade": "Fiktiv materiellansvarlig",
+      "startdato": "2025-12-02",
+      "sluttdato": "2025-12-06",
+      "kategori": "A",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000071",
+      "tittel": "FIKTIV materiellkontroll 071",
+      "ansvarsomrade": "Fiktivt lag 1",
+      "startdato": "2025-12-07",
+      "sluttdato": "2025-12-11",
+      "kategori": "L",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000072",
+      "tittel": "FIKTIV materiellkontroll 072",
+      "ansvarsomrade": "Fiktivt lag 2",
+      "startdato": "2025-12-11",
+      "sluttdato": "2025-12-12",
+      "kategori": "L",
+      "merknader": "FIKTIV merknad: oppdiktet testtekst uten virkelig innhold."
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000073",
+      "tittel": "FIKTIV oppstilling 073",
+      "ansvarsomrade": "Fiktivt lag 3",
+      "startdato": "2025-12-16",
+      "sluttdato": "2025-12-17",
+      "kategori": "S",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000074",
+      "tittel": "FIKTIV oppstilling 074",
+      "ansvarsomrade": "Fiktiv troppsstab",
+      "startdato": "2025-12-20",
+      "sluttdato": "2025-12-24",
+      "kategori": "S",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000075",
+      "tittel": "FIKTIV aktivitet 075",
+      "ansvarsomrade": "Fiktiv materiellansvarlig",
+      "startdato": "2025-12-29",
+      "sluttdato": "2025-12-30",
+      "kategori": "A",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000076",
+      "tittel": "FIKTIV øvelse 076",
+      "ansvarsomrade": "Fiktivt lag 1",
+      "startdato": "2026-01-01",
+      "sluttdato": "2026-01-01",
+      "kategori": "Ø",
+      "merknader": "FIKTIV merknad: oppdiktet testtekst uten virkelig innhold."
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000077",
+      "tittel": "FIKTIV øvelse 077",
+      "ansvarsomrade": "Fiktivt lag 2",
+      "startdato": "2026-01-12",
+      "sluttdato": "2026-01-13",
+      "kategori": "Ø",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000078",
+      "tittel": "FIKTIV materiellkontroll 078",
+      "ansvarsomrade": "Fiktivt lag 3",
+      "startdato": "2026-01-13",
+      "sluttdato": "2026-01-15",
+      "kategori": "L",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000079",
+      "tittel": "FIKTIV utdanningsøkt 079",
+      "ansvarsomrade": "Fiktiv troppsstab",
+      "startdato": "2026-01-14",
+      "sluttdato": "2026-01-18",
+      "kategori": "U",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000080",
+      "tittel": "FIKTIV evaluering 080",
+      "ansvarsomrade": "Fiktiv materiellansvarlig",
+      "startdato": "2026-01-15",
+      "sluttdato": "2026-01-15",
+      "kategori": "E",
+      "merknader": "FIKTIV merknad: oppdiktet testtekst uten virkelig innhold."
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000081",
+      "tittel": "FIKTIV oppstilling 081",
+      "ansvarsomrade": "Fiktivt lag 1",
+      "startdato": "2026-01-16",
+      "sluttdato": "2026-01-17",
+      "kategori": "S",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000082",
+      "tittel": "FIKTIV oppstilling 082",
+      "ansvarsomrade": "Fiktivt lag 2",
+      "startdato": "2026-01-27",
+      "sluttdato": "2026-01-27",
+      "kategori": "S",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000083",
+      "tittel": "FIKTIV frist 083",
+      "ansvarsomrade": "Fiktivt lag 3",
+      "startdato": "2026-01-28",
+      "sluttdato": "2026-01-28",
+      "kategori": "F",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000084",
+      "tittel": "FIKTIV planmøte 084",
+      "ansvarsomrade": "Fiktiv troppsstab",
+      "startdato": "2026-01-28",
+      "sluttdato": "2026-02-05",
+      "kategori": "M",
+      "merknader": "FIKTIV merknad: oppdiktet testtekst uten virkelig innhold."
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000085",
+      "tittel": "FIKTIV planmøte 085",
+      "ansvarsomrade": "Fiktiv materiellansvarlig",
+      "startdato": "2026-01-29",
+      "sluttdato": "2026-01-29",
+      "kategori": "M",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000086",
+      "tittel": "FIKTIV aktivitet 086",
+      "ansvarsomrade": "Fiktivt lag 1",
+      "startdato": "2026-01-30",
+      "sluttdato": "2026-01-30",
+      "kategori": "A",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000087",
+      "tittel": "FIKTIV velferdstiltak 087",
+      "ansvarsomrade": "Fiktivt lag 2",
+      "startdato": "2026-01-31",
+      "sluttdato": "2026-01-31",
+      "kategori": "P",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000088",
+      "tittel": "FIKTIV planmøte 088",
+      "ansvarsomrade": "Fiktivt lag 3",
+      "startdato": "2026-02-01",
+      "sluttdato": "2026-02-01",
+      "kategori": "M",
+      "merknader": "FIKTIV merknad: oppdiktet testtekst uten virkelig innhold."
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000089",
+      "tittel": "FIKTIV oppstilling 089",
+      "ansvarsomrade": "Fiktiv troppsstab",
+      "startdato": "2026-02-01",
+      "sluttdato": "2026-02-01",
+      "kategori": "S",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000090",
+      "tittel": "FIKTIV utdanningsøkt 090",
+      "ansvarsomrade": "Fiktiv materiellansvarlig",
+      "startdato": "2026-02-01",
+      "sluttdato": "2026-02-01",
+      "kategori": "U",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000091",
+      "tittel": "FIKTIV utdanningsøkt 091",
+      "ansvarsomrade": "Fiktivt lag 1",
+      "startdato": "2026-02-08",
+      "sluttdato": "2026-02-08",
+      "kategori": "U",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000092",
+      "tittel": "FIKTIV aktivitet 092",
+      "ansvarsomrade": "Fiktivt lag 2",
+      "startdato": "2026-02-08",
+      "sluttdato": "2026-02-08",
+      "kategori": "A",
+      "merknader": "FIKTIV merknad: oppdiktet testtekst uten virkelig innhold."
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000093",
+      "tittel": "FIKTIV øvelse 093",
+      "ansvarsomrade": "Fiktivt lag 3",
+      "startdato": "2026-02-08",
+      "sluttdato": "2026-02-10",
+      "kategori": "Ø",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000094",
+      "tittel": "FIKTIV frist 094",
+      "ansvarsomrade": "Fiktiv troppsstab",
+      "startdato": "2026-02-15",
+      "sluttdato": "2026-02-15",
+      "kategori": "F",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000095",
+      "tittel": "FIKTIV evaluering 095",
+      "ansvarsomrade": "Fiktiv materiellansvarlig",
+      "startdato": "2026-02-15",
+      "sluttdato": "2026-02-15",
+      "kategori": "E",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000096",
+      "tittel": "FIKTIV velferdstiltak 096",
+      "ansvarsomrade": "Fiktivt lag 1",
+      "startdato": "2026-02-22",
+      "sluttdato": "2026-02-23",
+      "kategori": "P",
+      "merknader": "FIKTIV merknad: oppdiktet testtekst uten virkelig innhold."
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000097",
+      "tittel": "FIKTIV materiellkontroll 097",
+      "ansvarsomrade": "Fiktivt lag 2",
+      "startdato": "2026-02-22",
+      "sluttdato": "2026-02-26",
+      "kategori": "L",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000098",
+      "tittel": "FIKTIV utdanningsøkt 098",
+      "ansvarsomrade": "Fiktivt lag 3",
+      "startdato": "2026-03-01",
+      "sluttdato": "2026-03-01",
+      "kategori": "U",
+      "merknader": "FIKTIV merknad, avsnitt 1: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 2: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 3: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 4: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 5: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 6: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 7: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 8: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 9: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 10: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 11: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 12: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 13: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 14: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 15: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 16: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 17: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 18: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 19: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 20: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 21: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 22: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 23: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 24: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye"
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000099",
+      "tittel": "FIKTIV øvelse 099",
+      "ansvarsomrade": "Fiktiv troppsstab",
+      "startdato": "2026-03-02",
+      "sluttdato": "2026-03-02",
+      "kategori": "Ø",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000100",
+      "tittel": "FIKTIV evaluering 100",
+      "ansvarsomrade": "Fiktiv materiellansvarlig",
+      "startdato": "2026-03-03",
+      "sluttdato": "2026-03-03",
+      "kategori": "E",
+      "merknader": "FIKTIV merknad: oppdiktet testtekst uten virkelig innhold."
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000101",
+      "tittel": "FIKTIV planmøte 101",
+      "ansvarsomrade": "Fiktivt lag 1",
+      "startdato": "2026-03-05",
+      "sluttdato": "2026-03-07",
+      "kategori": "M",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000102",
+      "tittel": "FIKTIV velferdstiltak 102",
+      "ansvarsomrade": "Fiktivt lag 2",
+      "startdato": "2026-03-06",
+      "sluttdato": "2026-03-06",
+      "kategori": "P",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000103",
+      "tittel": "FIKTIV utdanningsøkt 103",
+      "ansvarsomrade": "Fiktivt lag 3",
+      "startdato": "2026-03-08",
+      "sluttdato": "2026-03-08",
+      "kategori": "U",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000104",
+      "tittel": "FIKTIV øvelse 104",
+      "ansvarsomrade": "Fiktiv troppsstab",
+      "startdato": "2026-03-09",
+      "sluttdato": "2026-03-09",
+      "kategori": "Ø",
+      "merknader": "FIKTIV merknad: oppdiktet testtekst uten virkelig innhold."
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000105",
+      "tittel": "FIKTIV evaluering 105",
+      "ansvarsomrade": "Fiktiv materiellansvarlig",
+      "startdato": "2026-03-10",
+      "sluttdato": "2026-03-11",
+      "kategori": "E",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000106",
+      "tittel": "FIKTIV planmøte 106",
+      "ansvarsomrade": "Fiktivt lag 1",
+      "startdato": "2026-03-12",
+      "sluttdato": "2026-03-12",
+      "kategori": "M",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000107",
+      "tittel": "FIKTIV velferdstiltak 107",
+      "ansvarsomrade": "Fiktivt lag 2",
+      "startdato": "2026-03-13",
+      "sluttdato": "2026-03-17",
+      "kategori": "P",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000108",
+      "tittel": "FIKTIV utdanningsøkt 108",
+      "ansvarsomrade": "Fiktivt lag 3",
+      "startdato": "2026-03-15",
+      "sluttdato": "2026-03-15",
+      "kategori": "U",
+      "merknader": "FIKTIV merknad: oppdiktet testtekst uten virkelig innhold."
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000109",
+      "tittel": "FIKTIV frist 109",
+      "ansvarsomrade": "Fiktiv troppsstab",
+      "startdato": "2026-03-16",
+      "sluttdato": "2026-03-16",
+      "kategori": "F",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000110",
+      "tittel": "FIKTIV planmøte 110",
+      "ansvarsomrade": "Fiktiv materiellansvarlig",
+      "startdato": "2026-03-19",
+      "sluttdato": "2026-03-23",
+      "kategori": "M",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000111",
+      "tittel": "FIKTIV materiellkontroll 111",
+      "ansvarsomrade": "Fiktivt lag 1",
+      "startdato": "2026-03-20",
+      "sluttdato": "2026-03-20",
+      "kategori": "L",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000112",
+      "tittel": "FIKTIV utdanningsøkt 112",
+      "ansvarsomrade": "Fiktivt lag 2",
+      "startdato": "2026-03-22",
+      "sluttdato": "2026-03-23",
+      "kategori": "U",
+      "merknader": "FIKTIV merknad: oppdiktet testtekst uten virkelig innhold."
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000113",
+      "tittel": "FIKTIV frist 113",
+      "ansvarsomrade": "Fiktivt lag 3",
+      "startdato": "2026-03-23",
+      "sluttdato": "2026-03-23",
+      "kategori": "F",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000114",
+      "tittel": "FIKTIV øvelse 114",
+      "ansvarsomrade": "Fiktiv troppsstab",
+      "startdato": "2026-03-26",
+      "sluttdato": "2026-03-26",
+      "kategori": "Ø",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000115",
+      "tittel": "FIKTIV materiellkontroll 115",
+      "ansvarsomrade": "Fiktiv materiellansvarlig",
+      "startdato": "2026-03-27",
+      "sluttdato": "2026-03-27",
+      "kategori": "L",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000116",
+      "tittel": "FIKTIV planmøte 116",
+      "ansvarsomrade": "Fiktivt lag 1",
+      "startdato": "2026-03-29",
+      "sluttdato": "2026-03-29",
+      "kategori": "M",
+      "merknader": "FIKTIV merknad: oppdiktet testtekst uten virkelig innhold."
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000117",
+      "tittel": "FIKTIV frist 117",
+      "ansvarsomrade": "Fiktivt lag 2",
+      "startdato": "2026-03-30",
+      "sluttdato": "2026-03-30",
+      "kategori": "F",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000118",
+      "tittel": "FIKTIV øvelse 118",
+      "ansvarsomrade": "Fiktivt lag 3",
+      "startdato": "2026-04-01",
+      "sluttdato": "2026-04-01",
+      "kategori": "Ø",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000119",
+      "tittel": "FIKTIV velferdstiltak 119",
+      "ansvarsomrade": "Fiktiv troppsstab",
+      "startdato": "2026-04-02",
+      "sluttdato": "2026-04-04",
+      "kategori": "P",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000120",
+      "tittel": "FIKTIV aktivitet 120",
+      "ansvarsomrade": "Fiktiv materiellansvarlig",
+      "startdato": "2026-04-06",
+      "sluttdato": "2026-04-07",
+      "kategori": "A",
+      "merknader": "FIKTIV merknad: oppdiktet testtekst uten virkelig innhold."
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000121",
+      "tittel": "FIKTIV planmøte 121",
+      "ansvarsomrade": "Fiktivt lag 1",
+      "startdato": "2026-04-10",
+      "sluttdato": "2026-04-10",
+      "kategori": "M",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000122",
+      "tittel": "FIKTIV frist 122",
+      "ansvarsomrade": "Fiktivt lag 2",
+      "startdato": "2026-04-14",
+      "sluttdato": "2026-04-14",
+      "kategori": "F",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000123",
+      "tittel": "FIKTIV oppstilling 123",
+      "ansvarsomrade": "Fiktivt lag 3",
+      "startdato": "2026-04-15",
+      "sluttdato": "2026-04-15",
+      "kategori": "S",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000124",
+      "tittel": "FIKTIV oppstilling 124",
+      "ansvarsomrade": "Fiktiv troppsstab",
+      "startdato": "2026-04-18",
+      "sluttdato": "2026-04-20",
+      "kategori": "S",
+      "merknader": "FIKTIV merknad: oppdiktet testtekst uten virkelig innhold."
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000125",
+      "tittel": "FIKTIV evaluering 125",
+      "ansvarsomrade": "Fiktiv materiellansvarlig",
+      "startdato": "2026-04-19",
+      "sluttdato": "2026-04-19",
+      "kategori": "E",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000126",
+      "tittel": "FIKTIV utdanningsøkt 126",
+      "ansvarsomrade": "Fiktivt lag 1",
+      "startdato": "2026-04-23",
+      "sluttdato": "2026-04-23",
+      "kategori": "U",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000127",
+      "tittel": "FIKTIV materiellkontroll 127",
+      "ansvarsomrade": "Fiktivt lag 2",
+      "startdato": "2026-04-27",
+      "sluttdato": "2026-04-27",
+      "kategori": "L",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000128",
+      "tittel": "FIKTIV velferdstiltak 128",
+      "ansvarsomrade": "Fiktivt lag 3",
+      "startdato": "2026-04-27",
+      "sluttdato": "2026-05-04",
+      "kategori": "P",
+      "merknader": "FIKTIV merknad: oppdiktet testtekst uten virkelig innhold."
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000129",
+      "tittel": "FIKTIV planmøte 129",
+      "ansvarsomrade": "Fiktiv troppsstab",
+      "startdato": "2026-05-02",
+      "sluttdato": "2026-05-02",
+      "kategori": "M",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000130",
+      "tittel": "FIKTIV aktivitet 130",
+      "ansvarsomrade": "Fiktiv materiellansvarlig",
+      "startdato": "2026-05-03",
+      "sluttdato": "2026-05-03",
+      "kategori": "A",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000131",
+      "tittel": "FIKTIV velferdstiltak 131",
+      "ansvarsomrade": "Fiktivt lag 1",
+      "startdato": "2026-05-04",
+      "sluttdato": "2026-05-04",
+      "kategori": "P",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000132",
+      "tittel": "FIKTIV øvelse 132",
+      "ansvarsomrade": "Fiktivt lag 2",
+      "startdato": "2026-05-05",
+      "sluttdato": "2026-05-05",
+      "kategori": "Ø",
+      "merknader": "FIKTIV merknad: oppdiktet testtekst uten virkelig innhold."
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000133",
+      "tittel": "FIKTIV materiellkontroll 133",
+      "ansvarsomrade": "Fiktivt lag 3",
+      "startdato": "2026-05-06",
+      "sluttdato": "2026-05-06",
+      "kategori": "L",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000134",
+      "tittel": "FIKTIV utdanningsøkt 134",
+      "ansvarsomrade": "Fiktiv troppsstab",
+      "startdato": "2026-05-18",
+      "sluttdato": "2026-05-19",
+      "kategori": "U",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000135",
+      "tittel": "FIKTIV materiellkontroll 135",
+      "ansvarsomrade": "Fiktiv materiellansvarlig",
+      "startdato": "2026-05-18",
+      "sluttdato": "2026-06-16",
+      "kategori": "L",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000136",
+      "tittel": "FIKTIV evaluering 136",
+      "ansvarsomrade": "Fiktivt lag 1",
+      "startdato": "2026-05-19",
+      "sluttdato": "2026-05-21",
+      "kategori": "E",
+      "merknader": "FIKTIV merknad: oppdiktet testtekst uten virkelig innhold."
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000137",
+      "tittel": "FIKTIV oppstilling 137",
+      "ansvarsomrade": "Fiktivt lag 2",
+      "startdato": "2026-05-20",
+      "sluttdato": "2026-05-24",
+      "kategori": "S",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000138",
+      "tittel": "FIKTIV frist 138",
+      "ansvarsomrade": "Fiktivt lag 3",
+      "startdato": "2026-05-21",
+      "sluttdato": "2026-05-21",
+      "kategori": "F",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000139",
+      "tittel": "FIKTIV planmøte 139",
+      "ansvarsomrade": "Fiktiv troppsstab",
+      "startdato": "2026-05-22",
+      "sluttdato": "2026-05-23",
+      "kategori": "M",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000140",
+      "tittel": "FIKTIV velferdstiltak 140",
+      "ansvarsomrade": "Fiktiv materiellansvarlig",
+      "startdato": "2026-06-02",
+      "sluttdato": "2026-06-06",
+      "kategori": "P",
+      "merknader": "FIKTIV merknad: oppdiktet testtekst uten virkelig innhold."
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000141",
+      "tittel": "FIKTIV aktivitet 141",
+      "ansvarsomrade": "Fiktivt lag 1",
+      "startdato": "2026-06-03",
+      "sluttdato": "2026-06-03",
+      "kategori": "A",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000142",
+      "tittel": "FIKTIV planmøte 142",
+      "ansvarsomrade": "Fiktivt lag 2",
+      "startdato": "2026-06-07",
+      "sluttdato": "2026-06-07",
+      "kategori": "M",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000143",
+      "tittel": "FIKTIV frist 143",
+      "ansvarsomrade": "Fiktivt lag 3",
+      "startdato": "2026-06-11",
+      "sluttdato": "2026-06-11",
+      "kategori": "F",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000144",
+      "tittel": "FIKTIV oppstilling 144",
+      "ansvarsomrade": "Fiktiv troppsstab",
+      "startdato": "2026-06-15",
+      "sluttdato": "2026-06-15",
+      "kategori": "S",
+      "merknader": "FIKTIV merknad: oppdiktet testtekst uten virkelig innhold."
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000145",
+      "tittel": "FIKTIV aktivitet 145",
+      "ansvarsomrade": "Fiktiv materiellansvarlig",
+      "startdato": "2026-06-15",
+      "sluttdato": "2026-06-19",
+      "kategori": "A",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000146",
+      "tittel": "FIKTIV evaluering 146",
+      "ansvarsomrade": "Fiktivt lag 1",
+      "startdato": "2026-06-16",
+      "sluttdato": "2026-06-20",
+      "kategori": "E",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000147",
+      "tittel": "FIKTIV øvelse 147",
+      "ansvarsomrade": "Fiktivt lag 2",
+      "startdato": "2026-06-17",
+      "sluttdato": "2026-06-17",
+      "kategori": "Ø",
+      "merknader": "FIKTIV merknad, avsnitt 1: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 2: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 3: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 4: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 5: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 6: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 7: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 8: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 9: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 10: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 11: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 12: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 13: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 14: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 15: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 16: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 17: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 18: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 19: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 20: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 21: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 22: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 23: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 24: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med my"
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000148",
+      "tittel": "FIKTIV utdanningsøkt 148",
+      "ansvarsomrade": "Fiktivt lag 3",
+      "startdato": "2026-06-17",
+      "sluttdato": "2026-06-17",
+      "kategori": "U",
+      "merknader": "FIKTIV merknad: oppdiktet testtekst uten virkelig innhold."
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000149",
+      "tittel": "FIKTIV oppstilling 149",
+      "ansvarsomrade": "Fiktiv troppsstab",
+      "startdato": "2026-06-17",
+      "sluttdato": "2026-06-17",
+      "kategori": "S",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000150",
+      "tittel": "FIKTIV planmøte 150",
+      "ansvarsomrade": "Fiktiv materiellansvarlig",
+      "startdato": "2026-06-17",
+      "sluttdato": "2026-06-17",
+      "kategori": "M",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000151",
+      "tittel": "FIKTIV velferdstiltak 151",
+      "ansvarsomrade": "Fiktivt lag 1",
+      "startdato": "2026-06-17",
+      "sluttdato": "2026-06-17",
+      "kategori": "P",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000152",
+      "tittel": "FIKTIV materiellkontroll 152",
+      "ansvarsomrade": "Fiktivt lag 2",
+      "startdato": "2026-06-17",
+      "sluttdato": "2026-06-17",
+      "kategori": "L",
+      "merknader": "FIKTIV merknad: oppdiktet testtekst uten virkelig innhold."
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000153",
+      "tittel": "FIKTIV evaluering 153",
+      "ansvarsomrade": "Fiktivt lag 3",
+      "startdato": "2026-06-17",
+      "sluttdato": "2026-06-17",
+      "kategori": "E",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000154",
+      "tittel": "FIKTIV frist 154",
+      "ansvarsomrade": "Fiktiv troppsstab",
+      "startdato": "2026-06-17",
+      "sluttdato": "2026-06-17",
+      "kategori": "F",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000155",
+      "tittel": "FIKTIV øvelse 155",
+      "ansvarsomrade": "Fiktiv materiellansvarlig",
+      "startdato": "2026-06-17",
+      "sluttdato": "2026-06-18",
+      "kategori": "Ø",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000156",
+      "tittel": "FIKTIV utdanningsøkt 156",
+      "ansvarsomrade": "Fiktivt lag 1",
+      "startdato": "2026-06-20",
+      "sluttdato": "2026-06-22",
+      "kategori": "U",
+      "merknader": "FIKTIV merknad: oppdiktet testtekst uten virkelig innhold."
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000157",
+      "tittel": "FIKTIV materiellkontroll 157",
+      "ansvarsomrade": "Fiktivt lag 2",
+      "startdato": "2026-06-24",
+      "sluttdato": "2026-06-25",
+      "kategori": "L",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000158",
+      "tittel": "FIKTIV øvelse 158",
+      "ansvarsomrade": "Fiktivt lag 3",
+      "startdato": "2026-06-28",
+      "sluttdato": "2026-06-28",
+      "kategori": "Ø",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000159",
+      "tittel": "FIKTIV velferdstiltak 159",
+      "ansvarsomrade": "Fiktiv troppsstab",
+      "startdato": "2026-06-29",
+      "sluttdato": "2026-06-29",
+      "kategori": "P",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000160",
+      "tittel": "FIKTIV planmøte 160",
+      "ansvarsomrade": "Fiktiv materiellansvarlig",
+      "startdato": "2026-07-01",
+      "sluttdato": "2026-07-03",
+      "kategori": "M",
+      "merknader": "FIKTIV merknad: oppdiktet testtekst uten virkelig innhold."
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000161",
+      "tittel": "FIKTIV aktivitet 161",
+      "ansvarsomrade": "Fiktivt lag 1",
+      "startdato": "2026-07-02",
+      "sluttdato": "2026-07-06",
+      "kategori": "A",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000162",
+      "tittel": "FIKTIV velferdstiltak 162",
+      "ansvarsomrade": "Fiktivt lag 2",
+      "startdato": "2026-07-03",
+      "sluttdato": "2026-07-03",
+      "kategori": "P",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000163",
+      "tittel": "FIKTIV øvelse 163",
+      "ansvarsomrade": "Fiktivt lag 3",
+      "startdato": "2026-07-04",
+      "sluttdato": "2026-07-05",
+      "kategori": "Ø",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000164",
+      "tittel": "FIKTIV materiellkontroll 164",
+      "ansvarsomrade": "Fiktiv troppsstab",
+      "startdato": "2026-07-05",
+      "sluttdato": "2026-07-07",
+      "kategori": "L",
+      "merknader": "FIKTIV merknad: oppdiktet testtekst uten virkelig innhold."
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000165",
+      "tittel": "FIKTIV materiellkontroll 165",
+      "ansvarsomrade": "Fiktiv materiellansvarlig",
+      "startdato": "2026-07-16",
+      "sluttdato": "2026-07-16",
+      "kategori": "L",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000166",
+      "tittel": "FIKTIV utdanningsøkt 166",
+      "ansvarsomrade": "Fiktivt lag 1",
+      "startdato": "2026-07-17",
+      "sluttdato": "2026-07-17",
+      "kategori": "U",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000167",
+      "tittel": "FIKTIV evaluering 167",
+      "ansvarsomrade": "Fiktivt lag 2",
+      "startdato": "2026-07-18",
+      "sluttdato": "2026-07-18",
+      "kategori": "E",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000168",
+      "tittel": "FIKTIV oppstilling 168",
+      "ansvarsomrade": "Fiktivt lag 3",
+      "startdato": "2026-07-19",
+      "sluttdato": "2026-07-19",
+      "kategori": "S",
+      "merknader": "FIKTIV merknad: oppdiktet testtekst uten virkelig innhold."
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000169",
+      "tittel": "FIKTIV frist 169",
+      "ansvarsomrade": "Fiktiv troppsstab",
+      "startdato": "2026-07-20",
+      "sluttdato": "2026-07-20",
+      "kategori": "F",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000170",
+      "tittel": "FIKTIV velferdstiltak 170",
+      "ansvarsomrade": "Fiktiv materiellansvarlig",
+      "startdato": "2026-08-08",
+      "sluttdato": "2026-08-08",
+      "kategori": "P",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000171",
+      "tittel": "FIKTIV øvelse 171",
+      "ansvarsomrade": "Fiktivt lag 1",
+      "startdato": "2026-08-09",
+      "sluttdato": "2026-08-09",
+      "kategori": "Ø",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000172",
+      "tittel": "FIKTIV materiellkontroll 172",
+      "ansvarsomrade": "Fiktivt lag 2",
+      "startdato": "2026-08-10",
+      "sluttdato": "2026-08-10",
+      "kategori": "L",
+      "merknader": "FIKTIV merknad: oppdiktet testtekst uten virkelig innhold."
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000173",
+      "tittel": "FIKTIV utdanningsøkt 173",
+      "ansvarsomrade": "Fiktivt lag 3",
+      "startdato": "2026-08-11",
+      "sluttdato": "2026-08-11",
+      "kategori": "U",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000174",
+      "tittel": "FIKTIV evaluering 174",
+      "ansvarsomrade": "Fiktiv troppsstab",
+      "startdato": "2026-08-12",
+      "sluttdato": "2026-08-12",
+      "kategori": "E",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000175",
+      "tittel": "FIKTIV evaluering 175",
+      "ansvarsomrade": "Fiktiv materiellansvarlig",
+      "startdato": "2026-08-23",
+      "sluttdato": "2026-08-23",
+      "kategori": "E",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000176",
+      "tittel": "FIKTIV oppstilling 176",
+      "ansvarsomrade": "Fiktivt lag 1",
+      "startdato": "2026-08-24",
+      "sluttdato": "2026-08-25",
+      "kategori": "S",
+      "merknader": "FIKTIV merknad: oppdiktet testtekst uten virkelig innhold."
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000177",
+      "tittel": "FIKTIV frist 177",
+      "ansvarsomrade": "Fiktivt lag 2",
+      "startdato": "2026-08-25",
+      "sluttdato": "2026-08-25",
+      "kategori": "F",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000178",
+      "tittel": "FIKTIV planmøte 178",
+      "ansvarsomrade": "Fiktivt lag 3",
+      "startdato": "2026-08-26",
+      "sluttdato": "2026-08-30",
+      "kategori": "M",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000179",
+      "tittel": "FIKTIV aktivitet 179",
+      "ansvarsomrade": "Fiktiv troppsstab",
+      "startdato": "2026-08-27",
+      "sluttdato": "2026-08-27",
+      "kategori": "A",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000180",
+      "tittel": "FIKTIV evaluering 180",
+      "ansvarsomrade": "Fiktiv materiellansvarlig",
+      "startdato": "2026-08-31",
+      "sluttdato": "2026-09-04",
+      "kategori": "E",
+      "merknader": "FIKTIV merknad: oppdiktet testtekst uten virkelig innhold."
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000181",
+      "tittel": "FIKTIV utdanningsøkt 181",
+      "ansvarsomrade": "Fiktivt lag 1",
+      "startdato": "2026-09-02",
+      "sluttdato": "2026-09-02",
+      "kategori": "U",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000182",
+      "tittel": "FIKTIV materiellkontroll 182",
+      "ansvarsomrade": "Fiktivt lag 2",
+      "startdato": "2026-09-06",
+      "sluttdato": "2026-09-10",
+      "kategori": "L",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000183",
+      "tittel": "FIKTIV øvelse 183",
+      "ansvarsomrade": "Fiktivt lag 3",
+      "startdato": "2026-09-07",
+      "sluttdato": "2026-09-07",
+      "kategori": "Ø",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000184",
+      "tittel": "FIKTIV velferdstiltak 184",
+      "ansvarsomrade": "Fiktiv troppsstab",
+      "startdato": "2026-09-11",
+      "sluttdato": "2026-09-11",
+      "kategori": "P",
+      "merknader": "FIKTIV merknad: oppdiktet testtekst uten virkelig innhold."
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000185",
+      "tittel": "FIKTIV aktivitet 185",
+      "ansvarsomrade": "Fiktiv materiellansvarlig",
+      "startdato": "2026-09-15",
+      "sluttdato": "2026-09-15",
+      "kategori": "A",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000186",
+      "tittel": "FIKTIV planmøte 186",
+      "ansvarsomrade": "Fiktivt lag 1",
+      "startdato": "2026-09-19",
+      "sluttdato": "2026-09-19",
+      "kategori": "M",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000187",
+      "tittel": "FIKTIV frist 187",
+      "ansvarsomrade": "Fiktivt lag 2",
+      "startdato": "2026-09-20",
+      "sluttdato": "2026-09-20",
+      "kategori": "F",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000188",
+      "tittel": "FIKTIV frist 188",
+      "ansvarsomrade": "Fiktivt lag 3",
+      "startdato": "2026-09-23",
+      "sluttdato": "2026-09-23",
+      "kategori": "F",
+      "merknader": "FIKTIV merknad: oppdiktet testtekst uten virkelig innhold."
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000189",
+      "tittel": "FIKTIV oppstilling 189",
+      "ansvarsomrade": "Fiktiv troppsstab",
+      "startdato": "2026-09-24",
+      "sluttdato": "2026-09-26",
+      "kategori": "S",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000190",
+      "tittel": "FIKTIV evaluering 190",
+      "ansvarsomrade": "Fiktiv materiellansvarlig",
+      "startdato": "2026-09-28",
+      "sluttdato": "2026-09-29",
+      "kategori": "E",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000191",
+      "tittel": "FIKTIV aktivitet 191",
+      "ansvarsomrade": "Fiktivt lag 1",
+      "startdato": "2026-09-29",
+      "sluttdato": "2026-10-02",
+      "kategori": "A",
+      "merknader": "FIKTIV merknad, avsnitt 1: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 2: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 3: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 4: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 5: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 6: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 7: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 8: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 9: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 10: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 11: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 12: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 13: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 14: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 15: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 16: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 17: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 18: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 19: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 20: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 21: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 22: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 23: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 24: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller st"
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000192",
+      "tittel": "FIKTIV aktivitet 192",
+      "ansvarsomrade": "Fiktivt lag 2",
+      "startdato": "2026-10-06",
+      "sluttdato": "2026-10-07",
+      "kategori": "A",
+      "merknader": "FIKTIV merknad: oppdiktet testtekst uten virkelig innhold."
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000193",
+      "tittel": "FIKTIV velferdstiltak 193",
+      "ansvarsomrade": "Fiktivt lag 3",
+      "startdato": "2026-10-07",
+      "sluttdato": "2026-10-09",
+      "kategori": "P",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000194",
+      "tittel": "FIKTIV øvelse 194",
+      "ansvarsomrade": "Fiktiv troppsstab",
+      "startdato": "2026-10-08",
+      "sluttdato": "2026-10-12",
+      "kategori": "Ø",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000195",
+      "tittel": "FIKTIV materiellkontroll 195",
+      "ansvarsomrade": "Fiktiv materiellansvarlig",
+      "startdato": "2026-10-09",
+      "sluttdato": "2026-10-09",
+      "kategori": "L",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000196",
+      "tittel": "FIKTIV utdanningsøkt 196",
+      "ansvarsomrade": "Fiktivt lag 1",
+      "startdato": "2026-10-10",
+      "sluttdato": "2026-10-11",
+      "kategori": "U",
+      "merknader": "FIKTIV merknad: oppdiktet testtekst uten virkelig innhold."
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000197",
+      "tittel": "FIKTIV evaluering 197",
+      "ansvarsomrade": "Fiktivt lag 2",
+      "startdato": "2026-10-22",
+      "sluttdato": "2026-10-22",
+      "kategori": "E",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000198",
+      "tittel": "FIKTIV oppstilling 198",
+      "ansvarsomrade": "Fiktivt lag 3",
+      "startdato": "2026-10-23",
+      "sluttdato": "2026-10-23",
+      "kategori": "S",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000199",
+      "tittel": "FIKTIV frist 199",
+      "ansvarsomrade": "Fiktiv troppsstab",
+      "startdato": "2026-10-24",
+      "sluttdato": "2026-10-24",
+      "kategori": "F",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000200",
+      "tittel": "FIKTIV planmøte 200",
+      "ansvarsomrade": "Fiktiv materiellansvarlig",
+      "startdato": "2026-10-25",
+      "sluttdato": "2026-10-25",
+      "kategori": "M",
+      "merknader": "FIKTIV merknad: oppdiktet testtekst uten virkelig innhold."
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000201",
+      "tittel": "FIKTIV aktivitet 201",
+      "ansvarsomrade": "Fiktivt lag 1",
+      "startdato": "2026-10-26",
+      "sluttdato": "2026-10-26",
+      "kategori": "A",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000202",
+      "tittel": "FIKTIV øvelse 202",
+      "ansvarsomrade": "Fiktivt lag 2",
+      "startdato": "2026-10-26",
+      "sluttdato": "2026-11-08",
+      "kategori": "Ø",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000203",
+      "tittel": "FIKTIV materiellkontroll 203",
+      "ansvarsomrade": "Fiktivt lag 3",
+      "startdato": "2026-11-03",
+      "sluttdato": "2026-11-03",
+      "kategori": "L",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000204",
+      "tittel": "FIKTIV øvelse 204",
+      "ansvarsomrade": "Fiktiv troppsstab",
+      "startdato": "2026-11-04",
+      "sluttdato": "2026-11-04",
+      "kategori": "Ø",
+      "merknader": "FIKTIV merknad: oppdiktet testtekst uten virkelig innhold."
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000205",
+      "tittel": "FIKTIV øvelse 205",
+      "ansvarsomrade": "Fiktiv materiellansvarlig",
+      "startdato": "2026-11-07",
+      "sluttdato": "2026-11-07",
+      "kategori": "Ø",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000206",
+      "tittel": "FIKTIV velferdstiltak 206",
+      "ansvarsomrade": "Fiktivt lag 1",
+      "startdato": "2026-11-08",
+      "sluttdato": "2026-11-12",
+      "kategori": "P",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000207",
+      "tittel": "FIKTIV aktivitet 207",
+      "ansvarsomrade": "Fiktivt lag 2",
+      "startdato": "2026-11-12",
+      "sluttdato": "2026-11-14",
+      "kategori": "A",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000208",
+      "tittel": "FIKTIV planmøte 208",
+      "ansvarsomrade": "Fiktivt lag 3",
+      "startdato": "2026-11-16",
+      "sluttdato": "2026-11-17",
+      "kategori": "M",
+      "merknader": "FIKTIV merknad: oppdiktet testtekst uten virkelig innhold."
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000209",
+      "tittel": "FIKTIV frist 209",
+      "ansvarsomrade": "Fiktiv troppsstab",
+      "startdato": "2026-11-20",
+      "sluttdato": "2026-11-20",
+      "kategori": "F",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000210",
+      "tittel": "FIKTIV oppstilling 210",
+      "ansvarsomrade": "Fiktiv materiellansvarlig",
+      "startdato": "2026-11-21",
+      "sluttdato": "2026-11-21",
+      "kategori": "S",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000211",
+      "tittel": "FIKTIV evaluering 211",
+      "ansvarsomrade": "Fiktivt lag 1",
+      "startdato": "2026-11-25",
+      "sluttdato": "2026-11-25",
+      "kategori": "E",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000212",
+      "tittel": "FIKTIV utdanningsøkt 212",
+      "ansvarsomrade": "Fiktivt lag 2",
+      "startdato": "2026-11-29",
+      "sluttdato": "2026-11-29",
+      "kategori": "U",
+      "merknader": "FIKTIV merknad: oppdiktet testtekst uten virkelig innhold."
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000213",
+      "tittel": "FIKTIV aktivitet 213",
+      "ansvarsomrade": "Fiktivt lag 3",
+      "startdato": "2026-12-05",
+      "sluttdato": "2026-12-05",
+      "kategori": "A",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000214",
+      "tittel": "FIKTIV velferdstiltak 214",
+      "ansvarsomrade": "Fiktiv troppsstab",
+      "startdato": "2026-12-06",
+      "sluttdato": "2026-12-06",
+      "kategori": "P",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000215",
+      "tittel": "FIKTIV øvelse 215",
+      "ansvarsomrade": "Fiktiv materiellansvarlig",
+      "startdato": "2026-12-07",
+      "sluttdato": "2026-12-07",
+      "kategori": "Ø",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000216",
+      "tittel": "FIKTIV materiellkontroll 216",
+      "ansvarsomrade": "Fiktivt lag 1",
+      "startdato": "2026-12-08",
+      "sluttdato": "2026-12-08",
+      "kategori": "L",
+      "merknader": "FIKTIV merknad: oppdiktet testtekst uten virkelig innhold."
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000217",
+      "tittel": "FIKTIV utdanningsøkt 217",
+      "ansvarsomrade": "Fiktivt lag 2",
+      "startdato": "2026-12-09",
+      "sluttdato": "2026-12-09",
+      "kategori": "U",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000218",
+      "tittel": "FIKTIV utdanningsøkt 218",
+      "ansvarsomrade": "Fiktivt lag 3",
+      "startdato": "2026-12-14",
+      "sluttdato": "2027-01-10",
+      "kategori": "U",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000219",
+      "tittel": "FIKTIV utdanningsøkt 219",
+      "ansvarsomrade": "Fiktiv troppsstab",
+      "startdato": "2026-12-20",
+      "sluttdato": "2026-12-22",
+      "kategori": "U",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000220",
+      "tittel": "FIKTIV evaluering 220",
+      "ansvarsomrade": "Fiktiv materiellansvarlig",
+      "startdato": "2026-12-21",
+      "sluttdato": "2026-12-25",
+      "kategori": "E",
+      "merknader": "FIKTIV merknad: oppdiktet testtekst uten virkelig innhold."
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000221",
+      "tittel": "FIKTIV oppstilling 221",
+      "ansvarsomrade": "Fiktivt lag 1",
+      "startdato": "2026-12-22",
+      "sluttdato": "2026-12-22",
+      "kategori": "S",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000222",
+      "tittel": "FIKTIV frist 222",
+      "ansvarsomrade": "Fiktivt lag 2",
+      "startdato": "2026-12-23",
+      "sluttdato": "2026-12-23",
+      "kategori": "F",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000223",
+      "tittel": "FIKTIV planmøte 223",
+      "ansvarsomrade": "Fiktivt lag 3",
+      "startdato": "2026-12-24",
+      "sluttdato": "2026-12-26",
+      "kategori": "M",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000224",
+      "tittel": "FIKTIV oppstilling 224",
+      "ansvarsomrade": "Fiktiv troppsstab",
+      "startdato": "2026-12-30",
+      "sluttdato": "2027-01-02",
+      "kategori": "S",
+      "merknader": "FIKTIV merknad, avsnitt 1: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 2: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 3: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 4: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 5: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 6: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 7: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 8: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 9: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 10: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 11: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 12: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 13: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 14: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 15: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 16: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 17: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 18: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 19: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 20: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 21: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 22: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 23: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 24: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene me"
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000225",
+      "tittel": "FIKTIV planmøte 225",
+      "ansvarsomrade": "Fiktiv materiellansvarlig",
+      "startdato": "2026-12-31",
+      "sluttdato": "2027-01-01",
+      "kategori": "M",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000226",
+      "tittel": "FIKTIV øvelse 226",
+      "ansvarsomrade": "Fiktivt lag 1",
+      "startdato": "2027-01-01",
+      "sluttdato": "2027-01-01",
+      "kategori": "Ø",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000227",
+      "tittel": "FIKTIV øvelse 227",
+      "ansvarsomrade": "Fiktivt lag 2",
+      "startdato": "2027-01-05",
+      "sluttdato": "2027-01-05",
+      "kategori": "Ø",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000228",
+      "tittel": "FIKTIV evaluering 228",
+      "ansvarsomrade": "Fiktivt lag 3",
+      "startdato": "2027-01-14",
+      "sluttdato": "2027-01-14",
+      "kategori": "E",
+      "merknader": "FIKTIV merknad: oppdiktet testtekst uten virkelig innhold."
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000229",
+      "tittel": "FIKTIV evaluering 229",
+      "ansvarsomrade": "Fiktiv troppsstab",
+      "startdato": "2027-01-18",
+      "sluttdato": "2027-01-18",
+      "kategori": "E",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000230",
+      "tittel": "FIKTIV planmøte 230",
+      "ansvarsomrade": "Fiktiv materiellansvarlig",
+      "startdato": "2027-01-23",
+      "sluttdato": "2027-01-23",
+      "kategori": "M",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000231",
+      "tittel": "FIKTIV planmøte 231",
+      "ansvarsomrade": "Fiktivt lag 1",
+      "startdato": "2027-01-27",
+      "sluttdato": "2027-01-27",
+      "kategori": "M",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000232",
+      "tittel": "FIKTIV utdanningsøkt 232",
+      "ansvarsomrade": "Fiktivt lag 2",
+      "startdato": "2027-02-08",
+      "sluttdato": "2027-02-08",
+      "kategori": "U",
+      "merknader": "FIKTIV merknad: oppdiktet testtekst uten virkelig innhold."
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000233",
+      "tittel": "FIKTIV frist 233",
+      "ansvarsomrade": "Fiktivt lag 3",
+      "startdato": "2027-02-08",
+      "sluttdato": "2027-02-08",
+      "kategori": "F",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000234",
+      "tittel": "FIKTIV velferdstiltak 234",
+      "ansvarsomrade": "Fiktiv troppsstab",
+      "startdato": "2027-02-08",
+      "sluttdato": "2027-02-08",
+      "kategori": "P",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000235",
+      "tittel": "FIKTIV frist 235",
+      "ansvarsomrade": "Fiktiv materiellansvarlig",
+      "startdato": "2027-02-08",
+      "sluttdato": "2027-02-08",
+      "kategori": "F",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000236",
+      "tittel": "FIKTIV velferdstiltak 236",
+      "ansvarsomrade": "Fiktivt lag 1",
+      "startdato": "2027-02-08",
+      "sluttdato": "2027-02-10",
+      "kategori": "P",
+      "merknader": "FIKTIV merknad: oppdiktet testtekst uten virkelig innhold."
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000237",
+      "tittel": "FIKTIV utdanningsøkt 237",
+      "ansvarsomrade": "Fiktivt lag 2",
+      "startdato": "2027-02-08",
+      "sluttdato": "2027-02-10",
+      "kategori": "U",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000238",
+      "tittel": "FIKTIV velferdstiltak 238",
+      "ansvarsomrade": "Fiktivt lag 3",
+      "startdato": "2027-02-22",
+      "sluttdato": "2027-03-05",
+      "kategori": "P",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000239",
+      "tittel": "FIKTIV aktivitet 239",
+      "ansvarsomrade": "Fiktiv troppsstab",
+      "startdato": "2027-03-01",
+      "sluttdato": "2027-03-01",
+      "kategori": "A",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000240",
+      "tittel": "FIKTIV materiellkontroll 240",
+      "ansvarsomrade": "Fiktiv materiellansvarlig",
+      "startdato": "2027-03-06",
+      "sluttdato": "2027-03-06",
+      "kategori": "L",
+      "merknader": "FIKTIV merknad: oppdiktet testtekst uten virkelig innhold."
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000241",
+      "tittel": "FIKTIV materiellkontroll 241",
+      "ansvarsomrade": "Fiktivt lag 1",
+      "startdato": "2027-03-10",
+      "sluttdato": "2027-03-10",
+      "kategori": "L",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000242",
+      "tittel": "FIKTIV oppstilling 242",
+      "ansvarsomrade": "Fiktivt lag 2",
+      "startdato": "2027-03-15",
+      "sluttdato": "2027-03-15",
+      "kategori": "S",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000243",
+      "tittel": "FIKTIV oppstilling 243",
+      "ansvarsomrade": "Fiktivt lag 3",
+      "startdato": "2027-03-19",
+      "sluttdato": "2027-03-19",
+      "kategori": "S",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000244",
+      "tittel": "FIKTIV aktivitet 244",
+      "ansvarsomrade": "Fiktiv troppsstab",
+      "startdato": "2027-03-28",
+      "sluttdato": "2027-03-28",
+      "kategori": "A",
+      "merknader": "FIKTIV merknad: oppdiktet testtekst uten virkelig innhold."
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000245",
+      "tittel": "FIKTIV planmøte 245",
+      "ansvarsomrade": "Fiktiv materiellansvarlig",
+      "startdato": "2027-04-04",
+      "sluttdato": "2027-04-08",
+      "kategori": "M",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000246",
+      "tittel": "FIKTIV øvelse 246",
+      "ansvarsomrade": "Fiktivt lag 1",
+      "startdato": "2027-04-10",
+      "sluttdato": "2027-04-11",
+      "kategori": "Ø",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000247",
+      "tittel": "FIKTIV evaluering 247",
+      "ansvarsomrade": "Fiktivt lag 2",
+      "startdato": "2027-04-16",
+      "sluttdato": "2027-04-20",
+      "kategori": "E",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000248",
+      "tittel": "FIKTIV planmøte 248",
+      "ansvarsomrade": "Fiktivt lag 3",
+      "startdato": "2027-04-22",
+      "sluttdato": "2027-04-23",
+      "kategori": "M",
+      "merknader": "FIKTIV merknad: oppdiktet testtekst uten virkelig innhold."
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000249",
+      "tittel": "FIKTIV øvelse 249",
+      "ansvarsomrade": "Fiktiv troppsstab",
+      "startdato": "2027-04-22",
+      "sluttdato": "2027-04-26",
+      "kategori": "Ø",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000250",
+      "tittel": "FIKTIV evaluering 250",
+      "ansvarsomrade": "Fiktiv materiellansvarlig",
+      "startdato": "2027-04-28",
+      "sluttdato": "2027-04-29",
+      "kategori": "E",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000251",
+      "tittel": "FIKTIV velferdstiltak 251",
+      "ansvarsomrade": "Fiktivt lag 1",
+      "startdato": "2027-05-02",
+      "sluttdato": "2027-05-02",
+      "kategori": "P",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000252",
+      "tittel": "FIKTIV utdanningsøkt 252",
+      "ansvarsomrade": "Fiktivt lag 2",
+      "startdato": "2027-05-11",
+      "sluttdato": "2027-05-11",
+      "kategori": "U",
+      "merknader": "FIKTIV merknad: oppdiktet testtekst uten virkelig innhold."
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000253",
+      "tittel": "FIKTIV utdanningsøkt 253",
+      "ansvarsomrade": "Fiktivt lag 3",
+      "startdato": "2027-05-15",
+      "sluttdato": "2027-05-15",
+      "kategori": "U",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000254",
+      "tittel": "FIKTIV frist 254",
+      "ansvarsomrade": "Fiktiv troppsstab",
+      "startdato": "2027-05-20",
+      "sluttdato": "2027-05-20",
+      "kategori": "F",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000255",
+      "tittel": "FIKTIV frist 255",
+      "ansvarsomrade": "Fiktiv materiellansvarlig",
+      "startdato": "2027-05-24",
+      "sluttdato": "2027-05-24",
+      "kategori": "F",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000256",
+      "tittel": "FIKTIV velferdstiltak 256",
+      "ansvarsomrade": "Fiktivt lag 1",
+      "startdato": "2027-05-29",
+      "sluttdato": "2027-05-29",
+      "kategori": "P",
+      "merknader": "FIKTIV merknad: oppdiktet testtekst uten virkelig innhold."
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000257",
+      "tittel": "FIKTIV oppstilling 257",
+      "ansvarsomrade": "Fiktivt lag 2",
+      "startdato": "2027-06-06",
+      "sluttdato": "2027-06-06",
+      "kategori": "S",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000258",
+      "tittel": "FIKTIV materiellkontroll 258",
+      "ansvarsomrade": "Fiktivt lag 3",
+      "startdato": "2027-06-06",
+      "sluttdato": "2027-06-08",
+      "kategori": "L",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000259",
+      "tittel": "FIKTIV aktivitet 259",
+      "ansvarsomrade": "Fiktiv troppsstab",
+      "startdato": "2027-06-12",
+      "sluttdato": "2027-06-14",
+      "kategori": "A",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000260",
+      "tittel": "FIKTIV materiellkontroll 260",
+      "ansvarsomrade": "Fiktiv materiellansvarlig",
+      "startdato": "2027-06-18",
+      "sluttdato": "2027-06-18",
+      "kategori": "L",
+      "merknader": "FIKTIV merknad: oppdiktet testtekst uten virkelig innhold."
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000261",
+      "tittel": "FIKTIV oppstilling 261",
+      "ansvarsomrade": "Fiktivt lag 1",
+      "startdato": "2027-06-24",
+      "sluttdato": "2027-06-26",
+      "kategori": "S",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000262",
+      "tittel": "FIKTIV materiellkontroll 262",
+      "ansvarsomrade": "Fiktivt lag 2",
+      "startdato": "2027-06-28",
+      "sluttdato": "2027-07-04",
+      "kategori": "L",
+      "merknader": "FIKTIV merknad, avsnitt 1: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 2: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 3: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 4: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 5: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 6: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 7: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 8: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 9: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 10: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 11: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 12: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 13: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 14: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 15: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 16: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 17: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 18: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 19: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 20: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 21: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 22: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 23: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriver ingen ekte aktivitet, person eller sted, og skal bare fylle aktivitetsdetaljene med mye innhold, også med æ, ø og å.\n\nFIKTIV merknad, avsnitt 24: Dette er oppdiktet testtekst til måling av NFR-6. Den beskriv"
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000263",
+      "tittel": "FIKTIV aktivitet 263",
+      "ansvarsomrade": "Fiktivt lag 3",
+      "startdato": "2027-06-30",
+      "sluttdato": "2027-06-30",
+      "kategori": "A",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000264",
+      "tittel": "FIKTIV øvelse 264",
+      "ansvarsomrade": "Fiktiv troppsstab",
+      "startdato": "2027-07-03",
+      "sluttdato": "2027-07-03",
+      "kategori": "Ø",
+      "merknader": "FIKTIV merknad: oppdiktet testtekst uten virkelig innhold."
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000265",
+      "tittel": "FIKTIV øvelse 265",
+      "ansvarsomrade": "Fiktiv materiellansvarlig",
+      "startdato": "2027-07-07",
+      "sluttdato": "2027-07-07",
+      "kategori": "Ø",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000266",
+      "tittel": "FIKTIV evaluering 266",
+      "ansvarsomrade": "Fiktivt lag 1",
+      "startdato": "2027-07-12",
+      "sluttdato": "2027-07-12",
+      "kategori": "E",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000267",
+      "tittel": "FIKTIV evaluering 267",
+      "ansvarsomrade": "Fiktivt lag 2",
+      "startdato": "2027-07-16",
+      "sluttdato": "2027-07-16",
+      "kategori": "E",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000268",
+      "tittel": "FIKTIV planmøte 268",
+      "ansvarsomrade": "Fiktivt lag 3",
+      "startdato": "2027-07-25",
+      "sluttdato": "2027-07-25",
+      "kategori": "M",
+      "merknader": "FIKTIV merknad: oppdiktet testtekst uten virkelig innhold."
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000269",
+      "tittel": "FIKTIV planmøte 269",
+      "ansvarsomrade": "Fiktiv troppsstab",
+      "startdato": "2027-07-29",
+      "sluttdato": "2027-07-29",
+      "kategori": "M",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000270",
+      "tittel": "FIKTIV velferdstiltak 270",
+      "ansvarsomrade": "Fiktiv materiellansvarlig",
+      "startdato": "2027-08-01",
+      "sluttdato": "2027-08-05",
+      "kategori": "P",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000271",
+      "tittel": "FIKTIV velferdstiltak 271",
+      "ansvarsomrade": "Fiktivt lag 1",
+      "startdato": "2027-08-05",
+      "sluttdato": "2027-08-06",
+      "kategori": "P",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000272",
+      "tittel": "FIKTIV utdanningsøkt 272",
+      "ansvarsomrade": "Fiktivt lag 2",
+      "startdato": "2027-08-10",
+      "sluttdato": "2027-08-11",
+      "kategori": "U",
+      "merknader": "FIKTIV merknad: oppdiktet testtekst uten virkelig innhold."
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000273",
+      "tittel": "FIKTIV utdanningsøkt 273",
+      "ansvarsomrade": "Fiktivt lag 3",
+      "startdato": "2027-08-14",
+      "sluttdato": "2027-08-18",
+      "kategori": "U",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000274",
+      "tittel": "FIKTIV frist 274",
+      "ansvarsomrade": "Fiktiv troppsstab",
+      "startdato": "2027-08-19",
+      "sluttdato": "2027-08-19",
+      "kategori": "F",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000275",
+      "tittel": "FIKTIV frist 275",
+      "ansvarsomrade": "Fiktiv materiellansvarlig",
+      "startdato": "2027-08-23",
+      "sluttdato": "2027-08-23",
+      "kategori": "F",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000276",
+      "tittel": "FIKTIV oppstilling 276",
+      "ansvarsomrade": "Fiktivt lag 1",
+      "startdato": "2027-09-03",
+      "sluttdato": "2027-09-03",
+      "kategori": "S",
+      "merknader": "FIKTIV merknad: oppdiktet testtekst uten virkelig innhold."
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000277",
+      "tittel": "FIKTIV aktivitet 277",
+      "ansvarsomrade": "Fiktivt lag 2",
+      "startdato": "2027-09-09",
+      "sluttdato": "2027-09-09",
+      "kategori": "A",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000278",
+      "tittel": "FIKTIV materiellkontroll 278",
+      "ansvarsomrade": "Fiktivt lag 3",
+      "startdato": "2027-09-15",
+      "sluttdato": "2027-09-15",
+      "kategori": "L",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000279",
+      "tittel": "FIKTIV oppstilling 279",
+      "ansvarsomrade": "Fiktiv troppsstab",
+      "startdato": "2027-09-21",
+      "sluttdato": "2027-09-21",
+      "kategori": "S",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000280",
+      "tittel": "FIKTIV aktivitet 280",
+      "ansvarsomrade": "Fiktiv materiellansvarlig",
+      "startdato": "2027-09-27",
+      "sluttdato": "2027-09-27",
+      "kategori": "A",
+      "merknader": "FIKTIV merknad: oppdiktet testtekst uten virkelig innhold."
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000281",
+      "tittel": "FIKTIV materiellkontroll 281",
+      "ansvarsomrade": "Fiktivt lag 1",
+      "startdato": "2027-09-27",
+      "sluttdato": "2027-09-27",
+      "kategori": "L",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000282",
+      "tittel": "FIKTIV øvelse 282",
+      "ansvarsomrade": "Fiktivt lag 2",
+      "startdato": "2027-10-02",
+      "sluttdato": "2027-10-02",
+      "kategori": "Ø",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000283",
+      "tittel": "FIKTIV øvelse 283",
+      "ansvarsomrade": "Fiktivt lag 3",
+      "startdato": "2027-10-06",
+      "sluttdato": "2027-10-08",
+      "kategori": "Ø",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000284",
+      "tittel": "FIKTIV evaluering 284",
+      "ansvarsomrade": "Fiktiv troppsstab",
+      "startdato": "2027-10-15",
+      "sluttdato": "2027-10-15",
+      "kategori": "E",
+      "merknader": "FIKTIV merknad: oppdiktet testtekst uten virkelig innhold."
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000285",
+      "tittel": "FIKTIV evaluering 285",
+      "ansvarsomrade": "Fiktiv materiellansvarlig",
+      "startdato": "2027-10-19",
+      "sluttdato": "2027-10-21",
+      "kategori": "E",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000286",
+      "tittel": "FIKTIV planmøte 286",
+      "ansvarsomrade": "Fiktivt lag 1",
+      "startdato": "2027-10-24",
+      "sluttdato": "2027-10-26",
+      "kategori": "M",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000287",
+      "tittel": "FIKTIV planmøte 287",
+      "ansvarsomrade": "Fiktivt lag 2",
+      "startdato": "2027-10-28",
+      "sluttdato": "2027-10-28",
+      "kategori": "M",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000288",
+      "tittel": "FIKTIV velferdstiltak 288",
+      "ansvarsomrade": "Fiktivt lag 3",
+      "startdato": "2027-11-05",
+      "sluttdato": "2027-11-05",
+      "kategori": "P",
+      "merknader": "FIKTIV merknad: oppdiktet testtekst uten virkelig innhold."
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000289",
+      "tittel": "FIKTIV utdanningsøkt 289",
+      "ansvarsomrade": "Fiktiv troppsstab",
+      "startdato": "2027-11-11",
+      "sluttdato": "2027-11-11",
+      "kategori": "U",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000290",
+      "tittel": "FIKTIV frist 290",
+      "ansvarsomrade": "Fiktiv materiellansvarlig",
+      "startdato": "2027-11-11",
+      "sluttdato": "2027-11-11",
+      "kategori": "F",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000291",
+      "tittel": "FIKTIV velferdstiltak 291",
+      "ansvarsomrade": "Fiktivt lag 1",
+      "startdato": "2027-11-17",
+      "sluttdato": "2027-11-17",
+      "kategori": "P",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000292",
+      "tittel": "FIKTIV utdanningsøkt 292",
+      "ansvarsomrade": "Fiktivt lag 2",
+      "startdato": "2027-11-23",
+      "sluttdato": "2027-11-23",
+      "kategori": "U",
+      "merknader": "FIKTIV merknad: oppdiktet testtekst uten virkelig innhold."
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000293",
+      "tittel": "FIKTIV frist 293",
+      "ansvarsomrade": "Fiktivt lag 3",
+      "startdato": "2027-11-29",
+      "sluttdato": "2027-11-29",
+      "kategori": "F",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000294",
+      "tittel": "FIKTIV evaluering 294",
+      "ansvarsomrade": "Fiktiv troppsstab",
+      "startdato": "2027-11-29",
+      "sluttdato": "2027-12-03",
+      "kategori": "E",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000295",
+      "tittel": "FIKTIV aktivitet 295",
+      "ansvarsomrade": "Fiktiv materiellansvarlig",
+      "startdato": "2027-12-02",
+      "sluttdato": "2027-12-06",
+      "kategori": "A",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000296",
+      "tittel": "FIKTIV materiellkontroll 296",
+      "ansvarsomrade": "Fiktivt lag 1",
+      "startdato": "2027-12-07",
+      "sluttdato": "2027-12-11",
+      "kategori": "L",
+      "merknader": "FIKTIV merknad: oppdiktet testtekst uten virkelig innhold."
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000297",
+      "tittel": "FIKTIV materiellkontroll 297",
+      "ansvarsomrade": "Fiktivt lag 2",
+      "startdato": "2027-12-11",
+      "sluttdato": "2027-12-12",
+      "kategori": "L",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000298",
+      "tittel": "FIKTIV oppstilling 298",
+      "ansvarsomrade": "Fiktivt lag 3",
+      "startdato": "2027-12-16",
+      "sluttdato": "2027-12-17",
+      "kategori": "S",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000299",
+      "tittel": "FIKTIV oppstilling 299",
+      "ansvarsomrade": "Fiktiv troppsstab",
+      "startdato": "2027-12-20",
+      "sluttdato": "2027-12-24",
+      "kategori": "S",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8300-000000000300",
+      "tittel": "FIKTIV aktivitet 300",
+      "ansvarsomrade": "Fiktiv materiellansvarlig",
+      "startdato": "2027-12-29",
+      "sluttdato": "2027-12-30",
+      "kategori": "A",
+      "merknader": "FIKTIV merknad: oppdiktet testtekst uten virkelig innhold."
+    }
+  ]
+}
