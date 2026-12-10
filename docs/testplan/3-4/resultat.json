@@ -1,0 +1,426 @@
+{
+ "1366 TEST-01": {
+  "vindu": "1366x768",
+  "h1": "48 tegn",
+  "h1Fokus": true,
+  "horisontalRull": false,
+  "elementerUtenforVindu": 0,
+  "soner": [
+   {
+    "h2": "Forslag (12)",
+    "r": [
+     24,
+     284,
+     199,
+     1860
+    ],
+    "overflow": false
+   },
+   {
+    "h2": "Aktivt forslag 1 av 12",
+    "r": [
+     300,
+     807,
+     199,
+     693
+    ],
+    "overflow": false
+   },
+   {
+    "h2": "Kildeutdrag (1)",
+    "r": [
+     823,
+     1327,
+     199,
+     495
+    ],
+    "overflow": false
+   }
+  ],
+  "teller": "Godkjent 0 · Avvist 0 · Ubehandlet 12"
+ },
+ "1366 TEKNISK-03": {
+  "vindu": "1366x768",
+  "h1": "53 tegn",
+  "h1Fokus": true,
+  "horisontalRull": false,
+  "elementerUtenforVindu": 0,
+  "soner": [
+   {
+    "h2": "Forslag (3)",
+    "r": [
+     24,
+     284,
+     199,
+     674
+    ],
+    "overflow": false
+   },
+   {
+    "h2": "Aktivt forslag 1 av 3",
+    "r": [
+     300,
+     807,
+     199,
+     693
+    ],
+    "overflow": false
+   },
+   {
+    "h2": "Kildeutdrag (1)",
+    "r": [
+     823,
+     1327,
+     199,
+     495
+    ],
+    "overflow": false
+   }
+  ],
+  "teller": "Godkjent 0 · Avvist 0 · Ubehandlet 3"
+ },
+ "1366 langt-filnavn": {
+  "vindu": "1366x768",
+  "h1": "199 tegn",
+  "h1Fokus": true,
+  "horisontalRull": false,
+  "elementerUtenforVindu": 0,
+  "soner": [
+   {
+    "h2": "Forslag (12)",
+    "r": [
+     24,
+     284,
+     314,
+     1975
+    ],
+    "overflow": false
+   },
+   {
+    "h2": "Aktivt forslag 1 av 12",
+    "r": [
+     300,
+     807,
+     314,
+     808
+    ],
+    "overflow": false
+   },
+   {
+    "h2": "Kildeutdrag (1)",
+    "r": [
+     823,
+     1327,
+     314,
+     610
+    ],
+    "overflow": false
+   }
+  ],
+  "teller": "Godkjent 0 · Avvist 0 · Ubehandlet 12"
+ },
+ "1366 TEST-01 skjult": {
+  "vindu": "1366x768",
+  "h1": "48 tegn",
+  "h1Fokus": false,
+  "horisontalRull": false,
+  "elementerUtenforVindu": 0,
+  "soner": [
+   {
+    "h2": "Aktivt forslag 1 av 12",
+    "r": [
+     24,
+     670,
+     207,
+     702
+    ],
+    "overflow": false
+   },
+   {
+    "h2": "Kildeutdrag (1)",
+    "r": [
+     686,
+     1327,
+     207,
+     477
+    ],
+    "overflow": false
+   }
+  ],
+  "teller": "Godkjent 0 · Avvist 0 · Ubehandlet 12"
+ },
+ "1920 TEST-01": {
+  "vindu": "1920x1080",
+  "h1": "48 tegn",
+  "h1Fokus": true,
+  "horisontalRull": false,
+  "elementerUtenforVindu": 0,
+  "soner": [
+   {
+    "h2": "Forslag (12)",
+    "r": [
+     24,
+     358,
+     147,
+     1477
+    ],
+    "overflow": false
+   },
+   {
+    "h2": "Aktivt forslag 1 av 12",
+    "r": [
+     374,
+     1122,
+     147,
+     642
+    ],
+    "overflow": false
+   },
+   {
+    "h2": "Kildeutdrag (1)",
+    "r": [
+     1138,
+     1881,
+     147,
+     393
+    ],
+    "overflow": false
+   }
+  ],
+  "teller": "Godkjent 0 · Avvist 0 · Ubehandlet 12"
+ },
+ "1920 TEKNISK-03": {
+  "vindu": "1920x1080",
+  "h1": "53 tegn",
+  "h1Fokus": true,
+  "horisontalRull": false,
+  "elementerUtenforVindu": 0,
+  "soner": [
+   {
+    "h2": "Forslag (3)",
+    "r": [
+     24,
+     358,
+     147,
+     530
+    ],
+    "overflow": false
+   },
+   {
+    "h2": "Aktivt forslag 1 av 3",
+    "r": [
+     374,
+     1122,
+     147,
+     642
+    ],
+    "overflow": false
+   },
+   {
+    "h2": "Kildeutdrag (1)",
+    "r": [
+     1138,
+     1881,
+     147,
+     420
+    ],
+    "overflow": false
+   }
+  ],
+  "teller": "Godkjent 0 · Avvist 0 · Ubehandlet 3"
+ },
+ "1920 langt-filnavn": {
+  "vindu": "1920x1080",
+  "h1": "199 tegn",
+  "h1Fokus": true,
+  "horisontalRull": false,
+  "elementerUtenforVindu": 0,
+  "soner": [
+   {
+    "h2": "Forslag (12)",
+    "r": [
+     24,
+     358,
+     224,
+     1554
+    ],
+    "overflow": false
+   },
+   {
+    "h2": "Aktivt forslag 1 av 12",
+    "r": [
+     374,
+     1122,
+     224,
+     719
+    ],
+    "overflow": false
+   },
+   {
+    "h2": "Kildeutdrag (1)",
+    "r": [
+     1138,
+     1881,
+     224,
+     470
+    ],
+    "overflow": false
+   }
+  ],
+  "teller": "Godkjent 0 · Avvist 0 · Ubehandlet 12"
+ },
+ "1920 TEST-01 skjult": {
+  "vindu": "1920x1080",
+  "h1": "48 tegn",
+  "h1Fokus": false,
+  "horisontalRull": false,
+  "elementerUtenforVindu": 0,
+  "soner": [
+   {
+    "h2": "Aktivt forslag 1 av 12",
+    "r": [
+     24,
+     948,
+     199,
+     693
+    ],
+    "overflow": false
+   },
+   {
+    "h2": "Kildeutdrag (1)",
+    "r": [
+     964,
+     1881,
+     199,
+     445
+    ],
+    "overflow": false
+   }
+  ],
+  "teller": "Godkjent 0 · Avvist 0 · Ubehandlet 12"
+ },
+ "1366 lange tekster": {
+  "vindu": "1366x768",
+  "h1": "199 tegn",
+  "h1Fokus": true,
+  "horisontalRull": false,
+  "elementerUtenforVindu": 0,
+  "soner": [
+   {
+    "h2": "Forslag (2)",
+    "r": [
+     24,
+     284,
+     314,
+     1255
+    ],
+    "overflow": false
+   },
+   {
+    "h2": "Aktivt forslag 1 av 2",
+    "r": [
+     300,
+     807,
+     314,
+     1449
+    ],
+    "overflow": false
+   },
+   {
+    "h2": "Kildeutdrag (2)",
+    "r": [
+     823,
+     1327,
+     314,
+     1347
+    ],
+    "overflow": false
+   }
+  ],
+  "teller": "Godkjent 0 · Avvist 0 · Ubehandlet 2"
+ },
+ "1920 lange tekster": {
+  "vindu": "1920x1080",
+  "h1": "199 tegn",
+  "h1Fokus": true,
+  "horisontalRull": false,
+  "elementerUtenforVindu": 0,
+  "soner": [
+   {
+    "h2": "Forslag (2)",
+    "r": [
+     24,
+     358,
+     224,
+     926
+    ],
+    "overflow": false
+   },
+   {
+    "h2": "Aktivt forslag 1 av 2",
+    "r": [
+     374,
+     1122,
+     224,
+     1174
+    ],
+    "overflow": false
+   },
+   {
+    "h2": "Kildeutdrag (2)",
+    "r": [
+     1138,
+     1881,
+     224,
+     991
+    ],
+    "overflow": false
+   }
+  ],
+  "teller": "Godkjent 0 · Avvist 0 · Ubehandlet 2"
+ },
+ "Aktiv uten fokus": {
+  "tekst": "Aktiv · Ubehandlet",
+  "ramme": "2px solid rgb(11, 11, 11)",
+  "bakgrunn": "rgb(243, 245, 248)",
+  "tekstfarge": "rgb(11, 11, 11)",
+  "outline": "none",
+  "fokusfarge": "#c75000",
+  "brukerFokusfarge": false
+ },
+ "tastatur": {
+  "start": {
+   "fokus": "BODY Årshjul (arbeidstittel)◀2025|2026|2027▶Ny aktivitetGodkjent ",
+   "aktiv": "Aktivt forslag 1 av 12"
+  },
+  "pilOppPaForste": "BUTTON [aria-current] 1. Adm.bef kontrollerer kursmateriell Aktiv · Ubehandlet",
+  "pilNed": {
+   "fokus": "BUTTON 2. Backbrief av EXREG FROSTLYS Ubehandlet",
+   "aktiv": "Aktivt forslag 1 av 12",
+   "tabindex": "-1,0,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1"
+  },
+  "enter": {
+   "fokus": "BUTTON [aria-current] 2. Backbrief av EXREG FROSTLYS Aktiv · Ubehandlet",
+   "aktiv": "Aktivt forslag 2 av 12"
+  },
+  "space": {
+   "fokus": "BUTTON [aria-current] 3. O-møte for øvelse FROSTLYS Aktiv · Ubehandlet ! 2 må rett",
+   "aktiv": "Aktivt forslag 3 av 12"
+  },
+  "tabFraListen": "BODY Årshjul (arbeidstittel)◀2025|2026|2027▶Ny aktivitetGodkjent ",
+  "shiftTabFraListen": "BUTTON Skjul",
+  "pilNedPaSiste": "BUTTON 12. Lever økonomioversikt Ubehandlet",
+  "etterSkjul": {
+   "fokus": "BUTTON Vis alle forslag (12)",
+   "ariaExpanded": "false",
+   "oversiktFinnes": false,
+   "aktiv": "Aktivt forslag 3 av 12"
+  },
+  "etterVisAlle": {
+   "fokus": "BUTTON [aria-current] 3. O-møte for øvelse FROSTLYS Aktiv · Ubehandlet ! 2 må rett",
+   "oversiktFinnes": true,
+   "aktiv": "Aktivt forslag 3 av 12"
+  }
+ },
+ "planUendret": true
+}

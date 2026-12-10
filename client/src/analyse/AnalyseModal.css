@@ -65,10 +65,3 @@
   flex-wrap: wrap;
   gap: var(--space-gap);
 }
-
-/* F7, minimal version (Story 3.3b). */
-.gjennomgang__liste {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}

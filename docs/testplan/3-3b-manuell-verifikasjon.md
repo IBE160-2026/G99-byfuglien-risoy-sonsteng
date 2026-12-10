@@ -26,6 +26,8 @@ For hvert av `testdata/TEST-01_EXREG_FROSTLYS_FIKTIV.docx`, `TEST-02_OPORD_VINTE
 1. Velg fil, kontroller «Valgt fil: ‹navn›», trykk «Analyser dokumentet».
 2. **Under analysen:** «Analyserer «‹navn›» …» og fremdriftslinje vises; Esc gjør ingenting; «Lukk» finnes ikke; «Velg fil» og analyseknappen er utilgjengelige; et ekstra klikk på knappen gir ikke nytt kall (kan ses i DevTools › Network: ett `POST /api/analyze`).
 3. **Etterpå:** F6 lukkes, F7 viser «Gjennomgang av forslag» med fokus på overskriften, nummererte titler i rekkefølge, og demo-merket.
+
+   > **Ved regresjonstesting etter Story 3.4** (tillegg 2026-12-08; teksten over og resultatene under er bevart som det som ble testet og godkjent i 3.3b): F7 har nå h1 «Gjennomgang – ‹filnavn›» med fokus etter F6, og linjen «M forslag fra …» finnes ikke lenger. Rekkefølgen kontrolleres i forslagsoversikten «Forslag (M)», der hver listeknapp starter med «N. ‹tittel›». Forslag 1 er aktivt, og telleren «Godkjent 0 · Avvist 0 · Ubehandlet M» står i toppfeltet sammen med demo-merket. Se `_bmad-output/implementation-artifacts/spec-3-4-gjennomga-forslag-med-kildeutdrag.md` og `docs/testplan/3-4/`.
 4. Ingen `POST /api/activities` i Network.
 
 ## 3. Ingen aktiviteter – TEKNISK-02

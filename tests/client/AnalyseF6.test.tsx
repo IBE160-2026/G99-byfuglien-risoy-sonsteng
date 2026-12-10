@@ -1,5 +1,6 @@
 /**
- * Story 3.3b: F6 «Last opp dokument» and the minimal F7. Fake /api answers, no network (AD-18).
+ * Story 3.3b: F6 «Last opp dokument» and the way into F7 (F7 itself: Gjennomgang.test.tsx, Story 3.4).
+ * Fake /api answers, no network (AD-18).
  */
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
@@ -13,6 +14,8 @@ import {
   MELDING_INGEN_FORBINDELSE,
   MELDING_UGYLDIG_SVAR,
 } from '../../client/src/analyse/analyser';
+import { visDato, visKategori } from '../../client/src/felles/feltverdi';
+import { behandleSvar } from '../../server/core/forslag';
 import { EKSEMPLER, jsonSvar, planSvar, utsatt } from './planeksempler';
 
 const fetchMock = vi.fn<typeof fetch>();
@@ -35,6 +38,14 @@ afterEach(() => {
 });
 
 const KLOKKE = () => new Date(2026, 10, 28, 12, 0);
+
+/** The h1 of F7, «Gjennomgang – ‹filnavn›» (Story 3.4). */
+const F7_OVERSKRIFT = /^Gjennomgang – /;
+/** The accessible names of the buttons in the suggestion overview, in order. */
+const listeknappnavn = () =>
+  within(screen.getByRole('list', { name: /^Forslag \(\d+\)$/ }))
+    .getAllByRole('button')
+    .map((k) => k.textContent);
 
 function forslag(id: number, tittel: string): Aktivitetsforslag {
   const felt = (verdi: string) => ({ verdi, status: 'ok' as const });
@@ -205,16 +216,18 @@ describe('analyse', () => {
     await act(async () => svar.los(jsonSvar(200, { demoMode: false, forslag: [] })));
   });
 
-  it('forslag: F6 lukkes, F7 viser overskrift med fokus og «nr. tittel» i rekkefølge, planen er uendret', async () => {
+  it('forslag: F6 lukkes, F7 viser overskrift med fokus og forslagene i rekkefølge, planen er uendret', async () => {
     analyseSvar(() => jsonSvar(200, { demoMode: false, forslag: [forslag(1, 'Skyteøvelse'), forslag(2, 'Kurs')] }));
     await apneOgVelg();
     fireEvent.click(analyserKnapp());
 
-    const overskrift = await screen.findByRole('heading', { level: 1, name: 'Gjennomgang av forslag' });
+    const overskrift = await screen.findByRole('heading', { level: 1, name: 'Gjennomgang – FIKTIV_ordre.docx' });
     expect(screen.queryByRole('dialog')).toBeNull();
     await waitFor(() => expect(document.activeElement).toBe(overskrift));
-    const punkter = screen.getAllByRole('listitem').map((li) => li.textContent);
-    expect(punkter).toEqual(['1. Skyteøvelse', '2. Kurs']);
+    const navn = ['1. Skyteøvelse Aktiv · Ubehandlet Ingen kilde', '2. Kurs Ubehandlet Ingen kilde'];
+    expect(listeknappnavn()).toEqual(navn);
+    // The same as accessible names, so a screen reader hears number, title and «Aktiv».
+    navn.forEach((n) => expect(screen.getByRole('button', { name: n })).toBeTruthy());
     expect(screen.queryByText(/DEMO-MODUS/)).toBeNull();
     // No upload button while a review is active, and no write to the plan.
     expect(screen.queryByRole('button', { name: 'Last opp dokument' })).toBeNull();
@@ -231,14 +244,14 @@ describe('analyse', () => {
     fireEvent.click(lastOpp());
     velg(fil());
     fireEvent.click(analyserKnapp());
-    expect(await screen.findByRole('heading', { name: 'Gjennomgang av forslag' })).toBeTruthy();
+    expect(await screen.findByRole('heading', { name: F7_OVERSKRIFT })).toBeTruthy();
   });
 
   it('demo-merket vises i F7 når svaret har demoMode true', async () => {
     analyseSvar(() => jsonSvar(200, { demoMode: true, forslag: [forslag(1, 'Kurs')] }));
     await apneOgVelg();
     fireEvent.click(analyserKnapp());
-    await screen.findByRole('heading', { name: 'Gjennomgang av forslag' });
+    await screen.findByRole('heading', { name: F7_OVERSKRIFT });
     expect(screen.getByText(/DEMO-MODUS/)).toBeTruthy();
   });
 
@@ -248,7 +261,7 @@ describe('analyse', () => {
     fireEvent.click(analyserKnapp());
     const melding = await within(dialog()).findByText('Fant ingen aktiviteter i «Orientering.docx». Planen er uendret.');
     expect(melding.closest('[role="status"]')).toBeTruthy();
-    expect(screen.queryByRole('heading', { name: 'Gjennomgang av forslag' })).toBeNull();
+    expect(screen.queryByRole('heading', { name: F7_OVERSKRIFT })).toBeNull();
     expect(screen.getByRole('dialog')).toBeTruthy();
     fireEvent.click(within(dialog()).getByRole('button', { name: 'Lukk' }));
     expect(document.activeElement).toBe(lastOpp());
@@ -273,7 +286,7 @@ describe('feil', () => {
     expect(igjen.className).toContain('button--primary');
     expect(within(dialog()).getByRole('button', { name: 'Lukk' }).className).toContain('button--secondary');
     expect(dialog().textContent).not.toContain(kode);
-    expect(screen.queryByRole('heading', { name: 'Gjennomgang av forslag' })).toBeNull();
+    expect(screen.queryByRole('heading', { name: F7_OVERSKRIFT })).toBeNull();
 
     fireEvent.click(igjen);
     fireEvent.click(igjen);
@@ -346,7 +359,7 @@ describe('feil', () => {
     fireEvent.click(analyserKnapp());
     expect(await within(dialog()).findByText(MELDING_UGYLDIG_SVAR)).toBeTruthy();
     expect(within(dialog()).getByRole('button', { name: 'Prøv igjen' })).toBeTruthy();
-    expect(screen.queryByRole('heading', { name: 'Gjennomgang av forslag' })).toBeNull();
+    expect(screen.queryByRole('heading', { name: F7_OVERSKRIFT })).toBeNull();
   });
 
   it('Esc etter avsluttet analyse lukker F6 og gir fokus til «Last opp dokument»', async () => {
@@ -368,25 +381,42 @@ describe('ren tekst og uendret plan', () => {
     expect(dialog().querySelector('img, b')).toBeNull();
     expect(within(dialog()).getByText(`Valgt fil: ${ondt}.docx`)).toBeTruthy();
     fireEvent.click(analyserKnapp());
-    await screen.findByRole('heading', { name: 'Gjennomgang av forslag' });
+    await screen.findByRole('heading', { name: F7_OVERSKRIFT });
     expect(screen.getByText(`1. ${ondt}`)).toBeTruthy();
     expect(document.body.querySelector('img, b')).toBeNull();
-    expect(screen.getByRole('main').textContent).toContain(`«${ondt}.docx»`);
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(`Gjennomgang – ${ondt}.docx`);
   });
 
-  // Story 4.3 (AD-13, NFR-9): the real titles from the TEKNISK-03 demo answer. Supplementary regression test, not TDD.
-  it('viser titlene fra TEKNISK-03 som ren tekst i F7', async () => {
-    const raa = JSON.parse(
+  // Story 3.4 (AD-13, NFR-9): the raw TEKNISK-03 demo answer through the core's processing, as the server
+  // sends it; every field, note and excerpt of every suggestion is shown in F7 as text.
+  it('viser felt, merknader og kildeutdrag fra TEKNISK-03 som ren tekst i F7', async () => {
+    const raa: unknown = JSON.parse(
       readFileSync(path.resolve(import.meta.dirname, '../../testdata/demo/teknisk-03-ubetrodd-innhold.json'), 'utf8'),
-    ) as { tittel: { verdi: string } }[];
-    const titler = raa.map((f) => f.tittel.verdi);
-    expect(titler.some((t) => t.includes('<'))).toBe(true);
-    analyseSvar(() => jsonSvar(200, { demoMode: true, forslag: titler.map((t, i) => forslag(i + 1, t)) }));
+    );
+    const utdrag = (raa as { kildeutdrag: string[] }[]).flatMap((f) => f.kildeutdrag);
+    const behandlet = behandleSvar(raa, utdrag.join('\n'));
+    expect(behandlet.some((f) => f.merknader.verdi.includes('<script>'))).toBe(true);
+    expect(behandlet.some((f) => f.kildeutdrag.some((u) => u.tekst.includes('<script>')))).toBe(true);
+    analyseSvar(() => jsonSvar(200, { demoMode: true, forslag: behandlet }));
     await apneOgVelg();
     fireEvent.click(analyserKnapp());
-    await screen.findByRole('heading', { name: 'Gjennomgang av forslag' });
-    titler.forEach((t, i) => expect(screen.getByText(`${i + 1}. ${t}`)).toBeTruthy());
-    expect(document.body.querySelector('script, img, b, i, iframe')).toBeNull();
+    await screen.findByRole('heading', { name: F7_OVERSKRIFT });
+    const knapper = within(screen.getByRole('list', { name: /^Forslag/ })).getAllByRole('button');
+    expect(knapper).toHaveLength(behandlet.length);
+    behandlet.forEach((f, i) => {
+      fireEvent.click(within(screen.getByRole('list', { name: /^Forslag/ })).getAllByRole('button')[i]!);
+      const aktivt = screen.getByRole('region', { name: `Aktivt forslag ${i + 1} av ${behandlet.length}` });
+      const kilder = screen.getByRole('region', { name: /^Kildeutdrag/ });
+      for (const n of ['tittel', 'ansvarsomrade', 'merknader'] as const) {
+        if (f[n].verdi !== '') expect(within(aktivt).getByText(f[n].verdi)).toBeTruthy();
+      }
+      // As displayed; empty values are skipped.
+      for (const vist of [visDato(f.startdato.verdi), visDato(f.sluttdato.verdi), visKategori(f.kategori.verdi)]) {
+        if (vist !== '') expect(within(aktivt).getAllByText(vist).length).toBeGreaterThan(0);
+      }
+      f.kildeutdrag.forEach((u) => expect(within(kilder).getByText(u.tekst)).toBeTruthy());
+      expect(document.body.querySelector('script, img, b, i, iframe')).toBeNull();
+    });
   });
 
   it('skriver aldri til /api/activities, uansett utfall', async () => {
@@ -405,7 +435,7 @@ describe('ren tekst og uendret plan', () => {
       velg(fil());
       fireEvent.click(analyserKnapp());
       if (utfall === null) {
-        await screen.findByRole('heading', { name: 'Gjennomgang av forslag' });
+        await screen.findByRole('heading', { name: F7_OVERSKRIFT });
       } else {
         await within(dialog()).findByText(utfall);
         fireEvent.click(within(dialog()).getByRole('button', { name: 'Lukk' }));

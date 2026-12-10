@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { Aktivitet } from '../../shared/api';
 import { bererAr, idag, type Maned } from '../../shared/dato';
 import { PRODUKTNAVN } from '../../shared/produkt';
@@ -6,7 +6,15 @@ import { AktivitetModal } from './aktivitet/AktivitetModal';
 import { LagretMelding } from './aktivitet/LagretMelding';
 import { NyAktivitetModal } from './aktivitet/NyAktivitetModal';
 import { AnalyseModal } from './analyse/AnalyseModal';
-import { Gjennomgang, type GjennomgangTilstand } from './analyse/Gjennomgang';
+import { Gjennomgang } from './analyse/Gjennomgang';
+import { Gjennomgangsteller } from './analyse/Gjennomgangsteller';
+import {
+  fokusHandtert,
+  startGjennomgang,
+  visOversikt,
+  type GjennomgangTilstand,
+  type Gjennomgangsendring,
+} from './analyse/gjennomgangstilstand';
 import type { Slettemelding, UkjentSletting } from './aktivitet/Slettebekreftelse';
 import { useApenAktivitet } from './aktivitet/useApenAktivitet';
 import { aktiviteterPerManed } from './arshjul/aktiviteterPerManed';
@@ -85,6 +93,12 @@ export function App({ klokke }: AppEgenskaper) {
   const [analyseApen, setAnalyseApen] = useState(false);
   /** The review of the suggestions from an analysis (AD-2); null when there is none. The plan is never changed by it. */
   const [gjennomgang, setGjennomgang] = useState<GjennomgangTilstand | null>(null);
+  /** The active suggestion, «Skjul»/«Vis alle forslag» and the focus target change only through this. */
+  const endreGjennomgang = useCallback(
+    (endring: Gjennomgangsendring) => setGjennomgang((g) => (g === null ? g : endring(g))),
+    [],
+  );
+  const visAlleRef = useRef<HTMLButtonElement>(null);
   const lastOppRef = useRef<HTMLButtonElement>(null);
   const nyAktivitetRef = useRef<HTMLButtonElement>(null);
   /** For controls in the strip that disappear when used. */
@@ -118,6 +132,14 @@ export function App({ klokke }: AppEgenskaper) {
     });
     return () => cancelAnimationFrame(ramme);
   }, [ventendeStripe, skjemaApent, aktivitetsmodalApen]);
+
+  // «Skjul» in F7 disappears when used; «Vis alle forslag» in the top bar takes the focus (fokusmal, Story 3.4).
+  const fokusmal = gjennomgang?.fokusmal ?? null;
+  useLayoutEffect(() => {
+    if (fokusmal !== 'vis-alle') return;
+    visAlleRef.current?.focus();
+    endreGjennomgang(fokusHandtert);
+  }, [fokusmal, endreGjennomgang]);
 
   return (
     <div className="app">
@@ -167,6 +189,19 @@ export function App({ klokke }: AppEgenskaper) {
             Last opp dokument
           </button>
         )}
+        {gjennomgang?.oversiktSkjult && (
+          <button
+            type="button"
+            className="button button--secondary"
+            ref={visAlleRef}
+            aria-expanded="false"
+            onClick={() => endreGjennomgang(visOversikt)}
+          >
+            {`Vis alle forslag (${gjennomgang.forslag.length})`}
+          </button>
+        )}
+        {/* Always visible while a review is active (FR-21). */}
+        {gjennomgang !== null && <Gjennomgangsteller behandling={gjennomgang.behandling} />}
         {(gjennomgang?.demoMode ?? demoModus) && <DemoMerke />}
       </header>
       {/* Always rendered, so its live region announces a new message. */}
@@ -186,7 +221,7 @@ export function App({ klokke }: AppEgenskaper) {
       <main className="app-main">
         {gjennomgang !== null ? (
           // F7. The state lives in App, above the views (AD-2). Leaving F7 and the navigation come with 3.6.
-          <Gjennomgang {...gjennomgang} />
+          <Gjennomgang tilstand={gjennomgang} onEndre={endreGjennomgang} />
         ) : vistManed ? (
           // F2. Like the wheel, the grid is never shown without a fetched plan: it would look empty.
           plan.status === 'klar' ? (
@@ -242,7 +277,7 @@ export function App({ klokke }: AppEgenskaper) {
       {analyseApen && (
         <AnalyseModal
           onForslag={(resultat) => {
-            setGjennomgang(resultat);
+            setGjennomgang(startGjennomgang(resultat, resultat.filnavn));
             setAnalyseApen(false);
           }}
           onLukk={() => setAnalyseApen(false)}
