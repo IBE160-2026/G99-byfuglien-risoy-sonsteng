@@ -90,6 +90,17 @@
 - [x] 2026-12-03 [klargjoring-testgrunnlag](981-2026-12-03-10-28-53-klargjoring-testgrunnlag.md) — Lars: siste visuelle kontroll av testdokumentene (løst 2026-12-03)
 - [ ] 2026-12-03 [klargjoring-testgrunnlag](981-2026-12-03-10-28-53-klargjoring-testgrunnlag.md) — avklare med Elias: kontroll av fiktiv-merking i topptekst (manifesttesten avviser .docx-filene) og tolkningen av akseptansekriteriet i Story 3.1 (Lars støtter separat kontroll; ikke implementert)
 - [ ] 2026-12-01 [oppstart-og-konsistensretting](993-2026-12-01-18-51-29-oppstart-og-konsistensretting.md) — etterfølgende gjennomgang av PR #6 ved et annet gruppemedlem (prosessavvik, se KI-logg 2026-11-30, tillegg 2026-12-01)
+- [x] 2026-12-01 [oppstart-og-konsistensretting](993-2026-12-01-18-51-29-oppstart-og-konsistensretting.md) — avklare om Lars tar eierskap til Story 3.7a før kontrollpunktet fre 4.12 (ellers Elias, første prioritet i Sprint 2) (løst 2026-12-02: Lars besluttet å overta eierskapet; mål PR senest søn 6.12)
+- [ ] 2026-12-01 [oppstart-og-konsistensretting](993-2026-12-01-18-51-29-oppstart-og-konsistensretting.md) — informere Sebastian om samkjøringen av tellingsregelen i `EXPERIENCE.md` › Felt med etikett (rensTekst: NFC + CRLF/CR → `\n`)
+- [ ] 2026-12-02 [story-3-7a-spesifikasjon](983-2026-12-02-21-33-37-story-3-7a-spesifikasjon.md) — avklare med Elias og Sebastian: eierskapet til Story 3.7a, API-kontrakten (formen på `details` og suksessvaret) og reviewer (status 2026-12-02: Lars har foreløpig valgt alternativ A for begge)
+- [ ] 2026-12-02 [story-3-7a-spesifikasjon](983-2026-12-02-21-33-37-story-3-7a-spesifikasjon.md) — godkjenne spesifikasjonen for Story 3.7a ved CHECKPOINT 1 (dokumenter hvem og faktisk dato); PR senest søn 6.12
+- [x] 2026-12-02 [story-3-7a-spesifikasjon](983-2026-12-02-21-33-37-story-3-7a-spesifikasjon.md) — avgjøre før commit hvordan `epic-3-context.md` håndteres mot versjonen i PR #8–#10 (løst 2026-12-02: Lars valgte Elias' versjon; byte-identisk kopi fra 6f04bae)
+- [ ] 2026-12-02 [story-3-7a-spesifikasjon](983-2026-12-02-21-33-37-story-3-7a-spesifikasjon.md) — utarbeide og kontrollere KI-logg for økten før spesifikasjonen committes
+- [ ] 2026-12-02 [story-3-7a-spesifikasjon](983-2026-12-02-21-33-37-story-3-7a-spesifikasjon.md) — Story 3.7b (Sebastian): utvide lagringsutfallsmodulen for fullføringens `details`; 413 gir `VALIDATION_FAILED` uten `details`
+- [ ] 2026-12-02 [story-3-7a-spesifikasjon](983-2026-12-02-21-33-37-story-3-7a-spesifikasjon.md) — Sebastian: godkjenne to nye [FORELØPIG] meldinger for fullføringen
+- [ ] 2026-12-02 [story-3-7a-spesifikasjon](983-2026-12-02-21-33-37-story-3-7a-spesifikasjon.md) — teste at `POST /api/review/commit` avviser fremmed `Origin` når PR #10 er integrert
+- [ ] 2026-12-02 [story-3-7a-spesifikasjon](983-2026-12-02-21-33-37-story-3-7a-spesifikasjon.md) — spørre Sebastian om status for Story 1.3 (ingen branch eller PR på remote 2.12)
+- [ ] 2026-12-02 [story-3-7a-spesifikasjon](983-2026-12-02-21-33-37-story-3-7a-spesifikasjon.md) — Elias: toppkommentaren i `shared/api.ts` sier at planen er uendret også ved `INTERNAL_ERROR`, som ikke gjelder etter vellykket lagring
 - [x] 2026-12-01 [oppstart-og-konsistensretting](993-2026-12-01-18-51-29-oppstart-og-konsistensretting.md) — avklare om Lars tar eierskap til Story 3.7a før kontrollpunktet fre 4.12 (ellers Elias, første prioritet i Sprint 2) (løst 2026-12-02: Lars beholder 3.7a; API-kontrakten er fortsatt ikke avklart)
 - [ ] 2026-12-01 [oppstart-og-konsistensretting](993-2026-12-01-18-51-29-oppstart-og-konsistensretting.md) — informere Sebastian om samkjøringen av tellingsregelen i `EXPERIENCE.md` › Felt med etikett (rensTekst: NFC + CRLF/CR → `\n`)
 - [x] 2026-12-02 [story-1-5-spesifikasjon](987-2026-12-02-08-22-43-story-1-5-spesifikasjon.md) — besvare to åpne spørsmål i spesifikasjonen for Story 1.5 og godkjenne den før implementering (status 2026-12-02: spørsmålene besvart og spesifikasjonen korrigert etter ChatGPT-kontroll; endelig godkjenning gjenstår) (løst 2026-12-02: godkjent av Lars)
@@ -224,9 +235,6 @@
 - [ ] 2026-12-06 [ferdigstilling-b17-b28](973-2026-12-06-09-43-36-ferdigstilling-b17-b28.md) — 3.7a: __proto__ i strukturdetaljer (eier Lars, etter validering.ts-konflikten)
 - [ ] 2026-12-06 [ferdigstilling-b17-b28](973-2026-12-06-09-43-36-ferdigstilling-b17-b28.md) — 3.7b: hva som vises ved VALIDATION_FAILED uten details (413, ugyldig JSON, 403)
 - [ ] 2026-12-06 [ferdigstilling-b17-b28](973-2026-12-06-09-43-36-ferdigstilling-b17-b28.md) — Fjern lokal worktree tmp-int-14 (rmdir junction først) etter kalibrering/formell NFR-6
-
-
-
 - [ ] 2026-12-06 [manuell-kontroll-pr13-14-17](973-2026-12-06-21-30-00-manuell-kontroll-pr13-14-17.md) — Sebastian: aksept av automatiserte nettlesertester som dokumentert verifikasjon, om projektor må gjøres før Approve av #13, endelig [FORELØPIG]-mikrotekst og utsettelsen av N4/N8
 - [x] 2026-12-06 [manuell-kontroll-pr13-14-17](973-2026-12-06-21-30-00-manuell-kontroll-pr13-14-17.md) — legg dokumentasjonen av de manuelle kontrollene (`manuell-kontroll-epic-1.md`, `deferred-work.md`, patch 42) inn i PR-branchene etter Lars' godkjenning (løst 2026-12-06: committet lokalt på #13, #14 og #17; push gjenstår)
 - [x] 2026-12-06 [manuell-kontroll-pr13-14-17](973-2026-12-06-21-30-00-manuell-kontroll-pr13-14-17.md) — kontrollere og godkjenne KI-loggutkastet (`ki-logg-utkast/2026-12-06-manuell-kontroll-pr13-14-17.md`) før det lagres i `docs/ki-logg/` (løst 2026-12-07)
@@ -243,3 +251,11 @@
 - [ ] 2026-12-07 [manedsnavigasjon-en-knapp-per-retning](972-2026-12-07-20-37-00-manedsnavigasjon-en-knapp-per-retning.md) — manuelle kontroller og PR-godkjenning av #21
 - [ ] 2026-12-05 [re-review-og-ferdigstilling-pr8-10](975-2026-12-05-19-45-00-re-review-og-ferdigstilling-pr8-10.md) — Avsluttende status-PR etter merge av #10: story-status gjennom `bmad-code-review`, og KI-logg og sesjonslogg for sluttføringen. (ført på `docs/status-story-3-1-3-2-3-3a`; lukkes når status-PR-en er merget)
 - [ ] 2026-12-07 [KI-logg ferdigstilling B17–B28](../../docs/ki-logg/2026-12-06-ferdigstilling-b17-b28.md) — Lars: etterfølgende menneskelig bekreftelse av steg 7 i `bmad-code-review` for Story 2.4 (ikke gjort); behandles ved ferdigstilling av #27
+- [ ] 2026-12-08 [kveld-merge-og-ferdigstilling](971-2026-12-08-22-59-09-kveld-merge-og-ferdigstilling.md) — Ny Approve på #22 (deretter #23); Approve på #49
+- [ ] 2026-12-08 [kveld-merge-og-ferdigstilling](971-2026-12-08-22-59-09-kveld-merge-og-ferdigstilling.md) — #42 venter på Sebastian; deretter done for 2.2, 2.3, 2.6
+- [ ] 2026-12-08 [kveld-merge-og-ferdigstilling](971-2026-12-08-22-59-09-kveld-merge-og-ferdigstilling.md) — formell NFR-6 for 1.3, 2.1, 2.4; visuell sjekk av 1.4 sammen med 2.x
+- [ ] 2026-12-08 [kveld-merge-og-ferdigstilling](971-2026-12-08-22-59-09-kveld-merge-og-ferdigstilling.md) — menneskelig kontroll av KI-loggene parallellspor, ettermiddag og kveld 08.12
+- [ ] 2026-12-08 [kveld-merge-og-ferdigstilling](971-2026-12-08-22-59-09-kveld-merge-og-ferdigstilling.md) — fasit v0.3: faglig sluttgodkjenning og skåringsavklaring
+- [ ] 2026-12-10 [kveld-merge-og-ferdigstilling](971-2026-12-08-22-59-09-kveld-merge-og-ferdigstilling.md) — Elias: ny Approve på #22, #42, #49, #56 og bekrefte datotekst i #55
+- [ ] 2026-12-10 [kveld-merge-og-ferdigstilling](971-2026-12-08-22-59-09-kveld-merge-og-ferdigstilling.md) — manuell kontroll av #55 og #57 før Approve
+- [ ] 2026-12-10 [kveld-merge-og-ferdigstilling](971-2026-12-08-22-59-09-kveld-merge-og-ferdigstilling.md) — NFR-6 kalibrering N3–N5 og Chrome utsatt

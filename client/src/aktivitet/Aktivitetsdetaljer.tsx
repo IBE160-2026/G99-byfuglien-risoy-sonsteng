@@ -6,19 +6,9 @@
  */
 import type { Ref } from 'react';
 import type { Aktivitet } from '../../../shared/api';
-import { erGyldigDato, formaterDato } from '../../../shared/dato';
-import { erKategorikode } from '../../../shared/kategorier';
-import { kategorinavn } from '../felles/kategorinavn';
+import { INGEN_MERKNADER, visDato, visKategori } from '../felles/feltverdi';
 import { stoppHoldtEnter } from '../felles/stoppHoldtEnter';
 import './Aktivitetsdetaljer.css';
-
-const INGEN_MERKNADER = 'Ingen merknader'; // [FORELØPIG]
-
-/** The date as dd.mm.åååå, or as it is stored when it is not a real date. */
-export const visDato = (verdi: string) => (erGyldigDato(verdi) ? formaterDato(verdi) : verdi);
-
-/** «Ø – Øvelser og oppdrag», as in the category list of the form. */
-const kategori = (kode: string) => (erKategorikode(kode) ? `${kode} – ${kategorinavn(kode)}` : kode);
 
 export interface AktivitetsdetaljerEgenskaper {
   aktivitet: Aktivitet;
@@ -37,7 +27,7 @@ export function Aktivitetsdetaljer({ aktivitet, redigerRef, onRediger, slettRef,
     ['Tittel', tittel],
     ['Startdato', visDato(startdato)],
     ['Sluttdato', visDato(sluttdato)],
-    ['Kategori', kategori(aktivitet.kategori)],
+    ['Kategori', visKategori(aktivitet.kategori)],
     ['Ansvarsområde', ansvarsomrade],
   ];
   return (

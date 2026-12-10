@@ -1,0 +1,950 @@
+{
+  "formatversjon": 1,
+  "dokument": {
+    "fil": "TEST-02_OPORD_VINTERBRO_27_FIKTIV.pdf",
+    "sha256": "29aced468a1065600bdb805810d265fea2749f425374872642328a5179eae0f1",
+    "beskrivelse": "OPORD for øvelse VINTERBRO 27 (PDF, linjebrutt tekst). Scenariohendelser (D+x) som skal utelates, uke-angivelser, relative datoer, tentative og uavklarte oppgaver."
+  },
+  "metadata": {
+    "dokumentfil": "TEST-02_OPORD_VINTERBRO_27_FIKTIV.pdf",
+    "fil_sha256": "ec43e150011bb7bd9a2b88b4a9a44872ac1478984ea39310408e35ecf2dec601",
+    "tekst_sha256_sammenligningsnokkel": "29aced468a1065600bdb805810d265fea2749f425374872642328a5179eae0f1",
+    "tegn_renset": 5744,
+    "tekst_hash_status": "foreløpig / ulåst (testplan §7.2)",
+    "tekstgrunnlag": "TEST-02_OPORD_VINTERBRO_27_FIKTIV.uttrukket.txt",
+    "fasitversjon": "0.3",
+    "status": "faglig godkjent av Lars Tellef Risøy 2026-12-06; teknisk avklaring med Elias avventer",
+    "utarbeidet_med": "Menneskelig godkjent, KI-assistert og kvalitetssikret referansefasit (Claude-utkast og -revisjoner, ChatGPT som beslutningsstøtte, faglige beslutninger F1–F29 av Lars). Ikke uavhengig av KI. Ingen demo-svar, manifest eller modellresultater brukt.",
+    "formatnotater": [
+      "Maskinlesbar fasit følger beslutningsgrunnlag §4 + testplan §7; faglige vurderingsnotat, grensetilfeller, merknader, kildefeil og begrunnelser for utelatelser ligger i TEST-0X.kontrollgrunnlag.json.",
+      "Statuser: ok, usikker, manglende. ugyldig brukes ikke (§4.1, B23). Kildefeil (D24) bevart som dokumentet står."
+    ],
+    "faglig_status": "godkjent",
+    "faglig_godkjent_av": "Lars Tellef Risøy",
+    "dato_godkjenning": "2026-12-06",
+    "beslutningsgrunnlag": "F1–F29",
+    "antall_aktiviteter_totalt": 91,
+    "antall_aktiviteter_fordeling": "20/24/20/27",
+    "teknisk_status": "avventer avklaring med Elias",
+    "publiseringsstatus": "ikke publisert",
+    "merknad_endringer": "Ingen ytterligere faglige endringer uten Lars sin godkjenning."
+  },
+  "laget_av": "Lars Tellef Risøy (faglig eier), KI-assistert",
+  "dato": "2026-12-06",
+  "aktiviteter": [
+    {
+      "id": "B1",
+      "tittel": {
+        "verdi": "VINTERBRO 27",
+        "status": "ok",
+        "akseptert": [
+          "Øvelse VINTERBRO 27"
+        ]
+      },
+      "ansvarsomrade": {
+        "verdi": "ØVKP",
+        "status": "ok",
+        "akseptert": [
+          "Øvingskompaniet"
+        ]
+      },
+      "startdato": {
+        "verdi": "2026-11-30",
+        "status": "ok",
+        "datotype": "fullstendig",
+        "akseptert": []
+      },
+      "sluttdato": {
+        "verdi": "2026-12-04",
+        "status": "ok",
+        "datotype": "fullstendig",
+        "akseptert": []
+      },
+      "kategori": {
+        "verdi": "Ø",
+        "status": "ok",
+        "akseptert": []
+      },
+      "frist": false,
+      "kildeankre": [
+        "ØVKP skal gjennomføre VINTERBRO 27 fra 30.11.2026 til 04.12.2026"
+      ]
+    },
+    {
+      "id": "B2",
+      "tittel": {
+        "verdi": "Ordremøte",
+        "status": "ok",
+        "akseptert": [
+          "Ordremøte VINTERBRO 27"
+        ]
+      },
+      "ansvarsomrade": {
+        "verdi": "",
+        "status": "manglende",
+        "akseptert": []
+      },
+      "startdato": {
+        "verdi": "2026-11-13",
+        "status": "ok",
+        "datotype": "fullstendig",
+        "akseptert": []
+      },
+      "sluttdato": {
+        "verdi": "2026-11-13",
+        "status": "ok",
+        "datotype": "fullstendig",
+        "akseptert": []
+      },
+      "kategori": {
+        "verdi": "M",
+        "status": "ok",
+        "akseptert": []
+      },
+      "frist": false,
+      "kildeankre": [
+        "Fasen innledes med ordremøte DTG 130900 NOV 26."
+      ]
+    },
+    {
+      "id": "B3",
+      "tittel": {
+        "verdi": "Tilbakelesning fra TR1 og TR2",
+        "status": "ok",
+        "akseptert": [
+          "Tilbakelesning"
+        ]
+      },
+      "ansvarsomrade": {
+        "verdi": "NK KP",
+        "status": "ok",
+        "akseptert": []
+      },
+      "startdato": {
+        "verdi": "2026-11-18",
+        "status": "ok",
+        "datotype": "uten-aar",
+        "akseptert": []
+      },
+      "sluttdato": {
+        "verdi": "2026-11-18",
+        "status": "ok",
+        "datotype": "uten-aar",
+        "akseptert": []
+      },
+      "kategori": {
+        "verdi": "M",
+        "status": "ok",
+        "akseptert": []
+      },
+      "frist": false,
+      "kildeankre": [
+        "Tilbakelesning fra TR1 og TR2 gjennomføres DTG 181200 i AURORA auditorium.",
+        "Planlegg og led tilbakelesning DTG 181200 NOV."
+      ]
+    },
+    {
+      "id": "B4",
+      "tittel": {
+        "verdi": "Kontroll av utdanningsmateriell",
+        "status": "ok",
+        "akseptert": [
+          "Kontroll av felles utdanningsmateriell"
+        ]
+      },
+      "ansvarsomrade": {
+        "verdi": "Troppene",
+        "status": "ok",
+        "akseptert": [
+          "TR1 og TR2"
+        ]
+      },
+      "startdato": {
+        "verdi": null,
+        "status": "manglende",
+        "datotype": "uke",
+        "akseptert": []
+      },
+      "sluttdato": {
+        "verdi": null,
+        "status": "manglende",
+        "datotype": "uke",
+        "akseptert": []
+      },
+      "kategori": {
+        "verdi": "L",
+        "status": "ok",
+        "akseptert": [
+          "E"
+        ]
+      },
+      "frist": false,
+      "kildeankre": [
+        "Troppene skal gjennomføre kontroll av utdanningsmateriell i uke 47.",
+        "Koordiner kontroll av felles utdanningsmateriell i uke 47."
+      ]
+    },
+    {
+      "id": "B5",
+      "tittel": {
+        "verdi": "Instruktørsamling",
+        "status": "ok",
+        "akseptert": [
+          "Instruktørsamling 24. november"
+        ]
+      },
+      "ansvarsomrade": {
+        "verdi": "Fagansvarlige",
+        "status": "ok",
+        "akseptert": []
+      },
+      "startdato": {
+        "verdi": "2026-11-24",
+        "status": "ok",
+        "datotype": "uten-aar",
+        "akseptert": []
+      },
+      "sluttdato": {
+        "verdi": "2026-11-24",
+        "status": "ok",
+        "datotype": "uten-aar",
+        "akseptert": []
+      },
+      "kategori": {
+        "verdi": "U",
+        "status": "ok",
+        "akseptert": []
+      },
+      "frist": false,
+      "kildeankre": [
+        "Fagansvarlige skal gjennomføre instruktørsamling 24. november.",
+        "Still med fagansvarlige på instruktørsamling 24 NOV."
+      ]
+    },
+    {
+      "id": "B6",
+      "tittel": {
+        "verdi": "Oversende plan for utdanning til utdanningsleder",
+        "status": "ok",
+        "akseptert": [
+          "Plan for utdanning oversendes utdanningsleder"
+        ]
+      },
+      "ansvarsomrade": {
+        "verdi": "",
+        "status": "manglende",
+        "akseptert": []
+      },
+      "startdato": {
+        "verdi": "2026-11-26",
+        "status": "ok",
+        "datotype": "uten-aar",
+        "akseptert": []
+      },
+      "sluttdato": {
+        "verdi": "2026-11-26",
+        "status": "ok",
+        "datotype": "uten-aar",
+        "akseptert": []
+      },
+      "kategori": {
+        "verdi": "F",
+        "status": "ok",
+        "akseptert": []
+      },
+      "frist": true,
+      "kildeankre": [
+        "Planen for utdanning oversendes utdanningsleder NLT 261200 NOV."
+      ]
+    },
+    {
+      "id": "B7",
+      "tittel": {
+        "verdi": "Felles gjennomgang av evalueringskriteriene",
+        "status": "ok",
+        "akseptert": [
+          "Gjennomgang av evalueringskriteriene"
+        ]
+      },
+      "ansvarsomrade": {
+        "verdi": "Faggruppen",
+        "status": "ok",
+        "akseptert": [
+          "Faggruppe"
+        ]
+      },
+      "startdato": {
+        "verdi": "2026-11-30",
+        "status": "ok",
+        "datotype": "ingen",
+        "akseptert": []
+      },
+      "sluttdato": {
+        "verdi": "2026-11-30",
+        "status": "ok",
+        "datotype": "ingen",
+        "akseptert": []
+      },
+      "kategori": {
+        "verdi": "U",
+        "status": "ok",
+        "akseptert": []
+      },
+      "frist": false,
+      "kildeankre": [
+        "Felles gjennomgang av evalueringskriteriene gjennomføres første dag i fasen, ledet av faggruppen."
+      ]
+    },
+    {
+      "id": "B8",
+      "tittel": {
+        "verdi": "Oppdragsspesifikk trening (utdanning i troppsstyrte rammer)",
+        "status": "ok",
+        "akseptert": [
+          "Oppdragsspesifikk trening"
+        ]
+      },
+      "ansvarsomrade": {
+        "verdi": "Troppene",
+        "status": "ok",
+        "akseptert": [
+          "TR1 og TR2"
+        ]
+      },
+      "startdato": {
+        "verdi": "2026-11-30",
+        "status": "ok",
+        "datotype": "uten-aar",
+        "akseptert": []
+      },
+      "sluttdato": {
+        "verdi": "2026-12-01",
+        "status": "ok",
+        "datotype": "uten-aar",
+        "akseptert": []
+      },
+      "kategori": {
+        "verdi": "U",
+        "status": "ok",
+        "akseptert": []
+      },
+      "frist": false,
+      "kildeankre": [
+        "Fasen innledes mandag 30. november og varer til og med 1. desember.",
+        "Troppene gjennomfører utdanning i troppsstyrte rammer iht. fagplan"
+      ]
+    },
+    {
+      "id": "B9",
+      "tittel": {
+        "verdi": "Praktiske samarbeidsoppgaver (Fase 3, oppdragsløsning)",
+        "status": "ok",
+        "akseptert": [
+          "Praktiske samarbeidsoppgaver"
+        ]
+      },
+      "ansvarsomrade": {
+        "verdi": "TR1 og TR2",
+        "status": "ok",
+        "akseptert": [
+          "Troppene"
+        ]
+      },
+      "startdato": {
+        "verdi": "2026-12-02",
+        "status": "ok",
+        "datotype": "uten-aar",
+        "akseptert": []
+      },
+      "sluttdato": {
+        "verdi": "2026-12-04",
+        "status": "ok",
+        "datotype": "uten-aar",
+        "akseptert": []
+      },
+      "kategori": {
+        "verdi": "Ø",
+        "status": "ok",
+        "akseptert": []
+      },
+      "frist": false,
+      "kildeankre": [
+        "Fasen gjennomføres fra 02.12 til 04.12.",
+        "TR1 og TR2 gjennomfører praktiske samarbeidsoppgaver iht. momentliste."
+      ]
+    },
+    {
+      "id": "B10",
+      "tittel": {
+        "verdi": "Felles orientering (D+1)",
+        "status": "ok",
+        "akseptert": [
+          "Felles orientering"
+        ]
+      },
+      "ansvarsomrade": {
+        "verdi": "Øvingsledelsen",
+        "status": "ok",
+        "akseptert": [
+          "Øvingsledelse"
+        ]
+      },
+      "startdato": {
+        "verdi": "2026-12-03",
+        "status": "ok",
+        "akseptert": [],
+        "datotype": "ingen"
+      },
+      "sluttdato": {
+        "verdi": "2026-12-03",
+        "status": "ok",
+        "akseptert": [],
+        "datotype": "ingen"
+      },
+      "kategori": {
+        "verdi": "M",
+        "status": "ok",
+        "akseptert": []
+      },
+      "frist": false,
+      "kildeankre": [
+        "Øvingsledelsen gjennomfører felles orientering D+1."
+      ]
+    },
+    {
+      "id": "B11",
+      "tittel": {
+        "verdi": "Felles utdanningskontroll",
+        "status": "ok",
+        "akseptert": [
+          "Utdanningskontroll"
+        ]
+      },
+      "ansvarsomrade": {
+        "verdi": "Faggruppen",
+        "status": "usikker",
+        "akseptert": [
+          "Faggruppe"
+        ]
+      },
+      "startdato": {
+        "verdi": null,
+        "status": "manglende",
+        "datotype": "ingen",
+        "akseptert": []
+      },
+      "sluttdato": {
+        "verdi": null,
+        "status": "manglende",
+        "datotype": "ingen",
+        "akseptert": []
+      },
+      "kategori": {
+        "verdi": "E",
+        "status": "ok",
+        "akseptert": []
+      },
+      "frist": false,
+      "kildeankre": [
+        "Det gjennomføres en felles utdanningskontroll i fase 3. Tidspunkt fastsettes av faggruppen underveis."
+      ]
+    },
+    {
+      "id": "B12",
+      "tittel": {
+        "verdi": "Avsluttende oppsummering",
+        "status": "ok",
+        "akseptert": [
+          "Avsluttende oppsummering i fase 3"
+        ]
+      },
+      "ansvarsomrade": {
+        "verdi": "Øvingsledelsen",
+        "status": "ok",
+        "akseptert": [
+          "Øvingsledelse"
+        ]
+      },
+      "startdato": {
+        "verdi": "2026-12-04",
+        "status": "ok",
+        "datotype": "ingen",
+        "akseptert": []
+      },
+      "sluttdato": {
+        "verdi": "2026-12-04",
+        "status": "ok",
+        "datotype": "ingen",
+        "akseptert": []
+      },
+      "kategori": {
+        "verdi": "E",
+        "status": "ok",
+        "akseptert": []
+      },
+      "frist": false,
+      "kildeankre": [
+        "Øvingsledelsen gjennomfører avsluttende oppsummering på siste dag i fasen."
+      ]
+    },
+    {
+      "id": "B13",
+      "tittel": {
+        "verdi": "Vedlikehold og kontroll av utdanningsmateriell",
+        "status": "ok",
+        "akseptert": [
+          "Vedlikehold og kontroll av materiell"
+        ]
+      },
+      "ansvarsomrade": {
+        "verdi": "Troppene",
+        "status": "ok",
+        "akseptert": [
+          "TR1 og TR2"
+        ]
+      },
+      "startdato": {
+        "verdi": "2026-12-07",
+        "status": "ok",
+        "datotype": "uten-aar",
+        "akseptert": []
+      },
+      "sluttdato": {
+        "verdi": "2026-12-08",
+        "status": "ok",
+        "datotype": "uten-aar",
+        "akseptert": []
+      },
+      "kategori": {
+        "verdi": "L",
+        "status": "ok",
+        "akseptert": []
+      },
+      "frist": false,
+      "kildeankre": [
+        "Vedlikehold og kontroll av utdanningsmateriell gjennomføres troppsvis 7.–8. desember."
+      ]
+    },
+    {
+      "id": "B14",
+      "tittel": {
+        "verdi": "Melde status på vedlikehold",
+        "status": "ok",
+        "akseptert": [
+          "Status på vedlikehold"
+        ]
+      },
+      "ansvarsomrade": {
+        "verdi": "Adm.bef",
+        "status": "ok",
+        "akseptert": [
+          "Adm. bef"
+        ]
+      },
+      "startdato": {
+        "verdi": "2026-12-09",
+        "status": "ok",
+        "datotype": "fullstendig",
+        "akseptert": []
+      },
+      "sluttdato": {
+        "verdi": "2026-12-09",
+        "status": "ok",
+        "datotype": "fullstendig",
+        "akseptert": []
+      },
+      "kategori": {
+        "verdi": "F",
+        "status": "ok",
+        "akseptert": []
+      },
+      "frist": true,
+      "kildeankre": [
+        "Meld status på vedlikehold NLT 091200 DES 26."
+      ]
+    },
+    {
+      "id": "B15",
+      "tittel": {
+        "verdi": "AAR i tropp",
+        "status": "ok",
+        "akseptert": [
+          "AAR i troppene"
+        ]
+      },
+      "ansvarsomrade": {
+        "verdi": "TR1 og TR2",
+        "status": "ok",
+        "akseptert": [
+          "Troppene"
+        ]
+      },
+      "startdato": {
+        "verdi": null,
+        "status": "manglende",
+        "datotype": "uke",
+        "akseptert": []
+      },
+      "sluttdato": {
+        "verdi": null,
+        "status": "manglende",
+        "datotype": "uke",
+        "akseptert": []
+      },
+      "kategori": {
+        "verdi": "E",
+        "status": "ok",
+        "akseptert": []
+      },
+      "frist": true,
+      "kildeankre": [
+        "AAR i tropp gjennomføres innen uke 50.",
+        "Gjennomfør AAR innen uke 50."
+      ]
+    },
+    {
+      "id": "B16",
+      "tittel": {
+        "verdi": "Samlet erfaringsarbeid",
+        "status": "ok",
+        "akseptert": [
+          "Erfaringsarbeid"
+        ]
+      },
+      "ansvarsomrade": {
+        "verdi": "NK KP",
+        "status": "ok",
+        "akseptert": []
+      },
+      "startdato": {
+        "verdi": "2026-12-28",
+        "status": "ok",
+        "datotype": "fullstendig",
+        "akseptert": []
+      },
+      "sluttdato": {
+        "verdi": "2027-01-08",
+        "status": "ok",
+        "datotype": "fullstendig",
+        "akseptert": []
+      },
+      "kategori": {
+        "verdi": "E",
+        "status": "ok",
+        "akseptert": []
+      },
+      "frist": false,
+      "kildeankre": [
+        "Samlet erfaringsarbeid gjennomføres fra 28.12.2026 til 08.01.2027.",
+        "Sammenfatt erfaringsrapport iht. vedlegg E."
+      ]
+    },
+    {
+      "id": "B17",
+      "tittel": {
+        "verdi": "Evalueringsmøte",
+        "status": "ok",
+        "akseptert": [
+          "Evalueringsmøte 12. januar 2027"
+        ]
+      },
+      "ansvarsomrade": {
+        "verdi": "NK KP",
+        "status": "ok",
+        "akseptert": []
+      },
+      "startdato": {
+        "verdi": "2027-01-12",
+        "status": "ok",
+        "datotype": "fullstendig",
+        "akseptert": []
+      },
+      "sluttdato": {
+        "verdi": "2027-01-12",
+        "status": "ok",
+        "datotype": "fullstendig",
+        "akseptert": []
+      },
+      "kategori": {
+        "verdi": "M",
+        "status": "ok",
+        "akseptert": [
+          "E"
+        ]
+      },
+      "frist": false,
+      "kildeankre": [
+        "fremlegger forslag til justering av utdanningsplanen på evalueringsmøte 12. januar 2027.",
+        "Led evalueringsmøte 12.01.2027."
+      ]
+    },
+    {
+      "id": "B18",
+      "tittel": {
+        "verdi": "Sende erfaringer til NK KP",
+        "status": "ok",
+        "akseptert": [
+          "Erfaringer til NK KP"
+        ]
+      },
+      "ansvarsomrade": {
+        "verdi": "TR1 og TR2",
+        "status": "ok",
+        "akseptert": [
+          "Troppene"
+        ]
+      },
+      "startdato": {
+        "verdi": "2026-12-18",
+        "status": "ok",
+        "datotype": "fullstendig",
+        "akseptert": []
+      },
+      "sluttdato": {
+        "verdi": "2026-12-18",
+        "status": "ok",
+        "datotype": "fullstendig",
+        "akseptert": []
+      },
+      "kategori": {
+        "verdi": "F",
+        "status": "ok",
+        "akseptert": []
+      },
+      "frist": true,
+      "kildeankre": [
+        "Send erfaringer til NK KP innen 18.12.2026."
+      ]
+    },
+    {
+      "id": "B19",
+      "tittel": {
+        "verdi": "Frist for innspill til neste års utdanningsplan",
+        "status": "ok",
+        "akseptert": [
+          "Innspill til utdanningsplan"
+        ]
+      },
+      "ansvarsomrade": {
+        "verdi": "",
+        "status": "manglende",
+        "akseptert": []
+      },
+      "startdato": {
+        "verdi": "2027-01-15",
+        "status": "ok",
+        "datotype": "fullstendig",
+        "akseptert": []
+      },
+      "sluttdato": {
+        "verdi": "2027-01-15",
+        "status": "ok",
+        "datotype": "fullstendig",
+        "akseptert": []
+      },
+      "kategori": {
+        "verdi": "F",
+        "status": "ok",
+        "akseptert": []
+      },
+      "frist": true,
+      "kildeankre": [
+        "Frist for innspill til neste års utdanningsplan er NLT 15.01.2027."
+      ]
+    },
+    {
+      "id": "B20",
+      "tittel": {
+        "verdi": "Felles oppstilling ved avslutning av utdanningsperioden",
+        "status": "ok",
+        "akseptert": [
+          "Felles oppstilling"
+        ]
+      },
+      "ansvarsomrade": {
+        "verdi": "Adjutant",
+        "status": "ok",
+        "akseptert": []
+      },
+      "startdato": {
+        "verdi": "2026-12-18",
+        "status": "ok",
+        "datotype": "uten-aar",
+        "akseptert": []
+      },
+      "sluttdato": {
+        "verdi": "2026-12-18",
+        "status": "ok",
+        "datotype": "uten-aar",
+        "akseptert": []
+      },
+      "kategori": {
+        "verdi": "S",
+        "status": "ok",
+        "akseptert": []
+      },
+      "frist": false,
+      "kildeankre": [
+        "Felles oppstilling ifm. avslutning av utdanningsperioden gjennomføres 18 DES kl. 1200. Adjutant koordinerer."
+      ]
+    },
+    {
+      "id": "B21",
+      "tittel": {
+        "verdi": "Personellorientering",
+        "status": "ok",
+        "akseptert": [
+          "Personellorientering 27. november"
+        ]
+      },
+      "ansvarsomrade": {
+        "verdi": "Adjutant",
+        "status": "ok",
+        "akseptert": []
+      },
+      "startdato": {
+        "verdi": "2026-11-27",
+        "status": "ok",
+        "datotype": "uten-aar",
+        "akseptert": []
+      },
+      "sluttdato": {
+        "verdi": "2026-11-27",
+        "status": "ok",
+        "datotype": "uten-aar",
+        "akseptert": []
+      },
+      "kategori": {
+        "verdi": "P",
+        "status": "ok",
+        "akseptert": []
+      },
+      "frist": false,
+      "kildeankre": [
+        "Gjennomfør personellorientering 27. november."
+      ]
+    },
+    {
+      "id": "B22",
+      "tittel": {
+        "verdi": "Velferdssamling",
+        "status": "ok",
+        "akseptert": [
+          "Velferdssamling tentativt 15. desember"
+        ]
+      },
+      "ansvarsomrade": {
+        "verdi": "Adjutant",
+        "status": "ok",
+        "akseptert": []
+      },
+      "startdato": {
+        "verdi": "2026-12-15",
+        "status": "usikker",
+        "datotype": "uten-aar",
+        "akseptert": []
+      },
+      "sluttdato": {
+        "verdi": "2026-12-15",
+        "status": "usikker",
+        "datotype": "uten-aar",
+        "akseptert": []
+      },
+      "kategori": {
+        "verdi": "P",
+        "status": "ok",
+        "akseptert": []
+      },
+      "frist": false,
+      "kildeankre": [
+        "Koordiner velferdssamling tentativt 15. desember."
+      ]
+    },
+    {
+      "id": "B23",
+      "tittel": {
+        "verdi": "Administrativ gjennomgang av materiellregnskap",
+        "status": "ok",
+        "akseptert": [
+          "Gjennomgang av materiellregnskap"
+        ]
+      },
+      "ansvarsomrade": {
+        "verdi": "",
+        "status": "manglende",
+        "akseptert": []
+      },
+      "startdato": {
+        "verdi": null,
+        "status": "manglende",
+        "datotype": "uke",
+        "akseptert": []
+      },
+      "sluttdato": {
+        "verdi": null,
+        "status": "manglende",
+        "datotype": "uke",
+        "akseptert": []
+      },
+      "kategori": {
+        "verdi": "L",
+        "status": "ok",
+        "akseptert": []
+      },
+      "frist": false,
+      "kildeankre": [
+        "Administrativ gjennomgang av materiellregnskap gjennomføres i uke 2, 2027. Ansvarlig fastsettes senere."
+      ]
+    },
+    {
+      "id": "B24",
+      "tittel": {
+        "verdi": "Faglig oppfølging (program i egen FRAGO)",
+        "status": "ok",
+        "akseptert": [
+          "Faglig oppfølging"
+        ]
+      },
+      "ansvarsomrade": {
+        "verdi": "",
+        "status": "manglende",
+        "akseptert": []
+      },
+      "startdato": {
+        "verdi": null,
+        "status": "manglende",
+        "datotype": "ingen",
+        "akseptert": []
+      },
+      "sluttdato": {
+        "verdi": null,
+        "status": "manglende",
+        "datotype": "ingen",
+        "akseptert": []
+      },
+      "kategori": {
+        "verdi": "U",
+        "status": "usikker",
+        "akseptert": [
+          "M"
+        ]
+      },
+      "frist": false,
+      "kildeankre": [
+        "Program for faglig oppfølging utgis i egen FRAGO. Tidspunkt for oppfølging er ikke avklart."
+      ]
+    }
+  ],
+  "ikke_aktiviteter": [
+    "D+0 er første dag i scenarioet.",
+    "På D+2 forventes det at kommunens ordinære tjenestetilbud er redusert, og på D+5 forventes situasjonen å være normalisert.",
+    "Hendelsene i scenarioet spilles av øvingsledelsen.",
+    "Dager og klokkeslett i situasjonsbeskrivelsen er ikke styrende for den administrative gjennomføringen.",
+    "Utdanningsavdelingen gjennomfører egen evaluering i uke 49. Det er ikke forutsatt deltakelse fra ØVKP.",
+    "Troppene gjennomfører egen planlegging på rekylen av møtet.",
+    "Gjennomfør VINTERBRO 27 iht. pkt. 3.2.",
+    "Alle instruktører skal sette seg inn i fagplan",
+    "Ved sykdom eller skade følges ordinære rutiner for varsling og førstehjelp.",
+    "Adm.bef koordinerer utlån av undervisningsmateriell."
+  ]
+}

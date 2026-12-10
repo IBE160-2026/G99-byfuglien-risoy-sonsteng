@@ -43,7 +43,12 @@ describe('app with the built client', () => {
     ])('rejects %s with 403', async (_name, makeHost) => {
       const res = await rawRequest(port, { path: '/api/status', host: makeHost(port) });
       expect(res.status).toBe(403);
-      expect(FeilSvar.parse(JSON.parse(res.body)).code).toBe('VALIDATION_FAILED');
+      const feil = FeilSvar.parse(JSON.parse(res.body));
+      expect(feil.code).toBe('VALIDATION_FAILED');
+      // Godkjent ordlyd 4 (Sebastian Byfuglien 2026-12-06).
+      expect(feil.message).toBe(
+        'Forespørselen ble avvist fordi appen er åpnet på en annen adresse. Åpne appen på adressen terminalen viser, og prøv igjen. Planen er uendret.',
+      );
       expect(res.body).not.toContain('demoMode');
     });
 

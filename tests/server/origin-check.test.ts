@@ -72,7 +72,9 @@ describe('Origin-sjekk for /api (AD-1)', () => {
     expect(res.headers['content-type']).toMatch(/application\/json/);
     expect(FeilSvar.parse(JSON.parse(res.body))).toEqual({
       code: 'VALIDATION_FAILED',
-      message: expect.stringContaining('en annen nettside'),
+      // Godkjent ordlyd 5 (Sebastian Byfuglien 2026-12-06).
+      message:
+        'Forespørselen ble avvist fordi den ikke kom fra appens egen side. Åpne appen direkte i nettleseren på adressen terminalen viser, og prøv igjen. Planen er uendret.',
     });
     expect(leverandor.analyser).not.toHaveBeenCalled();
   });
