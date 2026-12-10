@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "aktiviteter": [
+    {
+      "id": "f1000000-0000-4000-8100-000000000001",
+      "tittel": "FIKTIV aktivitet 1",
+      "ansvarsomrade": "Fiktivt lag",
+      "startdato": "2026-03-01",
+      "sluttdato": "2026-03-01",
+      "kategori": "U",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8100-000000000002",
+      "tittel": "FIKTIV aktivitet 2",
+      "ansvarsomrade": "Fiktivt lag",
+      "startdato": "2026-03-02",
+      "sluttdato": "2026-03-02",
+      "kategori": "U",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8100-000000000003",
+      "tittel": "FIKTIV aktivitet 3",
+      "ansvarsomrade": "Fiktivt lag",
+      "startdato": "2026-03-03",
+      "sluttdato": "2026-03-03",
+      "kategori": "U",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8100-000000000004",
+      "tittel": "FIKTIV aktivitet 4",
+      "ansvarsomrade": "Fiktivt lag",
+      "startdato": "2026-03-04",
+      "sluttdato": "2026-03-04",
+      "kategori": "U",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8100-000000000005",
+      "tittel": "FIKTIV aktivitet 5",
+      "ansvarsomrade": "Fiktivt lag",
+      "startdato": "2026-03-05",
+      "sluttdato": "2026-03-05",
+      "kategori": "M",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8100-000000000006",
+      "tittel": "FIKTIV aktivitet 6",
+      "ansvarsomrade": "Fiktivt lag",
+      "startdato": "2026-03-06",
+      "sluttdato": "2026-03-06",
+      "kategori": "M",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8100-000000000007",
+      "tittel": "FIKTIV aktivitet 7",
+      "ansvarsomrade": "Fiktivt lag",
+      "startdato": "2026-03-07",
+      "sluttdato": "2026-03-07",
+      "kategori": "M",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8100-000000000008",
+      "tittel": "FIKTIV aktivitet 8",
+      "ansvarsomrade": "Fiktivt lag",
+      "startdato": "2026-03-08",
+      "sluttdato": "2026-03-08",
+      "kategori": "M",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8100-000000000009",
+      "tittel": "FIKTIV aktivitet 9",
+      "ansvarsomrade": "Fiktivt lag",
+      "startdato": "2026-03-09",
+      "sluttdato": "2026-03-09",
+      "kategori": "Ø",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8100-000000000010",
+      "tittel": "FIKTIV aktivitet 10",
+      "ansvarsomrade": "Fiktivt lag",
+      "startdato": "2026-03-10",
+      "sluttdato": "2026-03-10",
+      "kategori": "Ø",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8100-000000000011",
+      "tittel": "FIKTIV aktivitet 11",
+      "ansvarsomrade": "Fiktivt lag",
+      "startdato": "2026-03-11",
+      "sluttdato": "2026-03-11",
+      "kategori": "Ø",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8100-000000000012",
+      "tittel": "FIKTIV aktivitet 12",
+      "ansvarsomrade": "Fiktivt lag",
+      "startdato": "2026-03-12",
+      "sluttdato": "2026-03-12",
+      "kategori": "F",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8100-000000000013",
+      "tittel": "FIKTIV aktivitet 13",
+      "ansvarsomrade": "Fiktivt lag",
+      "startdato": "2026-03-13",
+      "sluttdato": "2026-03-13",
+      "kategori": "F",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8100-000000000014",
+      "tittel": "FIKTIV aktivitet 14",
+      "ansvarsomrade": "Fiktivt lag",
+      "startdato": "2026-03-14",
+      "sluttdato": "2026-03-14",
+      "kategori": "F",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8100-000000000015",
+      "tittel": "FIKTIV aktivitet 15",
+      "ansvarsomrade": "Fiktivt lag",
+      "startdato": "2026-03-15",
+      "sluttdato": "2026-03-15",
+      "kategori": "P",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8100-000000000016",
+      "tittel": "FIKTIV aktivitet 16",
+      "ansvarsomrade": "Fiktivt lag",
+      "startdato": "2026-03-16",
+      "sluttdato": "2026-03-16",
+      "kategori": "P",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8100-000000000017",
+      "tittel": "FIKTIV aktivitet 17",
+      "ansvarsomrade": "Fiktivt lag",
+      "startdato": "2026-03-17",
+      "sluttdato": "2026-03-17",
+      "kategori": "L",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8100-000000000018",
+      "tittel": "FIKTIV aktivitet 18",
+      "ansvarsomrade": "Fiktivt lag",
+      "startdato": "2026-03-18",
+      "sluttdato": "2026-03-18",
+      "kategori": "L",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8100-000000000019",
+      "tittel": "FIKTIV aktivitet 19",
+      "ansvarsomrade": "Fiktivt lag",
+      "startdato": "2026-03-19",
+      "sluttdato": "2026-03-19",
+      "kategori": "E",
+      "merknader": ""
+    },
+    {
+      "id": "f1000000-0000-4000-8100-000000000020",
+      "tittel": "FIKTIV aktivitet 20",
+      "ansvarsomrade": "Fiktivt lag",
+      "startdato": "2026-03-20",
+      "sluttdato": "2026-03-20",
+      "kategori": "E",
+      "merknader": ""
+    }
+  ]
+}
