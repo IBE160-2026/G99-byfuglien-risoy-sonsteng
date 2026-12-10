@@ -9,7 +9,9 @@ import { copyFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { tmpdir, cpus, totalmem } from 'node:os';
 import path from 'node:path';
 import { createRequire } from 'node:module';
+import { readFileSync } from 'node:fs';
 import { analyser, lesEvents } from './analyser-spor.ts';
+import { aarFerdig, manedFerdig, detaljerFerdig, forventetAar, forventetManed } from './sluttbetingelser.mjs';
 
 const [appDir, kanal = 'msedge', planfil, utArg] = process.argv.slice(2);
 if (!appDir || !planfil) {
@@ -21,6 +23,7 @@ const { chromium } = process.env.PLAYWRIGHT_CORE ? require(path.resolve(process.
 
 const UT = path.resolve(utArg ?? `nfr6-spor-${kanal}`);
 mkdirSync(UT, { recursive: true });
+const PLAN = JSON.parse(readFileSync(planfil, 'utf8').replace(/^\uFEFF/, '')).aktiviteter;
 const PORT = 3101;
 const URL = `http://127.0.0.1:${PORT}/`;
 const DATA = path.join(tmpdir(), `sambandet-nfr6-spor-${kanal}.json`);
@@ -56,7 +59,7 @@ try {
     await cdp.send('Tracing.start', { transferMode: 'ReportEvents', traceConfig: { recordMode: 'recordContinuously', includedCategories: KATEGORIER } });
     await page.evaluate(() => performance.mark('nfr6-start'));
     await handling();
-    await page.waitForFunction(ferdig, null, { timeout: 10_000 });
+    await page.waitForFunction(ferdig.funksjon, ferdig.forventet, { timeout: 10_000 }); // feiler hardt: ingen måling uten full målvisning
     await page.waitForTimeout(800); // la siste ramme bli presentert før sporet stoppes
     const ferdigSignal = new Promise((r) => cdp.once('Tracing.tracingComplete', r));
     await cdp.send('Tracing.end');
@@ -73,26 +76,26 @@ try {
   const aar = () => page.getByRole('navigation', { name: 'Kalenderår' });
   for (const [knapp, til] of [['Neste', 2027], ['Neste', 2028], ['Forrige', 2027]]) {
     await mal('N1', `${knapp} kalenderår → ${til}`, () => aar().getByRole('button', { name: new RegExp(`^${knapp} kalenderår`) }).click(),
-      `document.querySelector('nav[aria-label="Kalenderår"] [aria-current="page"]')?.textContent === '${til}'`);
+      { funksjon: aarFerdig, forventet: forventetAar(PLAN, til) });
   }
   await aar().getByRole('button', { name: /^Forrige kalenderår/ }).click();
   await page.waitForTimeout(500);
   for (const [nr, navn] of [[3, 'Mars'], [6, 'Juni'], [12, 'Desember']]) {
     await mal('N2', `årsvisning 2026 → ${navn.toLowerCase()} 2026`, () => page.getByRole('application').getByRole('button').nth(nr - 1).click(),
-      `document.querySelector('h1')?.textContent === '${navn} 2026' && document.querySelectorAll('.aktivitetsblokk').length > 0`);
+      { funksjon: manedFerdig, forventet: forventetManed(PLAN, 2026, nr) });
     await mal('N3', `${navn.toLowerCase()} 2026 → årsvisning`, () => page.getByRole('button', { name: 'Til årsvisning (2026)' }).click(),
-      `!!document.querySelector('[role="application"]') && document.querySelectorAll('[role="application"] [role="button"], [role="application"] button').length >= 12`);
+      { funksjon: aarFerdig, forventet: forventetAar(PLAN, 2026) });
   }
   await page.getByRole('application').getByRole('button').nth(11).click();
   await page.waitForTimeout(800);
-  for (const [retning, til] of [['Neste', 'Januar 2027'], ['Neste', 'Februar 2027'], ['Forrige', 'Januar 2027']]) {
+  for (const [retning, til, ar, mnd] of [['Neste', 'Januar 2027', 2027, 1], ['Neste', 'Februar 2027', 2027, 2], ['Forrige', 'Januar 2027', 2027, 1]]) {
     await mal('N4', `${retning.toLowerCase()} måned → ${til}`, () => page.getByRole('navigation', { name: 'Måned' }).getByRole('button', { name: new RegExp(`^${retning} måned`) }).click(),
-      `document.querySelector('h1')?.textContent === '${til}'`);
+      { funksjon: manedFerdig, forventet: forventetManed(PLAN, ar, mnd) });
   }
   const navnene = [...new Set(await page.locator('.aktivitetsblokk').evaluateAll((b) => b.map((x) => (x.getAttribute('aria-label') ?? '').split(',')[0])))].slice(0, 3);
   for (const navn of navnene) {
     const blokk = page.locator('.aktivitetsblokk', { hasText: navn }).first();
-    await mal('N5', `åpne «${navn}»`, () => blokk.click(), `!!document.querySelector('[role="dialog"]') && document.querySelectorAll('[role="dialog"] dd').length >= 5`);
+    await mal('N5', `åpne «${navn}»`, () => blokk.click(), { funksjon: detaljerFerdig, forventet: { tittel: navn.replace(/ \[.*\]$/, ''), ansvarsomrade: PLAN.find((a) => `${a.tittel} [${a.kategori}]` === navn)?.ansvarsomrade } });
     await page.getByRole('dialog').getByRole('button', { name: 'Lukk' }).click();
     await page.waitForTimeout(500);
   }
