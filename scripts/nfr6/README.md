@@ -47,3 +47,15 @@ Spor tatt med tracing er litt tregere enn uten (overhead i CDP-sporingen); det g
 - **Startpunkt og input delay (presisert 2026-12-10):** tiden starter ved klikkets tidsstempel (Event Timing `click`, rett før `click`-dispatchen), ikke ved dispatchen. Målt i sporene fra 2026-12-10 ligger dispatchen 2,3–12,1 ms etter dette tidsstempelet; start ved dispatch ville utelatt denne input delay. Holdetiden mellom `pointerdown` og `click` regnes fortsatt ikke med. Uten Event Timing brukes `click`-dispatch. Etter endringen avviker verktøyet ca. 0,3 ms fra Event Timing i tørrkjøringen (Chrome N5, manuelt opptak: 94,5 mot 94,537 ms).
 - **«+N flere» (N2 og N4):** en aktivitet uten blokk godtas hvis en «+N flere»-knapp finnes på en dag den dekker. Betingelsen viser at overflyt finnes, ikke at akkurat den aktiviteten ligger bak knappen.
 - **N4 (besluttet av Lars 2026-12-10):** neste måned over årsskiftet (des 2026 → jan 2027), forrige måned over årsskiftet (jan 2027 → des 2026) og ett ordinært månedsskifte (des → nov 2026).
+
+## Kjøreinstruks for de 30 formelle målingene
+
+Først når samlet produkt og dette verktøyet er på `main` og Lars har gitt ordre:
+
+1. `git switch main && git pull`, `npm ci`, `npm run build`; noter commit, Node-versjon, PC, skjerm (1920 × 1080) og at PC-en går på nettstrøm.
+2. Lukk andre programmer og andre kjørende instanser av appen (skriptet bruker port 3101). Ikke bruk struping. Ikke start andre målinger samtidig.
+3. Planfil: `docs/testplan/planfiler/FIKTIV-nfr6-300-aktiviteter.json` (300 fiktive aktiviteter; den kopieres, originalen endres ikke).
+4. Edge: `node --import tsx scripts/nfr6/maal-spor.mjs . msedge docs/testplan/planfiler/FIKTIV-nfr6-300-aktiviteter.json nfr6-spor-edge` (sett `PLAYWRIGHT_CORE=<sti til playwright-core>` hvis modulen ikke finnes). Chrome: samme med `chrome` og `nfr6-spor-chrome`. Hver kjøring gir 15 spor (N1 × 3, N2 × 3, N3 × 3, N4 × 3, N5 × 3); til sammen 30.
+5. Alle 30 føres, også første måling etter sidelasting; ingen forkastes og ingen kjøres om for å få bedre tall. Stopper skriptet (uoppfylt sluttbetingelse), føres feilen som funn og årsaken undersøkes av et menneske.
+6. Rapporter høyeste verdi per type og nettleser fra `oppsummering-<nettleser>.json`, bestått hvis alle er under 1 000 ms. Bevar sporfilene. Et menneske vurderer funnene og fører resultatet i `docs/tilgjengelighet/sjekkliste-kjerneflyt.md`.
+7. Resultatvurderingen skal nevne begrensningene: «+N flere» verifiserer bare at overflyt finnes (fullt aktivitetsinnhold dekkes av funksjonstestene), DOM-innhold er ikke bevis på ferdig tegnede piksler, én maskin.
