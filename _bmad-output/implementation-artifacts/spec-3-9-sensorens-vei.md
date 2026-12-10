@@ -99,3 +99,5 @@ context:
 ## Avvik
 
 Ingen kjente avvik fra `epics.md`, PRD eller arkitektur.
+
+**2026-12-10 – README oppdatert mot `main` `821ad1d` (KI-agent, nattmandat fra Lars).** `main` (3.3b–3.6, #45/#53/#55/#57) er merget inn. Markørene for 1.4, #23 og 3.3b–3.6 er fjernet; verifisert mot `main` at `docs/testplan/planfiler/FIKTIV-20-aktiviteter-sju-kategorier.json` finnes og at grensesnittet har opplasting, kildeutdrag, «Godkjenn»/«Avvis» og «Gå til oppsummering» (Lars' godkjente manuelle kontroller M1–M6, Sebastian 10.12). Gjenværende merker: 3.7b (oppsummering/lagring) og 3.8 («Forkast gjennomgang»), begge i PR #58. Ikke gjort: ren-klone-kontroll av integrert `main`, intern C-5-prøve, ekstern C-5. Ingen tester kjørt (kun dokumentasjon).
