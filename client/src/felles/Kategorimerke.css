@@ -1,0 +1,16 @@
+/* Category badge (Kategorimerke.tsx). Uses only the tokens from styles/global.css (AD-15). */
+
+.kategorimerke {
+  display: inline-block;
+  min-width: var(--space-5);
+  padding: 0 var(--space-2);
+  background: var(--color-background);
+  color: var(--color-text);
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-full);
+  font: var(--font-metadata);
+  /* After the font shorthand, which resets the numerals. */
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  white-space: nowrap;
+}

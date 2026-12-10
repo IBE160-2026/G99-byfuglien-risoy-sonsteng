@@ -1,0 +1,811 @@
+{
+  "formatversjon": 1,
+  "dokument": {
+    "fil": "TEST-01_EXREG_FROSTLYS_FIKTIV.docx",
+    "sha256": "808dc97a7fcc9dfa2e1583c1c73b597c4578270ae645dc660a4eac2fca3f1b65",
+    "beskrivelse": "Utkast til EXREG (øvingsregulativ) for øvelse FROSTLYS, Kompani FIKS (.docx). Mange DTG-datoer, korte frister og tentative/udaterte oppgaver; uke-angivelser og én udatert hendelse."
+  },
+  "metadata": {
+    "dokumentfil": "TEST-01_EXREG_FROSTLYS_FIKTIV.docx",
+    "fil_sha256": "ae64c23bc87e6620b330021ccd13ca3230e1658530875b70cb257b037b734ec8",
+    "tekst_sha256_sammenligningsnokkel": "808dc97a7fcc9dfa2e1583c1c73b597c4578270ae645dc660a4eac2fca3f1b65",
+    "tegn_renset": 5392,
+    "tekst_hash_status": "foreløpig / ulåst (testplan §7.2)",
+    "tekstgrunnlag": "TEST-01_EXREG_FROSTLYS_FIKTIV.uttrukket.txt",
+    "fasitversjon": "0.3",
+    "status": "faglig godkjent av Lars Tellef Risøy 2026-12-06; teknisk avklaring med Elias avventer",
+    "utarbeidet_med": "Menneskelig godkjent, KI-assistert og kvalitetssikret referansefasit (Claude-utkast og -revisjoner, ChatGPT som beslutningsstøtte, faglige beslutninger F1–F29 av Lars). Ikke uavhengig av KI. Ingen demo-svar, manifest eller modellresultater brukt.",
+    "formatnotater": [
+      "Maskinlesbar fasit følger beslutningsgrunnlag §4 + testplan §7; faglige vurderingsnotat, grensetilfeller, merknader, kildefeil og begrunnelser for utelatelser ligger i TEST-0X.kontrollgrunnlag.json.",
+      "Statuser: ok, usikker, manglende. ugyldig brukes ikke (§4.1, B23). Kildefeil (D24) bevart som dokumentet står."
+    ],
+    "faglig_status": "godkjent",
+    "faglig_godkjent_av": "Lars Tellef Risøy",
+    "dato_godkjenning": "2026-12-06",
+    "beslutningsgrunnlag": "F1–F29",
+    "antall_aktiviteter_totalt": 91,
+    "antall_aktiviteter_fordeling": "20/24/20/27",
+    "teknisk_status": "avventer avklaring med Elias",
+    "publiseringsstatus": "ikke publisert",
+    "merknad_endringer": "Ingen ytterligere faglige endringer uten Lars sin godkjenning."
+  },
+  "laget_av": "Lars Tellef Risøy (faglig eier), KI-assistert",
+  "dato": "2026-12-06",
+  "aktiviteter": [
+    {
+      "id": "A1",
+      "tittel": {
+        "verdi": "Øvelse FROSTLYS",
+        "status": "ok",
+        "akseptert": [
+          "FROSTLYS"
+        ]
+      },
+      "ansvarsomrade": {
+        "verdi": "Tropp Alfa",
+        "status": "ok",
+        "akseptert": [
+          "Tr. Alfa",
+          "KP FIKS tropp Alfa"
+        ]
+      },
+      "startdato": {
+        "verdi": "2027-02-10",
+        "status": "ok",
+        "datotype": "fullstendig",
+        "akseptert": []
+      },
+      "sluttdato": {
+        "verdi": "2027-02-12",
+        "status": "ok",
+        "datotype": "fullstendig",
+        "akseptert": []
+      },
+      "kategori": {
+        "verdi": "Ø",
+        "status": "ok",
+        "akseptert": []
+      },
+      "frist": false,
+      "kildeankre": [
+        "Øvelsen foregår fra DTG 100900AFEB27 til DTG 121500AFEB27 i uke 6 ved Nordglimt.",
+        "KP FIKS tropp Alfa skal fra DTG 100900AFEB27 til 121500AFEB27 gjennomføre øvelse FROSTLYS på Nordglimt"
+      ]
+    },
+    {
+      "id": "A2",
+      "tittel": {
+        "verdi": "O-møte",
+        "status": "ok",
+        "akseptert": [
+          "Ordremøte",
+          "O-møte i uke 5"
+        ]
+      },
+      "ansvarsomrade": {
+        "verdi": "Tropp Alfa",
+        "status": "ok",
+        "akseptert": [
+          "Tr. Alfa"
+        ]
+      },
+      "startdato": {
+        "verdi": null,
+        "status": "manglende",
+        "datotype": "uke",
+        "akseptert": []
+      },
+      "sluttdato": {
+        "verdi": null,
+        "status": "manglende",
+        "datotype": "uke",
+        "akseptert": []
+      },
+      "kategori": {
+        "verdi": "M",
+        "status": "ok",
+        "akseptert": []
+      },
+      "frist": false,
+      "kildeankre": [
+        "Steget innledes i uke 5 med O-møte i regi av tropp Alfa. Nærmere tidspunkt fastsettes senere."
+      ]
+    },
+    {
+      "id": "A3",
+      "tittel": {
+        "verdi": "Backbrief av EXREG",
+        "status": "ok",
+        "akseptert": [
+          "Backbrief"
+        ]
+      },
+      "ansvarsomrade": {
+        "verdi": "Tropp Alfa",
+        "status": "ok",
+        "akseptert": [
+          "Tr. Alfa"
+        ]
+      },
+      "startdato": {
+        "verdi": "2027-02-08",
+        "status": "ok",
+        "datotype": "fullstendig",
+        "akseptert": []
+      },
+      "sluttdato": {
+        "verdi": "2027-02-08",
+        "status": "ok",
+        "datotype": "fullstendig",
+        "akseptert": []
+      },
+      "kategori": {
+        "verdi": "M",
+        "status": "ok",
+        "akseptert": []
+      },
+      "frist": false,
+      "kildeankre": [
+        "Backbrief av EXREG gjennomføres DTG 080900AFEB27.",
+        "Gjennomfør backbrief mandag 8. februar."
+      ]
+    },
+    {
+      "id": "A4",
+      "tittel": {
+        "verdi": "Kontroll av kursmateriell",
+        "status": "ok",
+        "akseptert": [
+          "Materiellkontroll",
+          "Materiellkontroll av kursmateriell"
+        ]
+      },
+      "ansvarsomrade": {
+        "verdi": "Adm.bef",
+        "status": "ok",
+        "akseptert": [
+          "Adm. bef",
+          "Administrasjonsbefal"
+        ]
+      },
+      "startdato": {
+        "verdi": "2027-02-09",
+        "status": "ok",
+        "datotype": "fullstendig",
+        "akseptert": []
+      },
+      "sluttdato": {
+        "verdi": "2027-02-09",
+        "status": "ok",
+        "datotype": "fullstendig",
+        "akseptert": []
+      },
+      "kategori": {
+        "verdi": "L",
+        "status": "ok",
+        "akseptert": [
+          "E"
+        ]
+      },
+      "frist": false,
+      "kildeankre": [
+        "Adm.bef gjennomfører kontroll av kursmateriell tirsdag 9. februar.",
+        "Gjennomfør materiellkontroll 09.02.2027."
+      ]
+    },
+    {
+      "id": "A5",
+      "tittel": {
+        "verdi": "Deltakerregistrering",
+        "status": "ok",
+        "akseptert": []
+      },
+      "ansvarsomrade": {
+        "verdi": "Adjutant",
+        "status": "ok",
+        "akseptert": []
+      },
+      "startdato": {
+        "verdi": "2027-02-10",
+        "status": "ok",
+        "datotype": "fullstendig",
+        "akseptert": []
+      },
+      "sluttdato": {
+        "verdi": "2027-02-10",
+        "status": "ok",
+        "datotype": "fullstendig",
+        "akseptert": []
+      },
+      "kategori": {
+        "verdi": "P",
+        "status": "ok",
+        "akseptert": []
+      },
+      "frist": false,
+      "kildeankre": [
+        "Gjennomfør deltakerregistrering DTG 100830AFEB27."
+      ]
+    },
+    {
+      "id": "A6",
+      "tittel": {
+        "verdi": "Felles orientering for rekruttene",
+        "status": "ok",
+        "akseptert": [
+          "Felles orientering"
+        ]
+      },
+      "ansvarsomrade": {
+        "verdi": "Kursleder",
+        "status": "ok",
+        "akseptert": []
+      },
+      "startdato": {
+        "verdi": "2027-02-10",
+        "status": "ok",
+        "datotype": "fullstendig",
+        "akseptert": []
+      },
+      "sluttdato": {
+        "verdi": "2027-02-10",
+        "status": "ok",
+        "datotype": "fullstendig",
+        "akseptert": []
+      },
+      "kategori": {
+        "verdi": "M",
+        "status": "ok",
+        "akseptert": []
+      },
+      "frist": false,
+      "kildeankre": [
+        "Fasen starter DTG 100900AFEB27 ved at kursleder gjennomfører felles orientering for rekruttene."
+      ]
+    },
+    {
+      "id": "A7",
+      "tittel": {
+        "verdi": "Utdanning i bekledning og egenomsorg",
+        "status": "ok",
+        "akseptert": [
+          "Utdanning innen bekledning og egenomsorg"
+        ]
+      },
+      "ansvarsomrade": {
+        "verdi": "Faggruppe Nordlys",
+        "status": "ok",
+        "akseptert": [
+          "Faggruppen Nordlys",
+          "Nordlys"
+        ]
+      },
+      "startdato": {
+        "verdi": "2027-02-11",
+        "status": "ok",
+        "datotype": "uten-aar",
+        "akseptert": []
+      },
+      "sluttdato": {
+        "verdi": "2027-02-11",
+        "status": "ok",
+        "datotype": "uten-aar",
+        "akseptert": []
+      },
+      "kategori": {
+        "verdi": "U",
+        "status": "ok",
+        "akseptert": []
+      },
+      "frist": false,
+      "kildeankre": [
+        "Det vil 11. februar gjennomføres utdanning innen bekledning og egenomsorg i regi av faggruppe Nordlys."
+      ]
+    },
+    {
+      "id": "A8",
+      "tittel": {
+        "verdi": "Samarbeidstrening i troppsrammen",
+        "status": "ok",
+        "akseptert": [
+          "Samarbeidstrening",
+          "Praktiske samarbeidsoppgaver"
+        ]
+      },
+      "ansvarsomrade": {
+        "verdi": "Tropp Alfa",
+        "status": "ok",
+        "akseptert": [
+          "Tr. Alfa"
+        ]
+      },
+      "startdato": {
+        "verdi": "2027-02-11",
+        "status": "ok",
+        "datotype": "fullstendig",
+        "akseptert": []
+      },
+      "sluttdato": {
+        "verdi": "2027-02-12",
+        "status": "ok",
+        "datotype": "fullstendig",
+        "akseptert": []
+      },
+      "kategori": {
+        "verdi": "U",
+        "status": "ok",
+        "akseptert": []
+      },
+      "frist": false,
+      "kildeankre": [
+        "Fra 11.02.2027 til 12.02.2027 er det satt av tid til samarbeidstrening i troppsrammen.",
+        "Gjennomfør samarbeidstrening 11.–12. februar."
+      ]
+    },
+    {
+      "id": "A9",
+      "tittel": {
+        "verdi": "Faglig erfaringsutveksling med erfaringsgjennomgang og faglig påfyll",
+        "status": "ok",
+        "akseptert": [
+          "Faglig erfaringsutveksling"
+        ]
+      },
+      "ansvarsomrade": {
+        "verdi": "",
+        "status": "manglende",
+        "akseptert": []
+      },
+      "startdato": {
+        "verdi": "2027-02-11",
+        "status": "usikker",
+        "datotype": "uten-aar",
+        "akseptert": []
+      },
+      "sluttdato": {
+        "verdi": "2027-02-11",
+        "status": "usikker",
+        "datotype": "uten-aar",
+        "akseptert": []
+      },
+      "kategori": {
+        "verdi": "U",
+        "status": "usikker",
+        "akseptert": [
+          "M"
+        ]
+      },
+      "frist": false,
+      "kildeankre": [
+        "Det planlegges i tillegg en faglig erfaringsutveksling med erfaringsgjennomgang og faglig påfyll tentativt 11. februar. Endelig dato bekreftes senere."
+      ]
+    },
+    {
+      "id": "A10",
+      "tittel": {
+        "verdi": "Avslutningsoppstilling",
+        "status": "ok",
+        "akseptert": [
+          "Avslutningsoppstilling for rekruttene"
+        ]
+      },
+      "ansvarsomrade": {
+        "verdi": "NK.Komp.",
+        "status": "ok",
+        "akseptert": [
+          "NK Komp",
+          "Nestkommanderende kompani"
+        ]
+      },
+      "startdato": {
+        "verdi": "2027-02-12",
+        "status": "ok",
+        "datotype": "uten-aar",
+        "akseptert": []
+      },
+      "sluttdato": {
+        "verdi": "2027-02-12",
+        "status": "ok",
+        "datotype": "uten-aar",
+        "akseptert": []
+      },
+      "kategori": {
+        "verdi": "S",
+        "status": "ok",
+        "akseptert": []
+      },
+      "frist": false,
+      "kildeankre": [
+        "På rekylen av evalueringen gjennomføres en avslutningsoppstilling ledet av NK.Komp.",
+        "Planlegg og led gjennomføring av avslutningsoppstilling 121200."
+      ]
+    },
+    {
+      "id": "A11",
+      "tittel": {
+        "verdi": "Evaluering av øvelsen",
+        "status": "ok",
+        "akseptert": [
+          "Evaluering"
+        ]
+      },
+      "ansvarsomrade": {
+        "verdi": "Kursleder",
+        "status": "ok",
+        "akseptert": []
+      },
+      "startdato": {
+        "verdi": "2027-02-12",
+        "status": "ok",
+        "datotype": "uten-aar",
+        "akseptert": []
+      },
+      "sluttdato": {
+        "verdi": "2027-02-12",
+        "status": "ok",
+        "akseptert": [],
+        "datotype": "uten-aar"
+      },
+      "kategori": {
+        "verdi": "E",
+        "status": "ok",
+        "akseptert": []
+      },
+      "frist": false,
+      "kildeankre": [
+        "Steget innledes fredag 12. februar med evaluering av øvelsen i regi av kursleder."
+      ]
+    },
+    {
+      "id": "A12",
+      "tittel": {
+        "verdi": "Vedlikehold og tilbakelevering av kursmateriell",
+        "status": "ok",
+        "akseptert": [
+          "Vedlikehold og tilbakelevering"
+        ]
+      },
+      "ansvarsomrade": {
+        "verdi": "Adm.bef",
+        "status": "ok",
+        "akseptert": [
+          "Adm. bef"
+        ]
+      },
+      "startdato": {
+        "verdi": "2027-02-12",
+        "status": "ok",
+        "datotype": "uten-aar",
+        "akseptert": []
+      },
+      "sluttdato": {
+        "verdi": "2027-02-13",
+        "status": "ok",
+        "datotype": "uten-aar",
+        "akseptert": []
+      },
+      "kategori": {
+        "verdi": "L",
+        "status": "ok",
+        "akseptert": []
+      },
+      "frist": false,
+      "kildeankre": [
+        "Vedlikehold og tilbakelevering av kursmateriell gjennomføres 12.–13. februar iht. SOP FROST.",
+        "Ivareta vedlikehold og tilbakelevering 12.–13. februar."
+      ]
+    },
+    {
+      "id": "A13",
+      "tittel": {
+        "verdi": "Levere oversikt over kursmateriell",
+        "status": "ok",
+        "akseptert": [
+          "Oversikt over kursmateriell"
+        ]
+      },
+      "ansvarsomrade": {
+        "verdi": "Adm.bef",
+        "status": "ok",
+        "akseptert": [
+          "Adm. bef"
+        ]
+      },
+      "startdato": {
+        "verdi": "2027-02-08",
+        "status": "ok",
+        "datotype": "fullstendig",
+        "akseptert": []
+      },
+      "sluttdato": {
+        "verdi": "2027-02-08",
+        "status": "ok",
+        "datotype": "fullstendig",
+        "akseptert": []
+      },
+      "kategori": {
+        "verdi": "F",
+        "status": "ok",
+        "akseptert": []
+      },
+      "frist": true,
+      "kildeankre": [
+        "Lever oversikt over kursmateriell NLT 081600AFEB27."
+      ]
+    },
+    {
+      "id": "A14",
+      "tittel": {
+        "verdi": "Levere skriftlige erfaringer",
+        "status": "ok",
+        "akseptert": [
+          "Skriftlige erfaringer"
+        ]
+      },
+      "ansvarsomrade": {
+        "verdi": "Tropp Alfa",
+        "status": "ok",
+        "akseptert": [
+          "Tr. Alfa"
+        ]
+      },
+      "startdato": {
+        "verdi": "2027-02-15",
+        "status": "ok",
+        "datotype": "fullstendig",
+        "akseptert": []
+      },
+      "sluttdato": {
+        "verdi": "2027-02-15",
+        "status": "ok",
+        "datotype": "fullstendig",
+        "akseptert": []
+      },
+      "kategori": {
+        "verdi": "F",
+        "status": "ok",
+        "akseptert": []
+      },
+      "frist": true,
+      "kildeankre": [
+        "Lever skriftlige erfaringer NLT 151200AFEB27."
+      ]
+    },
+    {
+      "id": "A15",
+      "tittel": {
+        "verdi": "Levere økonomioversikt",
+        "status": "ok",
+        "akseptert": [
+          "Økonomioversikt"
+        ]
+      },
+      "ansvarsomrade": {
+        "verdi": "Adjutant",
+        "status": "ok",
+        "akseptert": []
+      },
+      "startdato": {
+        "verdi": "2027-02-19",
+        "status": "ok",
+        "datotype": "fullstendig",
+        "akseptert": []
+      },
+      "sluttdato": {
+        "verdi": "2027-02-19",
+        "status": "ok",
+        "datotype": "fullstendig",
+        "akseptert": []
+      },
+      "kategori": {
+        "verdi": "F",
+        "status": "ok",
+        "akseptert": []
+      },
+      "frist": true,
+      "kildeankre": [
+        "Økonomioversikt leveres av adjutant innen 19. februar 2027."
+      ]
+    },
+    {
+      "id": "A16",
+      "tittel": {
+        "verdi": "Oppfølgende gjennomgang av kursmateriell",
+        "status": "ok",
+        "akseptert": [
+          "Gjennomgang av kursmateriell"
+        ]
+      },
+      "ansvarsomrade": {
+        "verdi": "Adm.bef",
+        "status": "ok",
+        "akseptert": [
+          "Adm. bef"
+        ]
+      },
+      "startdato": {
+        "verdi": "2027-02-22",
+        "status": "ok",
+        "datotype": "uten-aar",
+        "akseptert": []
+      },
+      "sluttdato": {
+        "verdi": "2027-03-03",
+        "status": "usikker",
+        "akseptert": [],
+        "datotype": "uten-aar"
+      },
+      "kategori": {
+        "verdi": "L",
+        "status": "ok",
+        "akseptert": [
+          "E"
+        ]
+      },
+      "frist": false,
+      "kildeankre": [
+        "Adm.bef påbegynner oppfølgende gjennomgang av kursmateriell 22. februar (uke 8). Gjennomgangen forventes ferdig 3. mars (uke 9)."
+      ]
+    },
+    {
+      "id": "A17",
+      "tittel": {
+        "verdi": "Individuell oppfølging av rekrutter med behov for tilrettelegging",
+        "status": "ok",
+        "akseptert": [
+          "Individuell oppfølging av rekrutter"
+        ]
+      },
+      "ansvarsomrade": {
+        "verdi": "Tropp Alfa",
+        "status": "ok",
+        "akseptert": [
+          "Tr. Alfa"
+        ]
+      },
+      "startdato": {
+        "verdi": "2027-02-16",
+        "status": "ok",
+        "datotype": "uten-aar",
+        "akseptert": []
+      },
+      "sluttdato": {
+        "verdi": null,
+        "status": "manglende",
+        "datotype": "ingen",
+        "akseptert": []
+      },
+      "kategori": {
+        "verdi": "P",
+        "status": "ok",
+        "akseptert": []
+      },
+      "frist": false,
+      "kildeankre": [
+        "Tropp Alfa påbegynner individuell oppfølging av rekrutter med behov for tilrettelegging 16. februar."
+      ]
+    },
+    {
+      "id": "A18",
+      "tittel": {
+        "verdi": "Samtalerunde om trivsel",
+        "status": "ok",
+        "akseptert": [
+          "Samtalerunde om trivsel kl. 0900"
+        ]
+      },
+      "ansvarsomrade": {
+        "verdi": "",
+        "status": "manglende",
+        "akseptert": []
+      },
+      "startdato": {
+        "verdi": null,
+        "status": "manglende",
+        "datotype": "ingen",
+        "akseptert": []
+      },
+      "sluttdato": {
+        "verdi": null,
+        "status": "manglende",
+        "datotype": "ingen",
+        "akseptert": []
+      },
+      "kategori": {
+        "verdi": "P",
+        "status": "ok",
+        "akseptert": []
+      },
+      "frist": false,
+      "kildeankre": [
+        "Det gjennomføres en samtalerunde om trivsel kl. 0900."
+      ]
+    },
+    {
+      "id": "A19",
+      "tittel": {
+        "verdi": "Sosial samling for rekruttene",
+        "status": "ok",
+        "akseptert": [
+          "Sosial samling"
+        ]
+      },
+      "ansvarsomrade": {
+        "verdi": "Adjutant",
+        "status": "ok",
+        "akseptert": []
+      },
+      "startdato": {
+        "verdi": "2027-02-11",
+        "status": "ok",
+        "datotype": "fullstendig",
+        "akseptert": []
+      },
+      "sluttdato": {
+        "verdi": "2027-02-11",
+        "status": "ok",
+        "datotype": "fullstendig",
+        "akseptert": []
+      },
+      "kategori": {
+        "verdi": "P",
+        "status": "ok",
+        "akseptert": []
+      },
+      "frist": false,
+      "kildeankre": [
+        "Arranger sosial samling for rekruttene 11.02.2027."
+      ]
+    },
+    {
+      "id": "A20",
+      "tittel": {
+        "verdi": "Utgi program og kontaktliste",
+        "status": "ok",
+        "akseptert": [
+          "Gi ut program og kontaktliste"
+        ]
+      },
+      "ansvarsomrade": {
+        "verdi": "Adjutant",
+        "status": "ok",
+        "akseptert": []
+      },
+      "startdato": {
+        "verdi": null,
+        "status": "manglende",
+        "datotype": "ingen",
+        "akseptert": []
+      },
+      "sluttdato": {
+        "verdi": null,
+        "status": "manglende",
+        "datotype": "ingen",
+        "akseptert": []
+      },
+      "kategori": {
+        "verdi": "M",
+        "status": "usikker",
+        "akseptert": [
+          "P"
+        ]
+      },
+      "frist": false,
+      "kildeankre": [
+        "Gi ut program og kontaktliste i forkant av øvelsen."
+      ]
+    }
+  ],
+  "ikke_aktiviteter": [
+    "Kursgruppe Bistand understøtter undervisningen ved behov.",
+    "Sørg for tilgjengelig kursmateriell under øvelsen.",
+    "Samordne innspill til neste samling med kursleder.",
+    "Siste felles måltid ifm. øvelsen er lunsj fredag 12. februar.",
+    "Alle ansatte skal som del av forberedelsene til øvelsen lese og forstå kursprogrammet.",
+    "Planen deles inn i TRE (3) faser.",
+    "Gjennomfør øvelse iht. EXREG FROSTLYS.",
+    "Tropp Alfa stiller med planutkast til kursledelsen.",
+    "Kursmateriell skal merkes før tilbakelevering.",
+    "Avvik fra programmet meldes kursleder."
+  ]
+}

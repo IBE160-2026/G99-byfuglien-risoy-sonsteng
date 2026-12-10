@@ -6,7 +6,7 @@ Sambandet er et lokalt, KI-assistert årshjul: troppssjefen ser og vedlikeholder
 
 > **Bruk bare fiktive dokumenter.** Alle testdokumenter og testdata i repoet er fiktive, og ingen stammer fra Forsvaret. Ekte dokumenter fra Forsvaret skal ikke lastes opp.
 
-> **Status:** årshjulet, månedsvisningen og det å opprette, åpne, redigere og slette aktiviteter virker i grensesnittet. Dokumentanalysen finnes i API-et. Merket **[VENTER PÅ ‹story›]** viser det som ikke er på `main` ennå. Merkene fjernes før denne READMEen er ferdig.
+> **Status:** årshjulet, månedsvisningen og det å opprette, åpne, redigere og slette aktiviteter virker i grensesnittet. Man kan laste opp et dokument, se analysen og gjennomgå forslagene med kildeutdrag, redigere, godkjenne og avvise dem (Story 3.3b–3.6). **[VENTER PÅ 3.7b]** Oppsummering og lagring av godkjente forslag samt «Forkast gjennomgang» (3.7b og 3.8) kommer med PR #58. Merket **[VENTER PÅ ‹story›]** viser det som ikke er på `main` ennå. Merkene fjernes før denne READMEen er ferdig.
 
 **Til sensor:** du trenger verken API-nøkkel eller `.env`. Følg [Kom i gang](#kom-i-gang-demo-modus) og deretter [Prøv appen](#prøv-appen). [Hvor dokumentasjonen ligger](#hvor-dokumentasjonen-ligger) viser veien til krav, arkitektur, testplan og KI-logg.
 

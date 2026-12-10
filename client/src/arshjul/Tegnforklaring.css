@@ -1,0 +1,28 @@
+/* Key to the category codes (Tegnforklaring.tsx). Uses only the tokens from styles/global.css (AD-15). */
+
+.tegnforklaring {
+  padding: var(--space-3);
+  background: var(--color-panel);
+  border: 1px solid var(--color-line-hairline);
+  border-radius: var(--radius-lg);
+}
+
+.tegnforklaring__overskrift {
+  margin: 0 0 var(--space-2);
+  font: var(--font-label);
+}
+
+.tegnforklaring__liste {
+  display: grid;
+  row-gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tegnforklaring__rad {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font: var(--font-metadata);
+}

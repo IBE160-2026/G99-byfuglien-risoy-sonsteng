@@ -14,6 +14,10 @@ export const hostCheck: RequestHandler = (req, res, next) => {
     next();
     return;
   }
-  // [FORELØPIG] wording.
-  next(forbidden('Forespørselen ble avvist fordi adressen ikke er appens egen. Åpne appen på adressen terminalen viser, og prøv igjen.'));
+  // Approved wording (Sebastian Byfuglien 2026-12-06).
+  next(
+    forbidden(
+      'Forespørselen ble avvist fordi appen er åpnet på en annen adresse. Åpne appen på adressen terminalen viser, og prøv igjen. Planen er uendret.',
+    ),
+  );
 };
