@@ -257,3 +257,4 @@
 - [ ] 2026-12-09 [story-3-7b-klient](970-2026-12-09-12-30-00-story-3-7b-klient.md) — #22 trenger ny review av konfliktløsningen (3b443e5) før merge; deretter #45 → #53 → #55; PR #56 trenger godkjenning
 - [ ] 2026-12-10 [story-3-7b-klient](970-2026-12-09-12-30-00-story-3-7b-klient.md) — #58 trenger review; avklare #48/#54 vs #58; #30/#31 oppdateres etter at stabelen er på main
 - [ ] 2026-12-10 [story-3-7b-klient](970-2026-12-09-12-30-00-story-3-7b-klient.md) — manuell verifikasjon av #55 og #57 mangler testbevis; lukke #54 etter merge av #58, #48 etter Elias' svar
+- [ ] 2026-12-10 [story-3-7b-klient](970-2026-12-09-12-30-00-story-3-7b-klient.md) — Approve av #45, #53, #55, #57, #58 fra andre medlemmer, så merge i rekkefølge (retarget etter hver); manuell verifikasjon av #55/#57 åpen
