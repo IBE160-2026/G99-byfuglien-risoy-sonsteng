@@ -5,6 +5,8 @@ import { PRODUKTNAVN } from '../../shared/produkt';
 import { AktivitetModal } from './aktivitet/AktivitetModal';
 import { LagretMelding } from './aktivitet/LagretMelding';
 import { NyAktivitetModal } from './aktivitet/NyAktivitetModal';
+import { AnalyseModal } from './analyse/AnalyseModal';
+import { Gjennomgang, type GjennomgangTilstand } from './analyse/Gjennomgang';
 import type { Slettemelding, UkjentSletting } from './aktivitet/Slettebekreftelse';
 import { useApenAktivitet } from './aktivitet/useApenAktivitet';
 import { aktiviteterPerManed } from './arshjul/aktiviteterPerManed';
@@ -80,6 +82,10 @@ export function App({ klokke }: AppEgenskaper) {
   const meldt = lagret && ((plan.status === 'klar' && plan.aktiviteter.find((a) => a.id === lagret.id)) || lagret);
   /** A message that waits for the background to be active again (D2). */
   const [ventendeStripe, setVentendeStripe] = useState<Stripemelding | null>(null);
+  const [analyseApen, setAnalyseApen] = useState(false);
+  /** The review of the suggestions from an analysis (AD-2); null when there is none. The plan is never changed by it. */
+  const [gjennomgang, setGjennomgang] = useState<GjennomgangTilstand | null>(null);
+  const lastOppRef = useRef<HTMLButtonElement>(null);
   const nyAktivitetRef = useRef<HTMLButtonElement>(null);
   /** For controls in the strip that disappear when used. */
   const fokuserNyAktivitet = () => nyAktivitetRef.current?.focus();
@@ -143,7 +149,25 @@ export function App({ klokke }: AppEgenskaper) {
         >
           Ny aktivitet
         </button>
-        {demoModus && <DemoMerke />}
+        {/* Not while a review is active: it would replace it (the indicator and a reason come with 3.6). */}
+        {gjennomgang === null && (
+          <button
+            type="button"
+            className="button button--secondary"
+            ref={lastOppRef}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' && e.repeat) e.preventDefault();
+            }}
+            onClick={() => {
+              // The modal returns focus to the element that has it now.
+              lastOppRef.current?.focus();
+              setAnalyseApen(true);
+            }}
+          >
+            Last opp dokument
+          </button>
+        )}
+        {(gjennomgang?.demoMode ?? demoModus) && <DemoMerke />}
       </header>
       {/* Always rendered, so its live region announces a new message. */}
       <LagretMelding
@@ -160,7 +184,10 @@ export function App({ klokke }: AppEgenskaper) {
         }}
       />
       <main className="app-main">
-        {vistManed ? (
+        {gjennomgang !== null ? (
+          // F7. The state lives in App, above the views (AD-2). Leaving F7 and the navigation come with 3.6.
+          <Gjennomgang {...gjennomgang} />
+        ) : vistManed ? (
           // F2. Like the wheel, the grid is never shown without a fetched plan: it would look empty.
           plan.status === 'klar' ? (
             <Manedsvisning
@@ -212,6 +239,15 @@ export function App({ klokke }: AppEgenskaper) {
           </div>
         )}
       </main>
+      {analyseApen && (
+        <AnalyseModal
+          onForslag={(resultat) => {
+            setGjennomgang(resultat);
+            setAnalyseApen(false);
+          }}
+          onLukk={() => setAnalyseApen(false)}
+        />
+      )}
       {skjemaApent && (
         <NyAktivitetModal
           idag={idag(klokke)}

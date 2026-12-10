@@ -58,6 +58,23 @@
   evidence: Avgjøres i Story 3.3b (eget akseptansekriterium i `epics.md`), sammen med punktene om README-henvisningen og plasseringen av meldingstekster.
   status: Åpen, overført til Story 3.3b 2026-12-05. Elias Wahlquist Sønsteng og Sebastian Byfuglien har godkjent utsettelsen; meddelt av Lars Tellef Risøy 2026-12-05. Det er ikke funnet skriftlig godkjenning fra dem i PR #8–10.
 
+## Story 3.7a (atomisk fullføring)
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-3-7a-atomisk-fullforing-pa-serveren.md`
+  summary: `strukturdetaljer` mister feltnavnet når det ukjente feltet heter `__proto__`.
+  evidence: Prøvd i review 4.12: svaret er `{ indeks, felt: {} }`. Gjelder også `POST /api/activities` og fantes før storyen. Eier: Lars (3.7a-eier; avgjort av Lars 2026-12-06 i code review): rettes i egen oppfølging (`Object.create(null)` og test på begge rutene) etter at `validering.ts`-konflikten mot 2.5/2.6 er løst.
+- source_spec: `_bmad-output/implementation-artifacts/spec-3-7a-atomisk-fullforing-pa-serveren.md`
+  summary: Filhodet i `shared/api.ts` sier at planen er uendret også ved `INTERNAL_ERROR`.
+  evidence: Testen «feil etter vellykket rename» viser at aktivitetene kan være lagret. Eier: Elias.
+  status: Lukket 2026-12-06: Elias rettet filhodet i 5779329 (2026-12-05), kommet inn med main-mergen; det står nå «500 INTERNAL_ERROR: unknown outcome; a change may have been saved». Verifisert i `shared/api.ts` på 062939a.
+- source_spec: `_bmad-output/implementation-artifacts/spec-3-7a-atomisk-fullforing-pa-serveren.md`
+  summary: Meldingene fra `error-handler.ts` som når `/api/review/commit`, passer ikke for fullføringen: `INTERNAL_ERROR` ber brukeren prøve igjen (kan gi dobbel lagring), `STORE_WRITE_FAILED` sier at planen er uendret, 413 ber om en mindre endring, og ugyldig JSON ber om omlasting (gjennomgangen går tapt).
+  evidence: 3.7b må bruke egne tekster og behandle `INTERNAL_ERROR` som ukjent utfall. Dobbel lagring ved ukjent utfall dekkes av 3.7b-kriteriene i `epics.md`: ingen automatisk gjentakelse, sperret knapp mens kallet pågår og til planen er hentet, og sammenligning av planen (lagret / ikke funnet / uavklart). Kriteriene sier ikke hva klienten viser ved `VALIDATION_FAILED` uten `details` (413, ugyldig JSON, 403); det avgjøres i 3.7b av Sebastian, sammen med ordlyden. Eiere: Sebastian (3.7b, ordlyd) og Elias (feilhåndtereren).
+- source_spec: `_bmad-output/implementation-artifacts/spec-3-7a-atomisk-fullforing-pa-serveren.md`
+  summary: Origin-kontrollen er ikke verifisert i en test på denne branchen (N7).
+  evidence: PR #10 er ikke i `main`. Etter at #10 er merget, merges `main` inn og `it.todo` erstattes av testen før storyen settes til ferdig. Eier: Lars.
+  status: Lukket 2026-12-06: `main` merget inn og testen skrevet (se specen, N7).
+
 ## Story 1.3 (årshjulet)
 
 - source_spec: `_bmad-output/implementation-artifacts/spec-1-3-arshjul-antall-per-maned-og-kalenderar.md`
@@ -222,6 +239,11 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-2-5-redigere-aktivitet.md`
   summary: Redigeres samme aktivitet i to faner, vinner siste lagring og overskriver den første uten varsel (medium; restrisiko akseptert for v1 av Lars 2026-12-05).
   evidence: Review PR #28 (Sebastian, M1). `oppdaterAktivitet` erstatter alle felt. Spinen («Samtidige faner»: ingen låsing eller synkronisering i v1) og spesifikasjonens «Never» utelukker versjons- og konfliktkontroll. Dekket av test i `tests/server/activities-put.test.ts`. Restrisikoen dokumenteres i README under Story 3.9.
+## Samlet oppgave: validering av planfilen ved lesing (besluttet utsatt 2026-12-05)
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-4-kategorifordeling-og-tegnforklaring.md`
+  summary: `json-store` godtar ved lesing ugyldige eller omvendte datoer, kategorier utenfor listen og dupliserte id-er, så en håndredigert planfil kan gi feil antall, skjulte aktiviteter eller feil oppslag (medium). Løses samlet på lagringsnivå, ikke i visningskomponentene.
+  evidence: Review PR #13, #22 (M1), #25 og #27 (Sebastian). Foreslått løsning, støttet av Lars 2026-12-05: valider ved lesing med reglene i `shared/` og svar `STORE_CORRUPT` uten å overskrive filen; regresjonstest for hvert tilfelle. Presisering av AD-3 som avklares med Elias (arkitektur). Erstatter de enkeltvise punktene om dette. Ingen implementering nå. Bare håndredigerte filer rammes.
 
 ## Deferred from: manuell kontroll (2026-12-05) of spec-1-5-opprette-aktivitet-i-skjema.md
 
@@ -284,10 +306,12 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-4-2-tidsgrense-nytt-forsok-og-feilmeldinger-ved-analyse.md`
   summary: F6-kriteriene i Story 4.2 gjenstår: tilstanden for feilet analyse ved `ANALYSIS_TIMEOUT`, «Prøv igjen» og «Lukk»/Esc med fokusretur, og at klientens ventetid (`ANALYSIS_CLIENT_WAIT_MS`) gir samme tilstand (valgt av Elias 2026-12-05).
   evidence: F6 bygges i Story 3.3b, som ikke er startet. Tas i egen PR etter 3.3b; Story 4.2 står `in-progress` til da.
+  status: Oppdatert 2026-12-08 (Sebastian): 3.3b er implementert på `feat/3-3b-opplasting-og-f6` (status `review`; ingen PR ennå, branchen er stablet på #13 → #14 → #21). F6 viser i dag serverens `ANALYSIS_TIMEOUT`-melding med «Prøv igjen»; klientens ventetid og 4.2-kriteriene for F6 er fortsatt Elias' og gjenstår.
 
 - source_spec: `_bmad-output/implementation-artifacts/spec-4-2-tidsgrense-nytt-forsok-og-feilmeldinger-ved-analyse.md`
   summary: Kobler klienten fra under en analyse, avbrytes ikke analysen, så sperren holdes til fristen, og et nytt forsøk kan sende et betalt kall som ingen får svaret på (low).
   evidence: `server/http/analyze.ts` har siden 3.3a sendt et signal som aldri avbrytes; kjernen støtter allerede avbrudd fra kalleren. Vurderes sammen med F6 i Story 3.3b.
+  status: Vurdert 2026-12-08 (Sebastian, 3.3b-eier): implementeres ikke i 3.3b. 3.3b forbyr serverendringer, klientfrist og avbryt-knapp, og F6 kan ikke lukkes under analysen, så ingen 3.3b-kriterier brytes. Anbefalt fulgt opp i Story 4.2 (Elias); ansvaret er ikke bekreftet av Elias ennå.
   status: Håndtert 2026-12-08 på serveren: `server/http/analyze.ts` avbryter analysen når tilkoblingen lukkes før svaret er sendt (`tests/server/analyze-frakobling.test.ts`). Et pågående tekstuttrekk kan fortsatt ikke avbrytes og holder sperren til det er ferdig (AD-8).
 
 ## Deferred from: code review of spec-4-4-male-ki-kvalitet-mot-fasit-med-npm-run-eval.md (2026-12-07)
@@ -312,6 +336,18 @@
   evidence: PR #10 er ikke i `main`. Etter at #10 er merget, merges `main` inn og `it.todo` erstattes av testen før storyen settes til ferdig. Eier: Lars.
   status: Lukket 2026-12-06: `main` merget inn og testen skrevet (se specen, N7).
 
+## Story 3.3b (opplasting og F6)
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-3-3b-laste-opp-dokument-og-se-analysen-i-f6.md`
+  summary: Med F7 aktiv i F2 finnes to `h1` (månedsoverskriften i toppfeltet og «Gjennomgang av forslag»).
+  evidence: `Manedsnavigasjon.tsx:52` ligger i toppfeltet, mens `Gjennomgang.tsx` rendrer `h1` i `main`. Midlertidig F7 uten vei ut; rettes sammen med navigasjon i 3.6.
+
+## Dokumentasjonsoppfølging: godkjent mikrotekst som fortsatt er merket [FORELØPIG] (notert 2026-12-08)
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-3-3b-laste-opp-dokument-og-se-analysen-i-f6.md`
+  summary: Godkjent ordlyd står fortsatt som [FORELØPIG] i `epics.md` og kodekommentarer: `MODEL_NOT_CONFIGURED` (godkjent uendret av Sebastian 2026-12-06, spec 3.3b › Godkjent ordlyd nr. 3; `epics.md` 3.3a og «Åpne punkter» nr. 5 sier [FORELØPIG, godkjennes av Sebastian]), de to 403-meldingene (godkjent 2026-12-06, nr. 4 og 5) og `ANALYSIS_TIMEOUT` (godkjent av Sebastian 2026-12-08 ifølge hans opplysning; `shared/feilkoder.ts` og `tests/shared/feilkoder.test.ts` sier fortsatt «godkjennes av Sebastian», og «Åpne punkter» nr. 5 regner den som foreløpig) (low).
+  evidence: `DEMO_UNKNOWN_DOCUMENT` og `ANALYSIS_BUSY` er ført i `epics.md` med correct course 2026-12-08 (`sprint-change-proposal-2026-12-08-demo-unknown-ordlyd.md`). De øvrige tas i neste avgrensede `bmad-correct-course`; ingen endring i ordlyd eller atferd, bare merking. `ANALYSIS_TIMEOUT` hører til Story 4.2 (Elias).
+
 ## Deferred from: code review of spec-4-3-robusthet-mot-ubetrodd-innhold-og-prompt-injection.md (2026-12-08)
 
 - AC2 (F7), AC3, AC5, AC7 og rendringstesten i Story 4.3 gjenstår til 3.3b, 3.4, 3.7b og manuell kjøring mot ekte modell (medium).
@@ -320,3 +356,15 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-docx-utpakket-grense.md`
   summary: `.docx`-delen av zip-bombe-punktet fra 3.3a er håndtert; PDF har ingen tilsvarende minnegrense, og tekstuttrekket kan ikke avbrytes.
   evidence: `server/adapters/tekstuttrekk/index.ts` kontrollerer bare `.docx`; verken `unpdf` eller mammoth får et `AbortSignal`.
+
+## Deferred from: code review of spec-3-3b-laste-opp-dokument-og-se-analysen-i-f6.md (2026-12-09)
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-3-3b-laste-opp-dokument-og-se-analysen-i-f6.md`
+  summary: `epic-3-context.md` er komprimert og sier at «Prøv igjen» bare er primær ved `ANALYSIS_FAILED`/`MODEL_NOT_CONFIGURED`. Det strider mot beslutning B i 3.3b. Konteksten mangler også at for stor fil avvises straks, «Analyserer «filnavn» …» i aria-live, at dokumentet aldri lagres i nettleseren, og WCAG 1.4.3 (low).
+  evidence: Det er agentkontekst; `epics.md` styrer. Rettes ved neste kompilering av epic-3-konteksten.
+- source_spec: `_bmad-output/implementation-artifacts/spec-3-3b-laste-opp-dokument-og-se-analysen-i-f6.md`
+  summary: Under aktiv gjennomgang er «Last opp dokument» skjult (`App.tsx`, `gjennomgang === null && …`). UX-DR31 og AC-en i 3.6 krever at den er synlig, men utilgjengelig, med forklaring (low).
+  evidence: 3.3b viser bare F7 uten vei ut. Overgangen fra skjult til utilgjengelig gjøres i 3.6.
+- source_spec: `_bmad-output/implementation-artifacts/spec-3-3b-laste-opp-dokument-og-se-analysen-i-f6.md`
+  summary: Kommentaren over `MODEL_NOT_CONFIGURED` i `shared/feilkoder.ts` sier fortsatt «[FORELØPIG, godkjennes av Sebastian]». I tillegg sier `deferred-work.md` (3.3b-punktet) fortsatt «ingen PR ennå» (low).
+  evidence: Samles med «Dokumentasjonsoppfølging: godkjent mikrotekst som fortsatt er merket [FORELØPIG]» over.

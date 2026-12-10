@@ -70,11 +70,11 @@ export const ANALYSEMELDINGER: Readonly<Record<Analysefeilkode, string>> = {
   UNSUPPORTED_FORMAT: KAN_IKKE_LESES,
   DOCUMENT_UNREADABLE: KAN_IKKE_LESES,
   NO_TEXT: KAN_IKKE_LESES,
-  // [FORELØPIG] wording.
+  // Approved by Sebastian (UX) 2026-12-06, Story 3.3b.
   DEMO_UNKNOWN_DOCUMENT:
-    'Dokumentet er ikke et støttet testdokument i demo-modus. Ingen forslag er laget, og planen er uendret. Velg et av testdokumentene som er beskrevet i README.',
-  // [FORELØPIG] wording.
-  ANALYSIS_BUSY: 'En annen analyse pågår allerede. Vent til den er ferdig, og prøv igjen. Planen er uendret.',
+    'Dokumentet støttes ikke i demo-modus. Planen er uendret. Velg et av de fiktive testdokumentene i mappen «testdata».',
+  // Approved by Sebastian (UX) 2026-12-06, Story 3.3b.
+  ANALYSIS_BUSY: 'En annen analyse pågår. Vent til den er ferdig, og velg «Prøv igjen». Planen er uendret.',
   // [FORELØPIG, godkjennes av Sebastian] Story 4.2.
   ANALYSIS_TIMEOUT: `Analysen tok for lang tid og ble avbrutt. Planen er uendret. Prøv igjen. ${DEMO_SETNING}`,
   ANALYSIS_FAILED: `Analysen kunne ikke gjennomføres. Språkmodellen svarte ikke eller ga et ugyldig svar. Planen er uendret. ${DEMO_SETNING}`,
