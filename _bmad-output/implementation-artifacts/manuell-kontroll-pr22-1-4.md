@@ -13,3 +13,14 @@ Kontrollert av: Lars Tellef Risøy. Testcommit e321f7a (før rettelsen 1af006b, 
 | 1.4 F9 (projektor) | **Uverifisert** | Beholdes uverifisert (Lars 07.12). |
 
 F8 (vurderingspunkt utenfor kravene) er ikke gjort.
+
+## Retting 2026-12-08: observasjonene for F5–F7
+
+Tabellen over sier at det ikke ble gitt observasjonstekst for F5–F7. Det er feil (prosessavvik: teksten ble fjernet ved en feil). Lars ga den i en melding 07.12 og bekreftet den 08.12:
+
+- F5: Bestått. Alle kategorikoder og antall er lesbare i gråtoner. Fargeemuleringen er slått av.
+- F6: Bestått. Fokusringen er hel rundt måneden med kategorimerker.
+- F7: Bestått. Narrator leser månedsnavnet og hele kategorifordelingen.
+
+Ingen nye avvik.
+
