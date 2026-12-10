@@ -86,4 +86,32 @@ describe('ForkastGjennomgang', () => {
     const utloser = screen.getByRole('button', { name: 'Forkast gjennomgang' });
     expect(fireEvent.keyDown(utloser, { key: 'Enter', repeat: true })).toBe(false);
   });
+
+  it('sperrer holdt Enter også på «Fortsett», og Esc med repeat lukker ikke', () => {
+    apne();
+    expect(fireEvent.keyDown(fortsett(), { key: 'Enter', repeat: true })).toBe(false);
+    fireEvent.keyDown(fortsett(), { key: 'Escape', repeat: true });
+    expect(screen.queryByRole('dialog')).not.toBeNull();
+  });
+
+  it('begge knappene peker på spørsmålsteksten', () => {
+    apne();
+    for (const knapp of [fortsett(), forkast()]) {
+      expect(document.getElementById(knapp.getAttribute('aria-describedby')!)!.textContent).toBe(SPORSMAL);
+    }
+  });
+
+  it('forkaster med tastatur (detail 0)', () => {
+    const { onForkast } = apne();
+    fireEvent.click(forkast(), { detail: 0 });
+    expect(onForkast).toHaveBeenCalledTimes(1);
+  });
+
+  it('gir fokus tilbake også når utløseren ikke hadde fokus før klikket', () => {
+    render(<ForkastGjennomgang onForkast={() => undefined} />);
+    const utloser = screen.getByRole('button', { name: 'Forkast gjennomgang' });
+    fireEvent.click(utloser);
+    fireEvent.click(fortsett());
+    expect(document.activeElement).toBe(utloser);
+  });
 });
