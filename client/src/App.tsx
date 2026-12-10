@@ -93,7 +93,7 @@ export function App({ klokke }: AppEgenskaper) {
   const [analyseApen, setAnalyseApen] = useState(false);
   /** The review of the suggestions from an analysis (AD-2); null when there is none. The plan is never changed by it. */
   const [gjennomgang, setGjennomgang] = useState<GjennomgangTilstand | null>(null);
-  /** The active suggestion, «Skjul»/«Vis alle forslag» and the focus target change only through this. */
+  /** The active suggestion, «Skjul»/«Vis alle forslag», the values, the choices and the focus target change only through this. */
   const endreGjennomgang = useCallback(
     (endring: Gjennomgangsendring) => setGjennomgang((g) => (g === null ? g : endring(g))),
     [],
@@ -221,7 +221,7 @@ export function App({ klokke }: AppEgenskaper) {
       <main className="app-main">
         {gjennomgang !== null ? (
           // F7. The state lives in App, above the views (AD-2). Leaving F7 and the navigation come with 3.6.
-          <Gjennomgang tilstand={gjennomgang} onEndre={endreGjennomgang} />
+          <Gjennomgang tilstand={gjennomgang} idag={idag(klokke)} onEndre={endreGjennomgang} />
         ) : vistManed ? (
           // F2. Like the wheel, the grid is never shown without a fetched plan: it would look empty.
           plan.status === 'klar' ? (

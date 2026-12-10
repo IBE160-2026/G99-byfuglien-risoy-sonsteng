@@ -6,26 +6,24 @@
  * or filtering. Titles come from a document and a model: plain text only (AD-13).
  */
 import { Fragment, useId, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react';
-import type { Aktivitetsforslag } from '../../../shared/api';
 import { TITTEL_MANGLER } from '../felles/feltverdi';
-import { problemmerker } from './gjennomgangsberegning';
-import type { Behandling, Fokusmal } from './gjennomgangstilstand';
+import { forslagstilstand, problemmerker, visningsverdier } from './gjennomgangsberegning';
+import type { Behandling, GjennomgangTilstand } from './gjennomgangstilstand';
 
 /* [FORELØPIG] */
 const BEHANDLINGSORD: Record<Behandling, string> = { ubehandlet: 'Ubehandlet', godkjent: 'Godkjent', avvist: 'Avvist' };
 
 export interface ForslagsoversiktEgenskaper {
-  forslag: Aktivitetsforslag[];
-  aktivId: number;
-  behandling: Record<number, Behandling>;
-  fokusmal: Fokusmal;
+  /** The badges and titles follow the current values (Story 3.5). */
+  tilstand: GjennomgangTilstand;
   onAktiver: (id: number) => void;
   onSkjul: () => void;
   /** Called when the focus target 'liste' has been focused. */
   onFokusert: () => void;
 }
 
-export function Forslagsoversikt({ forslag, aktivId, behandling, fokusmal, onAktiver, onSkjul, onFokusert }: ForslagsoversiktEgenskaper) {
+export function Forslagsoversikt({ tilstand, onAktiver, onSkjul, onFokusert }: ForslagsoversiktEgenskaper) {
+  const { forslag, aktivId, behandling, fokusmal } = tilstand;
   const overskriftId = useId();
   const knapper = useRef(new Map<number, HTMLButtonElement>());
   /** The one button in the tab order; it follows the active suggestion and the arrow keys. */
@@ -67,6 +65,8 @@ export function Forslagsoversikt({ forslag, aktivId, behandling, fokusmal, onAkt
         {forslag.map((f, indeks) => {
           const aktiv = f.id === aktivId;
           const status = BEHANDLINGSORD[behandling[f.id] ?? 'ubehandlet'];
+          const ft = forslagstilstand(tilstand, f.id);
+          const tittel = visningsverdier(ft).tittel;
           return (
             <li key={f.id}>
               <button
@@ -84,11 +84,11 @@ export function Forslagsoversikt({ forslag, aktivId, behandling, fokusmal, onAkt
                   onAktiver(f.id);
                 }}
               >
-                <span className="forslagsoversikt__navn">{`${indeks + 1}. ${f.tittel.verdi === '' ? TITTEL_MANGLER : f.tittel.verdi}`}</span>{' '}
+                <span className="forslagsoversikt__navn">{`${indeks + 1}. ${tittel.trim() === '' ? TITTEL_MANGLER : tittel}`}</span>{' '}
                 <span className="forslagsoversikt__linje2">
                   {/* «Aktiv» in words, so the marking is never colour alone (UX-DR32). */}
                   <span className="forslagsoversikt__behandling">{aktiv ? `Aktiv · ${status}` : status}</span>
-                  {problemmerker(f).map((m) => (
+                  {problemmerker(ft).map((m) => (
                     <Fragment key={m.tekst}>
                       {' '}
                       <span className={`forslagsoversikt__merke forslagsoversikt__merke--${m.type}`}>{m.tekst}</span>

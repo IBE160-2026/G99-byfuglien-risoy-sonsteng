@@ -31,6 +31,7 @@ export function Datofelt({
   sperretArsakId,
   varselId,
   onForlat,
+  kontroll,
   ref,
 }: DatofeltProps) {
   const [apen, setApen] = useState(false);
@@ -87,6 +88,7 @@ export function Datofelt({
         sperretArsakId={sperretArsakId}
         varselId={varselId}
         onForlat={onForlat}
+        kontroll={kontroll}
         under={
           apen && (
             <Datovelger
