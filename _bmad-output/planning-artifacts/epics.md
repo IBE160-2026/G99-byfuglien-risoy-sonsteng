@@ -147,14 +147,14 @@ Dette dokumentet bryter ned kravene i PRD-en, UX-spesifikasjonen (DESIGN.md + EX
 - UX-DR7: Feltstatusmelding direkte under feltet: «! Må rettes:» + årsak (4 px heltrukken ramme, blokkerende) og «? Kontroller:» + årsak (1 px stiplet ramme, ikke-blokkerende); validering ved forlatt felt og ved lagring; avhengige felt vurderes på nytt.
 - UX-DR8: Feiloppsummering øverst («! N felt må rettes før lagring:»), feltnavn som lenker som flytter fokus; i F4 flyttes fokus til første relevante feil.
 - UX-DR9: Modal/dialog: én aktiv modal om gangen; F3, F4 og F5 deler modal (F4/F5 erstatter innholdet); fokus holdes inne og returneres til utløsende element; Esc = trygt valg (ikke under analyse i F6); trygt valg først/til venstre, destruktiv handling til høyre; dempet bakgrunn.
-- UX-DR10: Meldingsstripe i full bredde under toppfeltet, aria-live, flytter ikke fokus, forsvinner ikke automatisk, «Lukk».
+- UX-DR10: Meldingsstripe i full bredde under toppfeltet, aria-live, flytter ikke fokus, forsvinner ikke automatisk, «Lukk». «Lukk» med tastatur gir fokus til «Ny aktivitet»; museklikk lukker uten å flytte fokus, og rulleposisjonen beholdes (besluttet av Lars 2026-12-08).
 - UX-DR11: Kategorimerke: pille med bokstavkode (og antall i F1); ingen kategorifarger.
 - UX-DR12: Tekstlenke: understreket; pil bare når lenken bytter flate.
 
 **F1 Årsvisning**
 
 - UX-DR13: Årshjulsirkel: SVG-sirkel med 12 like sektorer, januar øverst, med klokka; per sektor månedsnavn, antall unike aktiviteter og inntil to kategorimerker (største kategorier, likt antall sortert Ø, U, S, M, P, L, E, F, A) + «+N øvrige aktiviteter» slik at merketall + N = månedens antall; måned med 0 viser «0» og «Ingen aktiviteter»; kalenderåret i sentrum (aldri sum); forklaring av at summen av månedstall kan overstige antall aktiviteter.
-- UX-DR14: Alltid synlig, kompakt tegnforklaring med alle ni koder og fulle navn ved siden av hjulet.
+- UX-DR14: Alltid synlig, kompakt tegnforklaring med alle ni koder og fulle navn ved siden av hjulet; ved vindusbredder under 1580 px kan den stå under teksten, uten overlapp og med bevart lesbarhet (besluttet av Lars 2026-12-08; gruppegodkjenning åpen).
 - UX-DR15: Hjulets tastaturmodell: ett tabulatorstopp, piltaster flytter fokus mellom måneder, Home/End = januar/desember, Enter/Space åpner F2; klikk åpner F2 direkte; tilgjengelig navn per måned med hele fordelingen («Mars 2026, 20 aktiviteter: U 4, M 4, …»).
 - UX-DR16: Kalenderårvelger «◀ 2025 | 2026 | 2027 ▶» uten fast grense; sist besøkte måned nøytralt markert ved retur fra F2.
 - UX-DR17: Tomt kalenderår: hjulet beholder 12 måneder med «0» og meldingen «Ingen aktiviteter er lagt inn i ‹år›».
@@ -164,7 +164,7 @@ Dette dokumentet bryter ned kravene i PRD-en, UX-spesifikasjonen (DESIGN.md + EX
 - UX-DR18: Månedsrutenett: ukenummerkolonne + mandag–søndag; alle ISO-uker som berører måneden; dager utenfor måneden i panelfarge med dempet dato; bare aktiviteter som berører kalendermåneden (M6-1).
 - UX-DR19: Aktivitetsblokk «Tittel [Kode]»; maks to per dag, deretter knappen «+N flere»; flerukesaktiviteter som én blokk per ukerad med «forts. →» / «← forts.», telles én gang.
 - UX-DR20: Månedsnavigasjon «◀ Februar 2026 | Mars 2026 | April 2026 ▶» + «Til årsvisning (2026)»; direkte visningsbytte uten zoomanimasjon; tydelig overskrift og fokus.
-- UX-DR21: Dagsoversikt: utvidbar liste i F2 (ikke modal), overskrift «Onsdag 18. mars 2026 – 5 aktiviteter», rad = tittel / datoer · kode, fullt kategorinavn i tilgjengelig tekst, «Lukk»; Esc/Lukk gir fokus tilbake til «+N flere».
+- UX-DR21: Dagsoversikt: utvidbar liste i F2 (ikke modal), overskrift «Onsdag 18. mars 2026 – 5 aktiviteter», rad = tittel / datoer · kode, samme tekst og fullt kategorinavn i tilgjengelig navn, «Lukk»; Esc/Lukk gir fokus tilbake til «+N flere».
 - UX-DR22: Tom måned: rutenettet vises med tydelig melding.
 
 **F3–F5 Aktivitetsdetaljer, skjema, sletting**
@@ -573,7 +573,7 @@ So that troppsledelsen ser hva som skjer når, også på projektor og uten farge
 
 **Given** F1
 **When** hjulet vises
-**Then** en alltid synlig, kompakt tegnforklaring med overskrift står ved siden av hjulet og viser alle ni kodene med fulle navn i kategorilistens rekkefølge, også når valgt år er tomt
+**Then** en alltid synlig, kompakt tegnforklaring med overskrift står ved siden av hjulet og viser alle ni kodene med fulle navn i kategorilistens rekkefølge, også når valgt år er tomt; ved vindusbredder under 1580 px kan den stå under teksten, uten overlapp og med bevart lesbarhet (besluttet av Lars 2026-12-08; gruppegodkjenning åpen)
 
 **Given** kategorimerkene
 **When** de vises
@@ -875,7 +875,7 @@ So that jeg ser hva som skjer hvilke dager, også for øvelser som går over fle
 **Given** en lagret aktivitet «Skyteøvelse», kategori Ø, 24.03.2026–24.03.2026
 **When** F2 viser mars 2026
 **Then** dagcellen 24.03 i «Uke 13» viser blokken «Skyteøvelse [Ø]»
-**And** blokken har et tilgjengelig navn med tittel, fullt kategorinavn og datoer, f.eks. «Skyteøvelse, Øvelser og oppdrag, 24.03.2026»
+**And** blokken har et tilgjengelig navn med tittel og kategorikode slik de vises, deretter fullt kategorinavn og datoer, f.eks. «Skyteøvelse [Ø], Øvelser og oppdrag, 24.03.2026»
 
 **Given** aktiviteten «Vinterøvelse» (Ø) 02.03.2026–13.03.2026
 **When** F2 viser mars 2026
@@ -952,7 +952,7 @@ So that jeg finner hver aktivitet selv når dagen har flere enn to.
 **Given** dagsoversikten for 18.03.2026 er åpen
 **When** radene vises
 **Then** hver rad har tittel på første linje og datoer og kode på neste, f.eks. «Førstehjelpskurs» / «18.03.2026 – 19.03.2026 · [U]» og «Koordineringsmøte» / «18.03.2026 · [M]»
-**And** radens tilgjengelige tekst har fullt kategorinavn (f.eks. «Utdanning og trening»)
+**And** radens tilgjengelige navn har de to synlige linjene med kategorikoden, deretter fullt kategorinavn, f.eks. «Førstehjelpskurs, 18.03.2026 – 19.03.2026 · [U], Utdanning og trening»
 **And** hver rad er et fokuserbart element som kan nås med Tab
 
 **Given** dagsoversikten er åpnet fra «+3 flere»
