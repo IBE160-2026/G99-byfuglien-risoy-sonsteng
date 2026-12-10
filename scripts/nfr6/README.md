@@ -46,4 +46,4 @@ Spor tatt med tracing er litt tregere enn uten (overhead i CDP-sporingen); det g
 
 - **Startpunkt og input delay (presisert 2026-12-10):** tiden starter ved klikkets tidsstempel (Event Timing `click`, rett før `click`-dispatchen), ikke ved dispatchen. Målt i sporene fra 2026-12-10 ligger dispatchen 2,3–12,1 ms etter dette tidsstempelet; start ved dispatch ville utelatt denne input delay. Holdetiden mellom `pointerdown` og `click` regnes fortsatt ikke med. Uten Event Timing brukes `click`-dispatch. Etter endringen avviker verktøyet ca. 0,3 ms fra Event Timing i tørrkjøringen (Chrome N5, manuelt opptak: 94,5 mot 94,537 ms).
 - **«+N flere» (N2 og N4):** en aktivitet uten blokk godtas hvis en «+N flere»-knapp finnes på en dag den dekker. Betingelsen viser at overflyt finnes, ikke at akkurat den aktiviteten ligger bak knappen.
-- **N4:** neste måned over årsskiftet (des 2026 → jan 2027), forrige måned over årsskiftet (jan 2027 → des 2026) og neste måned over årsskiftet.
+- **N4 (besluttet av Lars 2026-12-10):** neste måned over årsskiftet (des 2026 → jan 2027), forrige måned over årsskiftet (jan 2027 → des 2026) og ett ordinært månedsskifte (des → nov 2026).
