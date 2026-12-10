@@ -59,14 +59,14 @@ PORT=3001 npm run demo
 
 ### Årshjul og aktiviteter
 
-1. Årshjulet viser antall aktiviteter per måned og fordelingen på kategorier, med tegnforklaring ved siden av [VENTER PÅ 1.4: kategorifordelingen]. Bytt kalenderår øverst. En ny installasjon har en tom plan.
+1. Årshjulet viser antall aktiviteter per måned og fordelingen på kategorier, med tegnforklaring ved siden av. Bytt kalenderår øverst. En ny installasjon har en tom plan.
 2. Velg «Ny aktivitet», fyll ut skjemaet og lagre. Meldingen øverst har en lenke til måneden aktiviteten ligger i.
 3. Åpne måneden fra hjulet. Rutenettet viser norske ukenumre (ISO 8601). Har en dag flere enn to aktiviteter, åpner «+N flere» en liste under rutenettet.
 4. Klikk en aktivitet for å se detaljene, og bruk «Rediger» eller «Slett». En slettet aktivitet kan ikke gjenopprettes.
 
 Alt kan gjøres med tastatur: Tab mellom kontrollene, piltaster mellom månedene i hjulet, Enter eller mellomrom for å åpne, Esc for å lukke.
 
-Vil du se en fylt plan uten å skrive den inn, start med en kopi av en fiktiv testplan (PowerShell, fra prosjektmappen) [VENTER PÅ #23: testplanfilen]:
+Vil du se en fylt plan uten å skrive den inn, start med en kopi av en fiktiv testplan (PowerShell, fra prosjektmappen):
 
 ```powershell
 Copy-Item docs/testplan/planfiler/FIKTIV-20-aktiviteter-sju-kategorier.json $env:TEMP\sambandet-demo.json
@@ -78,11 +78,11 @@ Velg 2026. Fjern variabelen etterpå med `Remove-Item Env:DATA_FILE`.
 
 ### Fra dokument til årshjul
 
-[VENTER PÅ 3.3b–3.7b] Denne flyten finnes ikke i grensesnittet på `main` ennå.
+[VENTER PÅ 3.7b] Trinn 1–3 virker på `main`. Trinn 4–5 (oppsummering og lagring) kommer med PR #58.
 
-1. Velg «Last opp dokument», «Velg fil», et støttet testdokument og «Analyser dokumentet». [VENTER PÅ 3.3b]
-2. Gå gjennom forslagene og kildeutdragene. [VENTER PÅ 3.4]
-3. Behandle hvert forslag med «Godkjenn» eller «Avvis», og godkjenn minst ett. Felt som må rettes, hindrer godkjenning til de er rettet. [VENTER PÅ 3.5]
+1. Velg «Last opp dokument», «Velg fil», et støttet testdokument og «Analyser dokumentet».
+2. Gå gjennom forslagene og kildeutdragene.
+3. Behandle hvert forslag med «Godkjenn» eller «Avvis», og godkjenn minst ett. Felt som må rettes, hindrer godkjenning til de er rettet.
 4. Velg «Gå til oppsummering» og deretter «Fullfør og lagre». [VENTER PÅ 3.7b]
 5. Se aktiviteten i årshjulet. [VENTER PÅ 3.7b]
 
