@@ -132,3 +132,7 @@
 - [ ] 2026-12-09 [kveld-og-natt](981-2026-12-09-07-30-00-kveld-og-natt-pr-stabel-og-3-8.md) — bmad-code-review og manuell fokus-/skjermleser-sjekk av Story 3.8
 - [ ] 2026-12-09 [kveld-og-natt](981-2026-12-09-07-30-00-kveld-og-natt-pr-stabel-og-3-8.md) — Elias godkjenner kostnad/modell for live `npm run eval`; Lars publiserer eval-fasit v0.3
 - [ ] 2026-12-09 [kveld-og-natt](981-2026-12-09-07-30-00-kveld-og-natt-pr-stabel-og-3-8.md) — KI-loggutkast for natten (`/tmp/ki-logg-utkast-2026-12-09-natt.md`) må kontrolleres før lagring
+- [ ] 2026-12-10 [delta-kontroller](980-2026-12-10-09-00-00-delta-kontroller-og-eval-klargjoring.md) — Lars må publisere eval-fasit v0.3 i `testdata/eval/`; svar om utledede datoer, D24 og C15 er klart
+- [ ] 2026-12-10 [delta-kontroller](980-2026-12-10-09-00-00-delta-kontroller-og-eval-klargjoring.md) — Elias godkjenner kostnad og modeller (ca. $3,60 forventet, ikke $3,85) før live `npm run eval`
+- [ ] 2026-12-10 [delta-kontroller](980-2026-12-10-09-00-00-delta-kontroller-og-eval-klargjoring.md) — Sebastians manuelle UX-kontroll (M6) av 3.5/3.6 gjenstår
+- [ ] 2026-12-10 [delta-kontroller](980-2026-12-10-09-00-00-delta-kontroller-og-eval-klargjoring.md) — sprint-status for 4.1 og 4.2 avviker fra spec (`done`)
