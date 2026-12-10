@@ -3,7 +3,7 @@ status: draft
 version: v1.2
 owner: Lars Tellef Risøy
 created: '2026-11-30'
-updated: '2026-12-05'
+updated: '2026-12-10'
 binds: [OQ-9, OQ-10, SM-1, SM-2, SM-3, SM-4, C-5, NFR-6]
 ---
 
@@ -41,7 +41,7 @@ Alle dokumenter er fiktive og merket `FIKTIV` i filnavn og tekst (C-1).
 | Parameter | Verdi | Brukes i |
 |---|---|---|
 | Testmengde for NFR-6 (under 1 s) | **Besluttet 2026-12-02, bekreftet 2026-12-04:** 300 aktiviteter fordelt på 2025–2027, ca. 150 av dem i 2026, med belastningstilfellene i 3.1 | 1.3, 2.1, 2.4 |
-| Måling av NFR-6 | **Besluttet 2026-12-02:** manuell måling, fem navigasjonstyper × tre målinger × Edge og Chrome = 30 målinger; alle under 1 s (3.2) | 3.10 |
+| Måling av NFR-6 | **Besluttet 2026-12-02:** fem navigasjonstyper × tre målinger × Edge og Chrome = 30 målinger; alle under 1 s (3.2). **Endret metode 2026-12-10 (Lars):** måling tas automatisk med `scripts/nfr6/maal-spor.mjs` (forutsatt kalibrering, se 3.2); krav, testmengde, nettlesere, scenarioer og antall er uendret | 3.10 |
 | Eval-kjøringer per dokument (`--runs`) | **Besluttet 2026-12-04:** 5 per dokument per modell; 3 er dokumentert minimum ved tidsnød | 4.4 |
 | Kandidatmodeller | **Besluttet 2026-12-04:** minst 2; samme analyseinstruksjoner og sammenlignbare innstillinger; `effort` medium der det støttes og samsvarer med planlagt bruk | 4.4 |
 | Nettlesere | Siste Edge og Chrome testes; Firefox og Safari stikkprøves (AD-12) | 3.10 |
@@ -80,6 +80,13 @@ Besluttet av Lars Tellef Risøy 2026-12-02.
 **Ytelseskrav i testen:** samtlige 30 målinger skal være under 1 s (PRD NFR-6). Høyeste verdi per navigasjonstype rapporteres, ikke gjennomsnittet. Alle målinger føres, også den første etter sidelasting; ingen forkastes.
 
 **Fremgangsmåte:** ytelsesfanen i utviklerverktøyene. Start opptak, utfør handlingen, stopp, og les tiden fra inndatahendelsen til siste ramme med det nye innholdet. Valgfritt: en ekstra kjøring med CPU-struping ×4 som robusthetssjekk; den er ikke et krav.
+
+**Automatisert måling (besluttet av Lars Tellef Risøy 2026-12-10, forutsatt kalibrering):** de 30 målingene kan i stedet tas automatisk med `scripts/nfr6/maal-spor.mjs` og analyseres med `scripts/nfr6/analyser-spor.ts` (PR #52). **Uendret:** kravet på 1 s, testmengden (5 navigasjonstyper × 3 målinger × Edge og Chrome = 30), scenarioene N1–N5 med «Målingen er ferdig når», at alle målinger føres (også den første etter sidelasting) og at høyeste verdi per type rapporteres. **Testmengde:** 300 fiktive aktiviteter beholdes eksplisitt. **Metode:** tiden går fra brukerens klikk (`click`, ikke `pointerdown`; startpunktet er klikkets tidsstempel fra Event Timing, slik at klikkets egen input delay regnes med, men ikke tiden museknappen holdes inne) til slutten av første presenterte ramme etter siste DOM-endring; målingen tas først når målvisningens sluttbetingelse er oppfylt (for eksempel at detaljmodalen har alle feltene). Den formelle kjøringen gjøres først på samlet kode på `main`, og et menneske vurderer at funnene er reelle.
+
+**Kalibreringsgrunnlag (2026-12-10, metodekalibrering, ikke formell verifikasjon):** manuelle opptak i ytelsesfanen (Edge N3; Chrome N2 og N5) ble sammenlignet med analysatoren. Rammen som presenterer oppdateringen ble funnet riktig i alle tre: slutten av rammen samsvarer med klikkstart + Event Timing innen 0,1 ms (Edge N3) og ca. 2 ms (Chrome N5; Chrome N2 samsvarer i ramme, men fallbacken uten DOM-merker ga feil; at DevTools-skjermbilder («Screenshots») forårsaket det senere PrePaint er en hypotese som ikke er verifisert).
+
+**Begrensninger:** (1) Samsvar i rammetid er ikke bevis på at hele brukergrensesnittet er ferdig tegnet; det avgjøres av sluttbetingelsen i scenarioet. (2) Manuelle eksporterte opptak uten DOM-merker bruker en fallback som kan gi for høy tid eller feil, særlig med «Screenshots» på; slå den av. (3) Manuelle første handlinger etter sidelasting viste høy input delay (Edge N1 248 ms, Chrome N2 224 ms samlet interaksjonstid, ikke input delay), som de automatiske kjøringene ikke gjenskaper; derfor skal første måling etter sidelasting føres og ikke forkastes. (4) Én maskin, Edge 158 og Chrome 159. (5) N4 måles med én navigasjon til neste måned over årsskiftet (desember 2026 → januar 2027), én til forrige måned over årsskiftet (januar 2027 → desember 2026) og ett ordinært månedsskifte (desember → november 2026); antallet formelle målinger er uendret 30. «+N flere» i N2 og N4 godtas for en aktivitet som ikke vises som blokk bare når en «+N flere»-knapp finnes på en dag aktiviteten dekker; betingelsen verifiserer at overflyten finnes, ikke at akkurat den aktiviteten ligger i dagsoversikten. Lars har akseptert begrensningen (2026-12-10); fullstendig aktivitetsinnhold dekkes av funksjonstestene, og begrensningen skal nevnes i resultatvurderingen. (6) Sluttbetingelsene i `maal-spor.mjs` er forsterket (2026-12-10) og regner forventet innhold ut fra planfilen: N1 og N3 alle 12 månedsknapper med år, antall og kategorifordeling; N2 og N4 overskrift, rutenett og alle månedens aktiviteter (blokk eller «+N flere»); N5 alle seks felt med riktig tittel og ansvarsområde. De kontrollerer innholdet i DOM og er ikke bevis på at pikslene er tegnet. En uoppfylt betingelse gir feil, ikke et resultat. Verktøyet er tørrkjørt 15 av 15 i både Edge og Chrome; tørrkjøringen er teknisk verifikasjon, ikke formell måling. (7) Testmengden er 300 fiktive aktiviteter (`FIKTIV-nfr6-300-aktiviteter.json`) og beholdes. Alle verdier fra kalibreringen er avlest eller regnet fra opptak; ingen anslåtte verdier føres som målinger.
+
 
 **Dokumentasjon av testmiljøet** (føres i sjekklisten `docs/tilgjengelighet/sjekkliste-kjerneflyt.md` sammen med resultatene):
 
