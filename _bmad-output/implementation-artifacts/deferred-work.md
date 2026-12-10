@@ -107,6 +107,12 @@
   summary: Enkelte lange tester passerer tidvis fristen på 5 s når maskinen er belastet (`App` «1999 og 2100», `Arvelger` «ingen grense», servertesten med 20 samtidige `POST`).
   evidence: Observert 4.12 i flere fulle kjøringer, også på utgangspunktet uten 2.1; grønt ved ny kjøring og med lengre frist. Kan gjøre CI rød. Eier: Lars (klienttestene).
 
+## Samlet oppgave: validering av planfilen ved lesing (besluttet utsatt 2026-12-05)
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-4-kategorifordeling-og-tegnforklaring.md`
+  summary: `json-store` godtar ved lesing ugyldige eller omvendte datoer, kategorier utenfor listen og dupliserte id-er, så en håndredigert planfil kan gi feil antall, skjulte aktiviteter eller feil oppslag (medium). Løses samlet på lagringsnivå, ikke i visningskomponentene.
+  evidence: Review PR #13, #22 (M1), #25 og #27 (Sebastian). Foreslått løsning, støttet av Lars 2026-12-05: valider ved lesing med reglene i `shared/` og svar `STORE_CORRUPT` uten å overskrive filen; regresjonstest for hvert tilfelle. Presisering av AD-3 som avklares med Elias (arkitektur). Erstatter de enkeltvise punktene om dette. Ingen implementering nå. Bare håndredigerte filer rammes.
+
 ## Deferred from: bmad-build (2026-12-05) of spec-2-2-aktiviteter-i-manedsrutenettet.md
 
 - source_spec: `_bmad-output/implementation-artifacts/spec-2-2-aktiviteter-i-manedsrutenettet.md`
