@@ -36,8 +36,8 @@ describe('Tekstfelt', () => {
   });
 
   it.each([
-    [{ status: 'manglende', arsak: 'tittel er ikke fylt ut' } as const, '! Må rettes: Mangler – tittel er ikke fylt ut'],
-    [{ status: 'ugyldig', arsak: 'noe er galt' } as const, '! Må rettes: Ugyldig – noe er galt'],
+    [{ status: 'manglende', arsak: 'Manglende tittel – fyll inn.' } as const, '! Manglende tittel – fyll inn.'],
+    [{ status: 'ugyldig', arsak: 'noe er galt' } as const, '! noe er galt'],
   ])('viser feltmeldingen rett under feltet og knytter den til feltet', (feil, tekst) => {
     render(<Tekstfelt etikett="Tittel (obligatorisk)" verdi="" onEndre={vi.fn()} feil={feil} />);
     const input = screen.getByRole('textbox', { name: 'Tittel (obligatorisk)' });
@@ -82,10 +82,10 @@ describe('Kategorifelt', () => {
   });
 
   it('viser feltmelding', () => {
-    const feil = { status: 'manglende', arsak: 'velg en kategori fra listen' } as const;
+    const feil = { status: 'manglende', arsak: 'Manglende kategori – velg kategori.' } as const;
     render(<Kategorifelt etikett="Kategori (obligatorisk)" verdi="" onEndre={vi.fn()} feil={feil} />);
     expect(screen.getByRole('combobox').getAttribute('aria-describedby')).toBe(
-      screen.getByText('! Må rettes: Mangler – velg en kategori fra listen').id,
+      screen.getByText('! Manglende kategori – velg kategori.').id,
     );
   });
 });
@@ -127,9 +127,9 @@ describe('sperrede felt', () => {
   });
 
   it('peker både på feltmeldingen og på årsaken til sperren', () => {
-    const feil = { status: 'manglende', arsak: 'tittel er ikke fylt ut' } as const;
+    const feil = { status: 'manglende', arsak: 'Manglende tittel – fyll inn.' } as const;
     render(<Tekstfelt etikett="Tittel (obligatorisk)" verdi="" onEndre={vi.fn()} feil={feil} sperretArsakId={ARSAK} />);
-    const melding = screen.getByText('! Må rettes: Mangler – tittel er ikke fylt ut');
+    const melding = screen.getByText('! Manglende tittel – fyll inn.');
     expect(screen.getByRole('textbox').getAttribute('aria-describedby')).toBe(`${melding.id} ${ARSAK}`);
   });
 
@@ -599,11 +599,11 @@ describe('Datofelt med datovelger', () => {
   });
 
   it('viser feltmelding rett under feltet', () => {
-    const feil = { status: 'manglende', arsak: 'startdato er ikke fylt ut' } as const;
+    const feil = { status: 'manglende', arsak: 'Manglende startdato – fyll inn dato.' } as const;
     render(<Datofelt etikett="Startdato (obligatorisk)" feltnavn="startdato" idag={IDAG} verdi="" onEndre={vi.fn()} feil={feil} />);
     expect(datofelt().getAttribute('aria-invalid')).toBe('true');
     expect(datofelt().getAttribute('aria-describedby')).toBe(
-      screen.getByText('! Må rettes: Mangler – startdato er ikke fylt ut').id,
+      screen.getByText('! Manglende startdato – fyll inn dato.').id,
     );
   });
 });
@@ -713,7 +713,7 @@ describe('museklikk i feltgruppen (Story 1.6)', () => {
   ] as const)('%s: etikett, melding og ramme flytter ikke fokus; kontrollen virker som før', (_navn, rolle, felt) => {
     const { container } = iDialog(felt);
     expect(trykkPa(screen.getByText('Felt'))).toBe(false);
-    expect(trykkPa(screen.getByText('! Må rettes: Ugyldig – x'))).toBe(false);
+    expect(trykkPa(screen.getByText('! x'))).toBe(false);
     expect(trykkPa(container.querySelector('.felt-gruppe')!)).toBe(false);
     expect(trykkPa(container.querySelector('.felt-gruppe__ramme')!)).toBe(false);
     const teller = container.querySelector('.felt-gruppe__teller');
@@ -749,7 +749,7 @@ describe('tegnteller (Story 1.6)', () => {
   it('beskriver feltet sammen med feltmeldingen og sperreårsaken, i den rekkefølgen', () => {
     const feil = { status: 'ugyldig', arsak: 'x' } as const;
     render(merknad('', { feil, sperretArsakId: ARSAK }));
-    const melding = screen.getByText('! Må rettes: Ugyldig – x');
+    const melding = screen.getByText('! x');
     expect(screen.getByRole('textbox').getAttribute('aria-describedby')).toBe(`${teller().id} ${melding.id} ${ARSAK}`);
   });
 });

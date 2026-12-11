@@ -265,7 +265,7 @@ describe('tolking og validering før kallet', () => {
   it.each(['30.02.2026', '1.3.2026', '24.3.2026', '2026-03-14'])('«%s» gir «Ugyldig» under feltet og ingen kall', (tekst) => {
     apne();
     fyllOgLagre({ startdato: tekst });
-    const melding = screen.getByText('! Må rettes: Ugyldig – datoen må være en ekte dato skrevet som dd.mm.åååå');
+    const melding = screen.getByText('! Ugyldig startdato – angi en gyldig dato (dd.mm.åååå).');
     expect(startdato().getAttribute('aria-describedby')).toBe(melding.id);
     expect(sluttdato().getAttribute('aria-invalid')).toBeNull();
     expect(startdato().value).toBe(tekst);
@@ -275,15 +275,15 @@ describe('tolking og validering før kallet', () => {
   it('tom dato gir «Mangler» og ingen kall', () => {
     apne();
     fyllOgLagre({ startdato: '', sluttdato: '' });
-    expect(screen.getByText('! Må rettes: Mangler – startdato er ikke fylt ut')).toBeTruthy();
-    expect(screen.getByText('! Må rettes: Mangler – sluttdato er ikke fylt ut')).toBeTruthy();
+    expect(screen.getByText('! Manglende startdato – fyll inn dato.')).toBeTruthy();
+    expect(screen.getByText('! Manglende sluttdato – fyll inn dato.')).toBeTruthy();
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
   it('et tomt skjema gir melding under alle obligatoriske felt', () => {
     apne();
     fireEvent.click(lagre());
-    expect(screen.getAllByText(/^! Må rettes: Mangler – /)).toHaveLength(5);
+    expect(screen.getAllByText(/^! (Manglende|Ugyldig)/)).toHaveLength(5);
     expect(merknader().getAttribute('aria-invalid')).toBeNull();
     expect(fetchMock).not.toHaveBeenCalled();
   });
@@ -414,10 +414,10 @@ describe('valideringsfeil fra serveren', () => {
       }),
     );
     fyllOgLagre();
-    const forTittel = await screen.findByText('! Må rettes: Ugyldig – serverens årsak for tittel');
+    const forTittel = await screen.findByText('! serverens årsak for tittel');
     expect(tittel().getAttribute('aria-describedby')).toBe(forTittel.id);
     expect(kategori().getAttribute('aria-describedby')).toBe(
-      screen.getByText('! Må rettes: Mangler – serverens årsak for kategori').id,
+      screen.getByText('! serverens årsak for kategori').id,
     );
     expect(verdier()).toEqual(UTFYLT);
     expect(toppmelding()).toEqual([]);
@@ -438,7 +438,7 @@ describe('valideringsfeil fra serveren', () => {
     fyllOgLagre();
     await waitFor(() => expect(toppmelding()).toEqual(['Forespørselen inneholdt ugyldige data.']));
     expect(iToppmeldingen()).toBe(true);
-    expect(screen.queryByText(/Må rettes/)).toBeNull();
+    expect(screen.queryByText(/^! (Manglende|Ugyldig|Sluttdato|Merknaden)/)).toBeNull();
     expect(verdier()).toEqual(UTFYLT);
   });
 });
@@ -484,7 +484,7 @@ describe('bekreftet lagringsfeil', () => {
     skriv(tittel(), '');
     fireEvent.click(lagre());
     expect(toppmelding()).toEqual([]);
-    expect(screen.getByText('! Må rettes: Mangler – tittel er ikke fylt ut')).toBeTruthy();
+    expect(screen.getByText('! Manglende tittel – fyll inn.')).toBeTruthy();
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 });
@@ -799,7 +799,7 @@ describe('bekreftet feil etter et tidligere ukjent utfall', () => {
       }),
     );
     fireEvent.click(nyttForsok());
-    const underFeltet = await screen.findByText('! Må rettes: Ugyldig – serverens årsak for tittel');
+    const underFeltet = await screen.findByText('! serverens årsak for tittel');
     expect(document.activeElement).toBe(tittel());
     expect(tittel().getAttribute('aria-describedby')!.split(' ')).toContain(underFeltet.id);
     expect(beskrivelse(tittel())).toBe(`${TEKST.mislyktesEtterUkjent} | ${underFeltet.textContent}`);
@@ -816,7 +816,7 @@ describe('bekreftet feil etter et tidligere ukjent utfall', () => {
 
     skriv(tittel(), '');
     fireEvent.click(nyttForsok());
-    expect(screen.getByText('! Må rettes: Mangler – tittel er ikke fylt ut')).toBeTruthy();
+    expect(screen.getByText('! Manglende tittel – fyll inn.')).toBeTruthy();
     expect(toppmelding()).toEqual([TEKST.mislyktesEtterUkjent]);
     skriv(tittel(), 'Skyteøvelse');
 
@@ -1244,12 +1244,12 @@ const teller = () => dialog().querySelector('.felt-gruppe__teller')!.textContent
 /** Lets what waits for a timeout, such as the release of the mouse button, happen. */
 const etterpa = () => act(() => new Promise<void>((ferdig) => setTimeout(ferdig, 0)));
 
-const MANGLER_TITTEL = '! Må rettes: Mangler – tittel er ikke fylt ut';
-const BARE_MELLOMROM = '! Må rettes: Mangler – feltet kan ikke bare inneholde mellomrom';
-const UGYLDIG_DATO = '! Må rettes: Ugyldig – datoen må være en ekte dato skrevet som dd.mm.åååå';
-const FOR_SEN_START = '! Må rettes: Ugyldig – sluttdato er før startdato';
+const MANGLER_TITTEL = '! Manglende tittel – fyll inn.';
+const BARE_MELLOMROM = (felt: string) => `! Manglende ${felt} – fyll inn tekst, ikke bare mellomrom.`;
+const UGYLDIG_DATO = (felt: string) => `! Ugyldig ${felt} – angi en gyldig dato (dd.mm.åååå).`;
+const FOR_SEN_START = '! Sluttdato kan ikke være før startdato.';
 const forMange = (antall: string) =>
-  `! Må rettes: Ugyldig – ${antall} tegn for mye. Kort ned teksten eller fjern merknaden. Teksten forkortes ikke automatisk.`;
+  `! Merknaden er ${antall} tegn for lang – kort ned eller fjern den. Den forkortes ikke automatisk.`;
 
 /** Four errors: end date, category, responsibility and notes. */
 const FIRE_FEIL = { startdato: '14.03.2026', sluttdato: '12.03.2026', kategori: '', ansvarsomrade: '  ', merknader: 'a'.repeat(5001) };
@@ -1263,7 +1263,7 @@ describe('forlatt felt', () => {
     expect(tittel().getAttribute('aria-invalid')).toBe('true');
     expect(tittel().getAttribute('aria-describedby')).toBe(screen.getByText(MANGLER_TITTEL).id);
     expect(tittel().closest('.felt-gruppe__ramme--feil')).not.toBeNull();
-    expect(screen.getAllByText(/Må rettes/)).toHaveLength(1);
+    expect(screen.getAllByText(/^! (Manglende|Ugyldig|Sluttdato|Merknaden)/)).toHaveLength(1);
     expect(oppsummering()).toBeNull();
     expect(document.activeElement).toBe(avbryt());
   });
@@ -1282,11 +1282,11 @@ describe('forlatt felt', () => {
   it.each([
     ['tittel', tittel],
     ['ansvarsområde', ansvar],
-  ])('%s med bare mellomrom', (_navn, felt) => {
+  ])('%s med bare mellomrom', (navn, felt) => {
     apne();
     skriv(felt(), '   ');
     forlat(felt());
-    expect(meldingUnder(felt())).toBe(BARE_MELLOMROM);
+    expect(meldingUnder(felt())).toBe(BARE_MELLOMROM(navn));
     expect(felt().value).toBe('   ');
   });
 
@@ -1294,7 +1294,7 @@ describe('forlatt felt', () => {
     apne();
     skriv(startdato(), tekst);
     forlat(startdato());
-    expect(meldingUnder(startdato())).toBe(UGYLDIG_DATO);
+    expect(meldingUnder(startdato())).toBe(UGYLDIG_DATO('startdato'));
   });
 
   it('datofeltet er ikke forlatt mellom tekst, datovelgerknapp og velger', () => {
@@ -1304,7 +1304,7 @@ describe('forlatt felt', () => {
     fireEvent.click(velgerknapper()[0]!);
     expect(meldingUnder(startdato())).toBeNull();
     fokuser(avbryt());
-    expect(meldingUnder(startdato())).toBe('! Må rettes: Mangler – startdato er ikke fylt ut');
+    expect(meldingUnder(startdato())).toBe('! Manglende startdato – fyll inn dato.');
   });
 
   it('feil rekkefølge vises på sluttdato og forsvinner når startdato rettes, uten at sluttdato berøres', () => {
@@ -1337,7 +1337,7 @@ describe('forlatt felt', () => {
     forlat(tittel(), merknader);
     forlat(merknader());
     await etterpa();
-    expect(screen.queryByText(/Må rettes/)).toBeNull();
+    expect(screen.queryByText(/^! (Manglende|Ugyldig|Sluttdato|Merknaden)/)).toBeNull();
     expect(oppsummering()).toBeNull();
   });
 });
@@ -1356,10 +1356,10 @@ describe('«Lagre» med feil og feiloppsummeringen', () => {
     expect(lenker()).toEqual(['Sluttdato', 'Kategori', 'Ansvarsområde', 'Merknader']);
     expect(oppsummering()!.compareDocumentPosition(skjema()) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(meldingUnder(sluttdato())).toBe(FOR_SEN_START);
-    expect(meldingUnder(kategori())).toBe('! Må rettes: Mangler – velg en kategori fra listen');
-    expect(meldingUnder(ansvar())).toBe(BARE_MELLOMROM);
+    expect(meldingUnder(kategori())).toBe('! Manglende kategori – velg kategori.');
+    expect(meldingUnder(ansvar())).toBe(BARE_MELLOMROM('ansvarsområde'));
     expect(meldingUnder(merknader())).toBe(forMange('1'));
-    expect(screen.getAllByText(/Må rettes/)).toHaveLength(4);
+    expect(screen.getAllByText(/^! (Manglende|Ugyldig|Sluttdato|Merknaden)/)).toHaveLength(4);
     expect(document.activeElement).toBe(sluttdato());
     erTilgjengelig(lagre());
   });
@@ -1401,7 +1401,7 @@ describe('«Lagre» med feil og feiloppsummeringen', () => {
     skriv(merknader(), '');
     forlat(merknader());
     expect(oppsummering()).toBeNull();
-    expect(screen.queryByText(/Må rettes/)).toBeNull();
+    expect(screen.queryByText(/^! (Manglende|Ugyldig|Sluttdato|Merknaden)/)).toBeNull();
   });
 
   it('nye feil legges til så lenge den vises; er den borte, kommer den først ved neste «Lagre»', () => {
@@ -1452,7 +1452,7 @@ describe('«Lagre» med feil og feiloppsummeringen', () => {
     fetchMock.mockReturnValueOnce(utsatt().lofte);
     fireEvent.click(lagre());
     expect(kallMed(fetchMock, 'POST')).toHaveLength(1);
-    expect(screen.queryByText(/Må rettes/)).toBeNull();
+    expect(screen.queryByText(/^! (Manglende|Ugyldig|Sluttdato|Merknaden)/)).toBeNull();
     expect(oppsummering()).toBeNull();
   });
 });
@@ -1499,7 +1499,7 @@ describe('klikk virker første gang', () => {
     fireEvent.click(lagre());
     // The update that waited for the release runs after the click.
     await etterpa();
-    expect(screen.getAllByText(/Må rettes/)).toHaveLength(5);
+    expect(screen.getAllByText(/^! (Manglende|Ugyldig|Sluttdato|Merknaden)/)).toHaveLength(5);
     expect(lenker()).toEqual(['Tittel', 'Startdato', 'Sluttdato', 'Kategori', 'Ansvarsområde']);
   });
 
@@ -1561,7 +1561,7 @@ const serverfeilSvar = (...felt: string[]) =>
     message: 'Aktiviteten ble ikke lagret.',
     details: { felt: Object.fromEntries(felt.map((navn) => [navn, { status: 'ugyldig', arsak: `serverens ${navn}` }])) },
   });
-const fraServeren = (navn: string) => `! Må rettes: Ugyldig – serverens ${navn}`;
+const fraServeren = (navn: string) => `! serverens ${navn}`;
 
 describe('serverens feltfeil', () => {
   async function lagreMedServerfeil(...felt: string[]) {
@@ -1755,7 +1755,7 @@ describe('«Forkaste endringene?»', () => {
     esc();
     fireEvent.click(fortsett());
     expect(document.activeElement).toBe(tittel());
-    expect(screen.queryByText(/Må rettes/)).toBeNull();
+    expect(screen.queryByText(/^! (Manglende|Ugyldig|Sluttdato|Merknaden)/)).toBeNull();
     fokuser(ansvar());
     expect(meldingUnder(tittel())).toBe(MANGLER_TITTEL);
   });

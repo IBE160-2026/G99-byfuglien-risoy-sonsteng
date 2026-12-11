@@ -214,7 +214,7 @@ Faste formuleringer (vedtatt):
 | Merknader over grensen | `! Merknaden er 120 tegn for lang – kort ned eller fjern den. Den forkortes ikke automatisk.` (ved 1 tegn: «1 tegn for lang») |
 | Usikker: dato | `? Usikker dato – kontroller mot kilden.` |
 | Usikker: kategori | `? Usikker kategori – kontroller forslaget.` |
-| Usikker: tittel / ansvarsområde / merknader | `? Usikker tittel – kontroller mot kilden.` (tilsvarende for ansvarsområde og merknader) |
+| Usikker: tittel / ansvarsområde / merknader | `? Usikker tittel – kontroller mot kilden.` (tilsvarende for ansvarsområde; for merknader «? Usikker merknad – kontroller mot kilden.», presisert i Story 3.11) |
 
 Feiloppsummeringens tittel, «Kan ikke godkjennes ennå: …», «Kan ikke gå til oppsummering ennå: …», oversiktsmerkene og kildeutdragsstatus er uendret.
 

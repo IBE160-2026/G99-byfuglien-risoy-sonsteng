@@ -11,7 +11,7 @@
  * every rendering.
  */
 import { createRef, useId, useState, type Ref } from 'react';
-import type { Feltnavn } from '../../../shared/valider';
+import { usikkerTekst, type Feltnavn } from '../../../shared/valider';
 import { Feiloppsummering } from '../aktivitet/Feiloppsummering';
 import { SKJEMAREKKEFOLGE } from '../aktivitet/feltvisning';
 import { Kategorifelt } from '../aktivitet/felter/Kategorifelt';
@@ -39,8 +39,6 @@ import {
   type Gjennomgangsendring,
 } from './gjennomgangstilstand';
 import '../aktivitet/felter/felter.css';
-
-const KONTROLLER = 'Usikker – sammenlign med kildeutdraget';
 
 /* [FORELØPIG] */
 const BEHANDLINGSTEKST: Record<Behandling, string> = {
@@ -84,7 +82,7 @@ export function AktivtForslag({ tilstand, behandling, nummer, antall, idag, onEn
   /** The message under a field: at once for a field that is not changed, otherwise once it is left. */
   const melding = (navn: Feltnavn) =>
     !erEndret(tilstand, navn) || redigering.besokt.includes(navn) ? feltarsak(tilstand, navn) : undefined;
-  const kontroll = (navn: Feltnavn) => (effektivStatus(tilstand, navn).status === 'usikker' ? KONTROLLER : undefined);
+  const kontroll = (navn: Feltnavn) => (effektivStatus(tilstand, navn).status === 'usikker' ? usikkerTekst(navn) : undefined);
   const felles = (navn: Feltnavn) => ({
     feil: melding(navn),
     kontroll: kontroll(navn),

@@ -14,6 +14,7 @@ import { Gjennomgang } from '../../client/src/analyse/Gjennomgang';
 import { Gjennomgangsteller } from '../../client/src/analyse/Gjennomgangsteller';
 import { startGjennomgang, type GjennomgangTilstand } from '../../client/src/analyse/gjennomgangstilstand';
 import type { Aktivitetsforslag, Feltstatus } from '../../shared/api';
+import { usikkerTekst, type Feltnavn } from '../../shared/valider';
 import { EKSEMPLER, jsonSvar, planSvar } from './planeksempler';
 
 const IDAG = '2026-11-28';
@@ -43,7 +44,7 @@ function forslag(id: number, tittel: string, endringer: Partial<Aktivitetsforsla
 
 const VERIFISERT = 'Verifisert – Teksten finnes i dokumentet. Det betyr ikke at forslaget er riktig.';
 const IKKE_VERIFISERT = 'Ikke verifisert – Teksten ble ikke funnet i dokumentet. Kontroller forslaget selv.';
-const USIKKER = '? Kontroller: Usikker – sammenlign med kildeutdraget';
+const USIKKER = (felt: Feltnavn) => `? ${usikkerTekst(felt)}`;
 
 /** Holds the review state as App does. `behandling` overrides the start state. */
 function Ramme({
@@ -285,7 +286,7 @@ describe('det aktive forslaget', () => {
   it('3.5: en ugyldig KI-dato vises uendret med «! Må rettes»', () => {
     vis([forslag(1, 'Skytedag', { startdato: felt('2026-02-30', 'ugyldig') })]);
     expect(kontroll('Startdato').value).toBe('2026-02-30');
-    expect(within(feltgruppe('Startdato')).getByText('! Må rettes: Ugyldig – datoen må være en ekte dato skrevet som dd.mm.åååå')).toBeTruthy();
+    expect(within(feltgruppe('Startdato')).getByText('! Ugyldig startdato – angi en gyldig dato (dd.mm.åååå).')).toBeTruthy();
     expect(godkjennKnapp().getAttribute('aria-disabled')).toBe('true');
   });
 
@@ -300,20 +301,20 @@ describe('det aktive forslaget', () => {
     const slutt = feltgruppe('Sluttdato');
     expect(slutt.querySelector('.felt-gruppe__ramme--feil')).toBeTruthy();
     expect(slutt.querySelector('.felt-gruppe__ramme--usikker')).toBeNull();
-    expect(within(slutt).getByText('! Må rettes: Ugyldig – sluttdato er før startdato')).toBeTruthy();
+    expect(within(slutt).getByText('! Sluttdato kan ikke være før startdato.')).toBeTruthy();
     expect(kontroll('Sluttdato').value).toBe('20.03.2026');
     expect(kontroll('Sluttdato').getAttribute('aria-invalid')).toBe('true');
   });
 
-  it('3.5: manglende felt: tomt med «! Må rettes: Mangler – …»', () => {
+  it('3.5: manglende felt: tomt med «! …»', () => {
     vis([forslag(1, 'Skytedag', { ansvarsomrade: felt('', 'manglende') })]);
     expect(kontroll('Ansvarsområde').value).toBe('');
-    expect(within(feltgruppe('Ansvarsområde')).getByText('! Må rettes: Mangler – ansvarsområde er ikke fylt ut')).toBeTruthy();
+    expect(within(feltgruppe('Ansvarsområde')).getByText('! Manglende ansvarsområde – fyll inn.')).toBeTruthy();
   });
 
   it('3.5: uten «–» når bare KI-statusen sier «manglende»', () => {
     vis([forslag(1, 'Skytedag', { tittel: felt('Skytedag', 'manglende') })]);
-    expect(within(feltgruppe('Tittel')).getByText('! Må rettes: Mangler')).toBeTruthy();
+    expect(within(feltgruppe('Tittel')).getByText('! Manglende tittel – fyll inn.')).toBeTruthy();
   });
 
   it('3.5: KI-merknad på 5 001 tegn: uforkortet, «1 tegn over grensen», blokkerer; gyldig ved 5 000 og tom', () => {
@@ -326,13 +327,13 @@ describe('det aktive forslaget', () => {
     expect(within(feltgruppe('Merknader')).getByText(/^1 tegn over grensen/)).toBeTruthy();
     expect(
       within(feltgruppe('Merknader')).getByText(
-        '! Må rettes: Ugyldig – 1 tegn for mye. Kort ned teksten eller fjern merknaden. Teksten forkortes ikke automatisk.',
+        '! Merknaden er 1 tegn for lang – kort ned eller fjern den. Den forkortes ikke automatisk.',
       ),
     ).toBeTruthy();
     expect(godkjennKnapp().getAttribute('aria-disabled')).toBe('true');
 
     skrivOgForlat('Merknader', 'a'.repeat(5_000));
-    expect(within(feltgruppe('Merknader')).queryByText(/Må rettes/)).toBeNull();
+    expect(within(feltgruppe('Merknader')).queryByText(/^! /)).toBeNull();
     expect(godkjennKnapp().hasAttribute('aria-disabled')).toBe(false);
     skrivOgForlat('Merknader', '');
     expect(godkjennKnapp().hasAttribute('aria-disabled')).toBe(false);
@@ -343,22 +344,22 @@ describe('det aktive forslaget', () => {
     const kategori = feltgruppe('Kategori');
     expect(kategori.querySelector('.felt-gruppe__ramme--usikker')).toBeTruthy();
     expect(kategori.querySelector('.felt-gruppe__ramme--feil')).toBeNull();
-    const melding = within(kategori).getByText(USIKKER);
+    const melding = within(kategori).getByText(USIKKER('kategori'));
     expect(kontroll('Kategori').getAttribute('aria-describedby')).toContain(melding.id);
-    expect(within(kategori).queryByText(/Må rettes/)).toBeNull();
+    expect(within(kategori).queryByText(/^! /)).toBeNull();
   });
 
   it('felt som er ok, har verken ramme eller melding', () => {
     vis([forslag(1, 'Skytedag')]);
     expect(aktivtSone().querySelector('.felt-gruppe__ramme--feil, .felt-gruppe__ramme--usikker')).toBeNull();
-    expect(within(aktivtSone()).queryByText(/Må rettes|Kontroller/)).toBeNull();
+    expect(within(aktivtSone()).queryByText(/^[!?] /)).toBeNull();
     expect(within(aktivtSone()).queryByRole('group', { name: /felt må rettes/ })).toBeNull();
   });
 
   it('3.5: tittel mangler: tomt felt med feltstatusen; oversikten viser «(tittel mangler)»', () => {
     vis([forslag(1, '', { tittel: felt('', 'manglende') })]);
     expect(kontroll('Tittel').value).toBe('');
-    expect(within(feltgruppe('Tittel')).getByText('! Må rettes: Mangler – tittel er ikke fylt ut')).toBeTruthy();
+    expect(within(feltgruppe('Tittel')).getByText('! Manglende tittel – fyll inn.')).toBeTruthy();
     expect(listeknapper()[0]!.querySelector('.forslagsoversikt__navn')!.textContent).toBe('1. (tittel mangler)');
   });
 
@@ -375,7 +376,7 @@ describe('redigering (3.5)', () => {
     vis([forslag(1, 'Skytedag', { ansvarsomrade: felt('1. tropp', 'usikker') })]);
     expect(listeknapper()[0]!.textContent).toContain('? Usikker');
     fireEvent.change(kontroll('Ansvarsområde'), { target: { value: '2. tropp' } });
-    expect(within(feltgruppe('Ansvarsområde')).queryByText(USIKKER)).toBeNull();
+    expect(within(feltgruppe('Ansvarsområde')).queryByText(USIKKER('ansvarsomrade'))).toBeNull();
     expect(feltgruppe('Ansvarsområde').querySelector('.felt-gruppe__ramme--usikker')).toBeNull();
     expect(listeknapper()[0]!.textContent).not.toContain('? Usikker');
   });
@@ -392,23 +393,23 @@ describe('redigering (3.5)', () => {
     vis([forslag(1, 'Skytedag')]);
     kontroll('Tittel').focus();
     fireEvent.change(kontroll('Tittel'), { target: { value: '' } });
-    expect(within(feltgruppe('Tittel')).queryByText(/Må rettes/)).toBeNull();
+    expect(within(feltgruppe('Tittel')).queryByText(/^! /)).toBeNull();
     expect(godkjennKnapp().getAttribute('aria-disabled')).toBe('true');
     // The summary names the same field as the reason under «Godkjenn».
     expect(within(aktivtSone()).getByRole('group', { name: /felt må rettes/ })).toBeTruthy();
     expect(within(aktivtSone()).getByText(/Kan ikke godkjennes ennå: Tittel må rettes./)).toBeTruthy();
     act(() => (within(aktivtSone()).getByRole('heading', { level: 2 }) as HTMLElement).focus());
-    expect(within(feltgruppe('Tittel')).getByText(/Må rettes/)).toBeTruthy();
+    expect(within(feltgruppe('Tittel')).getByText(/^! Manglende tittel/)).toBeTruthy();
   });
 
   it.each(['Startdato', 'Sluttdato', 'Merknader'] as const)(
     'review: usikker %s har stiplet ramme og «? Kontroller», som beskriver feltet',
     (navn) => {
-      const nokkel = { Startdato: 'startdato', Sluttdato: 'sluttdato', Merknader: 'merknader' }[navn];
+      const nokkel = { Startdato: 'startdato', Sluttdato: 'sluttdato', Merknader: 'merknader' }[navn] as Feltnavn;
       vis([forslag(1, 'Skytedag', { [nokkel]: felt(nokkel === 'merknader' ? 'Husk lue' : '2026-03-24', 'usikker') })]);
       const gruppe = feltgruppe(navn);
       expect(gruppe.querySelector('.felt-gruppe__ramme--usikker')).toBeTruthy();
-      const melding = within(gruppe).getByText(USIKKER);
+      const melding = within(gruppe).getByText(USIKKER(nokkel));
       expect(kontroll(navn).getAttribute('aria-describedby')).toContain(melding.id);
     },
   );
@@ -416,7 +417,7 @@ describe('redigering (3.5)', () => {
   it('review: en KI-dato som ikke er ISO (ugyldig), er fortsatt «! Må rettes» og blokkerer «Godkjenn»', () => {
     vis([forslag(1, 'Skytedag', { startdato: felt('24.03.2026', 'ugyldig') })]);
     expect(kontroll('Startdato').value).toBe('24.03.2026');
-    expect(within(feltgruppe('Startdato')).getByText(/Må rettes: Ugyldig/)).toBeTruthy();
+    expect(within(feltgruppe('Startdato')).getByText(/Ugyldig startdato/)).toBeTruthy();
     expect(godkjennKnapp().getAttribute('aria-disabled')).toBe('true');
     // A date the user types is canonical again.
     skrivOgForlat('Startdato', '25.03.2026');
@@ -427,21 +428,21 @@ describe('redigering (3.5)', () => {
     vis([forslag(1, 'Skytedag', { ansvarsomrade: felt('1. tropp', 'usikker') })]);
     fireEvent.change(kontroll('Ansvarsområde'), { target: { value: '2. tropp' } });
     fireEvent.change(kontroll('Ansvarsområde'), { target: { value: '1. tropp' } });
-    expect(within(feltgruppe('Ansvarsområde')).getByText(USIKKER)).toBeTruthy();
+    expect(within(feltgruppe('Ansvarsområde')).getByText(USIKKER('ansvarsomrade'))).toBeTruthy();
   });
 
   it('en tom verdi er «! Må rettes» med årsak når feltet forlates', () => {
     vis([forslag(1, 'Skytedag', { tittel: felt('Skytedag', 'usikker') })]);
     skrivOgForlat('Tittel', '');
-    expect(within(feltgruppe('Tittel')).getByText('! Må rettes: Mangler – tittel er ikke fylt ut')).toBeTruthy();
-    expect(within(feltgruppe('Tittel')).queryByText(USIKKER)).toBeNull();
+    expect(within(feltgruppe('Tittel')).getByText('! Manglende tittel – fyll inn.')).toBeTruthy();
+    expect(within(feltgruppe('Tittel')).queryByText(USIKKER('tittel'))).toBeNull();
   });
 
   it('avhengig dato: rettet startdato fjerner «sluttdato er før startdato», og merket teller én mindre', () => {
     vis([forslag(1, 'Skytedag', { sluttdato: felt('2026-03-20', 'ugyldig'), ansvarsomrade: felt('', 'manglende') })]);
     expect(listeknapper()[0]!.textContent).toContain('! 2 må rettes');
     skrivOgForlat('Startdato', '19.03.2026');
-    expect(within(feltgruppe('Sluttdato')).queryByText(/sluttdato er før startdato/)).toBeNull();
+    expect(within(feltgruppe('Sluttdato')).queryByText(/Sluttdato kan ikke være før startdato/)).toBeNull();
     expect(listeknapper()[0]!.textContent).toContain('! 1 må rettes');
   });
 
