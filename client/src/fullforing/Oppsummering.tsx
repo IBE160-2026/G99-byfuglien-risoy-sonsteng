@@ -39,6 +39,8 @@ interface OppsummeringProps {
   valgtAr: number;
   /** The plan as the client had it before the call; null when it is not known. */
   planFor: readonly Aktivitet[] | null;
+  /** UX-08: the message of the choice that opened F8 by itself, e.g. «Forslag 12 er avvist. Alle forslag er behandlet.». */
+  sisteMelding?: string | null;
   onTilbake: () => void;
   onFullfort: (resultat: FullforingResultat) => void;
   /** «← Til årshjulet»: the «uavklart» message sends the user there to check the plan, so it is required. */
@@ -53,11 +55,16 @@ type Tilstand =
   | { fase: 'bekreftet-feil'; tekst: string }
   | { fase: 'usikker'; plan: 'henter' | 'ikke-hentet' | 'ikke-funnet' | 'uavklart' };
 
-export function Oppsummering({ forslag, valgtAr, planFor, onTilbake, onFullfort, onTilArshjulet, onPlanHentet }: OppsummeringProps) {
+export function Oppsummering({ forslag, valgtAr, planFor, sisteMelding = null, onTilbake, onFullfort, onTilArshjulet, onPlanHentet }: OppsummeringProps) {
   const overskriftRef = useRef<HTMLHeadingElement>(null);
   const [tilstand, setTilstand] = useState<Tilstand>({ fase: 'klar' });
   const [bekreftetNyttForsok, setBekreftetNyttForsok] = useState(false);
   const underveis = useRef(false);
+  /** The region is empty as F8 appears and gets its text afterwards, so it is read (as Statusomrade). */
+  const [visSiste, setVisSiste] = useState(false);
+  useEffect(() => {
+    setVisSiste(true);
+  }, []);
   /** One plan fetch at a time, and nothing after the user has left F8. */
   const henter = useRef(false);
   const montert = useRef(true);
@@ -82,6 +89,8 @@ export function Oppsummering({ forslag, valgtAr, planFor, onTilbake, onFullfort,
     if (tilstand.fase === 'klar' || tilstand.fase === 'bekreftet-feil') basis.current = planFor;
   }
   const { lagres, forkastes, ar } = oppsummer(forslag);
+  const godkjent = lagres;
+  const avvist = forslag.filter((f) => f.behandling === 'avvist').length;
   /** Defence in depth: F8 never sends proposals that F7's «Gå til oppsummering» would have stopped. */
   const ikkeKlar = forslag.length === 0 ? 'Gjennomgangen har ingen forslag.' : hindringstekst(forslag);
   const kropp = tilCommitKropp(forslag);
@@ -158,6 +167,9 @@ export function Oppsummering({ forslag, valgtAr, planFor, onTilbake, onFullfort,
         Oppsummering
       </h1>
       <p>
+        {godkjent === 1 ? '1 godkjent' : `${godkjent} godkjent`} · {avvist} avvist
+      </p>
+      <p>
         {lagres === 1 ? '1 aktivitet lagres' : `${lagres} aktiviteter lagres`} ·{' '}
         {forkastes === 1 ? '1 forslag forkastes' : `${forkastes} forslag forkastes`}
       </p>
@@ -167,7 +179,7 @@ export function Oppsummering({ forslag, valgtAr, planFor, onTilbake, onFullfort,
       </p>
 
       {/* [FORELØPIG] Always present, so the text is announced when it appears. */}
-      <p role="status">{sender ? 'Lagrer …' : ''}</p>
+      <p role="status">{sender ? 'Lagrer …' : visSiste && sisteMelding !== null ? sisteMelding : ''}</p>
       {tilstand.fase === 'bekreftet-feil' && <p role="alert">{tilstand.tekst}</p>}
       {usikker !== null && (
         <div role="alert">

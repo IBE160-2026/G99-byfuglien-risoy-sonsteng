@@ -127,7 +127,7 @@ flowchart LR
   F7 -->|"Til årshjulet"| F1
   F1 -->|"Gå til gjennomgangen"| F7
   F2 -->|"Gå til gjennomgangen"| F7
-  F7 -->|"Gå til oppsummering"| F8["F8 Oppsummering"]
+  F7 -->|"Gå til oppsummering, eller automatisk når siste ubehandlede forslag er behandlet (Story 3.11, UX-08)"| F8["F8 Oppsummering"]
   F8 -->|"Tilbake til gjennomgangen"| F7
   F8 -->|"Fullfør og lagre"| F1
   F7 -->|"Forkast gjennomgang"| F8
@@ -314,7 +314,7 @@ Statiske illustrasjoner (spinene vinner ved konflikt): F1 årshjulet og gjennomg
 | F7 | Usikkert felt | «? Usikker …» (se Voice and Tone); kan godkjennes uendret. Vises også i forslagsoversikten, unntatt for avviste forslag (Story 3.11, UX-05 **[FORESLÅTT]**: ingen problemmerker for avviste i oversikten; detaljvisningen viser feltstatus som før, og «Godkjenn» krever fortsatt rettede felt). |
 | F7 | Ingen eller ikke verifiserte kildeutdrag | Kildeutdragskort «Mangler»/«Ikke verifisert»; blokkerer ikke (UJ-1 E4). |
 | F7 | Etter Godkjenn/Avvis | Én synlig melding som også er live-region (`role="status"`), f.eks. «Forslag 4 er godkjent.»; ingen duplikat for syn eller skjermleser (Story 3.11, UX-09 **[FORESLÅTT]**). Automatisk videre til neste ubehandlede forslag. Godkjenning endrer ikke planen. Valg kan omgjøres til «Fullfør og lagre». |
-| F7 | Alle behandlet | Samlet status; «Gå til oppsummering» blir tilgjengelig hvis ingen godkjente forslag har blokkerende feil. |
+| F7 | Alle behandlet | **[FORESLÅTT – Story 3.11, UX-08; krever gruppevedtak]** Når siste ubehandlede forslag godkjennes eller avvises og ingen godkjente forslag har blokkerende feil, åpnes F8 automatisk (utløst av selve handlingen). F8 viser siste handling («Forslag 12 er avvist. Alle forslag er behandlet.» som én live-melding), antall godkjent og avvist, aktiviteter som lagres, berørte kalenderår og duplikatvarselet; alle avvist gir «0 aktiviteter lagres». «Tilbake til gjennomgangen» fører til F7 uten ny automatisk overgang, og meldingen vises ikke på nytt der. Har et godkjent forslag blokkerende feil, åpnes F8 ikke; F7 blir stående med «Gå til oppsummering» utilgjengelig og årsak. Ingenting lagres før «Fullfør og lagre». |
 | F7 | Fullføring sperret | «Gå til oppsummering» utilgjengelig med årsak (ubehandlede forslag, godkjent forslag med manglende/ugyldig felt, inkl. M11-a) (UJ-1 E9). |
 | F7 | Demo-modus | Demo-modus-merke; ellers identisk flyt (FR-18). |
 | F7 | Økten avsluttes | Lukking, krasj eller omlasting før fullføring: gjennomgangen er tapt, ingen aktiviteter lagret (UJ-1 E5). |
@@ -336,7 +336,7 @@ Statiske illustrasjoner (spinene vinner ved konflikt): F1 årshjulet og gjennomg
 - **Modaler:** én aktiv modal om gangen. F4 og F5 erstatter F3-innholdet i samme modal; bekreftelse av ulagrede endringer vises inne i samme modal. Ingen stablede modaler eller konkurrerende fokusfeller.
 - **Validering:** ved forlatt felt og ved «Lagre»; avhengige felt vurderes på nytt. I F7 er «Godkjenn» utilgjengelig så lenge blokkerende feil finnes, så validering «ved godkjenningsforsøk» gjelder ikke.
 - **Rekkefølge i F7:** første til siste som standard; brukeren kan velge et hvilket som helst forslag. Ingen sortering eller filtrering (FR-21). Ingen «godkjenn alle» (FR-23).
-- **Automatisk videregang i F7:** etter Godkjenn/Avvis → neste ubehandlede forslag.
+- **Automatisk videregang i F7:** etter Godkjenn/Avvis → neste ubehandlede forslag; etter siste ubehandlede → F8 (se «Alle behandlet», Story 3.11 UX-08, forslag).
 - **Bekreftelser med trygt standardvalg:** F4-4 («Fortsett redigeringen»), F5 («Avbryt»), F8 («Fortsett gjennomgangen»).
 - **Esc:** lukker dagsoversikt, F3 og dialoger med trygt valg. I F4 med ulagrede endringer åpner Esc bekreftelsen. Under analyse i F6 gjør Esc ingenting.
 - **Ikke del av designet:** dra-og-slipp (inngår ikke i v1 – vedtatt 2026-11-09), nye hurtigtaster, avbryt-knapp under analyse, angrefunksjon for sletting (FR-5), flere samtidige analyser (FR-15).
@@ -381,7 +381,7 @@ Atferd. Kontrast står i DESIGN.md. Grunnlaget er NFR-7 (tastatur, synlig fokus,
 3. **F6** viser ubestemt fremdrift. Analysen gir 15 aktivitetsforslag → **F7** åpnes, gjennomgangen er aktiv.
 4. I **F7** går Berg gjennom forslagene ett for ett med kildeutdragene ved siden av: godkjenner et komplett forslag, fyller inn manglende ansvarsområde, retter en sluttdato som er før startdato, kontrollerer en usikker kategori og godkjenner den uendret, korter ned en lang merknad og fjerner en annen, og avviser et forslag som ikke gjelder troppen. Etter hvert valg går appen videre til neste ubehandlede forslag.
 5. Midt i arbeidet går Berg «← Til årshjulet» (**F1**) for å sjekke mars. Gjennomgangsindikatoren viser «8 av 15 forslag gjenstår». «Gå til gjennomgangen» fører tilbake med alle valg intakt.
-6. Alle forslag er behandlet. Berg velger «Gå til oppsummering» → **F8**: «9 aktiviteter lagres · 6 forslag forkastes · Gjelder kalenderår: 2026 og 2027» og påminnelsen om duplikater.
+6. Alle forslag er behandlet (Berg behandlet det siste, og F8 åpnes automatisk; ellers velger Berg «Gå til oppsummering») → **F8**: «9 aktiviteter lagres · 6 forslag forkastes · Gjelder kalenderår: 2026 og 2027» og påminnelsen om duplikater.
 7. **Klimaks:** Berg velger «Fullfør og lagre». Appen viser **F1** med meldingen «9 aktiviteter er lagret. De gjelder 2026 og 2027.» Antallene i månedene har økt der ordren hører hjemme. Ordren er blitt plan uten gjeninntasting, og hvert forslag er kontrollert mot kildeutdragene.
 
 Feilveier:

@@ -89,8 +89,11 @@ async function behandleAlle() {
   godkjenn();
   avvis();
   godkjenn();
-  await waitFor(() => expect(gaTilOppsummering().hasAttribute('aria-disabled')).toBe(false));
+  await tilOppsummeringen();
 }
+
+/** UX-08: the last choice opens F8 by itself, so the test waits for it instead of pressing «Gå til oppsummering». */
+const tilOppsummeringen = () => screen.findByRole('heading', { name: 'Oppsummering' });
 
 const sluttplan = () => [...EKSEMPLER, lagret(FORSLAG[0]!, 101, 'Første rettet'), lagret(FORSLAG[2]!, 102)];
 
@@ -111,7 +114,6 @@ describe('F7 → F8 → lagring → F1', () => {
     };
     await tilF7();
     await behandleAlle();
-    fireEvent.click(gaTilOppsummering());
     expect(await screen.findByRole('heading', { name: 'Oppsummering' })).toBeTruthy();
     expect(screen.getAllByRole('heading', { level: 1 }).length).toBe(1);
     expect(screen.getByText('2 aktiviteter lagres · 1 forslag forkastes')).toBeTruthy();
@@ -140,7 +142,6 @@ describe('F7 → F8 → lagring → F1', () => {
     };
     await tilF7();
     await behandleAlle();
-    fireEvent.click(gaTilOppsummering());
     await screen.findByRole('heading', { name: 'Oppsummering' });
     fireEvent.click(fullfor());
     fireEvent.click(fullfor());
@@ -159,7 +160,6 @@ describe('F7 → F8 → lagring → F1', () => {
     };
     await tilF7();
     await behandleAlle();
-    fireEvent.click(gaTilOppsummering());
     await screen.findByRole('heading', { name: 'Oppsummering' });
     fireEvent.click(fullfor());
     expect(await screen.findByText(/Lagringen mislyktes\. Ingen aktiviteter er lagret\. Valgene dine er beholdt\./)).toBeTruthy();
@@ -178,7 +178,6 @@ describe('F7 → F8 → lagring → F1', () => {
     commit = () => Promise.reject(new TypeError('nett')) as unknown as Response;
     await tilF7();
     await behandleAlle();
-    fireEvent.click(gaTilOppsummering());
     await screen.findByRole('heading', { name: 'Oppsummering' });
     fireEvent.click(fullfor());
     expect(await screen.findByText(/Aktivitetene finnes ikke i planen nå/)).toBeTruthy();
@@ -192,7 +191,6 @@ describe('F7 → F8 → lagring → F1', () => {
     };
     await tilF7();
     await behandleAlle();
-    fireEvent.click(gaTilOppsummering());
     await screen.findByRole('heading', { name: 'Oppsummering' });
     fireEvent.click(fullfor());
     expect(await screen.findByRole('heading', { level: 1, name: 'Årshjulet' })).toBeTruthy();
@@ -203,7 +201,6 @@ describe('F7 → F8 → lagring → F1', () => {
     commit = () => jsonSvar(200, { aktiviteter: [] });
     await tilF7();
     await behandleAlle();
-    fireEvent.click(gaTilOppsummering());
     await screen.findByRole('heading', { name: 'Oppsummering' });
     fireEvent.click(screen.getByRole('button', { name: '← Til årshjulet' }));
     expect(await screen.findByText(/Gjennomgang pågår/)).toBeTruthy();
@@ -219,7 +216,6 @@ describe('F7 → F8 → lagring → F1', () => {
     };
     await tilF7();
     await behandleAlle();
-    fireEvent.click(gaTilOppsummering());
     await screen.findByRole('heading', { name: 'Oppsummering' });
     fireEvent.click(fullfor());
     expect(await screen.findByText(/Kontroller årshjulet selv/)).toBeTruthy();
@@ -236,8 +232,7 @@ describe('F7 → F8 → lagring → F1', () => {
     avvis();
     avvis();
     godkjenn();
-    await waitFor(() => expect(gaTilOppsummering().hasAttribute('aria-disabled')).toBe(false));
-    fireEvent.click(gaTilOppsummering());
+    await tilOppsummeringen();
     await screen.findByRole('heading', { name: 'Oppsummering' });
     fireEvent.click(fullfor());
     expect(await screen.findByText(/1 aktivitet er lagret\. Den gjelder 2027\./)).toBeTruthy();
@@ -250,8 +245,7 @@ describe('F7 → F8 → lagring → F1', () => {
     avvis();
     avvis();
     avvis();
-    await waitFor(() => expect(gaTilOppsummering().hasAttribute('aria-disabled')).toBe(false));
-    fireEvent.click(gaTilOppsummering());
+    await tilOppsummeringen();
     await screen.findByRole('heading', { name: 'Oppsummering' });
     fireEvent.click(fullfor());
     expect(await screen.findByText('Ingen aktiviteter ble lagret.')).toBeTruthy();
@@ -266,7 +260,6 @@ describe('F7 → F8 → lagring → F1', () => {
     };
     await tilF7(true);
     await behandleAlle();
-    fireEvent.click(gaTilOppsummering());
     await screen.findByRole('heading', { name: 'Oppsummering' });
     fireEvent.click(fullfor());
     expect(await screen.findByRole('heading', { level: 1, name: 'Årshjulet' })).toBeTruthy();
@@ -280,7 +273,6 @@ describe('F7 → F8 → lagring → F1', () => {
     };
     await tilF7();
     await behandleAlle();
-    fireEvent.click(gaTilOppsummering());
     await screen.findByRole('heading', { name: 'Oppsummering' });
     const gammel = fetchMock.getMockImplementation()!;
     fetchMock.mockImplementation((url, init) => {

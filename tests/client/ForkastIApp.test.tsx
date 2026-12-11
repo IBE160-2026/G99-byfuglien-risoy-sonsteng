@@ -110,6 +110,8 @@ describe('forkasting av gjennomgangen i appen', () => {
     await tilGjennomgangen();
     fireEvent.change(screen.getByLabelText(/^Tittel/), { target: { value: 'Rettet' } });
     fireEvent.click(knapp('Godkjenn'));
+    // UX-08: the last choice opens F8; the user goes back to F7 to discard.
+    fireEvent.click(await screen.findByRole('button', { name: 'Tilbake til gjennomgangen' }));
     const kallFor = fetchMock.mock.calls.length;
     await forkast();
     expect(fetchMock.mock.calls.filter(([url]) => url === '/api/review/commit')).toHaveLength(0);

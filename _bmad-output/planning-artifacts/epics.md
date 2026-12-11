@@ -1632,6 +1632,7 @@ So that bare forslag jeg selv har kontrollert og godkjent kan bli aktiviteter.
 **Then** en tydelig tilbakemelding annonseres i aria-live (for eksempel «Forslag 4 er godkjent.» [FORELØPIG]), telleren og forslagsoversikten oppdateres
 **And** neste ubehandlede forslag etter det gjeldende (ellers det første ubehandlede) blir aktivt, og fokus flyttes til overskriften «Aktivt forslag N av M»
 **And** finnes ingen ubehandlede forslag, blir det gjeldende forslaget stående aktivt, og F7 viser at alle forslag er behandlet [FORELØPIG ordlyd]
+**And** *(endret av Story 3.11, UX-08, forslag)* hvis ingen godkjente forslag har blokkerende feil, åpnes i stedet F8 automatisk (se Story 3.11); har et godkjent forslag blokkerende feil, blir F7 stående
 
 **Given** F7
 **When** alle handlinger gjennomgås
@@ -1753,7 +1754,7 @@ So that jeg ser hva som lagres og hvor aktivitetene havnet, og aldri får feil b
 **And** avviste forslag med feil hindrer ikke oppsummering
 
 **Given** alle forslag er behandlet og ingen godkjente forslag har blokkerende feil
-**When** brukeren velger «Gå til oppsummering»
+**When** brukeren velger «Gå til oppsummering» *(eller F8 åpnes automatisk etter siste behandling; Story 3.11, UX-08, forslag)*
 **Then** F8 viser antall aktiviteter som lagres og antall forslag som forkastes (for eksempel «9 aktiviteter lagres · 6 forslag forkastes»), berørte kalenderår (for eksempel «Gjelder kalenderår: 2026 og 2027») og påminnelsen «Appen kontrollerer ikke om aktivitetene allerede finnes i planen. Mulige duplikater må du sjekke selv.»
 **And** et godkjent forslag 30.12.2026–02.01.2027 gir berørte år 2026 og 2027
 **And** F8 har «Fullfør og lagre» som primærknapp og «Tilbake til gjennomgangen», som viser F7 med valgene uendret
@@ -1955,7 +1956,14 @@ So that jeg raskere ser hva som må gjøres.
 **When** et forslag godkjennes eller avvises
 **Then** neste ubehandlede forslag etter det gjeldende (ellers det første ubehandlede) blir aktivt; dette er allerede implementert og dekkes bare av nye tester
 
-*UX-08 Automatisk overgang til oppsummering: tilføyes i egen commit (C6) for å kunne reverseres alene.*
+**UX-08 Automatisk overgang til oppsummering** *(egen commit C6, reverserbar alene)*
+**Given** F7 med ett ubehandlet forslag igjen
+**When** det godkjennes eller avvises og ingen godkjente forslag har blokkerende feil
+**Then** F8 åpnes automatisk, utløst av selve handlingen, med fokus på overskriften «Oppsummering»
+**And** F8 viser siste handling som én live-melding, antall godkjent og avvist, antall aktiviteter som lagres, berørte kalenderår og duplikatvarselet, og alle avvist gir «0 aktiviteter lagres» uten lagring
+**And** har et godkjent forslag blokkerende feil, åpnes F8 ikke, og «Gå til oppsummering» er utilgjengelig med årsak
+**And** «Tilbake til gjennomgangen» holder brukeren i F7; omgjøring eller redigering åpner ikke F8 igjen
+**And** ingen kall til `/api/activities` eller `/api/review/commit` før «Fullfør og lagre»
 
 **UX-09 Én statusmelding**
 **Given** en behandlingshandling i F7
