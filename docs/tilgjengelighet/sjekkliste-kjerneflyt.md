@@ -4,7 +4,7 @@ Manuell sjekkliste for Story 3.10 (NFR-7, NFR-8). Akseptansekriteriene står i [
 
 **Status 2026-12-08: klar for F1–F5; ikke gjennomført som 3.10-kontroll.** Ingen resultatceller er fylt ut. Tidligere menneskelige kontroller står i avsnitt 1.1.
 
-Gjennomføringen krever at Story 3.8 er merget (og dermed 3.6; 3.7b trengs for F8) og er planlagt 13.–15.12. Gruppen gjennomfører, Lars koordinerer.
+Story 3.6–3.8 er på `main`. Gjennomføringen er planlagt 13.–15.12. Gruppen gjennomfører, Lars koordinerer.
 
 ## 1. Slik føres resultater
 
@@ -19,7 +19,7 @@ Gjennomføringen krever at Story 3.8 er merget (og dermed 3.6; 3.7b trengs for F
 - Brukes det flere maskiner, utførere eller commiter, føres en ny kolonne i tabellen i avsnitt 2, og cellen får nummeret (for eksempel `· Ø2`).
 - Et resultat notert tidligere (for eksempel i `manuell-kontroll-epic-1.md`, kontrollene for Story 1.3, 1.5 og 1.6) kan henvises til bare hvis koden det gjelder er uendret siden commiten det ble kontrollert på. Cellen får da opprinnelig dato, oppløsning, filnavn, punkt-id og commit. Agentprøver kan ikke gjenbrukes.
 - Punkt-id-ene er stabile. Nye punkter får neste ledige nummer, og utgåtte nummer gjenbrukes ikke.
-- `[VENTER PÅ ‹story›]` betyr at flaten eller funksjonen ikke fantes på `main` (sist oppdatert 10.12, `main` `821ad1d`, som har 1.4 og 3.3b–3.6; gjenværende merker gjelder 3.7b og 3.8 i PR #58). Merket fjernes når storyen er merget. At merket er fjernet, betyr ikke at noe er kontrollert.
+- `[VENTER PÅ ‹story›]` betyr at flaten eller funksjonen ikke fantes på `main` (sist oppdatert 11.12, `main` `33d4b66`, som har 1.4 og 3.3b–3.8). Merket fjernes når storyen er merget. At merket er fjernet, betyr ikke at noe er kontrollert.
 - Tekster merket [FORELØPIG] kan ha fått ny ordlyd. Da gjelder story-spesifikasjonen, og kontrollen gjelder at innholdet står i tekst.
 
 ### 1.1 Tidligere menneskelige kontroller
@@ -35,7 +35,7 @@ Resultatene under er Lars' manuelle kontroller 08.12 av testbygget `0d313b7` (de
 
 ### 1.2 Manuelle kontroller 10.12 (Sebastian, #58-bygget `e2ae060`)
 
-Kilde: `docs/testplan/manuell-kontrollrunde-2026-12-10.md` (kommer på `main` med PR #58). Kolonnen «Gjelder» er en omtrentlig kobling og må bekreftes når punktene i avsnitt 4 føres. Koden i `client/`, `shared/` og `server/` er uendret mellom `e2ae060` og `main` + #58-head `184691b` (ingen diff 10.12), så resultatene gjelder fortsatt. De er Sebastians egne observasjoner; Lars har bekreftet at M1–M6 står. De erstatter ikke radene i avsnitt 4 før de er ført dit av den som kontrollerte.
+Kilde: `docs/testplan/manuell-kontrollrunde-2026-12-10.md` (på `main` med PR #58). Kolonnen «Gjelder» er en omtrentlig kobling og må bekreftes når punktene i avsnitt 4 føres. Koden i `client/`, `shared/` og `server/` er uendret mellom `e2ae060` og `main` + #58-head `184691b` (ingen diff 10.12), så resultatene gjelder fortsatt. De er Sebastians egne observasjoner; Lars har bekreftet at M1–M6 står. De erstatter ikke radene i avsnitt 4 før de er ført dit av den som kontrollerte.
 
 | Kontroll | Nettleser | Resultat | Gjelder |
 |---|---|---|---|
@@ -45,9 +45,9 @@ Kilde: `docs/testplan/manuell-kontrollrunde-2026-12-10.md` (kommer på `main` me
 | M4: skjema i midtsone, fokusring, fokus på «Aktivt forslag» | Edge og Chrome | Bestått | F7 |
 | M5: Narrator, «Forslag N er godkjent.», årsaker ved sperret «Godkjenn» | Edge, Narrator | Bestått | F7 |
 | M6: datotekst | Edge og Chrome | Bestått | F7 |
-| M7: Narrator, forkastdialog, F8, «Fullfør og lagre» | Edge, Narrator | **Delvis**: alt bestått unntatt at «Lagrer …» ikke ble annonsert (avvik A1, ikke avklart) | F8, F1-10 |
+| M7: Narrator, forkastdialog, F8, «Fullfør og lagre» | Edge, Narrator | **Delvis** (Sebastian): alt bestått unntatt at «Lagrer …» ikke ble annonsert ved normal hastighet. A1 verifisert av Lars 11.12 med 3G-profil og Narrator: lagringen ble annonsert («6 aktiviteter lagret»); lukket uten kodeendring, årsaken ikke endelig bevist. M7 godkjent av Lars med den begrensningen (se `manuell-kontrollrunde-2026-12-10.md`) | F8, F1-10 |
 
-Mangler fortsatt: A1 (treg nettverksforbindelse), projektor, kontrast, gråtoner, klikkmål, 125 %-skalering og øvrige punkter i avsnitt 4. Ingenting av dette er markert som bestått.
+Mangler fortsatt: projektor, kontrast, gråtoner, klikkmål, 125 %-skalering og øvrige punkter i avsnitt 4. Ingenting av dette er markert som bestått.
 
 ## 2. Gjennomføringsmiljø
 
@@ -111,7 +111,7 @@ Punkt 01–10 er de samme på hver flate: 01 tastatur, 02 fokusring, 03 kontrast
 | F1-07 | Mål årvelger, knapper, sektorer, tekstlenken «Gå til …» og «Lukk» i meldingsstripen | Minst 44 px | | |
 | F1-08 | Tab fra adressefeltet | Toppfelt (kalenderår, «Ny aktivitet», «Last opp dokument») → gjennomgangsindikator → hovedinnhold; hjulet er ett tabulatorstopp | | |
 | F1-09 | Opprett en aktivitet og lukk skjemaet; lukk F6; kom tilbake fra en måned | Fokus på «Ny aktivitet» eller tilsvarende varig element; på «Last opp dokument» etter F6; tabulatorstoppet i hjulet er sist besøkte måned | | |
-| F1-10 | Narrator: lagre en aktivitet; se indikatoren etter et valg i gjennomgangen; fullfør og forkast [VENTER PÅ 3.7b, 3.8] | Meldingsstripen og indikatorteksten leses; fokus flyttes ikke til meldingen | | – |
+| F1-10 | Narrator: lagre en aktivitet; se indikatoren etter et valg i gjennomgangen; fullfør og forkast | Meldingsstripen og indikatorteksten leses; fokus flyttes ikke til meldingen | | – |
 | F1-11 | Narrator: piltaster i hjulet; velg et tomt år | Hver måned leses med navn, år, antall og hele fordelingen; meldingen om tomt år leses | | – |
 | F1-12 | Narrator: er det forståelig hvor kategorikodene forklares? (reviewfunn fra Story 1.4, ikke rettet) | Vurdering noteres | | – |
 | F1-13 | Klikk en måned med mus, kom tilbake, bruk Tab og Shift+Tab (review PR #13) | Klikket flytter tabulatorstoppet uten synlig ring; vurder om det er akseptabelt | | |
@@ -211,19 +211,19 @@ Punkt 01–10 er de samme på hver flate: 01 tastatur, 02 fokusring, 03 kontrast
 
 | ID | Gjør | Forventet | Edge | Chrome |
 |---|---|---|---|---|
-| F7-01 | Gjennomgå alle forslag med bare tastatur: velg i oversikten, «Skjul» og «Vis alle forslag», rediger alle felttyper, «Godkjenn», «Avvis», omgjør, «← Til årshjulet» og tilbake, «Gå til oppsummering» [VENTER PÅ 3.7b], «Forkast gjennomgang» [VENTER PÅ 3.8] | Alt virker; piltaster flytter i oversikten og Enter, Space velger | | |
+| F7-01 | Gjennomgå alle forslag med bare tastatur: velg i oversikten, «Skjul» og «Vis alle forslag», rediger alle felttyper, «Godkjenn», «Avvis», omgjør, «← Til årshjulet» og tilbake, «Gå til oppsummering», «Forkast gjennomgang» | Alt virker; piltaster flytter i oversikten og Enter, Space velger | | |
 | F7-02 | Tab gjennom alle tre sonene og handlingene; velg også med mus | Hel ring; skilles fra «Aktiv»-markeringen; ingen ring på knapper og rader etter museklikk | | |
 | F7-03 | Mål parene for F7 i avsnitt 6 | Alle oppfyller kravet | | |
 | F7-04 | Se på felt, teller, oversikt og kildeutdrag | Synlig etikett over hvert felt; overskriftene «Aktivt forslag N av M» og «Kildeutdrag (K)»; teller med tekst for godkjent, avvist og ubehandlet | | |
-| F7-05 | Forslag med manglende, ugyldig og usikkert felt, lang merknad, ikke verifisert og manglende kildeutdrag; ubehandlede forslag | «! Må rettes:» og «? Kontroller:» med årsak ved feltet; feiloppsummering med lenker; synlig årsak ved «Godkjenn» og «Gå til oppsummering» [VENTER PÅ 3.7b]; kildeutdragets status med forklaring, eller «Mangler» | | |
+| F7-05 | Forslag med manglende, ugyldig og usikkert felt, lang merknad, ikke verifisert og manglende kildeutdrag; ubehandlede forslag | «! Må rettes:» og «? Kontroller:» med årsak ved feltet; feiloppsummering med lenker; synlig årsak ved «Godkjenn» og «Gå til oppsummering»; kildeutdragets status med forklaring, eller «Mangler» | | |
 | F7-06 | Gråtoner | Feltstatus, behandlingsstatus, problemmerker, «Aktiv», kildeutdragets status og kategori forstås på tekst og rammetype | | |
 | F7-07 | Mål rader i oversikten, felt, datovelger, lenker og knapper | Minst 44 px | | |
 | F7-08 | Tab fra toppfeltet | Toppfelt → forslagsoversikt (ett tabulatorstopp) → felt → kildeutdrag → handlinger, i en forståelig rekkefølge | | |
-| F7-09 | «Godkjenn» og «Avvis»; følg lenke i feiloppsummeringen; «Gå til gjennomgangen»; Esc i forkastingsdialogen [VENTER PÅ 3.8]; «Tilbake til gjennomgangen» [VENTER PÅ 3.7b] | Etter valg: neste ubehandlede og fokus på overskriften; lenken flytter fokus til feltet; etter dialogen fokus på «Forkast gjennomgang»; ellers noteres hvor fokus havner, og fokus skal ikke bli borte | | |
+| F7-09 | «Godkjenn» og «Avvis»; følg lenke i feiloppsummeringen; «Gå til gjennomgangen»; Esc i forkastingsdialogen; «Tilbake til gjennomgangen» | Etter valg: neste ubehandlede og fokus på overskriften; lenken flytter fokus til feltet; etter dialogen fokus på «Forkast gjennomgang»; ellers noteres hvor fokus havner, og fokus skal ikke bli borte | | |
 | F7-10 | Narrator: godkjenn og avvis; se telleren; gå gjennom oversikt, feltmeldinger, kildeutdrag og utilgjengelige knapper | Tilbakemeldingen etter valg leses; merker, status og årsaker leses forståelig | | – |
 | F7-11 | 1920 × 1080 ved 100 % og 125 %, lange titler, merknader og utdrag, oversikten vist og skjult | Felt og utdrag ses samtidig; ingen overlapp eller avkutting; telleren alltid synlig | | |
 
-### F8 Oppsummering, fullføring og forkasting [VENTER PÅ 3.7b, 3.8]
+### F8 Oppsummering, fullføring og forkasting
 
 | ID | Gjør | Forventet | Edge | Chrome |
 |---|---|---|---|---|
@@ -269,9 +269,9 @@ Kilde: D = DESIGN.md, E = EXPERIENCE.md, «Videreført» = E › Videreført ett
 | V-13 | D › Demo-modus-merke; Videreført | Se merket i toppfeltet på F1–F8 | Samme faste tekst med stiplet ramme på alle flater; synlig, kan ikke lukkes, skjuler ikke noe | | |
 | V-14 | D › Fremdriftsindikator; Videreført | Se indikatoren under en analyse; bruk eventuelt forsinkelse i DevTools › Network (ikke prøvd) | Tydelig at noe pågår, uten prosent eller tidsestimat; synlig i gråtoner; statustekst ved | | |
 | V-15 | D › Layout & Spacing, F7 (kolonnebredder) | F7 i 1920 × 1080 og 125 %, oversikten vist og skjult | Alle tre soner har brukbar bredde; verdier og utdrag er lesbare | | |
-| V-16 | E › Accessibility Floor (tastaturmodellen og fokusretur); Videreført (tastaturflyt) | Hele UJ-1 med bare tastatur i demo-modus: last opp, gjennomgå, rediger, godkjenn, avvis, fullfør, se resultatet i F1 og F2; deretter en egen runde med forkasting [VENTER PÅ 3.8] | Gjennomført uten mus; fokus alltid synlig og aldri tapt | | |
+| V-16 | E › Accessibility Floor (tastaturmodellen og fokusretur); Videreført (tastaturflyt) | Hele UJ-1 med bare tastatur i demo-modus: last opp, gjennomgå, rediger, godkjenn, avvis, fullfør, se resultatet i F1 og F2; deretter en egen runde med forkasting | Gjennomført uten mus; fokus alltid synlig og aldri tapt | | |
 | V-17 | Som V-16 | UJ-2 (opprett, rediger, slett) og UJ-3 (år, måned, aktivitet) med bare tastatur | Som over; ingen nye hurtigtaster trengs | | |
-| V-18 | E › Accessibility Floor (annonsering); Videreført (skjermleser) | UJ-1 med Narrator [VENTER PÅ 3.8] | Meldingsstripe, indikator, analysestatus, analyseresultat og slettebekreftelse (UJ-2) leses; flyten kan følges | | – |
+| V-18 | E › Accessibility Floor (annonsering); Videreført (skjermleser) | UJ-1 med Narrator | Meldingsstripe, indikator, analysestatus, analyseresultat og slettebekreftelse (UJ-2) leses; flyten kan følges | | – |
 | V-19 | D › Typography; E › Responsive & Platform; Videreført (lesbarhet) | Vurder tekststørrelser, kontrast og kategorimerker på vanlig PC i alle flater | Lesbart; minst 16 px, og minst 18 px for status og handling | | |
 
 ### 5.1 `disabled` eller `aria-disabled` per komponent
@@ -372,10 +372,10 @@ F1, F7 og F8 vises på projektor eller storskjerm (1920 × 1080; ekte projektor 
 | P-06 | F7 | Kategori (kode og fullt navn) | | |
 | P-07 | F7 | Fokusring | | |
 | P-08 | F7 | Statusmarkeringer: «! Må rettes», «? Kontroller», problemmerker, «Aktiv», kildeutdragets status | | |
-| P-09 | F8 [VENTER PÅ 3.7b] | Tekst i oppsummering og forkastingsdialog | | |
-| P-10 | F8 [VENTER PÅ 3.7b] | Kategorimerker: F8 viser ingen kategori etter spinen; noter om det stemmer | | |
-| P-11 | F8 [VENTER PÅ 3.7b, 3.8] | Fokusring | | |
-| P-12 | F8 [VENTER PÅ 3.7b] | Statusmarkeringer: primær og sperret knapp, feilmelding, demping bak dialogen | | |
+| P-09 | F8 | Tekst i oppsummering og forkastingsdialog | | |
+| P-10 | F8 | Kategorimerker: F8 viser ingen kategori etter spinen; noter om det stemmer | | |
+| P-11 | F8 | Fokusring | | |
+| P-12 | F8 | Statusmarkeringer: primær og sperret knapp, feilmelding, demping bak dialogen | | |
 | P-13 | F7 | Fokusring mot deaktivert flate (V-06) | | |
 | P-14 | F1 | Tegnforklaringens størrelse og plassering | | |
 
