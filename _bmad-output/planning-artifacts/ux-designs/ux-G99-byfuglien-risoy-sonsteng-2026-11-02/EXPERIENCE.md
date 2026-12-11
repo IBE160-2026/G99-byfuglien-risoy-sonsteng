@@ -193,20 +193,39 @@ Faste formuleringer (vedtatt):
 
 | Situasjon | Tekst |
 |---|---|
-| Blokkerende feltstatus | «! Må rettes:» + årsak |
-| Ikke-blokkerende feltstatus | «? Kontroller:» + årsak |
+| Blokkerende feltstatus | «! » + melding som nevner feltet og hva som må gjøres, f.eks. «! Manglende tittel – fyll inn.» (prefikset «Må rettes:» utgår; **[FORESLÅTT – Story 3.11, UX-02]**, tabell under) |
+| Ikke-blokkerende feltstatus | «? » + melding, f.eks. «? Usikker dato – kontroller mot kilden.» (prefikset «Kontroller:» utgår; **[FORESLÅTT – Story 3.11]**) |
 | Kildeutdrag | «Verifisert» / «Ikke verifisert», alltid med forklaring. Aldri «korrekt» eller «bekreftet». |
 | Handlinger | «Gå til oppsummering», «Fullfør og lagre», «Forkast gjennomgang», «Fortsett gjennomgangen», «Forkast uten å lagre», «Prøv igjen», «Lukk», «Godkjenn», «Avvis», «Rediger», «Slett», «Avbryt», «Ny aktivitet», «Last opp dokument», «Gå til gjennomgangen» |
 | Påminnelse i F6 | «Bruk bare fiktive dokumenter – ikke last opp ekte dokumenter fra Forsvaret.» (fast og obligatorisk) |
+
+**Feltmeldinger (Story 3.11, UX-02) [FORESLÅTT – krever godkjenning av UX-ansvarlig].** `!` og `?` beholdes som tegn, og rammetypen (4 px heltrukken mot 1 px stiplet) beholdes, så klasse ikke bæres av farge alene. Meldingen nevner alltid feltet og hva som må gjøres. «Gyldig dato» brukes i stedet for «ekte dato». Valideringsregler og vilkår for godkjenning er uendret.
+
+| Felt / tilfelle | Melding |
+|---|---|
+| Tittel, tom / bare mellomrom | `! Manglende tittel – fyll inn.` / `! Manglende tittel – fyll inn tekst, ikke bare mellomrom.` |
+| Ansvarsområde, tom / bare mellomrom | `! Manglende ansvarsområde – fyll inn.` / `! Manglende ansvarsområde – fyll inn tekst, ikke bare mellomrom.` |
+| Startdato / sluttdato, tom | `! Manglende startdato – fyll inn dato.` / `! Manglende sluttdato – fyll inn dato.` |
+| Startdato / sluttdato, ikke gyldig dato (skjema, og KI-status ugyldig uten årsak) | `! Ugyldig startdato – angi en gyldig dato (dd.mm.åååå).` (tilsvarende sluttdato) |
+| Dato ugyldig i serversvar (ISO) | `Ugyldig startdato – angi en gyldig dato.` (tilsvarende sluttdato) |
+| Sluttdato før startdato | `! Sluttdato kan ikke være før startdato.` |
+| Kategori, ikke valgt / manglende fra KI | `! Manglende kategori – velg kategori.` |
+| Tittel / ansvarsområde manglende fra KI (uten årsak) | `! Manglende tittel – fyll inn.` / `! Manglende ansvarsområde – fyll inn.` |
+| Merknader over grensen | `! Merknaden er 120 tegn for lang – kort ned eller fjern den. Den forkortes ikke automatisk.` (ved 1 tegn: «1 tegn for lang») |
+| Usikker: dato | `? Usikker dato – kontroller mot kilden.` |
+| Usikker: kategori | `? Usikker kategori – kontroller forslaget.` |
+| Usikker: tittel / ansvarsområde / merknader | `? Usikker tittel – kontroller mot kilden.` (tilsvarende for ansvarsområde og merknader) |
+
+Feiloppsummeringens tittel, «Kan ikke godkjennes ennå: …», «Kan ikke gå til oppsummering ennå: …», oversiktsmerkene og kildeutdragsstatus er uendret.
 
 Eksempler fra wireframene, språkvasket og godkjent (gruppevedtak 2026-11-13): fire formuleringer er endret, og de øvrige er godkjent uendret. Tallene i eksemplene (f.eks. «120» og «8 forslag») er fiktive; tegngrensen for merknader er 5 000 tegn (AD-12). Setningen om demo-modus i eksemplet om feilet analyse og varianten ved nøkkelfeil er godkjent av Sebastian Byfuglien 2026-11-22. At meldingen skal opplyse om demo-modus, følger av FR-20 og AD-10.
 
 | Gjør | Ikke gjør |
 |---|---|
 | «Kan ikke godkjennes ennå: Sluttdato og Ansvarsområde må rettes.» | «Ugyldig skjema» |
-| «! Må rettes: Ugyldig – sluttdato er før startdato» | «Feil i dato» |
-| «! Må rettes: Ugyldig – 120 tegn for mye. Kort ned teksten eller fjern merknaden. Teksten forkortes ikke automatisk.» | Stille forkorting av merknaden |
-| «? Kontroller: Usikker – sammenlign med kildeutdraget» | «Advarsel!» |
+| «! Sluttdato kan ikke være før startdato.» | «Feil i dato» |
+| «! Merknaden er 120 tegn for lang – kort ned eller fjern den. Den forkortes ikke automatisk.» | Stille forkorting av merknaden |
+| «? Usikker dato – kontroller mot kilden.» | «Advarsel!» |
 | «Verifisert – Teksten finnes i dokumentet. Det betyr ikke at forslaget er riktig.» | «Bekreftet av kilden» |
 | «Ikke verifisert – Teksten ble ikke funnet i dokumentet. Kontroller forslaget selv.» | «Kilde OK?» |
 | «Kan ikke gå til oppsummering ennå: 8 forslag er ikke behandlet. 1 godkjent forslag har felt som må rettes.» | Grå knapp uten forklaring |
@@ -292,9 +311,9 @@ Statiske illustrasjoner (spinene vinner ved konflikt): F1 årshjulet og gjennomg
 | F6 | Forslag funnet | Gjennomgangen blir aktiv; F7 åpnes. |
 | F7 | Aktivt forslag | Felt og kildeutdrag samtidig; teller «Godkjent · Avvist · Ubehandlet» alltid synlig (FR-21, E9). |
 | F7 | Blokkerende feil i forslaget | «Godkjenn» utilgjengelig med synlig liste over felt og årsak (FR-23, UJ-1 E1, E1a). «Avvis» er tilgjengelig. |
-| F7 | Usikkert felt | «? Kontroller:»; kan godkjennes uendret. Vises også i forslagsoversikten. |
+| F7 | Usikkert felt | «? Usikker …» (se Voice and Tone); kan godkjennes uendret. Vises også i forslagsoversikten, unntatt for avviste forslag (Story 3.11, UX-05 **[FORESLÅTT]**: ingen problemmerker for avviste i oversikten; detaljvisningen viser feltstatus som før, og «Godkjenn» krever fortsatt rettede felt). |
 | F7 | Ingen eller ikke verifiserte kildeutdrag | Kildeutdragskort «Mangler»/«Ikke verifisert»; blokkerer ikke (UJ-1 E4). |
-| F7 | Etter Godkjenn/Avvis | Tydelig tilbakemelding; automatisk videre til neste ubehandlede forslag. Godkjenning endrer ikke planen. Valg kan omgjøres til «Fullfør og lagre». |
+| F7 | Etter Godkjenn/Avvis | Én synlig melding som også er live-region (`role="status"`), f.eks. «Forslag 4 er godkjent.»; ingen duplikat for syn eller skjermleser (Story 3.11, UX-09 **[FORESLÅTT]**). Automatisk videre til neste ubehandlede forslag. Godkjenning endrer ikke planen. Valg kan omgjøres til «Fullfør og lagre». |
 | F7 | Alle behandlet | Samlet status; «Gå til oppsummering» blir tilgjengelig hvis ingen godkjente forslag har blokkerende feil. |
 | F7 | Fullføring sperret | «Gå til oppsummering» utilgjengelig med årsak (ubehandlede forslag, godkjent forslag med manglende/ugyldig felt, inkl. M11-a) (UJ-1 E9). |
 | F7 | Demo-modus | Demo-modus-merke; ellers identisk flyt (FR-18). |
@@ -312,7 +331,7 @@ Statiske illustrasjoner (spinene vinner ved konflikt): F1 årshjulet og gjennomg
 
 - **År ↔ måned:** direkte visningsbytte uten zoomanimasjon, med tydelig overskrift og riktig tastaturfokus (FR-10, NFR-7).
 - **Månedsnavigasjon:** ◀/▶ til forrige/neste måned, også over årsskiftet. «Til årsvisning» gir kalenderåret til måneden som vises.
-- **Kalenderår:** ◀/▶ i F1, ingen fast grense (FR-9).
+- **Kalenderår:** i F1 én knapp per retning med pil og årstall («‹ 2025», «2027 ›»), ett tabulatorstopp per retning, ingen fast grense (FR-9; Story 3.11, UX-01 **[FORESLÅTT]**).
 - **«+N flere»:** knapp i dagcellen; åpner dagsoversikten i F2.
 - **Modaler:** én aktiv modal om gangen. F4 og F5 erstatter F3-innholdet i samme modal; bekreftelse av ulagrede endringer vises inne i samme modal. Ingen stablede modaler eller konkurrerende fokusfeller.
 - **Validering:** ved forlatt felt og ved «Lagre»; avhengige felt vurderes på nytt. I F7 er «Godkjenn» utilgjengelig så lenge blokkerende feil finnes, så validering «ved godkjenningsforsøk» gjelder ikke.

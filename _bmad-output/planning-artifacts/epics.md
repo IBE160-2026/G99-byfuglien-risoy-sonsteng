@@ -156,7 +156,7 @@ Dette dokumentet bryter ned kravene i PRD-en, UX-spesifikasjonen (DESIGN.md + EX
 - UX-DR13: Årshjulsirkel: SVG-sirkel med 12 like sektorer, januar øverst, med klokka; per sektor månedsnavn, antall unike aktiviteter og inntil to kategorimerker (største kategorier, likt antall sortert Ø, U, S, M, P, L, E, F, A) + «+N øvrige aktiviteter» slik at merketall + N = månedens antall; måned med 0 viser «0» og «Ingen aktiviteter»; kalenderåret i sentrum (aldri sum); forklaring av at summen av månedstall kan overstige antall aktiviteter.
 - UX-DR14: Alltid synlig, kompakt tegnforklaring med alle ni koder og fulle navn ved siden av hjulet; ved vindusbredder under 1580 px kan den stå under teksten, uten overlapp og med bevart lesbarhet (besluttet av Lars 2026-12-08; gruppegodkjenning åpen).
 - UX-DR15: Hjulets tastaturmodell: ett tabulatorstopp, piltaster flytter fokus mellom måneder, Home/End = januar/desember, Enter/Space åpner F2; klikk åpner F2 direkte; tilgjengelig navn per måned med hele fordelingen («Mars 2026, 20 aktiviteter: U 4, M 4, …»).
-- UX-DR16: Kalenderårvelger «◀ 2025 | 2026 | 2027 ▶» uten fast grense; sist besøkte måned nøytralt markert ved retur fra F2.
+- UX-DR16: Kalenderårvelger «‹ 2025 | 2026 | 2027 ›» uten fast grense, med én knapp per retning (pil og årstall i samme knapp; Story 3.11, UX-01, **forslag**, ikke godkjent av UX-ansvarlig); sist besøkte måned nøytralt markert ved retur fra F2.
 - UX-DR17: Tomt kalenderår: hjulet beholder 12 måneder med «0» og meldingen «Ingen aktiviteter er lagt inn i ‹år›».
 
 **F2 Månedsvisning og dagsoversikt**
@@ -181,7 +181,7 @@ Dette dokumentet bryter ned kravene i PRD-en, UX-spesifikasjonen (DESIGN.md + EX
 - UX-DR29: F6-tilstander: feil format, for stor fil, skannet PDF, ingen aktiviteter, ukjent demo-dokument, feilet analyse/tidsgrense («Prøv igjen» primær, «Lukk»); brukeren blir i tilstanden til egen handling; «Lukk» gir fokus til «Last opp dokument».
 - UX-DR30: Demo-modus-merke fast i toppfeltet på alle flater: «DEMO-MODUS – forhåndsdefinerte forslag, ingen språkmodell» (godkjent av Sebastian 2026-11-22), tekst + stiplet ramme.
 - UX-DR31: Gjennomgangsindikator i F1 og F2: «Gjennomgang pågår: N av M forslag gjenstår» + «Gå til gjennomgangen», ikke lukkbar, aria-live; «Last opp dokument» synlig men utilgjengelig med forklaring.
-- UX-DR32: F7 forslagsoversikt: nummer + kort tittel, behandlingsstatus og separate problemmerker («! 2 må rettes», «? Usikker», «Kilde ikke verifisert», «Ingen kilde»); «Aktiv»-markering; piltaster i listen; kan skjules («Vis alle forslag (15)»), valget huskes i aktiv gjennomgang.
+- UX-DR32: F7 forslagsoversikt: nummer + kort tittel, behandlingsstatus (ikon og tekst, Story 3.11 UX-04) og separate problemmerker («! 2 må rettes», «? Usikker», «Kilde ikke verifisert», «Ingen kilde»), men ingen problemmerker for avviste forslag (Story 3.11, UX-05, **forslag**, ikke godkjent av UX-ansvarlig); «Aktiv»-markering; piltaster i listen; kan skjules («Vis alle forslag (15)»), valget huskes i aktiv gjennomgang.
 - UX-DR33: F7 aktivt forslag: felt og kildeutdrag samtidig; teller «Godkjent · Avvist · Ubehandlet» alltid synlig; «Godkjenn» utilgjengelig med liste over felt og årsak; «Avvis» alltid tilgjengelig; automatisk videre til neste ubehandlede etter valg; ingen sortering/filtrering; ingen «godkjenn alle».
 - UX-DR34: Kildeutdragskort: ett kort per utdrag, ren tekst i panelboks; «Verifisert – Teksten finnes i dokumentet. Det betyr ikke at forslaget er riktig.» / «Ikke verifisert – Teksten ble ikke funnet i dokumentet. Kontroller forslaget selv.» / «Mangler»; aldri «korrekt»/«bekreftet».
 - UX-DR35: «Gå til oppsummering» utilgjengelig med årsak («Kan ikke gå til oppsummering ennå: 8 forslag er ikke behandlet. 1 godkjent forslag har felt som må rettes.»).
@@ -278,6 +278,7 @@ Troppssjefen kan analysere egne (fiktive) dokumenter med Anthropic-språkmodelle
 | 3 | 3.8 | Forkaste gjennomgangen |
 | 3 | 3.9 | Sensorens vei: README og demo fra ren klone |
 | 3 | 3.10 | Tastatur- og tilgjengelighetskontroll av kjerneflyten |
+| 3 | 3.11 | UX-polering av kjerneflyten (forslag, ikke godkjent av gruppen) |
 | 4 | 4.1 | Analysere dokument med Anthropic-språkmodellen |
 | 4 | 4.2 | Tidsgrense, nytt forsøk og feilmeldinger ved analyse |
 | 4 | 4.3 | Robusthet mot ubetrodd innhold og prompt injection |
@@ -1575,6 +1576,8 @@ So that jeg kan kontrollere hvert forslag mot det som faktisk står i dokumentet
 
 ### Story 3.5: Redigere, godkjenne og avvise forslag
 
+> **Endret av Story 3.11 (forslag, ikke godkjent av UX-ansvarlig eller gruppen):** meldingsordlyden i UX-02, ingen problemmerker for avviste forslag (UX-05), fargede knapper (UX-06) og én melding per handling (UX-09). Kriteriene under er ellers uendret; se Story 3.11.
+
 As a troppssjef,
 I want å rette, fylle inn og deretter godkjenne eller avvise hvert forslag for seg,
 So that bare forslag jeg selv har kontrollert og godkjent kan bli aktiviteter.
@@ -1895,7 +1898,71 @@ So that appen kan brukes i planleggingsmøter uten mus og med god lesbarhet.
 
 **Tekniske notater:**
 - Fil for eksempel `docs/tilgjengelighet/sjekkliste-kjerneflyt.md`. Ingen ny produktfunksjonalitet. Sjekklisten kan skrives før Story 3.8 er merget; gjennomføringen krever 3.8.
-- Playwright-test av demo-flyten er «bør» (AR-22) og ikke påkrevd i denne storyen.
+- Playwright-test av demo-flyten er «bør» (AR-22) og ikke påkrevd i denne storyen.### Story 3.11: UX-polering av kjerneflyten
+
+*Forslag, ikke godkjent av UX-ansvarlig (Sebastian) eller gruppen. Kilde: `sprint-change-proposal-2026-12-11-ux-polering.md`. Faglig beslutning av Lars Tellef Risøy 2026-12-11; forutsetter formell godkjenning før merge.*
+
+As a troppssjef,
+I want tydeligere navigering, meldinger og behandlingsstatus i gjennomgangen,
+So that jeg raskere ser hva som må gjøres.
+
+**Krav:** FR-2, FR-6, FR-12, FR-17, FR-21, FR-22, FR-23, FR-24, FR-25, FR-26, NFR-7, UX-DR2, UX-DR3, UX-DR16, UX-DR32, UX-DR33
+**Avhenger av:** Story 3.5, Story 3.6, Story 3.7b (kode merget på `origin/main`). Story 3.9 (PR #30) og 3.10 (PR #31) avhenger av 3.11 bare for sluttverifikasjon, ikke for innhold. Ingen nye avhengigheter (pakker). Ingen endring av PRD, MVP, valideringsregler, vilkår for godkjenning eller lagring.
+
+**Acceptance Criteria:**
+
+**UX-01 Årsnavigering**
+**Given** F1
+**When** årsvelgeren vises
+**Then** den har to knapper («‹ 2025» og «2027 ›») med tilgjengelig navn som inneholder den synlige teksten, og dermed ett tabulatorstopp per retning
+**And** valgt år er tekst med `aria-current`, ikke knapp
+**And** overgang over årsskifte, ingen grenser og fokus på samme posisjon etter bytte er bevart, og månedsnavigeringen er uendret
+
+**UX-02 Feltmeldinger**
+**Given** felt- og problemmeldinger i F4, F7 og serversvar
+**When** de vises
+**Then** de følger tabellen i EXPERIENCE.md › Voice and Tone (korte, handlingsorienterte, «gyldig dato», `!`/`?` og rammetype beholdt)
+**And** for alle testtilfeller gir `valider()` samme `gyldig` og samme `feltstatus[felt].status` som før; bare `arsak`-teksten er endret
+**And** godkjenning og lagring blokkeres som før, og en merknad over grensen forkortes aldri automatisk og meldingen sier at den må kortes ned eller fjernes
+
+**UX-03 Kalenderikon**
+**Given** en datovelgerknapp
+**When** den vises
+**Then** den har et inline SVG-kalenderikon (`aria-hidden`, ingen ny avhengighet), uendret tilgjengelig navn og tastaturstøtte, og er minst 44 px
+
+**UX-04 Behandlingsstatus**
+**Given** oversikten og statuslinjen i aktivt forslag
+**When** status vises
+**Then** «Godkjent» (`#0F5C2E`, ✓), «Avvist» (`#9F141A`, ✕) og «Ubehandlet» (`#525252`, ○) vises med ikon og tekst via tokens i `global.css`
+**And** farge er aldri eneste informasjonsbærer, kontrastberegninger er dokumentert i DESIGN.md, og oransje brukes bare til tastaturfokus
+
+**UX-05 Avviste forslag**
+**Given** et avvist forslag
+**When** oversikten vises
+**Then** det har ingen problemmerker (heller ikke kildemerker), mens ubehandlede og godkjente forslag beholder sine
+**And** detaljvisningen viser feltstatus som før, og omgjøring til godkjent krever fortsatt rettede blokkerende felt
+
+**UX-06 Knapper**
+**Given** F7
+**When** «Godkjenn» og «Avvis» vises
+**Then** «Godkjenn» er grønn med ✓ og tekst, og «Avvis» har rød tekst, rød kant og ✕
+**And** sperret «Godkjenn» ser sperret ut og har synlig årsak, tastaturfokus er synlig på begge, og svart er fortsatt ordinær primærknapp
+
+**UX-07 Automatisk navigering (kontroll)**
+**Given** behandling av forslag i vilkårlig rekkefølge og omgjøring av tidligere valg
+**When** et forslag godkjennes eller avvises
+**Then** neste ubehandlede forslag etter det gjeldende (ellers det første ubehandlede) blir aktivt; dette er allerede implementert og dekkes bare av nye tester
+
+*UX-08 Automatisk overgang til oppsummering: tilføyes i egen commit (C6) for å kunne reverseres alene.*
+
+**UX-09 Én statusmelding**
+**Given** en behandlingshandling i F7
+**When** den er registrert
+**Then** det vises én synlig melding som også er live-region (`role="status"`), uten duplikat for syn eller skjermleser, og uten egen synlig «Alle forslag er behandlet»-linje i tillegg
+
+**Tester:** TDD for automatiske kriterier (se sprint change proposal › Tester). Manuelt (resultat noteres i storyen): kontrast og fokusring i Edge og Chrome på 1920 × 1080, skjermleser, tastaturflyt og visuell kontroll av ikoner.
+
+**Commit-rekkefølge:** C1 dokumentasjon og tokens · C2 UX-01 og UX-03 · C3 UX-04, UX-05 og UX-06 · C4 UX-02 · C5 UX-07 og UX-09 · C6 UX-08 (reverserbar alene).
 
 ## Epic 4: KI-analyse med språkmodellen og kvalitetsmåling
 

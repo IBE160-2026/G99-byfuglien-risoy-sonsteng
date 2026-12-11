@@ -30,6 +30,9 @@
   --color-status-uncertain-line: #3E3E3E;
   --color-disabled-text: #4A4A4A;
   --color-disabled-bg: #E6E6E6;
+  --color-status-approved-text: #0F5C2E;
+  --color-status-rejected-text: #9F141A;
+  --color-status-pending-text: #525252;
 
   /* Typography: system font stack, no web font; weights 400, 600 and 700 only. */
   --font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;

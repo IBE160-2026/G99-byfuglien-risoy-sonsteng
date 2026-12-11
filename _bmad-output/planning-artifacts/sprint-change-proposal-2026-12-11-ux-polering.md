@@ -1,5 +1,5 @@
 ---
-status: draft
+status: draft-approved-for-implementation-on-branch
 date: '2026-12-11'
 title: 'Sprint Change Proposal – UX-polering (Story 3.11)'
 author: 'Utkast skrevet med KI (bmad-correct-course) på oppdrag fra Lars Tellef Risøy'
@@ -7,13 +7,14 @@ scope: moderat – vesentlig endring av vedtatt UX og akseptansekriterier
 baseline: 'origin/main daad55e (11.12.2026)'
 approval:
   faglig_utkast: 'Lars Tellef Risøy 2026-12-11 (egen faglig vurdering, ikke gruppevedtak)'
+  gjennomforing_pa_arbeidsbranch: 'Lars Tellef Risøy 2026-12-11 (gjennomføringsmandat: implementere som forslag på planning/ux-polering-2026-12-11; ikke formell godkjenning fra UX-ansvarlig eller gruppen)'
   ux_ansvarlig: 'ikke gitt (Sebastian Byfuglien)'
   gruppen: 'ikke gitt'
 ---
 
 # Sprint Change Proposal – UX-polering (Story 3.11)
 
-> **Status: draft.** Dokumentet er et forslag. Det er verken godkjent av UX-ansvarlig (Sebastian) eller av gruppen. Ingen styrende dokument (PRD, DESIGN.md, EXPERIENCE.md, epics.md, sprint-status.yaml) er endret. Story 3.11 er ikke opprettet.
+> **Status: forslag, godkjent for gjennomføring på arbeidsbranchen.** Lars Tellef Risøy har 2026-12-11 godkjent at forslaget implementeres på `planning/ux-polering-2026-12-11` (gjennomføringsmandat). Dette er **ikke** formell godkjenning fra UX-ansvarlig (Sebastian) eller gruppen, og ingen slik godkjenning er registrert. Endringene i DESIGN.md, EXPERIENCE.md og epics.md er merket som forslag og gjelder ikke som vedtatt før kapittel 2.2 er godkjent. Story 3.11 er opprettet i `epics.md` som forslag.
 
 ## 1. Utløser og sammendrag
 
