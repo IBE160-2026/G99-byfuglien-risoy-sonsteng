@@ -2,7 +2,7 @@
 
 Kan en person utenfor gruppen, på en maskin uten gruppens nøkler, få appen i gang ved bare å følge [README](../../README.md) og gjennomføre kjerneflyten i demo-modus? Kravet står i Story 3.9 (`_bmad-output/planning-artifacts/epics.md`) og [testplanen §4](../testplan/testplan.md).
 
-**Status C-5: ikke gjennomført.** Kjerneflyten finnes ikke på versjonen forkontrollen under er kjørt på. Ekstern test er planlagt 12.–13.12, når Story 3.7b er merget.
+**Status C-5: ikke gjennomført.** Kjerneflyten (opplasting, gjennomgang, fullføring) er på `main` siden 11.12 (Story 3.3b–3.8, #58). Intern prøve og ekstern test gjenstår; ekstern test er planlagt 12.–13.12. Teknisk forkontroll 11.12 av README-kandidaten (`2a8874a`, Node 24.19.0): `npm ci`, `typecheck`, `build` og demo-oppstart (HTTP 200) gikk; dette er ikke C-5.
 
 ## Regler for føringen
 
