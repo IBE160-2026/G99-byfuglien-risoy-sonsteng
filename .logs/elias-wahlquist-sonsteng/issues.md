@@ -132,3 +132,7 @@
 - [ ] 2026-12-09 [kveld-og-natt](981-2026-12-09-07-30-00-kveld-og-natt-pr-stabel-og-3-8.md) — bmad-code-review og manuell fokus-/skjermleser-sjekk av Story 3.8
 - [ ] 2026-12-09 [kveld-og-natt](981-2026-12-09-07-30-00-kveld-og-natt-pr-stabel-og-3-8.md) — Elias godkjenner kostnad/modell for live `npm run eval`; Lars publiserer eval-fasit v0.3
 - [ ] 2026-12-09 [kveld-og-natt](981-2026-12-09-07-30-00-kveld-og-natt-pr-stabel-og-3-8.md) — KI-loggutkast for natten (`/tmp/ki-logg-utkast-2026-12-09-natt.md`) må kontrolleres før lagring
+- [ ] 2026-12-11 [sluttforing-3-8](980-2026-12-11-14-40-00-sluttforing-3-8-og-ki-logger.md) — annet gruppemedlem kontrollerer/signerer fire nye KI-logger; Elias limer inn manglende prompter (12-09-formiddag, 12-09-natt)
+- [ ] 2026-12-11 [sluttforing-3-8](980-2026-12-11-14-40-00-sluttforing-3-8-og-ki-logger.md) — 4.2: klientens ventetid på 130 s er ikke implementert i klienten
+- [ ] 2026-12-11 [sluttforing-3-8](980-2026-12-11-14-40-00-sluttforing-3-8-og-ki-logger.md) — 4.3: AC7 manuell TEKNISK-03 mot ekte modell gjenstår
+- [ ] 2026-12-11 [sluttforing-3-8](980-2026-12-11-14-40-00-sluttforing-3-8-og-ki-logger.md) — sprint-status.yaml utdatert for 3.3b, 3.4–3.6, 3.7b
