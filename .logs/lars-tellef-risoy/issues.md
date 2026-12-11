@@ -255,6 +255,9 @@
 - [ ] 2026-12-08 [nattokt-sensorens-vei-og-integrasjon](971-2026-12-08-23-12-00-nattokt-sensorens-vei-og-integrasjon.md) — #45 mangler bmad-code-review og godkjenning
 - [ ] 2026-12-08 [nattokt-sensorens-vei-og-integrasjon](971-2026-12-08-23-12-00-nattokt-sensorens-vei-og-integrasjon.md) — #51 til gjennomlesing, med valg av SM-4-dokumenter
 - [ ] 2026-12-08 [nattokt-sensorens-vei-og-integrasjon](971-2026-12-08-23-12-00-nattokt-sensorens-vei-og-integrasjon.md) — KI-loggutkastet i nattarbeid-2026-12-09 venter på kontroll
+- [ ] 2026-12-09 [nfr6-sporanalyse](971-2026-12-09-10-50-00-nfr6-sporanalyse.md) — kalibrere sporanalysen mot manuelle opptak og godkjenne metoden
+- [ ] 2026-12-09 [nfr6-sporanalyse](971-2026-12-09-10-50-00-nfr6-sporanalyse.md) — formell NFR-6-maling (30) pa main etter #22, med scripts/nfr6/maal-spor.mjs
+- [ ] 2026-12-09 [nfr6-sporanalyse](971-2026-12-09-10-50-00-nfr6-sporanalyse.md) — apne PR for test/nfr6-sporanalyse
 - [ ] 2026-12-09 [story-3-7b-klient](970-2026-12-09-12-30-00-story-3-7b-klient.md) — informere Sebastian om overtakelsen av 3.7b og føre den i sprint-plan.md
 - [ ] 2026-12-09 [story-3-7b-klient](970-2026-12-09-12-30-00-story-3-7b-klient.md) — samordne GjennomgangForslag med Sebastian, koble 3.7b i App etter 3.5/3.6, code review, godkjenne ordlyd
 - [ ] 2026-12-09 [story-3-7b-klient](970-2026-12-09-12-30-00-story-3-7b-klient.md) — beslutte utsatte 3.7b-funn (falskt «lagret», planFor); godkjenne #45 (merge etter #22)
