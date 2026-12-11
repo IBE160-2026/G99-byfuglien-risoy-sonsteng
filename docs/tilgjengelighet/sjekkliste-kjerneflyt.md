@@ -472,6 +472,6 @@ Hvert funn (`IB` eller vurdering som krever oppfølging) skal enten være rettet
 
 | Nr. | Punkt | Beskrivelse | Rettet (commit/PR) | Åpent punkt med eier |
 |---|---|---|---|---|
-| FU-01 | F3-10 | «Endringene er lagret.» ble ikke lest opp av Narrator etter redigering (Lars, Edge, 11.12). Mulig avvik fra Story 2.5-kriteriet (aria-live). Årsak ikke undersøkt; leses ved H11 del A | Ikke rettet | Åpent: Lars avgjør om det undersøkes og rettes; eier Lars |
+| FU-01 | F3-10 | «Endringene er lagret.» ble ikke lest opp av Narrator etter redigering (Lars, Edge, 11.12). Mulig avvik fra Story 2.5-kriteriet (aria-live). Årsak ikke undersøkt; leses ved H11 del A | Ikke rettet (ingen kodeendring i v1) | **Kjent, dokumentert avvik i v1** (Lars 11.12.2026). Begrunnelse: ingen kodefeil funnet; samme kode ble lest opp 07.12; meldingen finnes i DOM og er aria-live; tekstbekreftelsen er synlig. Eier: Lars Tellef Risøy. Forslag til senere utbedring: sett meldingen først etter at fokus har landet på «Rediger» (`useEffect` etter `useLayoutEffect`), med reproduksjon i Narrator før og etter |
 | FU-02 | F1/F2/F5-10 | Opprettings- og slettebekreftelse leses med forsinkelse (Narrator leser overskrift og innhold øverst først). Begrensning, ikke kravbrudd | Ingen kodeendring | Forbedringspunkt for senere versjon; eier Sebastian (UX) |
 | FU-03 | | | | |
