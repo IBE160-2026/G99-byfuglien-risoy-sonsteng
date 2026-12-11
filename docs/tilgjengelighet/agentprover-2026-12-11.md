@@ -19,5 +19,9 @@
 
 Begrensninger: axe fanger ikke alt (for eksempel kontrast mot gradienter og tekst i bilder), fokusringens form og annonsering måles ikke, klikkmålskriptet måler elementets bokstav-boks og ikke et eventuelt større treffområde, og F5 og forkastdialogen er ikke nådd.
 
-## Forslag til endring av testmetode (krever Lars' godkjenning)
+## Metodeendring (godkjent av Lars 11.12.2026)
 Sjekklisten krever menneskelig utførelse av kontrast (punkt 03), klikkmål (07) og gråtoner (06) per flate. Forslag: godta de automatiserte resultatene over (axe-kontrast, målt klikkmålshøyde) som bevis for 03 og 07 på de dekkede flatene, med Lars' menneskelige gjennomgang av resultatdokumentet og stikkprøve i DevTools på ett punkt per nettleser, og la gråtonene (06) kontrolleres av Lars ved å gå gjennom skjermbildene. Uten godkjenning står 03, 06 og 07 uendret som menneskelige kontroller.
+
+**Godkjent av Lars 11.12.2026:** Automatisert kontrastmåling og måling av klikkmål godtas som verifikasjonsmetode der målegrunnlaget er tilstrekkelig, supplert med menneskelige stikkprøver. Agentprøver dokumenteres som automatiserte kontroller, ikke menneskelige resultater. Gråtoner og skalering kontrolleres samlet gjennom skjermbildene. Ekte projektortest utelates som supplerende testdybde; obligatoriske krav til storskjerm og nettleserstikkprøver beholdes. Kontroll A, B, Sebastians M1–M7 og A1 gjenbrukes. Gjenstående Narrator-kontroll begrenses til udekkede obligatoriske kriterier.
+
+Gjelder bare flatene som er dekket (F1–F4, F6–F8). F5 og forkastdialogen i F8 er ikke dekket av agentprøven og må kontrolleres av Lars (stikkprøve).
