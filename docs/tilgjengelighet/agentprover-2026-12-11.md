@@ -3,7 +3,7 @@
 **Status:** Dette er automatiserte prøver kjørt av en KI-agent (Claude Code) i ekte nettlesere. De er **ikke** menneskelige kontroller og er **ikke** ført som bestått i `sjekkliste-kjerneflyt.md` (avsnitt 1 i sjekklisten: «Prøver en KI-agent har gjort føres aldri her»). De er bevisgrunnlag for Lars' menneskelige kontroll og for en eventuell godkjent metodeendring (se nederst).
 
 ## Oppsett
-- Bygg: `main` `daad55e` (demo-modus, planfil `FIKTIV-20-aktiviteter-sju-kategorier.json`, kopi), Node 24.19.0.
+- Bygg: commit `8f8118d` (branchen for #62, appkode som `main` `daad55e` pluss dokumentasjon; demo-modus, planfil `FIKTIV-20-aktiviteter-sju-kategorier.json`, kopi), Node 24.19.0.
 - Nettlesere: Edge 158.0.4370.61 og Chrome 159.0.8154.58 (Playwright, headless).
 - Størrelser (CSS-piksler): 1920 × 1080; 1536 × 864 (tilsvarer 125 % skalering); 960 × 540 (tilsvarer 200 % skalering). Skalering er simulert med viewport, ikke Windows-skalering.
 - Flater: F1 (årsvisning), F2 (månedsvisning), F3 (aktivitetsdetaljer), F4 (skjema med feil), F6 (opplasting), F7 (gjennomgang, også etter godkjenning), F8 (oppsummering). F5 (sletting) og forkastdialogen i F8 ble ikke nådd av skriptet (selektorfeil i agentens skript); de er ikke dekket.
