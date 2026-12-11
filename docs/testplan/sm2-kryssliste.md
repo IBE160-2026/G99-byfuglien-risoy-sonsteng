@@ -105,7 +105,7 @@ Grunnlag: hvilke stories som er merget på `main` (alle unntatt 3.9 og 3.10, som
 | NFR-5 | Delvis | Alle stories merget; ingen automatisk test funnet ved søk på krav-id |
 | NFR-6 | Delvis | Alle stories merget og tester nevner kravet; manuell kontroll ikke ført: Sjekklisten avsnitt 9 |
 | NFR-7 | Avventer | Story ikke merget: 3.10 (åpen PR) |
-| NFR-8 | Avventer | Story ikke merget: 3.9, 3.10 (åpen PR) |
+| NFR-8 | Delvis, avventer merge av 3.9 og 3.10 | Edge og Chrome: tastaturgjennomgang og automatiske målinger ført i 3.10 (#31, 11.12). Firefox: automatisk stikkprøve S-01–S-06 (agentprøve, Firefox 159.0). **Safari: ikke gjennomført, Mac ikke tilgjengelig (begrensning, Lars 11.12.2026).** Projektor/storskjerm: ikke gjennomført, utelatt som supplerende (Story 3.10 krever føring som «ikke gjennomført med begrunnelse»). Story ikke merget: 3.9, 3.10 (åpen PR) |
 | NFR-9 | Delvis | Alle stories merget og tester nevner kravet; manuell kontroll ikke ført: Manuell kontroll mot ekte modell (4.3) |
 | NFR-10 | Delvis | Alle stories merget; ingen automatisk test funnet ved søk på krav-id |
 | C-1 | Avventer | Story ikke merget: 3.9 (åpen PR) |
