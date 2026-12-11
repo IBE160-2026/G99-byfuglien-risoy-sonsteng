@@ -72,7 +72,7 @@ Besluttet av Lars Tellef Risøy 2026-12-02.
 | N1 | Bytte kalenderår i årsvisningen | årshjulet viser det nye året med antall og kategorier |
 | N2 | Zoome fra årsvisning til månedsvisning | månedsrutenettet med aktivitetene er tegnet |
 | N3 | Zoome fra månedsvisning tilbake til årsvisning | hele årshjulet er tegnet |
-| N4 | Neste og forrige måned, også over årsskiftet | den nye måneden med aktivitetene er tegnet |
+| N4 | Neste måned over årsskiftet (des 2026 → jan 2027), forrige måned over årsskiftet (jan 2027 → des 2026) og ett ordinært månedsskifte (des → nov 2026) | den nye måneden med aktivitetene er tegnet |
 | N5 | Åpne en aktivitet | aktivitetsdetaljene vises med alt innhold |
 
 **Omfang:** tre målinger per navigasjonstype i både Edge og Chrome, totalt 5 × 3 × 2 = 30 målinger.
