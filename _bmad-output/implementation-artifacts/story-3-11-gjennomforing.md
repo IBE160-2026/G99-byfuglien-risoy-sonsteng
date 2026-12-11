@@ -37,7 +37,17 @@ UX-ansvarlig (Sebastian) eller gruppen er registrert.** Lars Tellef Risøy har g
 
 ## 3. Åpne beslutningspunkter til Lars
 
-(Fylles ut etter kodegjennomgang – se rapport.)
+| ID | Beslutningspunkt | Alternativer | Anbefaling | Konsekvens | Blokkerer? |
+|---|---|---|---|---|---|
+| B1 | F8 har to nesten like tellelinjer: «N godkjent · M avvist» og «N aktiviteter lagres · M forslag forkastes» (kodegjennomgangen: redundant) | a) behold begge (følger UX-08-kriteriet bokstavelig) b) slå sammen til én linje | a) til Sebastian har sett F8; kan slås sammen uten funksjonell risiko | Bare tekst i `Oppsummering.tsx` og noen tester | Nei |
+| B2 | Skal UX-08 (auto-F8) med i samme PR som resten, eller utsettes? | a) med (C6 + C6b, reverserbar) b) revert C6b og C6 før merge hvis gruppen ikke vedtar | a); gruppevedtak kreves uansett for endret flyt F7→F8 | Revert: `git revert 05f8717 448dc54` | Ja for merge, ikke for annet arbeid |
+| B3 | Fokusring mot grønn/rød knapp og kontrast for ikoner/kanter er ikke målt | a) manuell måling (testinstruks 7 og 15) b) legge til ekstra kantlinje | a) | Tokens justeres ved behov | Ja for «ferdig» (manuell verifikasjon) |
+| B4 | Månedsnavigering og datovelger bruker fortsatt ◀/▶ (utenfor UX-01) | a) uendret (som i forslaget) b) samme mønster | a) | Ingen | Nei |
+| B5 | «Usikker merknad» i stedet for «merknader» (R1) | a) merknad b) bokstavelig | a) | Bare tekst | Nei |
+
+## 3b. Uavhengig kodegjennomgang
+
+Utført av en separat agent i fersk kontekst (generell agent, ikke et annet gruppemedlem – det gjenstår derfor en menneskelig review i tillegg, jf. AGENTS.md «helst av et annet gruppemedlem»). Ingen kritiske funn. Ett viktig funn: foreldet F8-melding kunne vises ved manuell åpning etter besøk i årshjulet (rettet i C6b `05f8717`, med test). Mindre funn: dobbel tellelinje (B1), ekstra tilstand for live-region (akseptert), kommentar om rene endringsfunksjoner (lagt inn), ◀/▶ utenfor omfang (B4). Ingen funn i tilgjengelighet, `valider()`-semantikk eller regresjon (søk etter gamle tekster).
 
 ## 4. Formelle godkjenninger som gjenstår (ikke gitt)
 

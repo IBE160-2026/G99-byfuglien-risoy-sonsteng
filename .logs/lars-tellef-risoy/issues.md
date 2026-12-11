@@ -277,3 +277,6 @@
 - [ ] 2026-12-11 [ux-polering-story-3-11](967-2026-12-11-21-15-00-ux-polering-story-3-11.md) — Egen økt for BMAD-statusavviket (3.7b og andre merget, men registrert backlog/review)
 - [x] 2026-12-11 [ux-polering-story-3-11](967-2026-12-11-21-15-00-ux-polering-story-3-11.md) — KI-logg for UX-poleringsøkten: kontrollert av Lars og lagret i docs/ki-logg/2026-12-11-ux-polering-story-3-11-forslag.md (løst 2026-12-11)
 - [ ] 2026-12-11 [ux-polering-story-3-11](967-2026-12-11-21-15-00-ux-polering-story-3-11.md) — KI-loggen 2026-12-11-ux-polering-story-3-11-forslag: kontroll fra et annet gruppemedlem i PR-reviewen er utestående; ChatGPT-promptene er ikke gjengitt (ikke i øktens historikk)
+- [ ] 2026-12-11 [ux-polering-story-3-11](967-2026-12-11-21-15-00-ux-polering-story-3-11.md) — Lars: beslutningene B1–B5 og manuell testinstruks i `_bmad-output/implementation-artifacts/story-3-11-gjennomforing.md`
+- [ ] 2026-12-11 [ux-polering-story-3-11](967-2026-12-11-21-15-00-ux-polering-story-3-11.md) — Menneskelig code review av PR #64 (annet gruppemedlem) og formelle godkjenninger (Sebastian: UX-tekster/tokens/knapper; gruppen: UX-08 og Story 3.11)
+- [ ] 2026-12-11 [ux-polering-story-3-11](967-2026-12-11-21-15-00-ux-polering-story-3-11.md) — KI-logg for gjennomføringsøkten (utkast må kontrolleres før lagring)
