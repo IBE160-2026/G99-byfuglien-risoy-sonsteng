@@ -57,6 +57,11 @@ Vurdering: **ingen konkrete rettelser kreves for UX-godkjenning, forutsatt at M7
 
 **Status A1 (10.12.2026, Sebastian):** Analysen er akseptert som foreløpig vurdering. Overføres til Lars via denne pakken for målrettet verifikasjon med treg nettverksforbindelse (Edge DevTools → Network → Slow 3G). Ingen kunstig forsinkelse i produksjonskoden uten faglig begrunnelse. M1–M6 godkjent; M7 delvis godkjent med A1 som eneste registrerte avvik. Sebastians endelige UX-godkjenning av #58 avventer A1.
 
+**Verifikasjon A1 (11.12.2026, Lars Tellef Risøy):** Utført på integrasjonsbygget `184691b` (#58) i Edge med Narrator og nettverksprofilen 3G (`npm run demo`, port 3010). Observasjon (Lars' egen): Narrator annonserte lagring ved fullføring og leste opp «6 aktiviteter lagret» etter gjennomført lagring. Teksten «Lagrer …» er ikke registrert som separat observert.
+- **Vurdering (Lars):** A1 bestått under forsinket lagring. Resultatet underbygger hypotesen om at den manglende annonseringen ved normal hastighet skyldes rask lagring, men årsaken er ikke endelig bevist.
+- **Anbefaling (Lars):** A1 lukkes uten kodeendring, forutsatt Sebastians endelige UX-godkjenning.
+- **Status:** Sebastians endelige UX-godkjenning er **ikke innhentet**. #58 er ikke merget.
+
 ## 4. Ikke lokalisert (ikke konstruert)
 
 - **B2 fra #13:** Ikke dokumentert og ikke bekreftet gjennomført. Registreres ikke som bestått.
