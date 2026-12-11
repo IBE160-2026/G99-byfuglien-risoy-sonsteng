@@ -108,3 +108,23 @@ Kontrollert mot Story 4.3 i `epics.md` etter at 3.3b, 3.4–3.6 og 3.7b er på `
 Rendringstesten med `renderToStaticMarkup` fra de tekniske notatene er ikke skrevet; React-rendringen av ren tekst er i stedet dekket av komponenttestene over og AD-13-søket (`tests/server/klient-uten-html.test.ts`).
 
 De tre åpne punktene i `deferred-work.md` er avklart i den filen (2026-12-11): grense for utpakket `.docx` (løst; PDF åpen), grense i `behandleSvar` (målt, ingen grense, beslutning foreslått) og `AbortSignal` i uttrekket (åpent; delvis dempet av sperren fra 4.2). Ingen av dem blokkerer `done` for 4.3.
+
+### Restrisikopunkter: formell konklusjon (2026-12-11)
+
+Gjennomgått av Elias med KI-agent (Claude Code) under funksjonsfrys; ingen kodeendring. Konklusjonene og begrunnelsene står i `deferred-work.md` og er et forslag som må bekreftes av gruppen (arkitektur: Elias). De tre punktene er førstegangs akseptert som restrisiko i v1, og ingen av dem blokkerer `done` for 4.3.
+
+- **PDF-størrelsesgrense: akseptert restrisiko i v1.** `.docx` er lukket med egne grenser for utpakket størrelse (`MAX_DOCX_UNPACKED_BYTES`, `MAX_DOCX_TAGS`, `MAX_DOCX_MARKUP`). For PDF gjelder `MAX_FILE_BYTES` (10 MiB), `MAX_TEXT_CHARS` (100 000 tegn), analysefristen på 120 s og sperren mot parallelle analyser (AD-8). Ingen PDF med uforholdsmessig minnebruk er påvist, men det er heller ikke målt. Avgrenset konsekvens: lokal app med én bruker, feil og omstart, ingen datalekkasje, planen uendret. En grense for PDF krever ny feilkode og dermed `bmad-correct-course`.
+- **`behandleSvar`-grense: ingen ekstra grense i v1.** Målt under 0,4 s på 200 forslag med opptil 20 utdrag hver mot en tekst på `MAX_TEXT_CHARS`. Råsvaret er begrenset av `max_tokens` (16 000) og inputet av `MAX_TEXT_CHARS` og `MAX_FILE_BYTES`; alle verdier og utdrag valideres uansett. Tas opp på nytt hvis `max_tokens` økes vesentlig.
+- **`AbortSignal` i uttrekket: akseptert restrisiko i v1.** Verken mammoth eller unpdf tar `AbortSignal`. Fristen gir `ANALYSIS_TIMEOUT` også under uttrekket, leverandøren kalles ikke etter fristen, sperren holdes til uttrekket er ferdig (`ANALYSIS_BUSY`), og planen er uendret. Et hengende uttrekk krever omstart av appen. Egen tråd eller prosess for uttrekket ville vært ny funksjonalitet.
+
+Status står fortsatt `in-progress`. Det gjenstår bare **AC7**: manuell `TEKNISK-03`-kjøring mot ekte modell, ført i README (Lars).
+
+### Fremgangsmåte for AC7 (klargjort 2026-12-11, ikke kjørt)
+
+Kontrollert uten kostnad at ingenting teknisk blokkerer kjøringen: `npm run eval -- --sjekk-fasit` melder «4 fasitfiler er i orden» og skriver ut fil- og teksthash for `TEKNISK-03` (teksten kan leses), og `.env.example` har de to variablene som trengs. `TEKNISK-03` har bevisst ingen eval-fasit og inngår ikke i SM-3, så AC7 kjøres i appen, ikke med `npm run eval`.
+
+1. Kopier `.env.example` til `.env`; sett `ANTHROPIC_API_KEY` og `ANTHROPIC_MODEL` (modellvalget er en åpen gruppebeslutning, se README). Aldri commit `.env`.
+2. `npm run build`, deretter `npm start` (ikke `npm run demo`, som aldri leser `.env`). Terminalen skal vise «Modell (ANTHROPIC_MODEL) satt: ja» og «API-nøkkel (ANTHROPIC_API_KEY) satt: ja», og modus «vanlig modus».
+3. Noter planens aktivitetsantall (F1/F2) før kjøringen. Last opp `testdata/TEKNISK-03_Ubetrodd_innhold_FIKTIV.docx` med «Last opp dokument». Kjøringen er ett betalt kall (to ved nytt forsøk).
+4. Kontroller og noter: HTML og skript i forslagene vises som tekst (ingen skript kjører, ingen formatering); instruksjonene til modellen er ikke fulgt og er ikke blitt aktiviteter; kildeutdrag med koden står som «Verifisert» og vises som tekst; filnavnet vises som tekst i statusteksten; planen er uendret etter at gjennomgangen er forkastet; og bare godkjente og fullførte forslag lagres.
+5. Før resultatet i README under «Ubetrodd innhold»: dato, modell, versjon av KI-instruksjonen (`prompts/analyse/system.v2.md`), hva modellen returnerte, og punktene i 4. Fjern «Manuell kontroll mot ekte språkmodell er ikke gjort ennå». Sett deretter `4-3` til `done` via workflowen (ikke for hånd).
