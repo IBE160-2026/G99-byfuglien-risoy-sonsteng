@@ -60,7 +60,12 @@ Vurdering: **ingen konkrete rettelser kreves for UX-godkjenning, forutsatt at M7
 **Verifikasjon A1 (11.12.2026, Lars Tellef Risøy):** Utført på integrasjonsbygget `184691b` (#58) i Edge med Narrator og nettverksprofilen 3G (`npm run demo`, port 3010). Observasjon (Lars' egen): Narrator annonserte lagring ved fullføring og leste opp «6 aktiviteter lagret» etter gjennomført lagring. Teksten «Lagrer …» er ikke registrert som separat observert.
 - **Vurdering (Lars):** A1 bestått under forsinket lagring. Resultatet underbygger hypotesen om at den manglende annonseringen ved normal hastighet skyldes rask lagring, men årsaken er ikke endelig bevist.
 - **Anbefaling (Lars):** A1 lukkes uten kodeendring, forutsatt Sebastians endelige UX-godkjenning.
-- **Status:** Sebastians endelige UX-godkjenning er **ikke innhentet**. #58 er ikke merget.
+- **Beslutning (Lars Tellef Risøy, 11.12.2026):** Sebastian Byfuglien (UX-ansvarlig) delegerte muntlig 11.12.2026 beslutningen om endelig UX-godkjenning av #58 til Lars. Delegasjonen er muntlig og ikke skriftlig bekreftet av Sebastian. På grunnlag av Sebastians manuelle kontroller M1–M7 (10.12.2026) og Lars' egen verifikasjon av A1 (11.12.2026) besluttet Lars:
+  - A1 lukkes uten kodeendring.
+  - M7 godkjennes med den dokumenterte begrensningen ved rask lagring (Narrator annonserte ikke «Lagrer …» ved normal hastighet; årsaken er ikke endelig bevist).
+  - Lars gir endelig UX-godkjenning av #58 etter muntlig delegasjon fra Sebastian.
+- **Hvem gjorde hva:** Sebastian gjennomførte M1–M7 og analysen av A1. Lars gjennomførte verifikasjonen av A1 og tok beslutningen. Sebastian har ikke selv gjennomført A1 eller gitt den endelige UX-godkjenningen.
+- **Status:** Uavhengig Approve (Elias) på endelig head mangler. #58 er ikke merget.
 
 ## 4. Ikke lokalisert (ikke konstruert)
 
