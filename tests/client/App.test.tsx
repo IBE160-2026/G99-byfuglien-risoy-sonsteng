@@ -318,13 +318,13 @@ describe('F1: tegnforklaring', () => {
 });
 
 describe('F1: kalenderår', () => {
-  it('bytter hjul og velger med ◀, ▶ og nabotallene, uten nye kall', async () => {
+  it('bytter hjul og velger med årsknappene (‹ og ›), uten nye kall', async () => {
     await start();
     for (const [knapp, ar] of [
       [() => forrige(), '2025'],
       [() => neste(), '2026'],
-      [() => within(velger()).getByRole('button', { name: '2027' }), '2027'],
-      [() => within(velger()).getByRole('button', { name: '2026' }), '2026'],
+      [() => neste(), '2027'],
+      [() => forrige(), '2026'],
     ] as const) {
       fireEvent.click(knapp());
       expect(valgtAr()).toBe(ar);
