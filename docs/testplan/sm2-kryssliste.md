@@ -44,16 +44,16 @@ Testplanen avsnitt 8. Generert 2026-12-08 fra `epics.md`, `sprint-status.yaml` o
 | NFR-3 | Analysen henger ikke | 4.2 (merget), 4.4 (merget) | `server/analyse-frist.test.ts`, `server/analyze-frist.test.ts` |  |  |
 | NFR-4 | Forståelige meldinger | 1.2 (merget), 1.3 (merget), 1.5 (merget), 1.6 (merget), 2.5 (merget), 2.6 (merget), 3.3a (merget), 3.3b (merget), 3.5 (merget), 3.7a (merget), 3.7b (merget), 4.2 (merget) | `server/activities.test.ts`, `shared/feilkoder.test.ts` |  |  |
 | NFR-5 | Synlig fremdrift under analyse | 3.3b (merget) |  |  |  |
-| NFR-6 | Delvis | 30 formelle automatiske målinger kjørt 11.12.2026 (Edge 158, Chrome 159, 300 aktiviteter): høyeste 88,6 ms, alle under 1 s (#62, resultat ikke vurdert av menneske; metode vedtatt av Lars, testplan §3.2). Gjenstår: Lars' vurdering og føring i sjekklisten avsnitt 9; Story 4.2 (klientfrist) berører ikke målt flyt, rekjøres bare hvis diffen rører delt `App`-tilstand |
-| NFR-7 | Delvis | Tastatur og fokus: menneskelig kontroll i Edge og Chrome (F1–F8, ingen avvik, Lars 11.12); kontrast og klikkmål målt automatisk med axe-core i Edge og Chrome (0 brudd, 0 mål under 44 px, godkjent av Lars som metode); gråtoner og skalering kontrollert av Lars. Narrator: delvis (F3-10 avvik **FU-01**, kjent og dokumentert avvik i v1; **FU-02** forsinket opplesing, begrensning). Sjekkliste i #31 (åpen PR, venter på review av Elias) |
+| NFR-6 | Responsiv navigasjon (bytte år, zoom, månedsnavigasjon, åpne aktivitet) under 1 s | 1.3 (merget), 2.1 (merget), 2.4 (merget) | `server/nfr6-testdata.test.ts` | Sjekklisten avsnitt 9 |  |
+| NFR-7 | Grunnleggende tilgjengelighet i kjerneflyten | 1.1 (merget), 1.3 (merget), 1.4 (merget), 1.5 (merget), 1.6 (merget), 2.1 (merget), 2.2 (merget), 2.3 (merget), 2.4 (merget), 2.5 (merget), 2.6 (merget), 3.3b (merget), 3.4 (merget), 3.5 (merget), 3.6 (merget), 3.8 (merget), 3.10 (PR åpen, ikke merget) | `client/AnalyseF6.test.tsx` | Sjekklisten (3.10) |  |
 | NFR-8 | PC og storskjerm/projektor | 1.1 (merget), 3.9 (PR åpen, ikke merget), 3.10 (PR åpen, ikke merget) |  | Sjekklisten (3.10) |  |
-| NFR-9 | Delvis | Alle stories merget og tester nevner kravet; manuell kontroll mot ekte modell (TEKNISK-03) venter på modellvalg og kostnadsgodkjenning, se `docs/testplan/live-eval-og-teknisk-03-klargjoring.md` (på `docs/live-eval-klargjoring-2026-12-12`) |
+| NFR-9 | Ubetrodd innhold | 2.2 (merget), 2.3 (merget), 2.4 (merget), 3.2 (merget), 3.3a (merget), 3.3b (merget), 3.4 (merget), 4.1 (merget), 4.3 (merget) | `client/AnalyseF6.test.tsx`, `server/forslag.test.ts`, `server/klient-uten-html.test.ts`, `server/ubetrodd-innhold.test.ts` | Manuell kontroll mot ekte modell (4.3) |  |
 | NFR-10 | Automatiske tester uten API-nøkkel for | 1.2 (merget), 2.1 (merget), 2.2 (merget), 3.1 (merget), 3.2 (merget), 3.3a (merget), 3.7a (merget), 4.1 (merget), 4.2 (merget), 4.3 (merget) |  |  |  |
-| C-1 | Delvis | Bare fiktive dokumenter i `testdata/` (merget). README og C-5-dokumentasjon i #30 (åpen PR) |
+| C-1 | Kun fiktive dokumenter og testdata | 3.1 (merget), 3.9 (PR åpen, ikke merget), 4.3 (merget), 4.4 (merget) | `server/demo-manifest.test.ts`, `server/kontrolldokumenter.ts`, `server/manifest-kontroll.ts`, `server/merkekontroll.ts` | Gjennomgang av `testdata/` |  |
 | C-2 | Én ekstern språkmodell via API (Anthropic, AD-9) | 4.1 (merget), 4.4 (merget) |  |  |  |
 | C-3 | Til språkmodellen sendes bare dokumenttekst, kategorikontekst og instruksjoner | 3.1 (merget), 3.3a (merget), 4.1 (merget), 4.3 (merget) | `server/anthropic-adapter.test.ts`, `server/demo-adapter.test.ts`, `server/demo-skript.test.ts`, `server/ubetrodd-innhold.test.ts` |  |  |
-| C-4 | Delvis | `.env` er git-ignorert og `.env.example` uten verdier (merget); ingen nøkkel i repo. Ren-klone-bekreftelsen ligger i #30 (åpen PR) |
-| C-5 | Delvis | Intern prøve fra ren klone bestått 11.12.2026 (Lars, Edge 158, Node 24.19.0; dokumentert i #30). **Ekstern C-5 gjenstår** (skjema finnes) og er et separat resultat; #30 er ikke merget |
+| C-4 | Hemmeligheter i miljøvariabler, aldri i Git | 1.1 (merget), 3.9 (PR åpen, ikke merget), 4.1 (merget), 4.4 (merget) |  | Historikkontroll i C-5-dokumentet |  |
+| C-5 | Kjørbar lokalt etter README uten gruppens nøkler | 3.1 (merget), 3.9 (PR åpen, ikke merget) |  | `docs/etterproving/c5-demo-fra-ren-klone.md` |  |
 | C-6 | Lokal enkeltbrukerløsning uten innlogging | 1.1 (merget) |  |  |  |
 | C-7 | Dokument, dokumenttekst og kildeutdrag lagres ikke | 3.3a (merget), 3.7a (merget), 3.7b (merget) | `server/analyse-ingen-skriving.test.ts`, `server/analyze-http.test.ts` |  |  |
 | C-8 | Brukergrensesnitt på norsk bokmål | 1.1 (merget) |  | Gjennomgang i SM-1 |  |
@@ -103,20 +103,20 @@ Grunnlag: hvilke stories som er merget på `main` (alle unntatt 3.9 og 3.10, som
 | NFR-3 | Verifisert (automatisk) | Alle stories merget og tester nevner kravet |
 | NFR-4 | Verifisert (automatisk) | Alle stories merget og tester nevner kravet |
 | NFR-5 | Delvis | Alle stories merget; ingen automatisk test funnet ved søk på krav-id |
-| NFR-6 | Delvis | Alle stories merget og tester nevner kravet; manuell kontroll ikke ført: Sjekklisten avsnitt 9 |
-| NFR-7 | Avventer | Story ikke merget: 3.10 (åpen PR) |
+| NFR-6 | Delvis | 30 formelle automatiske målinger kjørt 11.12.2026 (Edge 158, Chrome 159, 300 aktiviteter): høyeste 88,6 ms, alle under 1 s (#62, resultat ikke vurdert av menneske; metode vedtatt av Lars, testplan §3.2). Gjenstår: Lars' vurdering og føring i sjekklisten avsnitt 9; Story 4.2 (klientfrist) berører ikke målt flyt, rekjøres bare hvis diffen rører delt `App`-tilstand |
+| NFR-7 | Delvis | Tastatur og fokus: menneskelig kontroll i Edge og Chrome (F1–F8, ingen avvik, Lars 11.12); kontrast og klikkmål målt automatisk med axe-core i Edge og Chrome (0 brudd, 0 mål under 44 px, godkjent av Lars som metode); gråtoner og skalering kontrollert av Lars. Narrator: delvis (F3-10 avvik **FU-01**, kjent og dokumentert avvik i v1; **FU-02** forsinket opplesing, begrensning). Sjekkliste i #31 (åpen PR, venter på review av Elias) |
 | NFR-8 | Delvis, avventer merge av 3.9 og 3.10 | Edge og Chrome: tastaturgjennomgang og automatiske målinger ført i 3.10 (#31, 11.12). Firefox: automatisk stikkprøve S-01–S-06 (agentprøve, Firefox 159.0). **Safari: ikke gjennomført, Mac ikke tilgjengelig (begrensning, Lars 11.12.2026).** Projektor/storskjerm: ikke gjennomført, utelatt som supplerende (Story 3.10 krever føring som «ikke gjennomført med begrunnelse»). Story ikke merget: 3.9, 3.10 (åpen PR) |
-| NFR-9 | Delvis | Alle stories merget og tester nevner kravet; manuell kontroll ikke ført: Manuell kontroll mot ekte modell (4.3) |
+| NFR-9 | Delvis | Alle stories merget og tester nevner kravet; manuell kontroll mot ekte modell (TEKNISK-03) venter på modellvalg og kostnadsgodkjenning, se `docs/testplan/live-eval-og-teknisk-03-klargjoring.md` (på `docs/live-eval-klargjoring-2026-12-12`) |
 | NFR-10 | Delvis | Alle stories merget; ingen automatisk test funnet ved søk på krav-id |
-| C-1 | Avventer | Story ikke merget: 3.9 (åpen PR) |
+| C-1 | Delvis | Bare fiktive dokumenter i `testdata/` (merget). README og C-5-dokumentasjon i #30 (åpen PR) |
 | C-2 | Delvis | Alle stories merget; ingen automatisk test funnet ved søk på krav-id |
 | C-3 | Verifisert (automatisk) | Alle stories merget og tester nevner kravet |
-| C-4 | Avventer | Story ikke merget: 3.9 (åpen PR) |
-| C-5 | Avventer | Story ikke merget: 3.9 (åpen PR) |
+| C-4 | Delvis | `.env` er git-ignorert og `.env.example` uten verdier (merget); ingen nøkkel i repo. Ren-klone-bekreftelsen ligger i #30 (åpen PR) |
+| C-5 | Delvis | Intern prøve fra ren klone bestått 11.12.2026 (Lars, Edge 158, Node 24.19.0; dokumentert i #30). **Ekstern C-5 gjenstår** (skjema finnes) og er et separat resultat; #30 er ikke merget |
 | C-6 | Delvis | Alle stories merget; ingen automatisk test funnet ved søk på krav-id |
 | C-7 | Verifisert (automatisk) | Alle stories merget og tester nevner kravet |
 | C-8 | Delvis | Alle stories merget; ingen automatisk test funnet ved søk på krav-id; manuell kontroll ikke ført: Gjennomgang i SM-1 |
 
-Sammendrag (oppdatert 12.12.2026): Verifisert (automatisk) 23, Delvis 27, Avventer 4 av 54 krav.
+Sammendrag (oppdatert 12.12.2026): Verifisert (automatisk) 23, Delvis 25, Avventer 0 av 48 krav.
 
 **Forhold rutenettet ikke fanger:** NFR-6 hviler på formell måling (automatisert metode godkjent, kjøres etter at samlet produkt er på `main`); NFR-7 og NFR-8 krever sjekklisten i 3.10; C-5 krever ekstern prøve; FR-12 og FR-13 henger på 1.4 (merget; projektorkontroll F9 ikke gjort); SM-1 og SM-4 er menneskelige tester som ikke er gjennomført.
