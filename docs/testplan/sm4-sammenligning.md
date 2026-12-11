@@ -1,6 +1,6 @@
 # SM-4: sammenligning med Excel
 
-**Utkast 2026-12-08 (KI-assistert), ikke godkjent av testplaneieren.** Testplanen avsnitt 6. Planlagt 14.12, etter 3.7b.
+**Utkast 2026-12-08 (KI-assistert), ikke godkjent av testplaneieren.** Testplanen avsnitt 6. Planlagt 14.12. 3.7b er merget (11.12, #58); gjennomgang og fullføring i appen finnes. Fasit: `testdata/eval/` (TEST-01 og TEST-03, fasit v0.3).
 
 ## Oppgavetekst til deltakeren
 

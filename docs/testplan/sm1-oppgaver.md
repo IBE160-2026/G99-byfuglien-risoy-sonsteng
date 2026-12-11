@@ -1,6 +1,6 @@
 # SM-1: hele arbeidsflyten uten veiledning
 
-**Utkast 2026-12-08 (KI-assistert), ikke godkjent av testplaneieren.** Testplanen avsnitt 5. Gjennomføres etter at 3.7b er merget, helst 14.12.
+**Utkast 2026-12-08 (KI-assistert), ikke godkjent av testplaneieren.** Testplanen avsnitt 5. 3.7b er merget (11.12, #58). Gjennomføres helst 14.12, etter rettinger fra C-5.
 
 ## Til observatøren (vises ikke deltakeren)
 
