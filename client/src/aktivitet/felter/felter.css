@@ -1,0 +1,100 @@
+/* Field with label and field message (DESIGN.md). Uses only the tokens from styles/global.css. */
+
+.felt-gruppe {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.felt-gruppe__etikett {
+  font: var(--font-label);
+}
+
+.felt-gruppe__ramme {
+  display: grid;
+  gap: var(--space-2);
+}
+
+/* «Må rettes»: 4 px solid frame around the field and its message. */
+.felt-gruppe__ramme--feil {
+  padding: var(--space-2);
+  background: var(--color-status-blocking-bg);
+  border: 4px solid var(--color-status-blocking-line);
+  border-radius: var(--radius-md);
+}
+
+/* «Kontroller» (Story 3.5): 1 px dashed frame, not blocking; told apart from «Må rettes» without colour. */
+.felt-gruppe__ramme--usikker {
+  padding: var(--space-2);
+  background: var(--color-status-uncertain-bg);
+  border: 1px dashed var(--color-status-uncertain-line);
+  border-radius: var(--radius-md);
+}
+
+.felt-gruppe__kontrollmelding {
+  margin: 0;
+  color: var(--color-status-uncertain-text);
+  font: var(--font-label);
+  overflow-wrap: anywhere;
+}
+
+/* The counter under the notes; typography and colour from .metadata. */
+.felt-gruppe__teller {
+  margin: 0;
+  text-align: right;
+}
+
+.felt-gruppe__melding {
+  margin: 0;
+  color: var(--color-status-blocking-text);
+  font: var(--font-label);
+  overflow-wrap: anywhere;
+}
+
+.felt-gruppe__kontroll {
+  width: 100%;
+  min-width: 0;
+  min-height: var(--space-target-min);
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-background);
+  color: var(--color-text);
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-md);
+  font: var(--font-body);
+}
+
+.felt-gruppe__kontroll--flerlinje {
+  resize: vertical;
+}
+
+.felt-gruppe__datorad {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.felt-gruppe__velgerknapp {
+  flex: none;
+  width: var(--space-target-min);
+  min-height: var(--space-target-min);
+  background: var(--color-background);
+  color: var(--color-text);
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-md);
+  font: var(--font-body);
+  cursor: pointer;
+}
+
+/* Locked while a save is unresolved: grey fill and dashed line, so it is seen
+   without colour, next to the visible reason. */
+.felt-gruppe__kontroll[readonly],
+.felt-gruppe__kontroll[aria-disabled="true"],
+.felt-gruppe__velgerknapp[aria-disabled="true"] {
+  background: var(--color-disabled-bg);
+  color: var(--color-disabled-text);
+  border-style: dashed;
+}
+
+.felt-gruppe__kontroll[aria-disabled="true"],
+.felt-gruppe__velgerknapp[aria-disabled="true"] {
+  cursor: not-allowed;
+}

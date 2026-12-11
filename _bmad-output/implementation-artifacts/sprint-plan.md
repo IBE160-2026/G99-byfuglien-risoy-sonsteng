@@ -1,7 +1,7 @@
 ---
 status: draft
 created: '2026-11-28'
-updated: '2026-12-05'
+updated: '2026-12-09'
 workflow: 'bmad-sprint-planning'
 inputs:
   - '_bmad-output/planning-artifacts/epics.md (4 epics, 28 stories etter sprint change proposal 2026-11-30)'
@@ -40,9 +40,9 @@ Denne tabellen gjelder foran fordelingen i sprinttabellene lenger nede, som vise
 
 | Person | Ansvar |
 |---|---|
-| **Lars** | Story 1.3–1.6, hele Epic 2 (2.1–2.6), 3.7a, 3.9 og 3.10. Testplan, testdokumenter og faglig eval-fasit. Koordinering, sprintplan og review etter kapasitet. |
-| **Elias** | Story 3.1–3.3a med ferdigstilling av PR #8–#10, Epic 4 (4.1–4.4), arkitektur og evalueringsverktøy. |
-| **Sebastian** | Story 3.3b–3.6 og 3.7b, primæransvar for 3.8, UX og mikrotekster. |
+| **Lars** | Story 1.3–1.6, hele Epic 2 (2.1–2.6), 3.7a, 3.7b (overtatt 2026-12-09), 3.9 og 3.10. Testplan, testdokumenter og faglig eval-fasit. Koordinering, sprintplan og review etter kapasitet. |
+| **Elias** | Story 3.1–3.3a med ferdigstilling av PR #8–#10, 3.8 (omfordelt 2026-12-09), Epic 4 (4.1–4.4), arkitektur og evalueringsverktøy. |
+| **Sebastian** | Story 3.3b–3.6, UX og mikrotekster (3.7b overtatt av Lars 2026-12-09; 3.8 hos Elias etter omfordelingen 9.12). |
 
 - Sebastian har bekreftet at 1.4 og 2.1–2.3 ikke var påbegynt da Lars overtok dem (opplyst av Lars 4.12).
 - Reserveregelen fra 30.11 for 3.7a beholdes, men Elias overtar ikke pågående arbeid uten koordinering. Mål: PR senest 6.12, merget senest 8.12. 3.7a kan ikke ferdigstilles før Origin-kontrollen i PR #10 er i `main`, altså #8 → #9 → #10; Elias følger opp disse. 7.12 er et ønsket koordineringsmål for dem, ikke en avtalt frist.
@@ -85,6 +85,7 @@ Bare Story 1.3 er avtalt overført. Lars kan i tillegg overta ikke-påbegynte st
 |---|---|
 | 1.3 | 2026-12-02 (avtalt) |
 | 1.4, 2.1–2.3 | 2026-12-04 (opplyst av Lars; Sebastian har bekreftet at de ikke var påbegynt) |
+| 3.7b | 2026-12-09. Lars Tellef Risøy besluttet overtakelsen 2026-12-09 for å sikre kritisk sti. Sebastian Byfuglien godkjente fordelingen (3.7a, 3.7b, 3.9 og 3.10 hos Lars; 3.3b–3.6 hos Sebastian; Epic 4 og 3.8 hos Elias) i kommentar på PR #45, 2026-12-09 kl. 18:25 UTC: <https://github.com/IBE160-2026/G99-byfuglien-risoy-sonsteng/pull/45#issuecomment-7561505028>. Ført her av Lars' beslutning; se `sprint-change-proposal-2026-12-09-omfordeling-3-7b.md` (på `feat/3-7b-oppsummering-og-fullforing`, PR #54). |
 
 **Kontrollpunkt fre 4.12:** er 1.3 og 2.4–2.6 i rute, og hvilke stories utover 1.3 overtar Lars faktisk? Er 2.4–2.6 ikke i rute, avgjøres det om 2.6 flyttes til Elias i Sprint 2, fordi SM-1 (UJ-2) trenger redigering og sletting senest 14.12. 3.7a: er API-kontrakten avklart slik at den kan merges senest tir 8.12 og 3.7b ferdigstilles 10.–11.12? Lars eier 3.7a. Reserveregelen fra 30.11 beholdes (Lars 3.12): er 3.7a ikke startet av Lars, eier Elias den og leverer den i Sprint 2, merget senest tir 8.12 slik at 3.7b kan ferdigstilles 10.–11.12.
 
@@ -103,8 +104,8 @@ Bare Story 1.3 er avtalt overført. Lars kan i tillegg overta ikke-påbegynte st
 | Person | Stories og oppgaver |
 |---|---|
 | **Elias** | 3.7a først hvis Lars ikke har startet den (reserveregelen fra 30.11, merget senest tir 8.12), deretter 4.1 → 4.2 → 4.4 → modellvalg senest fre 11.12 → 4.3. 3.8 hvis 4.4 er ferdig før 10.12. |
-| **Sebastian** | 3.3b → 3.4 → 3.5 → 3.6 → **3.7b (mål merget 10.–11.12)**; 3.8 hvis Elias ikke tar den. |
-| **Lars** (begrenset kapasitet) | Eventuelle rester av Lars' stories fra Sprint 1 og 3.7a, ellers oppgaver ingen andre er avhengige av: tekst til sjekklisten i 3.10, README-utkast til 3.9, materiell til SM-1 og SM-4 (oppgaver, Excel-mal, fasit), avtale med eksterne deltakere. |
+| **Sebastian** | 3.3b → 3.4 → 3.5 → 3.6; **3.7b er overtatt av Lars 2026-12-09** (se «Overtakelse etter kapasitet»); 3.8 hvis Elias ikke tar den. |
+| **Lars** (begrenset kapasitet) | Eventuelle rester av Lars' stories fra Sprint 1, 3.7a og **3.7b (overtatt 2026-12-09, mål merget 10.–11.12 etter 3.6)**, ellers oppgaver ingen andre er avhengige av: tekst til sjekklisten i 3.10, README-utkast til 3.9, materiell til SM-1 og SM-4 (oppgaver, Excel-mal, fasit), avtale med eksterne deltakere. |
 
 **Kontrollpunkt ons 9.12:** omprioritering etter prioriteringen ved tidsnød under.
 
@@ -120,7 +121,7 @@ Bare Story 1.3 er avtalt overført. Lars kan i tillegg overta ikke-påbegynte st
 
 ```
 testdok-minimum (Lars 1.12) → 3.1 → 3.2 → 3.3a (Elias 6.12) ─┐
-1.2 (Elias) → 1.3 (Lars) → 2.1 → 2.2 → 2.3 (Lars) ─────────────┼→ 3.3b → 3.4 → 3.5 → 3.6 → 3.7b (Sebastian 10.–11.12)
+1.2 (Elias) → 1.3 (Lars) → 2.1 → 2.2 → 2.3 (Lars) ┼→ 3.3b → 3.4 → 3.5 → 3.6 (Sebastian) → 3.7b (Lars, overtatt 9.12; 10.–11.12)
 1.3 → 1.5 del B → 1.6 (Lars) ─────────────────────────────────┘      → C-5 (12.–13.12) → retting (14.12) → levering
 Epic 4: 3.3a → 4.1 → 4.2 → 4.4 (+ eval-fasit fra Lars 6.12) → modellvalg 11.12 → SM-3-vurdering (Lars 13.–14.12)
 ```
@@ -176,9 +177,9 @@ Prioriteringen kutter ikke vedtatte krav. Nivå 1 kan bare reduseres med et PRD-
 
 | Person | Stories | Annet |
 |---|---|---|
-| Elias | 1.2 (ferdig), 3.1, 3.2, 3.3a, 4.1–4.4 | Arkitektur, evalueringsverktøy, modellvalg |
-| Sebastian | 3.3b, 3.4, 3.5, 3.6, 3.7b, 3.8 | UX og mikrotekster |
-| Lars | 1.3–1.6, 2.1–2.6, 3.7a, 3.9, 3.10 | Testplan, testdokumenter, eval-fasit (innen 6.12), testaktiviteter og koordinering |
+| Elias | 1.2 (ferdig), 3.1, 3.2, 3.3a, 3.8, 4.1–4.4 | Arkitektur, evalueringsverktøy, modellvalg |
+| Sebastian | 3.3b, 3.4, 3.5, 3.6 | UX og mikrotekster |
+| Lars | 1.3–1.6, 2.1–2.6, 3.7a, 3.7b, 3.9, 3.10 | Testplan, testdokumenter, eval-fasit (innen 6.12), testaktiviteter og koordinering |
 
 ## Gjenstående avklaringer
 

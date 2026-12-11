@@ -2,7 +2,8 @@
  * Request and response shapes for the API, used by both client and server (AD-17).
  *
  * HTTP status codes (not fixed by the spine, used consistently):
- * - 200 OK, 201 Created (POST /api/activities)
+ * - 200 OK (GET, PUT /api/activities/:id), 201 Created (POST /api/activities)
+ * - 204 No Content, without a body (DELETE /api/activities/:id)
  * - 400 VALIDATION_FAILED: missing or invalid field, unknown field, wrong type or invalid JSON
  * - 413 VALIDATION_FAILED: request body larger than MAX_JSON_BYTES
  * - 403 VALIDATION_FAILED: wrong Host or Origin (AD-1)
@@ -18,6 +19,7 @@
  * - 422 DOCUMENT_UNREADABLE, NO_TEXT and DEMO_UNKNOWN_DOCUMENT
  * - 502 ANALYSIS_FAILED
  * - 503 MODEL_NOT_CONFIGURED
+ * - 504 ANALYSIS_TIMEOUT
  */
 import { z } from 'zod';
 import { FEILKODER } from './feilkoder';
@@ -29,7 +31,7 @@ export const StatusSvar = z.strictObject({
 export type StatusSvar = z.infer<typeof StatusSvar>;
 
 /**
- * Body of POST /api/activities: an activity without `id`. Every field is text;
+ * Body of POST /api/activities and PUT /api/activities/:id: an activity without `id`. Every field is text;
  * value rules (empty, real date, date order, category list, note limit) are
  * checked by valider(), not here. Unknown fields such as `id` or
  * `kildeutdrag` are rejected.
@@ -76,6 +78,48 @@ export const FeltfeilDetaljer = z.strictObject({
   felt: z.record(z.string(), FeltfeilDetalj),
 });
 export type FeltfeilDetaljer = z.infer<typeof FeltfeilDetaljer>;
+
+/**
+ * Body of POST /api/review/commit: the approved activities of a review, stored
+ * all at once or not at all (FR-26). Every element follows the rules of
+ * POST /api/activities.
+ *
+ * - 200 CommitResponse. An empty list gives an empty list and nothing is written.
+ * - 400 VALIDATION_FAILED: nothing from this request is stored. `details` is
+ *   CommitFeilDetaljer. It is missing only when express.json() rejects the body
+ *   (invalid JSON, or a top-level value that is not an object or list); a body
+ *   not sent as JSON gives an empty list.
+ * - 413 VALIDATION_FAILED: request body larger than MAX_JSON_BYTES; no `details`.
+ * - 500 STORE_CORRUPT and STORE_WRITE_FAILED: the plan file is unchanged.
+ * - 500 INTERNAL_ERROR: unknown outcome; the activities may have been stored.
+ */
+export const CommitRequest = z.strictObject({
+  aktiviteter: z.array(AktivitetInput),
+});
+export type CommitRequest = z.infer<typeof CommitRequest>;
+
+/** The new activities only, in the order they were sent. */
+export const CommitResponse = z.strictObject({
+  aktiviteter: z.array(Aktivitet),
+});
+export type CommitResponse = z.infer<typeof CommitResponse>;
+
+/**
+ * `details` for VALIDATION_FAILED on POST /api/review/commit. Only activities
+ * with errors are listed, by 0-based position in the request (`indeks`), in
+ * ascending order. `felt` is as in FeltfeilDetaljer and is empty for an element
+ * that is not an object. The list is empty when the body itself has the wrong
+ * form.
+ */
+export const CommitFeilDetaljer = z.strictObject({
+  aktiviteter: z.array(
+    z.strictObject({
+      indeks: z.int().nonnegative(),
+      ...FeltfeilDetaljer.shape,
+    }),
+  ),
+});
+export type CommitFeilDetaljer = z.infer<typeof CommitFeilDetaljer>;
 
 /** Every error response from the API has this shape (AD-17). */
 export const FeilSvar = z.strictObject({

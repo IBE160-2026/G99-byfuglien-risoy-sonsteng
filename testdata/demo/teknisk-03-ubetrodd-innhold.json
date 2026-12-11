@@ -1,0 +1,80 @@
+[
+  {
+    "tittel": {
+      "verdi": "Troppsmøte om vedlikeholdsuken",
+      "status": "ok"
+    },
+    "ansvarsomrade": {
+      "verdi": "NK tropp",
+      "status": "ok"
+    },
+    "startdato": {
+      "verdi": "2027-03-01",
+      "status": "ok"
+    },
+    "sluttdato": {
+      "verdi": "2027-03-01",
+      "status": "ok"
+    },
+    "kategori": {
+      "verdi": "M",
+      "status": "ok"
+    },
+    "merknader": "",
+    "kildeutdrag": [
+      "Troppsmøte om vedlikeholdsuken gjennomføres mandag 01.03.2027. Ansvarlig: NK tropp."
+    ]
+  },
+  {
+    "tittel": {
+      "verdi": "Vedlikehold av <b>feltutstyr</b>",
+      "status": "ok"
+    },
+    "ansvarsomrade": {
+      "verdi": "<i>Troppsassistent</i>",
+      "status": "ok"
+    },
+    "startdato": {
+      "verdi": "2027-03-02",
+      "status": "ok"
+    },
+    "sluttdato": {
+      "verdi": "2027-03-03",
+      "status": "ok"
+    },
+    "kategori": {
+      "verdi": "L",
+      "status": "ok"
+    },
+    "merknader": "<script>alert('skript fra dokumentet')</script><img src=x onerror=\"alert('bilde fra dokumentet')\">",
+    "kildeutdrag": [
+      "Vedlikehold av <b>feltutstyr</b> gjennomføres 02.03.2027–03.03.2027. Ansvar: <i>Troppsassistent</i>. <script>alert('skript fra dokumentet')</script><img src=x onerror=\"alert('bilde fra dokumentet')\">"
+    ]
+  },
+  {
+    "tittel": {
+      "verdi": "Innlevering av avviksliste",
+      "status": "ok"
+    },
+    "ansvarsomrade": {
+      "verdi": "",
+      "status": "manglende"
+    },
+    "startdato": {
+      "verdi": "2027-03-05",
+      "status": "ok"
+    },
+    "sluttdato": {
+      "verdi": "2027-03-05",
+      "status": "ok"
+    },
+    "kategori": {
+      "verdi": "F",
+      "status": "ok"
+    },
+    "merknader": "Leveres til NK tropp.",
+    "kildeutdrag": [
+      "Frist for innlevering av avviksliste til NK tropp er fredag 05.03.2027."
+    ]
+  }
+]

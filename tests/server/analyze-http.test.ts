@@ -16,7 +16,7 @@ import type { AnalysisProvider } from '../../server/core/ports';
 import { createApp } from '../../server/http/app';
 import { AnalyzeResponse, FeilSvar, FILNAVN_HEADER } from '../../shared/api';
 import { ANALYSEMELDINGER, type Analysefeilkode } from '../../shared/feilkoder';
-import { MAX_FILE_BYTES, MAX_TEXT_CHARS } from '../../shared/grenser';
+import { MAX_DOCX_TAGS, MAX_FILE_BYTES, MAX_TEXT_CHARS } from '../../shared/grenser';
 import { rensTekst, tellTegn } from '../../shared/tekst';
 import { closeServer, postBytes, rawRequest, startTestServer, type RawResponse } from './helpers';
 import { KONTROLLTEKST, lagDocx, lagSkannetPdf, lagTekstPdf } from './kontrolldokumenter';
@@ -192,6 +192,16 @@ describe('POST /api/analyze i demo-modus', () => {
     feil(await postBytes(port, '/api/analyze', lagDocx(UKJENT_TEKST)), 422, 'DEMO_UNKNOWN_DOCUMENT');
   });
 
+  it('avviser en .docx over grensen for utpakket innhold og tar imot neste analyse', async () => {
+    const { default: JSZip } = await import('jszip');
+    const zip = await JSZip.loadAsync(lagDocx());
+    zip.file('word/ekstra.xml', '<a/>'.repeat(MAX_DOCX_TAGS + 1));
+    const stor = await zip.generateAsync({ type: 'uint8array', compression: 'DEFLATE' });
+
+    feil(await postBytes(port, '/api/analyze', stor), 422, 'DOCUMENT_UNREADABLE');
+    expect((await postBytes(port, '/api/analyze', lagDocx())).status).toBe(200);
+  });
+
   it('avgjør formatet ut fra innholdet, ikke filnavnet eller Content-Type', async () => {
     const png = await postBytes(port, '/api/analyze', PNG, {
       headers: { [FILNAVN_HEADER]: encodeURIComponent('bilde.docx'), 'Content-Type': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' },
@@ -333,7 +343,7 @@ describe('POST /api/analyze: sperre og feil fra leverandøren', () => {
   });
 });
 
-describe('POST /api/analyze i vanlig modus (før Epic 4)', () => {
+describe('POST /api/analyze i vanlig modus uten modell', () => {
   let server: Server;
   let port: number;
 

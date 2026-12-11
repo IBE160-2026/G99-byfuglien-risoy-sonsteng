@@ -1,0 +1,33 @@
+/* Activity block (Aktivitetsblokk.tsx). Uses only the tokens from styles/global.css (AD-15). */
+
+.aktivitetsblokk {
+  /* Above the cells it reaches over, which come later in the document. */
+  position: relative;
+  z-index: 1;
+  justify-self: start;
+  align-self: stretch;
+  /* The cell of the first day gives 100 %; each further day adds its width and its 1 px grid line. */
+  width: calc(var(--blokk-dager) * 100% + (var(--blokk-dager) - 1) * 1px - 2 * var(--space-1));
+  min-width: 0;
+  min-height: var(--space-target-min);
+  margin: 0 var(--space-1) var(--space-1);
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-background);
+  color: var(--color-text);
+  font: var(--font-month-cell-activity);
+  text-align: left;
+  /* A long title breaks and the week row grows; nothing is cut off. */
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+/* So that no neighbouring block covers the focus ring. */
+.aktivitetsblokk:focus-visible {
+  z-index: 2;
+}
+
+.aktivitetsblokk__forts {
+  color: var(--color-text-muted);
+}

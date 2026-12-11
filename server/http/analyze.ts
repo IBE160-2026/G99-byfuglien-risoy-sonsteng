@@ -3,7 +3,8 @@
  * bytes; Content-Type and the file-name header never decide the format. The
  * lock is checked before the body is parsed, so a busy server does not buffer
  * up to 10 MiB in memory in vain (Node still reads and discards the rest of the
- * body after the 409); the core sets and releases the lock. Nothing from the
+ * body after the 409); the core sets and releases the lock. A client that
+ * disconnects aborts its analysis (Story 4.2). Nothing from the
  * document (bytes, text, file name) is logged or written to disk.
  */
 import express, { type RequestHandler } from 'express';
@@ -30,6 +31,20 @@ const lesKroppMedGrense: RequestHandler = (req, res, next) => {
   });
 };
 
+/**
+ * Aborts when the connection closes before the answer is sent. `res` is used
+ * because the request closes as soon as its body has been read.
+ */
+function frakobling(res: express.Response): AbortSignal {
+  const styring = new AbortController();
+  const avbryt = () => {
+    if (!res.writableFinished) styring.abort();
+  };
+  if (res.destroyed) avbryt();
+  else res.once('close', avbryt);
+  return styring.signal;
+}
+
 export function createAnalyzeRouter(analyse: Analyse, demoMode: boolean): express.Router {
   const router = express.Router();
 
@@ -43,10 +58,16 @@ export function createAnalyzeRouter(analyse: Analyse, demoMode: boolean): expres
       // Without a body (for example Content-Length: 0) express.raw leaves req.body unset.
       const body: unknown = req.body;
       const bytes = Buffer.isBuffer(body) ? new Uint8Array(body.buffer, body.byteOffset, body.byteLength) : new Uint8Array(0);
-      // No deadline yet: Epic 4 adds the 120 s limit (AD-12) to this signal.
-      const forslag = await analyse.analyser(bytes, new AbortController().signal);
-      const svar: AnalyzeResponse = { demoMode, forslag };
-      res.json(svar);
+      const frakoblet = frakobling(res);
+      // The core adds the deadline (AD-12); a disconnect aborts the analysis and frees the lock.
+      try {
+        const forslag = await analyse.analyser(bytes, frakoblet);
+        const svar: AnalyzeResponse = { demoMode, forslag };
+        res.json(svar);
+      } catch (err) {
+        // Nobody is left to answer, and a disconnect is not a server error.
+        if (err !== frakoblet.reason) throw err;
+      }
     },
   );
 
