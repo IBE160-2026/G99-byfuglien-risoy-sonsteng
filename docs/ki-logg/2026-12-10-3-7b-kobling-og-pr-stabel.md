@@ -1,0 +1,65 @@
+# 2026-12-10 — Story 3.7b, kobling i App, 3.8-review og synkronisering av PR-stabelen
+
+- **Deltakere:** Lars Tellef Risøy (ga oppdragene; var tilgjengelig underveis for beslutninger)
+- **KI-verktøy:** Claude Code, Claude Sonnet 5.5. Underagenter (samme modell, fersk context): fire lag for `bmad-code-review` av #54, én delta-review av koblingen, én BMAD-review av 3.8-komponenten.
+- **Økter dekket:** 2026-12-09 ettermiddag til 2026-12-10 kveld (3.7b, kobling, stabelsynkronisering). NFR-6-verktøyet (#52) har egen logg, se «Avgrensning».
+- **Kontrollert av:** Lars Tellef Risøy, 2026-12-10 (godkjent med forbehold om gjenstående manuell tilgjengelighetskontroll)
+
+## Oppgave
+Lars overtok Story 3.7b fra Sebastian (Sebastian godkjente fordelingen i kommentar på #45, 09.12 kl. 18:25 UTC). Oppdraget: implementere klientdelen (oppsummering F8 og fullføring), koble F7/F8 i `App` oppå Sebastians 3.5/3.6 (#55/#57), integrere Elias' 3.8 (forkasting), teste kjerneflyten og synkronisere PR-stabelen #45 → #53 → #55 → #57 → #58 med `main`.
+
+## Prompter
+Alle prompter nedenfor er **utdrag** (merket `[…]`). Hele tekstene er lange limte oppdragsbeskrivelser fra Lars; teksten som står igjen er uendret.
+1. «# Ny hovedprioritet – Story 3.7b» — Lars overtar 3.7b fra Sebastian og informerer gruppen senere. Kjør nødvendig correct-course, implementer i egen worktree og gjenbruk 3.7a og 1.5-mekanismene, simuler grensesnitt der arkitekturen tillater det. […] Ikke bypass obligatoriske menneskelige sjekkpunkter.
+2. «Fortsett med følgende prioriteringer: […] uavhengige BMAD-reviewlag for 3.7b (#54) […] Hold skillet mellom egenkontroll, uavhengig KI-review og menneskelig godkjenning. Dokumenter også det allerede identifiserte TDD-avviket.»
+3. «Jeg beslutter følgende: […] Jeg aksepterer det dokumenterte TDD-avviket som prosessavvik. […] D3 aksepteres midlertidig […]. Jeg aksepterer restrisikoen for falskt «lagret» i 3.7b, forutsatt at den beskrevne situasjonen ikke kan medføre tap av andre data eller forslag. Stabil planFor skal være et bindende integrasjonskrav med tilhørende test.»
+4. «Ny situasjon – integrer og ferdigstill kjerneflyten […] Koble F7 og F8 inn i App. Gjenbruk 3.5s adapter og fjern vår dupliserte adapter. […] Integrer og test samvirke med Elias' 3.8.»
+5. «Sebastian og Elias har gitt meg fullmakt til å overta nødvendig teknisk prosjektarbeid på deres leveranser. […] Prioriter #45 → #53 → #55 → #57 → #58. Start med de identifiserte konfliktene i #45.»
+6. «Fjern BOM fra sprint-status.yaml på alle berørte grener. […] Gjennomfør nødvendig BMAD-review av 3.8-komponenten som del av #58 […]»
+
+## Hva KI leverte
+**3.7b-komponentene (#54):** spec og sprint change proposal (omfordeling), rene regler (`regler.ts`), F8 `Oppsummering`, F7-knappen `GaTilOppsummering`, `fullfor.ts`, og utvidelse av den delte modulen `lagringsutfall.ts` (eksport av `likPlanBortsettFra`, valgfri `details`); 23 + ca. 25 klienttester pluss test for `lagringsutfall`. Tester ble skrevet samtidig med koden, ikke først (**avvik fra TDD**, dokumentert i spec og akseptert av Lars som prosessavvik).
+**Uavhengig KI-review av #54:** fire lag (Blind Hunter, Edge Case Hunter, Verification Gap, Acceptance Auditor), triage gjort av Claude uten menneskelig deltakelse: 9 funn rettet, 2 avvist, 3 utsatt (falskt «lagret» ved identisk aktivitet fra annen fane; `planFor` endres etter montering; `details` endrer resultatformen). Lars har akseptert falskt «lagret» på vilkår (ingen tap av andre data eller forslag; kontrollert i spec) og gjort stabil `planFor` til bindende krav (komponenten følger `planFor` frem til kallet er sendt, deretter siste hentede plan; 3 tester).
+**Kobling i `App` (#58, `integrasjon/3-7b-kobling`, stablet på #57):** `visOppsummering`, `GaTilOppsummering` i F7, `Oppsummering` med `planFor = plan.aktiviteter`, `fullforGjennomgang` (avslutter gjennomgangen, setter år, melding i stripen), `onPlanHentet` (en plan hentet etter ukjent utfall gis til `App`). **Én adapter:** 3.5 sin `tilGjennomgangForslag(t)` brukes; 3.7b sin egen adapter og tester er fjernet. En test på integrasjonsbranchen viste først at de to ga identisk resultat. En reell integrasjonsfeil ble funnet underveis: 3.5 flyttet redigerte verdier til `redigering[id].verdier`, og adapteren leste først de uredigerte; rettet.
+**Elias' 3.8 portet:** komponent, CSS, testfil og spec var ved portering byte-identiske med `feat/3-8-kobling-i-app`/#47. **Testfilen `ForkastGjennomgang.test.tsx` er senere utvidet** med fire tester i #58 (`444b6e1`, etter BMAD-reviewen) og er dermed ikke lenger identisk med #47; komponenten, CSS og spec er uendret identiske; koblingen (`forkastet` i `LagretMelding`, `onForkast` i `Gjennomgang`, `forkastGjennomgangen`) er tilpasset 3.5/3.6, og `ForkastIApp.test.tsx` er tilpasset ekte F7 med to nye tester. #48 ble ikke endret. Avklaring om at #58 erstatter #48 er gitt av Elias (e-post 10.12 kl. 19:36, oppgitt av Lars).
+**Agentprøve i ekte nettleser:** Playwright-skript (`kjerneflyt-full.mjs`, utenfor repoet) mot demo-modus i Edge og Chrome: opplasting → analyse → redigering/godkjenning/avvisning → oppsummering → dobbeltklikk (ett kall) → planfil, hjul og kalender → forkasting; 27 kontroller OK i begge. Dette er **ikke** manuell kontroll.
+
+## Hva vi endret og hvorfor
+*Basert på Lars' faktiske beslutninger i økten (prompter 1–6 og meldingene rundt), ikke KI-vurderinger. Til menneskelig kontroll; skal ikke leses som godkjent før Lars har kontrollert.*
+
+- **Overtakelsen av 3.7b:** Lars besluttet å overta 3.7b for å sikre fremdrift på kritisk sti. Omfordelingen ble ført i `sprint-plan.md` (PR #56, merget) med henvisning til Sebastians godkjenning på #45. KI skulle ikke konstruere andres godkjenning.
+- **Prosessavvik akseptert:** Lars aksepterte at 3.7b-testene ble skrevet samtidig med koden (TDD-avvik) som dokumentert prosessavvik, ikke som en feil som måtte omgjøres.
+- **Utsatte funn:** Lars aksepterte restrisikoen for falskt «lagret» under vilkåret at situasjonen ikke kan gi tap av andre data eller forslag (KI kontrollerte vilkåret mot spec og dokumenterte det), og aksepterte D3 midlertidig (rettes av 3.6).
+- **Bindende krav:** Lars gjorde stabil `planFor` til et bindende integrasjonskrav med tilhørende test; det er implementert og testet (inkl. mutasjonskontroll på App-nivå).
+- **Én leveranse:** Lars besluttet at #58 er den samlede integrasjonsleveransen; #54 lukkes etter merge av #58, #48 lukkes etter Elias' bekreftelse og merge av #58, og #47 skal ikke merges separat dersom kvalitetsportene kan oppfylles gjennom #58. Derfor ble BMAD-review av 3.8-komponenten gjort som del av #58.
+- **Fullmakt og begrensning:** Lars ga fullmakt til konfliktløsning, synkronisering, retargeting og tekniske integrasjonsrettinger i Sebastians og Elias' PR-er, men ikke til å omgå CI, BMAD, Definition of Done eller menneskelige godkjenninger. Lars godkjente ikke #47 før BMAD-review og manuelle kontroller forelå, og ville selv utføre menneskelig review og Approve.
+- **Gjenbruk fremfor gjentakelse:** Lars ba gjentatte ganger om å gjenbruke eksisterende review- og testbevis og unngå nye fulle reviews og tester uten konkret behov; derfor ble bare delta-reviews og målrettede tester kjørt.
+- **Manuell verifikasjon:** Lars besluttet at Sebastians manuelle verifikasjon av #55 og #57 regnes som åpen inntil faktisk testbevis foreligger, og at manglende KI-loggopplysninger (Sebastians refleksjoner, byggeøkt 06.12, B2, 10.12-loggen) følges opp av Lars direkte med Sebastian; KI skal ikke konstruere dem.
+- **Hva KI-leveransen ble endret på:** KI-forslag ble beholdt, men to ting ble endret etter funn: adapteren i 3.7b ble fjernet til fordel for 3.5 sin, og en plan hentet etter ukjent utfall ble gitt videre til `App` (delta-review). Fravalget av `aria-describedby` på dialogen (se Reviews) er KI-ens begrunnede valg og er ikke bekreftet av Lars.
+## Reviews i denne økten (faktisk omfang)
+- **Delta-review av koblingen** (én underagent, lesing av diff): 1 medium (plan hentet etter ukjent utfall ble ikke gitt til `App`) og 3 low rettet; fem nye App-tester.
+- **BMAD-review av 3.8-komponenten** (én underagent): tre lag (Blind Hunter, Edge Case Hunter, Acceptance Auditor) pluss verifiseringshull. **Lesebasert; ingen testkjøring og ingen mutasjonstesting** (mutasjoner er vurdert på papir). Ingen avvik mot akseptansekriteriene. Fire testhull lukket med nye tester (holdt Enter og Esc med repeat på «Fortsett», `aria-describedby` på begge knapper, forkasting med tastatur, fokus tilbake uten forutgående fokus).
+- **Fravalg (beslutning i KI-arbeidet, til menneskelig kontroll):** Forslaget om `aria-describedby` på selve dialogen er **ikke gjennomført**. Begrunnelse: dialogen har allerede rolle, `aria-modal` og `aria-labelledby`, og spørsmålsteksten kobles til begge knapper med `aria-describedby`, slik at den leses når dialogen åpnes med fokus på «Fortsett» (valgt og testet i 3.8). Å legge det på selve dialogen krever endring i delt `Modal.tsx` (brukes av alle modaler) og er ikke et akseptansekrav. Ikke verifisert med skjermleser.
+- Disse reviewene er KI-reviews. De er ikke menneskelige og erstatter ingen Approve.
+
+## Synkronisering av PR-stabelen og konfliktløsning (på fullmakt fra Lars)
+- `main` (`2c0896e`, med #22, #23, #42 og #56) flettet inn i #45 (`feat/3-3b-opplasting-og-f6`, merge `bc08ae4`). Konflikter bare i dokumentasjon: `README.md` (statussetningen: HEAD-versjonen beholdt og utvidet med at opplasting nå finnes) og `deferred-work.md` (begge sider beholdt). #45 retargetet fra `integrasjon/base-3-3b` til `main` og tatt ut av utkast.
+- Forelder flettet inn i #53 (`71d8ae5`; konflikt i `.memlog.md`, begge sider beholdt), #55, #57 og #58 (rene merger). Ingen kodekonflikter, ingen produktkodeendringer i Sebastians PR-er. Andres brancher ble endret på Lars' fullmakt (10.12).
+- BOM i `sprint-status.yaml` kontrollert på alle grener i stabelen: ingen BOM (en BOM var tidligere rapportert; bare Elias' gamle `feat/3-8-kobling-i-app` har den). Ingen commit nødvendig.
+- **Prosessavvik (worktree-hendelsen):** `git worktree remove --force` på en worktree med `node_modules` som junction tømte innholdet i den delte `node_modules` (`worktrees/integrasjon-0912`) via junctionen, fordi KI ikke fjernet koblingen først. Oppdaget da `tsc` manglet; gjenopprettet med `npm ci`; ingen repo-filer eller andre data ble berørt. Årsak: KI brukte `--force` uten å fjerne junctionen først og uten å kontrollere hva den pekte på. Konsekvens: tapt arbeidstid til gjenoppretting (
+pm ci, varighet ikke målt) og midlertidig utilgjengelig testmiljø i alle worktrees som deler `node_modules`; ingen tapte repo-filer, ingen tapt arbeid, ingen data utenfor `node_modules`. Avviket gjelder prosessen (destruktiv kommando uten forhåndskontroll), ikke produktkoden. Tiltak: junctions fjernes først (`rmdir` uten `/s`) før en worktree fjernes, og `--force` brukes ikke mot worktrees med delte koblinger. Rapportert til Lars samme økt.
+- Andre feil funnet av KI under egen kontroll: PowerShell `Set-Content -Encoding utf8` la en BOM i alle nye filer (også `lagringsutfall.ts`), fjernet; ugyldige UUID-er og en for bred regex i egne tester, rettet.
+
+## Tester (skilt)
+- **Siste fulle kjøring** (før de siste testtilleggene, på `integrasjon/3-7b-kobling` etter merge av forelderen, før `444b6e1`): `npm run typecheck`, `npm test` 93 filer / **2501 tester** og `npm run build` grønne. #45 etter merge av `main`: 2299 tester, typecheck og build grønne. CI (Node 24 og 26) grønn på #45, #53, #55, #57, #58 ved forrige kontroll.
+- **Etter dette (ikke kjørt som full suite):** `ForkastGjennomgang.test.tsx` 12 av 12 (fire nye tester) og `FullforingIApp.test.tsx`/`ForkastIApp.test.tsx` kjørt enkeltvis. Full regresjon på `444b6e1` er ikke kjørt.
+- Flaky `App.test.tsx` (2.6) feilet ikke i fire fulle kjøringer; ingen timeout er endret.
+
+## Ikke gjort / ikke gjennomført
+- **Ingen menneskelig review eller Approve** er gitt av meg eller konstruert; Lars' Approve på #45 og ny Approve på #53 ligger ennå ikke på GitHub, og #58 og #47 har ingen Approve. Ingen PR er merget.
+- **Manuelle kontroller gjenstår:** Narrator og tastatur i F7→F8→lagring og forkasting, layout ved 1366 og 1920 px, UX-godkjenning av [FORELØPIG]-tekster, C-5 og SM-tester, 3.10-sjekklisten. Sebastians manuelle verifikasjon (M5–M7) av #55 og #57 er åpen og uten testbevis.
+- NFR-6-kalibrering og formelle målinger ikke utført.
+- Sebastians KI-logger finnes ikke i #45–#57 og er ikke laget av KI på hans vegne.
+
+## Avgrensning (unngår dobbeltlogging)
+NFR-6-sporanalysen (#52: analysator og sporopptaker, 15 + 15 spor, avviket mellom Event Timing og hovedmålet og retting til lengste hendelsestiming `44c4fd1`) er **ikke** gjengitt her. Den bør ha egen KI-logg på #52 (utkast `2026-12-09-nfr6-sporanalyse.md`), fordi #52 ikke inneholder noen KI-logg (bare sesjonsloggen) og er en egen PR på `main`.
