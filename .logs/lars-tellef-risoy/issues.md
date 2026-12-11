@@ -251,6 +251,13 @@
 - [ ] 2026-12-07 [manedsnavigasjon-en-knapp-per-retning](972-2026-12-07-20-37-00-manedsnavigasjon-en-knapp-per-retning.md) — manuelle kontroller og PR-godkjenning av #21
 - [ ] 2026-12-05 [re-review-og-ferdigstilling-pr8-10](975-2026-12-05-19-45-00-re-review-og-ferdigstilling-pr8-10.md) — Avsluttende status-PR etter merge av #10: story-status gjennom `bmad-code-review`, og KI-logg og sesjonslogg for sluttføringen. (ført på `docs/status-story-3-1-3-2-3-3a`; lukkes når status-PR-en er merget)
 - [ ] 2026-12-07 [KI-logg ferdigstilling B17–B28](../../docs/ki-logg/2026-12-06-ferdigstilling-b17-b28.md) — Lars: etterfølgende menneskelig bekreftelse av steg 7 i `bmad-code-review` for Story 2.4 (ikke gjort); behandles ved ferdigstilling av #27
+- [ ] 2026-12-09 [story-3-7b-klient](970-2026-12-09-12-30-00-story-3-7b-klient.md) — informere Sebastian om overtakelsen av 3.7b og føre den i sprint-plan.md
+- [ ] 2026-12-09 [story-3-7b-klient](970-2026-12-09-12-30-00-story-3-7b-klient.md) — samordne GjennomgangForslag med Sebastian, koble 3.7b i App etter 3.5/3.6, code review, godkjenne ordlyd
+- [ ] 2026-12-09 [story-3-7b-klient](970-2026-12-09-12-30-00-story-3-7b-klient.md) — beslutte utsatte 3.7b-funn (falskt «lagret», planFor); godkjenne #45 (merge etter #22)
+- [ ] 2026-12-09 [story-3-7b-klient](970-2026-12-09-12-30-00-story-3-7b-klient.md) — #22 trenger ny review av konfliktløsningen (3b443e5) før merge; deretter #45 → #53 → #55; PR #56 trenger godkjenning
+- [ ] 2026-12-10 [story-3-7b-klient](970-2026-12-09-12-30-00-story-3-7b-klient.md) — #58 trenger review; avklare #48/#54 vs #58; #30/#31 oppdateres etter at stabelen er på main
+- [ ] 2026-12-10 [story-3-7b-klient](970-2026-12-09-12-30-00-story-3-7b-klient.md) — manuell verifikasjon av #55 og #57 mangler testbevis; lukke #54 etter merge av #58, #48 etter Elias' svar
+- [ ] 2026-12-10 [story-3-7b-klient](970-2026-12-09-12-30-00-story-3-7b-klient.md) — Approve av #45, #53, #55, #57, #58 fra andre medlemmer, så merge i rekkefølge (retarget etter hver); manuell verifikasjon av #55/#57 åpen
 - [ ] 2026-12-08 [kveld-merge-og-ferdigstilling](971-2026-12-08-22-59-09-kveld-merge-og-ferdigstilling.md) — Ny Approve på #22 (deretter #23); Approve på #49
 - [ ] 2026-12-08 [kveld-merge-og-ferdigstilling](971-2026-12-08-22-59-09-kveld-merge-og-ferdigstilling.md) — #42 venter på Sebastian; deretter done for 2.2, 2.3, 2.6
 - [ ] 2026-12-08 [kveld-merge-og-ferdigstilling](971-2026-12-08-22-59-09-kveld-merge-og-ferdigstilling.md) — formell NFR-6 for 1.3, 2.1, 2.4; visuell sjekk av 1.4 sammen med 2.x
@@ -259,3 +266,4 @@
 - [ ] 2026-12-10 [kveld-merge-og-ferdigstilling](971-2026-12-08-22-59-09-kveld-merge-og-ferdigstilling.md) — Elias: ny Approve på #22, #42, #49, #56 og bekrefte datotekst i #55
 - [ ] 2026-12-10 [kveld-merge-og-ferdigstilling](971-2026-12-08-22-59-09-kveld-merge-og-ferdigstilling.md) — manuell kontroll av #55 og #57 før Approve
 - [ ] 2026-12-10 [kveld-merge-og-ferdigstilling](971-2026-12-08-22-59-09-kveld-merge-og-ferdigstilling.md) — NFR-6 kalibrering N3–N5 og Chrome utsatt
+- [ ] 2026-12-07 [fellesbase-3-3b](970-2026-12-07-17-47-18-fellesbase-3-3b-og-etterproving.md) — Demo-merket bryter toppfeltet i månedsvisningen ved 1920 px (UX, Sebastian); fra #36, sjekk om fortsatt aktuelt

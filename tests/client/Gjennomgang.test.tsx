@@ -59,7 +59,7 @@ function Ramme({
     const t = startGjennomgang({ demoMode: false, forslag: forslagsliste }, filnavn);
     return behandling ? { ...t, behandling } : t;
   });
-  return <Gjennomgang tilstand={tilstand} idag={IDAG} onEndre={(endring) => setTilstand(endring)} />;
+  return <Gjennomgang tilstand={tilstand} idag={IDAG} onEndre={(endring) => setTilstand(endring)} onForkast={() => {}} />;
 }
 
 function vis(forslagsliste: Aktivitetsforslag[], filnavn?: string, behandling?: GjennomgangTilstand['behandling']) {
@@ -143,7 +143,7 @@ describe('forslagsoversikten', () => {
       ...startGjennomgang({ demoMode: false, forslag: liste }, 'Ordre_FIKTIV.docx'),
       behandling: { 7: 'godkjent', 3: 'avvist', 5: 'ubehandlet' },
     };
-    render(<Gjennomgang tilstand={tilstand} idag={IDAG} onEndre={() => {}} />);
+    render(<Gjennomgang tilstand={tilstand} idag={IDAG} onEndre={() => {}} onForkast={() => {}} />);
     const ord = listeknapper().map((k) => k.querySelector('.forslagsoversikt__behandling')!.textContent);
     expect(ord).toEqual(['Aktiv · Godkjent', 'Avvist', 'Ubehandlet']);
 

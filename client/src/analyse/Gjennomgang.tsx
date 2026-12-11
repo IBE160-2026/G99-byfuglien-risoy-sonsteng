@@ -9,6 +9,7 @@ import { useCallback, useId, useLayoutEffect, useRef } from 'react';
 import { Statusomrade } from '../felles/Statusomrade';
 import { useEtterMuseslipp } from '../felles/useEtterMuseslipp';
 import { AktivtForslag } from './AktivtForslag';
+import { ForkastGjennomgang } from './ForkastGjennomgang';
 import { Forslagsoversikt } from './Forslagsoversikt';
 import { forslagstilstand, telling } from './gjennomgangsberegning';
 import {
@@ -27,9 +28,11 @@ export interface GjennomgangEgenskaper {
   /** Today as ÅÅÅÅ-MM-DD, for the date pickers. */
   idag: string;
   onEndre: (endring: Gjennomgangsendring) => void;
+  /** Ends the review without saving anything (Story 3.8). */
+  onForkast: () => void;
 }
 
-export function Gjennomgang({ tilstand, idag, onEndre }: GjennomgangEgenskaper) {
+export function Gjennomgang({ tilstand, idag, onEndre, onForkast }: GjennomgangEgenskaper) {
   const { forslag, filnavn, aktivId, oversiktSkjult, behandling, fokusmal, kunngjoring } = tilstand;
   const kildeId = useId();
   const overskriftRef = useRef<HTMLHeadingElement>(null);
@@ -100,6 +103,7 @@ export function Gjennomgang({ tilstand, idag, onEndre }: GjennomgangEgenskaper) 
           )}
         </section>
       </div>
+      <ForkastGjennomgang onForkast={onForkast} />
     </div>
   );
 }

@@ -30,6 +30,8 @@ export interface BekreftetFeil {
   message?: string;
   /** Field details from VALIDATION_FAILED; empty when there are none. */
   felt: FeltfeilDetaljer['felt'];
+  /** The server's details as sent (the review commit lists proposals in it); missing when there were none. */
+  details?: unknown;
 }
 
 export type Skriveutfall<T> = { utfall: 'lagret'; svar: T } | BekreftetFeil | { utfall: 'ukjent' };
@@ -75,6 +77,7 @@ async function klassifiser<T>(res: Response, kall: Skrivekall<T>): Promise<Skriv
     utfall: 'bekreftet-feil',
     status: res.status,
     ...(feil && { code: feil.code, message: feil.message }),
+    ...(feil?.details !== undefined && { details: feil.details }),
     felt: detaljer?.felt ?? {},
   };
 }
@@ -132,7 +135,7 @@ export function avklarOppretting(
   return likPlanBortsettFra(forrige, etter) ? { utfall: 'ikke-funnet' } : { utfall: 'uavklart' };
 }
 
-function likPlanBortsettFra(forrige: readonly Aktivitet[], etter: readonly Aktivitet[]): boolean {
+export function likPlanBortsettFra(forrige: readonly Aktivitet[], etter: readonly Aktivitet[]): boolean {
   const forrigeEtterId = new Map(forrige.map((a) => [a.id, a]));
   return (
     etter.length === forrige.length &&

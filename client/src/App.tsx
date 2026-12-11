@@ -9,6 +9,7 @@ import { AnalyseModal } from './analyse/AnalyseModal';
 import { Gjennomgang } from './analyse/Gjennomgang';
 import { Gjennomgangsindikator } from './analyse/Gjennomgangsindikator';
 import { Gjennomgangsteller } from './analyse/Gjennomgangsteller';
+import { tilGjennomgangForslag } from './analyse/gjennomgangsberegning';
 import {
   fokusHandtert,
   startGjennomgang,
@@ -23,10 +24,13 @@ import { Arshjul } from './arshjul/Arshjul';
 import { Arvelger } from './arshjul/Arvelger';
 import { Tegnforklaring } from './arshjul/Tegnforklaring';
 import { DemoMerke, useDemoModus } from './DemoMerke';
+import { GaTilOppsummering } from './fullforing/GaTilOppsummering';
+import { Oppsummering, type FullforingResultat } from './fullforing/Oppsummering';
 import { Statusomrade } from './felles/Statusomrade';
 import { utilgjengelig } from './felles/utilgjengelig';
 import { Manedsnavigasjon } from './maned/Manedsnavigasjon';
 import { Manedsvisning } from './maned/Manedsvisning';
+import { hentOgGiVidere } from './plan/hentOgGiVidere';
 import { usePlan, type Plantilstand } from './plan/usePlan';
 import './App.css';
 
@@ -52,7 +56,7 @@ function statustekst(plan: Plantilstand, ar: number): string {
 }
 
 /** What the message strip can be about. */
-type Stripemelding = { lagret: Aktivitet } | { slettet: Slettemelding };
+type Stripemelding = { lagret: Aktivitet } | { slettet: Slettemelding } | { fullfort: Slettemelding } | { forkastet: number };
 
 export interface AppEgenskaper {
   /** Read to find today's date; the system clock unless a test injects another. */
@@ -104,7 +108,14 @@ export function App({ klokke }: AppEgenskaper) {
   );
   /** True when F7 is shown; false in F1/F2 while a review is active. Only a choice of view, not part of the review. */
   const [visGjennomgang, setVisGjennomgang] = useState(false);
-  const erF7 = gjennomgang !== null && visGjennomgang;
+  /** True when F8 (the summary) is shown instead of F7. Reset whenever F7 is left or the review ends. */
+  const [visOppsummering, setVisOppsummering] = useState(false);
+  const iGjennomgang = gjennomgang !== null && visGjennomgang;
+  const erF7 = iGjennomgang && !visOppsummering;
+  const erF8 = iGjennomgang && visOppsummering;
+  const fullforTeller = useRef(0);
+  /** Counts discarded reviews, so every message is new to the live region; focus follows. */
+  const [forkastinger, setForkastinger] = useState(0);
   const opplastingArsakId = useId();
   const visAlleRef = useRef<HTMLButtonElement>(null);
   const lastOppRef = useRef<HTMLButtonElement>(null);
@@ -124,6 +135,43 @@ export function App({ klokke }: AppEgenskaper) {
     if (!harHjul) fokuserNyAktivitet();
   }
 
+  /** F1 for the year chosen in F1, also when the review was opened from F2; the wheel takes the focus. */
+  function tilArshjuletFraGjennomgang() {
+    setVisGjennomgang(false);
+    setVisOppsummering(false);
+    setVistManed(null);
+    setFokusTilHjulet(plan.status === 'klar');
+  }
+
+  /** Ends the review without saving: F1 in the chosen calendar year, and nothing is sent (Story 3.8). */
+  function forkastGjennomgangen() {
+    setGjennomgang(null);
+    setVisGjennomgang(false);
+    setVisOppsummering(false);
+    setVistManed(null);
+    setSistBesokt(null);
+    setFokusTilHjulet(false);
+    setStripe(null);
+    setVentendeStripe({ forkastet: forkastinger + 1 });
+    setForkastinger(forkastinger + 1);
+  }
+
+  /** The commit is done (or nothing was saved): the review ends, F1 shows the year, the strip tells what happened. */
+  function fullforGjennomgang(r: FullforingResultat) {
+    if (r.plan !== null) settAktiviteter(r.plan);
+    // The commit succeeded but the plan could not be fetched: fetch it again, as after a saved activity.
+    else if (r.trengerHenting) void hentOgGiVidere(startHenting);
+    setGjennomgang(null);
+    setVisGjennomgang(false);
+    setVisOppsummering(false);
+    setVistManed(null);
+    setSistBesokt(null);
+    setValgtAr(r.nyttValgtAr);
+    setFokusTilHjulet(plan.status === 'klar' || r.plan !== null);
+    setVentendeStripe(null);
+    setStripe({ fullfort: { id: `fullfort-${++fullforTeller.current}`, tekst: r.melding } });
+  }
+
   // D2: a modal closes and the background stops being inert in one commit. Text
   // put into the live region in that same frame meets a region that is new to the
   // accessibility tree, and Narrator did not read it. The message therefore comes
@@ -140,6 +188,11 @@ export function App({ klokke }: AppEgenskaper) {
     });
     return () => cancelAnimationFrame(ramme);
   }, [ventendeStripe, skjemaApent, aktivitetsmodalApen]);
+
+  // «Forkast gjennomgang» is gone with F7; «Last opp dokument» is back in the same commit. [FORELØPIG]
+  useLayoutEffect(() => {
+    if (forkastinger > 0) lastOppRef.current?.focus();
+  }, [forkastinger]);
 
   // «Skjul» in F7 disappears when used; «Vis alle forslag» in the top bar takes the focus (fokusmal, Story 3.4).
   const fokusmal = gjennomgang?.fokusmal ?? null;
@@ -158,17 +211,12 @@ export function App({ klokke }: AppEgenskaper) {
           <button
             type="button"
             className="button button--secondary"
-            onClick={() => {
-              // F1 for the year chosen in F1, also when the review was opened from F2; the wheel takes the focus.
-              setVisGjennomgang(false);
-              setVistManed(null);
-              setFokusTilHjulet(plan.status === 'klar');
-            }}
+            onClick={tilArshjuletFraGjennomgang}
           >
             ← Til årshjulet
           </button>
         )}
-        {!erF7 &&
+        {!iGjennomgang &&
           (vistManed ? (
             <Manedsnavigasjon
               ar={vistManed.ar}
@@ -179,7 +227,7 @@ export function App({ klokke }: AppEgenskaper) {
           ) : (
             <Arvelger valgtAr={valgtAr} onByttAr={setValgtAr} />
           ))}
-        {!erF7 && (
+        {!iGjennomgang && (
           <button
             type="button"
             className="button button--primary"
@@ -197,7 +245,7 @@ export function App({ klokke }: AppEgenskaper) {
             Ny aktivitet
           </button>
         )}
-        {!erF7 && (
+        {!iGjennomgang && (
           <div className="app-header__opplasting">
             <button
               type="button"
@@ -237,6 +285,7 @@ export function App({ klokke }: AppEgenskaper) {
         )}
         {/* Always visible while a review is active (FR-21). */}
         {erF7 && <Gjennomgangsteller behandling={gjennomgang.behandling} />}
+        {erF7 && <GaTilOppsummering forslag={tilGjennomgangForslag(gjennomgang)} onGaTil={() => setVisOppsummering(true)} />}
         {(gjennomgang?.demoMode ?? demoModus) && <DemoMerke />}
       </header>
       {gjennomgang !== null && !visGjennomgang && (
@@ -251,7 +300,9 @@ export function App({ klokke }: AppEgenskaper) {
       {/* Always rendered, so its live region announces a new message. */}
       <LagretMelding
         aktivitet={meldt}
-        slettemelding={stripe && 'slettet' in stripe ? stripe.slettet : null}
+        // One slot for every text message: a deleted activity or a completed review.
+        slettemelding={stripe && 'slettet' in stripe ? stripe.slettet : stripe && 'fullfort' in stripe ? stripe.fullfort : null}
+        forkastet={stripe && 'forkastet' in stripe ? stripe.forkastet : null}
         vist={vistManed ?? { ar: valgtAr }}
         // The link disappears when used; the month view puts the focus on its title.
         onApneManed={setVistManed}
@@ -263,9 +314,23 @@ export function App({ klokke }: AppEgenskaper) {
         }}
       />
       <main className="app-main">
-        {erF7 ? (
+        {erF8 ? (
+          // F8. `planFor` is always the plan shown now (a binding requirement of Story 3.7b).
+          <Oppsummering
+            forslag={tilGjennomgangForslag(gjennomgang)}
+            valgtAr={valgtAr}
+            planFor={plan.status === 'klar' ? plan.aktiviteter : null}
+            onTilbake={() => {
+              setVisOppsummering(false);
+              endreGjennomgang((g) => ({ ...g, fokusmal: 'overskrift' }));
+            }}
+            onFullfort={fullforGjennomgang}
+            onTilArshjulet={tilArshjuletFraGjennomgang}
+            onPlanHentet={settAktiviteter}
+          />
+        ) : erF7 ? (
           // F7. The state lives in App, above the views (AD-2); `visGjennomgang` only chooses what is shown (3.6).
-          <Gjennomgang tilstand={gjennomgang} idag={idag(klokke)} onEndre={endreGjennomgang} />
+          <Gjennomgang tilstand={gjennomgang} idag={idag(klokke)} onEndre={endreGjennomgang} onForkast={forkastGjennomgangen} />
         ) : vistManed ? (
           // F2. Like the wheel, the grid is never shown without a fetched plan: it would look empty.
           plan.status === 'klar' ? (
@@ -322,6 +387,10 @@ export function App({ klokke }: AppEgenskaper) {
         <AnalyseModal
           onForslag={(resultat) => {
             setGjennomgang(startGjennomgang(resultat, resultat.filnavn));
+            setVisOppsummering(false);
+            setVentendeStripe(null);
+            // A message about an earlier review does not belong to this one.
+            setStripe((s) => (s && ('forkastet' in s || 'fullfort' in s) ? null : s));
             setVisGjennomgang(true);
             setAnalyseApen(false);
           }}
