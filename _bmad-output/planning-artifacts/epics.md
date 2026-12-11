@@ -1898,7 +1898,9 @@ So that appen kan brukes i planleggingsmøter uten mus og med god lesbarhet.
 
 **Tekniske notater:**
 - Fil for eksempel `docs/tilgjengelighet/sjekkliste-kjerneflyt.md`. Ingen ny produktfunksjonalitet. Sjekklisten kan skrives før Story 3.8 er merget; gjennomføringen krever 3.8.
-- Playwright-test av demo-flyten er «bør» (AR-22) og ikke påkrevd i denne storyen.### Story 3.11: UX-polering av kjerneflyten
+- Playwright-test av demo-flyten er «bør» (AR-22) og ikke påkrevd i denne storyen.
+
+### Story 3.11: UX-polering av kjerneflyten
 
 *Forslag, ikke godkjent av UX-ansvarlig (Sebastian) eller gruppen. Kilde: `sprint-change-proposal-2026-12-11-ux-polering.md`. Faglig beslutning av Lars Tellef Risøy 2026-12-11; forutsetter formell godkjenning før merge.*
 
