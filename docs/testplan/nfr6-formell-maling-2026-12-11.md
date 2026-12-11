@@ -64,7 +64,7 @@ Verktøyet melder `alleUnder1s`: Edge True, Chrome True. Alle 30 målinger er f�
 
 ## Skjermoppløsning mot viewport (avvik fra kjøreinstruksen)
 
-- **Fysisk skjerm:** 3000 × 2000 piksler (Surface Book 2, Windows-skalering ikke lest ut).
+- **Fysisk skjerm:** 3000 × 2000 piksler (Surface Book 2; Windows-skalering senere lest ut fra maskinen 11.12: 200 %, DPI 192, tilsvarer 1500 × 1000 logiske piksler; verktøyets viewport er uavhengig av dette).
 - **Måleverktøyet** åpner nettleseren med vindu 1920 × 1080 og en Playwright-kontekst med viewport 1920 × 1080 CSS-piksler (`maal-spor.mjs`, linje 38–39). Appen rendres altså med samme layout som på en 1920 × 1080-skjerm, men på en fysisk skjerm med flere piksler. Verktøyet setter ikke `deviceScaleFactor` (Playwrights standard er 1), så rendringen er ikke skalert opp til skjermens fysiske oppløsning.
 - **Konsekvens:** kjøreinstruksens krav om en skjerm på 1920 × 1080 er ikke oppfylt som fysisk skjerm; viewporten er det. Om forskjellen påvirker rammetiden er ikke målt. Det er et avvik som Lars vurderer.
 
