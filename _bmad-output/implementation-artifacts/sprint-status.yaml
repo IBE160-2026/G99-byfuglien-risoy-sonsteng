@@ -39,7 +39,7 @@ development_status:
   1-1-kjørbart-prosjektskjelett-med-lokal-server-og-design-tokener: done
   1-2-varig-lagring-av-aktiviteter-med-felles-validering: done
   1-3-årshjul-med-antall-aktiviteter-per-måned-og-valg-av-kalender: done
-  1-4-kategorifordeling-og-tegnforklaring-i-årshjulet: in-progress
+  1-4-kategorifordeling-og-tegnforklaring-i-årshjulet: review
   1-5-opprette-aktivitet-i-skjema: done
   1-6-feltvalidering-feiloppsummering-og-merknadsgrense-i-skjemaet: done
   epic-1-retrospective: optional
