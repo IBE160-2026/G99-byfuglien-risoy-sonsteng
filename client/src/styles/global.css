@@ -158,6 +158,20 @@ time {
   color: var(--color-secondary-text);
 }
 
+/* Approve (Story 3.11, UX-06): green pill, white text, check icon in the markup. */
+.button--bekreft {
+  background: var(--color-status-approved-text);
+  border-color: var(--color-status-approved-text);
+  color: var(--color-on-primary);
+}
+
+/* Reject (Story 3.11, UX-06): white pill, red text and border, cross icon in the markup. */
+.button--avvis {
+  background: var(--color-secondary-bg);
+  border-color: var(--color-status-rejected-text);
+  color: var(--color-status-rejected-text);
+}
+
 .button:disabled,
 .button[aria-disabled="true"] {
   background: var(--color-disabled-bg);

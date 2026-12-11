@@ -19,6 +19,7 @@ import { Merknadsfelt } from '../aktivitet/felter/Merknadsfelt';
 import { Tekstfelt } from '../aktivitet/felter/Tekstfelt';
 import type { EtterMuseslipp } from '../felles/useEtterMuseslipp';
 import { utilgjengelig } from '../felles/utilgjengelig';
+import { Behandlingsikon } from './Behandlingsikon';
 import { ForslagsDatofelt } from './ForslagsDatofelt';
 import {
   effektivStatus,
@@ -167,7 +168,10 @@ export function AktivtForslag({ tilstand, behandling, nummer, antall, idag, onEn
         />
       </div>
       <div className="aktivt-forslag__handlingsomrade">
-        <p className="aktivt-forslag__behandling">{BEHANDLINGSTEKST[behandling]}</p>
+        <p className={`aktivt-forslag__behandling behandlingsstatus behandlingsstatus--${behandling}`}>
+          <Behandlingsikon type={behandling} />
+          {BEHANDLINGSTEKST[behandling]}
+        </p>
         {hinder !== null && (
           <p className="aktivt-forslag__hinder" id={hinderId}>
             {hinder}
@@ -176,15 +180,17 @@ export function AktivtForslag({ tilstand, behandling, nummer, antall, idag, onEn
         <div className="aktivt-forslag__handlinger">
           <button
             type="button"
-            className="button button--primary"
+            className="button button--bekreft"
             {...utilgjengelig(hinder !== null ? hinderId : undefined)}
             onClick={() => {
               if (hinder === null) onEndre(godkjenn(forslagId));
             }}
           >
+            <Behandlingsikon type="godkjent" />
             Godkjenn
           </button>
-          <button type="button" className="button button--secondary" onClick={() => onEndre(avvis(forslagId))}>
+          <button type="button" className="button button--avvis" onClick={() => onEndre(avvis(forslagId))}>
+            <Behandlingsikon type="avvist" />
             Avvis
           </button>
         </div>

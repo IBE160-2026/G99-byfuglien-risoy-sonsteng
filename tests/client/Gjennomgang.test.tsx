@@ -759,3 +759,75 @@ describe('gjennom App: teller, skjul/vis og fokus', () => {
     expect(document.activeElement).toBe(listeknapper()[1]);
   });
 });
+
+describe('Story 3.11: behandlingsstatus, avviste forslag og knapper (UX-04, UX-05, UX-06)', () => {
+  const MED_FEIL = (id: number, tittel: string) =>
+    forslag(id, tittel, { sluttdato: felt('', 'manglende'), kildeutdrag: [{ tekst: 'x', status: 'ikke verifisert' }] });
+
+  it('UX-04: status vises med ikon (skjult for skjermleser), tekst og tokenklasse', () => {
+    vis([forslag(1, 'A'), forslag(2, 'B'), forslag(3, 'C')], undefined, { 1: 'godkjent', 2: 'avvist', 3: 'ubehandlet' });
+    const typer = ['godkjent', 'avvist', 'ubehandlet'];
+    listeknapper().forEach((k, i) => {
+      const status = k.querySelector('.forslagsoversikt__behandling')!;
+      expect(status.classList.contains(`behandlingsstatus--${typer[i]}`)).toBe(true);
+      expect(status.querySelector('svg[aria-hidden="true"]')).not.toBeNull();
+      expect(status.textContent!.trim().length).toBeGreaterThan(0);
+    });
+  });
+
+  it('UX-04: statuslinjen i aktivt forslag har ikon og tekst', () => {
+    vis([forslag(1, 'A')]);
+    const linje = aktivtSone().querySelector('.aktivt-forslag__behandling')!;
+    expect(linje.textContent).toBe('Status: Ubehandlet');
+    expect(linje.classList.contains('behandlingsstatus--ubehandlet')).toBe(true);
+    expect(linje.querySelector('svg[aria-hidden="true"]')).not.toBeNull();
+    fireEvent.click(avvisKnapp());
+    expect(aktivtSone().querySelector('.aktivt-forslag__behandling')!.textContent).toBe('Status: Avvist');
+  });
+
+  it('UX-05: avvist forslag viser ingen problemmerker i oversikten, men ubehandlet og godkjent beholder dem', () => {
+    vis([MED_FEIL(1, 'A'), MED_FEIL(2, 'B'), MED_FEIL(3, 'C')], undefined, { 1: 'avvist', 2: 'godkjent', 3: 'ubehandlet' });
+    const merker = (i: number) => [...listeknapper()[i]!.querySelectorAll('.forslagsoversikt__merke')].map((m) => m.textContent);
+    expect(merker(0)).toEqual([]);
+    expect(merker(1)).toEqual(['! 1 må rettes', 'Kilde ikke verifisert']);
+    expect(merker(2)).toEqual(['! 1 må rettes', 'Kilde ikke verifisert']);
+  });
+
+  it('UX-05: også «Ingen kilde» og «? Usikker» skjules for avvist', () => {
+    vis([forslag(1, 'A', { kildeutdrag: [], kategori: felt('Ø', 'usikker') }), forslag(2, 'B')], undefined, { 1: 'ubehandlet', 2: 'ubehandlet' });
+    expect(listeknapper()[0]!.querySelectorAll('.forslagsoversikt__merke')).toHaveLength(2);
+    fireEvent.click(avvisKnapp());
+    expect(listeknapper()[0]!.querySelectorAll('.forslagsoversikt__merke')).toHaveLength(0);
+  });
+
+  it('UX-05: detaljvisningen viser feltstatus for avvist forslag, og «Godkjenn» er sperret til feilen er rettet', () => {
+    vis([MED_FEIL(1, 'A'), forslag(2, 'B')], undefined, { 1: 'avvist', 2: 'ubehandlet' });
+    expect(listeknapper()[0]!.querySelectorAll('.forslagsoversikt__merke')).toHaveLength(0);
+    expect(feltgruppe('Sluttdato').textContent).toContain('! ');
+    expect(godkjennKnapp().getAttribute('aria-disabled')).toBe('true');
+    fireEvent.click(godkjennKnapp());
+    expect(behandlingsord(0)).toBe('Aktiv · Avvist');
+    expect(within(aktivtSone()).getByText(/Kan ikke godkjennes ennå: Sluttdato må rettes\./)).toBeTruthy();
+  });
+
+  it('UX-06: «Godkjenn» er grønn bekreftknapp med ikon, «Avvis» rød variant med ikon, begge med uendret navn', () => {
+    vis([forslag(1, 'A')]);
+    expect(godkjennKnapp().classList.contains('button--bekreft')).toBe(true);
+    expect(godkjennKnapp().classList.contains('button--primary')).toBe(false);
+    expect(avvisKnapp().classList.contains('button--avvis')).toBe(true);
+    expect(avvisKnapp().classList.contains('button--secondary')).toBe(false);
+    for (const k of [godkjennKnapp(), avvisKnapp()]) {
+      expect(k.querySelector('svg[aria-hidden="true"]')).not.toBeNull();
+      expect(k.getAttribute('type')).toBe('button');
+    }
+  });
+
+  it('UX-06: sperret «Godkjenn» er fortsatt aria-disabled med synlig årsak knyttet til knappen', () => {
+    vis([MED_FEIL(1, 'A')]);
+    const k = godkjennKnapp();
+    expect(k.getAttribute('aria-disabled')).toBe('true');
+    const arsak = document.getElementById(k.getAttribute('aria-describedby')!)!;
+    expect(arsak.textContent).toMatch(/^Kan ikke godkjennes ennå/);
+    expect(avvisKnapp().hasAttribute('aria-disabled')).toBe(false);
+  });
+});

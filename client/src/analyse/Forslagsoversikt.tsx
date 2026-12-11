@@ -7,6 +7,7 @@
  */
 import { Fragment, useId, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { TITTEL_MANGLER } from '../felles/feltverdi';
+import { Behandlingsikon } from './Behandlingsikon';
 import { forslagstilstand, problemmerker, visningsverdier } from './gjennomgangsberegning';
 import type { Behandling, GjennomgangTilstand } from './gjennomgangstilstand';
 
@@ -64,7 +65,8 @@ export function Forslagsoversikt({ tilstand, onAktiver, onSkjul, onFokusert }: F
       <ol className="forslagsoversikt__liste" aria-labelledby={overskriftId}>
         {forslag.map((f, indeks) => {
           const aktiv = f.id === aktivId;
-          const status = BEHANDLINGSORD[behandling[f.id] ?? 'ubehandlet'];
+          const valg = behandling[f.id] ?? 'ubehandlet';
+          const status = BEHANDLINGSORD[valg];
           const ft = forslagstilstand(tilstand, f.id);
           const tittel = visningsverdier(ft).tittel;
           return (
@@ -87,8 +89,12 @@ export function Forslagsoversikt({ tilstand, onAktiver, onSkjul, onFokusert }: F
                 <span className="forslagsoversikt__navn">{`${indeks + 1}. ${tittel.trim() === '' ? TITTEL_MANGLER : tittel}`}</span>{' '}
                 <span className="forslagsoversikt__linje2">
                   {/* «Aktiv» in words, so the marking is never colour alone (UX-DR32). */}
-                  <span className="forslagsoversikt__behandling">{aktiv ? `Aktiv · ${status}` : status}</span>
-                  {problemmerker(ft).map((m) => (
+                  <span className={`forslagsoversikt__behandling behandlingsstatus behandlingsstatus--${valg}`}>
+                    <Behandlingsikon type={valg} />
+                    {aktiv ? `Aktiv · ${status}` : status}
+                  </span>
+                  {/* A rejected suggestion shows no badges here; the detail view still shows the field statuses (UX-05). */}
+                  {(valg === 'avvist' ? [] : problemmerker(ft)).map((m) => (
                     <Fragment key={m.tekst}>
                       {' '}
                       <span className={`forslagsoversikt__merke forslagsoversikt__merke--${m.type}`}>{m.tekst}</span>

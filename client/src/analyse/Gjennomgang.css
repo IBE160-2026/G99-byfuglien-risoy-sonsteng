@@ -100,6 +100,29 @@
   font-weight: 600;
 }
 
+/* Review status (Story 3.11, UX-04): icon and text in the status tokens; colour is never the only carrier. */
+.behandlingsstatus {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.behandlingsstatus--godkjent {
+  color: var(--color-status-approved-text);
+}
+
+.behandlingsstatus--avvist {
+  color: var(--color-status-rejected-text);
+}
+
+.behandlingsstatus--ubehandlet {
+  color: var(--color-status-pending-text);
+}
+
+.behandlingsikon {
+  flex: none;
+}
+
 /* Problem badges: the text carries the meaning, the frame supports it. */
 .forslagsoversikt__merke {
   display: inline-block;
