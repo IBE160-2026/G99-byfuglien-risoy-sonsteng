@@ -57,6 +57,10 @@ Ført i tabellene (Edge-kolonnen, `vp` = viewport, skalering ikke bekreftet): V-
 
 **Kontroll B (Lars, 11.12.2026, samme miljø):** tastatur og fokus på F1–F5 uten mus (hjul med piltaster, Home og End; månedsvisning og dagsoversikt; aktivitetsdetaljer; skjema med datovelger, feiloppsummering og «Avbryt»-bekreftelse; sletting; til slutt museklikk for å se at ringen ikke vises). Lars' rapport: bestått på samtlige steg, ingen avvik ved fokusring, tab-rekkefølge, fokusretur eller modalbetjening; Home og End virker i årshjulet (januar/desember) og har vanlig nettleseratferd utenfor. Ført: punkt 01, 02, 08 og 09 for F1–F5 (Edge). **Forbedringspunkt for senere versjon (ikke kravbrudd):** navigasjon mellom aktiviteter i månedsvisningen med Tab oppleves mindre intuitiv enn piltaster; dagens løsning samsvarer med tastaturmodellen i EXPERIENCE.md.
 
+### 1.4 Automatiserte kontroller og skjermbildekontroll (11.12.2026)
+
+Metodeendring godkjent av Lars 11.12 (se `agentprover-2026-12-11.md`). Forklaring av koder i Edge- og Chrome-kolonnene: **AM** = punkt 03 (kontrast) og 07 (klikkmål) verifisert automatisk (axe-core WCAG 2.1 A/AA og målt elementhøyde, Edge 158 og Chrome 159, 1920×1080, 125 % og 200 %), resultatet godkjent av Lars som grunnlag, **med forbehold om gjenstående menneskelige stikkprøver** (ett punkt per nettleser, DevTools). **S** = punkt 06 (gråtoner) kontrollert av Lars på skjermbildene i `oversikt.html` (farge og gråtone, Edge og Chrome, tre størrelser): status, kategorier og valg kan skilles uten farge; ingen nye avvik ved 125 % og 200 %. Gjelder F1–F4 og F6–F8; **F5 og forkastdialogen i F8 er ikke dekket** og er ikke ført. Kjent og akseptert: `label-content-name-mismatch` på F1-hjulets sektorer og vannrett rulling i F1 ved 200 %.
+
 ## 2. Gjennomføringsmiljø
 
 | Opplysning | Ø1 |
@@ -112,11 +116,11 @@ Punkt 01–10 er de samme på hver flate: 01 tastatur, 02 fokusring, 03 kontrast
 |---|---|---|---|---|
 | F1-01 | Bruk kalenderårvelger, hjul, «Ny aktivitet», «Last opp dokument» og «Gå til gjennomgangen» med bare tastatur. I hjulet: piltaster, Home, End, Enter og Space | Alt virker; piltastene flytter bare fokus; Home gir januar og End desember; Enter og Space åpner måneden | B · 11.12 · 1492×834 vp | |
 | F1-02 | Tab gjennom flaten, piltaster rundt hele hjulet; klikk deretter en måned og en knapp med mus | Hel ring rundt alle tolv sektorer og øvrige kontroller; siden ruller ikke av piltastene; ingen ring etter museklikk | B · 11.12 · 1492×834 vp | |
-| F1-03 | Mål parene for F1 i avsnitt 6 | Alle oppfyller kravet | | |
+| F1-03 | Mål parene for F1 i avsnitt 6 | Alle oppfyller kravet | AM · 11.12 · axe/mål, godkjent av Lars | AM · 11.12 · axe/mål, godkjent av Lars |
 | F1-04 | Se på årvelger, hjul, tegnforklaring og forklaringen av månedstallene | Året og månedene er navngitt i tekst; tegnforklaringen har overskrift og alle ni koder med fulle navn; ◀/▶ har tilgjengelige navn med året de går til | | |
 | F1-05 | Vis et tomt år; uleselig planfil (skriv `ikke json` i kopien, start på nytt); stoppet server og last på nytt; under aktiv gjennomgang | Forståelig norsk melding i tekst, aldri et hjul med nuller ved feil; årsaken til sperret «Last opp dokument» står synlig | | |
-| F1-06 | Gråtoner: velg et år, kom tilbake fra en måned | Valgt år, «Valgt: ‹måned år›», kategorikoder og antall forstås | | |
-| F1-07 | Mål årvelger, knapper, sektorer, tekstlenken «Gå til …» og «Lukk» i meldingsstripen | Minst 44 px | | |
+| F1-06 | Gråtoner: velg et år, kom tilbake fra en måned | Valgt år, «Valgt: ‹måned år›», kategorikoder og antall forstås | S · 11.12 · skjermbilder, Lars | S · 11.12 · skjermbilder, Lars |
+| F1-07 | Mål årvelger, knapper, sektorer, tekstlenken «Gå til …» og «Lukk» i meldingsstripen | Minst 44 px | AM · 11.12 · axe/mål, godkjent av Lars | AM · 11.12 · axe/mål, godkjent av Lars |
 | F1-08 | Tab fra adressefeltet | Toppfelt (kalenderår, «Ny aktivitet», «Last opp dokument») → gjennomgangsindikator → hovedinnhold; hjulet er ett tabulatorstopp | B · 11.12 · 1492×834 vp | |
 | F1-09 | Opprett en aktivitet og lukk skjemaet; lukk F6; kom tilbake fra en måned | Fokus på «Ny aktivitet» eller tilsvarende varig element; på «Last opp dokument» etter F6; tabulatorstoppet i hjulet er sist besøkte måned | B · 11.12 · 1492×834 vp | |
 | F1-10 | Narrator: lagre en aktivitet; se indikatoren etter et valg i gjennomgangen; fullfør og forkast | Meldingsstripen og indikatorteksten leses; fokus flyttes ikke til meldingen | | – |
@@ -131,11 +135,11 @@ Punkt 01–10 er de samme på hver flate: 01 tastatur, 02 fokusring, 03 kontrast
 |---|---|---|---|---|
 | F2-01 | F1 → Enter på desember 2026 → ▶ → januar 2027; «+N flere» → rader → «Lukk»; Esc; «Til årsvisning» | Alt virker med tastatur; Esc lukker dagsoversikten | B · 11.12 · 1492×834 vp | |
 | F2-02 | Tab gjennom navigasjon, sidetittel, aktivitetsblokker, «+N flere» og dagsoversikt; klikk deretter med mus | Hel ring, ikke avkuttet i cellene; ingen ring etter museklikk | B · 11.12 · 1492×834 vp | |
-| F2-03 | Mål parene for F2 i avsnitt 6 | Alle oppfyller kravet | | |
+| F2-03 | Mål parene for F2 i avsnitt 6 | Alle oppfyller kravet | AM · 11.12 · axe/mål, godkjent av Lars | AM · 11.12 · axe/mål, godkjent av Lars |
 | F2-04 | Se på navigasjon, kolonne- og radoverskrifter og dagsoversikten | «Uke», Man–Søn og ukenumre i tekst; ◀/▶ navngir måneden de går til; overskrift med dato og antall | | |
 | F2-05 | Vis en tom måned; under aktiv gjennomgang | Tydelig tekst om at ingen aktiviteter er lagt inn; synlig årsak ved sperret «Last opp dokument» | | |
-| F2-06 | Gråtoner | Kategorikode i hver blokk og rad; fortsettelse («forts. →», «← forts.») og dager utenfor måneden kan skilles | | |
-| F2-07 | Mål navigasjonsknapper, aktivitetsblokker, «+N flere», rader og «Lukk» | Minst 44 px | | |
+| F2-06 | Gråtoner | Kategorikode i hver blokk og rad; fortsettelse («forts. →», «← forts.») og dager utenfor måneden kan skilles | S · 11.12 · skjermbilder, Lars | S · 11.12 · skjermbilder, Lars |
+| F2-07 | Mål navigasjonsknapper, aktivitetsblokker, «+N flere», rader og «Lukk» | Minst 44 px | AM · 11.12 · axe/mål, godkjent av Lars | AM · 11.12 · axe/mål, godkjent av Lars |
 | F2-08 | Tab fra toppfeltet | Toppfelt og månedsnavigasjon → gjennomgangsindikator → blokker og «+N flere» i datorekkefølge (ukerad for ukerad, mandag–søndag) | B · 11.12 · 1492×834 vp | |
 | F2-09 | Åpne og lukk dagsoversikten med Esc og «Lukk»; bytt måned; opprett en aktivitet fra F2; lukk F6 | Fokus til «+N flere» som åpnet listen; til sidetittelen etter bytte; til «Ny aktivitet» etter oppretting; til «Last opp dokument» etter F6 | B · 11.12 · 1492×834 vp | |
 | F2-10 | Narrator: lagre en aktivitet utenfor vist måned; indikatoren | Meldingsstripen og indikatorteksten leses | | – |
@@ -150,11 +154,11 @@ Punkt 01–10 er de samme på hver flate: 01 tastatur, 02 fokusring, 03 kontrast
 |---|---|---|---|---|
 | F3-01 | Åpne fra en blokk (Enter og Space) og fra en rad i dagsoversikten; bruk «Rediger», «Slett», «Lukk» og Esc | Alt virker med tastatur | B · 11.12 · 1492×834 vp | |
 | F3-02 | Tab rundt i modalen; åpne også med mus | Synlig ring på alle knapper; ingen ring etter museklikk | B · 11.12 · 1492×834 vp | |
-| F3-03 | Mål parene for F3 i avsnitt 6 | Alle oppfyller kravet | | |
+| F3-03 | Mål parene for F3 i avsnitt 6 | Alle oppfyller kravet | AM · 11.12 · axe/mål, godkjent av Lars | AM · 11.12 · axe/mål, godkjent av Lars |
 | F3-04 | Les modalen | Tittelen «Aktivitetsdetaljer»; hvert felt har synlig feltnavn; datoer som dd.mm.åååå | | |
 | F3-05 | Åpne en aktivitet uten merknad | Det står i tekst at det ikke er merknader | | |
-| F3-06 | Gråtoner | Kategorien leses som kode og fullt navn; knappene skilles | | |
-| F3-07 | Mål «Rediger», «Slett», «Lukk» | Minst 44 px | | |
+| F3-06 | Gråtoner | Kategorien leses som kode og fullt navn; knappene skilles | S · 11.12 · skjermbilder, Lars | S · 11.12 · skjermbilder, Lars |
+| F3-07 | Mål «Rediger», «Slett», «Lukk» | Minst 44 px | AM · 11.12 · axe/mål, godkjent av Lars | AM · 11.12 · axe/mål, godkjent av Lars |
 | F3-08 | Tab og Shift+Tab; prøv å nå bakgrunnen med mus og Tab | Fokus holdes inne; logisk rekkefølge; bakgrunnen kan ikke brukes | B · 11.12 · 1492×834 vp | |
 | F3-09 | «Lukk» og Esc fra rutenettet og fra dagsoversikten | Fokus til blokken som åpnet modalen; fra dagsoversikt beholdes listen i samme måned med fokus på raden | B · 11.12 · 1492×834 vp | |
 | F3-10 | Narrator: åpne modalen; etter lagret redigering | Dialogtittel og feltnavn med verdier leses; «Endringene er lagret.» leses | | – |
@@ -167,11 +171,11 @@ Punkt 01–10 er de samme på hver flate: 01 tastatur, 02 fokusring, 03 kontrast
 |---|---|---|---|---|
 | F4-01 | Opprett og rediger en aktivitet med bare tastatur, også datovelgeren (piltaster, Enter, Esc) og kategorilisten | Lagring virker; Esc i datovelgeren lukker bare den | B · 11.12 · 1492×834 vp | |
 | F4-02 | Tab gjennom skjema, datovelger, feiloppsummering og bekreftelsen; gjør det samme med mus | Hel ring overalt, også rundt felt med «Må rettes»-ramme; ingen ring på knapper etter museklikk | B · 11.12 · 1492×834 vp | |
-| F4-03 | Mål parene for F4 i avsnitt 6 | Alle oppfyller kravet | | |
+| F4-03 | Mål parene for F4 i avsnitt 6 | Alle oppfyller kravet | AM · 11.12 · axe/mål, godkjent av Lars | AM · 11.12 · axe/mål, godkjent av Lars |
 | F4-04 | Se på alle felt | Synlig etikett over hvert felt; «(obligatorisk)»/«(valgfritt)»; datoformatet går fram; teller ved merknader | | |
 | F4-05 | «Lagre» med tomme felt, sluttdato før startdato, ugyldig dato og over 5 000 tegn i merknader (lim inn); lagringsfeil og ukjent utfall | «! Må rettes:» med årsak under feltet; feiloppsummering med lenker; teller og melding stemmer og teksten forkortes ikke; feilen øverst i tekst; sperret «Lagre» har synlig årsak. Ordlyd ved lagringsfeil etter story-spesifikasjonen for 1.5 | | |
-| F4-06 | Gråtoner, med feil og i sperret tilstand | Feilrammer, oppsummering og sperrede felt og knapper forstås | | |
-| F4-07 | Mål felt, datovelgerknapp, dager og månedsknapper i velgeren, kategorifelt, lenker i oppsummeringen, knapper | Minst 44 px | | |
+| F4-06 | Gråtoner, med feil og i sperret tilstand | Feilrammer, oppsummering og sperrede felt og knapper forstås | S · 11.12 · skjermbilder, Lars | S · 11.12 · skjermbilder, Lars |
+| F4-07 | Mål felt, datovelgerknapp, dager og månedsknapper i velgeren, kategorifelt, lenker i oppsummeringen, knapper | Minst 44 px | AM · 11.12 · axe/mål, godkjent av Lars | AM · 11.12 · axe/mål, godkjent av Lars |
 | F4-08 | Tab og Shift+Tab; prøv å nå bakgrunnen; «Avbryt» i endret skjema og Tab rundt | Rekkefølgen følger skjemaet; fokus holdes inne; i bekreftelsen nås bare de to knappene | B · 11.12 · 1492×834 vp | |
 | F4-09 | Åpne nytt skjema; lagre; avbryt uten endringer; følg lenke i oppsummeringen; «Fortsett redigeringen»; «Forkast endringene»; rediger fra F3 | «Tittel» får fokus ved åpning; til «Ny aktivitet» etter lagring eller forkasting; lenken flytter fokus til feltet; «Fortsett redigeringen» gir fokus tilbake; etter redigering F3, ved avbrudd «Rediger» | B · 11.12 · 1492×834 vp | |
 | F4-10 | Narrator: forlat tomt felt; skriv i merknader; «Lagre» med feil; lagringsfeil, «Lagrer …» og årsaken ved utilgjengelige knapper; «Avbryt» i endret skjema | Melding og teller leses ved feltet, ikke per tastetrykk; feil og årsaker leses; spørsmålet eller konsekvensen og knappen leses | | – |
@@ -206,11 +210,11 @@ Punkt 01–10 er de samme på hver flate: 01 tastatur, 02 fokusring, 03 kontrast
 |---|---|---|---|---|
 | F6-01 | Velg fil (også i filvelgeren), analyser, «Prøv igjen» og «Lukk» med bare tastatur; Esc under analyse og etterpå | Alt virker; under analyse gjør Esc ingenting; ellers lukker Esc | | |
 | F6-02 | Tab gjennom alle tilstander; gjør også valg med mus | Synlig ring; ingen ring etter museklikk | B · 11.12 · 1492×834 vp | |
-| F6-03 | Mål parene for F6 i avsnitt 6 | Alle oppfyller kravet | | |
+| F6-03 | Mål parene for F6 i avsnitt 6 | Alle oppfyller kravet | AM · 11.12 · axe/mål, godkjent av Lars | AM · 11.12 · axe/mål, godkjent av Lars |
 | F6-04 | Les dialogen | Filvalget har synlig tekst; påminnelsen om fiktive dokumenter og at dokumentet ikke lagres står i tekst; valgt filnavn vises | | |
 | F6-05 | Før filvalg; fil over 10 MiB; feil format; skannet PDF; dokument uten aktiviteter; ukjent dokument; stoppet server | «Analyser dokumentet» har synlig årsak til fil er valgt; hver tilstand har melding i tekst om hva som skjedde og hva brukeren kan gjøre, aldri bare en kode | | |
-| F6-06 | Gråtoner | Utilgjengelig knapp, framdrift og feil forstås | | |
-| F6-07 | Mål filvalg og alle knapper | Minst 44 px | | |
+| F6-06 | Gråtoner | Utilgjengelig knapp, framdrift og feil forstås | S · 11.12 · skjermbilder, Lars | S · 11.12 · skjermbilder, Lars |
+| F6-07 | Mål filvalg og alle knapper | Minst 44 px | AM · 11.12 · axe/mål, godkjent av Lars | AM · 11.12 · axe/mål, godkjent av Lars |
 | F6-08 | Tab og Shift+Tab | Logisk rekkefølge; fokus holdes inne, også under analyse | B · 11.12 · 1492×834 vp | |
 | F6-09 | Åpne fra F1 og F2; «Lukk» | «Velg fil» får fokus ved åpning; «Lukk» gir fokus til «Last opp dokument» i flaten opplastingen startet | | |
 | F6-10 | Narrator: årsaken ved «Analyser dokumentet»; analyser; resultat uten aktiviteter og med feil; analyse med forslag | Statusteksten «Analyserer «‹filnavn›» …» og resultatet leses; ved forslag får overskriften i F7 fokus og leses | | – |
@@ -221,11 +225,11 @@ Punkt 01–10 er de samme på hver flate: 01 tastatur, 02 fokusring, 03 kontrast
 |---|---|---|---|---|
 | F7-01 | Gjennomgå alle forslag med bare tastatur: velg i oversikten, «Skjul» og «Vis alle forslag», rediger alle felttyper, «Godkjenn», «Avvis», omgjør, «← Til årshjulet» og tilbake, «Gå til oppsummering», «Forkast gjennomgang» | Alt virker; piltaster flytter i oversikten og Enter, Space velger | | |
 | F7-02 | Tab gjennom alle tre sonene og handlingene; velg også med mus | Hel ring; skilles fra «Aktiv»-markeringen; ingen ring på knapper og rader etter museklikk | B · 11.12 · 1492×834 vp | |
-| F7-03 | Mål parene for F7 i avsnitt 6 | Alle oppfyller kravet | | |
+| F7-03 | Mål parene for F7 i avsnitt 6 | Alle oppfyller kravet | AM · 11.12 · axe/mål, godkjent av Lars | AM · 11.12 · axe/mål, godkjent av Lars |
 | F7-04 | Se på felt, teller, oversikt og kildeutdrag | Synlig etikett over hvert felt; overskriftene «Aktivt forslag N av M» og «Kildeutdrag (K)»; teller med tekst for godkjent, avvist og ubehandlet | | |
 | F7-05 | Forslag med manglende, ugyldig og usikkert felt, lang merknad, ikke verifisert og manglende kildeutdrag; ubehandlede forslag | «! Må rettes:» og «? Kontroller:» med årsak ved feltet; feiloppsummering med lenker; synlig årsak ved «Godkjenn» og «Gå til oppsummering»; kildeutdragets status med forklaring, eller «Mangler» | | |
-| F7-06 | Gråtoner | Feltstatus, behandlingsstatus, problemmerker, «Aktiv», kildeutdragets status og kategori forstås på tekst og rammetype | | |
-| F7-07 | Mål rader i oversikten, felt, datovelger, lenker og knapper | Minst 44 px | | |
+| F7-06 | Gråtoner | Feltstatus, behandlingsstatus, problemmerker, «Aktiv», kildeutdragets status og kategori forstås på tekst og rammetype | S · 11.12 · skjermbilder, Lars | S · 11.12 · skjermbilder, Lars |
+| F7-07 | Mål rader i oversikten, felt, datovelger, lenker og knapper | Minst 44 px | AM · 11.12 · axe/mål, godkjent av Lars | AM · 11.12 · axe/mål, godkjent av Lars |
 | F7-08 | Tab fra toppfeltet | Toppfelt → forslagsoversikt (ett tabulatorstopp) → felt → kildeutdrag → handlinger, i en forståelig rekkefølge | B · 11.12 · 1492×834 vp | |
 | F7-09 | «Godkjenn» og «Avvis»; følg lenke i feiloppsummeringen; «Gå til gjennomgangen»; Esc i forkastingsdialogen; «Tilbake til gjennomgangen» | Etter valg: neste ubehandlede og fokus på overskriften; lenken flytter fokus til feltet; etter dialogen fokus på «Forkast gjennomgang»; ellers noteres hvor fokus havner, og fokus skal ikke bli borte | | |
 | F7-10 | Narrator: godkjenn og avvis; se telleren; gå gjennom oversikt, feltmeldinger, kildeutdrag og utilgjengelige knapper | Tilbakemeldingen etter valg leses; merker, status og årsaker leses forståelig | | – |
@@ -237,11 +241,11 @@ Punkt 01–10 er de samme på hver flate: 01 tastatur, 02 fokusring, 03 kontrast
 |---|---|---|---|---|
 | F8-01 | «Tilbake til gjennomgangen», «Fullfør og lagre», og forkastingsdialogen med begge valg og Esc, bare tastatur | Alt virker; Esc = «Fortsett gjennomgangen» | B · 11.12 · 1492×834 vp | |
 | F8-02 | Tab i oppsummering og dialog; velg også med mus | Synlig ring; ingen ring etter museklikk | B · 11.12 · 1492×834 vp | |
-| F8-03 | Mål parene for F8 i avsnitt 6 | Alle oppfyller kravet | | |
+| F8-03 | Mål parene for F8 i avsnitt 6 | Alle oppfyller kravet | AM · 11.12 · axe/mål, godkjent av Lars | AM · 11.12 · axe/mål, godkjent av Lars |
 | F8-04 | Les oppsummering og dialog | Antall lagres og forkastes, berørte kalenderår, duplikatpåminnelsen og konsekvensen av forkasting står i tekst | | |
 | F8-05 | Bekreftet lagringsfeil og ukjent utfall; alle forslag avvist | Melding i tekst med hva brukeren kan gjøre; valgene beholdt; sperret «Fullfør og lagre» har synlig årsak; «0 aktiviteter lagres» går fram | | |
-| F8-06 | Gråtoner | Primær og sekundær handling, trygt standardvalg, feil og sperre forstås | | |
-| F8-07 | Mål alle knapper | Minst 44 px | | |
+| F8-06 | Gråtoner | Primær og sekundær handling, trygt standardvalg, feil og sperre forstås | S · 11.12 · skjermbilder, Lars | S · 11.12 · skjermbilder, Lars |
+| F8-07 | Mål alle knapper | Minst 44 px | AM · 11.12 · axe/mål, godkjent av Lars | AM · 11.12 · axe/mål, godkjent av Lars |
 | F8-08 | Tab og Shift+Tab | Logisk rekkefølge; i dialogen holdes fokus inne, «Fortsett gjennomgangen» først/til venstre | B · 11.12 · 1492×834 vp | |
 | F8-09 | Åpne dialogen og velg «Fortsett gjennomgangen»; fullfør; forkast | Dialogen: «Fortsett gjennomgangen» har fokus, og valget gir fokus til «Forkast gjennomgang». Etter fullføring og forkasting vises F1; noter hvor fokus havner (ikke fastsatt i spinene), og fokus skal ikke bli borte | B · 11.12 · 1492×834 vp | |
 | F8-10 | Narrator: oppsummeringen, dialogen, lagringsfeil, fullføring og forkasting | Innholdet kan leses; dialogteksten leses ved åpning; feil, årsaker og meldingsstripen i F1 leses | | – |
