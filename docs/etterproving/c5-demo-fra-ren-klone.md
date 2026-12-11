@@ -49,33 +49,35 @@ Kan en person utenfor gruppen, på en maskin uten gruppens nøkler, få appen i 
 
 ## Intern prøve (ikke C-5)
 
-Lars kjører ren klone på Windows med Edge etter at 3.7b er merget (testplanen §4). Ikke gjennomført.
+**Bestått 2026-12-11** (Lars Tellef Risøy; gruppens egen prøve, ikke C-5). Resultatet er Lars' egen rapport, ført her uendret i innhold. Prøven er gjort på README-kandidaten fra branchen `feat/3-9-sensorens-vei` (klonet i stedet for `main`), ikke på `main`.
 
 | Felt | Verdi |
 | --- | --- |
-| Dato | |
-| Gjennomført av | |
-| Commit | |
-| Node.js-versjon | |
-| Operativsystem | |
-| Nettleser og versjon | |
-| Støttet testdokument som ble brukt | |
+| Dato | 2026-12-11 |
+| Gjennomført av | Lars Tellef Risøy (medlem av gruppen) |
+| Commit | `59fe9a701ecce705ececd3381c31e34b76630e6c` (`feat/3-9-sensorens-vei`) |
+| Node.js-versjon | 24.19.0 |
+| Operativsystem | Windows 11, PowerShell 5.1 |
+| Nettleser og versjon | Microsoft Edge 158.0.4370.61 (64-bit) |
+| Støttet testdokument som ble brukt | `TEST-01_EXREG_FROSTLYS_FIKTIV.docx` |
 
 | Steg | Bestått / ikke bestått | Merknad |
 | --- | --- | --- |
-| 1. Klone repoet | | |
-| 2. `npm ci` | | |
-| 3. `npm run demo` starter appen i demo-modus | | |
-| 4. Åpne appen i nettleseren | | |
-| 5. Laste opp et støttet testdokument | | |
-| 6. Gå gjennom forslagene | | |
-| 7. Godkjenne minst ett forslag | | |
-| 8. Fullføre gjennomgangen | | |
-| 9. Se aktiviteten i årshjulet | | |
+| 1. Klone repoet | Bestått | Branchen `feat/3-9-sensorens-vei` ble klonet i stedet for `main` |
+| 2. `npm ci` | Bestått | `esbuild`-advarselen om `allow-scripts` kom som README beskriver, uten konsekvens |
+| 3. `npm run demo` starter appen i demo-modus | Bestått | Uten API-nøkkel |
+| 4. Åpne appen i nettleseren | Bestått | Tom plan etter oppfriskning av nettleseren |
+| 5. Laste opp et støttet testdokument | Bestått | Lars ba om hjelp til å finne testdokumentets filsti (se Avvik) |
+| 6. Gå gjennom forslagene | Bestått | |
+| 7. Godkjenne minst ett forslag | Bestått | |
+| 8. Fullføre gjennomgangen | Bestått | |
+| 9. Se aktiviteten i årshjulet | Bestått | |
 
-**Samlet resultat:**
+I tillegg fungerte bytte av kalenderår og å opprette, vise, redigere og slette en aktivitet.
 
-**Avvik og rettinger:**
+**Samlet resultat:** Bestått. README var tilstrekkelig bortsett fra at plasseringen av testdokumentet ikke var tydelig nok. Ingen andre feil eller uklarheter ble observert. Prøven er ikke C-5: deltakeren er medlem av gruppen og fikk hjelp til filstien. **Ekstern C-5 gjenstår.**
+
+**Avvik og rettinger:** Brukeren trengte hjelp til å finne testdokumentets filsti. README presisert 2026-12-11 (steg 1 under «Fra dokument til årshjul» sier nå at testdokumentene ligger i `testdata/` i den klonede mappen). Ikke gjentatt.
 
 ## Teknisk forkontroll 2026-12-05 (KI-agent, verken C-5 eller intern prøve)
 

@@ -78,7 +78,7 @@ Velg 2026. Fjern variabelen etterpå med `Remove-Item Env:DATA_FILE`.
 
 ### Fra dokument til årshjul
 
-1. Velg «Last opp dokument», «Velg fil», et støttet testdokument og «Analyser dokumentet».
+1. Velg «Last opp dokument», «Velg fil», et støttet testdokument og «Analyser dokumentet». Testdokumentene ligger i mappen `testdata/` i den klonede mappen, for eksempel `testdata/TEST-01_EXREG_FROSTLYS_FIKTIV.docx`.
 2. Gå gjennom forslagene og kildeutdragene.
 3. Behandle hvert forslag med «Godkjenn» eller «Avvis», og godkjenn minst ett. Felt som må rettes, hindrer godkjenning til de er rettet.
 4. Velg «Gå til oppsummering» og deretter «Fullfør og lagre».
