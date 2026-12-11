@@ -270,3 +270,9 @@
 - [ ] 2026-12-10 [kveld-merge-og-ferdigstilling](971-2026-12-08-22-59-09-kveld-merge-og-ferdigstilling.md) — manuell kontroll av #55 og #57 før Approve
 - [ ] 2026-12-10 [kveld-merge-og-ferdigstilling](971-2026-12-08-22-59-09-kveld-merge-og-ferdigstilling.md) — NFR-6 kalibrering N3–N5 og Chrome utsatt
 - [ ] 2026-12-07 [fellesbase-3-3b](970-2026-12-07-17-47-18-fellesbase-3-3b-og-etterproving.md) — Demo-merket bryter toppfeltet i månedsvisningen ved 1920 px (UX, Sebastian); fra #36, sjekk om fortsatt aktuelt
+- [ ] 2026-12-11 [ux-polering-story-3-11](967-2026-12-11-21-15-00-ux-polering-story-3-11.md) — Formell godkjenning av PR #64 (Sprint Change Proposal): Sebastian (ordlyd, tokens, knapper, UX-05, årsvelger) og gruppen (UX-08, Story 3.11). Ikke gitt
+- [ ] 2026-12-11 [ux-polering-story-3-11](967-2026-12-11-21-15-00-ux-polering-story-3-11.md) — Implementere Story 3.11 på egen branch (Lars har godkjent planlegging, spesifikasjon, implementering og testing); endringer utover Lars' mandat forblir forslag til formell godkjenning er gitt; PR-godkjenning fra et annet gruppemedlem før merge til main
+- [ ] 2026-12-11 [ux-polering-story-3-11](967-2026-12-11-21-15-00-ux-polering-story-3-11.md) — Manuell verifikasjon i 3.11: fokusring mot grønn/rød knapp, kontrast, skjermleser, tastaturflyt
+- [ ] 2026-12-11 [ux-polering-story-3-11](967-2026-12-11-21-15-00-ux-polering-story-3-11.md) — Gjenta SM-1-, tilgjengelighets- og ytelsestester mot endelig UX-versjon; #30/#31 oppdaterer egne dokumenter etter 3.11
+- [ ] 2026-12-11 [ux-polering-story-3-11](967-2026-12-11-21-15-00-ux-polering-story-3-11.md) — Egen økt for BMAD-statusavviket (3.7b og andre merget, men registrert backlog/review)
+- [ ] 2026-12-11 [ux-polering-story-3-11](967-2026-12-11-21-15-00-ux-polering-story-3-11.md) — KI-logg for UX-poleringsøkten: kontrollere og godkjenne utkastet før lagring i docs/ki-logg/
