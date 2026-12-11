@@ -275,4 +275,5 @@
 - [ ] 2026-12-11 [ux-polering-story-3-11](967-2026-12-11-21-15-00-ux-polering-story-3-11.md) — Manuell verifikasjon i 3.11: fokusring mot grønn/rød knapp, kontrast, skjermleser, tastaturflyt
 - [ ] 2026-12-11 [ux-polering-story-3-11](967-2026-12-11-21-15-00-ux-polering-story-3-11.md) — Gjenta SM-1-, tilgjengelighets- og ytelsestester mot endelig UX-versjon; #30/#31 oppdaterer egne dokumenter etter 3.11
 - [ ] 2026-12-11 [ux-polering-story-3-11](967-2026-12-11-21-15-00-ux-polering-story-3-11.md) — Egen økt for BMAD-statusavviket (3.7b og andre merget, men registrert backlog/review)
-- [ ] 2026-12-11 [ux-polering-story-3-11](967-2026-12-11-21-15-00-ux-polering-story-3-11.md) — KI-logg for UX-poleringsøkten: kontrollere og godkjenne utkastet før lagring i docs/ki-logg/
+- [x] 2026-12-11 [ux-polering-story-3-11](967-2026-12-11-21-15-00-ux-polering-story-3-11.md) — KI-logg for UX-poleringsøkten: kontrollert av Lars og lagret i docs/ki-logg/2026-12-11-ux-polering-story-3-11-forslag.md (løst 2026-12-11)
+- [ ] 2026-12-11 [ux-polering-story-3-11](967-2026-12-11-21-15-00-ux-polering-story-3-11.md) — KI-loggen 2026-12-11-ux-polering-story-3-11-forslag: kontroll fra et annet gruppemedlem i PR-reviewen er utestående; ChatGPT-promptene er ikke gjengitt (ikke i øktens historikk)
