@@ -84,7 +84,7 @@ describe('F7 → F1 → F7', () => {
     expect(screen.queryByRole('button', { name: 'Last opp dokument' })).toBeNull();
     expect(within(toppfelt()).getByText('Godkjent 0 · Avvist 0 · Ubehandlet 15')).toBeTruthy();
     const knapper = [...toppfelt().querySelectorAll('button')].map((b) => b.textContent);
-    expect(knapper).toEqual(['← Til årshjulet']);
+    expect(knapper).toEqual(['← Til årshjulet', 'Gå til oppsummering']);
   });
 
   it('«← Til årshjulet» gir F1 med indikator, fokus på hjulet og «Gå til gjennomgangen» gir F7 med fokus på overskriften', async () => {

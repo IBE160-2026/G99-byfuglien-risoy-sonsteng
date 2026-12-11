@@ -66,6 +66,16 @@ describe('klassifisering av svar på et skrivekall', () => {
     await expect(opprett()).resolves.toMatchObject({ utfall: 'bekreftet-feil', felt });
   });
 
+  it('tar med serverens details uendret (fullføringen lister forslag i dem), og utelater dem når de mangler', async () => {
+    const details = { aktiviteter: [{ indeks: 1, felt: {} }] };
+    fetchMock.mockResolvedValueOnce(jsonSvar(400, { code: 'VALIDATION_FAILED', message: 'Ugyldig.', details }));
+    await expect(opprett()).resolves.toMatchObject({ utfall: 'bekreftet-feil', code: 'VALIDATION_FAILED', details });
+    fetchMock.mockResolvedValueOnce(jsonSvar(500, { code: 'STORE_WRITE_FAILED', message: 'x' }));
+    const uten = await opprett();
+    expect(uten).toMatchObject({ utfall: 'bekreftet-feil', code: 'STORE_WRITE_FAILED' });
+    expect('details' in uten).toBe(false);
+  });
+
   it('413 er en bekreftet lagringsfeil også uten lesbar kropp', async () => {
     fetchMock.mockResolvedValueOnce(tekstSvar(413, '<html>for stor</html>'));
     await expect(opprett()).resolves.toEqual({ utfall: 'bekreftet-feil', status: 413, felt: {} });
