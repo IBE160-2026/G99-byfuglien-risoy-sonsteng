@@ -415,21 +415,23 @@ F1, F7 og F8 vises på projektor eller storskjerm (1920 × 1080; ekte projektor 
 
 Føres adskilt fra Edge og Chrome. Safari krever Mac; uten tilgang føres `IG` med begrunnelse.
 
-**Ikke gjennomført (11.12.2026):** Firefox og Safari er ikke prøvd; Safari krever Mac, som ikke er tilgjengelig. **Merk:** NFR-8 og AD-12 sier at Firefox og Safari «stikkprøves». Story 3.10 stiller ikke dette som akseptansekriterium, men kravet står i NFR-8 og må avklares eller føres med begrunnelse i SM-2. Åpent punkt, eier Lars.
+**Firefox (11.12.2026, beslutning av Lars: automatiseres der det gir tilstrekkelig bevis):** S-01 til S-06 kjørt automatisk i Firefox 159.0 (Playwright, Windows 11, viewport 1536 × 864, demo-modus, bygg `59fe9a7`). Dette er en **agentprøve (AF), ikke menneskelig kontroll**; skript `firefox-s01-s06.mjs` og rådata `firefox\resultat.json` ligger i `C:\IBE160 - Programmering med KI\tilgjengelighet-skjermbilder-2026-12-11\`, skjermbilder i `firefox\`. Ingen sidefeil i konsollen. Resultat: S-01 tolv sektorer, tegnforklaring og piltaster/Home/End i hjulet virker, synlig oransje fokusring på sektoren; S-02 månedsvisning og aktivitetsdetaljer åpnes; S-03 redigering lagres («Endringene er lagret.»), slettedialogen vises og sletting lukker dialogen; S-04 opplasting, gjennomgang, fullføring og lagring virker («8 aktiviteter er lagret»); S-05 fokusring vises ved tastatur og vises ikke etter museklikk; S-06 datovelgeren blir stående åpen etter klikk på knappen. Ingen menneskelig kontroll nødvendig for å oppfylle NFR-8-stikkprøven; Lars kan se på `firefox\S-01.png` om han ønsker.
+
+**Safari: ikke gjennomført.** Safari krever Mac, som ikke er tilgjengelig. Begrensningen er dokumentert her, i SM-2-krysslisten og i NFR-8-raden (Lars' beslutning 11.12.2026).
 
 | Opplysning | Firefox | Safari |
 |---|---|---|
-| Versjon og operativsystem | | |
-| Utført av | | |
+| Versjon og operativsystem | 159.0, Windows 11 (Playwright) | Ikke tilgjengelig (krever Mac) |
+| Utført av | Agentprøve (Claude Code), godkjent som metode av Lars | – |
 
 | ID | Gjør | Forventet | Firefox | Safari |
 |---|---|---|---|---|
-| S-01 | F1: hjul, årvelger og tegnforklaring; tastatur i hjulet | Tegnet riktig; piltaster og synlig ring | | IG · begrunnelse i avsnitt 8 | IG · begrunnelse i avsnitt 8 |
-| S-02 | F2 og F3: rutenett, dagsoversikt, detaljer | Riktig tegnet og brukbart med tastatur | | IG · begrunnelse i avsnitt 8 | IG · begrunnelse i avsnitt 8 |
-| S-03 | F4 og F5: opprett, rediger og slett | Skjema, datovelger og dialoger virker | | IG · begrunnelse i avsnitt 8 | IG · begrunnelse i avsnitt 8 |
-| S-04 | F6–F8 i demo-modus: last opp, gjennomgå, fullfør | Kjerneflyten kan gjennomføres | | IG · begrunnelse i avsnitt 8 | IG · begrunnelse i avsnitt 8 |
-| S-05 | Fokusring ved tastatur og museklikk (merk: Safari kan kreve egen innstilling for Tab til knapper) | Synlig ved tastatur, ikke ved klikk | | IG · begrunnelse i avsnitt 8 | IG · begrunnelse i avsnitt 8 |
-| S-06 | Utsatt funn: sett fokus i «Startdato», klikk datovelgerknappen med mus | Datovelgeren blir stående åpen. Lukkes den straks, bekreftes funnet | | IG · begrunnelse i avsnitt 8 | IG · begrunnelse i avsnitt 8 |
+| S-01 | F1: hjul, årvelger og tegnforklaring; tastatur i hjulet | Tegnet riktig; piltaster og synlig ring | | AF · 11.12 · Firefox 159.0, agentprøve | IG · Mac mangler (avsnitt 8) |
+| S-02 | F2 og F3: rutenett, dagsoversikt, detaljer | Riktig tegnet og brukbart med tastatur | | AF · 11.12 · Firefox 159.0, agentprøve | IG · Mac mangler (avsnitt 8) |
+| S-03 | F4 og F5: opprett, rediger og slett | Skjema, datovelger og dialoger virker | | AF · 11.12 · Firefox 159.0, agentprøve | IG · Mac mangler (avsnitt 8) |
+| S-04 | F6–F8 i demo-modus: last opp, gjennomgå, fullfør | Kjerneflyten kan gjennomføres | | AF · 11.12 · Firefox 159.0, agentprøve | IG · Mac mangler (avsnitt 8) |
+| S-05 | Fokusring ved tastatur og museklikk (merk: Safari kan kreve egen innstilling for Tab til knapper) | Synlig ved tastatur, ikke ved klikk | | AF · 11.12 · Firefox 159.0, agentprøve | IG · Mac mangler (avsnitt 8) |
+| S-06 | Utsatt funn: sett fokus i «Startdato», klikk datovelgerknappen med mus | Datovelgeren blir stående åpen. Lukkes den straks, bekreftes funnet | | AF · 11.12 · Firefox 159.0, agentprøve | IG · Mac mangler (avsnitt 8) |
 
 ## 9. NFR-6: visningsbytte under 1 s
 
