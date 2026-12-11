@@ -70,18 +70,17 @@ describe('feilkoder for analysen (Story 3.3a)', () => {
     );
   });
 
-  it('DEMO_UNKNOWN_DOCUMENT sier at dokumentet ikke er et testdokument, at ingen forslag er laget og at planen er uendret', () => {
-    const melding = ANALYSEMELDINGER.DEMO_UNKNOWN_DOCUMENT;
-    expect(melding).toMatch(/ikke et støttet testdokument/);
-    expect(melding).toMatch(/demo-modus/i);
-    expect(melding).toMatch(/[Ii]ngen forslag/);
-    expect(melding).toMatch(/[Pp]lanen er uendret/);
+  // Wording approved by Sebastian (UX) 2026-12-06, Story 3.3b (spec › Godkjent ordlyd 1 and 2).
+  it('DEMO_UNKNOWN_DOCUMENT bruker den godkjente ordlyden', () => {
+    expect(ANALYSEMELDINGER.DEMO_UNKNOWN_DOCUMENT).toBe(
+      'Dokumentet støttes ikke i demo-modus. Planen er uendret. Velg et av de fiktive testdokumentene i mappen «testdata».',
+    );
   });
 
-  it('ANALYSIS_BUSY sier at en annen analyse pågår og at brukeren kan prøve igjen', () => {
-    const melding = ANALYSEMELDINGER.ANALYSIS_BUSY;
-    expect(melding).toMatch(/annen analyse pågår/);
-    expect(melding).toMatch(/prøv igjen/i);
+  it('ANALYSIS_BUSY bruker den godkjente ordlyden', () => {
+    expect(ANALYSEMELDINGER.ANALYSIS_BUSY).toBe(
+      'En annen analyse pågår. Vent til den er ferdig, og velg «Prøv igjen». Planen er uendret.',
+    );
   });
 
   it('bare ANALYSIS_TIMEOUT, ANALYSIS_FAILED og MODEL_NOT_CONFIGURED har setningen om demo-modus, sist i meldingen', () => {

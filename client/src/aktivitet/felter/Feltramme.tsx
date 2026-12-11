@@ -25,14 +25,21 @@ interface FeltrammeProps {
   children: (attributter: Kontrollattributter) => ReactNode;
   /** Content below the field and its message, such as the date picker. */
   under?: ReactNode;
+  /** See Feltegenskaper. A field that must be fixed shows only that. */
+  kontroll?: string;
 }
 
 /** Label above, control, and the field message right under the control. */
-export function Feltramme({ etikett, feil, sperretArsakId, varselId, onForlat, teller, children, under }: FeltrammeProps) {
+export function Feltramme({ etikett, feil, sperretArsakId, varselId, onForlat, teller, children, under, kontroll }: FeltrammeProps) {
   const id = useId();
   const meldingId = `${id}-melding`;
   const tellerId = `${id}-teller`;
-  const beskrivelser = [varselId, teller !== undefined && tellerId, feil && meldingId, sperretArsakId].filter(Boolean).join(' ');
+  const kontrollId = `${id}-kontroll`;
+  const visKontroll = kontroll !== undefined && !feil;
+  const beskrivelser = [varselId, teller !== undefined && tellerId, feil && meldingId, visKontroll && kontrollId, sperretArsakId]
+    .filter(Boolean)
+    .join(' ');
+  const ramme = feil ? ' felt-gruppe__ramme--feil' : visKontroll ? ' felt-gruppe__ramme--usikker' : '';
 
   function vedFokusUt(e: FocusEvent<HTMLDivElement>) {
     const neste = e.relatedTarget;
@@ -54,7 +61,7 @@ export function Feltramme({ etikett, feil, sperretArsakId, varselId, onForlat, t
       <label className="felt-gruppe__etikett" htmlFor={id}>
         {etikett}
       </label>
-      <div className={feil ? 'felt-gruppe__ramme felt-gruppe__ramme--feil' : 'felt-gruppe__ramme'}>
+      <div className={`felt-gruppe__ramme${ramme}`}>
         {children({ id, ...(feil && { 'aria-invalid': true }), ...(beskrivelser && { 'aria-describedby': beskrivelser }) })}
         {teller !== undefined && (
           <p className="felt-gruppe__teller metadata tabular-nums" id={tellerId}>
@@ -62,6 +69,11 @@ export function Feltramme({ etikett, feil, sperretArsakId, varselId, onForlat, t
           </p>
         )}
         {feil && <Feltmelding id={meldingId} feil={feil} />}
+        {visKontroll && (
+          <p className="felt-gruppe__kontrollmelding" id={kontrollId}>
+            {`? Kontroller: ${kontroll}`}
+          </p>
+        )}
       </div>
       {under}
     </div>

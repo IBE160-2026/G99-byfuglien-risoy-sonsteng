@@ -1,6 +1,7 @@
 import type { ComponentProps } from 'react';
 import type { Aktivitet } from '../../../shared/api';
 import { bererAr, bererManed, formaterPeriode, manedFor, type Maned } from '../../../shared/dato';
+import { FORKASTET_MELDING } from '../analyse/ForkastGjennomgang';
 import { manedOgAr } from '../felles/manednavn';
 import { Meldingsstripe } from '../felles/Meldingsstripe';
 import type { Slettemelding } from './Slettebekreftelse';
@@ -17,6 +18,8 @@ interface LagretMeldingProps {
   aktivitet: Aktivitet | null;
   /** What happened to a deleted activity; the owner gives at most one of the two messages. */
   slettemelding?: Slettemelding | null;
+  /** The number of the discarded review the message is about (Story 3.8), or null. */
+  forkastet?: number | null;
   vist: VistPeriode;
   /** Opens the month view. */
   onApneManed: (maned: Maned) => void;
@@ -29,11 +32,13 @@ interface LagretMeldingProps {
  * shown period, so the added sentence and the link follow the view and disappear
  * when a period with the activity is shown.
  */
-export function LagretMelding({ aktivitet, slettemelding, vist, onApneManed, onLukk }: LagretMeldingProps) {
+export function LagretMelding({ aktivitet, slettemelding, forkastet, vist, onApneManed, onLukk }: LagretMeldingProps) {
   return (
     <Meldingsstripe onLukk={onLukk}>
       {/* Keyed, so a new save is new content to the live region also when the text is the same. */}
-      {slettemelding ? (
+      {forkastet != null ? (
+        <span key={`forkastet-${forkastet}`}>{FORKASTET_MELDING}</span>
+      ) : slettemelding ? (
         <span key={`slettet-${slettemelding.id}`}>{slettemelding.tekst}</span>
       ) : (
         aktivitet && <Innhold key={aktivitet.id} aktivitet={aktivitet} vist={vist} onApneManed={onApneManed} />

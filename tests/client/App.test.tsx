@@ -74,9 +74,6 @@ async function vent(ms = 0): Promise<void> {
   });
 }
 
-/** For tests that click through many years: they take seconds, and passed the default 5 s on a loaded machine. */
-const LANG_FRIST_MS = 20_000;
-
 describe('app shell', () => {
   it('shows the product name in the top bar', async () => {
     await start();
@@ -346,7 +343,7 @@ describe('F1: kalenderår', () => {
     expect(screen.getByRole('application', { name: 'Årshjul 2100' })).toBeTruthy();
     expect(maneder()).toHaveLength(12);
     expect(fetchMock).toHaveBeenCalledTimes(1);
-  }, LANG_FRIST_MS);
+  });
 
   it('beholder tabulatorstoppet på sist fokuserte måned etter bytte av år', async () => {
     await start();
@@ -545,6 +542,7 @@ describe('F2: åpne måneden fra årshjulet', () => {
       'Neste måned: April 2026',
       'Til årsvisning (2026)',
       'Ny aktivitet',
+      'Last opp dokument',
     ]);
     expect(header.contains(sidetittel())).toBe(true);
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
