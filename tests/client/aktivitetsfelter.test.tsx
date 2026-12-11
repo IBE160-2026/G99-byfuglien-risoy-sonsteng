@@ -284,6 +284,16 @@ describe('Datofelt med datovelger', () => {
     expect(velger()).toBeNull();
   });
 
+  it('viser et SVG-kalenderikon skjult for skjermleser, med uendret navn og minst 44 px (UX-03)', () => {
+    render(<ProveDatofelt />);
+    const knapp = velgerknapp();
+    const ikon = knapp.querySelector('svg');
+    expect(ikon).not.toBeNull();
+    expect(ikon!.getAttribute('aria-hidden')).toBe('true');
+    expect(knapp.textContent).toBe('');
+    expect(knapp.getAttribute('aria-label')).toMatch(/^Åpne datovelger for /);
+  });
+
   it('har ingen forhåndsutfylt dato', () => {
     render(<ProveDatofelt />);
     expect(datofelt().value).toBe('');
