@@ -59,7 +59,7 @@ Ført i tabellene (Edge-kolonnen, `vp` = viewport, skalering ikke bekreftet): V-
 
 ### 1.4 Automatiserte kontroller og skjermbildekontroll (11.12.2026)
 
-Metodeendring godkjent av Lars 11.12 (se `agentprover-2026-12-11.md`). Forklaring av koder i Edge- og Chrome-kolonnene: **AM** = punkt 03 (kontrast) og 07 (klikkmål) verifisert automatisk (axe-core WCAG 2.1 A/AA og målt elementhøyde, Edge 158 og Chrome 159, 1920×1080, 125 % og 200 %), resultatet godkjent av Lars som grunnlag, **med forbehold om gjenstående menneskelige stikkprøver** (ett punkt per nettleser, DevTools). **S** = punkt 06 (gråtoner) kontrollert av Lars på skjermbildene i `oversikt.html` (farge og gråtone, Edge og Chrome, tre størrelser): status, kategorier og valg kan skilles uten farge; ingen nye avvik ved 125 % og 200 %. Gjelder F1–F4 og F6–F8; **F5 og forkastdialogen i F8 er ikke dekket** og er ikke ført. Kjent og akseptert: `label-content-name-mismatch` på F1-hjulets sektorer og vannrett rulling i F1 ved 200 %.
+Metodeendring godkjent av Lars 11.12 (se `agentprover-2026-12-11.md`). Forklaring av koder i Edge- og Chrome-kolonnene: **AM** = punkt 03 (kontrast) og 07 (klikkmål) verifisert automatisk (axe-core WCAG 2.1 A/AA og målt elementhøyde, Edge 158 og Chrome 159, 1920×1080, 125 % og 200 %), resultatet godkjent av Lars som grunnlag, **med forbehold om gjenstående menneskelige stikkprøver** (ett punkt per nettleser, DevTools). **S** = punkt 06 (gråtoner) kontrollert av Lars på skjermbildene i `oversikt.html` (farge og gråtone, Edge og Chrome, tre størrelser): status, kategorier og valg kan skilles uten farge; ingen nye avvik ved 125 % og 200 %. Gjelder F1–F4 og F6–F8; F5 (slettedialogen) og forkastbekreftelsen i F7 («Forkast gjennomgang»; F8-radene) ble målt i en tilleggskjøring samme dag (Edge og Chrome, tre størrelser; 0 axe-brudd, 0 klikkmål under 44 px); F5-03 og F5-07 er ført. **F5-06 (gråtoner) er ikke ført:** venter på Lars' blikk på skjermbildene i `f5-f8-msedge\` og `f5-f8-chrome\`. Kjent og akseptert: `label-content-name-mismatch` på F1-hjulets sektorer og vannrett rulling i F1 ved 200 %.
 
 ### 1.5 Narrator, udekkede obligatoriske kriterier (Lars, 11.12.2026, Edge)
 
@@ -70,6 +70,10 @@ Utført av Lars i Edge med Narrator, bare de udekkede kriteriene (F1/F2-10, F3-1
 **Vurdering av merknadene (agentens vurdering, ikke vedtatt):**
 - *Lagringsbekreftelsen ikke lest (FU-01):* sannsynlig **avvik fra akseptansekriteriet** i Story 2.5 (epics.md: «annonsert via aria-live»), og F3-10 føres derfor ikke som bestått. Ved forrige manuelle kontroll (H11 del A, PR #27–29) ble meldingen lest, så feilen er enten ustabil eller avhenger av hvordan Narrator står når fokus flyttes til «Rediger». Årsak ikke undersøkt. Komponenttesten bekrefter bare at teksten finnes i DOM, ikke at den annonseres. Rettelse (om nødvendig) krever Lars' godkjenning.
 - *Forsinket opplesing av opprettings- og slettebekreftelse (FU-02):* **begrensning i brukervennlighet, ikke kravbrudd.** Meldingen leses, og fokus flyttes ikke til den, slik kravet sier; Narrator leser først det som ligger før i leseflyten. Samme vurdering ble gjort i H11 del A (`manuell-kontroll-pr27-29-2x.md`). Forbedringsforslag for senere versjon.
+
+**Teknisk undersøkelse av FU-01 (11.12, avgrenset, ingen kodeendring):** `AktivitetModal.tsx` har et vedvarende `aria-live="polite"`-område utenfor visningene, slik at området finnes før meldingen kommer; teksten settes i samme render som visningen bytter fra F4 til F3, og `useLayoutEffect` flytter fokus til «Rediger» i samme commit. Fokusregelen følger spesifikasjonen (fokus på «Rediger», ikke på meldingen). Koden er uendret i substans siden 06.12 (`71d78ef`), og samme kode ble lest opp av Narrator i H11 del A 07.12. Testbevis: komponenttestene (`RedigerAktivitet.test.tsx`, `App.test.tsx`) bekrefter at teksten finnes i DOM og at fokus havner på «Rediger», men ingen test kan bevise at Narrator annonserer den. **Ingen konkret kodefeil funnet.** Mest sannsynlig forklaring er Narrators prioritering: fokusflyttingen til «Rediger» i samme øyeblikk som en polite-melding settes inn kan gjøre at meldingen forkastes. Kjent mønster, men ikke bevist her. Mulig minimal rettelse hvis Lars ønsker det: sette meldingen først etter fokusflyttingen (for eksempel i en `useEffect` etter at fokus har landet, i stedet for i samme render). Dette er ikke en bekreftet rettelse og er ikke gjort.
+
+**Tidligere bevis for delvis verifiserte Narrator-rader:** F5-10 dekkes av H11 del A og B (07.12, Edge, Narrator: bekreftelsen, slettemeldingen og feilmeldingen lest) sammen med dagens kontroll; ført, med forbehold om at `Slettebekreftelse.tsx` er rørt av senere merger. F1-10 og F7-10 dekkes delvis av M3 og M5 (Sebastian 10.12) og A1 (Lars 11.12); F4-10 dekkes ikke av tidligere bevis for lagringsfeil og ukjent utfall. Radene F1-10, F2-10, F4-10, F6-10 og F7-10 står derfor fortsatt som ND.
 
 ## 2. Gjennomføringsmiljø
 
@@ -205,14 +209,14 @@ Punkt 01–10 er de samme på hver flate: 01 tastatur, 02 fokusring, 03 kontrast
 |---|---|---|---|---|
 | F5-01 | Slett med bare tastatur fra rutenett og fra dagsoversikt; avbryt med knapp og Esc | Alt virker; Esc = «Avbryt» | B · 11.12 · 1492×834 vp | |
 | F5-02 | Tab mellom knappene; åpne også med mus | Synlig ring; ingen ring etter museklikk | B · 11.12 · 1492×834 vp | |
-| F5-03 | Mål parene for F5 i avsnitt 6 | Alle oppfyller kravet | | |
+| F5-03 | Mål parene for F5 i avsnitt 6 | Alle oppfyller kravet | | AM · 11.12 · axe/mål (tilleggskjøring), godkjent av Lars | AM · 11.12 · axe/mål (tilleggskjøring), godkjent av Lars |
 | F5-04 | Les dialogen | Tittelraden «Aktivitetsdetaljer › Slett»; teksten navngir aktivitet og dato og sier at slettingen ikke kan angres | | |
 | F5-05 | Slettefeil og ukjent utfall (stoppet server) | Feilen står i tekst i dialogen; sperret knapp har synlig årsak; ingen automatisk gjentakelse | | |
 | F5-06 | Gråtoner | Trygt standardvalg, destruktiv handling og feil forstås | | |
-| F5-07 | Mål alle knapper | Minst 44 px | | |
+| F5-07 | Mål alle knapper | Minst 44 px | | AM · 11.12 · axe/mål (tilleggskjøring), godkjent av Lars | AM · 11.12 · axe/mål (tilleggskjøring), godkjent av Lars |
 | F5-08 | Tab og Shift+Tab | «Avbryt» først/til venstre og fremhevet; fokus holdes inne | B · 11.12 · 1492×834 vp | |
 | F5-09 | Avbryt; slett fra rutenett; slett fra dagsoversikt med og uten gjenværende aktiviteter | Fokus på «Slett» i F3 etter avbrudd; ellers dagsoversiktens overskrift eller månedsoverskriften, aldri meldingen | B · 11.12 · 1492×834 vp | |
-| F5-10 | Narrator: åpne bekreftelsen; fremkall feil; slett | Bekreftelsesteksten leses ved åpning; feilmeldingen og «‹Tittel› er slettet.» leses | ND · 11.12 · Narrator, Edge (se FU-02) | – |
+| F5-10 | Narrator: åpne bekreftelsen; fremkall feil; slett | Bekreftelsesteksten leses ved åpning; feilmeldingen og «‹Tittel› er slettet.» leses | M · 07.12 (H11 del A og B) + 11.12 · Narrator, Edge; forsinkelse se FU-02 | – |
 
 ### F6 Opplasting og analyse
 

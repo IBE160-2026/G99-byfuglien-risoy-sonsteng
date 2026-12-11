@@ -25,3 +25,9 @@ Sjekklisten krever menneskelig utførelse av kontrast (punkt 03), klikkmål (07)
 **Godkjent av Lars 11.12.2026:** Automatisert kontrastmåling og måling av klikkmål godtas som verifikasjonsmetode der målegrunnlaget er tilstrekkelig, supplert med menneskelige stikkprøver. Agentprøver dokumenteres som automatiserte kontroller, ikke menneskelige resultater. Gråtoner og skalering kontrolleres samlet gjennom skjermbildene. Ekte projektortest utelates som supplerende testdybde; obligatoriske krav til storskjerm og nettleserstikkprøver beholdes. Kontroll A, B, Sebastians M1–M7 og A1 gjenbrukes. Gjenstående Narrator-kontroll begrenses til udekkede obligatoriske kriterier.
 
 Gjelder bare flatene som er dekket (F1–F4, F6–F8). F5 og forkastdialogen i F8 er ikke dekket av agentprøven og må kontrolleres av Lars (stikkprøve).
+
+## Tilleggskjøring: F5 og forkastbekreftelsen i F7/F8 (11.12.2026)
+Samme oppsett (axe wcag2a/aa/21a/21aa inkludert `color-contrast`, klikkmål under 44 px, vannrett rulling), bygg `59fe9a7` (ren klone for C-5, demo-modus), Edge 158 og Chrome 159, 1920×1080, 125 % og 200 %. Skript: `kjor-f5-f8.mjs` i skjermbildemappen. Flater: F3 (kontrollert som tilgang), F5 (slettedialogen) og «Forkast gjennomgang»-bekreftelsen (som F8-forkast i den første kjøringen).
+
+Resultat: **0 axe-brudd, 0 klikkmål under 44 px og ingen vannrett rulling** på alle flater, begge nettlesere og alle tre størrelser. Skjermbilder (farge og gråtoner): `f5-f8-msedge\` og `f5-f8-chrome\`. Forkastbekreftelsen ligger i F7-skjermen (knappen «Forkast gjennomgang» er der, ikke i F8-oppsummeringen). Dette er agentprøver, ikke menneskelig kontroll.
+
