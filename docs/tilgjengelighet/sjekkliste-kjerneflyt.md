@@ -61,6 +61,16 @@ Ført i tabellene (Edge-kolonnen, `vp` = viewport, skalering ikke bekreftet): V-
 
 Metodeendring godkjent av Lars 11.12 (se `agentprover-2026-12-11.md`). Forklaring av koder i Edge- og Chrome-kolonnene: **AM** = punkt 03 (kontrast) og 07 (klikkmål) verifisert automatisk (axe-core WCAG 2.1 A/AA og målt elementhøyde, Edge 158 og Chrome 159, 1920×1080, 125 % og 200 %), resultatet godkjent av Lars som grunnlag, **med forbehold om gjenstående menneskelige stikkprøver** (ett punkt per nettleser, DevTools). **S** = punkt 06 (gråtoner) kontrollert av Lars på skjermbildene i `oversikt.html` (farge og gråtone, Edge og Chrome, tre størrelser): status, kategorier og valg kan skilles uten farge; ingen nye avvik ved 125 % og 200 %. Gjelder F1–F4 og F6–F8; **F5 og forkastdialogen i F8 er ikke dekket** og er ikke ført. Kjent og akseptert: `label-content-name-mismatch` på F1-hjulets sektorer og vannrett rulling i F1 ved 200 %.
 
+### 1.5 Narrator, udekkede obligatoriske kriterier (Lars, 11.12.2026, Edge)
+
+Utført av Lars i Edge med Narrator, bare de udekkede kriteriene (F1/F2-10, F3-10, F4-10, F5-10, F6-10, F7-10; se også 1.2 og A1). Lars' rapport: alle punkter fungerer, med to merknader: (1) «Endringene er lagret.» etter redigering ble ikke lest opp; (2) bekreftelser på oppretting og sletting leses opp, men med forsinkelse fordi Narrator først leser overskriften og øvrig innhold øverst på siden. Lagringsfeil og ukjent utfall (F4-13, F4-18, F4-19) er ikke prøvd.
+
+**ND** = delvis: Lars bekrefter at det som ble prøvd fungerte; deler av raden som ikke ble prøvd (lagringsfeil og ukjent utfall i F4-10; «resultat uten aktiviteter og med feil» i F6-10; fullfør og forkast i F1-10; utilgjengelige knapper og feltmeldinger i F7-10) er ikke ført som bestått. F1-11, F2-11, F2-12, F3-12 m.fl. er ikke prøvd.
+
+**Vurdering av merknadene (agentens vurdering, ikke vedtatt):**
+- *Lagringsbekreftelsen ikke lest (FU-01):* sannsynlig **avvik fra akseptansekriteriet** i Story 2.5 (epics.md: «annonsert via aria-live»), og F3-10 føres derfor ikke som bestått. Ved forrige manuelle kontroll (H11 del A, PR #27–29) ble meldingen lest, så feilen er enten ustabil eller avhenger av hvordan Narrator står når fokus flyttes til «Rediger». Årsak ikke undersøkt. Komponenttesten bekrefter bare at teksten finnes i DOM, ikke at den annonseres. Rettelse (om nødvendig) krever Lars' godkjenning.
+- *Forsinket opplesing av opprettings- og slettebekreftelse (FU-02):* **begrensning i brukervennlighet, ikke kravbrudd.** Meldingen leses, og fokus flyttes ikke til den, slik kravet sier; Narrator leser først det som ligger før i leseflyten. Samme vurdering ble gjort i H11 del A (`manuell-kontroll-pr27-29-2x.md`). Forbedringsforslag for senere versjon.
+
 ## 2. Gjennomføringsmiljø
 
 | Opplysning | Ø1 |
@@ -123,7 +133,7 @@ Punkt 01–10 er de samme på hver flate: 01 tastatur, 02 fokusring, 03 kontrast
 | F1-07 | Mål årvelger, knapper, sektorer, tekstlenken «Gå til …» og «Lukk» i meldingsstripen | Minst 44 px | AM · 11.12 · axe/mål, godkjent av Lars | AM · 11.12 · axe/mål, godkjent av Lars |
 | F1-08 | Tab fra adressefeltet | Toppfelt (kalenderår, «Ny aktivitet», «Last opp dokument») → gjennomgangsindikator → hovedinnhold; hjulet er ett tabulatorstopp | B · 11.12 · 1492×834 vp | |
 | F1-09 | Opprett en aktivitet og lukk skjemaet; lukk F6; kom tilbake fra en måned | Fokus på «Ny aktivitet» eller tilsvarende varig element; på «Last opp dokument» etter F6; tabulatorstoppet i hjulet er sist besøkte måned | B · 11.12 · 1492×834 vp | |
-| F1-10 | Narrator: lagre en aktivitet; se indikatoren etter et valg i gjennomgangen; fullfør og forkast | Meldingsstripen og indikatorteksten leses; fokus flyttes ikke til meldingen | | – |
+| F1-10 | Narrator: lagre en aktivitet; se indikatoren etter et valg i gjennomgangen; fullfør og forkast | Meldingsstripen og indikatorteksten leses; fokus flyttes ikke til meldingen | ND · 11.12 · Narrator, Edge | – |
 | F1-11 | Narrator: piltaster i hjulet; velg et tomt år | Hver måned leses med navn, år, antall og hele fordelingen; meldingen om tomt år leses | | – |
 | F1-12 | Narrator: er det forståelig hvor kategorikodene forklares? (reviewfunn fra Story 1.4, ikke rettet) | Vurdering noteres | | – |
 | F1-13 | Klikk en måned med mus, kom tilbake, bruk Tab og Shift+Tab (review PR #13) | Klikket flytter tabulatorstoppet uten synlig ring; vurder om det er akseptabelt | | |
@@ -142,7 +152,7 @@ Punkt 01–10 er de samme på hver flate: 01 tastatur, 02 fokusring, 03 kontrast
 | F2-07 | Mål navigasjonsknapper, aktivitetsblokker, «+N flere», rader og «Lukk» | Minst 44 px | AM · 11.12 · axe/mål, godkjent av Lars | AM · 11.12 · axe/mål, godkjent av Lars |
 | F2-08 | Tab fra toppfeltet | Toppfelt og månedsnavigasjon → gjennomgangsindikator → blokker og «+N flere» i datorekkefølge (ukerad for ukerad, mandag–søndag) | B · 11.12 · 1492×834 vp | |
 | F2-09 | Åpne og lukk dagsoversikten med Esc og «Lukk»; bytt måned; opprett en aktivitet fra F2; lukk F6 | Fokus til «+N flere» som åpnet listen; til sidetittelen etter bytte; til «Ny aktivitet» etter oppretting; til «Last opp dokument» etter F6 | B · 11.12 · 1492×834 vp | |
-| F2-10 | Narrator: lagre en aktivitet utenfor vist måned; indikatoren | Meldingsstripen og indikatorteksten leses | | – |
+| F2-10 | Narrator: lagre en aktivitet utenfor vist måned; indikatoren | Meldingsstripen og indikatorteksten leses | ND · 11.12 · Narrator, Edge | – |
 | F2-11 | Narrator: sidetittel, navigasjon, rutenett, blokker, «+N flere», dagsoversiktens overskrift og rader | Fullt kategorinavn og fortsettelse leses; knappenes navn sier dag og antall | | – |
 | F2-12 | Narrator: dager utenfor måneden («23.2») og bytte av måned mens en meldingsstripe står åpen (reviewfunn fra Story 2.1) | Vurder om det leses forståelig og uten urimelig forstyrrelse | | – |
 | F2-14 | Narrator: tabellnavigasjon (Ctrl+Alt+piltaster) over en aktivitet som går over flere dager (utsatt funn, Story 2.2) | Dag 2 og utover oppfattes ikke som ledig. Gjør de det, bekreftes funnet | | – |
@@ -161,7 +171,7 @@ Punkt 01–10 er de samme på hver flate: 01 tastatur, 02 fokusring, 03 kontrast
 | F3-07 | Mål «Rediger», «Slett», «Lukk» | Minst 44 px | AM · 11.12 · axe/mål, godkjent av Lars | AM · 11.12 · axe/mål, godkjent av Lars |
 | F3-08 | Tab og Shift+Tab; prøv å nå bakgrunnen med mus og Tab | Fokus holdes inne; logisk rekkefølge; bakgrunnen kan ikke brukes | B · 11.12 · 1492×834 vp | |
 | F3-09 | «Lukk» og Esc fra rutenettet og fra dagsoversikten | Fokus til blokken som åpnet modalen; fra dagsoversikt beholdes listen i samme måned med fokus på raden | B · 11.12 · 1492×834 vp | |
-| F3-10 | Narrator: åpne modalen; etter lagret redigering | Dialogtittel og feltnavn med verdier leses; «Endringene er lagret.» leses | | – |
+| F3-10 | Narrator: åpne modalen; etter lagret redigering | Dialogtittel og feltnavn med verdier leses; «Endringene er lagret.» leses | IB FU-01 · 11.12 · Narrator, Edge | – |
 | F3-12 | Narrator: åpne detaljene fra rutenettet (utsatt funn, Story 2.4) | Mer enn «Aktivitetsdetaljer» leses, eller innholdet kan leses med en gang | | – |
 | F3-11 | Lang merknad med avsnitt ved 100 % og 125 % | Avsnitt bevart, hele innholdet kan nås med tastatur, ingen vannrett rulling | | |
 
@@ -178,7 +188,7 @@ Punkt 01–10 er de samme på hver flate: 01 tastatur, 02 fokusring, 03 kontrast
 | F4-07 | Mål felt, datovelgerknapp, dager og månedsknapper i velgeren, kategorifelt, lenker i oppsummeringen, knapper | Minst 44 px | AM · 11.12 · axe/mål, godkjent av Lars | AM · 11.12 · axe/mål, godkjent av Lars |
 | F4-08 | Tab og Shift+Tab; prøv å nå bakgrunnen; «Avbryt» i endret skjema og Tab rundt | Rekkefølgen følger skjemaet; fokus holdes inne; i bekreftelsen nås bare de to knappene | B · 11.12 · 1492×834 vp | |
 | F4-09 | Åpne nytt skjema; lagre; avbryt uten endringer; følg lenke i oppsummeringen; «Fortsett redigeringen»; «Forkast endringene»; rediger fra F3 | «Tittel» får fokus ved åpning; til «Ny aktivitet» etter lagring eller forkasting; lenken flytter fokus til feltet; «Fortsett redigeringen» gir fokus tilbake; etter redigering F3, ved avbrudd «Rediger» | B · 11.12 · 1492×834 vp | |
-| F4-10 | Narrator: forlat tomt felt; skriv i merknader; «Lagre» med feil; lagringsfeil, «Lagrer …» og årsaken ved utilgjengelige knapper; «Avbryt» i endret skjema | Melding og teller leses ved feltet, ikke per tastetrykk; feil og årsaker leses; spørsmålet eller konsekvensen og knappen leses | | – |
+| F4-10 | Narrator: forlat tomt felt; skriv i merknader; «Lagre» med feil; lagringsfeil, «Lagrer …» og årsaken ved utilgjengelige knapper; «Avbryt» i endret skjema | Melding og teller leses ved feltet, ikke per tastetrykk; feil og årsaker leses; spørsmålet eller konsekvensen og knappen leses | ND · 11.12 · Narrator, Edge | – |
 | F4-11 | Narrator: les lagringsfeilen på nytt etter at fokus er flyttet | Mulig, uten forstyrrende dobbel opplesing | | – |
 | F4-12 | Utsatt funn: trykk Enter i et tomt «Tittel» | Brukeren får vite at lagringen stoppet. Stille opplesing bekrefter funnet | | – |
 | F4-13 | Utsatt funn: ukjent utfall, «Avbryt» mens planen hentes, vent på svaret, «Fortsett redigeringen» (legg eventuelt inn forsinkelse i DevTools › Network; ikke prøvd) | Det nye utfallet øverst kan oppfattes | | – |
@@ -202,7 +212,7 @@ Punkt 01–10 er de samme på hver flate: 01 tastatur, 02 fokusring, 03 kontrast
 | F5-07 | Mål alle knapper | Minst 44 px | | |
 | F5-08 | Tab og Shift+Tab | «Avbryt» først/til venstre og fremhevet; fokus holdes inne | B · 11.12 · 1492×834 vp | |
 | F5-09 | Avbryt; slett fra rutenett; slett fra dagsoversikt med og uten gjenværende aktiviteter | Fokus på «Slett» i F3 etter avbrudd; ellers dagsoversiktens overskrift eller månedsoverskriften, aldri meldingen | B · 11.12 · 1492×834 vp | |
-| F5-10 | Narrator: åpne bekreftelsen; fremkall feil; slett | Bekreftelsesteksten leses ved åpning; feilmeldingen og «‹Tittel› er slettet.» leses | | – |
+| F5-10 | Narrator: åpne bekreftelsen; fremkall feil; slett | Bekreftelsesteksten leses ved åpning; feilmeldingen og «‹Tittel› er slettet.» leses | ND · 11.12 · Narrator, Edge (se FU-02) | – |
 
 ### F6 Opplasting og analyse
 
@@ -217,7 +227,7 @@ Punkt 01–10 er de samme på hver flate: 01 tastatur, 02 fokusring, 03 kontrast
 | F6-07 | Mål filvalg og alle knapper | Minst 44 px | AM · 11.12 · axe/mål, godkjent av Lars | AM · 11.12 · axe/mål, godkjent av Lars |
 | F6-08 | Tab og Shift+Tab | Logisk rekkefølge; fokus holdes inne, også under analyse | B · 11.12 · 1492×834 vp | |
 | F6-09 | Åpne fra F1 og F2; «Lukk» | «Velg fil» får fokus ved åpning; «Lukk» gir fokus til «Last opp dokument» i flaten opplastingen startet | | |
-| F6-10 | Narrator: årsaken ved «Analyser dokumentet»; analyser; resultat uten aktiviteter og med feil; analyse med forslag | Statusteksten «Analyserer «‹filnavn›» …» og resultatet leses; ved forslag får overskriften i F7 fokus og leses | | – |
+| F6-10 | Narrator: årsaken ved «Analyser dokumentet»; analyser; resultat uten aktiviteter og med feil; analyse med forslag | Statusteksten «Analyserer «‹filnavn›» …» og resultatet leses; ved forslag får overskriften i F7 fokus og leses | ND · 11.12 · Narrator, Edge | – |
 
 ### F7 Gjennomgang
 
@@ -232,7 +242,7 @@ Punkt 01–10 er de samme på hver flate: 01 tastatur, 02 fokusring, 03 kontrast
 | F7-07 | Mål rader i oversikten, felt, datovelger, lenker og knapper | Minst 44 px | AM · 11.12 · axe/mål, godkjent av Lars | AM · 11.12 · axe/mål, godkjent av Lars |
 | F7-08 | Tab fra toppfeltet | Toppfelt → forslagsoversikt (ett tabulatorstopp) → felt → kildeutdrag → handlinger, i en forståelig rekkefølge | B · 11.12 · 1492×834 vp | |
 | F7-09 | «Godkjenn» og «Avvis»; følg lenke i feiloppsummeringen; «Gå til gjennomgangen»; Esc i forkastingsdialogen; «Tilbake til gjennomgangen» | Etter valg: neste ubehandlede og fokus på overskriften; lenken flytter fokus til feltet; etter dialogen fokus på «Forkast gjennomgang»; ellers noteres hvor fokus havner, og fokus skal ikke bli borte | | |
-| F7-10 | Narrator: godkjenn og avvis; se telleren; gå gjennom oversikt, feltmeldinger, kildeutdrag og utilgjengelige knapper | Tilbakemeldingen etter valg leses; merker, status og årsaker leses forståelig | | – |
+| F7-10 | Narrator: godkjenn og avvis; se telleren; gå gjennom oversikt, feltmeldinger, kildeutdrag og utilgjengelige knapper | Tilbakemeldingen etter valg leses; merker, status og årsaker leses forståelig | ND · 11.12 · Narrator, Edge | – |
 | F7-11 | 1920 × 1080 ved 100 % og 125 %, lange titler, merknader og utdrag, oversikten vist og skjult | Felt og utdrag ses samtidig; ingen overlapp eller avkutting; telleren alltid synlig | | |
 
 ### F8 Oppsummering, fullføring og forkasting
@@ -458,6 +468,6 @@ Hvert funn (`IB` eller vurdering som krever oppfølging) skal enten være rettet
 
 | Nr. | Punkt | Beskrivelse | Rettet (commit/PR) | Åpent punkt med eier |
 |---|---|---|---|---|
-| FU-01 | | | | |
-| FU-02 | | | | |
+| FU-01 | F3-10 | «Endringene er lagret.» ble ikke lest opp av Narrator etter redigering (Lars, Edge, 11.12). Mulig avvik fra Story 2.5-kriteriet (aria-live). Årsak ikke undersøkt; leses ved H11 del A | Ikke rettet | Åpent: Lars avgjør om det undersøkes og rettes; eier Lars |
+| FU-02 | F1/F2/F5-10 | Opprettings- og slettebekreftelse leses med forsinkelse (Narrator leser overskrift og innhold øverst først). Begrensning, ikke kravbrudd | Ingen kodeendring | Forbedringspunkt for senere versjon; eier Sebastian (UX) |
 | FU-03 | | | | |
