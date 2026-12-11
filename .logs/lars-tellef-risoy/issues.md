@@ -255,6 +255,13 @@
 - [ ] 2026-12-08 [nattokt-sensorens-vei-og-integrasjon](971-2026-12-08-23-12-00-nattokt-sensorens-vei-og-integrasjon.md) — #45 mangler bmad-code-review og godkjenning
 - [ ] 2026-12-08 [nattokt-sensorens-vei-og-integrasjon](971-2026-12-08-23-12-00-nattokt-sensorens-vei-og-integrasjon.md) — #51 til gjennomlesing, med valg av SM-4-dokumenter
 - [ ] 2026-12-08 [nattokt-sensorens-vei-og-integrasjon](971-2026-12-08-23-12-00-nattokt-sensorens-vei-og-integrasjon.md) — KI-loggutkastet i nattarbeid-2026-12-09 venter på kontroll
+- [ ] 2026-12-09 [story-3-7b-klient](970-2026-12-09-12-30-00-story-3-7b-klient.md) — informere Sebastian om overtakelsen av 3.7b og føre den i sprint-plan.md
+- [ ] 2026-12-09 [story-3-7b-klient](970-2026-12-09-12-30-00-story-3-7b-klient.md) — samordne GjennomgangForslag med Sebastian, koble 3.7b i App etter 3.5/3.6, code review, godkjenne ordlyd
+- [ ] 2026-12-09 [story-3-7b-klient](970-2026-12-09-12-30-00-story-3-7b-klient.md) — beslutte utsatte 3.7b-funn (falskt «lagret», planFor); godkjenne #45 (merge etter #22)
+- [ ] 2026-12-09 [story-3-7b-klient](970-2026-12-09-12-30-00-story-3-7b-klient.md) — #22 trenger ny review av konfliktløsningen (3b443e5) før merge; deretter #45 → #53 → #55; PR #56 trenger godkjenning
+- [ ] 2026-12-10 [story-3-7b-klient](970-2026-12-09-12-30-00-story-3-7b-klient.md) — #58 trenger review; avklare #48/#54 vs #58; #30/#31 oppdateres etter at stabelen er på main
+- [ ] 2026-12-10 [story-3-7b-klient](970-2026-12-09-12-30-00-story-3-7b-klient.md) — manuell verifikasjon av #55 og #57 mangler testbevis; lukke #54 etter merge av #58, #48 etter Elias' svar
+- [ ] 2026-12-10 [story-3-7b-klient](970-2026-12-09-12-30-00-story-3-7b-klient.md) — Approve av #45, #53, #55, #57, #58 fra andre medlemmer, så merge i rekkefølge (retarget etter hver); manuell verifikasjon av #55/#57 åpen
 - [ ] 2026-12-08 [kveld-merge-og-ferdigstilling](971-2026-12-08-22-59-09-kveld-merge-og-ferdigstilling.md) — Ny Approve på #22 (deretter #23); Approve på #49
 - [ ] 2026-12-08 [kveld-merge-og-ferdigstilling](971-2026-12-08-22-59-09-kveld-merge-og-ferdigstilling.md) — #42 venter på Sebastian; deretter done for 2.2, 2.3, 2.6
 - [ ] 2026-12-08 [kveld-merge-og-ferdigstilling](971-2026-12-08-22-59-09-kveld-merge-og-ferdigstilling.md) — formell NFR-6 for 1.3, 2.1, 2.4; visuell sjekk av 1.4 sammen med 2.x

@@ -6,7 +6,7 @@ Sambandet er et lokalt, KI-assistert årshjul: troppssjefen ser og vedlikeholder
 
 > **Bruk bare fiktive dokumenter.** Alle testdokumenter og testdata i repoet er fiktive, og ingen stammer fra Forsvaret. Ekte dokumenter fra Forsvaret skal ikke lastes opp.
 
-> **Status:** årshjulet, månedsvisningen og det å opprette, åpne, redigere og slette aktiviteter virker i grensesnittet. Man kan laste opp et dokument, se analysen og gjennomgå forslagene med kildeutdrag, redigere, godkjenne og avvise dem (Story 3.3b–3.6). **[VENTER PÅ 3.7b]** Oppsummering og lagring av godkjente forslag samt «Forkast gjennomgang» (3.7b og 3.8) kommer med PR #58. Merket **[VENTER PÅ ‹story›]** viser det som ikke er på `main` ennå. Merkene fjernes før denne READMEen er ferdig.
+> **Status:** årshjulet, månedsvisningen og det å opprette, åpne, redigere og slette aktiviteter virker i grensesnittet. Man kan laste opp et dokument, se analysen og gjennomgå forslagene med kildeutdrag, redigere, godkjenne og avvise dem (Story 3.3b–3.6). Man kan også fullføre gjennomgangen med oppsummering og lagring av godkjente forslag, eller forkaste den (Story 3.7b og 3.8, PR #58).
 
 **Til sensor:** du trenger verken API-nøkkel eller `.env`. Følg [Kom i gang](#kom-i-gang-demo-modus) og deretter [Prøv appen](#prøv-appen). [Hvor dokumentasjonen ligger](#hvor-dokumentasjonen-ligger) viser veien til krav, arkitektur, testplan og KI-logg.
 
@@ -78,15 +78,13 @@ Velg 2026. Fjern variabelen etterpå med `Remove-Item Env:DATA_FILE`.
 
 ### Fra dokument til årshjul
 
-[VENTER PÅ 3.7b] Trinn 1–3 virker på `main`. Trinn 4–5 (oppsummering og lagring) kommer med PR #58.
-
 1. Velg «Last opp dokument», «Velg fil», et støttet testdokument og «Analyser dokumentet».
 2. Gå gjennom forslagene og kildeutdragene.
 3. Behandle hvert forslag med «Godkjenn» eller «Avvis», og godkjenn minst ett. Felt som må rettes, hindrer godkjenning til de er rettet.
-4. Velg «Gå til oppsummering» og deretter «Fullfør og lagre». [VENTER PÅ 3.7b]
-5. Se aktiviteten i årshjulet. [VENTER PÅ 3.7b]
+4. Velg «Gå til oppsummering» og deretter «Fullfør og lagre».
+5. Se aktiviteten i årshjulet.
 
-«Forkast gjennomgang» avslutter gjennomgangen uten å lagre noe. [VENTER PÅ 3.8] Ingen aktiviteter fra et dokument lagres før du har fullført gjennomgangen. [VENTER PÅ 3.7b] Gjennomgangen går tapt hvis du laster siden på nytt før den er fullført. [VENTER PÅ 3.6]
+«Forkast gjennomgang» avslutter gjennomgangen uten å lagre noe. Ingen aktiviteter fra et dokument lagres før du har fullført gjennomgangen. Gjennomgangen går tapt hvis du laster siden på nytt før den er fullført.
 
 ### Slik virker demo-modus
 

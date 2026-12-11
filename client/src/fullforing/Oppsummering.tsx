@@ -1,0 +1,219 @@
+/**
+ * F8: summary and commit of a review (Story 3.7b). Owns the commit call and its outcomes; the review
+ * state itself belongs to Stories 3.5/3.6 and comes in as `forslag`. When the commit is done it calls
+ * `onFullfort` with the plan to show, the calendar year for F1 and the message for the strip; the
+ * owner then ends the review. Nothing is ever repeated automatically, and nothing is stored in the browser.
+ */
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import type { Aktivitet } from '../../../shared/api';
+import { utilgjengelig } from '../felles/utilgjengelig';
+import { hentPlan } from '../plan/hentPlan';
+import {
+  MELDING_HENTING_FEILET,
+  MELDING_IKKE_FUNNET,
+  MELDING_INGEN_LAGRET,
+  MELDING_UAVKLART,
+  MELDING_USIKKER,
+  bekreftetFeiltekst,
+  fullforKall,
+  lagretMelding,
+} from './fullfor';
+import { avklarFullforing, formaterAr, hindringstekst, kalenderarEtterFullforing, oppsummer, tilCommitKropp, type GjennomgangForslag } from './regler';
+
+export interface FullforingResultat {
+  /** For the message strip. */
+  melding: string;
+  /** The calendar year F1 shows. */
+  nyttValgtAr: number;
+  /**
+   * The plan fetched or known after the commit; null when it is not known: no call was made (the plan is
+   * unchanged), or the commit succeeded but the plan could not be fetched (`trengerHenting`).
+   */
+  plan: Aktivitet[] | null;
+  /** True when the commit succeeded but the plan must be fetched again by the owner. */
+  trengerHenting: boolean;
+}
+
+interface OppsummeringProps {
+  forslag: readonly GjennomgangForslag[];
+  valgtAr: number;
+  /** The plan as the client had it before the call; null when it is not known. */
+  planFor: readonly Aktivitet[] | null;
+  onTilbake: () => void;
+  onFullfort: (resultat: FullforingResultat) => void;
+  /** «← Til årshjulet»: the «uavklart» message sends the user there to check the plan, so it is required. */
+  onTilArshjulet: () => void;
+  /** A plan this component fetched after an unknown outcome, so the owner shows what the user is told to check. */
+  onPlanHentet?: (plan: Aktivitet[]) => void;
+}
+
+type Tilstand =
+  | { fase: 'klar' }
+  | { fase: 'sender' }
+  | { fase: 'bekreftet-feil'; tekst: string }
+  | { fase: 'usikker'; plan: 'henter' | 'ikke-hentet' | 'ikke-funnet' | 'uavklart' };
+
+export function Oppsummering({ forslag, valgtAr, planFor, onTilbake, onFullfort, onTilArshjulet, onPlanHentet }: OppsummeringProps) {
+  const overskriftRef = useRef<HTMLHeadingElement>(null);
+  const [tilstand, setTilstand] = useState<Tilstand>({ fase: 'klar' });
+  const [bekreftetNyttForsok, setBekreftetNyttForsok] = useState(false);
+  const underveis = useRef(false);
+  /** One plan fetch at a time, and nothing after the user has left F8. */
+  const henter = useRef(false);
+  const montert = useRef(true);
+  useEffect(() => {
+    montert.current = true;
+    return () => {
+      montert.current = false;
+    };
+  }, []);
+  /** The plan a commit is compared with: the plan before the first call, then the latest one fetched. */
+  const basis = useRef<readonly Aktivitet[] | null>(planFor);
+  // Binding integration requirement: `planFor` is the plan the owner shows now. Before a commit is sent, or
+  // after a confirmed failure, the comparison basis follows it; once the outcome is unknown, the basis is the
+  // last plan this component fetched itself (see hentOgAvklar).
+  const planForRef = useRef(planFor);
+  useLayoutEffect(() => {
+    overskriftRef.current?.focus();
+  }, []);
+
+  if (planForRef.current !== planFor) {
+    planForRef.current = planFor;
+    if (tilstand.fase === 'klar' || tilstand.fase === 'bekreftet-feil') basis.current = planFor;
+  }
+  const { lagres, forkastes, ar } = oppsummer(forslag);
+  /** Defence in depth: F8 never sends proposals that F7's «Gå til oppsummering» would have stopped. */
+  const ikkeKlar = forslag.length === 0 ? 'Gjennomgangen har ingen forslag.' : hindringstekst(forslag);
+  const kropp = tilCommitKropp(forslag);
+  const sendte = forslag.filter((f) => f.behandling === 'godkjent');
+
+  function ferdig(plan: Aktivitet[] | null) {
+    onFullfort({
+      melding: lagretMelding(lagres, ar),
+      nyttValgtAr: kalenderarEtterFullforing(valgtAr, kropp.aktiviteter),
+      plan,
+      trengerHenting: plan === null,
+    });
+  }
+
+  /** Fetches the plan once and compares it with the plan before the call. */
+  async function hentOgAvklar() {
+    if (henter.current) return;
+    henter.current = true;
+    setTilstand({ fase: 'usikker', plan: 'henter' });
+    const utfall = await hentPlan();
+    henter.current = false;
+    if (!montert.current) return;
+    if (utfall.utfall !== 'hentet') return setTilstand({ fase: 'usikker', plan: 'ikke-hentet' });
+    const avklaring = avklarFullforing(basis.current, utfall.aktiviteter, kropp.aktiviteter);
+    if (avklaring !== 'lagret') onPlanHentet?.(utfall.aktiviteter);
+    if (avklaring === 'lagret') return ferdig(utfall.aktiviteter);
+    // A new attempt is judged against what the plan looks like now (a change from another tab included).
+    basis.current = utfall.aktiviteter;
+    setBekreftetNyttForsok(false);
+    setTilstand({ fase: 'usikker', plan: avklaring });
+  }
+
+  async function fullfor() {
+    if (underveis.current || henter.current || ikkeKlar !== null) return;
+    if (lagres === 0) {
+      return onFullfort({ melding: MELDING_INGEN_LAGRET, nyttValgtAr: valgtAr, plan: null, trengerHenting: false });
+    }
+    underveis.current = true;
+    setBekreftetNyttForsok(false);
+    setTilstand({ fase: 'sender' });
+    try {
+      const utfall = await fullforKall(kropp);
+      if (utfall.utfall === 'lagret') {
+        // The plan is fetched again; if that fails, the plan is what it was plus what the server saved.
+        const hentet = await hentPlan();
+        if (hentet.utfall === 'hentet') return ferdig(hentet.aktiviteter);
+        // Without a fetched plan, the plan before plus what the server saved is only known when the plan before is.
+        return ferdig(basis.current === null ? null : [...basis.current, ...utfall.svar.aktiviteter]);
+      }
+      if (utfall.utfall === 'bekreftet-feil') {
+        return setTilstand({ fase: 'bekreftet-feil', tekst: bekreftetFeiltekst(utfall, sendte) });
+      }
+      await hentOgAvklar();
+    } finally {
+      underveis.current = false;
+    }
+  }
+
+  const sender = tilstand.fase === 'sender';
+  const usikker = tilstand.fase === 'usikker' ? tilstand.plan : null;
+  const arsak =
+    usikker === 'henter' || usikker === 'ikke-hentet'
+      ? 'Fullfør og lagre er utilgjengelig til planen er hentet på nytt.'
+      : usikker === 'uavklart' && !bekreftetNyttForsok
+        ? 'Bekreft at du har kontrollert planen før du prøver igjen.'
+        : null;
+  const sperretArsak = ikkeKlar ?? arsak;
+  const sperret = sender || sperretArsak !== null;
+
+  return (
+    <section className="oppsummering" aria-labelledby="oppsummering-overskrift">
+      {/* [FORELØPIG] */}
+      <h1 className="page-title" id="oppsummering-overskrift" ref={overskriftRef} tabIndex={-1}>
+        Oppsummering
+      </h1>
+      <p>
+        {lagres === 1 ? '1 aktivitet lagres' : `${lagres} aktiviteter lagres`} ·{' '}
+        {forkastes === 1 ? '1 forslag forkastes' : `${forkastes} forslag forkastes`}
+      </p>
+      {lagres > 0 && <p>Gjelder kalenderår: {formaterAr(ar)}</p>}
+      <p className="metadata">
+        Appen kontrollerer ikke om aktivitetene allerede finnes i planen. Mulige duplikater må du sjekke selv.
+      </p>
+
+      {/* [FORELØPIG] Always present, so the text is announced when it appears. */}
+      <p role="status">{sender ? 'Lagrer …' : ''}</p>
+      {tilstand.fase === 'bekreftet-feil' && <p role="alert">{tilstand.tekst}</p>}
+      {usikker !== null && (
+        <div role="alert">
+          <p>{MELDING_USIKKER}</p>
+          {usikker === 'henter' && <p>Henter planen …</p>}
+          {usikker === 'ikke-hentet' && <p>{MELDING_HENTING_FEILET}</p>}
+          {usikker === 'ikke-funnet' && <p>{MELDING_IKKE_FUNNET}</p>}
+          {usikker === 'uavklart' && <p>{MELDING_UAVKLART}</p>}
+        </div>
+      )}
+      {usikker === 'uavklart' && (
+        <label>
+          <input type="checkbox" checked={bekreftetNyttForsok} onChange={(e) => setBekreftetNyttForsok(e.target.checked)} />{' '}
+          Jeg har kontrollert planen og vil prøve å lagre på nytt.
+        </label>
+      )}
+
+      <div className="oppsummering__knapper">
+        <button
+          type="button"
+          className="button button--primary"
+          {...utilgjengelig(sperretArsak !== null ? 'oppsummering-arsak' : undefined)}
+          aria-disabled={sperret || undefined}
+          onClick={() => {
+            if (!sperret) void fullfor();
+          }}
+        >
+          Fullfør og lagre
+        </button>
+        {sperretArsak !== null && (
+          <span id="oppsummering-arsak" className="metadata">
+            {sperretArsak}
+          </span>
+        )}
+        {usikker === 'ikke-hentet' && (
+          <button type="button" className="button button--secondary" onClick={() => void hentOgAvklar()}>
+            Hent planen på nytt
+          </button>
+        )}
+        <button type="button" className="button button--secondary" disabled={sender || usikker === 'henter'} onClick={onTilbake}>
+          Tilbake til gjennomgangen
+        </button>
+        <button type="button" className="button button--secondary" disabled={sender || usikker === 'henter'} onClick={onTilArshjulet}>
+          ← Til årshjulet
+        </button>
+      </div>
+    </section>
+  );
+}
