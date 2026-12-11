@@ -122,7 +122,7 @@ export function App({ klokke }: AppEgenskaper) {
   const endreGjennomgang = useCallback((endring: Gjennomgangsendring) => {
     const fra = gjennomgangRef.current;
     if (fra === null) return;
-    const til = endring(fra);
+    const til = endring(fra); // `endring` must be pure
     if (til === fra) return;
     if (skalGaTilOppsummering(fra, til)) {
       setOppsummeringsmelding(til.kunngjoring?.tekst ?? null);
@@ -161,6 +161,7 @@ export function App({ klokke }: AppEgenskaper) {
   function tilArshjuletFraGjennomgang() {
     setVisGjennomgang(false);
     setVisOppsummering(false);
+    setOppsummeringsmelding(null);
     setVistManed(null);
     setFokusTilHjulet(plan.status === 'klar');
   }
@@ -170,6 +171,7 @@ export function App({ klokke }: AppEgenskaper) {
     setGjennomgang(null);
     setVisGjennomgang(false);
     setVisOppsummering(false);
+    setOppsummeringsmelding(null);
     setVistManed(null);
     setSistBesokt(null);
     setFokusTilHjulet(false);
@@ -186,6 +188,7 @@ export function App({ klokke }: AppEgenskaper) {
     setGjennomgang(null);
     setVisGjennomgang(false);
     setVisOppsummering(false);
+    setOppsummeringsmelding(null);
     setVistManed(null);
     setSistBesokt(null);
     setValgtAr(r.nyttValgtAr);
@@ -307,7 +310,11 @@ export function App({ klokke }: AppEgenskaper) {
         )}
         {/* Always visible while a review is active (FR-21). */}
         {erF7 && <Gjennomgangsteller behandling={gjennomgang.behandling} />}
-        {erF7 && <GaTilOppsummering forslag={tilGjennomgangForslag(gjennomgang)} onGaTil={() => setVisOppsummering(true)} />}
+        {erF7 && <GaTilOppsummering forslag={tilGjennomgangForslag(gjennomgang)} onGaTil={() => {
+            // A manual open never shows the message of an earlier automatic one (UX-08).
+            setOppsummeringsmelding(null);
+            setVisOppsummering(true);
+          }} />}
         {(gjennomgang?.demoMode ?? demoModus) && <DemoMerke />}
       </header>
       {gjennomgang !== null && !visGjennomgang && (
@@ -412,6 +419,7 @@ export function App({ klokke }: AppEgenskaper) {
           onForslag={(resultat) => {
             setGjennomgang(startGjennomgang(resultat, resultat.filnavn));
             setVisOppsummering(false);
+            setOppsummeringsmelding(null);
             setVentendeStripe(null);
             // A message about an earlier review does not belong to this one.
             setStripe((s) => (s && ('forkastet' in s || 'fullfort' in s) ? null : s));

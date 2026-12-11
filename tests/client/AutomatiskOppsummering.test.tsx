@@ -174,4 +174,19 @@ describe('UX-08: automatisk overgang til oppsummering', () => {
     expect(kall('/api/activities')).toHaveLength(0);
     expect(antallForslag).toBe(2);
   });
+
+  it('en melding fra en tidligere automatisk overgang vises ikke ved manuell åpning etter et besøk i årshjulet', async () => {
+    await tilF7(2);
+    avvis();
+    avvis();
+    await screen.findByRole('heading', { level: 1, name: 'Oppsummering' });
+    fireEvent.click(screen.getByRole('button', { name: '← Til årshjulet' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Gå til gjennomgangen' }));
+    expect(iF7()).not.toBeNull();
+    velgForslag(1);
+    godkjenn();
+    fireEvent.click(screen.getByRole('button', { name: 'Gå til oppsummering' }));
+    await screen.findByRole('heading', { level: 1, name: 'Oppsummering' });
+    expect(screen.queryByText(/Alle forslag er behandlet/)).toBeNull();
+  });
 });
