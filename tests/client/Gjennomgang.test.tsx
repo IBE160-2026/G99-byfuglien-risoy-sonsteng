@@ -568,7 +568,6 @@ describe('godkjenne og avvise (3.5)', () => {
     fireEvent.click(avvisKnapp());
     const overskrift = screen.getByRole('heading', { level: 2, name: 'Aktivt forslag 2 av 2' });
     expect(document.activeElement).toBe(overskrift);
-    expect(screen.getByText('Alle forslag er behandlet.', { selector: 'p:not([role])' })).toBeTruthy();
     await waitFor(() => expect(screen.getByRole('status').textContent).toBe('Forslag 2 er avvist. Alle forslag er behandlet.'));
   });
 
@@ -830,5 +829,56 @@ describe('Story 3.11: behandlingsstatus, avviste forslag og knapper (UX-04, UX-0
     const arsak = document.getElementById(k.getAttribute('aria-describedby')!)!;
     expect(arsak.textContent).toMatch(/^Kan ikke godkjennes ennå/);
     expect(avvisKnapp().hasAttribute('aria-disabled')).toBe(false);
+  });
+});
+
+describe('Story 3.11: UX-07 automatisk navigering og UX-09 én melding', () => {
+  const liste = () => [1, 2, 3, 4, 5].map((i) => forslag(i, `F${i}`));
+  const aktivNr = () => screen.getByRole('heading', { level: 2, name: /^Aktivt forslag \d+ av \d+$/ }).textContent;
+
+  it('UX-07: forslag behandlet i ikke-lineær rekkefølge gir neste ubehandlede etter det gjeldende, ellers det første', () => {
+    vis(liste());
+    fireEvent.click(listeknapper()[2]!); // jump to 3
+    fireEvent.click(godkjennKnapp());
+    expect(aktivNr()).toBe('Aktivt forslag 4 av 5');
+    fireEvent.click(listeknapper()[4]!); // jump to 5
+    fireEvent.click(avvisKnapp());
+    expect(aktivNr()).toBe('Aktivt forslag 1 av 5'); // wraps to the first unprocessed
+    fireEvent.click(avvisKnapp());
+    expect(aktivNr()).toBe('Aktivt forslag 2 av 5');
+    fireEvent.click(godkjennKnapp());
+    expect(aktivNr()).toBe('Aktivt forslag 4 av 5');
+  });
+
+  it('UX-07: omgjøring av et tidligere valg går videre til neste ubehandlede, ikke til forslaget etter det omgjorte', () => {
+    vis(liste());
+    fireEvent.click(godkjennKnapp()); // 1 → 2
+    fireEvent.click(godkjennKnapp()); // 2 → 3
+    fireEvent.click(listeknapper()[0]!); // back to 1
+    fireEvent.click(avvisKnapp()); // changes 1 to rejected
+    expect(behandlingsord(0)).toBe('Avvist');
+    expect(aktivNr()).toBe('Aktivt forslag 3 av 5');
+  });
+
+  it('UX-07: når ingen er ubehandlet, blir det gjeldende stående, også ved omgjøring', () => {
+    vis([forslag(1, 'A'), forslag(2, 'B')]);
+    fireEvent.click(godkjennKnapp());
+    fireEvent.click(avvisKnapp());
+    expect(aktivNr()).toMatch(/Aktivt forslag 2 av/);
+    fireEvent.click(listeknapper()[0]!);
+    fireEvent.click(avvisKnapp());
+    expect(aktivNr()).toMatch(/Aktivt forslag 1 av/);
+  });
+
+  it('UX-09: hver handling gir én synlig melding som også er live-region, uten egen «alle behandlet»-linje', async () => {
+    vis([forslag(1, 'A'), forslag(2, 'B')]);
+    fireEvent.click(godkjennKnapp());
+    await waitFor(() => expect(screen.getByRole('status').textContent).toBe('Forslag 1 er godkjent.'));
+    expect(screen.getAllByText(/Forslag 1 er godkjent/)).toHaveLength(1);
+    fireEvent.click(avvisKnapp());
+    await waitFor(() => expect(screen.getByRole('status').textContent).toBe('Forslag 2 er avvist. Alle forslag er behandlet.'));
+    expect(screen.getAllByText(/Alle forslag er behandlet/)).toHaveLength(1);
+    expect(screen.getAllByRole('status')).toHaveLength(1);
+    expect(document.querySelector('.gjennomgang__alle-behandlet')).toBeNull();
   });
 });

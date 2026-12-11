@@ -11,9 +11,8 @@ import { useEtterMuseslipp } from '../felles/useEtterMuseslipp';
 import { AktivtForslag } from './AktivtForslag';
 import { ForkastGjennomgang } from './ForkastGjennomgang';
 import { Forslagsoversikt } from './Forslagsoversikt';
-import { forslagstilstand, telling } from './gjennomgangsberegning';
+import { forslagstilstand } from './gjennomgangsberegning';
 import {
-  ALLE_BEHANDLET,
   aktiver,
   fokusHandtert,
   skjulOversikt,
@@ -54,16 +53,15 @@ export function Gjennomgang({ tilstand, idag, onEndre, onForkast }: GjennomgangE
   );
   const aktivt = forslag[indeks]!;
   const utdrag = aktivt.kildeutdrag;
-  const alleBehandlet = telling(behandling).ubehandlet === 0;
 
   return (
     <div className="gjennomgang">
       <h1 className="page-title gjennomgang__overskrift" ref={overskriftRef} tabIndex={-1}>
         {`Gjennomgang – ${filnavn}`}
       </h1>
-      {/* The announcement after «Godkjenn» or «Avvis»; a new region per choice, so the same text is read again. */}
+      {/* The one message after «Godkjenn» or «Avvis» (Story 3.11, UX-09): visible and a live region at once, with
+          «Alle forslag er behandlet.» in the same text. A new region per choice, so the same text is read again. */}
       <Statusomrade key={kunngjoring?.nr ?? 0} className="gjennomgang__kunngjoring" tekst={kunngjoring?.tekst ?? ''} />
-      {alleBehandlet && <p className="gjennomgang__alle-behandlet">{ALLE_BEHANDLET}</p>}
       <div className={`gjennomgang__soner gjennomgang__soner--${oversiktSkjult ? 'to' : 'tre'}`}>
         {!oversiktSkjult && (
           <Forslagsoversikt

@@ -183,10 +183,9 @@
   gap: var(--space-gap);
 }
 
-/* The announcement after a choice and «Alle forslag er behandlet.» The region is never hidden: it must
-   stay in the accessibility tree to be read. */
-.gjennomgang__kunngjoring,
-.gjennomgang__alle-behandlet {
+/* The one message after a choice, with «Alle forslag er behandlet.» when none is left (UX-09). The region is
+   never hidden: it must stay in the accessibility tree to be read. */
+.gjennomgang__kunngjoring {
   margin: 0 0 var(--space-3);
   font: var(--font-label);
 }
