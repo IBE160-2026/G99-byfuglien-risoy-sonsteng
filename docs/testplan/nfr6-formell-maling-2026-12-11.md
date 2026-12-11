@@ -62,6 +62,23 @@ Verktøyet melder `alleUnder1s`: Edge True, Chrome True. Alle 30 målinger er f�
 | Chrome | 14-N5.json | N5 | åpne «FIKTIV materiellkontroll 203 [L]» | 46.8 | 47.431 |
 | Chrome | 15-N5.json | N5 | åpne «FIKTIV øvelse 204 [Ø]» | 40.6 | 41.168 |
 
+## Skjermoppløsning mot viewport (avvik fra kjøreinstruksen)
+
+- **Fysisk skjerm:** 3000 × 2000 piksler (Surface Book 2, Windows-skalering ikke lest ut).
+- **Måleverktøyet** åpner nettleseren med vindu 1920 × 1080 og en Playwright-kontekst med viewport 1920 × 1080 CSS-piksler (`maal-spor.mjs`, linje 38–39). Appen rendres altså med samme layout som på en 1920 × 1080-skjerm, men på en fysisk skjerm med flere piksler. Verktøyet setter ikke `deviceScaleFactor` (Playwrights standard er 1), så rendringen er ikke skalert opp til skjermens fysiske oppløsning.
+- **Konsekvens:** kjøreinstruksens krav om en skjerm på 1920 × 1080 er ikke oppfylt som fysisk skjerm; viewporten er det. Om forskjellen påvirker rammetiden er ikke målt. Det er et avvik som Lars vurderer.
+
+## Påvirker endringene i Story 4.2 resultatenes gyldighet?
+
+Vurdering (KI, ikke en måling): Målingene N1–N5 dekker bytte av år, zoom mellom år og måned, månedsnavigasjon og åpning av en aktivitet. Ingen av dem går via opplasting eller analyse. Den gjenstående 4.2-endringen er å bruke `ANALYSIS_CLIENT_WAIT_MS` (130 s) i `analyserDokument` (`client/src/analyse/analyser.ts`) med samme frist-mønster som `medFrist.ts`, og å vise `ANALYSIS_TIMEOUT` i F6. Det berører analysekallet og F6, ikke årsvisning, månedsvisning eller aktivitetsdetaljer. Gyldigheten er derfor ikke svekket med mindre endringen også berører delt tilstand i `App.tsx` som årsvisning og månedsvisning leser. Det kan avgjøres når Elias' PR foreligger: rører diffen bare `analyser.ts`, F6-komponentene og tester, gjelder målingene fortsatt, og de gjentas ikke. Rører den `App.tsx`-tilstand som gjelder visningene, er en ny kjøring av de 30 målingene (ca. 3 minutter) begrunnet.
+
+## Hva Lars må kontrollere
+
+1. At de 30 radene over er fullstendig ført (15 per nettleser; N1 = 3, N2 = 3, N3 = 3, N4 = 3, N5 = 3).
+2. At høyeste verdi per type er under 1 000 ms i begge nettlesere (høyeste: 88,6 ms, Chrome N2).
+3. Avviket mellom fysisk skjerm og viewport (over) og at de øvrige begrensningene er akseptert.
+4. Deretter føres resultatet i `docs/tilgjengelighet/sjekkliste-kjerneflyt.md` avsnitt 9 av et menneske.
+
 ## Begrensninger som resultatvurderingen skal nevne (testplan §3.2)
 
 - «+N flere» i N2 og N4 verifiserer bare at overflyt finnes; fullt aktivitetsinnhold dekkes av funksjonstestene.
