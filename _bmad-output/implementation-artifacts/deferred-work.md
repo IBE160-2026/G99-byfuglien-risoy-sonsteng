@@ -8,6 +8,7 @@
   summary: `TextExtractor.trekkUt` tar ikke `AbortSignal`, så et tungt PDF-uttrekk kan ikke avbrytes innenfor analysefristen (antatt medium, ikke verifisert).
   evidence: Avgjøres i Story 3.3a: mål uttrekkstid for en stor PDF under `MAX_FILE_BYTES` mot 120 s-fristen (AD-12).
   status: Delvis håndtert i Story 4.2 (2026-12-05): fristen gir `ANALYSIS_TIMEOUT` også under uttrekket, og sperren holdes til uttrekket er ferdig. Uttrekket kan fortsatt ikke avbrytes, synkront regnearbeid utsetter tidtakeren, og uttrekkstid for en stor PDF er ikke målt. Målingen følges opp i Story 4.3, sammen med W1 og zip-bombe-punktet (videreført 2026-12-05 ved avslutningen av 3.3a).
+  status: Akseptert restrisiko for v1 (2026-12-11, Elias; avgjørelsen er foreslått av KI-agenten og må bekreftes av gruppen). Begrunnelse: uttrekket kan ikke avbrytes (verken mammoth eller unpdf tar `AbortSignal`), men konsekvensen er avgrenset. Analysefristen på 120 s gir `ANALYSIS_TIMEOUT` også under uttrekket, leverandøren kalles aldri etter fristen, og planen røres ikke. Sperren (AD-8) holdes til uttrekket er ferdig, så ny analyse gir `ANALYSIS_BUSY` så lenge det varer. Tjeneren er lokal og brukes av én person (AD-8), så en hengende analyse rammer bare brukerens egen økt, og en omstart av appen løser det. Egen tråd eller prosess for uttrekket er utelukket i 4.2 og ville være ny funksjonalitet. Ingen kodeendring.
 - source_spec: `_bmad-output/implementation-artifacts/spec-3-1-demo-modus-med-fiktive-testdokumenter-og-demo-svar.md`
   summary: `sammenligningsnokkel` normaliserer ikke nullbredde-tegn, myk bindestrek eller ligaturer som pdf.js kan gi, så hash og FR-28-verifisering kan feile for PDF (antatt medium, ikke verifisert).
   evidence: Avgjøres når Lars' PDF-er hashes: sammenlign uttrukket tekst fra .docx og PDF av samme innhold. Endring krever `bmad-correct-course` (spinens Tekstnormalisering).
@@ -17,6 +18,7 @@
   summary: Grense for antall forslag, antall kildeutdrag og lengde på verdier i et ubetrodd råsvar (medium, ikke verifisert).
   evidence: `behandleSvar` har ingen grense; verifiseringen er O(utdrag × tekstlengde). Avgjøres i Story 4.3 (robusthet mot ubetrodd innhold) sammen med `max_tokens` i Epic 4.
   status: Målt i review av Story 4.3 (2026-12-07): `behandleSvar` brukte under 0,4 s på 200 forslag, med 1 eller 20 utdrag hver, mot en tekst på `MAX_TEXT_CHARS`. Ingen grense er innført; beslutningen står åpen.
+  status: Avgjort 2026-12-11 (Elias; foreslått av KI-agenten, bekreftes av gruppen): ingen ekstra grense i `behandleSvar` i v1. Målt under 0,4 s på 200 forslag med opptil 20 utdrag hver mot en tekst på `MAX_TEXT_CHARS`. Råsvarets størrelse er allerede begrenset av `max_tokens` (`MAX_TOKENS` = 16 000 i `server/adapters/anthropic/index.ts`) og inputet av `MAX_TEXT_CHARS` (100 000 tegn) og `MAX_FILE_BYTES` (10 MiB). Svaret kommer fra en modell med fast tokentak, ikke fra en angriper med fri størrelse, og alle verdier og utdrag valideres og saneres uansett (Story 4.3). Akseptert restrisiko for v1; tas opp på nytt hvis `max_tokens` økes vesentlig.
 - source_spec: `_bmad-output/implementation-artifacts/spec-3-2-aktivitetsforslag-med-feltstatus-og-verifiserte-kildeutdrag.md`
   summary: Feltstatus og kildeutdrag for ekte demo-svar kontrolleres mot dekningsmatrisen når Lars' testdokumenter er i manifestet (medium, ikke verifisert).
   evidence: Manifestet er tomt; testen i `tests/server/forslag-kjede.test.ts` står som `it.todo` og låser kildeutdragene når oppføringer kommer, men feltstatusene må også sjekkes mot dekningsmatrisen.
@@ -26,6 +28,7 @@
   summary: En .docx/PDF under 10 MiB som pakker ut til svært mye tekst (zip-bombe) leses helt før `MAX_TEXT_CHARS` sjekkes, mens sperren holdes (medium, ikke verifisert).
   evidence: `TextExtractor.trekkUt` har ingen grense for utpakket størrelse. Avgjøres sammen med punktet om `AbortSignal` i uttrekket: mål minne og tid for et konstruert dokument mot 120 s-fristen i Epic 4 (Story 4.3).
   status: Målt i review av Story 4.3 (2026-12-07), ikke løst: en .docx på 104 KiB ga 20 millioner tegn, 5,8 s uttrekk og ca. 500 MiB økt minne. Større filer er ikke prøvd. En grense for utpakket størrelse krever en beslutning (grenseverdi og feilkode).
+  status: `.docx`-delen lukket (`MAX_DOCX_UNPACKED_BYTES`, `MAX_DOCX_TAGS` og `MAX_DOCX_MARKUP` i `shared/grenser.ts`; se punktet om `spec-docx-utpakket-grense.md` under). PDF-delen akseptert som restrisiko for v1 2026-12-11 (se under).
 
 - source_spec: `_bmad-output/implementation-artifacts/spec-3-3a-analyse-api-med-tydelige-avvisninger.md`
   summary: `DEMO_UNKNOWN_DOCUMENT` viser til testdokumentene «som er beskrevet i README», men README beskriver dem ikke ennå (re-review av PR #10, W2).
@@ -362,6 +365,7 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-docx-utpakket-grense.md`
   summary: `.docx`-delen av zip-bombe-punktet fra 3.3a er håndtert; PDF har ingen tilsvarende minnegrense, og tekstuttrekket kan ikke avbrytes.
   evidence: `server/adapters/tekstuttrekk/index.ts` kontrollerer bare `.docx`; verken `unpdf` eller mammoth får et `AbortSignal`.
+  status: Akseptert restrisiko for v1 (2026-12-11, Elias; foreslått av KI-agenten, bekreftes av gruppen). Eksisterende rammer for PDF: `MAX_FILE_BYTES` (10 MiB) avviser store filer straks, `MAX_TEXT_CHARS` (100 000 tegn) avviser for lang tekst etter uttrekket, analysefristen på 120 s gir `ANALYSIS_TIMEOUT`, og sperren hindrer parallelle analyser (AD-8). `.docx` er et zip-arkiv med kjent oppblåsingsrisiko og har derfor egne grenser for utpakket størrelse; en PDF har ikke samme utpakkingsmekanisme på filnivå, og det er ikke påvist en PDF under 10 MiB som gir uforholdsmessig minnebruk (ikke målt, bare resonnert). Restrisiko: en konstruert PDF kan gi mye tekst eller regnetid før `MAX_TEXT_CHARS` sjekkes. Konsekvensen er avgrenset til en lokal app med én bruker (feil og omstart, ingen datalekkasje, planen uendret). Måling av en konstruert PDF og en grense for den krever ny feilkode og ny story via `bmad-correct-course`; ikke gjort i v1.
 
 ## Deferred from: code review of spec-3-5-redigere-godkjenne-og-avvise-forslag.md (2026-12-09)
 

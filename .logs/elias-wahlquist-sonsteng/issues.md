@@ -136,3 +136,7 @@
 - [ ] 2026-12-11 [sluttforing-3-8](980-2026-12-11-14-40-00-sluttforing-3-8-og-ki-logger.md) — 4.2: klientens ventetid på 130 s er ikke implementert i klienten
 - [ ] 2026-12-11 [sluttforing-3-8](980-2026-12-11-14-40-00-sluttforing-3-8-og-ki-logger.md) — 4.3: AC7 manuell TEKNISK-03 mot ekte modell gjenstår
 - [ ] 2026-12-11 [sluttforing-3-8](980-2026-12-11-14-40-00-sluttforing-3-8-og-ki-logger.md) — sprint-status.yaml utdatert for 3.3b, 3.4–3.6, 3.7b
+- [ ] 2026-12-12 [nattokt-4-3](979-2026-12-12-02-00-00-nattokt-4-3-restrisiko-og-reviews.md) — 4.3 AC7: manuell TEKNISK-03 mot ekte modell (Lars); gruppen bekrefter restrisikokonklusjonene
+- [ ] 2026-12-12 [nattokt-4-3](979-2026-12-12-02-00-00-nattokt-4-3-restrisiko-og-reviews.md) — Annet gruppemedlem kontrollerer og signerer KI-loggene for #66 og nattøkten
+- [ ] 2026-12-12 [nattokt-4-3](979-2026-12-12-02-00-00-nattokt-4-3-restrisiko-og-reviews.md) — 3-3b, 3-4, 3-5, 3-6, 3-7b: spec- og sprint-status er uenige; avgjøres av bmad-code-review og manuell kontroll
+- [ ] 2026-12-12 [nattokt-4-3](979-2026-12-12-02-00-00-nattokt-4-3-restrisiko-og-reviews.md) — #66 og #30 må få main flettet inn etter at #61 er merget (konflikter i sprint-status.yaml, issues.md og README)
