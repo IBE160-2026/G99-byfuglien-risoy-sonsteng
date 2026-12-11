@@ -164,9 +164,9 @@ Tekst i dokumenter og svar fra språkmodellen behandles som ubetrodd. Et dokumen
 - Analysen lagrer ingenting. Det modellen markerer som sikkert, er ikke dermed riktig.
 - Klienten viser innhold som ren tekst; en test stopper API-er som tolker tekst som HTML eller kode.
 
-Testdokumentet `testdata/TEKNISK-03_Ubetrodd_innhold_FIKTIV.docx` har slik kode og slike instruksjoner, og kan analyseres i demo-modus. Foreløpig går det bare gjennom API-et; opplasting i grensesnittet kommer med Story 3.3b.
+Testdokumentet `testdata/TEKNISK-03_Ubetrodd_innhold_FIKTIV.docx` har slik kode og slike instruksjoner, og kan analyseres i demo-modus, både gjennom API-et og med «Last opp dokument» i appen. Forslagene vises som ren tekst i gjennomgangen.
 
-**Manuell kontroll mot ekte språkmodell er ikke gjort ennå** (Story 4.3). Den skal føres her med dato, modell, versjon av KI-instruksjonen, hva modellen returnerte, at koden ble vist som tekst, og at ingen aktivitet ble lagret uten godkjenning og fullføring. Gjennomgangen av forslag i appen er ikke bygget ennå.
+**Manuell kontroll mot ekte språkmodell er ikke gjort ennå** (Story 4.3). Den skal føres her med dato, modell, versjon av KI-instruksjonen, hva modellen returnerte, at koden ble vist som tekst, og at ingen aktivitet ble lagret uten godkjenning og fullføring. Opplasting og gjennomgang i appen er bygget (Story 3.3b, 3.4–3.8); det er bare kjøringen mot ekte modell som gjenstår før Story 4.3 kan settes til ferdig.
 
 ## Lagring
 
