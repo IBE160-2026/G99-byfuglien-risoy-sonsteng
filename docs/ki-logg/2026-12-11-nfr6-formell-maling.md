@@ -1,6 +1,8 @@
 # 2026-12-11 — NFR-6: formelle målinger og dokumentasjon (#62)
 
-- **Deltakere:** Lars Tellef Risøy (ordre og godkjenning)
+**Loggperiode: 11.–12.12.2026.**
+
+- **Deltakere:** Lars Tellef Risøy (ordre og godkjenning); Elias Wahlquist Sønsteng (uavhengig review og godkjenning av PR-en, se under)
 - **KI-verktøy:** Claude Code (Claude Sonnet 5.5)
 - **Kontrollert av:** IKKE KONTROLLERT
 
@@ -98,7 +100,15 @@ Hentet ordrett fra Claude Codes lokale samtalehistorikk (tidspunkt i UTC); irrel
 
 - `docs/testplan/nfr6-formell-maling-2026-12-11.md`: testmiljø, alle 30 målinger, høyeste verdi per type (Edge og Chrome), begrensninger og vurdering av om Story 4.2 påvirker gyldigheten (rører bare `analyser.ts`, ikke `App.tsx`). Status 12.12: godkjent av Lars og Elias.
 - `docs/testplan/nfr6-maling-2026-12-11/oppsummering-*.json`: verktøyets sammendrag. Rådata (30 sporfiler) ligger utenfor repoet.
-- Rettelse 11.12: Windows-skalering 200 % lest ut fra maskinen.
+- Etterfølgende dokumentasjonsrettelser (kun dokumentasjon, ingen måling gjentatt):
+  - `e263f09`, `8f8118d`: første versjon av resultatdokumentet og tillegg om skjerm mot viewport, vurdering av Story 4.2 og kontrollpunkter (11.12).
+  - `2829598` (11.12): Windows-skalering 200 % lest ut fra maskinen.
+  - `76aa3b1` (12.12): status satt til godkjent av Lars og Elias etter Lars' kontroll, og avsnittet «Hva Lars må kontrollere» merket som utført.
+  - KI-loggen selv: `a355f8b` (utkast) og `944b04f` (ordrette prompter fra lokal historikk).
+
+## Uavhengig godkjenning
+
+Elias Wahlquist Sønsteng godkjente PR #62 (`APPROVED`) 12.12.2026 kl. 08:47 UTC på commit `2829598`. Commitene `76aa3b1` og KI-logg-commitene er lagt til etter denne godkjenningen; Elias har ikke godkjent dem særskilt. Lars' kontroll og godkjenning av resultatet er gitt i hans melding 12.12 kl. 08:59 UTC (se prompten over).
 
 ## Hva vi endret og hvorfor
 
