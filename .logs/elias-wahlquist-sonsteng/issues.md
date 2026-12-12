@@ -132,3 +132,8 @@
 - [ ] 2026-12-09 [kveld-og-natt](981-2026-12-09-07-30-00-kveld-og-natt-pr-stabel-og-3-8.md) — bmad-code-review og manuell fokus-/skjermleser-sjekk av Story 3.8
 - [ ] 2026-12-09 [kveld-og-natt](981-2026-12-09-07-30-00-kveld-og-natt-pr-stabel-og-3-8.md) — Elias godkjenner kostnad/modell for live `npm run eval`; Lars publiserer eval-fasit v0.3
 - [ ] 2026-12-09 [kveld-og-natt](981-2026-12-09-07-30-00-kveld-og-natt-pr-stabel-og-3-8.md) — KI-loggutkast for natten (`/tmp/ki-logg-utkast-2026-12-09-natt.md`) må kontrolleres før lagring
+- [ ] 2026-12-12 [bmad-ferdigstilling-og-sluttsjekk](980-2026-12-12-10-25-00-bmad-ferdigstilling-og-sluttsjekk.md) — Elias: kontrollere og signere KI-loggen `2026-12-12-bmad-ferdigstilling-og-sluttsjekk.md` og se over de tre signaturene på Lars' novemberlogger
+- [ ] 2026-12-12 [bmad-ferdigstilling-og-sluttsjekk](980-2026-12-12-10-25-00-bmad-ferdigstilling-og-sluttsjekk.md) — Etter at #61 er merget: oppdatere #67 og #66 mot `origin/main` (konflikter i `sprint-status.yaml` og `issues.md`), typecheck, push; sjekk `last_updated` i `sprint-status.yaml`
+- [ ] 2026-12-12 [bmad-ferdigstilling-og-sluttsjekk](980-2026-12-12-10-25-00-bmad-ferdigstilling-og-sluttsjekk.md) — Story 4.1 står `review` til kjøringen mot ekte modell er gjort og notert i specen (krever API-nøkkel)
+- [ ] 2026-12-12 [bmad-ferdigstilling-og-sluttsjekk](980-2026-12-12-10-25-00-bmad-ferdigstilling-og-sluttsjekk.md) — Sebastian/Lars: tre brutte lenker til `.working/key-f*.html` i `docs/ki-logg/2026-11-12-ux-html-mocker.md`
+- [ ] 2026-12-12 [bmad-ferdigstilling-og-sluttsjekk](980-2026-12-12-10-25-00-bmad-ferdigstilling-og-sluttsjekk.md) — Lars: avgjøre gamle draft-PR-er før innlevering (#51, #19, #30, #31, #64, #69)
