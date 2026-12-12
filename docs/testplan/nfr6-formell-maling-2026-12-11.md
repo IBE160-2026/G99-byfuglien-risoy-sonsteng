@@ -1,6 +1,6 @@
 # NFR-6: automatiserte formelle målinger 2026-12-11 (resultat til menneskelig kontroll)
 
-**Status:** målingene er kjørt og føres uendret fra verktøyets utdata. Resultatene er **ikke** vurdert eller godkjent av et menneske, og er ikke ført i `docs/tilgjengelighet/sjekkliste-kjerneflyt.md`. Metoden er testplan §3.2 (automatisert måling, vedtatt av Lars 2026-12-10/11); kjøring etter `scripts/nfr6/README.md` («Kjøreinstruks for de 30 formelle målingene»). Kjørt av KI-agent (Claude Code) etter Lars' ordre 2026-12-11.
+**Status 2026-12-12: resultatet er kontrollert og godkjent av Lars (12.12.2026), inkludert de dokumenterte begrensningene; Elias har godkjent #62.** Målingene er kjørt og føres uendret fra verktøyets utdata. Alle 30 målinger er under 1 000 ms (høyeste 88,6 ms). Resultatet er ført i `docs/tilgjengelighet/sjekkliste-kjerneflyt.md` avsnitt 9 (PR #31). Metoden er testplan §3.2 (automatisert måling, vedtatt av Lars 2026-12-10/11); kjøring etter `scripts/nfr6/README.md`. Kjørt av KI-agent (Claude Code) etter Lars' ordre 2026-12-11. Story 4.2 (#66) endrer bare `analyser.ts` og tester, ikke `App.tsx`, så målingene gjelder fortsatt og gjentas ikke.
 
 ## Testmiljø
 
@@ -72,7 +72,7 @@ Verktøyet melder `alleUnder1s`: Edge True, Chrome True. Alle 30 målinger er f�
 
 Vurdering (KI, ikke en måling): Målingene N1–N5 dekker bytte av år, zoom mellom år og måned, månedsnavigasjon og åpning av en aktivitet. Ingen av dem går via opplasting eller analyse. Den gjenstående 4.2-endringen er å bruke `ANALYSIS_CLIENT_WAIT_MS` (130 s) i `analyserDokument` (`client/src/analyse/analyser.ts`) med samme frist-mønster som `medFrist.ts`, og å vise `ANALYSIS_TIMEOUT` i F6. Det berører analysekallet og F6, ikke årsvisning, månedsvisning eller aktivitetsdetaljer. Gyldigheten er derfor ikke svekket med mindre endringen også berører delt tilstand i `App.tsx` som årsvisning og månedsvisning leser. Det kan avgjøres når Elias' PR foreligger: rører diffen bare `analyser.ts`, F6-komponentene og tester, gjelder målingene fortsatt, og de gjentas ikke. Rører den `App.tsx`-tilstand som gjelder visningene, er en ny kjøring av de 30 målingene (ca. 3 minutter) begrunnet.
 
-## Hva Lars må kontrollere
+## Hva Lars måtte kontrollere (utført 12.12.2026)
 
 1. At de 30 radene over er fullstendig ført (15 per nettleser; N1 = 3, N2 = 3, N3 = 3, N4 = 3, N5 = 3).
 2. At høyeste verdi per type er under 1 000 ms i begge nettlesere (høyeste: 88,6 ms, Chrome N2).
