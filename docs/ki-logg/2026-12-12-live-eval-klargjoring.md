@@ -28,9 +28,13 @@ Ordrett, relevante deler (12.12.2026):
 
 Tre modeller og 60 kall var KI-ens utvidelse (README nevner tre eksempelmodeller); testplanen krever minst to. Lars besluttet to modeller. Prøvekjøringer teller ikke blant de 40: verktøyet lager én rapport per kommando og slår dem ikke sammen.
 
+## Tillegg senere 12.12 (live eval kjørt, modellvalg)
+
+Lars godkjente prøvekjøringer og 40 formelle kall (først ramme 10 USD, deretter 5 USD) og meddelte etterpå at gruppen valgte Sonnet 5.5. KI kjørte evalen (Sonnet og Haiku, 4 + 20 kall hver), fant årsaken til HTTP 400 (for lav kreditt; ett diagnostisk kall avvist uten kostnad) og la til `docs/testplan/sm3-vurderingsgrunnlag-2026-12-12.md`, `docs/testplan/eval-2026-12-12/` (rapporter), README, `.memlog.md` (arkitektur) og åpent punkt 2 i `epics.md`. Prompt for dette: PROMPT MANGLER (godkjenningene og modellvalget er Lars' meldinger i økten; limes inn av den som kontrollerer). Alle 40 kall vellykkede, totalt ca. $1,30. Modellvalget er muntlig avklart og ikke skriftlig bekreftet av Elias og Sebastian.
+
 ## Testing
 
-- `npm run eval -- --sjekk-fasit`: «4 fasitfiler er i orden». Ingen API-kall er gjort; ingen nøkkel er brukt.
+- `npm run eval -- --sjekk-fasit`: «4 fasitfiler er i orden». Live eval er kjørt (se tillegget); ikke gjort før dette.
 - Ikke testet: faktisk tokenbruk, støtte for JSON-skjema og `effort` på modellene (bekreftes av prøvekjøringen), prisene (lest fra offisiell dokumentasjon 12.12; siden oppgir ingen dato). Kostnaden er et estimat.
 
 ## Kontroll og avvik (valgfri)
