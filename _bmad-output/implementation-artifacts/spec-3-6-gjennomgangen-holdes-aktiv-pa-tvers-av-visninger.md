@@ -65,9 +65,9 @@ context:
 ## Tasks & Acceptance
 
 **Execution (test først; RED noteres i Implementation Notes):**
-- [ ] `tests/client/GjennomgangPaTvers.test.tsx` -- skriv testene for hele matrisen først og se dem feile av riktig grunn: F7 → F1 → F7 bevarer aktivt forslag, felt, behandling og skjult oversikt; indikatortekst og N/M; hjulet uten forslag; opplasting sperret med årsak; F2-indikator; én `h1`; årsbytte; ny montering av `App`; ingen skriving til nettleserlagring (spion på `Storage`) eller `/api`.
-- [ ] `client/src/App.tsx`, `client/src/analyse/Gjennomgangsindikator.tsx`, CSS -- implementer til grønt.
-- [ ] Oppdater berørte eksisterende tester. Alle F4/F1/F2-tester er grønne.
+- [x] `tests/client/GjennomgangPaTvers.test.tsx` -- skriv testene for hele matrisen først og se dem feile av riktig grunn: F7 → F1 → F7 bevarer aktivt forslag, felt, behandling og skjult oversikt; indikatortekst og N/M; hjulet uten forslag; opplasting sperret med årsak; F2-indikator; én `h1`; årsbytte; ny montering av `App`; ingen skriving til nettleserlagring (spion på `Storage`) eller `/api`.
+- [x] `client/src/App.tsx`, `client/src/analyse/Gjennomgangsindikator.tsx`, CSS -- implementer til grønt.
+- [x] Oppdater berørte eksisterende tester. Alle F4/F1/F2-tester er grønne.
 
 **Acceptance Criteria:**
 - Gitt en aktiv gjennomgang, når nettverkskallene kontrolleres etter navigasjon mellom F7, F1 og F2, da er ingen kall sendt til `/api/activities`, `/api/review/commit` eller `/api/analyze`.
@@ -110,3 +110,5 @@ context:
 **Manual checks (Sebastian, føres med resultat før `done`):**
 - Edge/Chrome ved 1366 og 1920 px: hjulet overlapper ikke indikatoren, og tabulatorrekkefølgen er toppfelt → indikator → innhold.
 - Narrator: indikatorteksten annonseres når N endres, og årsaken ved «Last opp dokument» leses opp.
+
+**Resultat 2026-12-10 (Sebastian, manuelt på #58-bygget `e2ae060`; ført inn av KI-agenten fra `docs/testplan/manuell-kontrollrunde-2026-12-10.md`):** M1 (Edge og Chrome ved 1366 og 1920 CSS-px: hjulet overlapper ikke indikatoren, tabulatorrekkefølgen er riktig), M2 (D3: «Last opp dokument» synlig, utilgjengelig, årsak knyttet med `aria-describedby`) og M3 (Narrator annonserer ny N og leser opp årsaken) er **OK**. PR #57 er merget med Approve fra Lars (10.12.2026) og grønn CI. Statusen er satt til `done` i `sprint-status.yaml` 2026-12-12 på dette grunnlaget; det er ikke kjørt noen ny manuell kontroll i den økten.

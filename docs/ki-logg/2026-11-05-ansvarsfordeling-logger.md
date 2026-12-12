@@ -3,7 +3,7 @@
 - **Deltakere:** Lars Tellef Risøy
 - **KI-verktøy:** Claude Code med modellen Claude Opus 5.5 (`claude-opus-5-5`).
   ChatGPT (OpenAI) ble brukt til vurdering og utforming av promptene.
-- **Kontrollert av:** <fylles inn av gruppemedlemmet som har godkjent loggen>
+- **Kontrollert av:** Elias Wahlquist Sønsteng, 2026-12-12 (sluttkontroll før innlevering: fire prompter står ordrett i egne blokker; «Forholdet til andre logger», dobbeltloggingsregelen og «økt» i stedet for «kodeøkt» finnes i `docs/ki-logg/README.md`, og commit `8afac22` finnes. Gjengivelsen er ikke sammenlignet med originaltranskriptet.)
 
 ## Oppgave
 

@@ -2,7 +2,7 @@
 
 - **Deltakere:** Lars Tellef Risøy
 - **KI-verktøy:** Claude Code med modellen Claude Opus 5.5 (`claude-opus-5-5`). Ingen BMAD-workflow eller underagenter ble brukt. ChatGPT (OpenAI) ble brukt til vurdering av forslagene og utforming av promptene.
-- **Kontrollert av:** <fylles inn av gruppemedlemmet som har godkjent loggen>
+- **Kontrollert av:** Elias Wahlquist Sønsteng, 2026-12-12 (sluttkontroll før innlevering: tre prompter står ordrett i egne blokker; formuleringen «kildeutdrag som applikasjonen verifiserer» står i `product-brief.md` og i PRD-en. Gjengivelsen er ikke sammenlignet med originaltranskriptet.)
 
 ## Oppgave
 
