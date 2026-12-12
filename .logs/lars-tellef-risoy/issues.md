@@ -308,3 +308,6 @@
 - [ ] 2026-12-12 [ux-polering-story-3-11](967-2026-12-11-21-15-00-ux-polering-story-3-11.md) — Sebastian: UX-godkjenning av P01–P08 (P03/P08 endrer UX-beskrivelser); gruppevedtak UX-08/Story 3.11; review av PR #64
 - [ ] 2026-12-12 [ux-polering-story-3-11](967-2026-12-11-21-15-00-ux-polering-story-3-11.md) — KI-logg for sluttjusteringsøkten (P01–P08) til Lars' kontroll før lagring
 - [ ] 2026-12-12 [ux-polering-story-3-11](967-2026-12-11-21-15-00-ux-polering-story-3-11.md) — Mandat D5–D7 (3.9/README, 3.10, SM-2, NFR-6, sensorveiledning, refleksjonsgrunnlag, leveransesjekkliste) gjenstår; ren-klone-prøve gjort (intern, ikke C-5)
+- [ ] 2026-12-12 [ux-polering-story-3-11](967-2026-12-11-21-15-00-ux-polering-story-3-11.md) — Leveransesjekkliste i story-3-11-gjennomforing.md kap. 13: kritiske punkter 1–12 og 15 gjenstår (hvem/avhengigheter står i tabellen)
+- [ ] 2026-12-12 [ux-polering-story-3-11](967-2026-12-11-21-15-00-ux-polering-story-3-11.md) — Sebastian: avklar EXPERIENCE.md (gjennomgangsindikator som aria-live) mot koden
+- [ ] 2026-12-12 [ux-polering-story-3-11](967-2026-12-11-21-15-00-ux-polering-story-3-11.md) — Etter integrering: oppdatere SM-2 (#51) med 3.11 og rettede henvisninger; README steg 3–5 i #30; rekjøre NFR-6 og tilgjengelighetskontroller
