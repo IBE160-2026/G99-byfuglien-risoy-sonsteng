@@ -51,6 +51,7 @@ context:
 
 **Execution:**
 - [x] UX-01…UX-09 -- implementert og testet (se Implementation Notes); ikke implementert på nytt av denne workflowen
+- [x] P01…P08 -- implementert og testet 12.12.2026 (`66caa25`…`1bdb4d1`, rettelser `886d3b8`) som sluttjusteringer etter Lars' manuelle utprøving; **ligger utenfor det frosne intent-blokket over** (det nevner UX-01…UX-09). Lars må ved Checkpoint 1 enten utvide intent-blokken med P01–P08 eller godkjenne dem som egen oppfølging. AC står i `epics.md › Story 3.11` (blokken «Sluttjusteringer P01–P08»)
 - [ ] Kontroll av alle AC mot koden (bmad-build step-03/04) -- gjenstår etter Checkpoint 1
 - [ ] Formell `bmad-code-review` i fersk økt -- gjenstår
 - [ ] Manuell verifikasjon (kontrast/fokus Edge og Chrome 1920 × 1080, skjermleser, tastaturflyt, ikoner) -- gjenstår, resultat noteres i `story-3-11-gjennomforing.md`
@@ -63,11 +64,15 @@ Skrevet etterskuddsvis 12.12.2026. AC → automatisk dekning (testfiler): UX-01 
 
 ## Spec Change Log
 
+2026-12-12 (Claude Code, utenfor frosset blokk): lagt til oppgave-linje for P01–P08, review-notat og verifikasjon på `517f6b5`. Frosset intent er ikke endret.
+
 ## Review Triage Log
 
 Uavhengig kodegjennomgang (separat agent, fersk kontekst, **ikke** `bmad-code-review`-workflowen) før 12.12.: ingen kritiske funn; ett viktig (foreldet F8-melding, rettet i `05f8717`); flere mindre (B1, B4 m.fl.). Formell workflow gjenstår.
 
 ## Verification
+
+**Etter P01–P08 (12.12.2026, `517f6b5`):** `npm run typecheck` grønn, `npm run build` grønn, `npx vitest run` 98 filer / 2596 tester grønne; ren klone fra GitHub (Node 24.19.0, `npm ci`, uten `.env`) samme resultater; CI Node 24 og 26 grønn. Se `story-3-11-gjennomforing.md` kap. 9–10.
 
 **Commands (målt 12.12.2026 på `735daa3`):**
 - `npm run typecheck` -- grønn
