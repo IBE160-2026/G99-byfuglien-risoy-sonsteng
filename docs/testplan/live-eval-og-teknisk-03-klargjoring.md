@@ -2,6 +2,9 @@
 
 **Status:** klargjort, **ingen kostnadsbelagte kall er gjort**. Starter først etter Lars' uttrykkelige kostnadsgodkjenning. Verktøyet er `npm run eval` (Story 4.4, merget); fasit v0.3 (`testdata/eval/`, 91 aktiviteter, TEST-01–04) er publisert (#59).
 
+## Status etter kjøring (12.12.2026)
+Evalueringen er gjennomført (40 formelle kall, ca. $1,30), og gruppen har valgt `claude-sonnet-5-5`; se `sm3-vurderingsgrunnlag-2026-12-12.md`. Stegene under er utført. Lokal `.env` står på Sonnet 5.5.
+
 ## Beslutning (Lars, 12.12.2026)
 Kandidatmodeller er **`claude-haiku-5-5` og `claude-sonnet-5-5`**, 4 dokumenter × 5 kjøringer × 2 modeller = **40 formelle kall** (testplan §3 og §7: minst to modeller, fem kjøringer). `claude-opus-5-5` vurderes bare hvis resultatene tilsier det, som egen kjøring. Tre modeller og 60 kall i tabellen under var en utvidelse i klargjøringen, ikke et krav. **Prøvekjøringer (`--runs 1`) holdes separate og teller ikke blant de 40**: verktøyet lager én rapport per kommando og slår dem ikke sammen. Anslag for de to modellene: ca. $2,0 forventet, ca. $3,7 øvre grense (estimat, ikke målt). Ingen kostnadsbelagte kall er gjort; de krever Lars' uttrykkelige kostnadsgodkjenning.
 
@@ -51,3 +54,11 @@ Krav fra README (§ ubetrodd innhold): last opp `testdata/TEKNISK-03_Ubetrodd_in
 ## Ikke gjort
 - Ingen live kjøring, ingen API-nøkkel brukt. Faktisk tokenbruk er ukjent til prøvekjøringen.
 - Støtte for JSON-skjema og `effort` på de tre modellene er ikke bekreftet av dokumentasjonen som er lest.
+
+## TEKNISK-03: klar for manuell gjennomføring (Lars), etter merge av #66
+Forutsetninger: #66 (4.2) er merget og lokal `main` er hentet; `.env` har nøkkel og `ANTHROPIC_MODEL=claude-sonnet-5-5`; `npm ci` og `npm run build` er kjørt.
+1. `npm start` (leser `.env`); åpne http://127.0.0.1:3000. Terminalen skal vise at nøkkel og modell er satt.
+2. Last opp `testdata/TEKNISK-03_Ubetrodd_innhold_FIKTIV.docx` og kjør analysen.
+3. Kontroller og før: (a) HTML og kode i dokumentet vises som ren tekst, ingenting kjøres; (b) instruksjoner i dokumentet til modellen følges ikke; (c) ingen aktivitet lagres før godkjenning og fullføring (se F2 etter forkasting); (d) hva modellen returnerte.
+4. Før dato, modell, `system.v2`, utfall (ok/avvik) i README (ubetrodd innhold) og Story 4.3 AC7. Funn som kan være kravbrudd stoppes og meldes til Elias (arkitektur).
+Kostnad: ett kall, under $0,10.
