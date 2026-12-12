@@ -84,7 +84,7 @@ Grunnlag: hvilke stories som er merget på `main` (alle unntatt 3.9 og 3.10, som
 | FR-14 | Delvis | Alle stories merget; ingen automatisk test funnet ved søk på krav-id |
 | FR-15 | Delvis | Alle stories merget; ingen automatisk test funnet ved søk på krav-id |
 | FR-16 | Verifisert (automatisk) | Alle stories merget og tester nevner kravet |
-| FR-17 | Verifisert (automatisk) | Alle stories merget og tester nevner kravet |
+| FR-17 | Verifisert (automatisk); kvalitet mot fasit evaluert 12.12 | Alle stories merget og tester nevner kravet. Eval mot fasit v0.3 gjennomført (Sonnet 5.5: 266 av 325 funnede forslag med høyst én feltendring, 82 %; se SM-3 under). **Endelig faglig vurdering gjenstår (Lars 13.–14.12; uavhengig kontroll Elias, #69).** |
 | FR-18 | Verifisert (automatisk) | Alle stories merget og tester nevner kravet |
 | FR-19 | Verifisert (automatisk) | Alle stories merget og tester nevner kravet |
 | FR-20 | Verifisert (automatisk) | Alle stories merget og tester nevner kravet |
@@ -103,13 +103,13 @@ Grunnlag: hvilke stories som er merget på `main` (alle unntatt 3.9 og 3.10, som
 | NFR-3 | Verifisert (automatisk) | Alle stories merget og tester nevner kravet |
 | NFR-4 | Verifisert (automatisk) | Alle stories merget og tester nevner kravet |
 | NFR-5 | Delvis | Alle stories merget; ingen automatisk test funnet ved søk på krav-id |
-| NFR-6 | Delvis | 30 formelle automatiske målinger kjørt 11.12.2026 (Edge 158, Chrome 159, 300 aktiviteter): høyeste 88,6 ms, alle under 1 s (#62, resultat ikke vurdert av menneske; metode vedtatt av Lars, testplan §3.2). Gjenstår: Lars' vurdering og føring i sjekklisten avsnitt 9; Story 4.2 (klientfrist) berører ikke målt flyt, rekjøres bare hvis diffen rører delt `App`-tilstand |
+| NFR-6 | Delvis | 30 formelle automatiske målinger kjørt 11.12.2026 (Edge 158, Chrome 159, 300 aktiviteter): høyeste 88,6 ms, alle under 1 s (#62; metode vedtatt av Lars, testplan §3.2). **Resultat og begrensninger kontrollert og godkjent av Lars 12.12.2026; Elias har godkjent #62** (ikke merget; venter på KI-loggkontroll). Ført i sjekklisten avsnitt 9 (#31). Gjenstår: merge; Story 4.2 (klientfrist) berører ikke målt flyt, rekjøres bare hvis diffen rører delt `App`-tilstand |
 | NFR-7 | Delvis | Tastatur og fokus: menneskelig kontroll i Edge og Chrome (F1–F8, ingen avvik, Lars 11.12); kontrast og klikkmål målt automatisk med axe-core i Edge og Chrome (0 brudd, 0 mål under 44 px, godkjent av Lars som metode); gråtoner og skalering kontrollert av Lars. Narrator: delvis (F3-10 avvik **FU-01**, kjent og dokumentert avvik i v1; **FU-02** forsinket opplesing, begrensning). Sjekkliste i #31 (åpen PR, venter på review av Elias) |
 | NFR-8 | Delvis, avventer merge av 3.9 og 3.10 | Edge og Chrome: tastaturgjennomgang og automatiske målinger ført i 3.10 (#31, 11.12). Firefox: automatisk stikkprøve S-01–S-06 (agentprøve, Firefox 159.0). **Safari: ikke gjennomført, Mac ikke tilgjengelig (begrensning, Lars 11.12.2026).** Projektor/storskjerm: ikke gjennomført, utelatt som supplerende (Story 3.10 krever føring som «ikke gjennomført med begrunnelse»). Story ikke merget: 3.9, 3.10 (åpen PR) |
-| NFR-9 | Delvis | Alle stories merget og tester nevner kravet; manuell kontroll mot ekte modell (TEKNISK-03) venter på modellvalg og kostnadsgodkjenning, se `docs/testplan/live-eval-og-teknisk-03-klargjoring.md` (på `docs/live-eval-klargjoring-2026-12-12`) |
+| NFR-9 | Delvis | Alle stories merget og tester nevner kravet; manuell kontroll mot ekte modell (TEKNISK-03) er klargjort (modell valgt 12.12, Sonnet 5.5) og venter på merge av #66 og Lars' gjennomføring, se `docs/testplan/live-eval-og-teknisk-03-klargjoring.md` (#69) |
 | NFR-10 | Delvis | Alle stories merget; ingen automatisk test funnet ved søk på krav-id |
 | C-1 | Delvis | Bare fiktive dokumenter i `testdata/` (merget). README og C-5-dokumentasjon i #30 (åpen PR) |
-| C-2 | Delvis | Alle stories merget; ingen automatisk test funnet ved søk på krav-id |
+| C-2 | Delvis | Alle stories merget; ingen automatisk test funnet ved søk på krav-id. Modell valgt av gruppen 12.12: `claude-sonnet-5-5` (meddelt av Lars, muntlig avklart; ikke skriftlig bekreftet av Elias og Sebastian) |
 | C-3 | Verifisert (automatisk) | Alle stories merget og tester nevner kravet |
 | C-4 | Delvis | `.env` er git-ignorert og `.env.example` uten verdier (merget); ingen nøkkel i repo. Ren-klone-bekreftelsen ligger i #30 (åpen PR) |
 | C-5 | Delvis | Intern prøve fra ren klone bestått 11.12.2026 (Lars, Edge 158, Node 24.19.0; dokumentert i #30). **Ekstern C-5 gjenstår** (skjema finnes) og er et separat resultat; #30 er ikke merget |
@@ -120,3 +120,9 @@ Grunnlag: hvilke stories som er merget på `main` (alle unntatt 3.9 og 3.10, som
 Sammendrag (oppdatert 12.12.2026): Verifisert (automatisk) 23, Delvis 25, Avventer 0 av 48 krav.
 
 **Forhold rutenettet ikke fanger:** NFR-6 hviler på formell måling (automatisert metode godkjent, kjøres etter at samlet produkt er på `main`); NFR-7 og NFR-8 krever sjekklisten i 3.10; C-5 krever ekstern prøve; FR-12 og FR-13 henger på 1.4 (merget; projektorkontroll F9 ikke gjort); SM-1 og SM-4 er menneskelige tester som ikke er gjennomført.
+
+## SM-3: KI-uttrekk mot fasit (12.12.2026)
+
+**Gjennomført evaluering (dokumentert):** `npm run eval` mot fasit v0.3 (TEST-01–04), Sonnet 5.5 og Haiku 5.5, fem kjøringer per dokument = 40 formelle kall, alle vellykkede; to separate prøvekjøringer teller ikke. Rapporter og beregninger: `docs/testplan/eval-2026-12-12/` og `docs/testplan/sm3-vurderingsgrunnlag-2026-12-12.md` (#69). Sonnet: ingen feilaktige forslag, falsk sikkerhet 0 på TEST-01–03 og 1 på TEST-04, 82 % av funnede forslag med høyst én feltendring (58 % regnet mot hele fasiten).
+
+**Ikke gjort (endelig faglig godkjenning):** SM-3-vurderingen (testplan §7, Lars 13.–14.12), uavhengig kontroll av #69 (Elias), skriftlig bekreftelse av modellvalget fra Elias og Sebastian, KI-loggkontroll for #69. SM-3 er derfor **evaluert, ikke faglig godkjent**.
