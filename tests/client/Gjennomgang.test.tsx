@@ -7,6 +7,8 @@
  * bar. Fake suggestions, no network (AD-18).
  */
 import { useState } from 'react';
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { App } from '../../client/src/App';
@@ -16,6 +18,8 @@ import { startGjennomgang, type GjennomgangTilstand } from '../../client/src/ana
 import type { Aktivitetsforslag, Feltstatus } from '../../shared/api';
 import { usikkerTekst, type Feltnavn } from '../../shared/valider';
 import { EKSEMPLER, jsonSvar, planSvar } from './planeksempler';
+
+const statustekst = () => document.querySelector('.gjennomgangsteller__tekst')?.textContent ?? null;
 
 const IDAG = '2026-11-28';
 
@@ -150,11 +154,11 @@ describe('forslagsoversikten', () => {
 
     cleanup();
     render(<Gjennomgangsteller behandling={tilstand.behandling} />);
-    expect(screen.getByRole('status').textContent).toBe('Godkjent 1 · Avvist 1 · Ubehandlet 1');
+    expect(statustekst()).toBe('1 godkjent · 1 avvist · 1 ubehandlet · 2 av 3 behandlet');
     cleanup();
     // Different counts in each slot, so swapping two of them is caught.
     render(<Gjennomgangsteller behandling={{ 1: 'avvist', 2: 'ubehandlet', 3: 'avvist', 4: 'ubehandlet', 5: 'ubehandlet', 6: 'godkjent' }} />);
-    expect(screen.getByRole('status').textContent).toBe('Godkjent 1 · Avvist 2 · Ubehandlet 3');
+    expect(statustekst()).toBe('1 godkjent · 2 avvist · 3 ubehandlet · 3 av 6 behandlet');
   });
 
   it('nummeret er posisjonen i listen, ikke id-en', () => {
@@ -680,9 +684,9 @@ describe('gjennom App: teller, skjul/vis og fokus', () => {
   const skjul = () => within(oversikt()).getByRole('button', { name: 'Skjul' });
   const visAlle = () => within(toppfelt()).getByRole('button', { name: /^Vis alle forslag/ });
 
-  it('telleren står i toppfeltet: «Godkjent 0 · Avvist 0 · Ubehandlet M» ved start', async () => {
+  it('statusoversikten står under overskriften (P08): «✓ 0 godkjent · ✕ 0 avvist · ○ M ubehandlet · 0 av M behandlet» ved start', async () => {
     await tilF7([forslag(1, 'A'), forslag(2, 'B'), forslag(3, 'C')]);
-    expect(within(toppfelt()).getByText('Godkjent 0 · Avvist 0 · Ubehandlet 3')).toBeTruthy();
+    expect(statustekst()).toBe('0 godkjent · 0 avvist · 3 ubehandlet · 0 av 3 behandlet');
   });
 
   it('fokus på h1 etter F6', async () => {
@@ -709,7 +713,7 @@ describe('gjennom App: teller, skjul/vis og fokus', () => {
     expect(screen.getByRole('main').querySelector('.gjennomgang__soner--to')).toBeTruthy();
     // Still the same active suggestion and counter.
     expect(screen.getByRole('heading', { name: 'Aktivt forslag 2 av 3' })).toBeTruthy();
-    expect(within(toppfelt()).getByText('Godkjent 0 · Avvist 0 · Ubehandlet 3')).toBeTruthy();
+    expect(statustekst()).toBe('0 godkjent · 0 avvist · 3 ubehandlet · 0 av 3 behandlet');
 
     fireEvent.click(visAlle());
     expect(oversikt()).toBeTruthy();
@@ -738,10 +742,10 @@ describe('gjennom App: teller, skjul/vis og fokus', () => {
   it('3.5: valg oppdaterer telleren, fokus går til overskriften, og ingen kall til lagrings-API-ene', async () => {
     await tilF7([forslag(1, 'A'), forslag(2, 'B'), forslag(3, 'C')]);
     fireEvent.click(within(aktivtSone()).getByRole('button', { name: 'Godkjenn' }));
-    expect(within(toppfelt()).getByText('Godkjent 1 · Avvist 0 · Ubehandlet 2')).toBeTruthy();
+    expect(statustekst()).toBe('1 godkjent · 0 avvist · 2 ubehandlet · 1 av 3 behandlet');
     expect(document.activeElement).toBe(screen.getByRole('heading', { level: 2, name: 'Aktivt forslag 2 av 3' }));
     fireEvent.click(within(aktivtSone()).getByRole('button', { name: 'Avvis' }));
-    expect(within(toppfelt()).getByText('Godkjent 1 · Avvist 1 · Ubehandlet 1')).toBeTruthy();
+    expect(statustekst()).toBe('1 godkjent · 1 avvist · 1 ubehandlet · 2 av 3 behandlet');
     await waitFor(() => expect(screen.getByText('Forslag 2 er avvist.')).toBeTruthy());
     const kall = fetchMock.mock.calls.map(([url, init]) => ({ url: String(url), metode: init?.method ?? 'GET' }));
     expect(kall.filter(({ url }) => url.startsWith('/api/review/commit'))).toEqual([]);
@@ -985,5 +989,74 @@ describe('Story 3.11 sluttjustering P05: «Neste»-knappen', () => {
     expect(screen.getByRole('status').textContent).toBe('Forslag 1 er godkjent.');
     expect(aktivNr()).toBe('Aktivt forslag 3 av 4');
     expect(document.activeElement).toBe(screen.getByRole('heading', { level: 2, name: 'Aktivt forslag 3 av 4' }));
+  });
+});
+
+describe('Story 3.11 sluttjustering P08: kompakt toppfelt med statusoversikt og fremdriftslinje', () => {
+  const css = readFileSync(path.resolve(import.meta.dirname, '../../client/src/analyse/Gjennomgang.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+  const liste = (n: number) => Array.from({ length: n }, (_, i) => forslag(i + 1, `F${i + 1}`));
+  const deler = () => [...document.querySelectorAll('.gjennomgangsteller__del')] as HTMLElement[];
+  const grow = (el: Element) => Number((el as HTMLElement).style.flexGrow);
+
+  it('overskrift og dokumentnavn er skilt: navnet er sekundært med dokumentikon, og navnet på overskriften er uendret', () => {
+    vis(liste(1), 'Ordre_FIKTIV.docx');
+    const h1 = screen.getByRole('heading', { level: 1, name: 'Gjennomgang – Ordre_FIKTIV.docx' });
+    expect(h1.querySelector('.gjennomgang__tittel')!.textContent).toBe('Gjennomgang');
+    const dokument = h1.querySelector('.gjennomgang__dokument')!;
+    expect(dokument.textContent).toBe('Ordre_FIKTIV.docx');
+    expect(dokument.querySelector('svg[aria-hidden="true"]')).not.toBeNull();
+    expect(h1.getAttribute('tabindex')).toBe('-1');
+  });
+
+  it('statusoversikten står rett under overskriften og før meldingen, med ikon og tekst for alle tre statuser og «N av M behandlet»', () => {
+    vis(liste(3), undefined, { 1: 'godkjent', 2: 'avvist', 3: 'ubehandlet' });
+    const h1 = screen.getByRole('heading', { level: 1 });
+    const teller = document.querySelector('.gjennomgangsteller')!;
+    const melding = document.querySelector('.gjennomgang__kunngjoring')!;
+    expect(h1.compareDocumentPosition(teller) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(teller.compareDocumentPosition(melding) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(statustekst()).toBe('1 godkjent · 1 avvist · 1 ubehandlet · 2 av 3 behandlet');
+    const deltekst = [...teller.querySelectorAll('.behandlingsstatus')];
+    expect(deltekst.map((d) => d.className.match(/behandlingsstatus--(\w+)/)![1])).toEqual(['godkjent', 'avvist', 'ubehandlet']);
+    for (const d of deltekst) expect(d.querySelector('svg[aria-hidden="true"]')).not.toBeNull();
+  });
+
+  it.each([
+    ['ingen behandlet', undefined, [0, 0, 4], '0 av 4 behandlet'],
+    ['delvis behandlet', { 1: 'godkjent', 2: 'avvist', 3: 'avvist', 4: 'ubehandlet' } as const, [1, 2, 1], '3 av 4 behandlet'],
+    ['alle behandlet', { 1: 'godkjent', 2: 'godkjent', 3: 'avvist', 4: 'avvist' } as const, [2, 2, 0], '4 av 4 behandlet'],
+  ])('fremdriftslinjen tegnes fra de samme tellingene: %s', (_navn, behandling, [g, a, u], antall) => {
+    vis(liste(4), undefined, behandling);
+    expect(statustekst()).toContain(antall);
+    const typer = deler().map((d) => d.className.match(/del--(\w+)/)![1]);
+    expect(typer).toEqual(['godkjent', 'avvist', 'ubehandlet'].filter((_, i) => [g!, a!, u!][i]! > 0));
+    expect(deler().map(grow)).toEqual([g!, a!, u!].filter((n) => n > 0));
+  });
+
+  it('fremdriftslinjen oppdateres når et forslag behandles, og er skjult for skjermleser', () => {
+    vis(liste(2));
+    expect(deler().map(grow)).toEqual([2]);
+    fireEvent.click(godkjennKnapp());
+    expect(deler().map(grow)).toEqual([1, 1]);
+    expect(document.querySelector('.gjennomgangsteller__fremdrift')!.getAttribute('aria-hidden')).toBe('true');
+    expect(statustekst()).toBe('1 godkjent · 0 avvist · 1 ubehandlet · 1 av 2 behandlet');
+  });
+
+  it('er ikke en egen live-region: meldingen etter valget er den eneste, og ingen skjermleserdupliserte tellinger', async () => {
+    vis(liste(2));
+    fireEvent.click(godkjennKnapp());
+    await waitFor(() => expect(screen.getByRole('status').textContent).toBe('Forslag 1 er godkjent.'));
+    expect(screen.getAllByRole('status')).toHaveLength(1);
+    expect(document.querySelector('.gjennomgangsteller')!.querySelector('[role="status"], [aria-live]')).toBeNull();
+  });
+
+  it('er lav og kompakt: 4 px linje fra tokens, uten ramme eller stor boks, og lange navn brytes', () => {
+    expect(css).toMatch(/\.gjennomgangsteller__fremdrift\s*\{[^}]*height: 4px/);
+    expect(css).toMatch(/\.gjennomgangsteller__del--godkjent\s*\{\s*background: var\(--color-status-approved-text\)/);
+    expect(css).toMatch(/\.gjennomgangsteller__del--avvist\s*\{\s*background: var\(--color-status-rejected-text\)/);
+    expect(/\.gjennomgangsteller\s*\{([^}]*)\}/.exec(css)?.[1]).not.toMatch(/border|padding/);
+    expect(css).toMatch(/\.gjennomgang\s*\{[^}]*overflow-wrap: anywhere/);
+    expect(/\.gjennomgang__overskrift\s*\{([^}]*)\}/.exec(css)?.[1]).toMatch(/flex-wrap: wrap/);
+    expect(css).not.toMatch(/#[0-9a-f]{3,8}\b|\brgba?\(/i);
   });
 });

@@ -8,7 +8,6 @@ import { NyAktivitetModal } from './aktivitet/NyAktivitetModal';
 import { AnalyseModal } from './analyse/AnalyseModal';
 import { Gjennomgang } from './analyse/Gjennomgang';
 import { Gjennomgangsindikator } from './analyse/Gjennomgangsindikator';
-import { Gjennomgangsteller } from './analyse/Gjennomgangsteller';
 import { skalGaTilOppsummering } from './analyse/automatiskOppsummering';
 import { tilGjennomgangForslag } from './analyse/gjennomgangsberegning';
 import {
@@ -308,8 +307,7 @@ export function App({ klokke }: AppEgenskaper) {
             {`Vis alle forslag (${gjennomgang.forslag.length})`}
           </button>
         )}
-        {/* Always visible while a review is active (FR-21). */}
-        {erF7 && <Gjennomgangsteller behandling={gjennomgang.behandling} />}
+        {/* The review status (FR-21) stands under the heading in F7 (Story 3.11, P08), always visible there. */}
         {erF7 && <GaTilOppsummering forslag={tilGjennomgangForslag(gjennomgang)} onGaTil={() => {
             // A manual open never shows the message of an earlier automatic one (UX-08).
             setOppsummeringsmelding(null);

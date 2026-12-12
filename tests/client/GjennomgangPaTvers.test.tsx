@@ -7,6 +7,8 @@ import { App } from '../../client/src/App';
 import type { Aktivitetsforslag } from '../../shared/api';
 import { EKSEMPLER, jsonSvar, planSvar } from './planeksempler';
 
+const statustekst = () => document.querySelector('.gjennomgangsteller__tekst')?.textContent ?? null;
+
 const fetchMock = vi.fn<typeof fetch>();
 const KLOKKE = () => new Date(2026, 10, 28, 12, 0);
 const ARSAK = 'Opplasting er sperret mens en gjennomgang pågår. Fullfør eller forkast gjennomgangen først.';
@@ -82,8 +84,10 @@ describe('F7 → F1 → F7', () => {
     expect(screen.queryByRole('navigation', { name: 'Kalenderår' })).toBeNull();
     expect(within(toppfelt()).queryByRole('button', { name: 'Ny aktivitet' })).toBeNull();
     expect(screen.queryByRole('button', { name: 'Last opp dokument' })).toBeNull();
-    expect(within(toppfelt()).getByText('Godkjent 0 · Avvist 0 · Ubehandlet 15')).toBeTruthy();
+    expect(statustekst()).toBe('0 godkjent · 0 avvist · 15 ubehandlet · 0 av 15 behandlet');
     const knapper = [...toppfelt().querySelectorAll('button')].map((b) => b.textContent);
+    // The review status stands under the heading, no longer in the top bar (P08).
+    expect(within(toppfelt()).queryByText(/godkjent/)).toBeNull();
     expect(knapper).toEqual(['← Til årshjulet', 'Gå til oppsummering']);
   });
 
@@ -102,7 +106,7 @@ describe('F7 → F1 → F7', () => {
     fireEvent.click(gaTil());
     const h1 = screen.getByRole('heading', { level: 1, name: /^Gjennomgang – / });
     await waitFor(() => expect(document.activeElement).toBe(h1));
-    expect(within(toppfelt()).getByText('Godkjent 3 · Avvist 0 · Ubehandlet 2')).toBeTruthy();
+    expect(statustekst()).toBe('3 godkjent · 0 avvist · 2 ubehandlet · 3 av 5 behandlet');
   });
 
   it('bevarer aktivt forslag, redigerte felt, behandling og skjult oversikt', async () => {
@@ -120,7 +124,7 @@ describe('F7 → F1 → F7', () => {
     expect(screen.queryByRole('list', { name: /^Forslag/ })).toBeNull();
     expect(within(toppfelt()).getByRole('button', { name: /^Vis alle forslag \(15\)/ })).toBeTruthy();
     expect((screen.getByRole('textbox', { name: /^Tittel/ }) as HTMLInputElement).value).toBe('Endret tittel');
-    expect(within(toppfelt()).getByText(/Avvist 1/)).toBeTruthy();
+    expect(statustekst()).toContain('1 avvist');
   });
 
   it('fra F2: «← Til årshjulet» gir F1, ikke F2, og kalenderåret er uendret', async () => {
@@ -200,7 +204,7 @@ describe('teller og hjul', () => {
     expect(screen.getByRole('application', { name: 'Årshjul 2025' })).toBeTruthy();
     expect(screen.getByText('Gjennomgang pågår: 14 av 15 forslag gjenstår')).toBeTruthy();
     fireEvent.click(gaTil());
-    expect(within(toppfelt()).getByText('Godkjent 0 · Avvist 1 · Ubehandlet 14')).toBeTruthy();
+    expect(statustekst()).toBe('0 godkjent · 1 avvist · 14 ubehandlet · 1 av 15 behandlet');
   });
 });
 

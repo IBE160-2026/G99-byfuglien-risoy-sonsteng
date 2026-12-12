@@ -109,6 +109,18 @@ time {
   font-variant-numeric: tabular-nums;
 }
 
+/* Text for screen readers only: it stays in the accessibility tree but takes no room. */
+.visuelt-skjult {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .page-title {
   font: var(--font-page-title);
 }

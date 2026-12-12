@@ -9,6 +9,8 @@ import { App } from '../../client/src/App';
 import type { Aktivitet, Aktivitetsforslag } from '../../shared/api';
 import { EKSEMPLER, jsonSvar, planSvar } from './planeksempler';
 
+const statustekst = () => document.querySelector('.gjennomgangsteller__tekst')?.textContent ?? null;
+
 const fetchMock = vi.fn<typeof fetch>();
 const KLOKKE = () => new Date(2026, 10, 28, 12, 0);
 const lagringsspioner: ReturnType<typeof vi.spyOn>[] = [];
@@ -166,7 +168,7 @@ describe('F7 → F8 → lagring → F1', () => {
     expect(screen.queryByRole('heading', { level: 1, name: 'Årshjulet' })).toBeNull();
     // Back in F7 the choices and the edited title are intact.
     fireEvent.click(screen.getByRole('button', { name: /Tilbake til gjennomgangen/ }));
-    expect(await screen.findByText('Godkjent 2 · Avvist 1 · Ubehandlet 0')).toBeTruthy();
+    await waitFor(() => expect(statustekst()).toBe('2 godkjent · 1 avvist · 0 ubehandlet · 3 av 3 behandlet'));
     fireEvent.click(gaTilOppsummering());
     await screen.findByRole('heading', { name: 'Oppsummering' });
     fireEvent.click(fullfor());
@@ -206,7 +208,7 @@ describe('F7 → F8 → lagring → F1', () => {
     expect(await screen.findByText(/Gjennomgang pågår/)).toBeTruthy();
     expect(commitKall()).toHaveLength(0);
     fireEvent.click(screen.getByRole('button', { name: 'Gå til gjennomgangen' }));
-    expect(await screen.findByText('Godkjent 2 · Avvist 1 · Ubehandlet 0')).toBeTruthy();
+    await waitFor(() => expect(statustekst()).toBe('2 godkjent · 1 avvist · 0 ubehandlet · 3 av 3 behandlet'));
   });
 
   it('uavklart utfall: planen som ble hentet vises i årshjulet (ikke den gamle)', async () => {
