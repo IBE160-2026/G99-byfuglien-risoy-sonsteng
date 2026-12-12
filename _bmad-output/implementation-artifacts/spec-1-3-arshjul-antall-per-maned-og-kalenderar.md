@@ -220,3 +220,8 @@ Ingen `decision-needed`, ingen `patch`, ingen nye `defer`. Det forrige funnsette
 - low: `Arshjul.tsx` låser toppfelthøyden (`TOPPFELT_OG_MARG = 109`) til tall i `App.css`; avhengigheten er kommentert i begge filer og ikke merkbar for brukeren.
 - low: fokuserbar `<g role="img">` i `role="application"` kan gi avvikende opplesning i noen skjermlesere; avgjort som [FORELØPIG] og dekkes av den manuelle Narrator-kontrollen.
 - low: årvelgeren uten grenser kan vise negative år; `bererManed`/`bererAr` gir da 0 aktiviteter uten feil.
+
+## Gjenbrukt testbevis for status `done` (12.12.2026)
+
+Samlet fra eksisterende bevis; ingen nye tester kjørt for dette avsnittet. De menneskelige kontrollene som 2026-12-03 var krav før merge, er senere utført av Lars og er ført i `docs/tilgjengelighet/sjekkliste-kjerneflyt.md` (#31, venter på Elias' review): K1 (månedsnavigasjon, 08.12, Edge); kontroll A og B (11.12, Edge: F1-01, F1-02, F1-08, F1-09 bestått); tastaturgjennomgang i Chrome 159 (11.12, F1–F8 bestått); gråtoner F1-06 og automatisk kontrast/klikkmål (axe-core, 0 brudd; godkjent av Lars 11.12/12.12); Narrator delvis (F1-10 `ND`). Automatiske tester og CI er grønne (2520 tester på #31). **Gjenstår, ført `IG` i sjekklisten:** F1-11 (Narrator, piltaster i hjulet), F1-12, F1-13 og F1-14 (125 % skalering) samt rullingen ved enkelte skjermstørrelser (akseptert foreløpig av Lars 2026-12-03). Statusen `done` hviler på at Lars har akseptert dette; Elias må bekrefte (se PR #65).
+
