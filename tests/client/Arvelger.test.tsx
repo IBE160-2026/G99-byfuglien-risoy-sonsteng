@@ -4,6 +4,7 @@ import path from 'node:path';
 import { useState } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { Arvelger } from '../../client/src/arshjul/Arvelger';
+import { Manedsnavigasjon } from '../../client/src/maned/Manedsnavigasjon';
 
 afterEach(() => {
   cleanup();
@@ -36,9 +37,36 @@ const synlig = () =>
 const LANG_FRIST_MS = 20_000;
 
 describe('kalenderårvelgeren', () => {
-  it('viser «‹ 2025», valgt år og «2027 ›» (UX-01)', () => {
+  it('viser «‹ 2025», valgt år og «2027 ›», med chevron-SVG på ytterkantene (UX-01, P01)', () => {
     render(<Velger />);
-    expect(synlig()).toEqual(['‹ 2025', '2026', '2027 ›']);
+    expect(synlig()).toEqual(['2025', '2026', '2027']);
+    const [forrigeKnapp, nesteKnapp] = within(velger()).getAllByRole('button');
+    expect(forrigeKnapp!.firstElementChild?.tagName.toLowerCase()).toBe('svg');
+    expect(nesteKnapp!.lastElementChild?.tagName.toLowerCase()).toBe('svg');
+  });
+
+  it('har samme chevron, størrelse og knappeklasse som månedsnavigasjonen (P02)', () => {
+    const { container } = render(
+      <>
+        <Velger />
+        <Manedsnavigasjon ar={2026} maned={3} onByttManed={() => {}} onTilArsvisning={() => {}} />
+      </>,
+    );
+    const piler = [...container.querySelectorAll('svg.periodeknapp__chevron')];
+    expect(piler).toHaveLength(4);
+    const form = (el: Element) => [el.getAttribute('viewBox'), el.getAttribute('width'), el.querySelector('path')?.getAttribute('d'), el.querySelector('path')?.getAttribute('stroke')];
+    expect(form(piler[0]!)).toEqual(form(piler[2]!));
+    expect(form(piler[1]!)).toEqual(form(piler[3]!));
+    for (const k of container.querySelectorAll('nav button')) expect(k.classList.contains('periodeknapp')).toBe(true);
+  });
+
+  it('har svart pil (tekstfargen) og avstand mellom pil og årstall fra tokens', () => {
+    const css = readFileSync(path.resolve(import.meta.dirname, '../../client/src/felles/Periodeknapp.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+    expect(css).toMatch(/\.periodeknapp\s*\{[^}]*gap: var\(--space-2\)/);
+    expect(css).toMatch(/\.periodeknapp\s*\{[^}]*color: var\(--color-text\)/);
+    expect(css).not.toMatch(/#[0-9a-f]{3,8}\b/i);
+    render(<Velger />);
+    expect(document.querySelector('svg path')?.getAttribute('stroke')).toBe('currentColor');
   });
 
   it('har to knapper, altså ett tabulatorstopp per retning (UX-01)', () => {
@@ -53,7 +81,7 @@ describe('kalenderårvelgeren', () => {
     for (const k of within(velger()).getAllByRole('button')) {
       const aar = /\d{4}/.exec(k.textContent ?? '')![0];
       expect(k.getAttribute('aria-label')).toContain(aar);
-      expect(k.querySelector('[aria-hidden="true"]')).not.toBeNull();
+      expect(k.querySelector('svg[aria-hidden="true"]')).not.toBeNull();
     }
   });
 
@@ -80,7 +108,7 @@ describe('kalenderårvelgeren', () => {
     render(<Velger valgt={valgt} />);
     fireEvent.click(knapp(navn));
     expect(valgt).toHaveBeenCalledExactlyOnceWith(ventet);
-    expect(synlig()).toEqual([`‹ ${ventet - 1}`, String(ventet), `${ventet + 1} ›`]);
+    expect(synlig()).toEqual([String(ventet - 1), String(ventet), String(ventet + 1)]);
   });
 
   it.each([

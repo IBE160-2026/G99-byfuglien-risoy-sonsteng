@@ -41,9 +41,9 @@ describe('månedsnavigasjonen', () => {
     expect(tittel().getAttribute('data-fokusmaal')).toBe('maned');
   });
 
-  it('har formen «◀ Februar 2026 | Mars 2026 | April 2026 ▶» og «Til årsvisning (2026)»', () => {
+  it('har formen «‹ Februar 2026 | Mars 2026 | April 2026 ›» og «Til årsvisning (2026)»', () => {
     render(<Navigasjon start={{ ar: 2026, maned: 3 }} />);
-    expect(nav().textContent).toBe('◀Februar 2026|Mars 2026|April 2026▶');
+    expect(nav().textContent).toBe('Februar 2026|Mars 2026|April 2026');
     expect(deler()).toEqual([
       'Forrige måned: Februar 2026',
       'Mars 2026',
@@ -68,7 +68,10 @@ describe('månedsnavigasjonen', () => {
   it('har én knapp, og dermed ett tabulatorstopp, per retning, med pil og månedsnavn i samme knapp', () => {
     render(<Navigasjon start={{ ar: 2026, maned: 3 }} />);
     const knapper = within(nav()).getAllByRole('button');
-    expect(knapper.map((b) => b.textContent)).toEqual(['◀Februar 2026', 'April 2026▶']);
+    expect(knapper.map((b) => b.textContent)).toEqual(['Februar 2026', 'April 2026']);
+    // A chevron SVG on the outer side of each button, as in the year picker (P02).
+    expect(knapper[0]!.firstElementChild?.tagName.toLowerCase()).toBe('svg');
+    expect(knapper[1]!.lastElementChild?.tagName.toLowerCase()).toBe('svg');
     expect(knapper.every((b) => b.tabIndex === 0)).toBe(true);
     expect(nav().querySelectorAll('button, [href], [tabindex]:not([tabindex="-1"])')).toHaveLength(2);
   });
@@ -79,38 +82,74 @@ describe('månedsnavigasjonen', () => {
       const synlig = [...b.children].filter((el) => el.getAttribute('aria-hidden') !== 'true').map((el) => el.textContent);
       expect(synlig).toHaveLength(1);
       expect(b.getAttribute('aria-label')).toContain(synlig[0]);
+      expect(b.querySelector('svg')?.getAttribute('aria-hidden')).toBe('true');
     }
   });
 
   it.each([
-    ['pilen', '◀'],
-    ['månedsnavnet', 'Februar 2026'],
-    ['pilen', '▶'],
-    ['månedsnavnet', 'April 2026'],
-  ])('klikk på %s «%s» bytter måned, og fokus står på sidetittelen', (_navn, tekst) => {
+    ['Forrige måned: Februar 2026', 'Februar 2026'],
+    ['Neste måned: April 2026', 'April 2026'],
+  ])('«%s» bytter måned, og fokus blir på den samme knappen (P03)', (navn, ventet) => {
     render(<Navigasjon start={{ ar: 2026, maned: 3 }} />);
-    const del = within(nav()).getByText(tekst);
-    const ventet = tekst === '◀' || tekst === 'Februar 2026' ? 'Februar 2026' : 'April 2026';
-    act(() => del.closest('button')?.focus());
-    fireEvent.click(del);
+    const k = knapp(navn);
+    act(() => k.focus());
+    fireEvent.click(k);
     expect(tittel().textContent).toBe(ventet);
+    expect(document.activeElement).toBe(k);
+  });
+
+  it('gjentatt navigering med samme knapp holder fokus på den, og navnet følger måneden', () => {
+    render(<Navigasjon start={{ ar: 2026, maned: 3 }} />);
+    const k = knapp('Neste måned: April 2026');
+    act(() => k.focus());
+    for (const [navn, tittelen] of [
+      ['Neste måned: Mai 2026', 'April 2026'],
+      ['Neste måned: Juni 2026', 'Mai 2026'],
+      ['Neste måned: Juli 2026', 'Juni 2026'],
+    ] as const) {
+      fireEvent.click(document.activeElement!);
+      expect(tittel().textContent).toBe(tittelen);
+      expect(document.activeElement).toBe(k);
+      expect(k.getAttribute('aria-label')).toBe(navn);
+    }
+  });
+
+  it('gir sidetittelen fokus når måneden byttes på annen måte enn med knappene (f.eks. lenken i meldingen)', () => {
+    const props = { onByttManed: () => {}, onTilArsvisning: () => {} };
+    const { rerender } = render(<Manedsnavigasjon ar={2026} maned={3} {...props} />);
+    act(() => knapp('Til årsvisning (2026)').focus());
+    rerender(<Manedsnavigasjon ar={2026} maned={4} {...props} />);
+    expect(tittel().textContent).toBe('April 2026');
     expect(document.activeElement).toBe(tittel());
   });
 
-  it('går over årsskiftet og tilbake, med fokus på sidetittelen etter hvert bytte', () => {
+  it('melder den nye måneden i en aria-live-region etter bytte med knapp, men ikke når visningen åpnes', () => {
+    render(<Navigasjon start={{ ar: 2026, maned: 3 }} />);
+    const region = document.querySelector('.manedsnavigasjon__kunngjoring')!;
+    expect(region.getAttribute('aria-live')).toBe('polite');
+    expect(region.getAttribute('role')).toBeNull();
+    expect(region.textContent).toBe('');
+    fireEvent.click(knapp('Neste måned: April 2026'));
+    expect(region.textContent).toBe('April 2026');
+  });
+
+  it('går over årsskiftet og tilbake, med fokus på den samme knappen etter hvert bytte (P03)', () => {
     const onByttManed = vi.fn();
     render(<Navigasjon start={{ ar: 2026, maned: 12 }} onByttManed={onByttManed} />);
-    fireEvent.click(knapp('Neste måned: Januar 2027'));
+    const nesteKnapp = knapp('Neste måned: Januar 2027');
+    act(() => nesteKnapp.focus());
+    fireEvent.click(nesteKnapp);
     expect(onByttManed).toHaveBeenLastCalledWith({ ar: 2027, maned: 1 });
-    expect(nav().textContent).toBe('◀Desember 2026|Januar 2027|Februar 2027▶');
+    expect(nav().textContent).toBe('Desember 2026|Januar 2027|Februar 2027');
     expect(knapp('Til årsvisning (2027)')).toBeTruthy();
-    expect(document.activeElement).toBe(tittel());
-    act(() => knapp('Forrige måned: Desember 2026').focus());
-    fireEvent.click(knapp('Forrige måned: Desember 2026'));
+    expect(document.activeElement).toBe(nesteKnapp);
+    const forrigeKnapp = knapp('Forrige måned: Desember 2026');
+    act(() => forrigeKnapp.focus());
+    fireEvent.click(forrigeKnapp);
     expect(onByttManed).toHaveBeenLastCalledWith({ ar: 2026, maned: 12 });
     expect(tittel().textContent).toBe('Desember 2026');
     expect(knapp('Til årsvisning (2026)')).toBeTruthy();
-    expect(document.activeElement).toBe(tittel());
+    expect(document.activeElement).toBe(forrigeKnapp);
   });
 
   it('flytter ikke fokus ved en ny rendring av samme måned', () => {
@@ -132,7 +171,8 @@ describe('månedsnavigasjonen', () => {
   it('skjuler pilene og skilletegnene for skjermleser', () => {
     render(<Navigasjon start={{ ar: 2026, maned: 3 }} />);
     const skjult = [...nav().querySelectorAll('[aria-hidden="true"]')].map((el) => el.textContent);
-    expect(skjult).toEqual(['◀', '|', '|', '▶']);
+    expect(skjult).toEqual(['', '|', '|', '']);
+    expect([...nav().querySelectorAll('svg[aria-hidden="true"]')]).toHaveLength(2);
     expect(within(nav()).getAllByRole('button')).toHaveLength(2);
   });
 });

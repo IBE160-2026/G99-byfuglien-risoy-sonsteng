@@ -1010,13 +1010,16 @@ describe('F2: dagsoversikten', () => {
   });
 
   it.each([
-    ['◀', 'Forrige måned: Februar 2026', 'Neste måned: Mars 2026'],
-    ['▶', 'Neste måned: April 2026', 'Forrige måned: Mars 2026'],
+    ['‹', 'Forrige måned: Februar 2026', 'Neste måned: Mars 2026'],
+    ['›', 'Neste måned: April 2026', 'Forrige måned: Mars 2026'],
   ])('er lukket etter %s, også når man går tilbake', async (_navn, bort, tilbake) => {
     await apneListen();
-    fireEvent.click(knapp(bort));
+    const bortKnapp = knapp(bort);
+    act(() => bortKnapp.focus());
+    fireEvent.click(bortKnapp);
     expect(dagsoversikten()).toBeNull();
-    expect(document.activeElement).toBe(sidetittel());
+    // P03: a change made with a button leaves the focus on that button.
+    expect(document.activeElement).toBe(bortKnapp);
     fireEvent.click(knapp(tilbake));
     expect(sidetittel().textContent).toBe('Mars 2026');
     expect(dagsoversikten()).toBeNull();

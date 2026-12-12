@@ -1,4 +1,6 @@
-/** Calendar year picker in the top bar: «‹ 2025 | 2026 | 2027 ›» (UX-DR16, Story 3.11 UX-01), with no limits. One button per direction (arrow and year together): one tab stop each. */
+/** Calendar year picker in the top bar: «‹ 2025 | 2026 | 2027 ›» (UX-DR16, Story 3.11 UX-01, P01), with no limits. One button per direction (arrow and year together): one tab stop each. */
+import { Chevron } from '../felles/Chevron';
+import '../felles/Periodeknapp.css';
 import './Arvelger.css';
 
 export interface ArvelgerEgenskaper {
@@ -17,12 +19,12 @@ export function Arvelger({ valgtAr, onByttAr }: ArvelgerEgenskaper) {
       <button
         key="forrige"
         type="button"
-        className="arvelger__knapp"
+        className="arvelger__knapp periodeknapp"
         aria-label={`Forrige kalenderår, ${forrige}`}
         onClick={() => onByttAr(forrige)}
       >
-        <span aria-hidden="true">‹ </span>
-        {forrige}
+        <Chevron retning="venstre" />
+        <span>{forrige}</span>
       </button>
       <span key="skille-forrige" className="arvelger__skille" aria-hidden="true">
         |
@@ -36,12 +38,12 @@ export function Arvelger({ valgtAr, onByttAr }: ArvelgerEgenskaper) {
       <button
         key="neste"
         type="button"
-        className="arvelger__knapp"
+        className="arvelger__knapp periodeknapp"
         aria-label={`Neste kalenderår, ${neste}`}
         onClick={() => onByttAr(neste)}
       >
-        {neste}
-        <span aria-hidden="true"> ›</span>
+        <span>{neste}</span>
+        <Chevron retning="hoyre" />
       </button>
     </nav>
   );
