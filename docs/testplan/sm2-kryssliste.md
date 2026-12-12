@@ -84,7 +84,7 @@ Grunnlag: hvilke stories som er merget på `main` (alle unntatt 3.9 og 3.10, som
 | FR-14 | Delvis | Alle stories merget; ingen automatisk test funnet ved søk på krav-id |
 | FR-15 | Delvis | Alle stories merget; ingen automatisk test funnet ved søk på krav-id |
 | FR-16 | Verifisert (automatisk) | Alle stories merget og tester nevner kravet |
-| FR-17 | Verifisert (automatisk); kvalitet mot fasit evaluert 12.12 | Alle stories merget og tester nevner kravet. Eval mot fasit v0.3 gjennomført (Sonnet 5.5: 266 av 325 funnede forslag med høyst én feltendring, 82 %; se SM-3 under). **Endelig faglig vurdering gjenstår (Lars 13.–14.12; uavhengig kontroll Elias, #69).** |
+| FR-17 | Verifisert (automatisk); kvalitet mot fasit evaluert og faglig vurdert 12.12 | Alle stories merget og tester nevner kravet. Eval mot fasit v0.3 gjennomført (Sonnet 5.5: 266 av 325 funnede forslag med høyst én feltendring, 82 %; se SM-3 under). **Faglig vurdering godkjent av Lars 12.12; uavhengig kontroll av #69 (Elias) gjenstår.** |
 | FR-18 | Verifisert (automatisk) | Alle stories merget og tester nevner kravet |
 | FR-19 | Verifisert (automatisk) | Alle stories merget og tester nevner kravet |
 | FR-20 | Verifisert (automatisk) | Alle stories merget og tester nevner kravet |
@@ -125,4 +125,6 @@ Sammendrag (oppdatert 12.12.2026): Verifisert (automatisk) 23, Delvis 25, Avvent
 
 **Gjennomført evaluering (dokumentert):** `npm run eval` mot fasit v0.3 (TEST-01–04), Sonnet 5.5 og Haiku 5.5, fem kjøringer per dokument = 40 formelle kall, alle vellykkede; to separate prøvekjøringer teller ikke. Rapporter og beregninger: `docs/testplan/eval-2026-12-12/` og `docs/testplan/sm3-vurderingsgrunnlag-2026-12-12.md` (#69). Sonnet: ingen feilaktige forslag, falsk sikkerhet 0 på TEST-01–03 og 1 på TEST-04, 82 % av funnede forslag med høyst én feltendring (58 % regnet mot hele fasiten).
 
-**Ikke gjort (endelig faglig godkjenning):** SM-3-vurderingen (testplan §7, Lars 13.–14.12), uavhengig kontroll av #69 (Elias), skriftlig bekreftelse av modellvalget fra Elias og Sebastian, KI-loggkontroll for #69. SM-3 er derfor **evaluert, ikke faglig godkjent**.
+**Faglig vurdering godkjent av Lars 12.12.2026:** hypotesen støttes (82 % av identifiserte forslag med høyst én nødvendig feltendring). Vesentlige begrensninger som skal dokumenteres: 58,5 % mot hele fasiten og 71,4 % identifiserte aktiviteter; brukeren må kontrollere både forslagene og originaldokumentet. Modellvalget `claude-sonnet-5-5` er endelig muntlig godkjent av gruppen (ikke skriftlig bekreftet av Elias og Sebastian).
+
+**Gjenstår:** uavhengig kontroll av #69 (Elias), KI-loggkontroll for #69, og at vurderingen og begrensningene føres i README (gjort i #69). SM-3 er **evaluert og faglig vurdert/godkjent av testplaneier**, men ikke uavhengig kontrollert.
