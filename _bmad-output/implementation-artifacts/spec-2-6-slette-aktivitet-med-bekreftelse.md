@@ -228,3 +228,5 @@ Statisk gjennomgang av koden på `main` (`adf6149`) mot spesifikasjonen og aksep
 - Resultat: status uendret `review`.
 
 `npm run typecheck` grønn. `npm test` på `adf6149`: 2520 grønne i andre kjøring (første kjøring hadde 8 feilede, ikke analysert; trolig belastning). Se KI-loggen `docs/ki-logg/2026-12-12-bmad-review-epic-2.md`. `done` settes ikke: prosjektets DoD krever også godkjent PR fra annet gruppemedlem og kontrollert KI-logg, som en statisk agent-review ikke kan gi.
+
+**Oppfølging 12.12.2026:** det åpne Chrome-avviket (ingen synlig fokusring på månedsoverskriften etter sletting med tastatur) er etter all sannsynlighet dekket av senere menneskelig kontroll: K6 (Lars, Chrome, 08.12, F5-09 bestått) og tastaturgjennomgang av F1–F8 i Chrome 159 (Lars, 11.12), ført i `docs/tilgjengelighet/sjekkliste-kjerneflyt.md` (PR #31, ikke merget). Avviket er derfor ikke lenger åpent forutsatt at #31 godkjennes; fornyet kontroll er ikke gjort. Koden i `Slettebekreftelse.tsx` er rørt av senere merger (se sjekklisten §1.5).

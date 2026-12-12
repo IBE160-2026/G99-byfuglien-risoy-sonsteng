@@ -205,3 +205,5 @@ Statisk gjennomgang av koden på `main` (`adf6149`) mot spesifikasjonen og aksep
 - Resultat: `in-progress` -> `review` (decision løst 2026-12-08).
 
 `npm run typecheck` grønn. `npm test` på `adf6149`: 2520 grønne i andre kjøring (første kjøring hadde 8 feilede, ikke analysert; trolig belastning). Se KI-loggen `docs/ki-logg/2026-12-12-bmad-review-epic-2.md`. `done` settes ikke: prosjektets DoD krever også godkjent PR fra annet gruppemedlem og kontrollert KI-logg, som en statisk agent-review ikke kan gi.
+
+**Oppfølging 12.12.2026 (dokumentasjonsfunn avklart):** `epics.md` Story 2.2 har allerede den rettede ordlyden fra `sprint-change-proposal-2026-12-08.md` («blokken har et tilgjengelig navn med tittel og kategorikode slik de vises, deretter fullt kategorinavn og datoer»). Funnet «ikke bekreftet rettet» er dermed lukket. Manuell layoutkontroll i `deferred-work.md` er fortsatt ikke utført.

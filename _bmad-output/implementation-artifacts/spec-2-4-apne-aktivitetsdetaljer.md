@@ -204,3 +204,5 @@ Statisk gjennomgang av koden på `main` (`adf6149`) mot spesifikasjonen og aksep
 - Resultat: status uendret `review`.
 
 `npm run typecheck` grønn. `npm test` på `adf6149`: 2520 grønne i andre kjøring (første kjøring hadde 8 feilede, ikke analysert; trolig belastning). Se KI-loggen `docs/ki-logg/2026-12-12-bmad-review-epic-2.md`. `done` settes ikke: prosjektets DoD krever også godkjent PR fra annet gruppemedlem og kontrollert KI-logg, som en statisk agent-review ikke kan gi.
+
+**Oppfølging 12.12.2026 (dokumentasjonsfunn avklart):** «Kjent avvik 2» (loddrett rulling ved lang merknad) er beskrevet i `_bmad-output/implementation-artifacts/manuell-kontroll-pr27-29-2x.md` (H4, Edge og Chrome) og er dermed definert på `main`. Projektorkontroll og NFR-6-måling for denne flaten: NFR-6 er målt og godkjent (N5, `docs/testplan/nfr6-formell-maling-2026-12-11.md`, #62); projektor er utelatt som supplerende (Lars 11.12).
