@@ -6,6 +6,7 @@
  */
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { Aktivitet } from '../../../shared/api';
+import { Behandlingsikon } from '../analyse/Behandlingsikon';
 import { utilgjengelig } from '../felles/utilgjengelig';
 import { hentPlan } from '../plan/hentPlan';
 import {
@@ -18,6 +19,8 @@ import {
   fullforKall,
   lagretMelding,
 } from './fullfor';
+import '../analyse/Gjennomgang.css';
+import './Oppsummering.css';
 import { avklarFullforing, formaterAr, hindringstekst, kalenderarEtterFullforing, oppsummer, tilCommitKropp, type GjennomgangForslag } from './regler';
 
 export interface FullforingResultat {
@@ -166,8 +169,17 @@ export function Oppsummering({ forslag, valgtAr, planFor, sisteMelding = null, o
       <h1 className="page-title" id="oppsummering-overskrift" ref={overskriftRef} tabIndex={-1}>
         Oppsummering
       </h1>
-      <p>
-        {godkjent === 1 ? '1 godkjent' : `${godkjent} godkjent`} · {avvist} avvist
+      {/* P06: the same icons and colours as in the review; the text is the same, so colour is never alone. */}
+      <p className="oppsummering__status">
+        <span className="behandlingsstatus behandlingsstatus--godkjent">
+          <Behandlingsikon type="godkjent" />
+          {`${godkjent} godkjent`}
+        </span>
+        {' · '}
+        <span className="behandlingsstatus behandlingsstatus--avvist">
+          <Behandlingsikon type="avvist" />
+          {`${avvist} avvist`}
+        </span>
       </p>
       <p>
         {lagres === 1 ? '1 aktivitet lagres' : `${lagres} aktiviteter lagres`} ·{' '}

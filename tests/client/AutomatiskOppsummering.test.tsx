@@ -81,7 +81,7 @@ describe('UX-08: automatisk overgang til oppsummering', () => {
     expect(document.activeElement).toBe(overskrift);
     expect(iF7()).toBeNull();
     await waitFor(() => expect(screen.getAllByRole('status').map((s) => s.textContent)).toContain('Forslag 2 er godkjent. Alle forslag er behandlet.'));
-    expect(screen.getByText('1 godkjent · 1 avvist')).toBeTruthy();
+    expect(document.querySelector('.oppsummering__status')!.textContent).toBe('1 godkjent · 1 avvist');
     expect(screen.getByText('1 aktivitet lagres · 1 forslag forkastes')).toBeTruthy();
     expect(screen.getByText('Gjelder kalenderår: 2026')).toBeTruthy();
     expect(screen.getByText(/Mulige duplikater må du sjekke selv/)).toBeTruthy();
@@ -112,7 +112,7 @@ describe('UX-08: automatisk overgang til oppsummering', () => {
     avvis();
     avvis();
     await screen.findByRole('heading', { level: 1, name: 'Oppsummering' });
-    expect(screen.getByText('0 godkjent · 2 avvist')).toBeTruthy();
+    expect(document.querySelector('.oppsummering__status')!.textContent).toBe('0 godkjent · 2 avvist');
     expect(screen.getByText('0 aktiviteter lagres · 2 forslag forkastes')).toBeTruthy();
     expect(screen.queryByText(/Gjelder kalenderår/)).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'Fullfør og lagre' }));
