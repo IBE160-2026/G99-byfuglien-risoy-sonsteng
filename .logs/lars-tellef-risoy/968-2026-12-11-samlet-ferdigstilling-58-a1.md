@@ -1,0 +1,107 @@
+# Samlet ferdigstilling: A1 og merge av #58
+
+## 2026-12-11 kl. 12:00 — Lars Tellef Risøy
+
+### Oppgave
+Overta begge contexter, klargjøre A1 på port 3010, dokumentere resultatet, ferdigstille og merge #58 etter Elias' Approve, rydde erstattede PR-er, oppdatere #30/#31 og klargjøre dokumentasjonskontroll av #52/#60. Funksjonsfrys, ingen betalte API-kall, ingen nye tester eller reviews uten behov.
+
+### Plan
+- Status fra repo (git, worktrees, PR-er), demo på port 3010 for A1.
+- Dokumentere A1 og beslutningen (Lars, delegert muntlig fra Sebastian) i `docs/testplan/manuell-kontrollrunde-2026-12-10.md`.
+- Merge #58 når Approve gjelder gjeldende head og CI er grønn; lukke #47/#48/#54 uten unikt innhold; flette main inn i #30/#31.
+
+### Resultat
+- A1 verifisert av Lars (Edge, Narrator, 3G, `184691b`): «6 aktiviteter lagret» ble annonsert; lukket uten kodeendring. Dokumentert i commits `7c5f4aa` og `d08cfa8` (kun den ene dokumentfila; kode og tester uendret fra `184691b`). Sebastian er ikke oppført som utfører av A1 eller endelig UX-godkjenning; delegasjonen er muntlig.
+- #58 merget som `33d4b66` etter Elias' Approve på `d08cfa8` og grønn CI; CI på main grønn.
+- #47 og #48 lukket med begrunnelse (innholdet er på main, identisk eller videreutviklet). #54 var allerede merget.
+- #30 og #31: main flettet inn, VENTER PÅ-merker for 3.7b/3.8 fjernet, A1/M7 ført inn i sjekklisten, endringslogg i spec. Konflikt kun i `issues.md` (begge sider beholdt). Pushet; CI pågikk ved avslutning.
+- #52/#60: grunnlag gjennomgått (se åpne punkter). Ingenting merget. Demo på port 3010 stoppet.
+
+### Åpne punkter
+- #52 er DIRTY mot main (konflikt, trolig `issues.md`); må flettes før merge.
+- Lars: dokumentasjonskontroll og godkjenning av #52 og #60, endelig KI-logg for #52 (`nattarbeid-2026-12-09/50-KI-LOGG-UTKAST-nfr6-52.md`, ikke kontrollert), deretter Elias' Approve.
+- Testplan §3.2 (#60) beskriver N4 kortere enn `scripts/nfr6/README.md` (#52: neste og forrige over årsskiftet pluss ett ordinært månedsskifte); bør harmoniseres.
+- Godkjenning av #30, #31 (CI pågikk) før merge.
+- Gjenstår: formell NFR-6 (30 målinger) på samlet main, SM-3 inkl. TEKNISK-03 (krever API-tilgang), live eval (krever Lars' godkjenning), 3.9/3.10/SM-2, ren-klone/intern/ekstern C-5, eksterne tester.
+
+## 2026-12-11 kl. 17:00 — Lars Tellef Risøy (fortsettelse: #52 og #60)
+
+### Oppgave
+Synkronisere #52 og #60 mot main, presisere N4, godkjenne testplan §3.2 og KI-loggen for #52, og klargjøre begge for Elias' Approve.
+
+### Plan
+Merge main inn i begge, N4-rad i testplanen, Lars' presiseringer av §3.2, KI-logg til `docs/ki-logg/`, oppdatert PR-beskrivelse for #52.
+
+### Resultat
+- #52 head `7014865` (main flettet inn som `2ef9c6e`, KI-logg `docs/ki-logg/2026-12-09-nfr6-sporanalyse.md`, kontrollert av Lars 11.12); verktøy og tester uendret mot `7070eb2`. PR-beskrivelsen oppdatert (11 + 4 tester, tre verifikasjonsnivåer skilt).
+- #60 head `8bd6b44` (N4 `984bfb1`, presiseringer av §3.2: automatisert måling er vedtatt metode for de 30 formelle målingene; manuell måling for kalibrering og kontroll ved avvik).
+- Begge `CLEAN`, CI grønn. Ingen formelle NFR-6-målinger, ingen merge.
+
+### Åpne punkter
+- Elias' uavhengige Approve på #52 (`7014865`) og #60 (`8bd6b44`).
+- #30 og #31 avventer gjenstående manuelle kontroller og kravverifikasjon.
+
+## 2026-12-11 kl. 21:00 — Lars Tellef Risøy (fortsettelse: gjennomføringsmandat)
+
+### Oppgave
+Gjennomføringsmandat: merge #52, formelle NFR-6-målinger, SM-2/#51, SM-1/SM-4-materiell, eval-klargjøring, #61-review, #30/#31, formell status.
+
+### Plan
+Merge #52 etter Approve på `c31c3ef`; måle på main; regenerere SM-2; teknisk forkontroll av ren klone; klargjøre live eval uten betalte kall.
+
+### Resultat
+- #60 merget (`f5231db`), #52 merget (`daad55e`) etter Elias' Approve på `c31c3ef`; README-statusen i verktøyet rettet. #36 lukket (innhold på main). #54 var merget 11.12 kl. 13:12Z.
+- NFR-6: 30 automatiserte målinger kjørt på main `daad55e` (Edge 158, Chrome 159, 300 aktiviteter): alle under 1 s ifølge verktøyet (høyeste 88,6 ms). Resultatdokument i PR #62 (`e263f09`), rådata i `nfr6-formell-2026-12-11\` utenfor repoet. Ikke menneskelig vurdert og ikke ført i sjekklisten.
+- #51 (`88acb20`): SM-2-kryssliste regenerert mot main (23 verifisert automatisk, 20 delvis, 5 avventer av 48), SM-1/SM-4 oppdatert.
+- #30 (`2a8874a`): README-rettelse av utdatert TEKNISK-03-tekst; #31 (`4b3fd39`): main flettet inn.
+- Ren klone av #30 (`2a8874a`) på Node 24: `npm ci`, `typecheck`, `build` og `npm test` kjørt, demo svarte 200; antall tester ikke notert fra utskriften.
+- #61 teknisk gjennomgått (kun dokumentasjon); konflikt med #30 forventes i README og `sprint-status.yaml`.
+- Live eval: ingen betalte kall. Adapteret bruker `effort: medium` og strukturert utdata, ingen thinking/temperature/tool_choice, så det er kompatibelt med kandidatmodellene.
+
+### Åpne punkter
+- Lars: kontroll av NFR-6-resultatet (PR #62), godkjenne #51, #30, #31, #61, #62 og 4.3-restrisiko; Elias' 4.2.
+- Live eval: API-tilgang og to modeller (kostnad ca. $3,60); TEKNISK-03 manuelt.
+- Intern og ekstern C-5, SM-1, SM-4, 3.10-sjekklisten (187 av 212 rader uten resultat), formell status for Epic 1–2 og 3.3b–3.7b via `bmad-code-review`, #19.
+
+## 2026-12-11 kl. 23:04 — Lars Tellef Risøy (nattmandat, fortsettelse)
+
+### Oppgave
+Sluttføring av BMAD fase 4: ferdigstille #31 (3.10), #19, SM-2/#51, klargjøre live eval og TEKNISK-03, uten overlapp med Elias (4.2, 4.3, formell BMAD 3.3b–3.7b, review av #31/#62/#63) og Sebastian (review av #61).
+
+### Plan
+Gjenbruke eksisterende bevis; automatisere det som kunne automatiseres; ett menneskelig kontrollpunkt om gangen; ingen kostnadsbelagte kall; ingen merge.
+
+### Resultat
+- **#31 (3.10)** klar for Elias' review, head `0b16f33`+ (se PR): Chrome-tastatur (Lars), gråtoner, F5/forkast automatisk, Narrator (FU-01 kjent avvik, FU-02 begrensning), Firefox S-01–S-06 automatisk (agentprøve), Safari ikke gjennomført. CI grønn Node 24/26.
+- **#30:** main flettet inn (`a87110a`), konflikt kun i issues.md.
+- **#19:** main flettet inn (`8defbf0`), sprint-plan.md løst (beholdt begge sider, fordeling justert til omfordelingen 9.12); PR-beskrivelse oppdatert.
+- **#62:** doku-retting (Windows-skalering 200 %), head `2829598`.
+- **#51:** SM-2-kryssliste oppdatert (23 verifisert, 25 delvis, 0 avventer av 48), NFR-8 med Safari-begrensning; `745d79f`. (En første feilplassert oppdatering ble rettet i samme omgang.)
+- **Live eval:** klargjøringsdokument på branchen `docs/live-eval-klargjoring-2026-12-12` (`911eecf`): fasit OK (`--sjekk-fasit`), modell-ID/priser bekreftet mot offisiell dokumentasjon, kostnad ca. $5,90 forventet / $10,70 øvre grense for tre modeller (20 kall per modell). Ingen API-kall.
+- **BMAD-ferdigstilling:** draft-PR #65 (`docs/bmad-ferdigstilling-2026-12-12`): 1.3 → done, 1.4 → review. Begge er *statiske* gjennomganger av én agent i fersk context, ikke full firelags-review og ikke uavhengig menneske. Statusene må bekreftes av en reviewer.
+- Pilotagent avbrutt av kvotestopp ble gjenopptatt uten tap.
+
+### Åpne punkter
+- Elias: review og godkjenning av #31, #62, #63; 4.2/4.3; formell BMAD for 3.3b–3.7b; bekrefte eller overstyre #65.
+- Sebastian: review av #61.
+- Lars: godkjenne #19, #30, #51, #62 og kostnaden for live eval (se klargjøringsdokumentet) og starte kjøringen; TEKNISK-03 manuelt etter modellvalg; vurdere NFR-6-resultatet.
+- Ikke gjort: formell review av 2.1–2.4, 2.6 og 4.1 (spec-filene har firelags review fra 6.12; statusene står uendret); Safari (Mac mangler); ekstern C-5, SM-1, SM-4; Firefox/Safari-krav i NFR-8 er dokumentert som delvis.
+
+## 2026-12-12 kl. 08:00 — Lars Tellef Risøy (fortsettelse: NFR-6, live eval-oppsett, logg)
+
+### Oppgave
+Sluttføring etter nattøkten: sjekke endringer fra Elias og Sebastian, legge NFR-6/#62 frem for endelig godkjenning (ingen nye målinger), begrunne og anbefale live eval-oppsett, gi instrukser for API-konfigurasjon og prøvekjøring uten kostnadsbelagte kall, beholde #65 som draft og pushe loggen til riktig branch.
+
+### Plan
+- `git fetch` og PR-status; sjekke om Elias' nye PR-er (#66 4.2, #67 4.3) berører NFR-6-målingenes gyldighet.
+- Sammenholde live eval-oppsettet med testplan §3/§7 (minst to modeller, fem kjøringer per dokument).
+- Pushe loggene til en egen branch fra `origin/main`, fordi `feat/1-5-opprette-aktivitet` er merget (#14).
+
+### Resultat
+- Nye siden nattøkten: Elias' #66 (4.2, rører bare `analyser.ts` og test) og #67 (4.3 restrisiko/BMAD-status); ingen endringer fra Sebastian. #66 rører ikke `App.tsx`, så NFR-6-målingene gjelder fortsatt (kriteriet i nfr6-dokumentet).
+- Live eval: tre modeller (haiku/sonnet/opus 5.5) kom fra README-eksempelet i min klargjøring; testplanen krever minst to. Anbefaling lagt frem: haiku-5-5 og sonnet-5-5 (40 kall, ca. $2,0 forventet, ca. $3,7 øvre); opus bare ved behov. Ingen API-kall gjort.
+- Loggene pushet på `docs/sesjonslogger-lars-2026-12-12` (fra `origin/main`); ingen PR opprettet.
+
+### Åpne punkter
+- Lars: endelig godkjenning av NFR-6 og #62; kostnadsgodkjenning for live eval og valg av modeller.
+- TEKNISK-03 manuelt etter modellvalg (og etter at #66 er merget).
