@@ -143,3 +143,21 @@ Klargjøre KI-loggutkast for #62 og #69, føre Lars' beslutning 12.12 om kontras
 - Kontroll av KI-loggene i #62 og #69; deretter merge av #62.
 - Gruppebekreftelse av restrisikoene i #67.
 - API-oppsett og kostnadsgodkjenning for live eval; TEKNISK-03.
+
+## 2026-12-12 kl. 14:00 — Lars Tellef Risøy (fortsettelse: live eval kjørt, SM-3, SM-2)
+
+### Oppgave
+Kjøre live eval (Sonnet og Haiku), dokumentere modellvalget (Sonnet 5.5), beregne SM-3-hypotesen, oppdatere SM-2 (#51) og følge opp BMAD-portene i #65.
+
+### Plan
+- Årsak til HTTP 400 først (kreditt), deretter prøvekjøringer og 40 formelle kall innenfor kostnadsrammen. Ingen gjentakelse av tester.
+
+### Resultat
+- HTTP 400 = for lav kreditt (ett diagnostisk kall, avvist uten kostnad). Eval: 40 formelle + 2×4 prøvekall, alle vellykkede, ca. $1,30.
+- #69: README, arkitektur-memlog, epics.md punkt 2, `sm3-vurderingsgrunnlag-2026-12-12.md` (hypotese: Sonnet 82 % av funnede forslag med høyst én feltendring, 58 % mot hele fasiten), rapporter, TEKNISK-03-prosedyre.
+- #51: SM-2 med SM-3 (evaluert, ikke faglig godkjent), NFR-6 godkjent, modellvalg. #65: gjenbrukt testbevis for 1.3, kommentar til Elias; ikke merget.
+
+### Åpne punkter
+- SM-3-vurdering (Lars 13.–14.12), Elias' kontroll av #69, skriftlig bekreftelse av modellvalget fra Elias og Sebastian.
+- TEKNISK-03 (Lars) etter merge av #66.
+- KI-logg #69: prompter mangler (nattmandatet seksjon F og eval-godkjenningene); #62: ordren 11.12 om de 30 målingene.
