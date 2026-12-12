@@ -208,3 +208,20 @@ Hver av de fire nye testkontrollene (ring, tekstradius, linjer, feilmelding) og 
 - low: klikktesten flytter ikke fokus — kontrollert i nettleser (fokus uten ring).
 - false: størrelsesregelen i notat og kode spriker — de stemmer (109 + 16).
 - low: spesifikasjonen er `done` uten noterte manuelle kontroller — resultatene fra agentens kontroll er nå notert; de menneskelige gjenstår.
+
+### Review Findings (fersk økt 2026-12-12)
+
+`bmad-code-review` (headless) av den merget PR-en #13 (`387c599^1..387c599`) mot denne spesifikasjonen, utført i en fersk økt uten kontekst fra implementeringen; koden vurdert slik den står på `main` (`daad55e`). Gjennomgangen var manuell mot diffen (ingen underagenter) og dekker kantfall, akseptansekriterier og tester. Typecheck og tester ble ikke kjørt i denne økten.
+
+Ingen `decision-needed`, ingen `patch`, ingen nye `defer`. Det forrige funnsettet (over) er fortsatt gyldig og ført.
+
+**Rejected**
+
+- low: `Arshjul.tsx` låser toppfelthøyden (`TOPPFELT_OG_MARG = 109`) til tall i `App.css`; avhengigheten er kommentert i begge filer og ikke merkbar for brukeren.
+- low: fokuserbar `<g role="img">` i `role="application"` kan gi avvikende opplesning i noen skjermlesere; avgjort som [FORELØPIG] og dekkes av den manuelle Narrator-kontrollen.
+- low: årvelgeren uten grenser kan vise negative år; `bererManed`/`bererAr` gir da 0 aktiviteter uten feil.
+
+## Gjenbrukt testbevis for status `done` (12.12.2026)
+
+Samlet fra eksisterende bevis; ingen nye tester kjørt for dette avsnittet. De menneskelige kontrollene som 2026-12-03 var krav før merge, er senere utført av Lars og er ført i `docs/tilgjengelighet/sjekkliste-kjerneflyt.md` (#31, venter på Elias' review): K1 (månedsnavigasjon, 08.12, Edge); kontroll A og B (11.12, Edge: F1-01, F1-02, F1-08, F1-09 bestått); tastaturgjennomgang i Chrome 159 (11.12, F1–F8 bestått); gråtoner F1-06 og automatisk kontrast/klikkmål (axe-core, 0 brudd; godkjent av Lars 11.12/12.12); Narrator delvis (F1-10 `ND`). Automatiske tester og CI er grønne (2520 tester på #31). **Gjenstår, ført `IG` i sjekklisten:** F1-11 (Narrator, piltaster i hjulet), F1-12, F1-13 og F1-14 (125 % skalering) samt rullingen ved enkelte skjermstørrelser (akseptert foreløpig av Lars 2026-12-03). **Er F1-11–F1-14 nødvendige for akseptansekriteriene i 1.3? Nei (vurdert 12.12):** kriteriene i epics.md (valg av år, sektorer, tellinger, forklaring, tomtilstander, ett tabulatorstopp, piltaster/Home/End, tilgjengelig månedsnavn, feilmeldinger) dekkes av enhetstester/komponenttester og av F1-01/02/08/09 (B, Edge og Chrome). F1-11 (Narrator i hjulet) og F1-13 (klikk med mus og tabulatorstopp) er supplerende kontroller fra review, F1-12 gjelder 1.4, og F1-14 gjelder 125 % skalering og rulling ved enkelte størrelser (akseptert foreløpig av Lars 2026-12-03; lesbarhet på projektor er [VALIDERES] og utelatt). De er ikke utført og er ikke krav for `done`. Statusen `done` hviler på at Lars har akseptert dette; Elias må bekrefte (se PR #65).
+
