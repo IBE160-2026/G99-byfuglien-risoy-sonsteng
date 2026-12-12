@@ -99,3 +99,36 @@ Start: `npm run demo` → http://127.0.0.1:3000 (demo-modus, leser aldri `.env`)
 Avvik: `bmad-build` og `bmad-code-review` ble ikke kjørt som workflows for 3.11; implementasjonen kom først. Gjort så langt: `spec-3-11-ux-polering-av-kjerneflyten.md` er opprettet etterskuddsvis (status `draft`, med åpen merknad om avviket), og AC er kartlagt mot eksisterende tester og kode (ingen nye mangler funnet utover det som allerede er registrert: manuell verifikasjon av fokusring/kontrast/skjermleser, B1, B4). Ingen kode er implementert på nytt, og ingen historiske resultater er konstruert.
 
 Gjenstår, og krever menneske (obligatoriske kontrollpunkter i workflowene): (1) **Checkpoint 1** i `bmad-build` step-02: Lars (eller et gruppemedlem) godkjenner intensjonen i specen; (2) kjør `bmad-build` i en fersk økt mot `_bmad-output/implementation-artifacts/spec-3-11-ux-polering-av-kjerneflyten.md` (full nøkkel `3-11-ux-polering-av-kjerneflyten`); den gjør kontroll, review og setter `review` gjennom sync-steget; (3) `bmad-code-review` i fersk økt, helst av et annet gruppemedlem, mot branch-diff mot `main` med specen; (4) `done` settes først når AGENTS.md-kriteriene er oppfylt.
+
+## 9. Manuell sluttkontroll (Lars, 12.12.2026) og sluttjusteringer P01–P08
+
+**Lars' egne observasjoner** (menneskelig utprøving i nettleseren; gjengitt fra hans instruks, ikke gjentatt av Claude): årsvelger funksjonelt bestått (visuell justering av piler ønskes); månedsvelger navigerer (fokuslogikk og design bør harmoniseres); kalenderikon/datofelt, feltmeldinger, behandlingsstatus, manglende/usikre felt, Godkjenn/Avvis (visuelt), problemmerker på avviste, automatisk navigering, omgjøring, statusmeldinger, automatisk overgang til F8, retur fra F8 og oppdatering av oppsummering etter omgjøring: bestått. Oppsummeringens utforming og F7-toppfeltet: tilfredsstillende, mindre visuelle forbedringer ønskes. **Ikke gjennomført av Lars ennå, og ikke registrert som bestått:** formell skjermlesertest, fullstendig kontrastkontroll, blokkerende feil ved fullføring, og scenarioet «alle forslag avvist». Claudes Edge-headless-kontroll 12.12 (kap. 7) er ikke Lars' test.
+
+**Lars' beslutninger 12.12:** B1 behold begge tellelinjer i F8 med statusfarger/ikoner; B2 behold UX-08; B3 visuelt tilfreds med Godkjenn/Avvis, resterende formell kontrast- og tilgjengelighetskontroll gjenstår; B4 harmoniser piler (P01–P03); B5 «Usikker merknad» godkjent; automatisk F8 utløses ikke på nytt etter bevisst retur (uendret).
+
+### Kravvurdering og gjennomføring
+
+| ID | Kravvurdering | Faktisk implementering (commit) | Automatiske tester | Gjenstår |
+|---|---|---|---|---|
+| P01 | Rent UX; ingen kravendring | Felles `Chevron.tsx` (inline SVG, svart `currentColor`), `Periodeknapp.css` (gap `--space-2`), brukt i `Arvelger.tsx` (D1 `66caa25`) | `Arvelger.test.tsx` (SVG, navn, farge, avstand) | Visuell kontroll Lars |
+| P02 | Rent UX | Samme komponent og klasse i `Manedsnavigasjon.tsx` (◀/▶ erstattet) (D1) | `Arvelger.test.tsx` (identisk SVG/klasse i begge), `Manedsnavigasjon.test.tsx` | Visuell kontroll |
+| P03 | FR-10/NFR-7 krever ikke fokus på tittelen; EXPERIENCE endres (forslag) | Fokus blir på knappen ved bytte med knapp; tittel får fokus ved åpning og ved annen månedsendring (lenke i melding); usynlig `aria-live` melder ny måned, ikke `role=status` (D1) | `Manedsnavigasjon.test.tsx` (Enter/klikk, gjentatt, årsskifte, aktiv knapp, ekstern endring, live-region), `App.test.tsx` | Tab/Enter/Space og skjermleser manuelt; Space = native knapp |
+| P04 | FR-21 krever markering av usikre felt, FR-23 lar usikker godkjennes: kravforenlig løsning er bare å skjule merket i oversikten | `visteMerker()` i `Forslagsoversikt.tsx`: godkjent viser ikke `? Usikker`; kilde- og «må rettes»-merker og detaljvisning uendret (D2 `5f59658`) | 4 tester i `Gjennomgang.test.tsx` | **Beslutning B6:** detaljvisningen beholder markeringen (FR-21); fjerning krever avklaring |
+| P05 | Forbedring innen eksisterende gjennomgang; FR-21/FR-26 uendret; ingen ny status; ikke MVP-utvidelse (kontrollert) | `nesteAndreUbehandlede`, `nesteForslag`, knapp i `AktivtForslag.tsx` med chevron og synlig årsak ved sperre (D3 `fb28b0c`) | 7 tester (rekkefølge, wrap, hopp over, redigering, sperre, melding uendret, fokus) | Manuell sjekk; ingen F8 fra Neste (design: ingen kode kaller F8) |
+| P06 | B1 | Status-linje med `Behandlingsikon` og statustokens; andre linje uendret (D4 `8521df8`) | `oppsummeringsutforming.test.tsx` | Kontrast manuelt (samme tokens som F7: 8,11/8,11:1 målt) |
+| P07 | Rent UX | `Oppsummering.css`: flex, wrap, `gap` fra tokens (D4) | samme fil | Smal bredde sett i Edge 800 px (Claude), Lars bekrefter |
+| P08 | FR-21 krever synlig status under gjennomgang (oppfylt: rett under overskriften); endrer teller-plassering (EXPERIENCE) | `Gjennomgangsteller` flyttet til `Gjennomgang.tsx`, ikoner, «N av M behandlet», 4 px fremdriftslinje (aria-hidden) fra `telling()`, overskrift + dokumentnavn med ikon, `.visuelt-skjult`, ikke live-region (D5 `1bdb4d1`) | 7 tester + 10 tilpassede (`Gjennomgang`, `GjennomgangPaTvers`, `FullforingIApp`) | Visuell vurdering Lars; demo-merket står fortsatt i toppfeltet (ikke egen linje som i skissen) |
+
+**Avvik fra ønsket (begrunnet):** (1) demo-merket står i toppfeltet, ikke på egen linje, fordi det er mer kompakt og innholdet/synligheten er uendret; (2) telleren er ikke lenger live-region, siden meldingen etter valget er den ene kunngjøringen (UX-09, «unngå dupliserte skjermlesermeldinger»); (3) «N av M behandlet» i stedet for bare «N av M» for å være selvforklarende; (4) P04 begrenset til oversikten (B6); (5) separatorene i F8-statuslinjen er tekst «·» og kan se ut som punktum ved siden av ikon.
+
+### Verifikasjon etter P01–P08 (12.12.2026, Claude)
+
+`npm run typecheck` grønn · `npm run build` grønn · `npx vitest run`: 98 filer / 2594 tester grønne (andre kjøring; første kjøring hadde 2 tidsavhengige feil som bestod alene og i neste full kjøring: `AutomatiskOppsummering › åpner F8 …` og `GjennomgangPaTvers › F7 har én h1 …`, samme type belastningsavhengighet som den kjente baselinetesten, ikke endelig verifisert). Edge headless 1920 × 1080 / 1366 / 800: ingen horisontal overflow, langt filnavn brytes, tastaturbytte av år og måned beholder fokus, F8 åpnes ved siste handling. Ikke verifisert: skjermleser, Chrome, formell kontrastmåling av nye elementer (fremdriftslinjens grå del er dekorativ).
+
+### UX-08 kan fortsatt reverseres, men ikke lenger konfliktfritt
+
+`git revert 05f8717 448dc54` (i den rekkefølgen) gir nå konflikter i `client/src/App.tsx` (to steder: kommentar/import ved flyttet teller), `client/src/fullforing/Oppsummering.tsx` (P06-statuslinjen hører til UX-08 og fjernes) og `tests/client/AutomatiskOppsummering.test.tsx` (fjernes). Løsning, verifisert i isolert klone 12.12: ta bort `skalGaTilOppsummering`-importen og `setOppsummeringsmelding`-delen, fjern P06-statuslinjen og `describe('P06 …')` i `oppsummeringsutforming.test.tsx`, slett `AutomatiskOppsummering.test.tsx`. Resultat: typecheck og build grønne, 97 filer / 2581 tester grønne, og P01–P05, P07 og P08 intakte. Dette er manuell konfliktløsning, ikke en ren revert.
+
+### Prosessstatus
+
+`bmad-build` og `bmad-code-review` er fortsatt ikke kjørt som formelle workflows (se kap. 8). Uavhengig kodegjennomgang av P01–P08 se kap. 10.

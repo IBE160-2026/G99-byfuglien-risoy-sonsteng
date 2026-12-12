@@ -268,3 +268,7 @@ Done etter AGENTS.md: `npm run typecheck`, `npm test` og `npm run build` grønne
 4. Egen økt for BMAD-statusavviket.
 
 **Ikke gjort:** noen formell godkjenning, endring av styrende dokumenter, opprettelse av Story 3.11, commit, push eller merge.
+
+## Tillegg 2026-12-12: sluttjusteringer P01–P08 etter manuell utprøving
+
+Lars Tellef Risøy gjennomførte hoveddelen av den manuelle sluttkontrollen og ba om sluttjusteringene P01–P08 (se `epics.md › Story 3.11` og `story-3-11-gjennomforing.md` kap. 9). Kravvurdering: alle åtte er justeringer av eksisterende kjerneflyt innenfor Story 3.11, uten endring av PRD, MVP, arkitektur, valideringsregler eller lagring. P04 (FR-21, FR-23) er begrenset til oversikten; P05 (FR-21, FR-26) innfører ingen ny status. P03 og P08 endrer UX-beskrivelser (fokus i månedsvisningen; tellerens plassering). Godkjent av Lars som grunnlag for gjennomføring på arbeidsbranchen; **ikke** godkjent av Sebastian eller gruppen.

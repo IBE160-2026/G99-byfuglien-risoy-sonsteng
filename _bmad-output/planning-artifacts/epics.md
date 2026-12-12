@@ -1970,6 +1970,16 @@ So that jeg raskere ser hva som må gjøres.
 **When** den er registrert
 **Then** det vises én synlig melding som også er live-region (`role="status"`), uten duplikat for syn eller skjermleser, og uten egen synlig «Alle forslag er behandlet»-linje i tillegg
 
+**Sluttjusteringer P01–P08** *(forslag etter Lars' manuelle utprøving 2026-12-12; samme forbehold: ikke godkjent av Sebastian eller gruppen)*
+
+- **P01/P02** Årsvelger og månedsvelger bruker samme chevron-SVG (svart, `currentColor`), samme pilstørrelse, avstand (`--space-2`) og knappestruktur: «‹ 2029 | 2030 | 2031 ›» og «‹ November 2033 | Desember 2033 | Januar 2034 ›». Pil og tekst er én knapp, navn og navigeringslogikk er uendret.
+- **P03** Etter bytte av måned med en av de to knappene blir fokus på samme knapp (som i årsvelgeren); sidetittelen får fokus bare når visningen åpnes eller måneden byttes på annen måte (f.eks. lenken i meldingen). Den nye måneden meldes i en usynlig `aria-live`-region. Endrer en UX-beskrivelse (fokus til måneden), ikke PRD (FR-10 krever ikke fokusflytting).
+- **P04** Godkjent forslag viser ikke «? Usikker» i forslagsoversikten. Detaljvisningen beholder feltmarkeringene (FR-21 krever at usikre felt er tydelig markert; en godkjenning kan omgjøres), manglende/ugyldige felt og kildemerker skjules aldri, validering uendret. Å fjerne markeringen i detaljvisningen krever avklaring av FR-21 og er ikke gjort.
+- **P05** «Neste ›» (nøytral sekundærknapp) etter «Godkjenn» og «Avvis»: går til neste ubehandlede forslag (ellers fra begynnelsen), aldri til det aktive; forslaget forblir ubehandlet (ingen ny status); redigeringer beholdes; utilgjengelig med synlig årsak når ingen andre er ubehandlet; åpner aldri F8 og lagrer ikke. FR-21 (valgfri rekkefølge) og FR-26 (alle eksplisitt behandlet) er uendret.
+- **P06** F8-linjen «N godkjent · M avvist» bruker statusikoner og tokens (`#0F5C2E`, `#9F141A`) med tekst; linjen «N aktiviteter lagres · M forslag forkastes» beholdes i vanlig tekstfarge (B1).
+- **P07** Knappene i F8 har konsistent avstand og brytes ved smal bredde.
+- **P08** Kompakt F7-topp: «Gjennomgang» og dokumentnavn (sekundært, dokumentikon) på én linje; statusoversikten «✓ N godkjent · ✕ N avvist · ○ N ubehandlet · N av M behandlet» ligger under overskriften (ikke lenger i toppfeltet) med en 4 px fremdriftslinje tegnet fra de samme tellingene (skjult for skjermleser, ikke egen kilde til status). Telleren er ikke lenger egen live-region (meldingen etter valget er den ene kunngjøringen, UX-09). Demo-merket, «Gå til oppsummering» med årsak og produktnavnet er uendret.
+
 **Tester:** TDD for automatiske kriterier (se sprint change proposal › Tester). Manuelt (resultat noteres i storyen): kontrast og fokusring i Edge og Chrome på 1920 × 1080, skjermleser, tastaturflyt og visuell kontroll av ikoner.
 
 **Commit-rekkefølge:** C1 dokumentasjon og tokens · C2 UX-01 og UX-03 · C3 UX-04, UX-05 og UX-06 · C4 UX-02 · C5 UX-07 og UX-09 · C6 UX-08 (reverserbar alene).

@@ -527,3 +527,11 @@ Ingen av punktene under blokkerer `status: final` (sortert ved UX Finalize 2026-
 | Åpning i Excalidraw: bekreftet av Sebastian Byfuglien 2026-11-11 for alle sju gjeldende skisser (F1, F2/F3, F4, F5, F6, F7, F8). Forhåndsvisningene er visuelt gjennomgått. Dette er ikke projektor-, tastatur- eller skjermlesertesting (egne rader). | Bekreftet (åpning) | Gruppen | memlog 2026-11-03/09 | Visuelle referanser |
 | UX-tolkninger registrert uten PRD-endring: M6-1 (månedsvisningens innhold), tomt kildeutdrag = mangler (FR-27/FR-28), FR-3 via månedsvisningen. Gruppen kan vurdere å presisere PRD-en. | Vedtatt i UX | Gruppen | memlog 2026-11-03 | F2, F7, F1 |
 | Eksemplene i Voice and Tone – **avklart 2026-11-13** (gruppevedtak bekreftet av Sebastian Byfuglien på vegne av prosjektgruppen): fire formuleringer er språkvasket (for lang merknad, usikker kategori, sperret oppsummering, feil ved lagring), og de øvrige eksemplene er godkjent uendret. Ordlyden om demo-modus og varianten for nøkkelfeil ble godkjent separat 2026-11-22 (egen rad over). | Vedtatt | Gruppen | memlog 2026-11-09, 2026-11-13 | Voice and Tone, F4, F7, F8 |
+
+## Sluttjusteringer P01–P08 (Story 3.11) **[FORESLÅTT – Story 3.11, ikke godkjent av UX-ansvarlig]**
+
+Identifisert i Lars Tellef Risøys manuelle utprøving 2026-12-12. Se `epics.md › Story 3.11` for akseptansekriteriene.
+
+- **Periodenavigasjon (P01–P03):** årsvelger og månedsvelger deler chevron, størrelse, avstand og knappestruktur. I månedsvisningen blir fokus på knappen som ble brukt; den nye måneden meldes i en usynlig `aria-live`-region. Sidetittelen får fokus når visningen åpnes og når måneden byttes på annen måte (f.eks. lenken i meldingen).
+- **F7 (P04, P05, P08):** «? Usikker» vises ikke i oversikten for godkjente forslag (detaljvisningen beholder feltmarkeringene, FR-21). «Neste ›» går videre uten å behandle forslaget. Toppfeltet er kompakt: overskrift + dokumentnavn på én linje, statusoversikt med ikoner og «N av M behandlet» under overskriften, og en 4 px fremdriftslinje (grønn/rød/grå).
+- **F8 (P06, P07):** statuslinjen i statusfarger med ikoner; avstand mellom knappene.

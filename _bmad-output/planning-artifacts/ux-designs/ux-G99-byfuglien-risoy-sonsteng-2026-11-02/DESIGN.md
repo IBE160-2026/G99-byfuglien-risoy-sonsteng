@@ -436,3 +436,9 @@ Statiske illustrasjoner (spinene vinner ved konflikt): Årshjulsirkel, Periodena
 | Vis kalenderåret i hjulets sentrum | Vise summen av månedstall som om det var antall aktiviteter |
 | Marker valgt/aktiv nøytralt med kant, svak flate og tekst | Helsvart sektor som valgt-markering |
 | Ren tekst for kildeutdrag, merknader og feltverdier (NFR-9) | Formatert eller tolket innhold fra dokumentet |
+
+## Sluttjusteringer P01–P08 (Story 3.11) **[FORESLÅTT – Story 3.11]**
+
+- **Periodeknapp:** felles chevron-SVG (20 px, strek 2,5, `currentColor` = svart tekst), avstand pil–tekst `--space-2`, brukt i års- og månedsvelger.
+- **Fremdriftslinje i F7:** 4 px høy, avrundet; godkjent `--color-status-approved-text`, avvist `--color-status-rejected-text`, resten `--color-line-hairline`. Dekorativ (`aria-hidden`); teksten bærer all informasjon, så farge er aldri eneste bærer.
+- **«Neste ›»:** `button--secondary` med chevron; konkurrerer ikke med Godkjenn/Avvis.
