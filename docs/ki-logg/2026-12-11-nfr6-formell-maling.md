@@ -105,6 +105,7 @@ Hentet ordrett fra Claude Codes lokale samtalehistorikk (tidspunkt i UTC); irrel
   - `2829598` (11.12): Windows-skalering 200 % lest ut fra maskinen.
   - `76aa3b1` (12.12): status satt til godkjent av Lars og Elias etter Lars' kontroll, og avsnittet «Hva Lars må kontrollere» merket som utført.
   - KI-loggen selv: `a355f8b` (utkast) og `944b04f` (ordrette prompter fra lokal historikk).
+  - **Feil og retting:** KI-loggcommiten `da4e70c` tok ved en feil med 30 rådatafiler (`nfr6-spor-edge/`, `nfr6-spor-chrome/`, ca. 9 MB) som lå uspores i arbeidsmappen. De er fjernet i neste commit; filene finnes fortsatt i branchens historikk og bør derfor ikke tas inn i `main` via vanlig merge (bruk «squash and merge»). Rådata ligger ellers utenfor repoet som beskrevet i måledokumentet.
 
 ## Uavhengig godkjenning
 
