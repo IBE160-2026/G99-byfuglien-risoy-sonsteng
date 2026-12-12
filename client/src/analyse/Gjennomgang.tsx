@@ -11,7 +11,7 @@ import { useEtterMuseslipp } from '../felles/useEtterMuseslipp';
 import { AktivtForslag } from './AktivtForslag';
 import { ForkastGjennomgang } from './ForkastGjennomgang';
 import { Forslagsoversikt } from './Forslagsoversikt';
-import { forslagstilstand } from './gjennomgangsberegning';
+import { forslagstilstand, nesteAndreUbehandlede } from './gjennomgangsberegning';
 import {
   aktiver,
   fokusHandtert,
@@ -80,6 +80,7 @@ export function Gjennomgang({ tilstand, idag, onEndre, onForkast }: GjennomgangE
           antall={forslag.length}
           idag={idag}
           onEndre={onEndre}
+          harNeste={nesteAndreUbehandlede(tilstand, aktivt.id) !== undefined}
           overskriftRef={aktivtOverskriftRef}
           etterMuseslipp={etterMuseslipp}
         />

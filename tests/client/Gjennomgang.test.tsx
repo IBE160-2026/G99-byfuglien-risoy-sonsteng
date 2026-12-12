@@ -918,3 +918,72 @@ describe('Story 3.11 sluttjustering P04: usikkerhetsmerket i oversikten etter go
     expect(merker(0)).not.toContain('? Usikker');
   });
 });
+
+describe('Story 3.11 sluttjustering P05: «Neste»-knappen', () => {
+  const liste = () => [1, 2, 3, 4].map((i) => forslag(i, `F${i}`));
+  const aktivNr = () => screen.getByRole('heading', { level: 2, name: /^Aktivt forslag \d+ av \d+$/ }).textContent;
+  const nesteKnapp = () => within(aktivtSone()).getByRole('button', { name: 'Neste' });
+
+  it('står etter «Godkjenn» og «Avvis», som nøytral sekundærknapp med chevron (SVG, skjult for skjermleser)', () => {
+    vis(liste());
+    const knapper = [...aktivtSone().querySelectorAll('.aktivt-forslag__handlinger button')].map((b) => b.textContent);
+    expect(knapper).toEqual(['Godkjenn', 'Avvis', 'Neste']);
+    expect(nesteKnapp().classList.contains('button--secondary')).toBe(true);
+    expect(nesteKnapp().classList.contains('button--bekreft')).toBe(false);
+    expect(nesteKnapp().getAttribute('type')).toBe('button');
+    expect(nesteKnapp().querySelector('svg[aria-hidden="true"]')).not.toBeNull();
+    expect(nesteKnapp().getAttribute('aria-disabled')).toBeNull();
+  });
+
+  it('går til neste ubehandlede uten å endre status, og forslaget forblir ubehandlet', () => {
+    vis(liste());
+    fireEvent.click(nesteKnapp());
+    expect(aktivNr()).toBe('Aktivt forslag 2 av 4');
+    expect(listeknapper().map((_, i) => behandlingsord(i))).toEqual(['Ubehandlet', 'Aktiv · Ubehandlet', 'Ubehandlet', 'Ubehandlet']);
+    expect(screen.getByText('Status: Ubehandlet')).toBeTruthy();
+  });
+
+  it('hopper over behandlede forslag og fortsetter fra begynnelsen av listen', () => {
+    vis(liste(), undefined, { 1: 'ubehandlet', 2: 'godkjent', 3: 'avvist', 4: 'ubehandlet' });
+    fireEvent.click(listeknapper()[0]!);
+    fireEvent.click(nesteKnapp());
+    expect(aktivNr()).toBe('Aktivt forslag 4 av 4');
+    fireEvent.click(nesteKnapp());
+    expect(aktivNr()).toBe('Aktivt forslag 1 av 4');
+  });
+
+  it('beholder redigeringer i forslaget man forlater', () => {
+    vis(liste());
+    skrivOgForlat('Tittel', 'Endret tittel');
+    fireEvent.click(nesteKnapp());
+    expect(listeknapper()[0]!.textContent).toContain('Endret tittel');
+    fireEvent.click(listeknapper()[0]!);
+    expect((kontroll('Tittel') as HTMLInputElement).value).toBe('Endret tittel');
+  });
+
+  it('er utilgjengelig med synlig årsak når det aktive er det eneste ubehandlede, og gjør da ingenting', () => {
+    vis([forslag(1, 'A'), forslag(2, 'B')], undefined, { 1: 'ubehandlet', 2: 'godkjent' });
+    const k = nesteKnapp();
+    expect(k.getAttribute('aria-disabled')).toBe('true');
+    const arsak = document.getElementById(k.getAttribute('aria-describedby')!)!;
+    expect(arsak.textContent).toBe('Ingen andre ubehandlede forslag.');
+    fireEvent.click(k);
+    expect(aktivNr()).toBe('Aktivt forslag 1 av 2');
+    expect(behandlingsord(0)).toBe('Aktiv · Ubehandlet');
+  });
+
+  it('er utilgjengelig når alle er behandlet, og et behandlet forslag er aktivt', () => {
+    vis([forslag(1, 'A'), forslag(2, 'B')], undefined, { 1: 'godkjent', 2: 'avvist' });
+    expect(nesteKnapp().getAttribute('aria-disabled')).toBe('true');
+  });
+
+  it('endrer ikke meldingen, og gir fokus til overskriften for det nye aktive forslaget', async () => {
+    vis(liste());
+    fireEvent.click(godkjennKnapp());
+    await waitFor(() => expect(screen.getByRole('status').textContent).toBe('Forslag 1 er godkjent.'));
+    fireEvent.click(nesteKnapp());
+    expect(screen.getByRole('status').textContent).toBe('Forslag 1 er godkjent.');
+    expect(aktivNr()).toBe('Aktivt forslag 3 av 4');
+    expect(document.activeElement).toBe(screen.getByRole('heading', { level: 2, name: 'Aktivt forslag 3 av 4' }));
+  });
+});

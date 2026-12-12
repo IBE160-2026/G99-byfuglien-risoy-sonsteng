@@ -150,6 +150,16 @@ export function nesteUbehandlede(t: Pick<GjennomgangTilstand, 'forslag' | 'behan
 }
 
 /**
+ * «Neste» (P05): the next unprocessed suggestion after the given one, else the first unprocessed one,
+ * never the given one itself; undefined when no other is left.
+ */
+export function nesteAndreUbehandlede(t: Pick<GjennomgangTilstand, 'forslag' | 'behandling'>, fraId: number): number | undefined {
+  const indeks = t.forslag.findIndex((f) => f.id === fraId);
+  const ubehandlet = (f: Aktivitetsforslag) => f.id !== fraId && (t.behandling[f.id] ?? 'ubehandlet') === 'ubehandlet';
+  return (t.forslag.slice(indeks + 1).find(ubehandlet) ?? t.forslag.find(ubehandlet))?.id;
+}
+
+/**
  * The shape Story 3.7b needs (`GjennomgangForslag` in client/src/fullforing/regler.ts):
  * every suggestion in order, with its status and the current values, dates as ISO or null.
  */

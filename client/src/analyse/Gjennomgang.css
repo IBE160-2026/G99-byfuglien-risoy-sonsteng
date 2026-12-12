@@ -245,3 +245,8 @@
   border-radius: var(--radius-md);
   white-space: pre-wrap;
 }
+
+/* The reason «Neste» is unavailable (P05), under the buttons; the margin above keeps it clear of them. */
+.aktivt-forslag__neste-arsak {
+  margin: var(--space-2) 0 0;
+}

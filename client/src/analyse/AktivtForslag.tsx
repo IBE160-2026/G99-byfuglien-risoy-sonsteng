@@ -17,6 +17,7 @@ import { SKJEMAREKKEFOLGE } from '../aktivitet/feltvisning';
 import { Kategorifelt } from '../aktivitet/felter/Kategorifelt';
 import { Merknadsfelt } from '../aktivitet/felter/Merknadsfelt';
 import { Tekstfelt } from '../aktivitet/felter/Tekstfelt';
+import { Chevron } from '../felles/Chevron';
 import type { EtterMuseslipp } from '../felles/useEtterMuseslipp';
 import { utilgjengelig } from '../felles/utilgjengelig';
 import { Behandlingsikon } from './Behandlingsikon';
@@ -35,6 +36,7 @@ import {
   endreFelt,
   forlatFelt,
   godkjenn,
+  nesteForslag,
   type Behandling,
   type Gjennomgangsendring,
 } from './gjennomgangstilstand';
@@ -58,15 +60,18 @@ export interface AktivtForslagEgenskaper {
   /** Today as ÅÅÅÅ-MM-DD, for the date pickers. */
   idag: string;
   onEndre: (endring: Gjennomgangsendring) => void;
+  /** True when another suggestion is unprocessed, so «Neste» has somewhere to go (P05). */
+  harNeste: boolean;
   /** The heading «Aktivt forslag N av M»; it takes the focus after a choice. */
   overskriftRef: Ref<HTMLHeadingElement>;
   /** Owned by F7, which outlives this form: a field left by a press on another suggestion is still marked. */
   etterMuseslipp: EtterMuseslipp;
 }
 
-export function AktivtForslag({ tilstand, behandling, nummer, antall, idag, onEndre, overskriftRef, etterMuseslipp }: AktivtForslagEgenskaper) {
+export function AktivtForslag({ tilstand, behandling, nummer, antall, idag, onEndre, harNeste, overskriftRef, etterMuseslipp }: AktivtForslagEgenskaper) {
   const id = useId();
   const hinderId = `${id}-hinder`;
+  const nesteArsakId = `${id}-neste`;
   const forslagId = tilstand.forslag.id;
   const { redigering } = tilstand;
   const tekst = visningsverdier(tilstand);
@@ -191,7 +196,24 @@ export function AktivtForslag({ tilstand, behandling, nummer, antall, idag, onEn
             <Behandlingsikon type="avvist" />
             Avvis
           </button>
+          {/* P05: leaves this suggestion unprocessed and goes on. Neutral, so it does not compete with the choices. */}
+          <button
+            type="button"
+            className="button button--secondary"
+            {...utilgjengelig(!harNeste ? nesteArsakId : undefined)}
+            onClick={() => {
+              if (harNeste) onEndre(nesteForslag(forslagId));
+            }}
+          >
+            Neste
+            <Chevron retning="hoyre" />
+          </button>
         </div>
+        {!harNeste && (
+          <p className="aktivt-forslag__hinder aktivt-forslag__neste-arsak" id={nesteArsakId}>
+            Ingen andre ubehandlede forslag.
+          </p>
+        )}
       </div>
     </section>
   );
