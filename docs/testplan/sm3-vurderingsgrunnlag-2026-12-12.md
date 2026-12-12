@@ -1,6 +1,6 @@
 # SM-3: vurderingsgrunnlag og modellvalg (12.12.2026)
 
-**Status:** kjøringene er gjennomført; modellvalget er besluttet av gruppen (meddelt av Lars Tellef Risøy 12.12.2026, muntlig avklart med Elias og Sebastian; ikke skriftlig bekreftet av dem). Selve SM-3-vurderingen (testplan §7: «høyst ett felt å rette per forslag i et flertall», feil, variasjon, konsekvenser) skrives av Lars 13.–14.12 på grunnlag av rapportene. Dette dokumentet er grunnlaget, ikke vurderingen. Uavhengig kontroll: Elias.
+**Status 12.12.2026: SM-3-vurderingen er godkjent av Lars Tellef Risøy (testplaneier, faglig eier), se «Faglig vurdering» nederst.** Modellvalget (`claude-sonnet-5-5`) er endelig muntlig godkjent av gruppen (meddelt av Lars; ikke skriftlig bekreftet av Elias og Sebastian). Dette dokumentet er grunnlaget; Elias kontrollerer #69 uavhengig.
 
 ## Oppsett
 `npm run eval` (commit `adf6149`), fasit v0.3 (TEST-01–04, `testdata/eval/`), instruksjon `system.v2`, `effort` medium, `max_tokens` 16 000, frist 120 s. Kandidater: `claude-sonnet-5-5` ($2/$10 per million tokens) og `claude-haiku-5-5` ($0,10/$0,50). Fem kjøringer per dokument og modell = 40 formelle kall; to separate prøvekjøringer (4 kall hver) teller ikke blant dem. Alle 40 kjøringer var vellykkede. Total kostnad ca. $1,30 (Sonnet formell $0,977, Haiku formell $0,112, prøvekjøringer ca. $0,21). Rapporter: `docs/testplan/eval-2026-12-12/` (formelle) og `…/prove/` (prøvekjøringer); bare fiktive data. Rådata kan sammenlignes mot kommandoen i `live-eval-og-teknisk-03-klargjoring.md`.
@@ -39,3 +39,8 @@ Kilde: raden «Funnet forslag med høyst én nødvendig feltendring» i hver rap
 - Hypotesen («et flertall») er oppfylt for Sonnet på det som er funnet (82 %). Regnes aktiviteter modellen ikke fant som ikke rettet, er samlet andel 58 %, men TEST-02 (49 %) og TEST-03 (50 %) er på eller under halvparten.
 - Metodisk svakhet: «funnet» og «ikke funnet» mot fasit er ikke det brukeren ser; brukeren må selv legge til det modellen overser, og det telles ikke som feltendring. Hvilken andel som er riktig mål, avgjør Lars.
 - Vurderingen skal også nevne: variasjon mellom kjøringer (f.eks. TEST-02 funnet 14–19; nødvendige feltendringer 13–16 samlet per kjøring), falsk sikkerhet (1 felt på TEST-04), og at 82 %/58 % er fra fire fiktive dokumenter og én fasit.
+
+## Faglig vurdering (Lars Tellef Risøy, godkjent 12.12.2026)
+- **Hypotesen støttes.** Hovedmålet er at 82 % av identifiserte forslag (266 av 325) krever høyst én nødvendig feltendring; hypotesen om høyst ett felt å rette i et flertall av forslagene er oppfylt.
+- **Vesentlige begrensninger (skal dokumenteres):** mot hele fasiten er andelen 58,5 % (266 av 455), og 71,4 % av fasitens aktiviteter ble identifisert (325 av 455). **Brukeren må kontrollere både aktivitetsforslagene og originaldokumentet.**
+- SM-3-vurderingen er godkjent på dette grunnlaget. Det som gjenstår, er Elias' uavhengige kontroll av #69 og KI-loggkontroll.
