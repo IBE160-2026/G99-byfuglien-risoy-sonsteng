@@ -123,3 +123,23 @@ Rette Elias' fire dokumentasjonsfunn i #31, ferdigstille NFR-6 (#62), kontroller
 ### Åpne punkter
 - Lars: kostnadsgodkjenning for live eval etter prøvekjøring; TEKNISK-03 etter modellvalg og merge av #66.
 - KI-logg for NFR-6-økten (#62) og live eval-klargjøringen (#69) mangler.
+
+## 2026-12-12 kl. 12:00 — Lars Tellef Risøy (fortsettelse: merge og KI-loggutkast)
+
+### Oppgave
+Klargjøre KI-loggutkast for #62 og #69, føre Lars' beslutning 12.12 om kontrast/klikkmål i #31, merge #63 og #68, dokumentere de tre restrisikoene i #67 og starte API-oppsettet for live eval.
+
+### Plan
+- Ikke røre #64, ikke endre Elias' aktive brancher (#67 fikk kommentar i stedet), ingen kostnadsbelagte kall.
+
+### Resultat
+- KI-loggutkast («IKKE KONTROLLERT») pushet på #62-branchen og #69-branchen; prompt mangler for opprinnelige ordre, markert.
+- #31: beslutningen ført, PR satt klar for review, kommentar til Elias.
+- #63 og #68 merget (Lars' autorisasjon 12.12, godkjent, CLEAN, CI grønn).
+- #67: kommentar med Lars' støtte og de to presiseringene (utpakket PDF-innhold; frist og synkront arbeid).
+- #62 ikke merget: venter på KI-loggkontroll. #65 ikke merget: venter på formelle BMAD-porter.
+
+### Åpne punkter
+- Kontroll av KI-loggene i #62 og #69; deretter merge av #62.
+- Gruppebekreftelse av restrisikoene i #67.
+- API-oppsett og kostnadsgodkjenning for live eval; TEKNISK-03.
