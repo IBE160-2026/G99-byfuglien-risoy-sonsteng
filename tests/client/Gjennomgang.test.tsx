@@ -1008,6 +1008,11 @@ describe('Story 3.11 sluttjustering P08: kompakt toppfelt med statusoversikt og 
     expect(h1.getAttribute('tabindex')).toBe('-1');
   });
 
+  it('«Gjennomgang» i overskriften har sidetittelstilen (funn fra kodegjennomgang)', () => {
+    vis(liste(1));
+    expect(screen.getByRole('heading', { level: 1 }).querySelector('.gjennomgang__tittel')!.classList.contains('page-title')).toBe(true);
+  });
+
   it('statusoversikten står rett under overskriften og før meldingen, med ikon og tekst for alle tre statuser og «N av M behandlet»', () => {
     vis(liste(3), undefined, { 1: 'godkjent', 2: 'avvist', 3: 'ubehandlet' });
     const h1 = screen.getByRole('heading', { level: 1 });

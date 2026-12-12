@@ -30,22 +30,20 @@ export function Manedsnavigasjon({ ar, maned, onByttManed, onTilArsvisning }: Ma
   // focus on that button, so repeated key presses keep going (P03).
   const medKnapp = useRef(false);
   const forsteGang = useRef(true);
+  // Whether the last change came from a button, read by the announcement below.
+  const sistMedKnapp = useRef(false);
   useLayoutEffect(() => {
     const iFokus = forsteGang.current || !medKnapp.current;
+    sistMedKnapp.current = !forsteGang.current && medKnapp.current;
     forsteGang.current = false;
     medKnapp.current = false;
     if (iFokus) tittelRef.current?.focus();
   }, [ar, maned]);
-  // The new month is told after a change made with a button, not as the view opens. The region exists
-  // before its text. The title is not announced by the focus then, so the region carries it.
+  // The new month is told only after a change made with a button (the focus stays on the button).
+  // Otherwise the title takes the focus and is read by that, so the region stays quiet.
   const [kunngjort, setKunngjort] = useState('');
-  const forsteKunngjoring = useRef(true);
   useEffect(() => {
-    if (forsteKunngjoring.current) {
-      forsteKunngjoring.current = false;
-      return;
-    }
-    setKunngjort(manedstittel({ ar, maned }));
+    if (sistMedKnapp.current) setKunngjort(manedstittel({ ar, maned }));
   }, [ar, maned]);
   function byttMedKnapp(ny: Maned) {
     medKnapp.current = true;

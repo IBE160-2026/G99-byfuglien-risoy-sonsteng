@@ -133,6 +133,13 @@ describe('månedsnavigasjonen', () => {
     expect(region.textContent).toBe('April 2026');
   });
 
+  it('melder ikke måneden i regionen ved ekstern endring: tittelen får fokus og leses i stedet (funn fra kodegjennomgang)', () => {
+    const { rerender } = render(<Manedsnavigasjon ar={2026} maned={3} onByttManed={() => {}} onTilArsvisning={() => {}} />);
+    rerender(<Manedsnavigasjon ar={2026} maned={4} onByttManed={() => {}} onTilArsvisning={() => {}} />);
+    expect(document.querySelector('.manedsnavigasjon__kunngjoring')!.textContent).toBe('');
+    expect(document.activeElement).toBe(tittel());
+  });
+
   it('går over årsskiftet og tilbake, med fokus på den samme knappen etter hvert bytte (P03)', () => {
     const onByttManed = vi.fn();
     render(<Navigasjon start={{ ar: 2026, maned: 12 }} onByttManed={onByttManed} />);

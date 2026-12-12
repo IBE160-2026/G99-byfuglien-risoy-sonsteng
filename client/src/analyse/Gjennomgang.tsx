@@ -60,7 +60,7 @@ export function Gjennomgang({ tilstand, idag, onEndre, onForkast }: GjennomgangE
       {/* P08: «Gjennomgang» and the file name are told apart (the name is secondary, with a document icon), on one
           line when there is room. The dash is for screen readers, so the heading still reads «Gjennomgang – name». */}
       <h1 className="gjennomgang__overskrift" ref={overskriftRef} tabIndex={-1}>
-        <span className="gjennomgang__tittel">Gjennomgang</span>{' '}
+        <span className="gjennomgang__tittel page-title">Gjennomgang</span>{' '}
         <span className="visuelt-skjult">–</span>{' '}
         <span className="gjennomgang__dokument">
           <svg className="gjennomgang__dokumentikon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
