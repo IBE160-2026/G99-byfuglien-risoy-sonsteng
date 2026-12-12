@@ -24,3 +24,18 @@ Sonnet 5.5 er valgt: eneste kandidat uten feilaktige forslag, lav og stabil fals
 - Fire fiktive dokumenter, én fasit (laget KI-assistert av Lars), fem kjøringer; ingen konfidensgrenser. Resultatene gjelder fiktive dokumenter, ikke ekte.
 - Modellversjon og priser kan endres av leverandøren; prisene er lest fra offisiell dokumentasjon 12.12.2026.
 - «Høyst ett felt å rette» er ikke vurdert av noe menneske ennå (Lars 13.–14.12).
+
+## Hypotesen: høyst ett felt å rette per forslag (beregnet fra rapportene 12.12.2026)
+Kilde: raden «Funnet forslag med høyst én nødvendig feltendring» i hver rapport (summert over fem kjøringer per dokument; «nødvendig feltendring» slik verktøyet definerer den). Beregningen er KI-ens og ikke menneskelig vurdert.
+
+| Dokument | Sonnet: forslag med høyst én endring | Andel av funnede | Andel av fasit (ikke-funnede regnet som ikke OK) | Haiku, andel av funnede |
+|---|---|---|---|---|
+| TEST-01 | 80 av 92 | 87 % | 80 av 100 = 80 % | 82 % |
+| TEST-02 | 59 av 81 | 73 % | 59 av 120 = 49 % | 79 % |
+| TEST-03 | 50 av 62 | 81 % | 50 av 100 = 50 % | 59 % |
+| TEST-04 | 77 av 90 | 86 % | 77 av 135 = 57 % | 76 % |
+| **Samlet** | **266 av 325** | **82 %** | **266 av 455 = 58 %** | **75 %** (264 av 350) |
+
+- Hypotesen («et flertall») er oppfylt for Sonnet på det som er funnet (82 %). Regnes aktiviteter modellen ikke fant som ikke rettet, er samlet andel 58 %, men TEST-02 (49 %) og TEST-03 (50 %) er på eller under halvparten.
+- Metodisk svakhet: «funnet» og «ikke funnet» mot fasit er ikke det brukeren ser; brukeren må selv legge til det modellen overser, og det telles ikke som feltendring. Hvilken andel som er riktig mål, avgjør Lars.
+- Vurderingen skal også nevne: variasjon mellom kjøringer (f.eks. TEST-02 funnet 14–19; nødvendige feltendringer 13–16 samlet per kjøring), falsk sikkerhet (1 felt på TEST-04), og at 82 %/58 % er fra fire fiktive dokumenter og én fasit.
