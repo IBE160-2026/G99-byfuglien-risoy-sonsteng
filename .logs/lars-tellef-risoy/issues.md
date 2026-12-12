@@ -290,3 +290,4 @@
 - [ ] 2026-12-12 [samlet-ferdigstilling-58-a1](968-2026-12-11-samlet-ferdigstilling-58-a1.md) — Draft-PR #65 (1.3 done, 1.4 review) er statiske reviews fra én agent; krever bekreftelse av en reviewer. 2.1–2.4, 2.6 og 4.1 gjenstår for formell BMAD-ferdigstilling
 - [ ] 2026-12-12 [samlet-ferdigstilling-58-a1](968-2026-12-11-samlet-ferdigstilling-58-a1.md) — Godkjenne #19, #30, #51, #62; Elias reviewer #31, #62, #63; Sebastian #61
 - [ ] 2026-12-12 [samlet-ferdigstilling-58-a1](968-2026-12-11-samlet-ferdigstilling-58-a1.md) — live eval: Lars godkjenner kostnad og modellvalg (anbefalt haiku-5-5 + sonnet-5-5, 40 kall); deretter TEKNISK-03 manuelt
+- [ ] 2026-12-12 [samlet-ferdigstilling-58-a1](968-2026-12-11-samlet-ferdigstilling-58-a1.md) — KI-logg mangler for NFR-6-økten (#62) og live eval-klargjøring (#69); gruppen avgjør de tre restrisikoene i #67

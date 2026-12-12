@@ -105,3 +105,21 @@ Sluttføring etter nattøkten: sjekke endringer fra Elias og Sebastian, legge NF
 ### Åpne punkter
 - Lars: endelig godkjenning av NFR-6 og #62; kostnadsgodkjenning for live eval og valg av modeller.
 - TEKNISK-03 manuelt etter modellvalg (og etter at #66 er merget).
+
+## 2026-12-12 kl. 10:00 — Lars Tellef Risøy (fortsettelse: #31-funn, NFR-6 godkjent, live eval)
+
+### Oppgave
+Rette Elias' fire dokumentasjonsfunn i #31, ferdigstille NFR-6 (#62), kontrollere merge-beredskap, presentere restrisikoene fra #67 og klargjøre live eval (Haiku + Sonnet, 40 kall) og TEKNISK-03.
+
+### Plan
+- Gjenbruke eksisterende testbevis; ingen nye målinger eller tester.
+- Ingen merge og ingen kostnadsbelagte kall.
+
+### Resultat
+- #31: `5b1afad` (23 rader med feil celleantall rettet, tomme resultatceller ført IG med begrunnelse i ny 1.7, AM-forbehold lukket, avsnitt 6 og axe-core 4.14.1 ført, utdatert status rettet, NFR-6 ført i avsnitt 9). Kommentar lagt på PR-en; venter på Elias' ny review.
+- #62: status satt til godkjent av Lars/Elias; CI kjørte på ny commit.
+- #69 (draft): live eval-beslutning og stegvis API-oppsett.
+
+### Åpne punkter
+- Lars: kostnadsgodkjenning for live eval etter prøvekjøring; TEKNISK-03 etter modellvalg og merge av #66.
+- KI-logg for NFR-6-økten (#62) og live eval-klargjøringen (#69) mangler.
