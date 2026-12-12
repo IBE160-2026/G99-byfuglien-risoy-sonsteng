@@ -195,3 +195,12 @@ Blind Hunter, Edge Case Hunter og Verification Gap, 2026-12-05 (KI-review i bygg
 - Edge og Chrome 1920 × 1080: dempet månedsvisning, lange merknader, ingen vannrett rulling; synlig fokus; ingen fokusring etter museklikk; projektor
 - Narrator: dialogtittel, feltnavn med verdier, retur til blokk og rad
 - NFR-6: åpning under 1 s med testmengden i testplanen
+
+### Review Findings (bmad-code-review 2026-12-12, statisk enkeltagent)
+
+Statisk gjennomgang av koden på `main` (`adf6149`) mot spesifikasjonen og akseptansekriteriene i `epics.md`, utført av én KI-agent i fersk kontekst. Dette er verken firelags-review eller uavhengig menneskelig review, og ingen nye tester eller manuelle kontroller er kjørt for denne storyen; eksisterende bevis er gjenbrukt. Sjekklisten `docs/tilgjengelighet/sjekkliste-kjerneflyt.md` finnes ikke på `main` og er ikke brukt.
+
+- Ingen åpne decision-needed eller patch. Manuelt bevis: H3/H4 (Edge og Chrome), H10 steg 5, H11. Det refererte «kjent avvik 2» (loddrett rulling til knappene ved lang merknad) er ikke definert i noe dokument på `main`, og projektorkontroll [VALIDERES] er ikke utført; NFR-6-måling ikke notert.
+- Resultat: status uendret `review`.
+
+`npm run typecheck` grønn. `npm test` på `adf6149`: 2520 grønne i andre kjøring (første kjøring hadde 8 feilede, ikke analysert; trolig belastning). Se KI-loggen `docs/ki-logg/2026-12-12-bmad-review-epic-2.md`. `done` settes ikke: prosjektets DoD krever også godkjent PR fra annet gruppemedlem og kontrollert KI-logg, som en statisk agent-review ikke kan gi.

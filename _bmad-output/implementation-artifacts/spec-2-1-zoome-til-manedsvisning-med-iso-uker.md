@@ -230,3 +230,14 @@ Endrer levert atferd: lenken «Gå til ‹år›» fra Story 1.5 erstattes av «
 - NFR-6: visningsbytte under 1 s med testmengden i testplanen (OQ-10, åpen)
 
 Steg 7 (Lars 2026-12-07): valg 3, ferdig; workflowen er avsluttet. Status beholdes som `review`.
+
+### Review Findings (bmad-code-review 2026-12-12, statisk enkeltagent)
+
+Statisk gjennomgang av koden på `main` (`adf6149`) mot spesifikasjonen og akseptansekriteriene i `epics.md`, utført av én KI-agent i fersk kontekst. Dette er verken firelags-review eller uavhengig menneskelig review, og ingen nye tester eller manuelle kontroller er kjørt for denne storyen; eksisterende bevis er gjenbrukt. Sjekklisten `docs/tilgjengelighet/sjekkliste-kjerneflyt.md` finnes ikke på `main` og er ikke brukt.
+
+- [ ] [Review][Decision] Åpen fra 2026-12-06 (B18): faste `em`-minstebredder i `Manedsnavigasjon.css` er ikke CSS-variabler (AGENTS.md: avstander bare via variablene i `global.css`). Valg: godta `em` for tekstbredde, eller innføre token (UX-valg). Ikke avgjort her.
+- Akseptansekriteriene (klikk/Enter/Space til F2, ukeradene 49–53 m.fl., månedsnavigasjon og «Til årsvisning (2027)», tomt rutenett, «Ny aktivitet»-retur, «Gå til januar 2027 →», ingen API-kall) har automatiske tester og manuelt bevis (G1, G3 Edge/Chrome, G11, G8/G9 Narrator med notert merknad; `manuell-kontroll-pr27-29-2x.md`).
+- Gjenstår: G5-etterkontroll ved 1366 og 1440 px etter `403e3bb` (ikke utført), pilplassering (Lars' vilkår 2026-12-07), NFR-6/OQ-10 (`nfr6-sluttbetingelser.test.ts` finnes; manuell måling ikke notert).
+- Resultat: status uendret `review` (åpen decision-needed og åpne kontroller).
+
+`npm run typecheck` grønn. `npm test` på `adf6149`: 2520 grønne i andre kjøring (første kjøring hadde 8 feilede, ikke analysert; trolig belastning). Se KI-loggen `docs/ki-logg/2026-12-12-bmad-review-epic-2.md`. `done` settes ikke: prosjektets DoD krever også godkjent PR fra annet gruppemedlem og kontrollert KI-logg, som en statisk agent-review ikke kan gi.

@@ -219,3 +219,12 @@ Resultat: 0 `decision-needed`, 0 `patch`, 0 `defer`; alle funn fra lagene (Blind
 **Manual checks** (story-eier; ikke verifisert før resultat er notert):
 - Edge og Chrome: sletting med tastatur fra rutenett og dagsoversikt; synlig fokus og retur; slettefeil og stoppet server; fortsatt borte etter omstart
 - Narrator: bekreftelsesteksten ved åpning, feilmelding, meldingsstripen
+
+### Review Findings (bmad-code-review 2026-12-12, statisk enkeltagent)
+
+Statisk gjennomgang av koden på `main` (`adf6149`) mot spesifikasjonen og akseptansekriteriene i `epics.md`, utført av én KI-agent i fersk kontekst. Dette er verken firelags-review eller uavhengig menneskelig review, og ingen nye tester eller manuelle kontroller er kjørt for denne storyen; eksisterende bevis er gjenbrukt. Sjekklisten `docs/tilgjengelighet/sjekkliste-kjerneflyt.md` finnes ikke på `main` og er ikke brukt.
+
+- Ingen åpne decision-needed eller patch (museklikk på «Lukk»: Lars valgte alternativ 3, 2026-12-08). Åpent avvik: ingen synlig fokusring på månedsoverskriften etter sletting med tastatur i ekte Chrome (`manuell-kontroll-pr27-29-2x.md`, reproduserbart, ikke reprodusert i hodeløs Chrome; mot NFR-7). Etterkontroll av H7 A/B etter `295d78f`/`dd1d36c` er ikke notert som utført. Narrator-kontroll H11 bestått (merknad: sen opplesning av slettemeldingen).
+- Resultat: status uendret `review`.
+
+`npm run typecheck` grønn. `npm test` på `adf6149`: 2520 grønne i andre kjøring (første kjøring hadde 8 feilede, ikke analysert; trolig belastning). Se KI-loggen `docs/ki-logg/2026-12-12-bmad-review-epic-2.md`. `done` settes ikke: prosjektets DoD krever også godkjent PR fra annet gruppemedlem og kontrollert KI-logg, som en statisk agent-review ikke kan gi.

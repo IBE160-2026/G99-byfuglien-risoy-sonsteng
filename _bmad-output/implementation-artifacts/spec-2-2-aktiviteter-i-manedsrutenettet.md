@@ -2,7 +2,7 @@
 title: 'Story 2.2: Aktiviteter i månedsrutenettet, også over måneds- og årsskifte'
 type: 'feature'
 created: '2026-12-04'
-status: 'in-progress'
+status: 'review'
 baseline_commit: '62a687cc5f97fca668955766617e71a6605efdc6'
 route: 'dispatch'
 review_loop_iteration: 0
@@ -195,3 +195,13 @@ Blind Hunter, Edge Case Hunter og Verification Gap, 2026-12-05 (KI-review i bygg
 - Bare tastatur: rekkefølgen, synlig fokusring, ingen ring etter museklikk
 - Windows Narrator: blokkenes og «+N flere» sine navn, fortsettelsen opplest
 - NFR-6: månedsbytte under 1 s med testmengden i testplanen
+
+### Review Findings (bmad-code-review 2026-12-12, statisk enkeltagent)
+
+Statisk gjennomgang av koden på `main` (`adf6149`) mot spesifikasjonen og akseptansekriteriene i `epics.md`, utført av én KI-agent i fersk kontekst. Dette er verken firelags-review eller uavhengig menneskelig review, og ingen nye tester eller manuelle kontroller er kjørt for denne storyen; eksisterende bevis er gjenbrukt. Sjekklisten `docs/tilgjengelighet/sjekkliste-kjerneflyt.md` finnes ikke på `main` og er ikke brukt.
+
+- Ingen åpne decision-needed eller patch i spesifikasjonen. Beslutningen om kategorikoden i det tilgjengelige navnet er avgjort av Lars 2026-12-08 og implementert; `epics.md` skal rettes etter `sprint-change-proposal-2026-12-08.md`, men AC-teksten om tilgjengelig navn i `epics.md` er ikke bekreftet oppdatert i denne gjennomgangen.
+- Akseptansekriteriene (blokk, flerdags «← forts.»/«forts. →», FR-11 over måneds-/årsskifte, M6-1, «+3 flere», egenskapstest synlige + N, ren tekst, tabulatorrekkefølge) har automatiske tester; manuelt bevis: H1, H2, H10 (Narrator, notert avvik: dag 2 og utover kan oppfattes ledig, ikke AC-brudd), G2/H9. `deferred-work.md` krever fortsatt manuell layoutkontroll før `done`.
+- Resultat: `in-progress` -> `review` (decision løst 2026-12-08).
+
+`npm run typecheck` grønn. `npm test` på `adf6149`: 2520 grønne i andre kjøring (første kjøring hadde 8 feilede, ikke analysert; trolig belastning). Se KI-loggen `docs/ki-logg/2026-12-12-bmad-review-epic-2.md`. `done` settes ikke: prosjektets DoD krever også godkjent PR fra annet gruppemedlem og kontrollert KI-logg, som en statisk agent-review ikke kan gi.

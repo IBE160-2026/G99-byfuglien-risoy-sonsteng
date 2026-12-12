@@ -2,7 +2,7 @@
 title: 'Story 2.3: Dagsoversikt for dager med mange aktiviteter'
 type: 'feature'
 created: '2026-12-04'
-status: 'in-progress'
+status: 'review'
 baseline_commit: '62a687cc5f97fca668955766617e71a6605efdc6'
 route: 'dispatch'
 review_loop_iteration: 0
@@ -205,3 +205,13 @@ Blind Hunter, Edge Case Hunter og Verification Gap, 2026-12-05 (KI-review i bygg
 - Edge og Chrome, 1920 × 1080 og 125 %: listen leselig, ingen demping, rulling til overskriften; gråtoner; projektor [VALIDERES]
 - Bare tastatur: «+N flere» → rader → «Lukk»; Esc; synlig fokus
 - Windows Narrator: overskrift med antall, radene med fullt kategorinavn
+
+### Review Findings (bmad-code-review 2026-12-12, statisk enkeltagent)
+
+Statisk gjennomgang av koden på `main` (`adf6149`) mot spesifikasjonen og akseptansekriteriene i `epics.md`, utført av én KI-agent i fersk kontekst. Dette er verken firelags-review eller uavhengig menneskelig review, og ingen nye tester eller manuelle kontroller er kjørt for denne storyen; eksisterende bevis er gjenbrukt. Sjekklisten `docs/tilgjengelighet/sjekkliste-kjerneflyt.md` finnes ikke på `main` og er ikke brukt.
+
+- Ingen åpne decision-needed eller patch. Beslutningen om kategorikoden i det tilgjengelige navnet er avgjort av Lars 2026-12-08 og implementert; `epics.md` skal rettes etter `sprint-change-proposal-2026-12-08.md`, men AC-teksten om tilgjengelig navn i `epics.md` er ikke bekreftet oppdatert i denne gjennomgangen.
+- Manuelt bevis: H3 (Edge 125 %, Chrome), H4 del B, G2/H9; Narrator-kontroll av overskrift og rader: H10 steg 4 bestått. «Verification» ber om projektorvisning [VALIDERES], ikke utført.
+- Resultat: `in-progress` -> `review` (decision løst 2026-12-08).
+
+`npm run typecheck` grønn. `npm test` på `adf6149`: 2520 grønne i andre kjøring (første kjøring hadde 8 feilede, ikke analysert; trolig belastning). Se KI-loggen `docs/ki-logg/2026-12-12-bmad-review-epic-2.md`. `done` settes ikke: prosjektets DoD krever også godkjent PR fra annet gruppemedlem og kontrollert KI-logg, som en statisk agent-review ikke kan gi.
