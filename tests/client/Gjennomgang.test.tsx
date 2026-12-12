@@ -981,12 +981,13 @@ describe('Story 3.11 sluttjustering P05: «Neste»-knappen', () => {
     expect(nesteKnapp().getAttribute('aria-disabled')).toBe('true');
   });
 
-  it('endrer ikke meldingen, og gir fokus til overskriften for det nye aktive forslaget', async () => {
+  it('tømmer meldingen om forrige valg (gjelder et annet forslag nå) uten ny kunngjøring, og gir fokus til overskriften for det nye aktive forslaget', async () => {
     vis(liste());
     fireEvent.click(godkjennKnapp());
     await waitFor(() => expect(screen.getByRole('status').textContent).toBe('Forslag 1 er godkjent.'));
     fireEvent.click(nesteKnapp());
-    expect(screen.getByRole('status').textContent).toBe('Forslag 1 er godkjent.');
+    expect(screen.getByRole('status').textContent).toBe('');
+    expect(statustekst()).toContain('1 godkjent');
     expect(aktivNr()).toBe('Aktivt forslag 3 av 4');
     expect(document.activeElement).toBe(screen.getByRole('heading', { level: 2, name: 'Aktivt forslag 3 av 4' }));
   });
@@ -1057,6 +1058,8 @@ describe('Story 3.11 sluttjustering P08: kompakt toppfelt med statusoversikt og 
 
   it('er lav og kompakt: 4 px linje fra tokens, uten ramme eller stor boks, og lange navn brytes', () => {
     expect(css).toMatch(/\.gjennomgangsteller__fremdrift\s*\{[^}]*height: 4px/);
+    // The track has an outline so it keeps contrast against the background (a11y review 12.12).
+    expect(css).toMatch(/\.gjennomgangsteller__fremdrift\s*\{[^}]*border: 1px solid var\(--color-text-muted\)/);
     expect(css).toMatch(/\.gjennomgangsteller__del--godkjent\s*\{\s*background: var\(--color-status-approved-text\)/);
     expect(css).toMatch(/\.gjennomgangsteller__del--avvist\s*\{\s*background: var\(--color-status-rejected-text\)/);
     expect(/\.gjennomgangsteller\s*\{([^}]*)\}/.exec(css)?.[1]).not.toMatch(/border|padding/);

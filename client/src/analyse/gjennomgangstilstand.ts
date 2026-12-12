@@ -159,5 +159,9 @@ export const nesteForslag =
   (fraId: number): Gjennomgangsendring =>
   (t) => {
     const neste = nesteAndreUbehandlede(t, fraId);
-    return neste === undefined ? t : { ...t, aktivId: neste, fokusmal: 'aktivt-forslag' };
+    // The message of the last choice is about another suggestion now: its text is cleared (same nr, so the
+  // region is not announced again), and the status line stays the only record (a11y review, 12.12).
+    return neste === undefined
+      ? t
+      : { ...t, aktivId: neste, fokusmal: 'aktivt-forslag', kunngjoring: t.kunngjoring === null ? null : { ...t.kunngjoring, tekst: '' } };
   };

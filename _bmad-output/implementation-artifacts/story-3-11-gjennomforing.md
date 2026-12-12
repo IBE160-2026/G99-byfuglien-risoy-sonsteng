@@ -132,3 +132,33 @@ Gjenstår, og krever menneske (obligatoriske kontrollpunkter i workflowene): (1)
 ### Prosessstatus
 
 `bmad-build` og `bmad-code-review` er fortsatt ikke kjørt som formelle workflows (se kap. 8). Uavhengig kodegjennomgang av P01–P08 se kap. 10.
+
+## 10. Uavhengige kontroller 12.12.2026 (fersk agent, kodelesing; ikke menneskelig test)
+
+Fire agenter i fersk kontekst gjorde skrivebeskyttede analyser. De er **statisk kodelesing og beregning**, ikke nettleser-, skjermleser- eller menneskelig testing. Rapportene er ikke committet (lokale arbeidsfiler); funnene er ført her.
+
+### Kodegjennomgang av P01–P08 (se kap. 9)
+Ingen kritiske. Rettet i `886d3b8`: F7-overskriften manglet `page-title`; månedsmeldingen ble lest dobbelt ved ekstern endring. De fem mindre funnene er vurdert:
+
+| Funn | Vurdering | Tiltak |
+|---|---|---|
+| `medKnapp` kan bli stående `true` | Ikke reelt i dag (`flyttManed` gir alltid ny måned); skjørt hvis forelder senere avviser et bytte | Akseptert begrensning |
+| StrictMode kjører effekter to ganger | Bare dev ved mount, lik oppførsel | Ikke et problem |
+| Gammel melding synlig etter «Neste» | Reelt, lavt: «Forslag N er godkjent.» sto over et annet forslag | **Rettet:** `nesteForslag` tømmer teksten (samme `nr`, ingen ny opplesning); test oppdatert |
+| Lav kontrast på fremdriftslinjens spor (`#BDBDBD`, 1,88:1 mot hvit) | Dekorativ (`aria-hidden`, teksten bærer informasjonen), men nesten usynlig på projektor | **Rettet:** 1 px kant i `--color-text-muted`; ingen ny token |
+| Teller ikke lenger live-region | Akseptabel (UX-09, én kunngjøring). `EXPERIENCE.md` lister «gjennomgangsindikator» som aria-live, og koden har ingen aria-live der: **spesifikasjon og kode bør avklares** (til Sebastian) | Åpent |
+
+### Tilgjengelighet (NFR-7), kodelesing og kontrastberegning
+- Ingen kodefeil som bryter NFR-7 funnet (tastaturflyt, Tab-rekkefølge, fokusstyring, tilgjengelige navn/2.5.3, semantikk, feltmerking, farge ikke eneste bærer). Alle tekstkombinasjoner ≥ 4,5:1 (laveste 7,1:1). Fokusring 4,59:1 på hvit, 4,20:1 på panel. Klikkflater er 44 px i CSS, **ikke målt**. Årshjulets sektorer bryter 2.5.3 (kjent, uendret).
+- PR #31 er bare dokumentasjon (ingen `client/`-endring); kontrollene i sjekklisten (axe, klikkmål, Narrator, Chrome/Edge) er gjort på bygg **før** 3.11 og dekker ikke P01–P08. F1-01, F1-04, F1-08 er utdaterte; F1, F2, F7 og F8 må kjøres på nytt på sluttbygget.
+- Årsvelgeren annonserer ikke nytt år (månedsvelgeren gjør det nå); test med Narrator før eventuell endring. F7 har ingen media-query under ca. 900 px (ikke vist i nettleser).
+- Krever menneske/ekte skjermleser: Narrator på `Statusomrade` (remountes per valg), piltaster i oversikten, klikkmål/axe på 3.11-bygget, fokusring på projektor, F7 ved 960 px og 125 %.
+
+### README og Story 3.9 (PR #30)
+README på denne branchen er ikke sensorklar (ingen «Til sensor»-blokk, ingen kjerneflyt). README i #30 dekker nesten alle 3.9-kriteriene, og kommandoer, Node-versjoner, port, variabler og testdokumenter stemmer med koden. **Etter 3.11 er kjerneflyten delvis foreldet:** steg 4 sier «Gå til oppsummering», men F8 åpnes nå automatisk (UX-08); «Neste ›» og «? Usikker»-merkingen er ikke nevnt; statuslinjen nevner «PR #58». Mangler: problem/MVP-omfang, samlet «Kjente begrensninger»-liste og «Feilsøking»-tabell. Ekstern C-5 er ikke gjennomført (planlagt 12.–13.12, Elias). Sensorveiledningen for IBE160 finnes ikke i repoet (omtaler i `tilbakemelding-product-brief.md` og `2026-12-07-nattokt.md`); kriteriene og vektene (30/20/15/10/10/10/5) er hentet fra Lars' mandat.
+
+### Repo-hygiene og sikkerhet
+Ingen alvorlige funn: ingen ekte nøkler i dagens tre (treff er falske testverdier), `.env` og `data/` aldri committet, `.env.example` har tomme verdier, ingen `dangerouslySetInnerHTML`, ingen hex/rgb utenfor `global.css`, oransje bare til fokus, `client/` importerer ikke fra `server/`. Bør rettes (ikke gjort, berører avhengigheter/konfig eller andres arbeid): `date-fns` ligger i `package.json` men er ikke i bruk; `.gitattributes` mangler `*.docx binary`; `.claude/scheduled_tasks.lock` er ikke ignorert; `testdata/demo/*.json` og `eval/KJENTE-BEGRENSNINGER.md` mangler `FIKTIV`; 3 ødelagte lenker i `docs/ki-logg/2026-11-12-ux-html-mocker.md`. Ikke sjekket: innholdet i PDF/DOCX-testdokumentene, historikken linje for linje.
+
+### SM-2-kryssliste (PR #51) mot PRD
+Alle 30 FR, 10 NFR og 8 C står i krysslisten (48 krav), men: Resultat-kolonnen er tom (ingen rad signert); **Story 3.11 er ikke ført**, og alle bevis gjelder bygget før 3.11; flere «Tester»-henvisninger peker på filer som ikke er tester (`planeksempler.ts`, `manifest-kontroll.ts`, `kontrolldokumenter.ts`, `merkekontroll.ts`); FR-25/26 hviler på `server/review.test.ts`, mens riktig bevis for klientregelen er `FullforingIApp.test.tsx`, `fullforing/regler.test.ts` og `oppsummering.test.tsx`; FR-13 viser til V-01–V-04 som «ikke prøvd 11.12» i sjekklisten (kontrollen er altså ikke gjort); krysslisten er regenerert mot main `f5231db` (nå `adf6149`). **Bevis utdatert av 3.11:** NFR-6 (målt før 3.11; rekjøring etter integrering), NFR-7/8 (se over), NFR-4 (UX-02 har omskrevet valideringsmeldingene), FR-21 (teller flyttet, P04), FR-26 (UX-08). FR-17/23 er funksjonelt uendret (`valider-semantikk.test.ts`). Klassifiseringen (full / delvis / ikke verifisert / blokkert) i rapporten er gjort på test-tittel-nivå, med stikkprøver av innhold; ingen rad er gruppesignert. Anbefaling: oppdater #51 etter at #30/#31 og 3.11 er integrert, og før 3.11 inn i krysslisten.
