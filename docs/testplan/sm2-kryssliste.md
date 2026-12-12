@@ -70,14 +70,14 @@ Grunnlag: hvilke stories som er merget på `main` (alle unntatt 3.9 og 3.10, som
 | --- | --- | --- |
 | FR-1 | Verifisert (automatisk) | Alle stories merget og tester nevner kravet |
 | FR-2 | Verifisert (automatisk) | Alle stories merget og tester nevner kravet |
-| FR-3 | Delvis | Alle stories merget; ingen automatisk test funnet ved søk på krav-id |
+| FR-3 | Delvis | Alle stories merget; ingen test nevner krav-id. Kandidattester etter filnavn (innhold ikke kontrollert linje for linje mot kravteksten): tests/client/Aktivitetsdetaljer.test.tsx, useApenAktivitet.test.tsx. Avklares ved kravgjennomgang |
 | FR-4 | Verifisert (automatisk) | Alle stories merget og tester nevner kravet |
 | FR-5 | Verifisert (automatisk) | Alle stories merget og tester nevner kravet |
 | FR-6 | Verifisert (automatisk) | Alle stories merget og tester nevner kravet |
 | FR-7 | Verifisert (automatisk) | Alle stories merget og tester nevner kravet |
 | FR-8 | Verifisert (automatisk) | Alle stories merget og tester nevner kravet |
-| FR-9 | Delvis | Alle stories merget; ingen automatisk test funnet ved søk på krav-id |
-| FR-10 | Delvis | Alle stories merget; ingen automatisk test funnet ved søk på krav-id |
+| FR-9 | Delvis | Alle stories merget; ingen test nevner krav-id. Kandidattester etter filnavn (innhold ikke kontrollert linje for linje mot kravteksten): Arvelger.test.tsx, aktiviteterPerManed.test.ts. Avklares ved kravgjennomgang |
+| FR-10 | Delvis | Alle stories merget; ingen test nevner krav-id. Kandidattester etter filnavn (innhold ikke kontrollert linje for linje mot kravteksten): Manedsvisning.test.tsx, Manedsnavigasjon.test.tsx, Manedsrutenett.test.tsx. Avklares ved kravgjennomgang |
 | FR-11 | Verifisert (automatisk) | Alle stories merget og tester nevner kravet |
 | FR-12 | Delvis | Alle stories merget; ingen automatisk test funnet ved søk på krav-id |
 | FR-13 | Delvis | Alle stories merget og tester nevner kravet; manuell kontroll ikke ført: Sjekklisten V-01–V-04 |
@@ -88,15 +88,15 @@ Grunnlag: hvilke stories som er merget på `main` (alle unntatt 3.9 og 3.10, som
 | FR-18 | Verifisert (automatisk) | Alle stories merget og tester nevner kravet |
 | FR-19 | Verifisert (automatisk) | Alle stories merget og tester nevner kravet |
 | FR-20 | Verifisert (automatisk) | Alle stories merget og tester nevner kravet |
-| FR-21 | Delvis | Alle stories merget; ingen automatisk test funnet ved søk på krav-id |
-| FR-22 | Delvis | Alle stories merget; ingen automatisk test funnet ved søk på krav-id |
-| FR-23 | Delvis | Alle stories merget; ingen automatisk test funnet ved søk på krav-id |
-| FR-24 | Delvis | Alle stories merget; ingen automatisk test funnet ved søk på krav-id |
+| FR-21 | Delvis | Alle stories merget; ingen test nevner krav-id. Kandidattester etter filnavn (innhold ikke kontrollert linje for linje mot kravteksten): Gjennomgang.test.tsx, feltvisning.test.ts. Avklares ved kravgjennomgang |
+| FR-22 | Delvis | Alle stories merget; ingen test nevner krav-id. Kandidattester etter filnavn (innhold ikke kontrollert linje for linje mot kravteksten): Gjennomgang.test.tsx, RedigerAktivitet.test.tsx. Avklares ved kravgjennomgang |
+| FR-23 | Delvis | Alle stories merget; ingen test nevner krav-id. Kandidattester etter filnavn (innhold ikke kontrollert linje for linje mot kravteksten): Gjennomgang.test.tsx, FullforingIApp.test.tsx. Avklares ved kravgjennomgang |
+| FR-24 | Delvis | Alle stories merget; ingen test nevner krav-id. Kandidattester etter filnavn (innhold ikke kontrollert linje for linje mot kravteksten): Gjennomgang.test.tsx, ForkastGjennomgang.test.tsx. Avklares ved kravgjennomgang |
 | FR-25 | Verifisert (automatisk) | Alle stories merget og tester nevner kravet |
 | FR-26 | Verifisert (automatisk) | Alle stories merget og tester nevner kravet |
-| FR-27 | Delvis | Alle stories merget; ingen automatisk test funnet ved søk på krav-id |
+| FR-27 | Delvis | Alle stories merget; ingen test nevner krav-id. Kandidattester etter filnavn (innhold ikke kontrollert linje for linje mot kravteksten): Gjennomgang.test.tsx, feltvisning.test.ts. Avklares ved kravgjennomgang |
 | FR-28 | Verifisert (automatisk) | Alle stories merget og tester nevner kravet |
-| FR-29 | Delvis | Alle stories merget; ingen automatisk test funnet ved søk på krav-id |
+| FR-29 | Delvis | Alle stories merget; ingen test nevner krav-id. Kandidattester etter filnavn (innhold ikke kontrollert linje for linje mot kravteksten): Gjennomgang.test.tsx, FullforingIApp.test.tsx. Avklares ved kravgjennomgang |
 | FR-30 | Verifisert (automatisk) | Alle stories merget og tester nevner kravet |
 | NFR-1 | Verifisert (automatisk) | Alle stories merget og tester nevner kravet |
 | NFR-2 | Verifisert (automatisk) | Alle stories merget og tester nevner kravet |
@@ -128,3 +128,5 @@ Sammendrag (oppdatert 12.12.2026): Verifisert (automatisk) 23, Delvis 25, Avvent
 **Faglig vurdering godkjent av Lars 12.12.2026:** hypotesen støttes (82 % av identifiserte forslag med høyst én nødvendig feltendring). Vesentlige begrensninger som skal dokumenteres: 58,5 % mot hele fasiten og 71,4 % identifiserte aktiviteter; brukeren må kontrollere både forslagene og originaldokumentet. Modellvalget `claude-sonnet-5-5` er endelig muntlig godkjent av gruppen (ikke skriftlig bekreftet av Elias og Sebastian).
 
 **Gjenstår:** uavhengig kontroll av #69 (Elias), KI-loggkontroll for #69, og at vurderingen og begrensningene føres i README (gjort i #69). SM-3 er **evaluert og faglig vurdert/godkjent av testplaneier**, men ikke uavhengig kontrollert.
+
+SM-2 12.12.2026 (selvstendig gjennomgang): statusene over er uendret utover SM-3-, NFR-6- og modellvalg-oppdateringene. Rader merket «ingen test nevner krav-id» skyldes at søket gjelder krav-id i testtekst, ikke at tester mangler; de er ikke gjennomgått testfil for testfil og er ikke oppgradert til verifisert uten bevis.
