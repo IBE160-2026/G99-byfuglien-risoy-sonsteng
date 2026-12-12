@@ -176,3 +176,38 @@ Alle 30 FR, 10 NFR og 8 C står i krysslisten (48 krav), men: Resultat-kolonnen 
 **Faktisk nettlesertest (Claude, automatisert via DevTools-protokollen, ikke menneske):** Chrome (headless, `C:\Program Files\Google\Chrome\Application\chrome.exe`) og Edge, demo-modus, 1920 × 1080, 1366 × 768 og 800 × 900, langt fiktivt filnavn. Resultat i begge: Enter på «Neste kalenderår» beholder fokus på samme knapp (valgt år 2027, fokus «Neste kalenderår, 2028»); tre Enter på «Neste måned» beholder fokus på knappen og live-regionen melder «Juni 2027»; F7: overskrift, statusoversikt «0 godkjent · 0 avvist · 12 ubehandlet · 0 av 12 behandlet», 4 px fremdriftslinje (nå med kant), ingen horisontal overflow ved 800 px, langt filnavn brytes ikke utover siden; «Godkjenn» + «Neste» gir aktivt forslag 3 av 12 og riktig teller; `«Neste»` åpnet ikke F8. Skjermbilder ligger i arbeidskatalogen (ikke committet). **Ikke gjort:** skjermleser, projektor, målt kontrast i nettleser.
 
 **Scenarioer dekket av automatiske komponenttester (ikke nettleser/menneske):** alle forslag avvist (`AutomatiskOppsummering.test.tsx`: F8 viser «0 aktiviteter lagres», «Fullfør og lagre» lagrer ingenting); godkjent forslag med blokkerende feil gir ingen automatisk overgang; retur fra F8 og omgjøring/redigering utløser ikke ny automatisk overgang; «Neste» i ulike kombinasjoner (`Gjennomgang.test.tsx`, blokk P05: hopper over behandlede og aktivt, wrap, sperret når ingen andre, ingen status endret, ingen F8); ingen lagring før «Fullfør og lagre» (`FullforingIApp.test.tsx`). Disse er **ikke** manuelt verifisert av et menneske.
+
+## 13. Integreringskart og leveransesjekkliste (12.12.2026, foreløpig; ikke endelig verifikasjon av main)
+
+**Metode:** `git merge-tree --write-tree` av hver åpen PR-gren mot `origin/planning/ux-polering-2026-12-11` (`a3d0604`) uten å endre noen gren. Kun filkonflikter er sjekket; ingen kombinasjoner er bygget eller testet.
+
+| PR | Kodeendring (client/server/shared/tests/package.json) | Konflikt mot 3.11 |
+|---|---|---|
+| #30 (3.9) , #31 (3.10), #51, #62, #69, #70, #71, #72, #65 | ingen | ingen, **unntatt** #31 og (se under) `sprint-status.yaml` |
+| #66 (4.2 klientfrist) | 2 filer | ingen kodekonflikt; `sprint-status.yaml` |
+| #61, #67 (3.8, 4.3 status/KI-logger) | ingen | `sprint-status.yaml` |
+| #64 (3.11) | 44 filer | – |
+
+Eneste konflikt: linjen(e) for 3.8/3.10/4.2/4.3 i `sprint-status.yaml` mot 3.11-linjen (`in-progress`). Regel i AGENTS.md: bevar siste gyldige, dokumenterte status per story; løs ved ordinær merge, ikke for hånd i strid med workflow. README-konflikt mellom #30 og 3.11 oppstår ikke (3.11 endrer ikke README).
+
+**Foreslått integreringsrekkefølge (anbefaling, krever gruppens beslutning):** (1) #61 → #67 (stablet) og #66, #62, #69, #70 (rene dokumentasjons-/statusendringer, allerede Approve for flere); (2) #30 og #31 (Approve + grønn CI; **etter** at 3.11 er avklart bør README steg 3–5 oppdateres for UX-08/«Neste»/«? Usikker»); (3) #64 (3.11) når Sebastian og gruppen har godkjent og din manuelle kontroll er gjort; (4) #51 (SM-2) **etter** (3), oppdatert med 3.11 og rettede henvisninger (kap. 10); (5) etter siste merge: full regresjon (`npm run typecheck`, `npm test`, `npm run build`), rekjøring av NFR-6, axe/klikkmål/Narrator på sluttbygget, ren klone, ekstern C-5.
+
+**Leveransesjekkliste (kritisk = må før innlevering; ønskelig = bør):**
+
+| # | Punkt | Type | Ansvar / avhengighet | Status 12.12 |
+|---|---|---|---|---|
+| 1 | Sebastian godkjenner UX (P01–P08, UX-01…09); gruppevedtak UX-08/3.11 | Kritisk | Sebastian + gruppen | Ikke gjort |
+| 2 | Lars' manuelle sluttkontroll (skjermleser, kontrast nye elementer, blokkerende feil, alle avvist) | Kritisk | Lars | Delvis (hoveddel gjort av Lars 12.12) |
+| 3 | Formell `bmad-build`/`bmad-code-review` for 3.11 | Kritisk (prosess) | Lars Checkpoint 1; fersk økt | Forberedt (`story-3-11-bmad-oppfolging.md`) |
+| 4 | Merge #30/#31 og oppdatere README steg 3–5 + «Kjente begrensninger» + «Feilsøking» + problem/MVP-avsnitt | Kritisk (sensor) | Eier av #30; Lars | Funn i kap. 10 |
+| 5 | Ekstern C-5, SM-1, SM-4, Safari | Kritisk | Elias | Hos Elias |
+| 6 | Live eval (SM-3, TEKNISK-03) – kostnad må godkjennes | Kritisk | Lars (godkjenning) | Venter |
+| 7 | NFR-6 rekjøres på integrert sluttversjon | Kritisk | Elias/Lars | Utdatert av 3.11 |
+| 8 | SM-2: føre inn 3.11, rette henvisninger, signere rader | Kritisk | Lars (testplan) | Funn i kap. 10, ikke ført |
+| 9 | Tilgjengelighet (axe, klikkmål, Narrator, F1/F2/F7/F8) på sluttbygget | Kritisk | Lars + menneske | Ikke gjort på 3.11-bygget |
+| 10 | KI-logger kontrollert (inkl. utkastet for 12.12) | Kritisk | Lars | Utkast uferdig (prompt 4 delvis) |
+| 11 | Sensorveiledning hentes fra kursets kilde og brukes til siste kontroll | Kritisk | Lars | Finnes ikke i repoet |
+| 12 | Ren klone + `sk-ant`-søk på sluttcommit | Kritisk | Lars/Claude | Intern prøve gjort på `517f6b5` |
+| 13 | `date-fns` ubrukt; `*.docx binary`; `FIKTIV` på `testdata/demo/*.json`; ødelagte lenker i én KI-logg | Ønskelig | Elias (avhengigheter) / Lars | Ikke gjort |
+| 14 | Testkonfigurasjon for belastningsavhengige tester | Ønskelig | Gruppen | Kap. 11 |
+| 15 | Endelig leveransecommit definert, ingen merge før 1–12 er avklart | Kritisk | Gruppen | Ikke avklart |
