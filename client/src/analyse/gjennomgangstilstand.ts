@@ -5,7 +5,15 @@
  */
 import type { Aktivitetsforslag } from '../../../shared/api';
 import type { Feltnavn } from '../../../shared/valider';
-import { erDatofelt, forslagstilstand, hindertekst, nesteUbehandlede, startredigering, type Datofeltnavn } from './gjennomgangsberegning';
+import {
+  erDatofelt,
+  forslagstilstand,
+  hindertekst,
+  nesteAndreUbehandlede,
+  nesteUbehandlede,
+  startredigering,
+  type Datofeltnavn,
+} from './gjennomgangsberegning';
 
 export type Behandling = 'ubehandlet' | 'godkjent' | 'avvist';
 
@@ -141,3 +149,19 @@ export const avvis =
   (id: number): Gjennomgangsendring =>
   (t) =>
     registrer(t, id, 'avvist');
+
+/**
+ * «Neste» (P05): makes the next unprocessed suggestion active without choosing anything for this one. Nothing is
+ * changed but the active suggestion and the focus; the message of the last choice stays. Does nothing when no other
+ * suggestion is unprocessed. It never opens F8: that follows only from a choice (UX-08).
+ */
+export const nesteForslag =
+  (fraId: number): Gjennomgangsendring =>
+  (t) => {
+    const neste = nesteAndreUbehandlede(t, fraId);
+    // The message of the last choice is about another suggestion now: its text is cleared (same nr, so the
+  // region is not announced again), and the status line stays the only record (a11y review, 12.12).
+    return neste === undefined
+      ? t
+      : { ...t, aktivId: neste, fokusmal: 'aktivt-forslag', kunngjoring: t.kunngjoring === null ? null : { ...t.kunngjoring, tekst: '' } };
+  };

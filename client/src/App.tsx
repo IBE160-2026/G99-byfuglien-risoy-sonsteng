@@ -8,7 +8,7 @@ import { NyAktivitetModal } from './aktivitet/NyAktivitetModal';
 import { AnalyseModal } from './analyse/AnalyseModal';
 import { Gjennomgang } from './analyse/Gjennomgang';
 import { Gjennomgangsindikator } from './analyse/Gjennomgangsindikator';
-import { Gjennomgangsteller } from './analyse/Gjennomgangsteller';
+import { skalGaTilOppsummering } from './analyse/automatiskOppsummering';
 import { tilGjennomgangForslag } from './analyse/gjennomgangsberegning';
 import {
   fokusHandtert,
@@ -100,16 +100,37 @@ export function App({ klokke }: AppEgenskaper) {
   const [ventendeStripe, setVentendeStripe] = useState<Stripemelding | null>(null);
   const [analyseApen, setAnalyseApen] = useState(false);
   /** The review of the suggestions from an analysis (AD-2); null when there is none. The plan is never changed by it. */
-  const [gjennomgang, setGjennomgang] = useState<GjennomgangTilstand | null>(null);
-  /** The active suggestion, «Skjul»/«Vis alle forslag», the values, the choices and the focus target change only through this. */
-  const endreGjennomgang = useCallback(
-    (endring: Gjennomgangsendring) => setGjennomgang((g) => (g === null ? g : endring(g))),
-    [],
-  );
+  const [gjennomgang, setGjennomgangTilstand] = useState<GjennomgangTilstand | null>(null);
+  /** The latest review state, also between two events before the next rendering (Story 3.11, UX-08). */
+  const gjennomgangRef = useRef<GjennomgangTilstand | null>(null);
+  const setGjennomgang = useCallback((ny: GjennomgangTilstand | null) => {
+    gjennomgangRef.current = ny;
+    setGjennomgangTilstand(ny);
+  }, []);
+  /** True when F8 was opened by the last choice (UX-08); then it shows what the choice was. */
+  const [oppsummeringsmelding, setOppsummeringsmelding] = useState<string | null>(null);
   /** True when F7 is shown; false in F1/F2 while a review is active. Only a choice of view, not part of the review. */
   const [visGjennomgang, setVisGjennomgang] = useState(false);
   /** True when F8 (the summary) is shown instead of F7. Reset whenever F7 is left or the review ends. */
   const [visOppsummering, setVisOppsummering] = useState(false);
+  /**
+   * The active suggestion, «Skjul»/«Vis alle forslag», the values, the choices and the focus target change only through this.
+   * UX-08: when a choice takes the last unprocessed suggestion and nothing approved must be fixed, F8 opens by itself.
+   * Going back to F7 never opens F8 again, since only a choice can make the number of unprocessed go to 0.
+   */
+  const endreGjennomgang = useCallback((endring: Gjennomgangsendring) => {
+    const fra = gjennomgangRef.current;
+    if (fra === null) return;
+    const til = endring(fra); // `endring` must be pure
+    if (til === fra) return;
+    if (skalGaTilOppsummering(fra, til)) {
+      setOppsummeringsmelding(til.kunngjoring?.tekst ?? null);
+      setGjennomgang({ ...til, kunngjoring: null, fokusmal: null });
+      setVisOppsummering(true);
+    } else {
+      setGjennomgang(til);
+    }
+  }, [setGjennomgang]);
   const iGjennomgang = gjennomgang !== null && visGjennomgang;
   const erF7 = iGjennomgang && !visOppsummering;
   const erF8 = iGjennomgang && visOppsummering;
@@ -139,6 +160,7 @@ export function App({ klokke }: AppEgenskaper) {
   function tilArshjuletFraGjennomgang() {
     setVisGjennomgang(false);
     setVisOppsummering(false);
+    setOppsummeringsmelding(null);
     setVistManed(null);
     setFokusTilHjulet(plan.status === 'klar');
   }
@@ -148,6 +170,7 @@ export function App({ klokke }: AppEgenskaper) {
     setGjennomgang(null);
     setVisGjennomgang(false);
     setVisOppsummering(false);
+    setOppsummeringsmelding(null);
     setVistManed(null);
     setSistBesokt(null);
     setFokusTilHjulet(false);
@@ -164,6 +187,7 @@ export function App({ klokke }: AppEgenskaper) {
     setGjennomgang(null);
     setVisGjennomgang(false);
     setVisOppsummering(false);
+    setOppsummeringsmelding(null);
     setVistManed(null);
     setSistBesokt(null);
     setValgtAr(r.nyttValgtAr);
@@ -283,9 +307,12 @@ export function App({ klokke }: AppEgenskaper) {
             {`Vis alle forslag (${gjennomgang.forslag.length})`}
           </button>
         )}
-        {/* Always visible while a review is active (FR-21). */}
-        {erF7 && <Gjennomgangsteller behandling={gjennomgang.behandling} />}
-        {erF7 && <GaTilOppsummering forslag={tilGjennomgangForslag(gjennomgang)} onGaTil={() => setVisOppsummering(true)} />}
+        {/* The review status (FR-21) stands under the heading in F7 (Story 3.11, P08), always visible there. */}
+        {erF7 && <GaTilOppsummering forslag={tilGjennomgangForslag(gjennomgang)} onGaTil={() => {
+            // A manual open never shows the message of an earlier automatic one (UX-08).
+            setOppsummeringsmelding(null);
+            setVisOppsummering(true);
+          }} />}
         {(gjennomgang?.demoMode ?? demoModus) && <DemoMerke />}
       </header>
       {gjennomgang !== null && !visGjennomgang && (
@@ -320,7 +347,9 @@ export function App({ klokke }: AppEgenskaper) {
             forslag={tilGjennomgangForslag(gjennomgang)}
             valgtAr={valgtAr}
             planFor={plan.status === 'klar' ? plan.aktiviteter : null}
+            sisteMelding={oppsummeringsmelding}
             onTilbake={() => {
+              setOppsummeringsmelding(null);
               setVisOppsummering(false);
               endreGjennomgang((g) => ({ ...g, fokusmal: 'overskrift' }));
             }}
@@ -388,6 +417,7 @@ export function App({ klokke }: AppEgenskaper) {
           onForslag={(resultat) => {
             setGjennomgang(startGjennomgang(resultat, resultat.filnavn));
             setVisOppsummering(false);
+            setOppsummeringsmelding(null);
             setVentendeStripe(null);
             // A message about an earlier review does not belong to this one.
             setStripe((s) => (s && ('forkastet' in s || 'fullfort' in s) ? null : s));

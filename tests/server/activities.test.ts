@@ -131,7 +131,7 @@ describe('GET og POST /api/activities (FR-1, FR-7)', () => {
 
     it('sluttdato før startdato', async () => {
       const feil = await forventAvvist({ ...gyldig, sluttdato: '2026-03-23' }, { sluttdato: 'ugyldig' });
-      expect(FeltfeilDetaljer.parse(feil.details).felt.sluttdato?.arsak).toBe('sluttdato er før startdato');
+      expect(FeltfeilDetaljer.parse(feil.details).felt.sluttdato?.arsak).toBe('Sluttdato kan ikke være før startdato.');
     });
 
     it('merknad på 5 001 tegn', async () => {

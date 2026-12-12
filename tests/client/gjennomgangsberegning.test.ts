@@ -152,12 +152,12 @@ describe('feltarsak', () => {
 
   it('årsaken fra valider(), som i F4', () => {
     const t = start(forslag({ sluttdato: { verdi: '2026-03-20', status: 'ugyldig' } }));
-    expect(feltarsak(ft(t), 'sluttdato')).toEqual({ status: 'ugyldig', arsak: 'sluttdato er før startdato' });
+    expect(feltarsak(ft(t), 'sluttdato')).toEqual({ status: 'ugyldig', arsak: 'Sluttdato kan ikke være før startdato.' });
   });
 
   it('manglende verdi', () => {
     const t = start(forslag({ ansvarsomrade: { verdi: '', status: 'manglende' } }));
-    expect(feltarsak(ft(t), 'ansvarsomrade')).toEqual({ status: 'manglende', arsak: 'ansvarsområde er ikke fylt ut' });
+    expect(feltarsak(ft(t), 'ansvarsomrade')).toEqual({ status: 'manglende', arsak: 'Manglende ansvarsområde – fyll inn.' });
   });
 
   it('ugyldig dato gir samme årsak som i F4, og forslaget endres ikke', () => {
@@ -166,7 +166,7 @@ describe('feltarsak', () => {
     const t = start(f);
     expect(feltarsak(ft(t), 'startdato')).toEqual({
       status: 'ugyldig',
-      arsak: 'datoen må være en ekte dato skrevet som dd.mm.åååå',
+      arsak: 'Ugyldig startdato – angi en gyldig dato (dd.mm.åååå).',
     });
     expect(f).toEqual(før);
   });
@@ -178,7 +178,7 @@ describe('feltarsak', () => {
         sluttdato: { verdi: '2026-03-20', status: 'ugyldig' },
       }),
     );
-    expect(feltarsak(ft(t), 'sluttdato')).toEqual({ status: 'ugyldig', arsak: 'sluttdato er før startdato' });
+    expect(feltarsak(ft(t), 'sluttdato')).toEqual({ status: 'ugyldig', arsak: 'Sluttdato kan ikke være før startdato.' });
     expect(feltarsak(ft(t), 'startdato')).toBeUndefined();
   });
 
@@ -186,13 +186,13 @@ describe('feltarsak', () => {
     const t = start(forslag({ merknader: { verdi: 'a'.repeat(5_007), status: 'ugyldig' } }));
     expect(feltarsak(ft(t), 'merknader')).toEqual({
       status: 'ugyldig',
-      arsak: '7 tegn for mye. Kort ned teksten eller fjern merknaden. Teksten forkortes ikke automatisk.',
+      arsak: 'Merknaden er 7 tegn for lang – kort ned eller fjern den. Den forkortes ikke automatisk.',
     });
   });
 
   it('KI-status «manglende» på et uendret felt gjelder, også når valider() ikke finner noe (uten årsak)', () => {
     const t = start(forslag({ tittel: { verdi: 'Skytedag', status: 'manglende' } }));
-    expect(feltarsak(ft(t), 'tittel')).toEqual({ status: 'manglende', arsak: '' });
+    expect(feltarsak(ft(t), 'tittel')).toEqual({ status: 'manglende', arsak: 'Manglende tittel – fyll inn.' });
   });
 });
 
@@ -223,7 +223,7 @@ describe('effektivStatus og erEndret (3.5)', () => {
     const t = start(forslag({ tittel: { verdi: 'X', status: 'usikker' } }));
     expect(effektivStatus(ft(endreFelt(1, 'tittel', '')(t)), 'tittel')).toEqual({
       status: 'manglende',
-      arsak: 'tittel er ikke fylt ut',
+      arsak: 'Manglende tittel – fyll inn.',
     });
   });
 
@@ -243,7 +243,7 @@ describe('effektivStatus og erEndret (3.5)', () => {
     expect(erEndret(ft(t), 'startdato')).toBe(false);
     expect(effektivStatus(ft(t), 'startdato')).toEqual({
       status: 'ugyldig',
-      arsak: 'datoen må være en ekte dato skrevet som dd.mm.åååå',
+      arsak: 'Ugyldig startdato – angi en gyldig dato (dd.mm.åååå).',
     });
   });
 

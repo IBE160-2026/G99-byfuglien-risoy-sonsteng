@@ -72,6 +72,11 @@
   gap: var(--space-2);
 }
 
+.felt-gruppe__ikon {
+  display: block;
+  margin: 0 auto;
+}
+
 .felt-gruppe__velgerknapp {
   flex: none;
   width: var(--space-target-min);

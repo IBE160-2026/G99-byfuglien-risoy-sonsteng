@@ -26,7 +26,7 @@ export interface Feltegenskaper {
   onForlat?: (neste: Element | null) => void;
   /**
    * The reason to check a field that is not blocking, such as an uncertain value
-   * from the analysis (Story 3.5): a dashed frame and «? Kontroller: …». Not
+   * from the analysis (Story 3.5): a dashed frame and «? …» with the whole message. Not
    * used in F4.
    */
   kontroll?: string;

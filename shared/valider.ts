@@ -29,8 +29,9 @@ export const FELTNAVN = [
 ] as const satisfies readonly Feltnavn[];
 
 /**
- * Status for one field that must be fixed. `arsak` is Norwegian text that the
- * client shows after «! Må rettes: Ugyldig – » or «! Må rettes: Mangler – ».
+ * Status for one field that must be fixed. `arsak` is the whole Norwegian message
+ * (Story 3.11, UX-02) that the client shows after «! », such as «Manglende tittel – fyll inn.».
+ * It is text only: the status decides what blocks, never the wording.
  */
 export interface Feltfeil {
   status: 'manglende' | 'ugyldig';
@@ -43,6 +44,35 @@ export interface Valideringsresultat {
   gyldig: boolean;
   /** Only fields that must be fixed; empty when the activity is valid. */
   feltstatus: Feltstatuser;
+}
+
+const FELTORD: Record<Feltnavn, string> = {
+  tittel: 'tittel',
+  ansvarsomrade: 'ansvarsområde',
+  startdato: 'startdato',
+  sluttdato: 'sluttdato',
+  kategori: 'kategori',
+  merknader: 'merknad',
+};
+
+const erDato = (felt: Feltnavn) => felt === 'startdato' || felt === 'sluttdato';
+
+/**
+ * The message for a field that must be fixed when no reason is known, such as a status from the analysis
+ * (F7, Story 3.11 UX-02): «Manglende tittel – fyll inn.», «Ugyldig startdato – angi en gyldig dato (dd.mm.åååå).».
+ */
+export function arsakUtenGrunn(felt: Feltnavn, status: Feltfeil['status']): string {
+  if (felt === 'kategori') return 'Manglende kategori – velg kategori.';
+  if (status === 'manglende') return `Manglende ${FELTORD[felt]} – ${erDato(felt) ? 'fyll inn dato.' : 'fyll inn.'}`;
+  if (erDato(felt)) return `Ugyldig ${FELTORD[felt]} – angi en gyldig dato (dd.mm.åååå).`;
+  return `Ugyldig ${FELTORD[felt]} – rett feltet.`;
+}
+
+/** The message for an uncertain field (Story 3.11, UX-02), shown after «? ». */
+export function usikkerTekst(felt: Feltnavn): string {
+  if (felt === 'kategori') return 'Usikker kategori – kontroller forslaget.';
+  if (erDato(felt)) return 'Usikker dato – kontroller mot kilden.';
+  return `Usikker ${FELTORD[felt]} – kontroller mot kilden.`;
 }
 
 /** Empty, or only whitespace (spaces, tabs, line breaks). */
@@ -61,16 +91,16 @@ export interface Valideringsvalg {
 /** The date as ÅÅÅÅ-MM-DD, or the status of a field that must be fixed. */
 function validerDato(
   verdi: string,
-  feltnavn: string,
+  feltnavn: 'startdato' | 'sluttdato',
   datoformat: NonNullable<Valideringsvalg['datoformat']>,
 ): { dato: string } | { feil: Feltfeil } {
-  if (erTom(verdi)) return { feil: { status: 'manglende', arsak: `${feltnavn} er ikke fylt ut` } };
+  if (erTom(verdi)) return { feil: { status: 'manglende', arsak: arsakUtenGrunn(feltnavn, 'manglende') } };
   if (datoformat === 'visning') {
     const dato = tolkVisningsdato(verdi);
     if (dato !== undefined) return { dato };
-    return { feil: { status: 'ugyldig', arsak: 'datoen må være en ekte dato skrevet som dd.mm.åååå' } }; // [FORELØPIG]
+    return { feil: { status: 'ugyldig', arsak: arsakUtenGrunn(feltnavn, 'ugyldig') } };
   }
-  if (!erGyldigDato(verdi)) return { feil: { status: 'ugyldig', arsak: `${feltnavn} er ikke en gyldig dato` } };
+  if (!erGyldigDato(verdi)) return { feil: { status: 'ugyldig', arsak: `Ugyldig ${feltnavn} – angi en gyldig dato.` } };
   return { dato: verdi };
 }
 
@@ -81,9 +111,10 @@ export function formaterAntall(antall: number): string {
 }
 
 /** The status of a required text field that is empty or only whitespace. */
-function manglendeTekst(verdi: string, feltnavn: string): Feltfeil | undefined {
+function manglendeTekst(verdi: string, feltnavn: 'tittel' | 'ansvarsomrade'): Feltfeil | undefined {
   if (!erTom(verdi)) return undefined;
-  const arsak = verdi === '' ? `${feltnavn} er ikke fylt ut` : 'feltet kan ikke bare inneholde mellomrom'; // [FORELØPIG]
+  const arsak =
+    verdi === '' ? arsakUtenGrunn(feltnavn, 'manglende') : `Manglende ${FELTORD[feltnavn]} – fyll inn tekst, ikke bare mellomrom.`;
   return { status: 'manglende', arsak };
 }
 
@@ -92,7 +123,7 @@ export function valider(felter: AktivitetFelter, { datoformat = 'iso' }: Valider
 
   const tittel = manglendeTekst(felter.tittel, 'tittel');
   if (tittel) feltstatus.tittel = tittel;
-  const ansvarsomrade = manglendeTekst(felter.ansvarsomrade, 'ansvarsområde');
+  const ansvarsomrade = manglendeTekst(felter.ansvarsomrade, 'ansvarsomrade');
   if (ansvarsomrade) feltstatus.ansvarsomrade = ansvarsomrade;
 
   const start = validerDato(felter.startdato, 'startdato', datoformat);
@@ -100,18 +131,18 @@ export function valider(felter: AktivitetFelter, { datoformat = 'iso' }: Valider
   const slutt = validerDato(felter.sluttdato, 'sluttdato', datoformat);
   if ('feil' in slutt) feltstatus.sluttdato = slutt.feil;
   if ('dato' in start && 'dato' in slutt && sammenlignDato(slutt.dato, start.dato) < 0) {
-    feltstatus.sluttdato = { status: 'ugyldig', arsak: 'sluttdato er før startdato' };
+    feltstatus.sluttdato = { status: 'ugyldig', arsak: 'Sluttdato kan ikke være før startdato.' };
   }
 
   if (!erKategorikode(felter.kategori)) {
-    feltstatus.kategori = { status: 'manglende', arsak: 'velg en kategori fra listen' };
+    feltstatus.kategori = { status: 'manglende', arsak: arsakUtenGrunn('kategori', 'manglende') };
   }
 
   const forMange = tellTegn(felter.merknader) - MAX_NOTE_CHARS;
   if (forMange > 0) {
     feltstatus.merknader = {
       status: 'ugyldig',
-      arsak: `${formaterAntall(forMange)} tegn for mye. Kort ned teksten eller fjern merknaden. Teksten forkortes ikke automatisk.`,
+      arsak: `Merknaden er ${formaterAntall(forMange)} tegn for lang – kort ned eller fjern den. Den forkortes ikke automatisk.`,
     };
   }
 

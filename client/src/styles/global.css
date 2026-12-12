@@ -30,6 +30,9 @@
   --color-status-uncertain-line: #3E3E3E;
   --color-disabled-text: #4A4A4A;
   --color-disabled-bg: #E6E6E6;
+  --color-status-approved-text: #0F5C2E;
+  --color-status-rejected-text: #9F141A;
+  --color-status-pending-text: #525252;
 
   /* Typography: system font stack, no web font; weights 400, 600 and 700 only. */
   --font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -106,6 +109,18 @@ time {
   font-variant-numeric: tabular-nums;
 }
 
+/* Text for screen readers only: it stays in the accessibility tree but takes no room. */
+.visuelt-skjult {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .page-title {
   font: var(--font-page-title);
 }
@@ -153,6 +168,20 @@ time {
   background: var(--color-secondary-bg);
   border-color: var(--color-secondary-line);
   color: var(--color-secondary-text);
+}
+
+/* Approve (Story 3.11, UX-06): green pill, white text, check icon in the markup. */
+.button--bekreft {
+  background: var(--color-status-approved-text);
+  border-color: var(--color-status-approved-text);
+  color: var(--color-on-primary);
+}
+
+/* Reject (Story 3.11, UX-06): white pill, red text and border, cross icon in the markup. */
+.button--avvis {
+  background: var(--color-secondary-bg);
+  border-color: var(--color-status-rejected-text);
+  color: var(--color-status-rejected-text);
 }
 
 .button:disabled,

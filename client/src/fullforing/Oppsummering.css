@@ -1,0 +1,13 @@
+/* F8 «Oppsummering» (Story 3.7b; Story 3.11, P06 and P07). Uses only the tokens from styles/global.css (AD-15). */
+
+/* The status line uses the same icons and tokens as the review (P06); the .behandlingsstatus rules are in
+   analyse/Gjennomgang.css. */
+
+/* The buttons stand in one row with a moderate distance, and wrap in a narrow window (P07). */
+.oppsummering__knapper {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-gap);
+  margin-top: var(--space-3);
+}

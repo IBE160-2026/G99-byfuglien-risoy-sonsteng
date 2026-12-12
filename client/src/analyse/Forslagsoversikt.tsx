@@ -7,7 +7,8 @@
  */
 import { Fragment, useId, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { TITTEL_MANGLER } from '../felles/feltverdi';
-import { forslagstilstand, problemmerker, visningsverdier } from './gjennomgangsberegning';
+import { Behandlingsikon } from './Behandlingsikon';
+import { forslagstilstand, problemmerker, visningsverdier, type Problemmerke } from './gjennomgangsberegning';
 import type { Behandling, GjennomgangTilstand } from './gjennomgangstilstand';
 
 /* [FORELØPIG] */
@@ -20,6 +21,13 @@ export interface ForslagsoversiktEgenskaper {
   onSkjul: () => void;
   /** Called when the focus target 'liste' has been focused. */
   onFokusert: () => void;
+}
+
+/** The badges of a row (UX-05, P04). The field statuses behind them are not changed. */
+function visteMerker(valg: Behandling, merker: Problemmerke[]): Problemmerke[] {
+  if (valg === 'avvist') return [];
+  if (valg === 'godkjent') return merker.filter((m) => m.type !== 'usikker');
+  return merker;
 }
 
 export function Forslagsoversikt({ tilstand, onAktiver, onSkjul, onFokusert }: ForslagsoversiktEgenskaper) {
@@ -64,7 +72,8 @@ export function Forslagsoversikt({ tilstand, onAktiver, onSkjul, onFokusert }: F
       <ol className="forslagsoversikt__liste" aria-labelledby={overskriftId}>
         {forslag.map((f, indeks) => {
           const aktiv = f.id === aktivId;
-          const status = BEHANDLINGSORD[behandling[f.id] ?? 'ubehandlet'];
+          const valg = behandling[f.id] ?? 'ubehandlet';
+          const status = BEHANDLINGSORD[valg];
           const ft = forslagstilstand(tilstand, f.id);
           const tittel = visningsverdier(ft).tittel;
           return (
@@ -87,8 +96,12 @@ export function Forslagsoversikt({ tilstand, onAktiver, onSkjul, onFokusert }: F
                 <span className="forslagsoversikt__navn">{`${indeks + 1}. ${tittel.trim() === '' ? TITTEL_MANGLER : tittel}`}</span>{' '}
                 <span className="forslagsoversikt__linje2">
                   {/* «Aktiv» in words, so the marking is never colour alone (UX-DR32). */}
-                  <span className="forslagsoversikt__behandling">{aktiv ? `Aktiv · ${status}` : status}</span>
-                  {problemmerker(ft).map((m) => (
+                  <span className={`forslagsoversikt__behandling behandlingsstatus behandlingsstatus--${valg}`}>
+                    <Behandlingsikon type={valg} />
+                    {aktiv ? `Aktiv · ${status}` : status}
+                  </span>
+                  {/* A rejected suggestion shows no badges here (UX-05); an approved one no «? Usikker» (P04): the user has taken a position on the model's uncertainty. The detail view still shows the field statuses (FR-21). */}
+                  {visteMerker(valg, problemmerker(ft)).map((m) => (
                     <Fragment key={m.tekst}>
                       {' '}
                       <span className={`forslagsoversikt__merke forslagsoversikt__merke--${m.type}`}>{m.tekst}</span>

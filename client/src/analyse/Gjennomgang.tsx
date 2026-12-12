@@ -11,9 +11,9 @@ import { useEtterMuseslipp } from '../felles/useEtterMuseslipp';
 import { AktivtForslag } from './AktivtForslag';
 import { ForkastGjennomgang } from './ForkastGjennomgang';
 import { Forslagsoversikt } from './Forslagsoversikt';
-import { forslagstilstand, telling } from './gjennomgangsberegning';
+import { Gjennomgangsteller } from './Gjennomgangsteller';
+import { forslagstilstand, nesteAndreUbehandlede } from './gjennomgangsberegning';
 import {
-  ALLE_BEHANDLET,
   aktiver,
   fokusHandtert,
   skjulOversikt,
@@ -54,16 +54,25 @@ export function Gjennomgang({ tilstand, idag, onEndre, onForkast }: GjennomgangE
   );
   const aktivt = forslag[indeks]!;
   const utdrag = aktivt.kildeutdrag;
-  const alleBehandlet = telling(behandling).ubehandlet === 0;
 
   return (
     <div className="gjennomgang">
-      <h1 className="page-title gjennomgang__overskrift" ref={overskriftRef} tabIndex={-1}>
-        {`Gjennomgang – ${filnavn}`}
+      {/* P08: «Gjennomgang» and the file name are told apart (the name is secondary, with a document icon), on one
+          line when there is room. The dash is for screen readers, so the heading still reads «Gjennomgang – name». */}
+      <h1 className="gjennomgang__overskrift" ref={overskriftRef} tabIndex={-1}>
+        <span className="gjennomgang__tittel page-title">Gjennomgang</span>{' '}
+        <span className="visuelt-skjult">–</span>{' '}
+        <span className="gjennomgang__dokument">
+          <svg className="gjennomgang__dokumentikon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+            <path d="M6 3h8l4 4v14H6z M14 3v4h4 M9 12h6 M9 16h6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+          {filnavn}
+        </span>
       </h1>
-      {/* The announcement after «Godkjenn» or «Avvis»; a new region per choice, so the same text is read again. */}
+      <Gjennomgangsteller behandling={behandling} />
+      {/* The one message after «Godkjenn» or «Avvis» (Story 3.11, UX-09): visible and a live region at once, with
+          «Alle forslag er behandlet.» in the same text. A new region per choice, so the same text is read again. */}
       <Statusomrade key={kunngjoring?.nr ?? 0} className="gjennomgang__kunngjoring" tekst={kunngjoring?.tekst ?? ''} />
-      {alleBehandlet && <p className="gjennomgang__alle-behandlet">{ALLE_BEHANDLET}</p>}
       <div className={`gjennomgang__soner gjennomgang__soner--${oversiktSkjult ? 'to' : 'tre'}`}>
         {!oversiktSkjult && (
           <Forslagsoversikt
@@ -82,6 +91,7 @@ export function Gjennomgang({ tilstand, idag, onEndre, onForkast }: GjennomgangE
           antall={forslag.length}
           idag={idag}
           onEndre={onEndre}
+          harNeste={nesteAndreUbehandlede(tilstand, aktivt.id) !== undefined}
           overskriftRef={aktivtOverskriftRef}
           etterMuseslipp={etterMuseslipp}
         />

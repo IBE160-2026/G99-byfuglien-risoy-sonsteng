@@ -7,6 +7,8 @@
  * bar. Fake suggestions, no network (AD-18).
  */
 import { useState } from 'react';
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { App } from '../../client/src/App';
@@ -14,7 +16,10 @@ import { Gjennomgang } from '../../client/src/analyse/Gjennomgang';
 import { Gjennomgangsteller } from '../../client/src/analyse/Gjennomgangsteller';
 import { startGjennomgang, type GjennomgangTilstand } from '../../client/src/analyse/gjennomgangstilstand';
 import type { Aktivitetsforslag, Feltstatus } from '../../shared/api';
+import { usikkerTekst, type Feltnavn } from '../../shared/valider';
 import { EKSEMPLER, jsonSvar, planSvar } from './planeksempler';
+
+const statustekst = () => document.querySelector('.gjennomgangsteller__tekst')?.textContent ?? null;
 
 const IDAG = '2026-11-28';
 
@@ -43,7 +48,7 @@ function forslag(id: number, tittel: string, endringer: Partial<Aktivitetsforsla
 
 const VERIFISERT = 'Verifisert – Teksten finnes i dokumentet. Det betyr ikke at forslaget er riktig.';
 const IKKE_VERIFISERT = 'Ikke verifisert – Teksten ble ikke funnet i dokumentet. Kontroller forslaget selv.';
-const USIKKER = '? Kontroller: Usikker – sammenlign med kildeutdraget';
+const USIKKER = (felt: Feltnavn) => `? ${usikkerTekst(felt)}`;
 
 /** Holds the review state as App does. `behandling` overrides the start state. */
 function Ramme({
@@ -149,11 +154,11 @@ describe('forslagsoversikten', () => {
 
     cleanup();
     render(<Gjennomgangsteller behandling={tilstand.behandling} />);
-    expect(screen.getByRole('status').textContent).toBe('Godkjent 1 · Avvist 1 · Ubehandlet 1');
+    expect(statustekst()).toBe('1 godkjent · 1 avvist · 1 ubehandlet · 2 av 3 behandlet');
     cleanup();
     // Different counts in each slot, so swapping two of them is caught.
     render(<Gjennomgangsteller behandling={{ 1: 'avvist', 2: 'ubehandlet', 3: 'avvist', 4: 'ubehandlet', 5: 'ubehandlet', 6: 'godkjent' }} />);
-    expect(screen.getByRole('status').textContent).toBe('Godkjent 1 · Avvist 2 · Ubehandlet 3');
+    expect(statustekst()).toBe('1 godkjent · 2 avvist · 3 ubehandlet · 3 av 6 behandlet');
   });
 
   it('nummeret er posisjonen i listen, ikke id-en', () => {
@@ -285,7 +290,7 @@ describe('det aktive forslaget', () => {
   it('3.5: en ugyldig KI-dato vises uendret med «! Må rettes»', () => {
     vis([forslag(1, 'Skytedag', { startdato: felt('2026-02-30', 'ugyldig') })]);
     expect(kontroll('Startdato').value).toBe('2026-02-30');
-    expect(within(feltgruppe('Startdato')).getByText('! Må rettes: Ugyldig – datoen må være en ekte dato skrevet som dd.mm.åååå')).toBeTruthy();
+    expect(within(feltgruppe('Startdato')).getByText('! Ugyldig startdato – angi en gyldig dato (dd.mm.åååå).')).toBeTruthy();
     expect(godkjennKnapp().getAttribute('aria-disabled')).toBe('true');
   });
 
@@ -300,20 +305,20 @@ describe('det aktive forslaget', () => {
     const slutt = feltgruppe('Sluttdato');
     expect(slutt.querySelector('.felt-gruppe__ramme--feil')).toBeTruthy();
     expect(slutt.querySelector('.felt-gruppe__ramme--usikker')).toBeNull();
-    expect(within(slutt).getByText('! Må rettes: Ugyldig – sluttdato er før startdato')).toBeTruthy();
+    expect(within(slutt).getByText('! Sluttdato kan ikke være før startdato.')).toBeTruthy();
     expect(kontroll('Sluttdato').value).toBe('20.03.2026');
     expect(kontroll('Sluttdato').getAttribute('aria-invalid')).toBe('true');
   });
 
-  it('3.5: manglende felt: tomt med «! Må rettes: Mangler – …»', () => {
+  it('3.5: manglende felt: tomt med «! …»', () => {
     vis([forslag(1, 'Skytedag', { ansvarsomrade: felt('', 'manglende') })]);
     expect(kontroll('Ansvarsområde').value).toBe('');
-    expect(within(feltgruppe('Ansvarsområde')).getByText('! Må rettes: Mangler – ansvarsområde er ikke fylt ut')).toBeTruthy();
+    expect(within(feltgruppe('Ansvarsområde')).getByText('! Manglende ansvarsområde – fyll inn.')).toBeTruthy();
   });
 
   it('3.5: uten «–» når bare KI-statusen sier «manglende»', () => {
     vis([forslag(1, 'Skytedag', { tittel: felt('Skytedag', 'manglende') })]);
-    expect(within(feltgruppe('Tittel')).getByText('! Må rettes: Mangler')).toBeTruthy();
+    expect(within(feltgruppe('Tittel')).getByText('! Manglende tittel – fyll inn.')).toBeTruthy();
   });
 
   it('3.5: KI-merknad på 5 001 tegn: uforkortet, «1 tegn over grensen», blokkerer; gyldig ved 5 000 og tom', () => {
@@ -326,13 +331,13 @@ describe('det aktive forslaget', () => {
     expect(within(feltgruppe('Merknader')).getByText(/^1 tegn over grensen/)).toBeTruthy();
     expect(
       within(feltgruppe('Merknader')).getByText(
-        '! Må rettes: Ugyldig – 1 tegn for mye. Kort ned teksten eller fjern merknaden. Teksten forkortes ikke automatisk.',
+        '! Merknaden er 1 tegn for lang – kort ned eller fjern den. Den forkortes ikke automatisk.',
       ),
     ).toBeTruthy();
     expect(godkjennKnapp().getAttribute('aria-disabled')).toBe('true');
 
     skrivOgForlat('Merknader', 'a'.repeat(5_000));
-    expect(within(feltgruppe('Merknader')).queryByText(/Må rettes/)).toBeNull();
+    expect(within(feltgruppe('Merknader')).queryByText(/^! /)).toBeNull();
     expect(godkjennKnapp().hasAttribute('aria-disabled')).toBe(false);
     skrivOgForlat('Merknader', '');
     expect(godkjennKnapp().hasAttribute('aria-disabled')).toBe(false);
@@ -343,22 +348,22 @@ describe('det aktive forslaget', () => {
     const kategori = feltgruppe('Kategori');
     expect(kategori.querySelector('.felt-gruppe__ramme--usikker')).toBeTruthy();
     expect(kategori.querySelector('.felt-gruppe__ramme--feil')).toBeNull();
-    const melding = within(kategori).getByText(USIKKER);
+    const melding = within(kategori).getByText(USIKKER('kategori'));
     expect(kontroll('Kategori').getAttribute('aria-describedby')).toContain(melding.id);
-    expect(within(kategori).queryByText(/Må rettes/)).toBeNull();
+    expect(within(kategori).queryByText(/^! /)).toBeNull();
   });
 
   it('felt som er ok, har verken ramme eller melding', () => {
     vis([forslag(1, 'Skytedag')]);
     expect(aktivtSone().querySelector('.felt-gruppe__ramme--feil, .felt-gruppe__ramme--usikker')).toBeNull();
-    expect(within(aktivtSone()).queryByText(/Må rettes|Kontroller/)).toBeNull();
+    expect(within(aktivtSone()).queryByText(/^[!?] /)).toBeNull();
     expect(within(aktivtSone()).queryByRole('group', { name: /felt må rettes/ })).toBeNull();
   });
 
   it('3.5: tittel mangler: tomt felt med feltstatusen; oversikten viser «(tittel mangler)»', () => {
     vis([forslag(1, '', { tittel: felt('', 'manglende') })]);
     expect(kontroll('Tittel').value).toBe('');
-    expect(within(feltgruppe('Tittel')).getByText('! Må rettes: Mangler – tittel er ikke fylt ut')).toBeTruthy();
+    expect(within(feltgruppe('Tittel')).getByText('! Manglende tittel – fyll inn.')).toBeTruthy();
     expect(listeknapper()[0]!.querySelector('.forslagsoversikt__navn')!.textContent).toBe('1. (tittel mangler)');
   });
 
@@ -375,7 +380,7 @@ describe('redigering (3.5)', () => {
     vis([forslag(1, 'Skytedag', { ansvarsomrade: felt('1. tropp', 'usikker') })]);
     expect(listeknapper()[0]!.textContent).toContain('? Usikker');
     fireEvent.change(kontroll('Ansvarsområde'), { target: { value: '2. tropp' } });
-    expect(within(feltgruppe('Ansvarsområde')).queryByText(USIKKER)).toBeNull();
+    expect(within(feltgruppe('Ansvarsområde')).queryByText(USIKKER('ansvarsomrade'))).toBeNull();
     expect(feltgruppe('Ansvarsområde').querySelector('.felt-gruppe__ramme--usikker')).toBeNull();
     expect(listeknapper()[0]!.textContent).not.toContain('? Usikker');
   });
@@ -392,23 +397,23 @@ describe('redigering (3.5)', () => {
     vis([forslag(1, 'Skytedag')]);
     kontroll('Tittel').focus();
     fireEvent.change(kontroll('Tittel'), { target: { value: '' } });
-    expect(within(feltgruppe('Tittel')).queryByText(/Må rettes/)).toBeNull();
+    expect(within(feltgruppe('Tittel')).queryByText(/^! /)).toBeNull();
     expect(godkjennKnapp().getAttribute('aria-disabled')).toBe('true');
     // The summary names the same field as the reason under «Godkjenn».
     expect(within(aktivtSone()).getByRole('group', { name: /felt må rettes/ })).toBeTruthy();
     expect(within(aktivtSone()).getByText(/Kan ikke godkjennes ennå: Tittel må rettes./)).toBeTruthy();
     act(() => (within(aktivtSone()).getByRole('heading', { level: 2 }) as HTMLElement).focus());
-    expect(within(feltgruppe('Tittel')).getByText(/Må rettes/)).toBeTruthy();
+    expect(within(feltgruppe('Tittel')).getByText(/^! Manglende tittel/)).toBeTruthy();
   });
 
   it.each(['Startdato', 'Sluttdato', 'Merknader'] as const)(
     'review: usikker %s har stiplet ramme og «? Kontroller», som beskriver feltet',
     (navn) => {
-      const nokkel = { Startdato: 'startdato', Sluttdato: 'sluttdato', Merknader: 'merknader' }[navn];
+      const nokkel = { Startdato: 'startdato', Sluttdato: 'sluttdato', Merknader: 'merknader' }[navn] as Feltnavn;
       vis([forslag(1, 'Skytedag', { [nokkel]: felt(nokkel === 'merknader' ? 'Husk lue' : '2026-03-24', 'usikker') })]);
       const gruppe = feltgruppe(navn);
       expect(gruppe.querySelector('.felt-gruppe__ramme--usikker')).toBeTruthy();
-      const melding = within(gruppe).getByText(USIKKER);
+      const melding = within(gruppe).getByText(USIKKER(nokkel));
       expect(kontroll(navn).getAttribute('aria-describedby')).toContain(melding.id);
     },
   );
@@ -416,7 +421,7 @@ describe('redigering (3.5)', () => {
   it('review: en KI-dato som ikke er ISO (ugyldig), er fortsatt «! Må rettes» og blokkerer «Godkjenn»', () => {
     vis([forslag(1, 'Skytedag', { startdato: felt('24.03.2026', 'ugyldig') })]);
     expect(kontroll('Startdato').value).toBe('24.03.2026');
-    expect(within(feltgruppe('Startdato')).getByText(/Må rettes: Ugyldig/)).toBeTruthy();
+    expect(within(feltgruppe('Startdato')).getByText(/Ugyldig startdato/)).toBeTruthy();
     expect(godkjennKnapp().getAttribute('aria-disabled')).toBe('true');
     // A date the user types is canonical again.
     skrivOgForlat('Startdato', '25.03.2026');
@@ -427,21 +432,21 @@ describe('redigering (3.5)', () => {
     vis([forslag(1, 'Skytedag', { ansvarsomrade: felt('1. tropp', 'usikker') })]);
     fireEvent.change(kontroll('Ansvarsområde'), { target: { value: '2. tropp' } });
     fireEvent.change(kontroll('Ansvarsområde'), { target: { value: '1. tropp' } });
-    expect(within(feltgruppe('Ansvarsområde')).getByText(USIKKER)).toBeTruthy();
+    expect(within(feltgruppe('Ansvarsområde')).getByText(USIKKER('ansvarsomrade'))).toBeTruthy();
   });
 
   it('en tom verdi er «! Må rettes» med årsak når feltet forlates', () => {
     vis([forslag(1, 'Skytedag', { tittel: felt('Skytedag', 'usikker') })]);
     skrivOgForlat('Tittel', '');
-    expect(within(feltgruppe('Tittel')).getByText('! Må rettes: Mangler – tittel er ikke fylt ut')).toBeTruthy();
-    expect(within(feltgruppe('Tittel')).queryByText(USIKKER)).toBeNull();
+    expect(within(feltgruppe('Tittel')).getByText('! Manglende tittel – fyll inn.')).toBeTruthy();
+    expect(within(feltgruppe('Tittel')).queryByText(USIKKER('tittel'))).toBeNull();
   });
 
   it('avhengig dato: rettet startdato fjerner «sluttdato er før startdato», og merket teller én mindre', () => {
     vis([forslag(1, 'Skytedag', { sluttdato: felt('2026-03-20', 'ugyldig'), ansvarsomrade: felt('', 'manglende') })]);
     expect(listeknapper()[0]!.textContent).toContain('! 2 må rettes');
     skrivOgForlat('Startdato', '19.03.2026');
-    expect(within(feltgruppe('Sluttdato')).queryByText(/sluttdato er før startdato/)).toBeNull();
+    expect(within(feltgruppe('Sluttdato')).queryByText(/Sluttdato kan ikke være før startdato/)).toBeNull();
     expect(listeknapper()[0]!.textContent).toContain('! 1 må rettes');
   });
 
@@ -567,7 +572,6 @@ describe('godkjenne og avvise (3.5)', () => {
     fireEvent.click(avvisKnapp());
     const overskrift = screen.getByRole('heading', { level: 2, name: 'Aktivt forslag 2 av 2' });
     expect(document.activeElement).toBe(overskrift);
-    expect(screen.getByText('Alle forslag er behandlet.', { selector: 'p:not([role])' })).toBeTruthy();
     await waitFor(() => expect(screen.getByRole('status').textContent).toBe('Forslag 2 er avvist. Alle forslag er behandlet.'));
   });
 
@@ -680,9 +684,9 @@ describe('gjennom App: teller, skjul/vis og fokus', () => {
   const skjul = () => within(oversikt()).getByRole('button', { name: 'Skjul' });
   const visAlle = () => within(toppfelt()).getByRole('button', { name: /^Vis alle forslag/ });
 
-  it('telleren står i toppfeltet: «Godkjent 0 · Avvist 0 · Ubehandlet M» ved start', async () => {
+  it('statusoversikten står under overskriften (P08): «✓ 0 godkjent · ✕ 0 avvist · ○ M ubehandlet · 0 av M behandlet» ved start', async () => {
     await tilF7([forslag(1, 'A'), forslag(2, 'B'), forslag(3, 'C')]);
-    expect(within(toppfelt()).getByText('Godkjent 0 · Avvist 0 · Ubehandlet 3')).toBeTruthy();
+    expect(statustekst()).toBe('0 godkjent · 0 avvist · 3 ubehandlet · 0 av 3 behandlet');
   });
 
   it('fokus på h1 etter F6', async () => {
@@ -709,7 +713,7 @@ describe('gjennom App: teller, skjul/vis og fokus', () => {
     expect(screen.getByRole('main').querySelector('.gjennomgang__soner--to')).toBeTruthy();
     // Still the same active suggestion and counter.
     expect(screen.getByRole('heading', { name: 'Aktivt forslag 2 av 3' })).toBeTruthy();
-    expect(within(toppfelt()).getByText('Godkjent 0 · Avvist 0 · Ubehandlet 3')).toBeTruthy();
+    expect(statustekst()).toBe('0 godkjent · 0 avvist · 3 ubehandlet · 0 av 3 behandlet');
 
     fireEvent.click(visAlle());
     expect(oversikt()).toBeTruthy();
@@ -738,10 +742,10 @@ describe('gjennom App: teller, skjul/vis og fokus', () => {
   it('3.5: valg oppdaterer telleren, fokus går til overskriften, og ingen kall til lagrings-API-ene', async () => {
     await tilF7([forslag(1, 'A'), forslag(2, 'B'), forslag(3, 'C')]);
     fireEvent.click(within(aktivtSone()).getByRole('button', { name: 'Godkjenn' }));
-    expect(within(toppfelt()).getByText('Godkjent 1 · Avvist 0 · Ubehandlet 2')).toBeTruthy();
+    expect(statustekst()).toBe('1 godkjent · 0 avvist · 2 ubehandlet · 1 av 3 behandlet');
     expect(document.activeElement).toBe(screen.getByRole('heading', { level: 2, name: 'Aktivt forslag 2 av 3' }));
     fireEvent.click(within(aktivtSone()).getByRole('button', { name: 'Avvis' }));
-    expect(within(toppfelt()).getByText('Godkjent 1 · Avvist 1 · Ubehandlet 1')).toBeTruthy();
+    expect(statustekst()).toBe('1 godkjent · 1 avvist · 1 ubehandlet · 2 av 3 behandlet');
     await waitFor(() => expect(screen.getByText('Forslag 2 er avvist.')).toBeTruthy());
     const kall = fetchMock.mock.calls.map(([url, init]) => ({ url: String(url), metode: init?.method ?? 'GET' }));
     expect(kall.filter(({ url }) => url.startsWith('/api/review/commit'))).toEqual([]);
@@ -757,5 +761,310 @@ describe('gjennom App: teller, skjul/vis og fokus', () => {
       await new Promise((r) => setTimeout(r, 0));
     });
     expect(document.activeElement).toBe(listeknapper()[1]);
+  });
+});
+
+describe('Story 3.11: behandlingsstatus, avviste forslag og knapper (UX-04, UX-05, UX-06)', () => {
+  const MED_FEIL = (id: number, tittel: string) =>
+    forslag(id, tittel, { sluttdato: felt('', 'manglende'), kildeutdrag: [{ tekst: 'x', status: 'ikke verifisert' }] });
+
+  it('UX-04: status vises med ikon (skjult for skjermleser), tekst og tokenklasse', () => {
+    vis([forslag(1, 'A'), forslag(2, 'B'), forslag(3, 'C')], undefined, { 1: 'godkjent', 2: 'avvist', 3: 'ubehandlet' });
+    const typer = ['godkjent', 'avvist', 'ubehandlet'];
+    listeknapper().forEach((k, i) => {
+      const status = k.querySelector('.forslagsoversikt__behandling')!;
+      expect(status.classList.contains(`behandlingsstatus--${typer[i]}`)).toBe(true);
+      expect(status.querySelector('svg[aria-hidden="true"]')).not.toBeNull();
+      expect(status.textContent!.trim().length).toBeGreaterThan(0);
+    });
+  });
+
+  it('UX-04: statuslinjen i aktivt forslag har ikon og tekst', () => {
+    vis([forslag(1, 'A')]);
+    const linje = aktivtSone().querySelector('.aktivt-forslag__behandling')!;
+    expect(linje.textContent).toBe('Status: Ubehandlet');
+    expect(linje.classList.contains('behandlingsstatus--ubehandlet')).toBe(true);
+    expect(linje.querySelector('svg[aria-hidden="true"]')).not.toBeNull();
+    fireEvent.click(avvisKnapp());
+    expect(aktivtSone().querySelector('.aktivt-forslag__behandling')!.textContent).toBe('Status: Avvist');
+  });
+
+  it('UX-05: avvist forslag viser ingen problemmerker i oversikten, men ubehandlet og godkjent beholder dem', () => {
+    vis([MED_FEIL(1, 'A'), MED_FEIL(2, 'B'), MED_FEIL(3, 'C')], undefined, { 1: 'avvist', 2: 'godkjent', 3: 'ubehandlet' });
+    const merker = (i: number) => [...listeknapper()[i]!.querySelectorAll('.forslagsoversikt__merke')].map((m) => m.textContent);
+    expect(merker(0)).toEqual([]);
+    expect(merker(1)).toEqual(['! 1 må rettes', 'Kilde ikke verifisert']);
+    expect(merker(2)).toEqual(['! 1 må rettes', 'Kilde ikke verifisert']);
+  });
+
+  it('UX-05: også «Ingen kilde» og «? Usikker» skjules for avvist', () => {
+    vis([forslag(1, 'A', { kildeutdrag: [], kategori: felt('Ø', 'usikker') }), forslag(2, 'B')], undefined, { 1: 'ubehandlet', 2: 'ubehandlet' });
+    expect(listeknapper()[0]!.querySelectorAll('.forslagsoversikt__merke')).toHaveLength(2);
+    fireEvent.click(avvisKnapp());
+    expect(listeknapper()[0]!.querySelectorAll('.forslagsoversikt__merke')).toHaveLength(0);
+  });
+
+  it('UX-05: detaljvisningen viser feltstatus for avvist forslag, og «Godkjenn» er sperret til feilen er rettet', () => {
+    vis([MED_FEIL(1, 'A'), forslag(2, 'B')], undefined, { 1: 'avvist', 2: 'ubehandlet' });
+    expect(listeknapper()[0]!.querySelectorAll('.forslagsoversikt__merke')).toHaveLength(0);
+    expect(feltgruppe('Sluttdato').textContent).toContain('! ');
+    expect(godkjennKnapp().getAttribute('aria-disabled')).toBe('true');
+    fireEvent.click(godkjennKnapp());
+    expect(behandlingsord(0)).toBe('Aktiv · Avvist');
+    expect(within(aktivtSone()).getByText(/Kan ikke godkjennes ennå: Sluttdato må rettes\./)).toBeTruthy();
+  });
+
+  it('UX-06: «Godkjenn» er grønn bekreftknapp med ikon, «Avvis» rød variant med ikon, begge med uendret navn', () => {
+    vis([forslag(1, 'A')]);
+    expect(godkjennKnapp().classList.contains('button--bekreft')).toBe(true);
+    expect(godkjennKnapp().classList.contains('button--primary')).toBe(false);
+    expect(avvisKnapp().classList.contains('button--avvis')).toBe(true);
+    expect(avvisKnapp().classList.contains('button--secondary')).toBe(false);
+    for (const k of [godkjennKnapp(), avvisKnapp()]) {
+      expect(k.querySelector('svg[aria-hidden="true"]')).not.toBeNull();
+      expect(k.getAttribute('type')).toBe('button');
+    }
+  });
+
+  it('UX-06: sperret «Godkjenn» er fortsatt aria-disabled med synlig årsak knyttet til knappen', () => {
+    vis([MED_FEIL(1, 'A')]);
+    const k = godkjennKnapp();
+    expect(k.getAttribute('aria-disabled')).toBe('true');
+    const arsak = document.getElementById(k.getAttribute('aria-describedby')!)!;
+    expect(arsak.textContent).toMatch(/^Kan ikke godkjennes ennå/);
+    expect(avvisKnapp().hasAttribute('aria-disabled')).toBe(false);
+  });
+});
+
+describe('Story 3.11: UX-07 automatisk navigering og UX-09 én melding', () => {
+  const liste = () => [1, 2, 3, 4, 5].map((i) => forslag(i, `F${i}`));
+  const aktivNr = () => screen.getByRole('heading', { level: 2, name: /^Aktivt forslag \d+ av \d+$/ }).textContent;
+
+  it('UX-07: forslag behandlet i ikke-lineær rekkefølge gir neste ubehandlede etter det gjeldende, ellers det første', () => {
+    vis(liste());
+    fireEvent.click(listeknapper()[2]!); // jump to 3
+    fireEvent.click(godkjennKnapp());
+    expect(aktivNr()).toBe('Aktivt forslag 4 av 5');
+    fireEvent.click(listeknapper()[4]!); // jump to 5
+    fireEvent.click(avvisKnapp());
+    expect(aktivNr()).toBe('Aktivt forslag 1 av 5'); // wraps to the first unprocessed
+    fireEvent.click(avvisKnapp());
+    expect(aktivNr()).toBe('Aktivt forslag 2 av 5');
+    fireEvent.click(godkjennKnapp());
+    expect(aktivNr()).toBe('Aktivt forslag 4 av 5');
+  });
+
+  it('UX-07: omgjøring av et tidligere valg går videre til neste ubehandlede, ikke til forslaget etter det omgjorte', () => {
+    vis(liste());
+    fireEvent.click(godkjennKnapp()); // 1 → 2
+    fireEvent.click(godkjennKnapp()); // 2 → 3
+    fireEvent.click(listeknapper()[0]!); // back to 1
+    fireEvent.click(avvisKnapp()); // changes 1 to rejected
+    expect(behandlingsord(0)).toBe('Avvist');
+    expect(aktivNr()).toBe('Aktivt forslag 3 av 5');
+  });
+
+  it('UX-07: når ingen er ubehandlet, blir det gjeldende stående, også ved omgjøring', () => {
+    vis([forslag(1, 'A'), forslag(2, 'B')]);
+    fireEvent.click(godkjennKnapp());
+    fireEvent.click(avvisKnapp());
+    expect(aktivNr()).toMatch(/Aktivt forslag 2 av/);
+    fireEvent.click(listeknapper()[0]!);
+    fireEvent.click(avvisKnapp());
+    expect(aktivNr()).toMatch(/Aktivt forslag 1 av/);
+  });
+
+  it('UX-09: hver handling gir én synlig melding som også er live-region, uten egen «alle behandlet»-linje', async () => {
+    vis([forslag(1, 'A'), forslag(2, 'B')]);
+    fireEvent.click(godkjennKnapp());
+    await waitFor(() => expect(screen.getByRole('status').textContent).toBe('Forslag 1 er godkjent.'));
+    expect(screen.getAllByText(/Forslag 1 er godkjent/)).toHaveLength(1);
+    fireEvent.click(avvisKnapp());
+    await waitFor(() => expect(screen.getByRole('status').textContent).toBe('Forslag 2 er avvist. Alle forslag er behandlet.'));
+    expect(screen.getAllByText(/Alle forslag er behandlet/)).toHaveLength(1);
+    expect(screen.getAllByRole('status')).toHaveLength(1);
+    expect(document.querySelector('.gjennomgang__alle-behandlet')).toBeNull();
+  });
+});
+
+describe('Story 3.11 sluttjustering P04: usikkerhetsmerket i oversikten etter godkjenning', () => {
+  const USIKKER_FORSLAG = (id: number, tittel: string) =>
+    forslag(id, tittel, { kategori: felt('Ø', 'usikker'), kildeutdrag: [{ tekst: 'x', status: 'ikke verifisert' }] });
+  const merker = (i: number) => [...listeknapper()[i]!.querySelectorAll('.forslagsoversikt__merke')].map((m) => m.textContent);
+
+  it('ubehandlet forslag viser «? Usikker»; godkjent viser det ikke, men beholder kildemerket', () => {
+    vis([USIKKER_FORSLAG(1, 'A'), USIKKER_FORSLAG(2, 'B')], undefined, { 1: 'ubehandlet', 2: 'godkjent' });
+    expect(merker(0)).toEqual(['? Usikker', 'Kilde ikke verifisert']);
+    expect(merker(1)).toEqual(['Kilde ikke verifisert']);
+  });
+
+  it('å godkjenne forslaget fjerner merket fra oversikten', () => {
+    vis([USIKKER_FORSLAG(1, 'A'), forslag(2, 'B')]);
+    expect(merker(0)).toContain('? Usikker');
+    fireEvent.click(godkjennKnapp());
+    expect(behandlingsord(0)).toBe('Godkjent');
+    expect(merker(0)).not.toContain('? Usikker');
+  });
+
+  it('detaljvisningen beholder den opprinnelige usikkerheten for godkjent forslag (FR-21), og godkjent forslag kan omgjøres', () => {
+    vis([USIKKER_FORSLAG(1, 'A'), forslag(2, 'B')]);
+    fireEvent.click(godkjennKnapp());
+    fireEvent.click(listeknapper()[0]!);
+    expect(feltgruppe('Kategori').textContent).toContain(USIKKER('kategori'));
+    fireEvent.click(avvisKnapp());
+    expect(behandlingsord(0)).toBe('Avvist');
+  });
+
+  it('manglende felt på et godkjent forslag skjules ikke: «! 1 må rettes» står og fullføring forblir sperret', () => {
+    const t = forslag(1, 'A', { kategori: felt('Ø', 'usikker'), sluttdato: felt('', 'manglende') });
+    vis([t, forslag(2, 'B')], undefined, { 1: 'godkjent', 2: 'ubehandlet' });
+    expect(merker(0)).toContain('! 1 må rettes');
+    expect(merker(0)).not.toContain('? Usikker');
+  });
+});
+
+describe('Story 3.11 sluttjustering P05: «Neste»-knappen', () => {
+  const liste = () => [1, 2, 3, 4].map((i) => forslag(i, `F${i}`));
+  const aktivNr = () => screen.getByRole('heading', { level: 2, name: /^Aktivt forslag \d+ av \d+$/ }).textContent;
+  const nesteKnapp = () => within(aktivtSone()).getByRole('button', { name: 'Neste' });
+
+  it('står etter «Godkjenn» og «Avvis», som nøytral sekundærknapp med chevron (SVG, skjult for skjermleser)', () => {
+    vis(liste());
+    const knapper = [...aktivtSone().querySelectorAll('.aktivt-forslag__handlinger button')].map((b) => b.textContent);
+    expect(knapper).toEqual(['Godkjenn', 'Avvis', 'Neste']);
+    expect(nesteKnapp().classList.contains('button--secondary')).toBe(true);
+    expect(nesteKnapp().classList.contains('button--bekreft')).toBe(false);
+    expect(nesteKnapp().getAttribute('type')).toBe('button');
+    expect(nesteKnapp().querySelector('svg[aria-hidden="true"]')).not.toBeNull();
+    expect(nesteKnapp().getAttribute('aria-disabled')).toBeNull();
+  });
+
+  it('går til neste ubehandlede uten å endre status, og forslaget forblir ubehandlet', () => {
+    vis(liste());
+    fireEvent.click(nesteKnapp());
+    expect(aktivNr()).toBe('Aktivt forslag 2 av 4');
+    expect(listeknapper().map((_, i) => behandlingsord(i))).toEqual(['Ubehandlet', 'Aktiv · Ubehandlet', 'Ubehandlet', 'Ubehandlet']);
+    expect(screen.getByText('Status: Ubehandlet')).toBeTruthy();
+  });
+
+  it('hopper over behandlede forslag og fortsetter fra begynnelsen av listen', () => {
+    vis(liste(), undefined, { 1: 'ubehandlet', 2: 'godkjent', 3: 'avvist', 4: 'ubehandlet' });
+    fireEvent.click(listeknapper()[0]!);
+    fireEvent.click(nesteKnapp());
+    expect(aktivNr()).toBe('Aktivt forslag 4 av 4');
+    fireEvent.click(nesteKnapp());
+    expect(aktivNr()).toBe('Aktivt forslag 1 av 4');
+  });
+
+  it('beholder redigeringer i forslaget man forlater', () => {
+    vis(liste());
+    skrivOgForlat('Tittel', 'Endret tittel');
+    fireEvent.click(nesteKnapp());
+    expect(listeknapper()[0]!.textContent).toContain('Endret tittel');
+    fireEvent.click(listeknapper()[0]!);
+    expect((kontroll('Tittel') as HTMLInputElement).value).toBe('Endret tittel');
+  });
+
+  it('er utilgjengelig med synlig årsak når det aktive er det eneste ubehandlede, og gjør da ingenting', () => {
+    vis([forslag(1, 'A'), forslag(2, 'B')], undefined, { 1: 'ubehandlet', 2: 'godkjent' });
+    const k = nesteKnapp();
+    expect(k.getAttribute('aria-disabled')).toBe('true');
+    const arsak = document.getElementById(k.getAttribute('aria-describedby')!)!;
+    expect(arsak.textContent).toBe('Ingen andre ubehandlede forslag.');
+    fireEvent.click(k);
+    expect(aktivNr()).toBe('Aktivt forslag 1 av 2');
+    expect(behandlingsord(0)).toBe('Aktiv · Ubehandlet');
+  });
+
+  it('er utilgjengelig når alle er behandlet, og et behandlet forslag er aktivt', () => {
+    vis([forslag(1, 'A'), forslag(2, 'B')], undefined, { 1: 'godkjent', 2: 'avvist' });
+    expect(nesteKnapp().getAttribute('aria-disabled')).toBe('true');
+  });
+
+  it('tømmer meldingen om forrige valg (gjelder et annet forslag nå) uten ny kunngjøring, og gir fokus til overskriften for det nye aktive forslaget', async () => {
+    vis(liste());
+    fireEvent.click(godkjennKnapp());
+    await waitFor(() => expect(screen.getByRole('status').textContent).toBe('Forslag 1 er godkjent.'));
+    fireEvent.click(nesteKnapp());
+    expect(screen.getByRole('status').textContent).toBe('');
+    expect(statustekst()).toContain('1 godkjent');
+    expect(aktivNr()).toBe('Aktivt forslag 3 av 4');
+    expect(document.activeElement).toBe(screen.getByRole('heading', { level: 2, name: 'Aktivt forslag 3 av 4' }));
+  });
+});
+
+describe('Story 3.11 sluttjustering P08: kompakt toppfelt med statusoversikt og fremdriftslinje', () => {
+  const css = readFileSync(path.resolve(import.meta.dirname, '../../client/src/analyse/Gjennomgang.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+  const liste = (n: number) => Array.from({ length: n }, (_, i) => forslag(i + 1, `F${i + 1}`));
+  const deler = () => [...document.querySelectorAll('.gjennomgangsteller__del')] as HTMLElement[];
+  const grow = (el: Element) => Number((el as HTMLElement).style.flexGrow);
+
+  it('overskrift og dokumentnavn er skilt: navnet er sekundært med dokumentikon, og navnet på overskriften er uendret', () => {
+    vis(liste(1), 'Ordre_FIKTIV.docx');
+    const h1 = screen.getByRole('heading', { level: 1, name: 'Gjennomgang – Ordre_FIKTIV.docx' });
+    expect(h1.querySelector('.gjennomgang__tittel')!.textContent).toBe('Gjennomgang');
+    const dokument = h1.querySelector('.gjennomgang__dokument')!;
+    expect(dokument.textContent).toBe('Ordre_FIKTIV.docx');
+    expect(dokument.querySelector('svg[aria-hidden="true"]')).not.toBeNull();
+    expect(h1.getAttribute('tabindex')).toBe('-1');
+  });
+
+  it('«Gjennomgang» i overskriften har sidetittelstilen (funn fra kodegjennomgang)', () => {
+    vis(liste(1));
+    expect(screen.getByRole('heading', { level: 1 }).querySelector('.gjennomgang__tittel')!.classList.contains('page-title')).toBe(true);
+  });
+
+  it('statusoversikten står rett under overskriften og før meldingen, med ikon og tekst for alle tre statuser og «N av M behandlet»', () => {
+    vis(liste(3), undefined, { 1: 'godkjent', 2: 'avvist', 3: 'ubehandlet' });
+    const h1 = screen.getByRole('heading', { level: 1 });
+    const teller = document.querySelector('.gjennomgangsteller')!;
+    const melding = document.querySelector('.gjennomgang__kunngjoring')!;
+    expect(h1.compareDocumentPosition(teller) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(teller.compareDocumentPosition(melding) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(statustekst()).toBe('1 godkjent · 1 avvist · 1 ubehandlet · 2 av 3 behandlet');
+    const deltekst = [...teller.querySelectorAll('.behandlingsstatus')];
+    expect(deltekst.map((d) => d.className.match(/behandlingsstatus--(\w+)/)![1])).toEqual(['godkjent', 'avvist', 'ubehandlet']);
+    for (const d of deltekst) expect(d.querySelector('svg[aria-hidden="true"]')).not.toBeNull();
+  });
+
+  it.each([
+    ['ingen behandlet', undefined, [0, 0, 4], '0 av 4 behandlet'],
+    ['delvis behandlet', { 1: 'godkjent', 2: 'avvist', 3: 'avvist', 4: 'ubehandlet' } as const, [1, 2, 1], '3 av 4 behandlet'],
+    ['alle behandlet', { 1: 'godkjent', 2: 'godkjent', 3: 'avvist', 4: 'avvist' } as const, [2, 2, 0], '4 av 4 behandlet'],
+  ])('fremdriftslinjen tegnes fra de samme tellingene: %s', (_navn, behandling, [g, a, u], antall) => {
+    vis(liste(4), undefined, behandling);
+    expect(statustekst()).toContain(antall);
+    const typer = deler().map((d) => d.className.match(/del--(\w+)/)![1]);
+    expect(typer).toEqual(['godkjent', 'avvist', 'ubehandlet'].filter((_, i) => [g!, a!, u!][i]! > 0));
+    expect(deler().map(grow)).toEqual([g!, a!, u!].filter((n) => n > 0));
+  });
+
+  it('fremdriftslinjen oppdateres når et forslag behandles, og er skjult for skjermleser', () => {
+    vis(liste(2));
+    expect(deler().map(grow)).toEqual([2]);
+    fireEvent.click(godkjennKnapp());
+    expect(deler().map(grow)).toEqual([1, 1]);
+    expect(document.querySelector('.gjennomgangsteller__fremdrift')!.getAttribute('aria-hidden')).toBe('true');
+    expect(statustekst()).toBe('1 godkjent · 0 avvist · 1 ubehandlet · 1 av 2 behandlet');
+  });
+
+  it('er ikke en egen live-region: meldingen etter valget er den eneste, og ingen skjermleserdupliserte tellinger', async () => {
+    vis(liste(2));
+    fireEvent.click(godkjennKnapp());
+    await waitFor(() => expect(screen.getByRole('status').textContent).toBe('Forslag 1 er godkjent.'));
+    expect(screen.getAllByRole('status')).toHaveLength(1);
+    expect(document.querySelector('.gjennomgangsteller')!.querySelector('[role="status"], [aria-live]')).toBeNull();
+  });
+
+  it('er lav og kompakt: 4 px linje fra tokens, uten ramme eller stor boks, og lange navn brytes', () => {
+    expect(css).toMatch(/\.gjennomgangsteller__fremdrift\s*\{[^}]*height: 4px/);
+    // The track has an outline so it keeps contrast against the background (a11y review 12.12).
+    expect(css).toMatch(/\.gjennomgangsteller__fremdrift\s*\{[^}]*border: 1px solid var\(--color-text-muted\)/);
+    expect(css).toMatch(/\.gjennomgangsteller__del--godkjent\s*\{\s*background: var\(--color-status-approved-text\)/);
+    expect(css).toMatch(/\.gjennomgangsteller__del--avvist\s*\{\s*background: var\(--color-status-rejected-text\)/);
+    expect(/\.gjennomgangsteller\s*\{([^}]*)\}/.exec(css)?.[1]).not.toMatch(/border|padding/);
+    expect(css).toMatch(/\.gjennomgang\s*\{[^}]*overflow-wrap: anywhere/);
+    expect(/\.gjennomgang__overskrift\s*\{([^}]*)\}/.exec(css)?.[1]).toMatch(/flex-wrap: wrap/);
+    expect(css).not.toMatch(/#[0-9a-f]{3,8}\b|\brgba?\(/i);
   });
 });

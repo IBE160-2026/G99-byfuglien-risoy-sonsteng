@@ -127,7 +127,7 @@ flowchart LR
   F7 -->|"Til årshjulet"| F1
   F1 -->|"Gå til gjennomgangen"| F7
   F2 -->|"Gå til gjennomgangen"| F7
-  F7 -->|"Gå til oppsummering"| F8["F8 Oppsummering"]
+  F7 -->|"Gå til oppsummering, eller automatisk når siste ubehandlede forslag er behandlet (Story 3.11, UX-08)"| F8["F8 Oppsummering"]
   F8 -->|"Tilbake til gjennomgangen"| F7
   F8 -->|"Fullfør og lagre"| F1
   F7 -->|"Forkast gjennomgang"| F8
@@ -193,20 +193,39 @@ Faste formuleringer (vedtatt):
 
 | Situasjon | Tekst |
 |---|---|
-| Blokkerende feltstatus | «! Må rettes:» + årsak |
-| Ikke-blokkerende feltstatus | «? Kontroller:» + årsak |
+| Blokkerende feltstatus | «! » + melding som nevner feltet og hva som må gjøres, f.eks. «! Manglende tittel – fyll inn.» (prefikset «Må rettes:» utgår; **[FORESLÅTT – Story 3.11, UX-02]**, tabell under) |
+| Ikke-blokkerende feltstatus | «? » + melding, f.eks. «? Usikker dato – kontroller mot kilden.» (prefikset «Kontroller:» utgår; **[FORESLÅTT – Story 3.11]**) |
 | Kildeutdrag | «Verifisert» / «Ikke verifisert», alltid med forklaring. Aldri «korrekt» eller «bekreftet». |
 | Handlinger | «Gå til oppsummering», «Fullfør og lagre», «Forkast gjennomgang», «Fortsett gjennomgangen», «Forkast uten å lagre», «Prøv igjen», «Lukk», «Godkjenn», «Avvis», «Rediger», «Slett», «Avbryt», «Ny aktivitet», «Last opp dokument», «Gå til gjennomgangen» |
 | Påminnelse i F6 | «Bruk bare fiktive dokumenter – ikke last opp ekte dokumenter fra Forsvaret.» (fast og obligatorisk) |
+
+**Feltmeldinger (Story 3.11, UX-02) [FORESLÅTT – krever godkjenning av UX-ansvarlig].** `!` og `?` beholdes som tegn, og rammetypen (4 px heltrukken mot 1 px stiplet) beholdes, så klasse ikke bæres av farge alene. Meldingen nevner alltid feltet og hva som må gjøres. «Gyldig dato» brukes i stedet for «ekte dato». Valideringsregler og vilkår for godkjenning er uendret.
+
+| Felt / tilfelle | Melding |
+|---|---|
+| Tittel, tom / bare mellomrom | `! Manglende tittel – fyll inn.` / `! Manglende tittel – fyll inn tekst, ikke bare mellomrom.` |
+| Ansvarsområde, tom / bare mellomrom | `! Manglende ansvarsområde – fyll inn.` / `! Manglende ansvarsområde – fyll inn tekst, ikke bare mellomrom.` |
+| Startdato / sluttdato, tom | `! Manglende startdato – fyll inn dato.` / `! Manglende sluttdato – fyll inn dato.` |
+| Startdato / sluttdato, ikke gyldig dato (skjema, og KI-status ugyldig uten årsak) | `! Ugyldig startdato – angi en gyldig dato (dd.mm.åååå).` (tilsvarende sluttdato) |
+| Dato ugyldig i serversvar (ISO) | `Ugyldig startdato – angi en gyldig dato.` (tilsvarende sluttdato) |
+| Sluttdato før startdato | `! Sluttdato kan ikke være før startdato.` |
+| Kategori, ikke valgt / manglende fra KI | `! Manglende kategori – velg kategori.` |
+| Tittel / ansvarsområde manglende fra KI (uten årsak) | `! Manglende tittel – fyll inn.` / `! Manglende ansvarsområde – fyll inn.` |
+| Merknader over grensen | `! Merknaden er 120 tegn for lang – kort ned eller fjern den. Den forkortes ikke automatisk.` (ved 1 tegn: «1 tegn for lang») |
+| Usikker: dato | `? Usikker dato – kontroller mot kilden.` |
+| Usikker: kategori | `? Usikker kategori – kontroller forslaget.` |
+| Usikker: tittel / ansvarsområde / merknader | `? Usikker tittel – kontroller mot kilden.` (tilsvarende for ansvarsområde; for merknader «? Usikker merknad – kontroller mot kilden.», presisert i Story 3.11) |
+
+Feiloppsummeringens tittel, «Kan ikke godkjennes ennå: …», «Kan ikke gå til oppsummering ennå: …», oversiktsmerkene og kildeutdragsstatus er uendret.
 
 Eksempler fra wireframene, språkvasket og godkjent (gruppevedtak 2026-11-13): fire formuleringer er endret, og de øvrige er godkjent uendret. Tallene i eksemplene (f.eks. «120» og «8 forslag») er fiktive; tegngrensen for merknader er 5 000 tegn (AD-12). Setningen om demo-modus i eksemplet om feilet analyse og varianten ved nøkkelfeil er godkjent av Sebastian Byfuglien 2026-11-22. At meldingen skal opplyse om demo-modus, følger av FR-20 og AD-10.
 
 | Gjør | Ikke gjør |
 |---|---|
 | «Kan ikke godkjennes ennå: Sluttdato og Ansvarsområde må rettes.» | «Ugyldig skjema» |
-| «! Må rettes: Ugyldig – sluttdato er før startdato» | «Feil i dato» |
-| «! Må rettes: Ugyldig – 120 tegn for mye. Kort ned teksten eller fjern merknaden. Teksten forkortes ikke automatisk.» | Stille forkorting av merknaden |
-| «? Kontroller: Usikker – sammenlign med kildeutdraget» | «Advarsel!» |
+| «! Sluttdato kan ikke være før startdato.» | «Feil i dato» |
+| «! Merknaden er 120 tegn for lang – kort ned eller fjern den. Den forkortes ikke automatisk.» | Stille forkorting av merknaden |
+| «? Usikker dato – kontroller mot kilden.» | «Advarsel!» |
 | «Verifisert – Teksten finnes i dokumentet. Det betyr ikke at forslaget er riktig.» | «Bekreftet av kilden» |
 | «Ikke verifisert – Teksten ble ikke funnet i dokumentet. Kontroller forslaget selv.» | «Kilde OK?» |
 | «Kan ikke gå til oppsummering ennå: 8 forslag er ikke behandlet. 1 godkjent forslag har felt som må rettes.» | Grå knapp uten forklaring |
@@ -292,10 +311,10 @@ Statiske illustrasjoner (spinene vinner ved konflikt): F1 årshjulet og gjennomg
 | F6 | Forslag funnet | Gjennomgangen blir aktiv; F7 åpnes. |
 | F7 | Aktivt forslag | Felt og kildeutdrag samtidig; teller «Godkjent · Avvist · Ubehandlet» alltid synlig (FR-21, E9). |
 | F7 | Blokkerende feil i forslaget | «Godkjenn» utilgjengelig med synlig liste over felt og årsak (FR-23, UJ-1 E1, E1a). «Avvis» er tilgjengelig. |
-| F7 | Usikkert felt | «? Kontroller:»; kan godkjennes uendret. Vises også i forslagsoversikten. |
+| F7 | Usikkert felt | «? Usikker …» (se Voice and Tone); kan godkjennes uendret. Vises også i forslagsoversikten, unntatt for avviste forslag (Story 3.11, UX-05 **[FORESLÅTT]**: ingen problemmerker for avviste i oversikten; detaljvisningen viser feltstatus som før, og «Godkjenn» krever fortsatt rettede felt). |
 | F7 | Ingen eller ikke verifiserte kildeutdrag | Kildeutdragskort «Mangler»/«Ikke verifisert»; blokkerer ikke (UJ-1 E4). |
-| F7 | Etter Godkjenn/Avvis | Tydelig tilbakemelding; automatisk videre til neste ubehandlede forslag. Godkjenning endrer ikke planen. Valg kan omgjøres til «Fullfør og lagre». |
-| F7 | Alle behandlet | Samlet status; «Gå til oppsummering» blir tilgjengelig hvis ingen godkjente forslag har blokkerende feil. |
+| F7 | Etter Godkjenn/Avvis | Én synlig melding som også er live-region (`role="status"`), f.eks. «Forslag 4 er godkjent.»; ingen duplikat for syn eller skjermleser (Story 3.11, UX-09 **[FORESLÅTT]**). Automatisk videre til neste ubehandlede forslag. Godkjenning endrer ikke planen. Valg kan omgjøres til «Fullfør og lagre». |
+| F7 | Alle behandlet | **[FORESLÅTT – Story 3.11, UX-08; krever gruppevedtak]** Når siste ubehandlede forslag godkjennes eller avvises og ingen godkjente forslag har blokkerende feil, åpnes F8 automatisk (utløst av selve handlingen). F8 viser siste handling («Forslag 12 er avvist. Alle forslag er behandlet.» som én live-melding), antall godkjent og avvist, aktiviteter som lagres, berørte kalenderår og duplikatvarselet; alle avvist gir «0 aktiviteter lagres». «Tilbake til gjennomgangen» fører til F7 uten ny automatisk overgang, og meldingen vises ikke på nytt der. Har et godkjent forslag blokkerende feil, åpnes F8 ikke; F7 blir stående med «Gå til oppsummering» utilgjengelig og årsak. Ingenting lagres før «Fullfør og lagre». |
 | F7 | Fullføring sperret | «Gå til oppsummering» utilgjengelig med årsak (ubehandlede forslag, godkjent forslag med manglende/ugyldig felt, inkl. M11-a) (UJ-1 E9). |
 | F7 | Demo-modus | Demo-modus-merke; ellers identisk flyt (FR-18). |
 | F7 | Økten avsluttes | Lukking, krasj eller omlasting før fullføring: gjennomgangen er tapt, ingen aktiviteter lagret (UJ-1 E5). |
@@ -312,12 +331,12 @@ Statiske illustrasjoner (spinene vinner ved konflikt): F1 årshjulet og gjennomg
 
 - **År ↔ måned:** direkte visningsbytte uten zoomanimasjon, med tydelig overskrift og riktig tastaturfokus (FR-10, NFR-7).
 - **Månedsnavigasjon:** ◀/▶ til forrige/neste måned, også over årsskiftet. «Til årsvisning» gir kalenderåret til måneden som vises.
-- **Kalenderår:** ◀/▶ i F1, ingen fast grense (FR-9).
+- **Kalenderår:** i F1 én knapp per retning med pil og årstall («‹ 2025», «2027 ›»), ett tabulatorstopp per retning, ingen fast grense (FR-9; Story 3.11, UX-01 **[FORESLÅTT]**).
 - **«+N flere»:** knapp i dagcellen; åpner dagsoversikten i F2.
 - **Modaler:** én aktiv modal om gangen. F4 og F5 erstatter F3-innholdet i samme modal; bekreftelse av ulagrede endringer vises inne i samme modal. Ingen stablede modaler eller konkurrerende fokusfeller.
 - **Validering:** ved forlatt felt og ved «Lagre»; avhengige felt vurderes på nytt. I F7 er «Godkjenn» utilgjengelig så lenge blokkerende feil finnes, så validering «ved godkjenningsforsøk» gjelder ikke.
 - **Rekkefølge i F7:** første til siste som standard; brukeren kan velge et hvilket som helst forslag. Ingen sortering eller filtrering (FR-21). Ingen «godkjenn alle» (FR-23).
-- **Automatisk videregang i F7:** etter Godkjenn/Avvis → neste ubehandlede forslag.
+- **Automatisk videregang i F7:** etter Godkjenn/Avvis → neste ubehandlede forslag; etter siste ubehandlede → F8 (se «Alle behandlet», Story 3.11 UX-08, forslag).
 - **Bekreftelser med trygt standardvalg:** F4-4 («Fortsett redigeringen»), F5 («Avbryt»), F8 («Fortsett gjennomgangen»).
 - **Esc:** lukker dagsoversikt, F3 og dialoger med trygt valg. I F4 med ulagrede endringer åpner Esc bekreftelsen. Under analyse i F6 gjør Esc ingenting.
 - **Ikke del av designet:** dra-og-slipp (inngår ikke i v1 – vedtatt 2026-11-09), nye hurtigtaster, avbryt-knapp under analyse, angrefunksjon for sletting (FR-5), flere samtidige analyser (FR-15).
@@ -362,7 +381,7 @@ Atferd. Kontrast står i DESIGN.md. Grunnlaget er NFR-7 (tastatur, synlig fokus,
 3. **F6** viser ubestemt fremdrift. Analysen gir 15 aktivitetsforslag → **F7** åpnes, gjennomgangen er aktiv.
 4. I **F7** går Berg gjennom forslagene ett for ett med kildeutdragene ved siden av: godkjenner et komplett forslag, fyller inn manglende ansvarsområde, retter en sluttdato som er før startdato, kontrollerer en usikker kategori og godkjenner den uendret, korter ned en lang merknad og fjerner en annen, og avviser et forslag som ikke gjelder troppen. Etter hvert valg går appen videre til neste ubehandlede forslag.
 5. Midt i arbeidet går Berg «← Til årshjulet» (**F1**) for å sjekke mars. Gjennomgangsindikatoren viser «8 av 15 forslag gjenstår». «Gå til gjennomgangen» fører tilbake med alle valg intakt.
-6. Alle forslag er behandlet. Berg velger «Gå til oppsummering» → **F8**: «9 aktiviteter lagres · 6 forslag forkastes · Gjelder kalenderår: 2026 og 2027» og påminnelsen om duplikater.
+6. Alle forslag er behandlet (Berg behandlet det siste, og F8 åpnes automatisk; ellers velger Berg «Gå til oppsummering») → **F8**: «9 aktiviteter lagres · 6 forslag forkastes · Gjelder kalenderår: 2026 og 2027» og påminnelsen om duplikater.
 7. **Klimaks:** Berg velger «Fullfør og lagre». Appen viser **F1** med meldingen «9 aktiviteter er lagret. De gjelder 2026 og 2027.» Antallene i månedene har økt der ordren hører hjemme. Ordren er blitt plan uten gjeninntasting, og hvert forslag er kontrollert mot kildeutdragene.
 
 Feilveier:
@@ -508,3 +527,11 @@ Ingen av punktene under blokkerer `status: final` (sortert ved UX Finalize 2026-
 | Åpning i Excalidraw: bekreftet av Sebastian Byfuglien 2026-11-11 for alle sju gjeldende skisser (F1, F2/F3, F4, F5, F6, F7, F8). Forhåndsvisningene er visuelt gjennomgått. Dette er ikke projektor-, tastatur- eller skjermlesertesting (egne rader). | Bekreftet (åpning) | Gruppen | memlog 2026-11-03/09 | Visuelle referanser |
 | UX-tolkninger registrert uten PRD-endring: M6-1 (månedsvisningens innhold), tomt kildeutdrag = mangler (FR-27/FR-28), FR-3 via månedsvisningen. Gruppen kan vurdere å presisere PRD-en. | Vedtatt i UX | Gruppen | memlog 2026-11-03 | F2, F7, F1 |
 | Eksemplene i Voice and Tone – **avklart 2026-11-13** (gruppevedtak bekreftet av Sebastian Byfuglien på vegne av prosjektgruppen): fire formuleringer er språkvasket (for lang merknad, usikker kategori, sperret oppsummering, feil ved lagring), og de øvrige eksemplene er godkjent uendret. Ordlyden om demo-modus og varianten for nøkkelfeil ble godkjent separat 2026-11-22 (egen rad over). | Vedtatt | Gruppen | memlog 2026-11-09, 2026-11-13 | Voice and Tone, F4, F7, F8 |
+
+## Sluttjusteringer P01–P08 (Story 3.11) **[FORESLÅTT – Story 3.11, ikke godkjent av UX-ansvarlig]**
+
+Identifisert i Lars Tellef Risøys manuelle utprøving 2026-12-12. Se `epics.md › Story 3.11` for akseptansekriteriene.
+
+- **Periodenavigasjon (P01–P03):** årsvelger og månedsvelger deler chevron, størrelse, avstand og knappestruktur. I månedsvisningen blir fokus på knappen som ble brukt; den nye måneden meldes i en usynlig `aria-live`-region. Sidetittelen får fokus når visningen åpnes og når måneden byttes på annen måte (f.eks. lenken i meldingen).
+- **F7 (P04, P05, P08):** «? Usikker» vises ikke i oversikten for godkjente forslag (detaljvisningen beholder feltmarkeringene, FR-21). «Neste ›» går videre uten å behandle forslaget. Toppfeltet er kompakt: overskrift + dokumentnavn på én linje, statusoversikt med ikoner og «N av M behandlet» under overskriften, og en 4 px fremdriftslinje (grønn/rød/grå).
+- **F8 (P06, P07):** statuslinjen i statusfarger med ikoner; avstand mellom knappene.
