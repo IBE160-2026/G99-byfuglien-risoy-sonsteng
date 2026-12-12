@@ -882,3 +882,39 @@ describe('Story 3.11: UX-07 automatisk navigering og UX-09 én melding', () => {
     expect(document.querySelector('.gjennomgang__alle-behandlet')).toBeNull();
   });
 });
+
+describe('Story 3.11 sluttjustering P04: usikkerhetsmerket i oversikten etter godkjenning', () => {
+  const USIKKER_FORSLAG = (id: number, tittel: string) =>
+    forslag(id, tittel, { kategori: felt('Ø', 'usikker'), kildeutdrag: [{ tekst: 'x', status: 'ikke verifisert' }] });
+  const merker = (i: number) => [...listeknapper()[i]!.querySelectorAll('.forslagsoversikt__merke')].map((m) => m.textContent);
+
+  it('ubehandlet forslag viser «? Usikker»; godkjent viser det ikke, men beholder kildemerket', () => {
+    vis([USIKKER_FORSLAG(1, 'A'), USIKKER_FORSLAG(2, 'B')], undefined, { 1: 'ubehandlet', 2: 'godkjent' });
+    expect(merker(0)).toEqual(['? Usikker', 'Kilde ikke verifisert']);
+    expect(merker(1)).toEqual(['Kilde ikke verifisert']);
+  });
+
+  it('å godkjenne forslaget fjerner merket fra oversikten', () => {
+    vis([USIKKER_FORSLAG(1, 'A'), forslag(2, 'B')]);
+    expect(merker(0)).toContain('? Usikker');
+    fireEvent.click(godkjennKnapp());
+    expect(behandlingsord(0)).toBe('Godkjent');
+    expect(merker(0)).not.toContain('? Usikker');
+  });
+
+  it('detaljvisningen beholder den opprinnelige usikkerheten for godkjent forslag (FR-21), og godkjent forslag kan omgjøres', () => {
+    vis([USIKKER_FORSLAG(1, 'A'), forslag(2, 'B')]);
+    fireEvent.click(godkjennKnapp());
+    fireEvent.click(listeknapper()[0]!);
+    expect(feltgruppe('Kategori').textContent).toContain(USIKKER('kategori'));
+    fireEvent.click(avvisKnapp());
+    expect(behandlingsord(0)).toBe('Avvist');
+  });
+
+  it('manglende felt på et godkjent forslag skjules ikke: «! 1 må rettes» står og fullføring forblir sperret', () => {
+    const t = forslag(1, 'A', { kategori: felt('Ø', 'usikker'), sluttdato: felt('', 'manglende') });
+    vis([t, forslag(2, 'B')], undefined, { 1: 'godkjent', 2: 'ubehandlet' });
+    expect(merker(0)).toContain('! 1 må rettes');
+    expect(merker(0)).not.toContain('? Usikker');
+  });
+});

@@ -8,7 +8,7 @@
 import { Fragment, useId, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { TITTEL_MANGLER } from '../felles/feltverdi';
 import { Behandlingsikon } from './Behandlingsikon';
-import { forslagstilstand, problemmerker, visningsverdier } from './gjennomgangsberegning';
+import { forslagstilstand, problemmerker, visningsverdier, type Problemmerke } from './gjennomgangsberegning';
 import type { Behandling, GjennomgangTilstand } from './gjennomgangstilstand';
 
 /* [FORELØPIG] */
@@ -21,6 +21,13 @@ export interface ForslagsoversiktEgenskaper {
   onSkjul: () => void;
   /** Called when the focus target 'liste' has been focused. */
   onFokusert: () => void;
+}
+
+/** The badges of a row (UX-05, P04). The field statuses behind them are not changed. */
+function visteMerker(valg: Behandling, merker: Problemmerke[]): Problemmerke[] {
+  if (valg === 'avvist') return [];
+  if (valg === 'godkjent') return merker.filter((m) => m.type !== 'usikker');
+  return merker;
 }
 
 export function Forslagsoversikt({ tilstand, onAktiver, onSkjul, onFokusert }: ForslagsoversiktEgenskaper) {
@@ -93,8 +100,8 @@ export function Forslagsoversikt({ tilstand, onAktiver, onSkjul, onFokusert }: F
                     <Behandlingsikon type={valg} />
                     {aktiv ? `Aktiv · ${status}` : status}
                   </span>
-                  {/* A rejected suggestion shows no badges here; the detail view still shows the field statuses (UX-05). */}
-                  {(valg === 'avvist' ? [] : problemmerker(ft)).map((m) => (
+                  {/* A rejected suggestion shows no badges here (UX-05); an approved one no «? Usikker» (P04): the user has taken a position on the model's uncertainty. The detail view still shows the field statuses (FR-21). */}
+                  {visteMerker(valg, problemmerker(ft)).map((m) => (
                     <Fragment key={m.tekst}>
                       {' '}
                       <span className={`forslagsoversikt__merke forslagsoversikt__merke--${m.type}`}>{m.tekst}</span>
