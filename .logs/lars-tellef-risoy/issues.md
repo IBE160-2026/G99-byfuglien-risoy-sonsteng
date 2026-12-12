@@ -304,3 +304,7 @@
 - [ ] 2026-12-12 [samlet-ferdigstilling-58-a1](968-2026-12-11-samlet-ferdigstilling-58-a1.md) — Godkjenne #19, #30, #51, #62; Elias reviewer #31, #62, #63; Sebastian #61
 - [ ] 2026-12-12 [samlet-ferdigstilling-58-a1](968-2026-12-11-samlet-ferdigstilling-58-a1.md) — live eval: Lars godkjenner kostnad og modellvalg (anbefalt haiku-5-5 + sonnet-5-5, 40 kall); deretter TEKNISK-03 manuelt
 - [ ] 2026-12-12 [samlet-ferdigstilling-58-a1](968-2026-12-11-samlet-ferdigstilling-58-a1.md) — KI-logg mangler for NFR-6-økten (#62) og live eval-klargjøring (#69); gruppen avgjør de tre restrisikoene i #67
+- [ ] 2026-12-12 [ux-polering-story-3-11](967-2026-12-11-21-15-00-ux-polering-story-3-11.md) — Lars: manuell retest av P01–P08 (skjermleser, kontrast nye elementer, blokkerende feil ved fullføring, alle forslag avvist)
+- [ ] 2026-12-12 [ux-polering-story-3-11](967-2026-12-11-21-15-00-ux-polering-story-3-11.md) — Sebastian: UX-godkjenning av P01–P08 (P03/P08 endrer UX-beskrivelser); gruppevedtak UX-08/Story 3.11; review av PR #64
+- [ ] 2026-12-12 [ux-polering-story-3-11](967-2026-12-11-21-15-00-ux-polering-story-3-11.md) — KI-logg for sluttjusteringsøkten (P01–P08) til Lars' kontroll før lagring
+- [ ] 2026-12-12 [ux-polering-story-3-11](967-2026-12-11-21-15-00-ux-polering-story-3-11.md) — Mandat D5–D7 (3.9/README, 3.10, SM-2, NFR-6, sensorveiledning, refleksjonsgrunnlag, leveransesjekkliste) gjenstår; ren-klone-prøve gjort (intern, ikke C-5)
