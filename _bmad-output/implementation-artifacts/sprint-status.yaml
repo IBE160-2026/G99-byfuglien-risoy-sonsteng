@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 11-28-2026 17:58
-last_updated: 12-09-2026 20:27
+last_updated: 12-11-2026 14:30
 project: G99-byfuglien-risoy-sonsteng
 project_key: NOKEY
 tracking_system: file-system
@@ -63,7 +63,7 @@ development_status:
   3-6-gjennomgangen-holdes-aktiv-på-tvers-av-visninger: review
   3-7a-atomisk-fullføring-på-serveren: done
   3-7b-oppsummering-og-fullføring-i-klienten: backlog
-  3-8-forkaste-gjennomgangen: backlog
+  3-8-forkaste-gjennomgangen: done
   3-9-sensorens-vei-readme-og-demo-fra-ren-klone: backlog
   3-10-tastatur-og-tilgjengelighetskontroll-av-kjerneflyten: backlog
   epic-3-retrospective: optional

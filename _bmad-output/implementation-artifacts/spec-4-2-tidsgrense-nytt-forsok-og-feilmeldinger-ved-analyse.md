@@ -124,3 +124,18 @@ Runde 1, 2026-12-05: tre underagenter (BH = blindjeger, EC = kanttilfeller, VG =
 
 **Manual checks (ikke verifisert før gjort og notert):**
 - Elias, med egen `.env` og fiktivt testdokument: én analyse mot ekte modell, noter tidsbruk mot fristen; én med bevisst feil nøkkel: `ANALYSIS_FAILED`, logghint uten nøkkelverdi.
+
+## Verifisering av F6-delen på `main` (2026-12-11)
+
+Kontrollert mot Story 4.2 i `epics.md` etter at 3.3b er på `main` (#45, #58). Ingen produktkode er endret.
+
+| Kriterium | Status på `main` |
+|---|---|
+| Serverdelen (frist, nytt forsøk, feilkoder, meldinger) | Oppfylt, se over |
+| F6 viser feiltilstand med meldingen fra serveren, i aria-live (`role="status"`) | Oppfylt (`AnalyseModal.tsx`, `AnalyseF6.test.tsx`, tabellen over feilkoder med `ANALYSIS_TIMEOUT` → 504) |
+| «Prøv igjen» er primærknapp, «Lukk» sekundærknapp; ingen forslag, ingen gjennomgang, plan uendret | Oppfylt |
+| «Prøv igjen» starter ny analyse av samme fil | Oppfylt |
+| «Lukk» eller Esc lukker F6 og gir fokus til «Last opp dokument» | Oppfylt (test «Esc etter avsluttet analyse …») |
+| **Klientens ventetid (≥ 130 s, `ANALYSIS_CLIENT_WAIT_MS`) gir samme tilstand som `ANALYSIS_TIMEOUT`** | **Ikke oppfylt.** `analyserDokument` (`client/src/analyse/analyser.ts`) kaller `fetch` uten frist, og kommentaren der sier at ventetiden hører til 4.2. Konstanten finnes i `shared/grenser.ts` og er bare brukt i `tests/shared/feilkoder.test.ts` |
+
+Storyen kan derfor ikke settes til `done` ennå. Det som gjenstår: bruk `ANALYSIS_CLIENT_WAIT_MS` i klienten (samme frist-mønster som `client/src/lagring/medFrist.ts`), vis meldingen for `ANALYSIS_TIMEOUT` fra `shared/` i F6, og test det med falske tidtakere. Sprintstatus står derfor fortsatt som `in-progress`.

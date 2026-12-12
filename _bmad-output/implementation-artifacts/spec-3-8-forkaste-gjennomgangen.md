@@ -2,7 +2,7 @@
 title: 'Story 3.8: Forkaste gjennomgangen'
 type: 'feature'
 created: '2026-12-08'
-status: 'in-progress'
+status: 'done'
 route: 'dispatch'
 review_loop_iteration: 0
 context: []
@@ -44,12 +44,22 @@ context: []
 
 - [x] `tests/client/ForkastGjennomgang.test.tsx` + komponenten
 - [x] `tests/client/ForkastIApp.test.tsx` + koblingen (del 2)
-- [ ] Når 3.6 er inne: gjennomgangen forkastes også etter navigasjon til F1/F2, og indikatoren forsvinner
-- [ ] Når 3.5 er inne: endringer i forslag ligger i samme tilstand og tømmes
-- [ ] Manuelt (Sebastian eller Elias): synlig fokus, utseende og skjermleser i Edge
-- [ ] `bmad-code-review` i en fersk økt
+- [x] Når 3.6 er inne: gjennomgangen forkastes også etter navigasjon til F1/F2, og indikatoren forsvinner (`ForkastIApp.test.tsx`, «etter et besøk i F1»)
+- [x] Når 3.5 er inne: endringer i forslag ligger i samme tilstand og tømmes (`ForkastIApp.test.tsx`, «etter redigering og godkjenning»)
+- [x] Manuelt (Sebastian eller Elias): synlig fokus, utseende og skjermleser i Edge (A1 verifisert 11.12 med 3G-profil og Narrator; endelig UX-godkjenning av #58 ført av Lars, muntlig delegert fra Sebastian)
+- [x] `bmad-code-review` i en fersk økt (delta-review av 3.8-delen i #58 av Elias 10.–11.12; godkjent 2026-12-11)
 
 ## Valg som må bekreftes
 
 - Etter forkasting går fokus til «Last opp dokument» ([FORELØPIG]; UX-spinen sier ikke hvor).
 - Knappen står under forslagslisten i den minimale F7. Plasseringen i full F7 avgjøres i 3.4–3.6.
+
+## Verifisering på `main` (2026-12-11)
+
+Levert og merget via #58 (merge `33d4b66`); #47 og #48 er lukket uten unikt innhold. Kontrollert mot Story 3.8 i `epics.md` på `origin/main`, uten endring av produktkode:
+
+- Dialog og tekst: `ForkastGjennomgang.tsx` har tittelen «Forkaste gjennomgangen?», brødteksten fra kriteriet og knappene «Fortsett gjennomgangen» (primær, først, fokus) og «Forkast uten å lagre». Fokus holdes inne i `Modal`.
+- Trygt valg og Esc: F7 uendret, fokus tilbake på «Forkast gjennomgang» (`ForkastGjennomgang.test.tsx`, `ForkastIApp.test.tsx`).
+- Forkasting: `App.tsx` nullstiller gjennomgangen, F1 i valgt kalenderår, meldingen `FORKASTET_MELDING`, «Last opp dokument» får fokus; ingen kall til `/api/review/commit` eller `/api/activities` (testet).
+- Holdt Enter og dobbeltklikk forkaster ikke (testet).
+- Valget «fokus til Last opp dokument» står fortsatt som [FORELØPIG] i specen; UX-spinen sier ikke hvor fokus skal gå.

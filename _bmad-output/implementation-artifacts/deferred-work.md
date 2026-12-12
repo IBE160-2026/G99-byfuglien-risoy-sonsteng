@@ -386,3 +386,21 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-3-6-gjennomgangen-holdes-aktiv-pa-tvers-av-visninger.md`
   summary: Går brukeren fra F7 til F1 mens planen ikke er hentet (henter eller feil), finnes det ingen hjul som kan ta fokus, og fokus faller til `body` (low).
   evidence: `tilArsvisning` løser det med «Ny aktivitet», men den knappen finnes ikke i F7. Trenger en fokusvei, for eksempel «Gå til gjennomgangen». Tas i 3.10 (tastaturkontroll).
+
+## Avklaring av de tre åpne punktene fra Story 4.3 (2026-12-11)
+
+Gjort ved gjennomgang av `main` etter #58. Dette er en oversikt over faktisk status, ikke nye beslutninger: punktene under merket «Foreslått» må bekreftes av eier. Ingen av dem blokkerer at 4.3 settes til `done`; det som gjenstår for 4.3, er AC7 (manuell `TEKNISK-03` mot ekte modell).
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-4-3-robusthet-mot-ubetrodd-innhold-og-prompt-injection.md`
+  summary: Grense for utpakket størrelse på `.docx` (zip-bombe).
+  evidence: `spec-docx-utpakket-grense.md` er `done` og på `main`: `MAX_DOCX_UNPACKED_BYTES` (50 MiB), `MAX_DOCX_TAGS` (300 000) og `MAX_DOCX_MARKUP` i `shared/grenser.ts`, kontrollert i `server/adapters/tekstuttrekk/utpakket-grense.ts` med `DOCUMENT_UNREADABLE`. Testet i `tests/server/tekstuttrekk-grense.test.ts`.
+  status: Løst for `.docx`. Restpunkt: PDF har ingen tilsvarende minnegrense (se punktet om `AbortSignal` under). Grenseverdiene er forslag fra specen; bekreftelse fra arkitektureier (Elias) er ikke ført.
+- source_spec: `_bmad-output/implementation-artifacts/spec-3-2-aktivitetsforslag-med-feltstatus-og-verifiserte-kildeutdrag.md`
+  summary: Grense for antall forslag, kildeutdrag og verdilengde i `behandleSvar`.
+  evidence: Målt 2026-12-07: under 0,4 s på 200 forslag mot en tekst på `MAX_TEXT_CHARS`. Svarlengden er allerede begrenset av `max_tokens` i `server/adapters/anthropic/index.ts`.
+  status: Foreslått: ingen egen grense i v1, siden `max_tokens` setter taket og målt tid er lav. Beslutningen står åpen til arkitektureier har bekreftet; innføres en grense, krever den grenseverdi og feilkode via `bmad-correct-course`.
+- source_spec: `_bmad-output/implementation-artifacts/spec-3-1-demo-modus-med-fiktive-testdokumenter-og-demo-svar.md`
+  summary: `TextExtractor.trekkUt` tar ikke `AbortSignal`.
+  evidence: `trekkUt(bytes, format)` i `server/core/ports.ts` har fortsatt ingen signal; verken `unpdf` eller mammoth får et. Fristen på 120 s gir likevel `ANALYSIS_TIMEOUT` også under uttrekket, og sperren holdes til uttrekket er ferdig (Story 4.2).
+  status: Åpen, akseptert restrisiko i v1: et hengende uttrekk kan ikke avbrytes og krever omstart. Foreslått å la stå til etter v1; uttrekkstid for en stor PDF er ikke målt.
+
