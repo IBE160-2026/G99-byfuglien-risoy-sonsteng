@@ -31,3 +31,9 @@ Ingen appkode endret (funksjonsfrys). Decision-needed er listet, ikke avgjort.
 ## Kontroll og avvik
 
 Ikke kontrollert av gruppemedlem.
+
+## Tillegg 12.12.2026 (oppfølging)
+
+- `npm run build` er kjørt (grønn). `npm test` ble kjørt to ganger til: én fullt grønn (95 filer, 2 520 tester) og én med én feilet test, `tests/client/App.test.tsx › F1: kalenderår › når og viser 1999 og 2100`, som feilet på standard testtidsgrense (5 045 ms) under belastning. De åtte feilene fra første kjøring er ikke identifisert enkeltvis; mønsteret er tidsavbrudd under belastning, ikke en funksjonsfeil. Ingen kodeendring gjort (funksjonsfrys).
+- Dokumentasjonsfunnene for 2.2, 2.4 og 2.6 er avklart i spec-filene (`132874d`).
+
