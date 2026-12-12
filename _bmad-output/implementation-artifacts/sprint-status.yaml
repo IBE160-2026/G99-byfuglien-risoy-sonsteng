@@ -57,10 +57,10 @@ development_status:
   3-1-demo-modus-med-fiktive-testdokumenter-og-demo-svar: done
   3-2-aktivitetsforslag-med-feltstatus-og-verifiserte-kildeutdrag: done
   3-3a-analyse-api-med-tydelige-avvisninger: done
-  3-3b-laste-opp-dokument-og-se-analysen-i-f6: review
-  3-4-gjennomgå-forslag-med-kildeutdrag: review
-  3-5-redigere-godkjenne-og-avvise-forslag: review
-  3-6-gjennomgangen-holdes-aktiv-på-tvers-av-visninger: review
+  3-3b-laste-opp-dokument-og-se-analysen-i-f6: done
+  3-4-gjennomgå-forslag-med-kildeutdrag: done
+  3-5-redigere-godkjenne-og-avvise-forslag: done
+  3-6-gjennomgangen-holdes-aktiv-på-tvers-av-visninger: done
   3-7a-atomisk-fullføring-på-serveren: done
   3-7b-oppsummering-og-fullføring-i-klienten: backlog
   3-8-forkaste-gjennomgangen: backlog

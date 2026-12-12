@@ -179,3 +179,5 @@ Meldingen under et felt vises med en gang for felt som ikke er endret. For endre
 **Manual checks (Sebastian, føres med resultat før `done`):**
 - Edge og Chrome ved 1366 og 1920 px: skjemaet i midtsonen uten horisontal rulling, «Kan ikke godkjennes ennå: …» synlig ved knappen, fokusring på lenkene i oppsummeringen og på «Aktivt forslag N av M» etter valg.
 - Narrator: kunngjøringen «Forslag N er godkjent.», årsaken ved sperret «Godkjenn» og «? Kontroller» leses opp.
+
+**Resultat 2026-12-10 (Sebastian, manuelt på #58-bygget `e2ae060`; ført inn av KI-agenten fra `docs/testplan/manuell-kontrollrunde-2026-12-10.md`):** M4 (Edge og Chrome ved 1366 og 1920 CSS-px), M5 (Narrator, alle tre delpunkter) og M6 (datotekst, alle fem punkter) er **OK**. PR #55 er merget med Approve fra Lars (10.12.2026) og grønn CI; Elias har bekreftet arkitekturpresiseringen (#50). Statusen er satt til `done` i `sprint-status.yaml` 2026-12-12 på dette grunnlaget; det er ikke kjørt noen ny manuell kontroll i den økten.
