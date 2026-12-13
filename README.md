@@ -6,8 +6,6 @@ Sambandet er et lokalt, KI-assistert årshjul: troppssjefen ser og vedlikeholder
 
 > **Bruk bare fiktive dokumenter.** Alle testdokumenter og testdata i repoet er fiktive, og ingen stammer fra Forsvaret. Ekte dokumenter fra Forsvaret skal ikke lastes opp.
 
-<!-- Til gruppen: README beskriver oppførsel fra Story 3.11 (PR #64: automatisk oppsummering, «Neste», «? Usikker» skjult på godkjente forslag) og modellvalget fra PR #61/#69. Merges sammen med eller etter disse PR-ene. -->
-
 > **Status:** hele kjerneflyten virker i demo-modus: opprette og vedlikeholde aktiviteter, laste opp et fiktivt dokument, gjennomgå forslagene, fullføre og se resultatet i årshjulet. Se [Kjente begrensninger](#kjente-begrensninger).
 
 **Til sensor:** du trenger verken API-nøkkel eller `.env`. Følg [Kom i gang](#kom-i-gang-demo-modus) og deretter [Prøv appen](#prøv-appen). [Hvor dokumentasjonen ligger](#hvor-dokumentasjonen-ligger) viser veien til krav, arkitektur, testplan og KI-logg.
@@ -85,7 +83,7 @@ PORT=3001 npm run demo
 
 Alt kan gjøres med tastatur: Tab mellom kontrollene, piltaster (og Home/End) mellom månedene i hjulet, Enter eller mellomrom for å åpne, Esc for å lukke.
 
-Vil du se en fylt plan uten å skrive den inn, start med en kopi av en fiktiv testplan (PowerShell, fra prosjektmappen):
+Vil du se en fylt plan uten å skrive den inn, stopp appen med Ctrl+C og start med en kopi av en fiktiv testplan (PowerShell, fra prosjektmappen):
 
 ```powershell
 Copy-Item docs/testplan/planfiler/FIKTIV-20-aktiviteter-sju-kategorier.json $env:TEMP\sambandet-demo.json
