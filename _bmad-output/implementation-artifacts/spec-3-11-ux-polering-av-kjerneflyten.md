@@ -165,6 +165,8 @@ Matriseradene er dekket av testene over: de fire F8-scenarioene av `AutomatiskOp
 
 2026-12-13 (Lars, etter fullført bmad-build): «Keep full spec» bekreftet og risikoen akseptert. Avvik ved Checkpoint 1, akseptert av Lars uten ny kjøring: «Split» ble ikke tilbudt, risikoen ved lang spec ble ikke forklart, og tokenantallet var et anslag. Workflowen ble altså ikke fulgt fullt ut.
 
+2026-12-13 (gruppevedtak, etter code review): Lars, Sebastian og Elias har enstemmig godkjent at Story 3.11 med UX-01–UX-09 og P01–P08 inngår i v1, at UX-08 beholdes, og at eksplisitt fullføring før lagring gjelder uendret. Eldre utsagn over om manglende gruppegodkjenning er historiske. Sluttverifikasjon og åpent beslutningsfunn gjenstår.
+
 ## Review Triage Log
 
 Uavhengig kodegjennomgang (separat agent, fersk kontekst, **ikke** `bmad-code-review`-workflowen) før 12.12.: ingen kritiske funn; ett viktig (foreldet F8-melding, rettet i `05f8717`); flere mindre (B1, B4 m.fl.). Formell workflow gjenstår.

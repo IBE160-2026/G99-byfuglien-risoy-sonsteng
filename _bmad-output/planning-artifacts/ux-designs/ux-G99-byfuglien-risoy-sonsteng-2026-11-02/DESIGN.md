@@ -32,7 +32,7 @@ colors:
   status-uncertain-line: '#3E3E3E'
   disabled-text: '#4A4A4A'
   disabled-bg: '#E6E6E6'
-  # Story 3.11 (UX-04): forslag, ikke godkjent av UX-ansvarlig (Sebastian)
+  # Story 3.11 (UX-04): vedtatt av gruppen 13.12.2026
   status-approved-text: '#0F5C2E'
   status-rejected-text: '#9F141A'
   status-pending-text: '#525252'
@@ -110,7 +110,7 @@ components:
     foreground: '{colors.text}'
     textDecoration: underline
     typography: '{typography.body}'
-  # Story 3.11 (UX-06): forslag, ikke godkjent av UX-ansvarlig
+  # Story 3.11 (UX-06): vedtatt av gruppen 13.12.2026
   bekreftknapp:
     background: '{colors.status-approved-text}'
     foreground: '{colors.on-primary}'
@@ -285,9 +285,9 @@ Paletten er monokrom med vilje: på projektor er kontrast og tekst tryggere enn 
 | `{colors.status-uncertain-text}` | `#5C4300` | Tekst i «? Kontroller:» (usikker) | Pynt |
 | `{colors.status-uncertain-line}` | `#3E3E3E` | Tynn stiplet ramme (1 px) | – |
 | `{colors.status-blocking-bg}` / `{colors.status-uncertain-bg}` | `#FFFFFF` | Flate bak statusmeldinger | – |
-| `{colors.status-approved-text}` | `#0F5C2E` | «✓ Godkjent» (ikon og tekst); bakgrunn i «Godkjenn»-knappen (hvit tekst) **[FORESLÅTT – Story 3.11, UX-04/UX-06]** | Pynt, ikon uten tekst |
-| `{colors.status-rejected-text}` | `#9F141A` | «✕ Avvist» (ikon og tekst); tekst og kant i «Avvis»-knappen **[FORESLÅTT – Story 3.11]** | Blokkerende feil (se under), ikon uten tekst |
-| `{colors.status-pending-text}` | `#525252` | «○ Ubehandlet» (ikon og tekst) **[FORESLÅTT – Story 3.11]** | Pynt, ikon uten tekst |
+| `{colors.status-approved-text}` | `#0F5C2E` | «✓ Godkjent» (ikon og tekst); bakgrunn i «Godkjenn»-knappen (hvit tekst) **[VEDTATT – gruppen 13.12.2026, Story 3.11]** | Pynt, ikon uten tekst |
+| `{colors.status-rejected-text}` | `#9F141A` | «✕ Avvist» (ikon og tekst); tekst og kant i «Avvis»-knappen **[VEDTATT – gruppen 13.12.2026, Story 3.11]** | Blokkerende feil (se under), ikon uten tekst |
+| `{colors.status-pending-text}` | `#525252` | «○ Ubehandlet» (ikon og tekst) **[VEDTATT – gruppen 13.12.2026, Story 3.11]** | Pynt, ikon uten tekst |
 | `{colors.disabled-text}` / `{colors.disabled-bg}` | `#4A4A4A` / `#E6E6E6` | Utilgjengelige kontroller, alltid med synlig årsak | – |
 
 **Kontrast for bærende par** (beregnet i `kombinert-retning-1.html`; projektortall er filteranslag, ikke målinger **[VALIDERES]**):
@@ -301,9 +301,9 @@ Paletten er monokrom med vilje: på projektor er kontrast og tekst tryggere enn 
 | Primærknapp-tekst på primær | 19,68:1 | ~12,81:1 | ≥ 7 |
 | «Må rettes» på bakgrunn / panel | 10,75:1 / 9,84:1 | ~7,57 / ~7,05:1 | ≥ 7 |
 | «Kontroller» på bakgrunn / panel | 9,30:1 / 8,52:1 | ~6,09 / ~5,67:1 | ≥ 7 |
-| «✓ Godkjent» / hvit tekst på «Godkjenn» (`#0F5C2E`) mot bakgrunn / panel | 8,11:1 / 7,42:1 | – | ≥ 7 **[FORESLÅTT – Story 3.11]** |
-| «✕ Avvist» / tekst og kant i «Avvis» (`#9F141A`) mot bakgrunn / panel | 8,11:1 / 7,43:1 | – | ≥ 7 **[FORESLÅTT]** |
-| «○ Ubehandlet» (`#525252`) mot bakgrunn / panel | 7,81:1 / 7,15:1 | – | ≥ 7 **[FORESLÅTT]** |
+| «✓ Godkjent» / hvit tekst på «Godkjenn» (`#0F5C2E`) mot bakgrunn / panel | 8,11:1 / 7,42:1 | – | ≥ 7 **[VEDTATT – gruppen 13.12.2026, Story 3.11]** |
+| «✕ Avvist» / tekst og kant i «Avvis» (`#9F141A`) mot bakgrunn / panel | 8,11:1 / 7,43:1 | – | ≥ 7 **[VEDTATT – gruppen 13.12.2026, Story 3.11]** |
+| «○ Ubehandlet» (`#525252`) mot bakgrunn / panel | 7,81:1 / 7,15:1 | – | ≥ 7 **[VEDTATT – gruppen 13.12.2026, Story 3.11]** |
 | «Avvist»-rød mot «Må rettes»-rød | 1,33:1 | – | ingen krav: skilles aldri på farge (se under) |
 | Deaktivert tekst på deaktivert flate | 7,10:1 | ~4,81:1 | unntatt; ønsket ≥ 4,5 |
 | Fokus mot bakgrunn | 4,59:1 | ~3,62:1 | ≥ 3 (1.4.11) |
@@ -396,28 +396,28 @@ Statiske illustrasjoner (spinene vinner ved konflikt): Årshjulsirkel, Periodena
 |---|---|
 | **Primærknapp** (`primaerknapp`) | Svart fylt pille, hvit tekst i `{typography.label}`, min. 44 px. Én per flate. I bekreftelsesdialoger får det trygge standardvalget den fremhevede stilen. |
 | **Sekundærknapp** (`sekundaerknapp`) | Hvit pille med 2 px svart kant, svart tekst. |
-| **«Godkjenn»-knapp** (`bekreftknapp`) **[FORESLÅTT – Story 3.11, UX-06]** | Grønn pille (`{colors.status-approved-text}`), hvit tekst, ✓-ikon (`aria-hidden`) foran teksten, min. 44 px. Svart forblir ordinær primærknapp. Sperret tilstand, synlig årsak og oransje fokusring er som for deaktivert kontroll. |
-| **«Avvis»-knapp** (`avvisknapp`) **[FORESLÅTT – Story 3.11, UX-06]** | Hvit pille, rød tekst og 2 px rød kant (`{colors.status-rejected-text}`), ✕-ikon (`aria-hidden`) foran teksten, min. 44 px. |
-| **Behandlingsstatus** **[FORESLÅTT – Story 3.11, UX-04]** | «✓ Godkjent» (`status-approved-text`), «✕ Avvist» (`status-rejected-text`), «○ Ubehandlet» (`status-pending-text`): ikon (`aria-hidden`) og tekst, i forslagsoversikten og på statuslinjen i aktivt forslag. Farge er aldri eneste informasjonsbærer. |
+| **«Godkjenn»-knapp** (`bekreftknapp`) **[VEDTATT – gruppen 13.12.2026, Story 3.11]** | Grønn pille (`{colors.status-approved-text}`), hvit tekst, ✓-ikon (`aria-hidden`) foran teksten, min. 44 px. Svart forblir ordinær primærknapp. Sperret tilstand, synlig årsak og oransje fokusring er som for deaktivert kontroll. |
+| **«Avvis»-knapp** (`avvisknapp`) **[VEDTATT – gruppen 13.12.2026, Story 3.11]** | Hvit pille, rød tekst og 2 px rød kant (`{colors.status-rejected-text}`), ✕-ikon (`aria-hidden`) foran teksten, min. 44 px. |
+| **Behandlingsstatus** **[VEDTATT – gruppen 13.12.2026, Story 3.11]** | «✓ Godkjent» (`status-approved-text`), «✕ Avvist» (`status-rejected-text`), «○ Ubehandlet» (`status-pending-text`): ikon (`aria-hidden`) og tekst, i forslagsoversikten og på statuslinjen i aktivt forslag. Farge er aldri eneste informasjonsbærer. |
 | **Tekstlenke** (`tekstlenke`) | Understreket tekst. Pil (→) bare når lenken fører til en annen flate (f.eks. «Gå til januar 2027 →»). |
 | **Deaktivert kontroll med årsak** (`deaktivert-kontroll`) | `{colors.disabled-bg}` / `{colors.disabled-text}`. Alltid med synlig årsakstekst i `{typography.label}` ved kontrollen, f.eks. «Kan ikke godkjennes ennå: Sluttdato og Ansvarsområde må rettes.» Aldri bare grå knapp. |
 | **Panel** (`panel`) | `{colors.panel}`, `{rounded.lg}`, padding 24 px, 1 px hårlinjekant ved behov. |
 | **Fokusring** (`fokusring`) | 3 px `{colors.focus}` med 3 px hvit avstand (`outline-offset`). Vises bare ved tastaturfokus (`:focus-visible`). |
 | **Valgt/aktiv-markering** (`valgt-aktiv-markering`) | Nøytral: 2 px `{colors.line-strong}`-kant, `{colors.panel}`-bakgrunn og tydelig tekst («Valgt: Mars 2026», «Aktiv») (vedtatt 2026-11-09). Valgt kalenderår i årvelgeren i F1 bruker samme markering: 2 px `{colors.line-strong}`-kant, `{colors.panel}`-bakgrunn, min. 44 px høy og `{rounded.md}` (10 px), slik at den skilles fra pilleknappene og tydelig fra primærknappen «Ny aktivitet»; gjelder begge F1-tilstander (gruppevedtak 2026-11-12, alternativ B). I kalenderårvelgeren bæres teksten av årstallet (f.eks. «2026») sammen med markeringen og `aria-current`; ordet «Valgt:» kreves ikke der. Presiseringen gjelder bare denne velgeren (gruppevedtak 2026-11-13). Ikke helsvart sektor, aldri oransje. Må skilles fra den tykke rammen i «Må rettes» – teksten bærer forskjellen **[VALIDERES]**. |
 | **Felt med etikett** (`felt-med-etikett`) | Synlig etikett over feltet i `{typography.label}`. Obligatoriske felt merkes med tekst «(obligatorisk)», valgfrie med «(valgfritt)» – ikke bare stjerne. Felt `{rounded.md}`, 1 px sterk linje, min. 44 px. Tegnteller under merknadsfeltet i `{typography.metadata}`; ordlyden i teller og feilmeldinger står i EXPERIENCE.md › Felt med etikett og Voice and Tone. Tegngrensen er 5 000 tegn (Unicode-kodepunkter, AD-12); grensen vises på samme linje som telleren, f.eks. «0 tegn · maks 5 000 tegn» (godkjent av Sebastian Byfuglien 2026-11-22). Datofelt i formatet dd.mm.åååå med tastaturinntasting og datovelger (vedtatt 2026-11-09). |
-| **Feltstatusmelding** – «Må rettes» (`feltstatusmelding-ma-rettes`) | Rett under feltet: «! Sluttdato kan ikke være før startdato.» (tekstene står i EXPERIENCE.md › Voice and Tone; prefikset «Må rettes:» utgår **[FORESLÅTT – Story 3.11, UX-02]**). Tekst `{colors.status-blocking-text}`, 4 px heltrukken `{colors.status-blocking-line}`-ramme rundt felt og melding. Brukes for *manglende* og *ugyldig*. |
-| **Feltstatusmelding** – «Kontroller» (`feltstatusmelding-kontroller`) | Rett under feltet: «? Usikker dato – kontroller mot kilden.» (prefikset «Kontroller:» utgår **[FORESLÅTT – Story 3.11, UX-02]**). Tekst `{colors.status-uncertain-text}`, 1 px stiplet `{colors.status-uncertain-line}`-ramme. Brukes for *usikker*. |
+| **Feltstatusmelding** – «Må rettes» (`feltstatusmelding-ma-rettes`) | Rett under feltet: «! Sluttdato kan ikke være før startdato.» (tekstene står i EXPERIENCE.md › Voice and Tone; prefikset «Må rettes:» utgår **[VEDTATT – gruppen 13.12.2026, Story 3.11]**). Tekst `{colors.status-blocking-text}`, 4 px heltrukken `{colors.status-blocking-line}`-ramme rundt felt og melding. Brukes for *manglende* og *ugyldig*. |
+| **Feltstatusmelding** – «Kontroller» (`feltstatusmelding-kontroller`) | Rett under feltet: «? Usikker dato – kontroller mot kilden.» (prefikset «Kontroller:» utgår **[VEDTATT – gruppen 13.12.2026, Story 3.11]**). Tekst `{colors.status-uncertain-text}`, 1 px stiplet `{colors.status-uncertain-line}`-ramme. Brukes for *usikker*. |
 | **Feiloppsummering** (`feiloppsummering`) | Boks øverst i skjema eller aktivt forslag: «! 4 felt må rettes før lagring:» med feltnavnene. Samme ramme som «Må rettes» (utgangspunkt fra skissen, ikke validert **[VALIDERES]**). Hvert feltnavn er en lenke som flytter fokus til feltet (vedtatt 2026-11-09). |
 | **Kildeutdragskort** (`kildeutdragskort`) | Kort per kildeutdrag: statuslinje + utdragstekst i `{colors.panel}`-boks som ren tekst. Status: «Verifisert – Teksten finnes i dokumentet. Det betyr ikke at forslaget er riktig.» (heltrukken kant) / «Ikke verifisert – Teksten ble ikke funnet i dokumentet. Kontroller forslaget selv.» (stiplet kant) / «Mangler» (ingen kildeutdrag, eller tomt utdrag). Kanttype per status er utgangspunkt fra skissen, ikke validert **[VALIDERES]**; statusord og forklaring er vedtatt. Aldri «korrekt» eller «bekreftet». |
 | **Kategorimerke** (`kategorimerke`) | Pille med bokstavkode og eventuelt antall («Ø 8»). Kant og flate (hvit, 1 px sterk kant) er utgangspunkt fra skissen **[VALIDERES]**. Bokstavkodene er Ø, U, S, M, P, L, E, F og A (gruppevedtak 2026-11-11, OQ-3). Ingen kategorifarger uten eget vedtak. Bokstavstørrelse i hjulet kan være for liten på projektor **[VALIDERES]**. |
 | **Modal/dialog** (`modal-dialog`) | Hvit flate, `{rounded.lg}`, 1 px hårlinjekant, padding 24 px, dempet bakgrunn bak. Tittel i `{typography.section-title}`. Knapper: trygt standardvalg først/til venstre, destruktiv handling til høyre (vedtatt 2026-11-09). |
 | **Gjennomgangsindikator** (`gjennomgangsindikator`) | Stripe i full bredde under toppfeltet i F1 og F2: «Gjennomgang pågår: 8 av 15 forslag gjenstår» + sekundærknapp «Gå til gjennomgangen». Panel med 1 px sterk kant. |
 | **Meldingsstripe** (`meldingsstripe`) | Stripe i full bredde under toppfeltet for bekreftelser og feil, f.eks. «Aktiviteten «Skytedag» er lagret (24.03.2026).» Panel med hårlinjekant og «Lukk». Forsvinner ikke automatisk (vedtatt 2026-11-09). Ruller man forbi plassen, følger stripen toppen av vinduet (presisert 2026-12-07). |
-| **Periodenavigasjon** (`periodenavigasjon`) | Kalenderårvelger «‹ 2025 \| 2026 \| 2027 ›» i F1, med én knapp per retning (pil og årstall i samme knapp, ett tabulatorstopp per retning, tilgjengelig navn med synlig tekst; **[FORESLÅTT – Story 3.11, UX-01]**) og månedsnavigasjon «◀ Februar 2026 \| Mars 2026 \| April 2026 ▶» + «Til årsvisning (2026)» i F2. Knapper min. 44 px. Valgt kalenderår i F1 har valgt/aktiv-markering (se den raden; gruppevedtak 2026-11-12, alternativ B). Oransje brukes bare til tastaturfokus. Fra 1366 px har månedsplassene i F2 fast minstebredde, så knappene står stille når månedsnavnet skifter (presisert 2026-12-07). |
+| **Periodenavigasjon** (`periodenavigasjon`) | Kalenderårvelger «‹ 2025 \| 2026 \| 2027 ›» i F1, med én knapp per retning (pil og årstall i samme knapp, ett tabulatorstopp per retning, tilgjengelig navn med synlig tekst; **[VEDTATT – gruppen 13.12.2026, Story 3.11]**) og månedsnavigasjon «◀ Februar 2026 \| Mars 2026 \| April 2026 ▶» + «Til årsvisning (2026)» i F2. Knapper min. 44 px. Valgt kalenderår i F1 har valgt/aktiv-markering (se den raden; gruppevedtak 2026-11-12, alternativ B). Oransje brukes bare til tastaturfokus. Fra 1366 px har månedsplassene i F2 fast minstebredde, så knappene står stille når månedsnavnet skifter (presisert 2026-12-07). |
 | **Årshjulsirkel** (`arshjulsirkel`) | Sirkel med 12 like sektorer, sterke sektorlinjer. Per sektor: månedsnavn (`label`), antall (`wheel-count`) og kategorifordeling (gruppevedtak 2026-11-11): inntil to kategorimerker med kode og antall («Ø 8», «U 5») og eventuelt restindikatoren «+N øvrige aktiviteter». Hvilke kategorier som vises, sorteringen, beregningen av N og månedens tilgjengelige navn står i EXPERIENCE.md › Årshjulsirkel. Ingen restindikator når det ikke finnes øvrige aktiviteter. Ved siden av hjulet, når det er plass: alltid synlig, kompakt tegnforklaring med alle ni koder og fulle navn. Størrelse, plassering og lesbarhet **[VALIDERES]** på PC og projektor. Måned med 0 viser «0» og «Ingen aktiviteter», uten kategorimerker. Sentrum: kalenderåret (`year-in-wheel`) – aldri summen av månedstall. Valgt måned: valgt/aktiv-markering. Fokus: fokusring rundt sektoren. |
 | **Månedsrutenett** (`manedsrutenett`) | Ukenummerkolonne + mandag–søndag. Alle ISO-uker som berører måneden; dager utenfor måneden i `{colors.panel}` med dempet dato. Maks to aktivitetsblokker per dag (tittel + bokstavkode, f.eks. «Skyteøvelse [Ø]»), deretter knappen «+N flere». Flerukesaktiviteter vises som én blokk per ukerad med fortsettelsesmerking («forts. →», «← forts.»). |
 | **Dagsoversikt** (`dagsoversikt`) | Utvidbar liste i månedsvisningen – ikke modal og ikke egen dagsvisning: overskrift «Onsdag 18. mars 2026 – 5 aktiviteter», én rad per aktivitet: tittel på første linje, datoer og kategorikode på neste (fullt kategorinavn i tilgjengelig tekst og i F3; gruppevedtak 2026-11-11 gjelder innholdet, ikke plasseringen), «Lukk». |
-| **Forslagsoversikt** (`forslagsoversikt`) | Kompakt liste i F7: nummer + kort tittel; linje 2 = behandlingsstatus (○ Ubehandlet/✓ Godkjent/✕ Avvist, ikon og tekst) og separate problemmerker (ikke for avviste forslag; **[FORESLÅTT – Story 3.11, UX-04/UX-05]**) («! 2 må rettes», «? Usikker», «Kilde ikke verifisert», «Ingen kilde»). Aktivt forslag har valgt/aktiv-markering og ordet «Aktiv». «Skjul»-knapp. |
+| **Forslagsoversikt** (`forslagsoversikt`) | Kompakt liste i F7: nummer + kort tittel; linje 2 = behandlingsstatus (○ Ubehandlet/✓ Godkjent/✕ Avvist, ikon og tekst) og separate problemmerker (ikke for avviste forslag; **[VEDTATT – gruppen 13.12.2026, Story 3.11]**) («! 2 må rettes», «? Usikker», «Kilde ikke verifisert», «Ingen kilde»). Aktivt forslag har valgt/aktiv-markering og ordet «Aktiv». «Skjul»-knapp. |
 | **Demo-modus-merke** (`demo-modus-merke`) | Fast merke i toppfeltet på alle flater så lenge appen kjører i demo-modus (AD-10; atferd i EXPERIENCE.md): «DEMO-MODUS – forhåndsdefinerte forslag, ingen språkmodell». Tekst + ramme, ingen fargebetydning. Stiplet 2 px ramme og plassering i toppfeltet er utgangspunkt fra skissen **[VALIDERES]**. Ordlyden er godkjent av Sebastian Byfuglien 2026-11-22. |
 | **Fremdriftsindikator** (`fremdriftsindikator`) | Ubestemt, bevegelig felt i et spor med sterk kant. Ingen prosent eller tidsestimat. Med statustekst «Analyserer «filnavn» …». Utseende er utgangspunkt fra skissen **[VALIDERES]**. |
 
@@ -437,7 +437,7 @@ Statiske illustrasjoner (spinene vinner ved konflikt): Årshjulsirkel, Periodena
 | Marker valgt/aktiv nøytralt med kant, svak flate og tekst | Helsvart sektor som valgt-markering |
 | Ren tekst for kildeutdrag, merknader og feltverdier (NFR-9) | Formatert eller tolket innhold fra dokumentet |
 
-## Sluttjusteringer P01–P08 (Story 3.11) **[FORESLÅTT – Story 3.11]**
+## Sluttjusteringer P01–P08 (Story 3.11) **[VEDTATT – gruppen 13.12.2026, Story 3.11]**
 
 - **Periodeknapp:** felles chevron-SVG (20 px, strek 2,5, `currentColor` = svart tekst), avstand pil–tekst `--space-2`, brukt i års- og månedsvelger.
 - **Fremdriftslinje i F7:** 4 px høy, avrundet; godkjent `--color-status-approved-text`, avvist `--color-status-rejected-text`, resten `--color-line-hairline`. Dekorativ (`aria-hidden`); teksten bærer all informasjon, så farge er aldri eneste bærer.

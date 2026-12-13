@@ -1,5 +1,5 @@
 ---
-status: draft-approved-for-implementation-on-branch
+status: approved-by-group
 date: '2026-12-11'
 title: 'Sprint Change Proposal – UX-polering (Story 3.11)'
 author: 'Utkast skrevet med KI (bmad-correct-course) på oppdrag fra Lars Tellef Risøy'
@@ -8,13 +8,15 @@ baseline: 'origin/main daad55e (11.12.2026)'
 approval:
   faglig_utkast: 'Lars Tellef Risøy 2026-12-11 (egen faglig vurdering, ikke gruppevedtak)'
   gjennomforing_pa_arbeidsbranch: 'Lars Tellef Risøy 2026-12-11 (gjennomføringsmandat: implementere som forslag på planning/ux-polering-2026-12-11; ikke formell godkjenning fra UX-ansvarlig eller gruppen)'
-  ux_ansvarlig: 'ikke gitt (Sebastian Byfuglien)'
-  gruppen: 'ikke gitt'
+  ux_ansvarlig: 'gitt 2026-12-13 (Sebastian Byfuglien), sluttverifikasjon gjenstår'
+  gruppen: 'gitt enstemmig 2026-12-13, se tillegget «Gruppevedtak»'
 ---
 
 # Sprint Change Proposal – UX-polering (Story 3.11)
 
 > **Status: forslag, godkjent for gjennomføring på arbeidsbranchen.** Lars Tellef Risøy har 2026-12-11 godkjent at forslaget implementeres på `planning/ux-polering-2026-12-11` (gjennomføringsmandat). Dette er **ikke** formell godkjenning fra UX-ansvarlig (Sebastian) eller gruppen, og ingen slik godkjenning er registrert. Endringene i DESIGN.md, EXPERIENCE.md og epics.md er merket som forslag og gjelder ikke som vedtatt før kapittel 2.2 er godkjent. Story 3.11 er opprettet i `epics.md` som forslag.
+
+> **Oppdatert 13.12.2026:** gruppen har godkjent Story 3.11; se tillegget «Gruppevedtak» nederst. Godkjenningsstatusen i teksten under er historisk.
 
 ## 1. Utløser og sammendrag
 
@@ -281,3 +283,12 @@ Story 3.11 er implementert på branchen (PR #64, utkast), og `epics.md`, `DESIGN
 
 Lars Tellef Risøy valgte 13.12 at P01–P08 innarbeides i Story 3.11 (alternativ A). Dette er en **etterfølgende endring av intensjonen**: P01–P08 var allerede implementert, og specen ble skrevet etter implementeringen. P01–P03 endrer månedsnavigeringen, som den frosne blokken i specen utelukket; ny ordlyd står i `story-3-11-checkpoint1-grunnlag.md` §3 og påføres først ved Checkpoint 1. Sebastians beslutninger B1–B3 (UX-godkjenning med forbehold om sluttverifikasjon, støtte til UX-08 og Story 3.11, støtte til alternativ A) står i kommentar på PR #64. Gruppevedtak er ikke fattet, og Checkpoint 1 er ikke passert. Ingen nytt endringsforslag er opprettet; dette tillegget utfyller forslaget.
 
+## Tillegg 2026-12-13: Gruppevedtak
+
+Lars Tellef Risøy, Sebastian Byfuglien og Elias Wahlquist Sønsteng har enstemmig godkjent 13.12.2026:
+
+- Story 3.11, inkludert UX-01–UX-09 og sluttjusteringene P01–P08, inngår i Sambandet v1.
+- UX-08 beholdes, med automatisk overgang til oppsummeringen når siste forslag er behandlet og ingen blokkerende feil foreligger.
+- Kravet om eksplisitt fullføring før lagring gjelder uendret.
+
+Vedtaket er endelig. Det erstatter ikke de obligatoriske kvalitetsportene eller sluttverifikasjonen, og det avgjør ikke beslutningsfunnet fra code review (to kunngjøringer etter hvert valg i F7). Kilde: meddelt av gruppen i prompten til Claude Code-økten 13.12.2026.

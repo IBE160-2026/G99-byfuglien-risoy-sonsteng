@@ -193,13 +193,13 @@ Faste formuleringer (vedtatt):
 
 | Situasjon | Tekst |
 |---|---|
-| Blokkerende feltstatus | «! » + melding som nevner feltet og hva som må gjøres, f.eks. «! Manglende tittel – fyll inn.» (prefikset «Må rettes:» utgår; **[FORESLÅTT – Story 3.11, UX-02]**, tabell under) |
-| Ikke-blokkerende feltstatus | «? » + melding, f.eks. «? Usikker dato – kontroller mot kilden.» (prefikset «Kontroller:» utgår; **[FORESLÅTT – Story 3.11]**) |
+| Blokkerende feltstatus | «! » + melding som nevner feltet og hva som må gjøres, f.eks. «! Manglende tittel – fyll inn.» (prefikset «Må rettes:» utgår; **[VEDTATT – gruppen 13.12.2026, Story 3.11]**, tabell under) |
+| Ikke-blokkerende feltstatus | «? » + melding, f.eks. «? Usikker dato – kontroller mot kilden.» (prefikset «Kontroller:» utgår; **[VEDTATT – gruppen 13.12.2026, Story 3.11]**) |
 | Kildeutdrag | «Verifisert» / «Ikke verifisert», alltid med forklaring. Aldri «korrekt» eller «bekreftet». |
 | Handlinger | «Gå til oppsummering», «Fullfør og lagre», «Forkast gjennomgang», «Fortsett gjennomgangen», «Forkast uten å lagre», «Prøv igjen», «Lukk», «Godkjenn», «Avvis», «Rediger», «Slett», «Avbryt», «Ny aktivitet», «Last opp dokument», «Gå til gjennomgangen» |
 | Påminnelse i F6 | «Bruk bare fiktive dokumenter – ikke last opp ekte dokumenter fra Forsvaret.» (fast og obligatorisk) |
 
-**Feltmeldinger (Story 3.11, UX-02) [FORESLÅTT – krever godkjenning av UX-ansvarlig].** `!` og `?` beholdes som tegn, og rammetypen (4 px heltrukken mot 1 px stiplet) beholdes, så klasse ikke bæres av farge alene. Meldingen nevner alltid feltet og hva som må gjøres. «Gyldig dato» brukes i stedet for «ekte dato». Valideringsregler og vilkår for godkjenning er uendret.
+**Feltmeldinger (Story 3.11, UX-02) [VEDTATT – gruppen 13.12.2026, Story 3.11].** `!` og `?` beholdes som tegn, og rammetypen (4 px heltrukken mot 1 px stiplet) beholdes, så klasse ikke bæres av farge alene. Meldingen nevner alltid feltet og hva som må gjøres. «Gyldig dato» brukes i stedet for «ekte dato». Valideringsregler og vilkår for godkjenning er uendret.
 
 | Felt / tilfelle | Melding |
 |---|---|
@@ -311,10 +311,10 @@ Statiske illustrasjoner (spinene vinner ved konflikt): F1 årshjulet og gjennomg
 | F6 | Forslag funnet | Gjennomgangen blir aktiv; F7 åpnes. |
 | F7 | Aktivt forslag | Felt og kildeutdrag samtidig; teller «Godkjent · Avvist · Ubehandlet» alltid synlig (FR-21, E9). |
 | F7 | Blokkerende feil i forslaget | «Godkjenn» utilgjengelig med synlig liste over felt og årsak (FR-23, UJ-1 E1, E1a). «Avvis» er tilgjengelig. |
-| F7 | Usikkert felt | «? Usikker …» (se Voice and Tone); kan godkjennes uendret. Vises også i forslagsoversikten, unntatt for avviste forslag (Story 3.11, UX-05 **[FORESLÅTT]**: ingen problemmerker for avviste i oversikten; detaljvisningen viser feltstatus som før, og «Godkjenn» krever fortsatt rettede felt). |
+| F7 | Usikkert felt | «? Usikker …» (se Voice and Tone); kan godkjennes uendret. Vises også i forslagsoversikten, unntatt for avviste forslag (Story 3.11, UX-05 **[VEDTATT – gruppen 13.12.2026, Story 3.11]**: ingen problemmerker for avviste i oversikten; detaljvisningen viser feltstatus som før, og «Godkjenn» krever fortsatt rettede felt). |
 | F7 | Ingen eller ikke verifiserte kildeutdrag | Kildeutdragskort «Mangler»/«Ikke verifisert»; blokkerer ikke (UJ-1 E4). |
-| F7 | Etter Godkjenn/Avvis | Én synlig melding som også er live-region (`role="status"`), f.eks. «Forslag 4 er godkjent.»; ingen duplikat for syn eller skjermleser (Story 3.11, UX-09 **[FORESLÅTT]**). Automatisk videre til neste ubehandlede forslag. Godkjenning endrer ikke planen. Valg kan omgjøres til «Fullfør og lagre». |
-| F7 | Alle behandlet | **[FORESLÅTT – Story 3.11, UX-08; krever gruppevedtak]** Når siste ubehandlede forslag godkjennes eller avvises og ingen godkjente forslag har blokkerende feil, åpnes F8 automatisk (utløst av selve handlingen). F8 viser siste handling («Forslag 12 er avvist. Alle forslag er behandlet.» som én live-melding), antall godkjent og avvist, aktiviteter som lagres, berørte kalenderår og duplikatvarselet; alle avvist gir «0 aktiviteter lagres». «Tilbake til gjennomgangen» fører til F7 uten ny automatisk overgang, og meldingen vises ikke på nytt der. Har et godkjent forslag blokkerende feil, åpnes F8 ikke; F7 blir stående med «Gå til oppsummering» utilgjengelig og årsak. Ingenting lagres før «Fullfør og lagre». |
+| F7 | Etter Godkjenn/Avvis | Én synlig melding som også er live-region (`role="status"`), f.eks. «Forslag 4 er godkjent.»; ingen duplikat for syn eller skjermleser (Story 3.11, UX-09 **[VEDTATT – gruppen 13.12.2026, Story 3.11]**). Automatisk videre til neste ubehandlede forslag. Godkjenning endrer ikke planen. Valg kan omgjøres til «Fullfør og lagre». |
+| F7 | Alle behandlet | **[VEDTATT – gruppen 13.12.2026, Story 3.11]** Når siste ubehandlede forslag godkjennes eller avvises og ingen godkjente forslag har blokkerende feil, åpnes F8 automatisk (utløst av selve handlingen). F8 viser siste handling («Forslag 12 er avvist. Alle forslag er behandlet.» som én live-melding), antall godkjent og avvist, aktiviteter som lagres, berørte kalenderår og duplikatvarselet; alle avvist gir «0 aktiviteter lagres». «Tilbake til gjennomgangen» fører til F7 uten ny automatisk overgang, og meldingen vises ikke på nytt der. Har et godkjent forslag blokkerende feil, åpnes F8 ikke; F7 blir stående med «Gå til oppsummering» utilgjengelig og årsak. Ingenting lagres før «Fullfør og lagre». |
 | F7 | Fullføring sperret | «Gå til oppsummering» utilgjengelig med årsak (ubehandlede forslag, godkjent forslag med manglende/ugyldig felt, inkl. M11-a) (UJ-1 E9). |
 | F7 | Demo-modus | Demo-modus-merke; ellers identisk flyt (FR-18). |
 | F7 | Økten avsluttes | Lukking, krasj eller omlasting før fullføring: gjennomgangen er tapt, ingen aktiviteter lagret (UJ-1 E5). |
@@ -331,7 +331,7 @@ Statiske illustrasjoner (spinene vinner ved konflikt): F1 årshjulet og gjennomg
 
 - **År ↔ måned:** direkte visningsbytte uten zoomanimasjon, med tydelig overskrift og riktig tastaturfokus (FR-10, NFR-7).
 - **Månedsnavigasjon:** ◀/▶ til forrige/neste måned, også over årsskiftet. «Til årsvisning» gir kalenderåret til måneden som vises.
-- **Kalenderår:** i F1 én knapp per retning med pil og årstall («‹ 2025», «2027 ›»), ett tabulatorstopp per retning, ingen fast grense (FR-9; Story 3.11, UX-01 **[FORESLÅTT]**).
+- **Kalenderår:** i F1 én knapp per retning med pil og årstall («‹ 2025», «2027 ›»), ett tabulatorstopp per retning, ingen fast grense (FR-9; Story 3.11, UX-01 **[VEDTATT – gruppen 13.12.2026, Story 3.11]**).
 - **«+N flere»:** knapp i dagcellen; åpner dagsoversikten i F2.
 - **Modaler:** én aktiv modal om gangen. F4 og F5 erstatter F3-innholdet i samme modal; bekreftelse av ulagrede endringer vises inne i samme modal. Ingen stablede modaler eller konkurrerende fokusfeller.
 - **Validering:** ved forlatt felt og ved «Lagre»; avhengige felt vurderes på nytt. I F7 er «Godkjenn» utilgjengelig så lenge blokkerende feil finnes, så validering «ved godkjenningsforsøk» gjelder ikke.
@@ -528,7 +528,7 @@ Ingen av punktene under blokkerer `status: final` (sortert ved UX Finalize 2026-
 | UX-tolkninger registrert uten PRD-endring: M6-1 (månedsvisningens innhold), tomt kildeutdrag = mangler (FR-27/FR-28), FR-3 via månedsvisningen. Gruppen kan vurdere å presisere PRD-en. | Vedtatt i UX | Gruppen | memlog 2026-11-03 | F2, F7, F1 |
 | Eksemplene i Voice and Tone – **avklart 2026-11-13** (gruppevedtak bekreftet av Sebastian Byfuglien på vegne av prosjektgruppen): fire formuleringer er språkvasket (for lang merknad, usikker kategori, sperret oppsummering, feil ved lagring), og de øvrige eksemplene er godkjent uendret. Ordlyden om demo-modus og varianten for nøkkelfeil ble godkjent separat 2026-11-22 (egen rad over). | Vedtatt | Gruppen | memlog 2026-11-09, 2026-11-13 | Voice and Tone, F4, F7, F8 |
 
-## Sluttjusteringer P01–P08 (Story 3.11) **[FORESLÅTT – Story 3.11, ikke godkjent av UX-ansvarlig]**
+## Sluttjusteringer P01–P08 (Story 3.11) **[VEDTATT – gruppen 13.12.2026, Story 3.11]**
 
 Identifisert i Lars Tellef Risøys manuelle utprøving 2026-12-12. Se `epics.md › Story 3.11` for akseptansekriteriene.
 

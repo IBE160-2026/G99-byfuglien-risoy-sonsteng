@@ -5,6 +5,16 @@
 `bmad-code-review` er kjørt på `87ce12d`. Seks patch-funn er rettet, to er utsatt og 13 avvist; se «Review Findings» i specen. **Ett beslutningspunkt er åpent** (to kunngjøringer etter hvert valg i F7, eier Sebastian), så workflowen har satt spec og story til `in-progress`. Story er ikke `done`.
 
 
+## Gruppevedtak 13.12.2026
+
+Lars Tellef Risøy, Sebastian Byfuglien og Elias Wahlquist Sønsteng har enstemmig godkjent 13.12.2026:
+
+- Story 3.11, inkludert UX-01–UX-09 og sluttjusteringene P01–P08, inngår i Sambandet v1.
+- UX-08 beholdes, med automatisk overgang til oppsummeringen når siste forslag er behandlet og ingen blokkerende feil foreligger.
+- Kravet om eksplisitt fullføring før lagring gjelder uendret.
+
+Vedtaket er endelig. Det erstatter ikke de obligatoriske kvalitetsportene eller sluttverifikasjonen, og det avgjør ikke beslutningsfunnet fra code review (to kunngjøringer etter hvert valg i F7). Kilde: meddelt av gruppen i prompten til Claude Code-økten 13.12.2026.
+
 ## Overlevering til bmad-code-review (13.12.2026) – gjelder; teksten under er historisk
 
 **Status:** `bmad-build` er fullført, etter implementasjonen. Spec `done`, story `review`. `bmad-code-review` er ikke kjørt. PR #64 er draft.

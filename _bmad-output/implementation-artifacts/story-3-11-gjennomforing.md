@@ -1,6 +1,6 @@
 ---
 title: 'Story 3.11 – gjennomføringsstatus, beslutninger og manuell testinstruks'
-status: 'under arbeid (forslag, ikke godkjent av UX-ansvarlig eller gruppen)'
+status: 'vedtatt av gruppen 13.12.2026; sluttverifikasjon gjenstår'
 branch: 'planning/ux-polering-2026-12-11'
 pr: '#64 (draft)'
 updated: '2026-12-11'
@@ -254,3 +254,13 @@ Utført av Claude Code etter implementasjonen, på HEAD `5c7b139` med uforplikte
 - Ingen manuell test er utført.
 
 **Status etter bmad-build (13.12), leveransesjekklisten kap. 13:** punkt 1: Sebastians UX-godkjenning er gitt med forbehold om sluttverifikasjon; gruppevedtak gjenstår. Punkt 2: ikke utført. Punkt 3: `bmad-build` fullført (etter implementasjonen); `bmad-code-review` gjenstår, se `story-3-11-bmad-oppfolging.md`. Punkt 10: KI-logger til kontroll.
+
+## Gruppevedtak 13.12.2026
+
+Lars Tellef Risøy, Sebastian Byfuglien og Elias Wahlquist Sønsteng har enstemmig godkjent 13.12.2026:
+
+- Story 3.11, inkludert UX-01–UX-09 og sluttjusteringene P01–P08, inngår i Sambandet v1.
+- UX-08 beholdes, med automatisk overgang til oppsummeringen når siste forslag er behandlet og ingen blokkerende feil foreligger.
+- Kravet om eksplisitt fullføring før lagring gjelder uendret.
+
+Vedtaket er endelig. Det erstatter ikke de obligatoriske kvalitetsportene eller sluttverifikasjonen, og det avgjør ikke beslutningsfunnet fra code review (to kunngjøringer etter hvert valg i F7). Kilde: meddelt av gruppen i prompten til Claude Code-økten 13.12.2026.
