@@ -161,3 +161,18 @@ Kjøre live eval (Sonnet og Haiku), dokumentere modellvalget (Sonnet 5.5), bereg
 - SM-3-vurdering (Lars 13.–14.12), Elias' kontroll av #69, skriftlig bekreftelse av modellvalget fra Elias og Sebastian.
 - TEKNISK-03 (Lars) etter merge av #66.
 - KI-logg #69: prompter mangler (nattmandatet seksjon F og eval-godkjenningene); #62: ordren 11.12 om de 30 målingene.
+
+## 2026-12-13 kl. 12:00 — Lars Tellef Risøy
+
+### Oppgave
+Utføre Lars' beslutninger: rette brutte lenker, oppdatere og få godkjent fem KI-logger, merge #62 (squash), #31 og #69, og følge opp Epic 2.
+
+### Resultat
+- #73 (lenker i ux-html-mocker-loggen, `9a0c3e8`-flytting): venter på uavhengig godkjenning; AGENTS.md krever KI-logg per økt med vesentlig KI-bruk, ikke for en ren lenkerettelse.
+- KI-loggene for #62, #69, #65, #31 og #72 presisert og registrert som kontrollert av Lars 13.12 etter hans instruks.
+- Merget: #62 (squash `7f88252`), #31 (`cab21f2`), #69 (`e425aaa`). `main` synkronisert inn i #72, #51 og #65.
+- 2.6 Chrome-fokusavvik lukket i spec; SM-2 oppdatert (merge-status, S-04).
+- Safari S-04: ikke obligatorisk alene (NFR-8/AD-12: stikkprøve).
+
+### Åpne punkter
+Ingen nye utover de i rapporten: #65 (Elias bekrefter 1.3 done), #72, #73, #71, #61/#66/#67/#70 (Sebastians review), #64, #51, TEKNISK-03 etter #66.
