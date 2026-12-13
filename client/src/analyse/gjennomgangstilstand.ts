@@ -152,8 +152,8 @@ export const avvis =
 
 /**
  * «Neste» (P05): makes the next unprocessed suggestion active without choosing anything for this one. Nothing is
- * changed but the active suggestion and the focus; the message of the last choice stays. Does nothing when no other
- * suggestion is unprocessed. It never opens F8: that follows only from a choice (UX-08).
+ * changed but the active suggestion, the focus and the text of the last choice's message, which is cleared. Does
+ * nothing when no other suggestion is unprocessed. It never opens F8: that follows only from a choice (UX-08).
  */
 export const nesteForslag =
   (fraId: number): Gjennomgangsendring =>

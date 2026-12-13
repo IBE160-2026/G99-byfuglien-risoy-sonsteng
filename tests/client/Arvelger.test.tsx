@@ -45,6 +45,13 @@ describe('kalenderårvelgeren', () => {
     expect(nesteKnapp!.lastElementChild?.tagName.toLowerCase()).toBe('svg');
   });
 
+  it('peker chevronen mot venstre på forrige-knappen og mot høyre på neste-knappen (P01)', () => {
+    render(<Arvelger valgtAr={2026} onByttAr={() => {}} />);
+    const [forrigeKnapp, nesteKnapp] = screen.getAllByRole('button');
+    expect(forrigeKnapp!.querySelector('path')?.getAttribute('d')).toBe('M15 5l-7 7 7 7');
+    expect(nesteKnapp!.querySelector('path')?.getAttribute('d')).toBe('M9 5l7 7-7 7');
+  });
+
   it('har samme chevron, størrelse og knappeklasse som månedsnavigasjonen (P02)', () => {
     const { container } = render(
       <>

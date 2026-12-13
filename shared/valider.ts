@@ -72,6 +72,7 @@ export function arsakUtenGrunn(felt: Feltnavn, status: Feltfeil['status']): stri
 export function usikkerTekst(felt: Feltnavn): string {
   if (felt === 'kategori') return 'Usikker kategori – kontroller forslaget.';
   if (erDato(felt)) return 'Usikker dato – kontroller mot kilden.';
+  if (felt === 'ansvarsomrade') return 'Usikkert ansvarsområde – kontroller mot kilden.';
   return `Usikker ${FELTORD[felt]} – kontroller mot kilden.`;
 }
 

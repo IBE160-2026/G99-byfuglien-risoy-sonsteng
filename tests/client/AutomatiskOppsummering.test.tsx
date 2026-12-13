@@ -26,7 +26,6 @@ function forslag(id: number, tittel: string): Aktivitetsforslag {
   };
 }
 
-let antallForslag = 3;
 beforeEach(() => {
   fetchMock.mockReset();
   vi.stubGlobal('fetch', (input: RequestInfo | URL, init?: RequestInit) =>
@@ -44,7 +43,6 @@ afterEach(() => {
 const kall = (url: string) => fetchMock.mock.calls.filter(([u, init]) => u === url && (init?.method ?? 'GET') !== 'GET');
 
 async function tilF7(n = 3) {
-  antallForslag = n;
   const liste = Array.from({ length: n }, (_, i) => forslag(i + 1, `Forslag${i + 1}`));
   const plan: Aktivitet[] = [...EKSEMPLER];
   fetchMock.mockImplementation((url) => {
@@ -85,6 +83,22 @@ describe('UX-08: automatisk overgang til oppsummering', () => {
     expect(screen.getByText('1 aktivitet lagres · 1 forslag forkastes')).toBeTruthy();
     expect(screen.getByText('Gjelder kalenderår: 2026')).toBeTruthy();
     expect(screen.getByText(/Mulige duplikater må du sjekke selv/)).toBeTruthy();
+  });
+
+  it('setter inn F8-regionen tom og fyller den etterpå, så siste handling blir lest opp', async () => {
+    await tilF7(1);
+    // A region that is filled as it is inserted gets no later change; one that is inserted empty does.
+    const fyltEtterpa: string[] = [];
+    const observator = new MutationObserver((poster) => {
+      for (const { target } of poster) {
+        if (target instanceof Element && target.matches('.oppsummering [role="status"]')) fyltEtterpa.push(target.textContent ?? '');
+      }
+    });
+    observator.observe(document.body, { childList: true, subtree: true });
+    godkjenn();
+    await screen.findByText('Forslag 1 er godkjent. Alle forslag er behandlet.');
+    observator.disconnect();
+    expect(fyltEtterpa).toContain('Forslag 1 er godkjent. Alle forslag er behandlet.');
   });
 
   it('åpner F8 også når siste handling er «Avvis», og i ikke-lineær rekkefølge', async () => {
@@ -190,7 +204,6 @@ describe('UX-08: automatisk overgang til oppsummering', () => {
     await screen.findByRole('heading', { level: 1, name: 'Oppsummering' });
     expect(kall('/api/review/commit')).toHaveLength(0);
     expect(kall('/api/activities')).toHaveLength(0);
-    expect(antallForslag).toBe(2);
   });
 
   it('en melding fra en tidligere automatisk overgang vises ikke ved manuell åpning etter et besøk i årshjulet', async () => {

@@ -101,7 +101,7 @@ describe('meldingene i EXPERIENCE.md › Voice and Tone (UX-02)', () => {
     expect(usikkerTekst('sluttdato')).toBe('Usikker dato – kontroller mot kilden.');
     expect(usikkerTekst('kategori')).toBe('Usikker kategori – kontroller forslaget.');
     expect(usikkerTekst('tittel')).toBe('Usikker tittel – kontroller mot kilden.');
-    expect(usikkerTekst('ansvarsomrade')).toBe('Usikker ansvarsområde – kontroller mot kilden.');
+    expect(usikkerTekst('ansvarsomrade')).toBe('Usikkert ansvarsområde – kontroller mot kilden.');
     expect(usikkerTekst('merknader')).toBe('Usikker merknad – kontroller mot kilden.');
   });
 
