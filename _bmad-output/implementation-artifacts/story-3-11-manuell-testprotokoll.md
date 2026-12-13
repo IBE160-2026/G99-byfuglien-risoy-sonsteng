@@ -60,9 +60,9 @@ Tre gjennomkjøringer (A, B, C) og en kontrastmåling (D). Regn med å bruke A�
 | # | Mål | Krav | Målt | Resultat |
 |---|---|---|---|---|
 | D1 | «Godkjent», «Avvist», «Ubehandlet»-tekst mot bakgrunnen i oversikten | ≥ 4,5:1 (beregnet 7,8–8,1:1 for de fargede) | Tekstfargene #0F5C2E, #9F141A og #525252 målt i Edge DevTools | OK: beregnet kontrast ≥ 4,5:1 mot hvit og grå bakgrunn (Sebastian, 13.12.2026) |
-| D2 | Fremdriftslinjens ramme mot bakgrunnen | ≥ 3:1 | ikke målt rendret | Beregnet fra CSS oppfyller kravet (Sebastian, 13.12.2026); rendret kontroll gjenstår |
-| D3 | Fokusring mot hvit og mot grått panel | ≥ 3:1 (beregnet 4,59 og 4,20) | ikke målt rendret | Beregnet fra CSS oppfyller kravet (Sebastian, 13.12.2026); rendret kontroll gjenstår |
-| D4 | Tekst på Godkjenn-knappen; rød tekst på Avvis | ≥ 4,5:1 | ikke målt rendret | Beregnet fra CSS oppfyller kravet (Sebastian, 13.12.2026); rendret kontroll gjenstår |
+| D2 | Fremdriftslinjens ramme mot bakgrunnen | ≥ 3:1 | rgb(62, 62, 62) 1px mot hvit: 10,70:1 | OK, rendret (Edge 159.0.4402.55 (headless, 1920 × 1080, CDP, computed style) på a39ae0e, 13.12.2026) |
+| D3 | Fokusring mot hvit og mot grått panel | ≥ 3:1 (beregnet 4,59 og 4,20) | utlinje rgb(199, 80, 0) 3px: 4,59:1 mot hvit, 4,20:1 mot panel #F3F5F8 | OK, rendret utlinjefarge (ratio regnet av målt farge; Edge 159.0.4402.55 (headless, 1920 × 1080, CDP, computed style) på a39ae0e, 13.12.2026) |
+| D4 | Tekst på Godkjenn-knappen; rød tekst på Avvis | ≥ 4,5:1 | Godkjenn: hvit på rgb(15, 92, 46) 8,11:1; Avvis: rgb(159, 20, 26) på hvit 8,11:1 | OK, rendret (Edge 159.0.4402.55 (headless, 1920 × 1080, CDP, computed style) på a39ae0e, 13.12.2026) |
 | D5 | Projektor eller storskjerm, hvis tilgjengelig | Lesbart fra bakerste plass | – | IKKE PRØVD |
 
 ## E. SM-2-tester som ikke dekkes av A–D (kjøres på endelig `main`)
@@ -79,7 +79,7 @@ Noter dato, nettleser med versjon, commit og hvem som testet. AVVIK føres i `st
 
 ## Resultatoppsummering 13.12.2026 (Sebastian)
 
-Commit 87ce12d, Windows 11, Edge og Chrome, Windows Narrator, lokal demo på port 3011. Nettleserversjoner er ikke oppgitt og ikke registrert. Chrome B1–B4: bestått uten avvik. A1–A2 gjenbrukt fra 31df4ed. Verdier som ikke er oppgitt (rendret kontrast D2–D4, D5) er ikke registrert.
+Commit 87ce12d, Windows 11, Edge og Chrome, Windows Narrator, lokal demo på port 3011. Nettleserversjoner er ikke oppgitt og ikke registrert. Chrome B1–B4: bestått uten avvik. A1–A2 gjenbrukt fra 31df4ed. D2–D4 er senere målt rendret (se tabell D); D5 er ikke prøvd. Verdier som ikke er oppgitt er ikke registrert.
 
 - **V1 (B14):** Datovelgeren for sluttdato vises delvis bak kildeutdragspanelet ved ca. 800 px. Årsak (analyse, ikke observert i nettleser): CSS-grid-sporene i F7 hadde minimum 0, så skjemasonen ble smalere enn datovelgeren (ca. 342 px) og sonen etter malte over den. Rettelse på branchen `fix/3-11-datovelger-lagdeling` (kun `Gjennomgang.css` + regresjonstest `tests/client/GjennomgangSoner.test.ts`). Målrettet manuell retest gjenstår.
 - **V2 (C3):** Narrator leste ikke «Ingen aktiviteter ble lagret.». Årsak ikke bekreftet. Sammenlign med A1 fra 10.12 (rask overgang F8 → F1; samme mønster, dokumentert begrensning).

@@ -264,3 +264,13 @@ Lars Tellef Risøy, Sebastian Byfuglien og Elias Wahlquist Sønsteng har enstemm
 - Kravet om eksplisitt fullføring før lagring gjelder uendret.
 
 Vedtaket er endelig. Det erstatter ikke de obligatoriske kvalitetsportene eller sluttverifikasjonen, og det avgjør ikke beslutningsfunnet fra code review (to kunngjøringer etter hvert valg i F7). Kilde: meddelt av gruppen i prompten til Claude Code-økten 13.12.2026.
+
+## 16. Manuell UX-sluttverifikasjon 13.12.2026 og feilretting V1/V2
+
+**Test:** Sebastian Byfuglien, commit 87ce12d, Windows 11, Edge, Chrome, Windows Narrator, lokal demo port 3011. Detaljerte resultater per punkt: `story-3-11-manuell-testprotokoll.md`.
+
+- **Bestått:** A1–A2 (gjenbrukt fra 31df4ed), A3–A9, B1–B9, C1–C2, D1; B10–B13 ifølge samlet tilbakemelding; Chrome B1–B4. A6: dagens opplesning vurderes som tilstrekkelig (UX-ansvarlig).
+- **V1 (B14, avvik):** datovelgeren for sluttdato vises delvis bak kildeutdragspanelet; høyre navigasjonsknapp tildekkes. Årsak (CSS-analyse): rutenettspor med minimum 0 lot skjemasonen bli smalere enn datovelgeren (ca. 342 px) ved ca. 800 px. Rettelse: minimum 400 px (skjema) og 260 px (kilde) i `Gjennomgang.css`; siden ruller da sidelengs under ca. 950 px, som årshjulet allerede gjør under ca. 1100 px (dokumentert begrensning i v1, ingen responsiv redesign). Regresjonstest `tests/client/GjennomgangSoner.test.ts` (rød uten rettelsen, grønn med). Retest gjenstår.
+- **V2 (C3, avvik):** Narrator leste ikke «Ingen aktiviteter ble lagret.»; planen var uendret. Årsak ikke bekreftet. Statisk analyse: `fullforGjennomgang` la meldingen i live-regionen i samme bilde som gjennomgangsvisningen lukkes, mens forkasting bruker `ventendeStripe` (to bilder senere, D2) av samme grunn. Rettelsen bruker samme mekanisme. Eksisterende tester for fullføring/forkasting/oppsummering (92) består. Retest gjenstår; hvis Narrator fortsatt tier, er årsaken en annen.
+- **Rendret kontrast (D2–D4):** målt med Edge 159.0.4402.55 via DevTools-protokollen på a39ae0e: D2 10,70:1; D3 utlinje rgb(199, 80, 0) 3 px, 4,59:1 mot hvit og 4,20:1 mot panel; D4 Godkjenn 8,11:1 og Avvis 8,11:1. D5 ikke prøvd.
+- **Retest kreves** (nyere #64 endret kunngjøringen ved «Gå til oppsummering», bfaa3ad): A6, C2, B14, C3.
