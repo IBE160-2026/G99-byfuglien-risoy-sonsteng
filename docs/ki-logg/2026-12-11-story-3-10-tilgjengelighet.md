@@ -4,7 +4,7 @@
 
 - **Deltakere:** Lars Tellef Risøy (kontroller og beslutninger); Elias Wahlquist Sønsteng (uavhengig review og godkjenning)
 - **KI-verktøy:** Claude Code (Claude Sonnet 5.5)
-- **Kontrollert av:** IKKE KONTROLLERT
+- **Kontrollert av:** Lars Tellef Risøy, 13.12.2026 (godkjent etter presisering av Safari (Lars' kontrolløkt mot Elias' stikkprøve i #71)). Registrert av Claude Code etter Lars' uttrykkelige instruks; uavhengig PR-godkjenning av annet gruppemedlem gjelder separat.
 
 ## Oppgave
 
@@ -125,7 +125,8 @@ Agentresultater er ført med egne koder (`AM`, `AF`) og aldri som menneskelig `B
 ## Testing
 
 - Automatiske kontroller: axe-core i Edge 158 og Chrome 159 (0 brudd), klikkmål (0 under 44 px), Firefox S-01–S-06 (agentprøve). CI grønn (Node 24 og 26) på PR-en.
-- Menneskelig: Lars i Edge/Chrome/Narrator 11.12. Ikke gjennomført: Safari (Mac mangler, se `safari-stikkprove-2026-12-12.md`), projektor, DevTools-stikkprøve for kontrast, rader ført IG.
+- Menneskelig: Lars i Edge/Chrome/Narrator 11.12. Ikke gjennomført: projektor, DevTools-stikkprøve for kontrast, rader ført IG.
+- **Safari, to adskilte forhold:** (1) I Lars' kontrolløkt 11.12 ble Safari ikke testet fordi Mac mangler; sjekklisten fører Safari-kolonnen som `IG · Mac mangler` (avsnitt 8), og det er ikke endret i #31. (2) Elias' senere Safari-stikkprøve 12.12 (S-01, S-02, S-03, S-05, S-06 godkjent som rapportert; S-04 ikke gjennomført) ligger i `docs/testplan/safari-stikkprove-2026-12-12.md` i PR #71, som ikke er merget. #31 viser til #71 først når den er merget, og Lars' kontrolløkt har ikke Safari-resultater.
 
 ## Kontroll og avvik (valgfri)
 
@@ -171,5 +172,5 @@ Ordrette meldinger fra Lars 13.12.2026 (lokal samtalehistorikk; tidspunkt ikke h
 
 - **Elias' godkjenning:** Elias godkjente PR #31 (`APPROVED`) på `a1605da` etter at de fire funnene var rettet; han peker til Safari-stikkprøven i #71 (`docs/testplan/safari-stikkprove-2026-12-12.md`). Denne KI-logg-filen (commit `afe9591`) kom etter hans godkjenning.
 - **K6/F5-09 og 2.6:** sjekklisten fører K6 («fokusring på månedsoverskriften etter sletting med tastatur», Chrome, bestått, F5-09) og F5-09 (slett fra rutenett og dagsoversikt; B, Lars, 11.12, Chrome 159.0.8154.58, viewport ikke registrert). Lars godkjenner K6/F5-09 som bevis for Story 2.6 dersom de dekker nøyaktig samme scenario; sammenligningen er ført i Epic 2-loggen (#72).
-- **Safari S-04:** Lars lar S-04 stå som dokumentert begrensning dersom krav og testplan tillater det. Sjekklisten fører Safari som ikke kjørt (Mac mangler); dette er ikke endret.
+- **Safari S-04:** Lars lar S-04 stå som dokumentert begrensning dersom krav og testplan tillater det. Sjekklisten fører Safari som ikke kjørt i Lars' kontrolløkt (Mac mangler); dette er ikke endret. Safari-stikkprøven (Elias, #71, S-04 ikke gjennomført) er et eget og senere bevis. Kravene (NFR-8, AD-12, testplan «Firefox og Safari stikkprøves») krever en stikkprøve, ikke hvert enkelt steg i Safari; S-04 er derfor ikke obligatorisk alene, og Firefox S-04 er dekket av agentprøve (AF).
 - Ingen kodeendring.
