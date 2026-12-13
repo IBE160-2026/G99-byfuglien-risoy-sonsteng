@@ -221,3 +221,33 @@ Sluttføringsmandat 13.12: kontrollere nye leveranser, merge PR-er med oppfylte 
 - Avventer sluttbygget: avsluttende NFR-6 og endelig SM-2.
 - Menneskelig: Elias' review av #77, #76, #73, #72, #65; Sebastians gruppebekreftelse av #67; avklare #61/#70/#71-konflikter; #64/FR-20 (#78) hos den andre økten.
 - KI-loggutkast `docs/ki-logg/2026-12-13-sluttforing-66-og-sensorkontroll.md` er skrevet (ukommittert, `IKKE KONTROLLERT`); Lars kontrollerer før det lagres. Sensorkontroll av `origin/main` c73ddd1 er gjort: installasjon, typecheck, build og demo ok, hygiene ok; README er utdatert (Elias: #61/#67, TEKNISK-03 i README).
+
+## 2026-12-13 kl. 16:30 — Lars Tellef Risøy (fortsettelse: merger, KI-loggkontroll, klargjøring av sluttrunden)
+
+### Oppgave
+Følge Lars' beslutninger 13.12: #77 skal ha KI-logg før merge, 1.3 `done` (#65) gjelder etter Elias' bekreftelse, README/spec 4.2/4.3 ligger hos Elias, foreløpig sensorkontroll gjelder bare den kontrollerte committen. Klargjøre KI-loggkontroll samlet og sluttrunden (sensorkontroll, SM-2, NFR-6).
+
+### Plan
+- Kontrollere CI på `main`, gates for #65 og de øvrige PR-ene.
+- KI-loggutkast for #77 (prompter fra historikken til økten som skrev #77) og for denne økten.
+- Beskrive hva som må gjøres når sluttbygget foreligger.
+
+### Resultat
+- Merget etter kontroll av godkjenning på gjeldende innhold, grønn CI og kontrollert KI-logg: #73 (`dc7933c`), #71 (`aea9593`), #72 (`e47a7e3`), #65 (`5cff85a`; Elias godkjente `148f2b3` og bekreftet 1.3 `done` 13.12). CI på `main` grønn for `e47a7e3`.
+- Foreløpig sensorkontroll av `origin/main` `c73ddd1` (installasjon, typecheck, build, demo, hygiene) er testbevis for den committen, ikke endelig sluttverifikasjon. README på `main` er utdatert; Elias fører den.
+- KI-loggutkast (ukommittert, `IKKE KONTROLLERT`): `docs/ki-logg/2026-12-13-teknisk-03-resultat.md` (til #77) og `docs/ki-logg/2026-12-13-sluttforing-66-og-sensorkontroll.md` (denne økten). Lars kontrollerer; deretter committes den første på #77-branchen og den andre på en egnet branch.
+- Ikke merget: #77 (venter på KI-logg), #76 (min nye logg etter Elias' godkjenning, CI), #61 og #70 (DIRTY, Elias), #67 (stablet på #61), #64, #78, #74, #75, #51, #30, #19 (drafts eller åpne vilkår).
+
+### Klargjøring av sluttrunden (når sluttbygget foreligger)
+- **Sluttbygget** = `main` etter #64 (UX 3.11), #78 (FR-20) og Elias' README/BMAD-PR-er. Avgjør først om #64/#78 endrer det NFR-6-målingene dekker (N1–N5: årsbytte, zoom, månedsnavigasjon, åpne aktivitet); `docs/testplan/nfr6-formell-maling-2026-12-11.md` har kriteriet.
+- **NFR-6:** kjøreinstruks i `scripts/nfr6/README.md` («Kjøreinstruks for de 30 formelle målingene»): `git switch main && git pull`, `npm ci`, `npm run build`; ingen andre programmer eller instanser (port 3101); Edge og Chrome med `node --import tsx scripts/nfr6/maal-spor.mjs . <msedge|chrome> docs/testplan/planfiler/FIKTIV-nfr6-300-aktiviteter.json <ut-mappe>`; alle 30 føres, ingen forkastes. Må ikke kjøres samtidig med andre vitest- eller nettleserprosesser.
+- **Full testkjøring:** `npm run typecheck`, `npm test`, `npm run build` på sluttbygget i eksklusivt vindu (ingen andre økter; sjekk først at ingen vitest-prosesser kjører, og at porter 3000/3101 er ledige).
+- **Sensorkontroll:** ren klone av `origin/main`: `npm ci`, typecheck, build, test, `npm run demo` og analyse av `TEKNISK-03_Ubetrodd_innhold_FIKTIV.docx`; README-innhold (status, TEKNISK-03-resultat, tidsgrenser 120 s/130 s, C-5-vei) mot faktisk adferd; hygiene (ingen `.env`, `data/`, `.lnk`, nøkler; FIKTIV-merking).
+- **SM-2:** `docs/testplan/sm2-kryssliste.md` (#51, draft) regenereres mot sluttbygget; avklar først hvem som fører UX-relaterte rader (Sebastian) og at #51/#19 ikke lukkes før innholdet er ivaretatt.
+- **Story 4.2/4.3 til `done`:** `bmad-code-review` i fersk økt etter at Elias har ført TEKNISK-03 i spec 4.2/4.3 og rettet spec 4.2 `status: 'done'` mot `sprint-status.yaml` (`review`).
+
+### Åpne punkter
+- Lars: kontrollere og godkjenne de to KI-loggutkastene; så committes #77-loggen og #77 kan merges.
+- Elias: løse konflikter i #61 og #70, ny godkjenning av #76, README og spec 4.2/4.3.
+- Sebastian: #64, bekreftelse av restrisikoene i #67; FR-20 (#78) hører til den andre økten.
+- Sluttbygget: full testkjøring, sensorkontroll, NFR-6, SM-2, 4.2/4.3 `done`.
