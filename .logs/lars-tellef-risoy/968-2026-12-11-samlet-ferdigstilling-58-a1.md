@@ -220,4 +220,4 @@ Sluttføringsmandat 13.12: kontrollere nye leveranser, merge PR-er med oppfylte 
 - Sensorkontroll (README, ren installasjon, demo-modus) er ikke fullført; lokal `main` er utdatert, bruk `origin/main`. Skilles fra endelig sluttverifikasjon.
 - Avventer sluttbygget: avsluttende NFR-6 og endelig SM-2.
 - Menneskelig: Elias' review av #77, #76, #73, #72, #65; Sebastians gruppebekreftelse av #67; avklare #61/#70/#71-konflikter; #64/FR-20 (#78) hos den andre økten.
-- KI-logg for denne økten er ikke skrevet.
+- KI-loggutkast `docs/ki-logg/2026-12-13-sluttforing-66-og-sensorkontroll.md` er skrevet (ukommittert, `IKKE KONTROLLERT`); Lars kontrollerer før det lagres. Sensorkontroll av `origin/main` c73ddd1 er gjort: installasjon, typecheck, build og demo ok, hygiene ok; README er utdatert (Elias: #61/#67, TEKNISK-03 i README).
