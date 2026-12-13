@@ -2,7 +2,7 @@
 
 - **Deltakere:** Lars Tellef Risøy (beslutninger)
 - **KI-verktøy:** Claude Code (Claude Sonnet 5.5)
-- **Kontrollert av:** IKKE KONTROLLERT
+- **Kontrollert av:** Lars Tellef Risøy, 13.12.2026 (godkjent etter presisering av «Testing» (før/etter live eval)). Registrert av Claude Code etter Lars' uttrykkelige instruks; uavhengig PR-godkjenning av annet gruppemedlem gjelder separat.
 
 ## Oppgave
 
@@ -195,8 +195,15 @@ Lars godkjente prøvekjøringer og 40 formelle kall (først ramme 10 USD, derett
 
 ## Testing
 
-- `npm run eval -- --sjekk-fasit`: «4 fasitfiler er i orden». Live eval er kjørt (se tillegget); ikke gjort før dette.
-- Ikke testet: faktisk tokenbruk, støtte for JSON-skjema og `effort` på modellene (bekreftes av prøvekjøringen), prisene (lest fra offisiell dokumentasjon 12.12; siden oppgir ingen dato). Kostnaden er et estimat.
+**Før live eval (klargjøringen, 12.12 morgen):**
+
+- `npm run eval -- --sjekk-fasit`: «4 fasitfiler er i orden». Ingen kostnadsbelagte kall var gjort.
+- Ikke testet da: faktisk tokenbruk, støtte for JSON-skjema og `effort` på modellene, og prisene (lest fra offisiell dokumentasjon 12.12; siden oppgir ingen dato). Kostnaden var et estimat.
+
+**Etter live eval (12.12, se tillegget over):**
+
+- Gjennomført: Sonnet 5.5 og Haiku 5.5 med 4 prøvekjøringer og 20 formelle kall hver (48 kall), alle vellykkede; ett diagnostisk kall ble avvist uten kostnad (for lav kreditt). Faktisk tokenbruk og kostnad er målt (ca. $1,30 totalt), og kjøringene viste at JSON-skjema og `effort` fungerer med adapteren. Elias har uavhengig regnet om SM-3-tallene fra rå-JSON.
+- Fortsatt ikke testet: TEKNISK-03 (manuell, gjenstår etter merge av #66), Opus, andre fasitdokumenter enn de fire fiktive, gjentatte kjøringer for å måle variasjon, og at prisene er lest uten datert kilde. SM-3-begrensningene (58,5 % mot hele fasiten, 71,4 % identifiserte aktiviteter) står.
 
 ## Kontroll og avvik (valgfri)
 
