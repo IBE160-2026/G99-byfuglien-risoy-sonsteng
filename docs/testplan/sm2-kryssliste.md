@@ -47,7 +47,7 @@ Testplanen avsnitt 8. Generert 2026-12-08 fra `epics.md`, `sprint-status.yaml` o
 | FR-17 | Aktivitetsforslag med alle felt og feltstatus | 3.2, 3.11*, 4.1, 4.4 | Oppfylt (automatisk) | |
 | FR-18 | Demo-modus uten nøkkel og språkmodell | 3.1, 3.3a, 3.3b | Oppfylt (automatisk) | |
 | FR-19 | Melding når ingen aktiviteter finnes, planen uendret | 3.2, 3.3a, 3.3b | Oppfylt (automatisk) | |
-| FR-20 | Forståelig feil ved analyse, uten automatisk demo-modus, planen uendret | 3.3a, 3.3b, 4.1, 4.2* | Avvik | |
+| FR-20 | Forståelig feil ved analyse, uten automatisk demo-modus, planen uendret | 3.3a, 3.3b, 4.1, 4.2* | Oppfylt (automatisk) på kandidat; Avvik på `main`, se §9 | |
 | FR-21 | Alle forslag vises med alle felt, datoer med årstall og tydelig feltstatus | 3.4, 3.11* | Delvis | |
 | FR-22 | Redigere og komplettere forslag fram til fullføring | 3.5, 3.11* | Oppfylt (automatisk) | |
 | FR-23 | Individuell godkjenning med blokkering ved feil | 3.5, 3.7a, 3.7b, 3.11* | Oppfylt (automatisk) | |
@@ -72,12 +72,12 @@ Testplanen avsnitt 8. Generert 2026-12-08 fra `epics.md`, `sprint-status.yaml` o
 | C-2 | Én ekstern språkmodell, valg begrunnet i arkitekturen | 4.1, 4.4 | Oppfylt (automatisk) | |
 | C-3 | Bare dokumenttekst, kategorikontekst og instruksjoner sendes | 3.1, 3.3a, 4.1, 4.3 | Oppfylt (automatisk) | |
 | C-4 | Hemmeligheter utenfor Git | 1.1, 3.9*, 4.1, 4.4 | Oppfylt (automatisk) | |
-| C-5 | Kjørbar lokalt etter README; ekstern person gjennomfører kjerneflyten | 3.1, 3.9* | Krever menneske | |
+| C-5 | Kjørbar lokalt etter README; ekstern person gjennomfører kjerneflyten | 3.1, 3.9* | Avvik (forsøk 13.12), se §9 | |
 | C-6 | Lokal enkeltbrukerløsning uten innlogging | 1.1 | Oppfylt (automatisk) | |
 | C-7 | Dokument, tekst og kildeutdrag lagres ikke | 3.3a, 3.7a, 3.7b | Oppfylt (automatisk) | |
 | C-8 | Brukergrensesnitt på norsk bokmål | 1.1 | Krever menneske | |
 
-**Sum (48 krav):** Oppfylt (automatisk) 35, Oppfylt (auto + menneske) 1, Delvis 9, Krever menneske 2, Ikke verifisert 0, Avvik 1 (FR-20). Tallet for avvik gjelder PRD-kravene; kjente avvik fra story-kriterier og repo-regler står i avsnitt 5.
+**Sum før oppdateringen i §9 (vurdert `1f4ba84`):** Oppfylt (automatisk) 35, Oppfylt (auto + menneske) 1, Delvis 9, Krever menneske 2, Ikke verifisert 0, Avvik 1 (FR-20). Tallet for avvik gjelder PRD-kravene; kjente avvik fra story-kriterier og repo-regler står i avsnitt 5.
 
 ## 4. Bevis per krav
 
@@ -228,3 +228,53 @@ A–D viser til `story-3-11-manuell-testprotokoll.md` (på `planning/ux-polering
 | E8 | Les de sju dokumentene i `testdata/`. | Ingen ekte personer, enheter eller opplysninger; ingenting stammer fra Forsvaret. | Signert linje i `testdata/README.md` eller her |
 | E9 | Person utenfor gruppen følger README på en ren klone (etter at steg 4 er rettet) og gjennomfører kjerneflyten i demo-modus. | Fullført uten hjelp: opplasting, gjennomgang, godkjenning, fullføring, visning i årshjulet. | Skjemaet i `docs/etterproving/c5-demo-fra-ren-klone.md` |
 | E10 | Les all synlig tekst på F1–F8, dialoger og meldinger (bruk E3 for feilmeldinger). | Godt og konsekvent bokmål uten uforståelige fagord. | Liste over forslag til endring |
+
+## 9. Oppdatering natt til 14.12: kandidat `6011d33`
+
+KI-utført (Claude Code). Ikke menneskelig kontroll. Gjelder foran §1 og §3–§8 ved motstrid.
+
+### 9.1 Versjon
+
+- **Kandidat `6011d33`** (lokal, ikke pushet): `main` `c81a905` med de åpne PR-ene flettet inn, bl.a. #78 (FR-20) og #64 (`9874f3b`).
+- **`main` er fortsatt `c81a905`.** Ingen rad kan regnes som verifisert på leveranseversjonen før PR-ene er merget.
+- Typecheck, build og demo-oppstart OK; full Vitest 2624 av 2625 (101 filer). Den ene feilen er et kjent tidsavbrudd (`App.test` «når og viser 1999 og 2100», 5 s). Kjørt av koordinerende KI-økt. En grønn enkeltkjøring av testen erstatter ikke en grønn full suite.
+
+### 9.2 Status per krav (PRD)
+
+| Status | Antall | Krav |
+| --- | --- | --- |
+| Oppfylt (automatisk eller auto + menneske), på kandidaten | 37 | alle som ikke står under |
+| Delvis, gjenstår menneskelig verifikasjon | 10 | FR-13, FR-21, NFR-4, NFR-5, NFR-6, NFR-7, NFR-8, NFR-9, C-1, C-8 |
+| Ikke oppfylt | 1 | C-5 |
+| Sum | 48 | |
+
+### 9.3 Nytt bevis
+
+**Manuell test T1 (Lars Tellef Risøy, 13.12.2026, kandidat `2141a83`, Edge 158.0.4370.61, Windows 11 26H2):** 20 aktiviteter i mars 2026. Tall, kategorimerker og tekst lesbare uten overlapp; det gikk fram at måneden har flere enn de viste; aktiviteter åpnet både fra rutenettet og via «+N flere». Årshjulet viste U4, M4 og «+12 øvrige». Dekker E1 for 20-aktivitetsfilen. **Gjenstår for FR-13:** tresifrede tall og UX-godkjenning (Sebastian). Årsvisningen er ikke endret i koden mellom `2141a83` og `6011d33`.
+
+**Skriptet nettleserkontroll (`kandidat-2026-12-13/qa-nettleser.mjs`, `6011d33`, Edge 158 headless, demo).** Ikke en menneskelig observasjon.
+
+| Krav | Resultat |
+| --- | --- |
+| FR-13 | 20 av 20 i mars åpnet; ingen kuttede merker med tresifrede tall |
+| FR-15, FR-19 | Skannet PDF og dokument uten aktiviteter gir forståelig melding |
+| FR-20 | Ingen kontakt, uleselig svar og intern feil nevner alle demo-modus |
+| NFR-5 | Fremdriftslinje og statustekst synlig under 5 s forsinkelse |
+| NFR-9 | TEKNISK-03: tre forslag, markering og skriptkode vist som tekst, ingen injiserte elementer eller dialoger |
+
+**NFR-6 (foreløpig), `6011d33`, 13.12.2026:** 30 av 30 under 1 s. Synlig Edge 158.0.4370.61 og Chrome 159.0.8154.58, 1920×1080, 300 aktiviteter, i7-8650U / 8 GB, Node 24.19.0. Høyeste per handling N1–N5: Edge 105,6 / 121,9 / 30,2 / 30,4 / 30,1 ms; Chrome 40,9 / 89,2 / 30,3 / 31,2 / 36,8 ms. Automatisert, ingen menneskelig vurdering av sporene; skjermtilstanden under kjøringen er ikke observert. **Må gjentas på leveransecommiten** hvis F1–F3, navigasjonen eller felles kode endres.
+
+**Intern pilot (Elias, macOS/Safari, rapportert via Lars):** tastaturaktivering av opplastingsknappene virket. Kalender-popoveren for sluttdato klippet navigasjonspil og feilmelding, og kategorifeltet klippet kategorinavnet. **Gjenskapt ikke** i Edge 158 i skjemaet «Ny aktivitet» ved 1920×1080 og 1366×768 (skriptet). Safari er ikke prøvd her. F7-visningen rettes i #64 (vindu A). Sebastian vurderer mot NFR-7/NFR-8. Elias eier detaljdokumentasjonen.
+
+**C-5 (ekstern deltaker, Windows 11, Node 26.7.0, Chrome; rapportert av Elias):** kjerneflyten i demo-modus ble fullført (TEST-01, 12 forslag, 2 godkjent, 10 avvist), men deltakeren trengte hjelp til installasjon, filstier, terminal og oppstart. PRD C-5 krever at personen får appen i gang ved å følge README: **ikke oppfylt i dette forsøket.** Commit, ren klone, nettleserversjon og fravær av gruppens nøkler på maskinen er ikke bekreftet. Ny C-5 kjøres etter at README-rettingene (#30, #74) er på `main`.
+
+**SM-1 (ekstern deltaker, macOS/Safari; rapportert av Elias, inngår ikke i de 48 radene):** UJ-1–UJ-3 gjennomført på 8 minutter uten hjelp og uten observerte feil. TEST-01 ble brukt. Testplanen §5 sier «SM-3-dokumentene», og TEST-01 er ett av dem, så det er ikke et avvik fra testplanen, bare fra oppgavearket i `sm1-oppgaver.md` (TEST-02). Testet commit er ikke avklart.
+
+### 9.4 Retester etter integrering
+
+| Når | Test |
+| --- | --- |
+| Alltid på leveransecommit | typecheck, build, full suite, CI, demo-røyktest, hemmelighetssøk (C-4) |
+| Hvis F1–F3/navigasjon/felles kode er endret etter `6011d33` | NFR-6 (30 spor), T1 |
+| Alltid (F7 er endret av 3.11 og CSS-rettelse) | E2, E4, E6, protokoll A–D |
+| Etter README på `main` | ny C-5 |
