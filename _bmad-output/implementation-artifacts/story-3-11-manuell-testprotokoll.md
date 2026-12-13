@@ -6,7 +6,7 @@ Skrevet av Claude Code 13.12.2026. **Ingen av testene er utført.** «Forventet�
 
 | | |
 |---|---|
-| Versjon | Branch `planning/ux-polering-2026-12-11`, HEAD (siste endring i klientkoden: `1bb6fc0`). Noter commit: __________ |
+| Versjon | Branch `planning/ux-polering-2026-12-11`, HEAD (siste endring i `client/`/`shared/`: `cd09850`). Noter commit: __________ |
 | Start | I worktreet: `npm ci` (bare første gang), `npm run demo`, åpne http://127.0.0.1:3000. Annen port: `$env:PORT=3010; npm run demo` |
 | Tom plan | Flytt `data\plan.json` til `data\plan.kopi.json` hvis den finnes |
 | Dokumenter | `testdata\TEST-01_EXREG_FROSTLYS_FIKTIV.docx` (12 forslag; nr. 3, 6, 8 og 10 har felt som må rettes). Lag en kopi med langt navn: `TEST-01_EXREG_FROSTLYS_med_svært_langt_navn_for_å_prøve_linjebryting_i_overskriften_FIKTIV.docx` (demo-modus kjenner igjen innholdet, ikke navnet) |
@@ -52,7 +52,7 @@ Tre gjennomkjøringer (A, B, C) og en kontrastmåling (D). Regn med å bruke A�
 | # | Gjør | Forventet | Dekker | Resultat |
 |---|---|---|---|---|
 | C1 | Last opp TEST-01 igjen; avvis alle 12 | F8 åpnes etter det siste: «0 aktiviteter lagres · 12 forslag forkastes» | UX-08 | |
-| C2 | Se på knappene og fokus; Tab gjennom F8 med Narrator på | Fokus på «Oppsummering»; «Neste ›» har ingen rolle her | P05, UX-08 | |
+| C2 | Se på knappene og fokus; Tab gjennom F8 med Narrator på | Fokus på «Oppsummering»; «Neste ›» har ingen rolle her. **Noter om meldingen om siste handling («Forslag N er avvist. Alle forslag er behandlet.») leses opp når F8 åpnes av seg selv** (utsatt funn fra code review 13.12) | P05, UX-08, UX-09 | |
 | C3 | «Fullfør og lagre» | «Ingen aktiviteter ble lagret.»; planen har samme antall som før | FR-26 | |
 
 ## D. Kontrast (fargeplukker, f.eks. Colour Contrast Analyser)
