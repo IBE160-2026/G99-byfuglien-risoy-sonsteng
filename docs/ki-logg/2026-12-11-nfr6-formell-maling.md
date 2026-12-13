@@ -99,13 +99,13 @@ Hentet ordrett fra Claude Codes lokale samtalehistorikk (tidspunkt i UTC); irrel
 ## Hva KI leverte
 
 - `docs/testplan/nfr6-formell-maling-2026-12-11.md`: testmiljø, alle 30 målinger, høyeste verdi per type (Edge og Chrome), begrensninger og vurdering av om Story 4.2 påvirker gyldigheten (rører bare `analyser.ts`, ikke `App.tsx`). Status 12.12: godkjent av Lars og Elias.
-- `docs/testplan/nfr6-maling-2026-12-11/oppsummering-*.json`: verktøyets sammendrag. Rådata (30 sporfiler) ligger utenfor repoet.
+- `docs/testplan/nfr6-maling-2026-12-11/oppsummering-*.json`: verktøyets sammendrag. Rådata (sporfiler for de 30 målingene) ligger utenfor repoet.
 - Etterfølgende dokumentasjonsrettelser (kun dokumentasjon, ingen måling gjentatt):
   - `e263f09`, `8f8118d`: første versjon av resultatdokumentet og tillegg om skjerm mot viewport, vurdering av Story 4.2 og kontrollpunkter (11.12).
   - `2829598` (11.12): Windows-skalering 200 % lest ut fra maskinen.
   - `76aa3b1` (12.12): status satt til godkjent av Lars og Elias etter Lars' kontroll, og avsnittet «Hva Lars må kontrollere» merket som utført.
   - KI-loggen selv: `a355f8b` (utkast) og `944b04f` (ordrette prompter fra lokal historikk).
-  - **Feil og retting:** KI-loggcommiten `da4e70c` tok ved en feil med 30 rådatafiler (`nfr6-spor-edge/`, `nfr6-spor-chrome/`, ca. 9 MB) som lå uspores i arbeidsmappen. De er fjernet i neste commit; filene finnes fortsatt i branchens historikk og bør derfor ikke tas inn i `main` via vanlig merge (bruk «squash and merge»). Rådata ligger ellers utenfor repoet som beskrevet i måledokumentet.
+  - **Feil og retting:** KI-loggcommiten `da4e70c` tok ved en feil med 32 rådatafiler (16 i `nfr6-spor-edge/`, 16 i `nfr6-spor-chrome/`, ca. 9 MB) som lå uspores i arbeidsmappen. De er fjernet i neste commit; filene finnes fortsatt i branchens historikk og bør derfor ikke tas inn i `main` via vanlig merge (bruk «squash and merge»). Rådata ligger ellers utenfor repoet som beskrevet i måledokumentet.
 
 ## Uavhengig godkjenning
 
@@ -123,3 +123,47 @@ Resultatene er ført uendret fra verktøyets utdata; ingen måling er forkastet 
 ## Kontroll og avvik (valgfri)
 
 Se `.logs/lars-tellef-risoy/968-2026-12-11-samlet-ferdigstilling-58-a1.md`. Lars' beslutning 12.12: akseptert at begrensningene står.
+
+## Tillegg 13.12.2026: beslutninger og resultater fra denne økten
+
+Ordrette meldinger fra Lars 13.12.2026 (lokal samtalehistorikk; tidspunkt ikke hentet):
+
+> Fortsett selvstendig under eksisterende gjennomføringsmandat. Jeg ønsker nå at du kommer så langt som mulig før neste samlede menneskelige kontroll.
+>
+> Jeg autoriserer følgende:
+>
+> - Elias' tidligere godkjenning av #62 kan legges til grunn dersom dokumentasjonsendringene ikke inneholder nye faglige beslutninger og kvalitetsportene tillater det.
+> - #62 skal squash-merges når KI-loggen er godkjent. Kontroller først at de utilsiktet committede rådatafilene ikke inneholder sensitiv informasjon, og at nødvendige testbevis er bevart.
+> - Bruk eksplisitte filstier ved staging fremfor git add -A.
+>
+> Fortsett deretter med alt tilgjengelig arbeid, særlig:
+>
+> - Undersøk de åtte testfeilene fra Epic 2 og gjennomfør manglende obligatorisk build.
+> - Følg opp dokumentasjonsfunnene for 2.2 og 2.4.
+> - Avklar om K6/F5-09 dekker funnet for 2.6, og om Safari S-04 er obligatorisk.
+> [...]
+
+> Jeg beslutter følgende:
+>
+> - Elias' tidligere godkjenning av #62 legges til grunn.
+> - Håndteringen av rådatafilene og squash-merge av #62 godkjennes.
+> - Jeg godkjenner 1.3 som done forutsatt verifiserte akseptansekriterier, oppfylte kvalitetsporter og Elias' bekreftelse.
+> - Jeg anbefaler at em-breddene i 2.1 beholdes som dokumentert avvik. Sebastian tar beslutningen.
+> - K6/F5-09 godkjennes som testbevis for 2.6 dersom de dekker nøyaktig samme scenario.
+> - Ustabile testkjøringer dokumenteres uten kodeendring. Belastning skal omtales som sannsynlig, ikke bekreftet årsak.
+> - Min tidligere vurdering av restrisikoene i #67 opprettholdes.
+> - Safari S-04 kan stå som dokumentert begrensning dersom gjeldende krav og testplan tillater det.
+>
+> Rett de tre brutte dokumentasjonslenkene dersom riktige mål kan identifiseres. Ikke konstruer manglende dokumentasjon.
+>
+> Vis deretter alle fem KI-loggene samlet og i sin helhet, inkludert ordrette prompter. Ikke henvis til tidligere visninger. Oppdater loggene med relevante faktiske beslutninger og resultater fra denne økten.
+>
+> Jeg skal gjennomføre én samlet menneskelig kontroll og godkjenning, slik at du deretter kan ferdigstille flest mulig PR-er uten nye stopp.
+>
+> Eksisterende gjennomføringsmandat og funksjonsfrys gjelder fortsatt.
+
+- **Elias' godkjenning:** Lars bestemte at Elias' godkjenning (`2829598`) legges til grunn. Endringene etter den er statuslinjen og KI-loggen; ingen nye faglige beslutninger, ingen kode- eller måleendring.
+- **Rådatafilene (kontroll 13.12):** alle 32 sporfiler (16 Edge, 16 Chrome) fra `da4e70c` ble skannet for API-nøkler (`sk-ant`, `ANTHROPIC`), e-postadresser, brukerstier (`C:\Users`, `AppData`), og ordene apikey/authorization/cookie/password. Ingen treff. Eneste URL-er er `http://127.0.0.1:3101/…` (lokal måleserver). Søk etter navn (Lars, Risøy) ga ingen treff i sporfilene. Filene er fjernet fra branchen i `b1ca126`.
+- **Testbevis bevart:** `docs/testplan/nfr6-maling-2026-12-11/oppsummering-*.json` og måledokumentet ligger urørt på branchen; rådata ligger utenfor repoet.
+- **Merge:** Lars godkjente håndteringen og squash-merge. Squash-merge utføres først når Lars har kontrollert og signert denne loggen. Lars har ikke signert loggen ennå.
+- Staging skjer fra nå av med eksplisitte filstier.
