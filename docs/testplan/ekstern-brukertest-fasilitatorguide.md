@@ -2,6 +2,8 @@
 
 **Utkast 2026-12-13 (KI-assistert, Elias' økt), ikke godkjent av testplaneieren (Lars).** Guiden samler det som trengs for å gjennomføre testplanens avsnitt 4–6 med én ekstern deltaker. Den erstatter ikke [testplanen](testplan.md) og endrer ingen krav. Oppgaveark og Excel-mal er Lars' utkast i #51 (`planning/sm-testmateriell`); denne guiden kopierer dem ikke, men sier hvordan de hentes og brukes.
 
+**Status etter gjennomføring 13.12.2026:** SM-1 og C-5 er gjennomført, men **ikke slik guiden planla**. SM-1 ble gjort med Deltaker 1 (macOS, Safari, `TEST-01`), og C-5 med en annen person, Deltaker 2 (Windows 11, Chrome, `TEST-01`, med hjelp til oppsettet). Faktisk gjennomføring og vurdering står i [SM-1-resultatet](sm1-resultat-2026-12-13.md), [C-5-resultatet](c5-resultat-2026-12-13.md) og [den interne piloten](intern-pilot-2026-12-13.md). Dokumentvalget i avsnitt 0 (TEST-02 til SM-1) er derfor ikke fulgt; guiden under er ikke endret. SM-4 er ikke gjennomført; Lars er bedt om å overta og har ikke bekreftet.
+
 Rekkefølgen **SM-1 → C-5 → SM-4** med **samme deltaker** er testplanens reserveløsning for én ekstern person (avsnitt 5). Læringseffekten føres som begrensning.
 
 ## 0. Avklar før dere starter

@@ -395,3 +395,25 @@
   summary: Elias foreslår at topplinjen flyttes til en venstrestilt sidemeny med faner (Årshjul, Aktivitetsoversikt, Filoversikt) som mulig v2-forbedring (low, intern UX-observasjon).
   evidence: Observasjon under gjennomgangen i Safari 18.6 (macOS Ventura 13.7.8); ikke et testresultat og ikke knyttet til S-01–S-06. Funksjonsfrysen gjelder, og forslaget er ikke et krav i PRD eller `epics.md`. Merknad (KI-agent, ikke Elias): «Aktivitetsoversikt» og «Filoversikt» finnes ikke som egne visninger i v1 (F1–F8), og v1 lagrer ikke opplastede dokumenter, så en filoversikt forutsetter en egen beslutning om lagring av dokumenter. Vurderes av UX-ansvarlig (Sebastian) ved en eventuell v2; ingen endring i v1.
   status: Åpen, utsatt til v2.
+
+## Interne UX-observasjoner fra intern pilot (2026-12-13): kjente begrensninger i v1
+
+**Skille:** dette er *interne* observasjoner fra Elias' pilot i Safari på macOS 13.12 (`docs/testplan/intern-pilot-2026-12-13.md`). De er **ikke** funn fra de eksterne brukertestene (SM-1, C-5, SM-4) og er ikke ført sammen med dem. Funksjons- og designfrys gjelder: produktkoden er ikke endret. Ingen av dem er reprodusert eller undersøkt av KI-agenten; i hvilken visning de ble sett, og vindusbredden, er ikke notert.
+
+- source_spec: `docs/testplan/intern-pilot-2026-12-13.md`
+  summary: Kalender-popoveren (datovelgeren) under **Sluttdato** klippes mot høyre kant av midtkolonnen. Neste-måned-pilen og feilmeldingen «sluttdato er før startdato» blir delvis skjult (medium, intern observasjon).
+  evidence: Rapportert av Elias 13.12 i Safari/macOS. Mulig sted å undersøke: `client/src/aktivitet/felter/Datovelger.tsx` og `Datovelger.css`. Ingen årsak er påvist. Rettes ikke under funksjonsfrysen; Lars avgjør om det føres som kjent begrensning eller rettes, og Sebastian (UX) vurderer plasseringen.
+  status: Åpen, ikke rettet.
+- source_spec: `docs/testplan/intern-pilot-2026-12-13.md`
+  summary: Kategori-feltet klipper teksten «U – Utdanning og trening». Observert visning var «U – Utdanning og trenir» (low, intern observasjon).
+  evidence: Rapportert av Elias 13.12 i Safari/macOS. Feltet er en innebygd `<select>` (`client/src/aktivitet/felter/Kategorifelt.tsx`); at klippingen skyldes feltbredden, er ikke påvist. Rettes ikke under funksjonsfrysen.
+  status: Åpen, ikke rettet.
+
+## Funn fra ekstern brukertest (2026-12-13): installasjonsterskel (C-5)
+
+**Skille:** dette er et funn fra den *eksterne* C-5-testen med Deltaker 2 (`docs/testplan/c5-resultat-2026-12-13.md`), og er ikke ført sammen med de interne observasjonene over eller med SM-1 (som ga 0 funn).
+
+- source_spec: `docs/testplan/c5-resultat-2026-12-13.md`
+  summary: En ekstern deltaker uten erfaring med programmering og terminal trengte hjelp til det tekniske oppsettet (`npm ci` virket stillestående, vanskelig å finne prosjektmappen og testdokumentene på Windows, første analyse startet i vanlig modus uten modellkonfigurasjon) og opplevde README som vanskelig å lese. Etter korrekt oppstart med `npm run demo` gjennomførte deltakeren kjerneflyten selvstendig (medium: C-5-kravet «bare README» er ikke oppfylt).
+  evidence: Elias' rapport og rånotat 13.12 (ikke et verifisert ordrett sitat). README-versjonen og om klonen var ren er ikke notert; `README.md` på `main` mangler `git clone` og filplassering, som #30 og #74 har. Ingen kodeendring under funksjonsfrysen. Forslag til README-forbedringer og om C-5 skal gjentas på sluttbygget står i resultatfilen, avsnitt 4, og avgjøres av Lars og gruppen.
+  status: Åpen; avventer gruppebeslutning.
