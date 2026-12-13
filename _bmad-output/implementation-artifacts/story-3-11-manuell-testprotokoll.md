@@ -18,52 +18,52 @@ Tre gjennomkjøringer (A, B, C) og en kontrastmåling (D). Regn med å bruke A�
 
 | # | Gjør | Forventet | Dekker | Resultat |
 |---|---|---|---|---|
-| A1 | Tab til årsvelgeren i F1 | To stopp; leses «Forrige kalenderår, 2025» og «Neste kalenderår, 2027»; synlig oransje ramme | UX-01, P01 | |
-| A2 | Enter på «Neste kalenderår», så Enter igjen | Året skifter; fokus står på samme knapp | UX-01 | |
-| A3 | Tab til hjulet, piltaster, Enter på en måned | Månedsvisningen åpnes; overskriften får fokus og leses | FR-10, NFR-7 | |
-| A4 | Tab til «neste måned»; Enter tre ganger; så Space én gang | Fokus blir på knappen; ny måned leses **én** gang for hvert bytte; Space virker som Enter | P03 | |
-| A5 | «Til årsvisning», Tab til «Last opp dokument», Enter; velg fila med langt navn; analyser | F7 åpnes; overskriften får fokus og leses med filnavnet | P08, NFR-7 | |
-| A6 | Godkjenn forslag 1 med tastatur | Én melding «Forslag 1 er godkjent.» leses én gang; telleren oppdateres. Sperreårsaken med antall ubehandlede leses **ikke** opp (besluttet 13.12, alternativ A) | UX-09, P08 | |
-| A7 | Tab til «Neste ›», Enter | Neste ubehandlede blir aktivt; ingenting registreres; forrige melding leses ikke på nytt | P05 | |
-| A8 | Tab til «Forkast gjennomgang», Enter, Esc | Dialog leses, fokus på «Fortsett gjennomgangen»; Esc lukker uten å forkaste | FR-24 | |
-| A9 | Tab gjennom resten av F7 én gang | Alle kontroller nås, rekkefølgen er logisk, fokus er alltid synlig (også på grønn og rød knapp), ingen felle | NFR-7 | |
+| A1 | Tab til årsvelgeren i F1 | To stopp; leses «Forrige kalenderår, 2025» og «Neste kalenderår, 2027»; synlig oransje ramme | UX-01, P01 | OK på 31df4ed (gjenbrukt), Sebastian, 13.12.2026 |
+| A2 | Enter på «Neste kalenderår», så Enter igjen | Året skifter; fokus står på samme knapp | UX-01 | OK på 31df4ed (gjenbrukt), Sebastian, 13.12.2026 |
+| A3 | Tab til hjulet, piltaster, Enter på en måned | Månedsvisningen åpnes; overskriften får fokus og leses | FR-10, NFR-7 | OK på 87ce12d, Sebastian, 13.12.2026, Edge + Narrator |
+| A4 | Tab til «neste måned»; Enter tre ganger; så Space én gang | Fokus blir på knappen; ny måned leses **én** gang for hvert bytte; Space virker som Enter | P03 | OK på 87ce12d, Sebastian, 13.12.2026, Edge + Narrator |
+| A5 | «Til årsvisning», Tab til «Last opp dokument», Enter; velg fila med langt navn; analyser | F7 åpnes; overskriften får fokus og leses med filnavnet | P08, NFR-7 | OK på 87ce12d, Sebastian, 13.12.2026, Edge + Narrator |
+| A6 | Godkjenn forslag 1 med tastatur | Én melding «Forslag 1 er godkjent.» leses én gang; telleren oppdateres. Sperreårsaken med antall ubehandlede leses **ikke** opp (besluttet 13.12, alternativ A) | UX-09, P08 | OK på 87ce12d, Sebastian, 13.12.2026. **Retest kreves på 9874f3b eller nyere:** kunngjøringen ved «Gå til oppsummering» er endret etter 87ce12d (bfaa3ad). UX-ansvarlig vurderer dagens opplesning som tilstrekkelig; ingen separat opplesning av telleren |
+| A7 | Tab til «Neste ›», Enter | Neste ubehandlede blir aktivt; ingenting registreres; forrige melding leses ikke på nytt | P05 | OK på 87ce12d, Sebastian, 13.12.2026. Innledende observasjon (manglende navigasjon) ble avklart ved vellykket retest; ingen påvist feil |
+| A8 | Tab til «Forkast gjennomgang», Enter, Esc | Dialog leses, fokus på «Fortsett gjennomgangen»; Esc lukker uten å forkaste | FR-24 | OK på 87ce12d, Sebastian, 13.12.2026, Edge + Narrator |
+| A9 | Tab gjennom resten av F7 én gang | Alle kontroller nås, rekkefølgen er logisk, fokus er alltid synlig (også på grønn og rød knapp), ingen felle | NFR-7 | OK på 87ce12d, Sebastian, 13.12.2026, Edge + Narrator |
 
 ## B. Med mus: utseende og atferd (fortsetter fra A)
 
 | # | Gjør | Forventet | Dekker | Resultat |
 |---|---|---|---|---|
-| B1 | Sammenlign års- og månedsvelgeren | Samme piltegn, størrelse og avstand | P01, P02 | |
-| B2 | Se på toppen av F7 | «Gjennomgang» og filnavnet (med ikon) på én linje eller ryddig brutt; statuslinje og tynn fremdriftslinje under; ingen sidelengs rulling; demo-merket synlig | P08 | |
-| B3 | Forslag 6: les feltene, rett ansvarsområdet, Godkjenn | Usikkert felt har stiplet ramme og «? Usikker dato – kontroller mot kilden.»; etter godkjenning (velg forslag 6 igjen) viser oversikten **ikke** «? Usikker», men merknaden står ved feltet | P04, FR-21, FR-23 | |
-| B4 | Forslag 3: se Godkjenn; avvis | Godkjenn er utilgjengelig med synlig årsak; etter avvisning ingen problemmerker i oversikten | UX-02, UX-05, UX-06 | |
-| B5 | Godkjenn et forslag, velg det igjen og tøm tittelen | Etter at feltet er forlatt: «! Manglende tittel – fyll inn.» og merket «! 1 må rettes»; årsaken under «Gå til oppsummering» nevner også «1 godkjent forslag har felt som må rettes.» | FR-2 | |
-| B6 | Behandle alle de andre forslagene (godkjenn eller avvis), med Narrator på ved det siste | Oppsummeringen åpnes **ikke** av seg selv mens B5-forslaget er blokkert; etter det siste leses både valget og «1 godkjent forslag har felt som må rettes.» | UX-08 | |
-| B7 | Skriv inn tittelen igjen | Oppsummeringen åpnes ikke av redigeringen alene; «Gå til oppsummering» blir tilgjengelig | UX-08 | |
-| B8 | «Gå til oppsummering» | F8 med fargede ikoner og tekst, riktige tall, kalenderår og duplikatvarsel; jevn knappeavstand | P06, P07 | |
-| B9 | «Tilbake til gjennomgangen», omgjør ett forslag | Du blir i F7; ingen automatisk overgang | UX-08 | |
-| B10 | Gå til F8, **stopp serveren (Ctrl+C)**, velg «Fullfør og lagre» | Melding «Fikk ikke svar fra appen …» og «Fikk ikke hentet planen …»; «Fullfør og lagre» utilgjengelig; valgene beholdt | NFR-4, FR-26 | |
-| B11 | Start serveren igjen, «Hent planen på nytt» | Meldingen sier at aktivitetene ikke finnes; du kan prøve på nytt | NFR-4 | |
-| B12 | Se `data\plan.json` (eller årshjulet i en ny fane) **før** du fullfører (`plan.json` finnes kanskje ikke før første lagring) | Ingen aktiviteter er lagret ennå | FR-25, FR-26 | |
-| B13 | «Fullfør og lagre» | Årshjulet med «N aktiviteter er lagret. De gjelder 2027.»; N stemmer med B8 | FR-26, FR-27 | |
-| B14 | **Utføres før B13:** gjør vinduet ca. 800 px bredt i F7 og F8 | Knapper og filnavn brytes; ingen overlapp. (Årshjulet ruller sidelengs under ca. 1100 px; det er kjent.) | P07, P08 | |
+| B1 | Sammenlign års- og månedsvelgeren | Samme piltegn, størrelse og avstand | P01, P02 | OK på 87ce12d, Sebastian, 13.12.2026 |
+| B2 | Se på toppen av F7 | «Gjennomgang» og filnavnet (med ikon) på én linje eller ryddig brutt; statuslinje og tynn fremdriftslinje under; ingen sidelengs rulling; demo-merket synlig | P08 | OK på 87ce12d, Sebastian, 13.12.2026 |
+| B3 | Forslag 6: les feltene, rett ansvarsområdet, Godkjenn | Usikkert felt har stiplet ramme og «? Usikker dato – kontroller mot kilden.»; etter godkjenning (velg forslag 6 igjen) viser oversikten **ikke** «? Usikker», men merknaden står ved feltet | P04, FR-21, FR-23 | OK på 87ce12d, Sebastian, 13.12.2026 |
+| B4 | Forslag 3: se Godkjenn; avvis | Godkjenn er utilgjengelig med synlig årsak; etter avvisning ingen problemmerker i oversikten | UX-02, UX-05, UX-06 | OK på 87ce12d, Sebastian, 13.12.2026 |
+| B5 | Godkjenn et forslag, velg det igjen og tøm tittelen | Etter at feltet er forlatt: «! Manglende tittel – fyll inn.» og merket «! 1 må rettes»; årsaken under «Gå til oppsummering» nevner også «1 godkjent forslag har felt som må rettes.» | FR-2 | OK på 87ce12d, Sebastian, 13.12.2026 |
+| B6 | Behandle alle de andre forslagene (godkjenn eller avvis), med Narrator på ved det siste | Oppsummeringen åpnes **ikke** av seg selv mens B5-forslaget er blokkert; etter det siste leses både valget og «1 godkjent forslag har felt som må rettes.» | UX-08 | OK på 87ce12d, Sebastian, 13.12.2026 |
+| B7 | Skriv inn tittelen igjen | Oppsummeringen åpnes ikke av redigeringen alene; «Gå til oppsummering» blir tilgjengelig | UX-08 | OK på 87ce12d, Sebastian, 13.12.2026 |
+| B8 | «Gå til oppsummering» | F8 med fargede ikoner og tekst, riktige tall, kalenderår og duplikatvarsel; jevn knappeavstand | P06, P07 | OK på 87ce12d, Sebastian, 13.12.2026 |
+| B9 | «Tilbake til gjennomgangen», omgjør ett forslag | Du blir i F7; ingen automatisk overgang | UX-08 | OK på 87ce12d, Sebastian, 13.12.2026 |
+| B10 | Gå til F8, **stopp serveren (Ctrl+C)**, velg «Fullfør og lagre» | Melding «Fikk ikke svar fra appen …» og «Fikk ikke hentet planen …»; «Fullfør og lagre» utilgjengelig; valgene beholdt | NFR-4, FR-26 | OK på 87ce12d ifølge samlet tilbakemelding, Sebastian, 13.12.2026 (ikke registrert per punkt) |
+| B11 | Start serveren igjen, «Hent planen på nytt» | Meldingen sier at aktivitetene ikke finnes; du kan prøve på nytt | NFR-4 | OK på 87ce12d ifølge samlet tilbakemelding, Sebastian, 13.12.2026 (ikke registrert per punkt) |
+| B12 | Se `data\plan.json` (eller årshjulet i en ny fane) **før** du fullfører (`plan.json` finnes kanskje ikke før første lagring) | Ingen aktiviteter er lagret ennå | FR-25, FR-26 | OK på 87ce12d ifølge samlet tilbakemelding, Sebastian, 13.12.2026 (ikke registrert per punkt) |
+| B13 | «Fullfør og lagre» | Årshjulet med «N aktiviteter er lagret. De gjelder 2027.»; N stemmer med B8 | FR-26, FR-27 | OK på 87ce12d ifølge samlet tilbakemelding, Sebastian, 13.12.2026 (ikke registrert per punkt) |
+| B14 | **Utføres før B13:** gjør vinduet ca. 800 px bredt i F7 og F8 | Knapper og filnavn brytes; ingen overlapp. (Årshjulet ruller sidelengs under ca. 1100 px; det er kjent.) | P07, P08 | **AVVIK** på 87ce12d, Sebastian, 13.12.2026: datovelgeren for sluttdato vises delvis bak kildeutdragspanelet; høyre navigasjonsknapp tildekkes delvis. Se avvik V1 |
 
 ## C. Alle avvist
 
 | # | Gjør | Forventet | Dekker | Resultat |
 |---|---|---|---|---|
-| C1 | Last opp TEST-01 igjen; avvis alle 12 | F8 åpnes etter det siste: «0 aktiviteter lagres · 12 forslag forkastes» | UX-08 | |
-| C2 | Se på knappene og fokus; Tab gjennom F8 med Narrator på | Fokus på «Oppsummering»; «Neste ›» har ingen rolle her. **Noter om meldingen om siste handling («Forslag N er avvist. Alle forslag er behandlet.») leses opp når F8 åpnes av seg selv** (utsatt funn fra code review 13.12) | P05, UX-08, UX-09 | |
-| C3 | «Fullfør og lagre» | «Ingen aktiviteter ble lagret.»; planen har samme antall som før | FR-26 | |
+| C1 | Last opp TEST-01 igjen; avvis alle 12 | F8 åpnes etter det siste: «0 aktiviteter lagres · 12 forslag forkastes» | UX-08 | OK på 87ce12d, Sebastian, 13.12.2026 |
+| C2 | Se på knappene og fokus; Tab gjennom F8 med Narrator på | Fokus på «Oppsummering»; «Neste ›» har ingen rolle her. **Noter om meldingen om siste handling («Forslag N er avvist. Alle forslag er behandlet.») leses opp når F8 åpnes av seg selv** (utsatt funn fra code review 13.12) | P05, UX-08, UX-09 | OK på 87ce12d, Sebastian, 13.12.2026. **Retest kreves på 9874f3b eller nyere:** kunngjøringen ved «Gå til oppsummering» er endret etter 87ce12d (bfaa3ad) |
+| C3 | «Fullfør og lagre» | «Ingen aktiviteter ble lagret.»; planen har samme antall som før | FR-26 | Delvis: «Ingen aktiviteter ble lagret.» vist og planen uendret (Sebastian, 13.12.2026); Narrator leste ikke opp meldingen, årsak ikke bekreftet. Se avvik V2 |
 
 ## D. Kontrast (fargeplukker, f.eks. Colour Contrast Analyser)
 
 | # | Mål | Krav | Målt | Resultat |
 |---|---|---|---|---|
-| D1 | «Godkjent», «Avvist», «Ubehandlet»-tekst mot bakgrunnen i oversikten | ≥ 4,5:1 (beregnet 7,8–8,1:1 for de fargede) | | |
-| D2 | Fremdriftslinjens ramme mot bakgrunnen | ≥ 3:1 | | |
-| D3 | Fokusring mot hvit og mot grått panel | ≥ 3:1 (beregnet 4,59 og 4,20) | | |
-| D4 | Tekst på Godkjenn-knappen; rød tekst på Avvis | ≥ 4,5:1 | | |
-| D5 | Projektor eller storskjerm, hvis tilgjengelig | Lesbart fra bakerste plass | | |
+| D1 | «Godkjent», «Avvist», «Ubehandlet»-tekst mot bakgrunnen i oversikten | ≥ 4,5:1 (beregnet 7,8–8,1:1 for de fargede) | Tekstfargene #0F5C2E, #9F141A og #525252 målt i Edge DevTools | OK: beregnet kontrast ≥ 4,5:1 mot hvit og grå bakgrunn (Sebastian, 13.12.2026) |
+| D2 | Fremdriftslinjens ramme mot bakgrunnen | ≥ 3:1 | ikke målt rendret | Beregnet fra CSS oppfyller kravet (Sebastian, 13.12.2026); rendret kontroll gjenstår |
+| D3 | Fokusring mot hvit og mot grått panel | ≥ 3:1 (beregnet 4,59 og 4,20) | ikke målt rendret | Beregnet fra CSS oppfyller kravet (Sebastian, 13.12.2026); rendret kontroll gjenstår |
+| D4 | Tekst på Godkjenn-knappen; rød tekst på Avvis | ≥ 4,5:1 | ikke målt rendret | Beregnet fra CSS oppfyller kravet (Sebastian, 13.12.2026); rendret kontroll gjenstår |
+| D5 | Projektor eller storskjerm, hvis tilgjengelig | Lesbart fra bakerste plass | – | IKKE PRØVD |
 
 ## E. SM-2-tester som ikke dekkes av A–D (kjøres på endelig `main`)
 
@@ -76,3 +76,10 @@ Sebastian, kommentar på PR #64 13.12 (19:14 UTC): B10 – han gjennomfører de 
 ## Etter testen
 
 Noter dato, nettleser med versjon, commit og hvem som testet. AVVIK føres i `story-3-11-gjennomforing.md`. Resultatene skal ikke fylles inn av en KI-agent ut fra forventningene.
+
+## Resultatoppsummering 13.12.2026 (Sebastian)
+
+Commit 87ce12d, Windows 11, Edge og Chrome, Windows Narrator, lokal demo på port 3011. Nettleserversjoner er ikke oppgitt og ikke registrert. Chrome B1–B4: bestått uten avvik. A1–A2 gjenbrukt fra 31df4ed. Verdier som ikke er oppgitt (rendret kontrast D2–D4, D5) er ikke registrert.
+
+- **V1 (B14):** Datovelgeren for sluttdato vises delvis bak kildeutdragspanelet ved ca. 800 px. Årsak (analyse, ikke observert i nettleser): CSS-grid-sporene i F7 hadde minimum 0, så skjemasonen ble smalere enn datovelgeren (ca. 342 px) og sonen etter malte over den. Rettelse på branchen `fix/3-11-datovelger-lagdeling` (kun `Gjennomgang.css` + regresjonstest `tests/client/GjennomgangSoner.test.ts`). Målrettet manuell retest gjenstår.
+- **V2 (C3):** Narrator leste ikke «Ingen aktiviteter ble lagret.». Årsak ikke bekreftet. Sammenlign med A1 fra 10.12 (rask overgang F8 → F1; samme mønster, dokumentert begrensning).
