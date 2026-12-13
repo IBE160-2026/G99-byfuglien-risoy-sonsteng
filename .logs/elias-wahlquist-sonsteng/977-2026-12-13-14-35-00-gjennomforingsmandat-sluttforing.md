@@ -48,3 +48,26 @@ Oppfølging: kjøre gyldig BMAD code review på Story 3.5, 3.6 (#70) og 3.8 (#61
 - Patcher: se `### Review Findings` i spec 3.5, 3.6 og 3.8 (tester for datovelger i F7, `etterMuseslipp`, F2-forkasting og årsvalg, tastatur-Enter); ubrukt import `SKJEMAREKKEFOLGE`.
 - Et annet gruppemedlem må godkjenne reviewen og beslutte `done` for 3.5, 3.6, 3.8; deretter oppdateres `sprint-status.yaml` av workflowen.
 - Forventet trivial konflikt i `deferred-work.md`/`issues.md` ved merge av #61 og #70.
+
+## 2026-12-13 kl. 17:30 — Elias
+
+### Oppgave
+Legge review-funn og TEKNISK-03-resultatet inn på de åpne PR-branchene, fikse de åtte review-patchene (3.5, 3.6, 3.8), lagre KI-loggen og gi sluttstatus.
+
+### Plan
+- Sjekke faktisk tilstand først: arbeidsmappen var ren, ingenting lå ucommittet eller i stash (alt var allerede pushet). #66 og #71 er merget; #77 er **ikke** merget (åpen, godkjent).
+- Synke hver branch med `origin/main` (konflikter i `issues.md` og `deferred-work.md`, begge sider beholdt), legge inn patcher, kjøre typecheck og tester, pushe.
+
+### Resultat
+- **#70** (`13f3892`): `main` flettet inn; patcher for 3.5 (datovelger og museslipp i F7, ubrukt import) og 3.6 (Enter-linje fjernet, F2-test, `indexedDB`-spion). 2528 tester bestått.
+- **#61** (`614133b`): `main` flettet inn; patcher for 3.8 (F2-forkasting, valgt år, «Valgt:»-markør, fokus etter andre forkasting). 2527 tester; typecheck og build ok.
+- **#67**: `main` og #61 flettet inn; spec 4.2-oppdateringen med TEKNISK-03-resultatet (`48621f1` lå bare på den allerede merga #66-branchen) flyttet hit med cherry-pick (`793e952`). 2527 tester, typecheck ok.
+- Patchene er mutasjonssjekket mot produksjonskoden; koden er rullet tilbake. Én produksjonsendring: ubrukt import fjernet.
+- KI-logg lagret som `docs/ki-logg/2026-12-13-sluttforing-review-og-patcher.md` (`Kontrollert av: IKKE KONTROLLERT`) på denne branchen.
+- Ingen statusendring i `sprint-status.yaml`; ingen godkjenning registrert.
+
+### Åpne punkter
+- 3.5-beslutningen (årsak for ikke-ISO KI-dato) er ikke tatt; Sebastian (UX).
+- Tastaturvei for «Last opp dokument» under gjennomgang er ikke bevist med ekte tastetrykk (jsdom/`user-event`); manuell kontroll.
+- Denne KI-loggen og loggene på #61, #67, #70 må kontrolleres av et gruppemedlem.
+- Branchen `docs/ekstern-brukertest-2026-12-13` har fortsatt ingen PR.
