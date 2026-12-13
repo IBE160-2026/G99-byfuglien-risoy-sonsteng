@@ -264,3 +264,15 @@ Lars Tellef Risøy, Sebastian Byfuglien og Elias Wahlquist Sønsteng har enstemm
 - Kravet om eksplisitt fullføring før lagring gjelder uendret.
 
 Vedtaket er endelig. Det erstatter ikke de obligatoriske kvalitetsportene eller sluttverifikasjonen, og det avgjør ikke beslutningsfunnet fra code review (to kunngjøringer etter hvert valg i F7). Kilde: meddelt av gruppen i prompten til Claude Code-økten 13.12.2026.
+
+## Nettleserprøve utført av KI-agenten (natt til 14.12, AM – ikke menneskelig kontroll)
+
+Edge headless styrt over DevTools-protokollen, demo-modus, TEST-01, egen midlertidig planfil. Narrator, Safari og utseendevurdering er **ikke** dekket; feltene i testprotokollen er ikke fylt ut.
+
+- Godkjenn gir én lest melding; «Neste» ingen, og fokus går til neste forslags overskrift.
+- Godkjent forslag som brytes: «1 godkjent forslag har felt som må rettes.» settes i live-regionen. Ved siste valg settes setningen inn på nytt, ikke ved de mellomliggende. Antallet ubehandlede ligger utenfor live-regionen.
+- F8 åpnes ikke med blokkerende feil, heller ikke etter retting; «Gå til oppsummering» åpner den. Ingen planfil før «Fullfør og lagre»; 1 aktivitet etterpå. Uten feil åpnes F8 automatisk med fokus på overskriften.
+- Tabulatorrekkefølgen i F7 går gjennom alle kontroller med synlig ramme.
+- Datovelgerknappen er 44 × 45 px (UX-03, rendret). F8 ved 800 px: ingen sidelengs rulling.
+- Kontrast beregnet fra rendrede farger: statustekster 7,81–8,11:1, knappetekst 8,11:1, fremdriftslinjens ramme 10,7:1.
+
