@@ -71,7 +71,7 @@ Testene E1–E10 står med handling, forventet resultat og godkjenner i `docs/te
 
 ## Meldt status (ikke ført i resultatkolonnene)
 
-Sebastian, kommentar på PR #64 13.12 (19:14 UTC): B10 – han gjennomfører de praktiske UX-testene. A1–A4 meldt bestått på `31df4ed`, A3–A4 kontrollert målrettet på `87ce12d`. Endringer i `client/`/`shared/` etter `87ce12d`: én tekststreng («Usikkert ansvarsområde»), en kommentar og kunngjøringen under «Gå til oppsummering» (alternativ A); A6 og B6 bør kjøres på siste commit, A1–A4 berøres ikke. Resultatene føres av testeren.
+Sebastian, kommentar på PR #64 13.12 (19:14 UTC): B10 – han gjennomfører de praktiske UX-testene. A1–A4 meldt bestått på `31df4ed`, A3–A4 kontrollert målrettet på `87ce12d`. Endringer i `client/`/`shared/` etter `87ce12d`: én tekststreng («Usikkert ansvarsområde»), en kommentar og kunngjøringen under «Gå til oppsummering» (alternativ A); A6 og B6 bør kjøres på siste commit, A1–A4 berøres ikke. Senere (natt til 14.12) er også F7-CSS rettet (datovelger og kategorivalg): kjør B3 på siste commit, og åpne datovelgeren for sluttdato ved 1440 px (i Safari: se om pilene og meldingen er synlige). Resultatene føres av testeren.
 
 ## Etter testen
 
