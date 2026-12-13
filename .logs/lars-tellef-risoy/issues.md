@@ -251,6 +251,9 @@
 - [ ] 2026-12-07 [manedsnavigasjon-en-knapp-per-retning](972-2026-12-07-20-37-00-manedsnavigasjon-en-knapp-per-retning.md) — manuelle kontroller og PR-godkjenning av #21
 - [ ] 2026-12-05 [re-review-og-ferdigstilling-pr8-10](975-2026-12-05-19-45-00-re-review-og-ferdigstilling-pr8-10.md) — Avsluttende status-PR etter merge av #10: story-status gjennom `bmad-code-review`, og KI-logg og sesjonslogg for sluttføringen. (ført på `docs/status-story-3-1-3-2-3-3a`; lukkes når status-PR-en er merget)
 - [ ] 2026-12-07 [KI-logg ferdigstilling B17–B28](../../docs/ki-logg/2026-12-06-ferdigstilling-b17-b28.md) — Lars: etterfølgende menneskelig bekreftelse av steg 7 i `bmad-code-review` for Story 2.4 (ikke gjort); behandles ved ferdigstilling av #27
+- [ ] 2026-12-09 [nfr6-sporanalyse](971-2026-12-09-10-50-00-nfr6-sporanalyse.md) — kalibrere sporanalysen mot manuelle opptak og godkjenne metoden
+- [ ] 2026-12-09 [nfr6-sporanalyse](971-2026-12-09-10-50-00-nfr6-sporanalyse.md) — formell NFR-6-maling (30) pa main etter #22, med scripts/nfr6/maal-spor.mjs
+- [ ] 2026-12-09 [nfr6-sporanalyse](971-2026-12-09-10-50-00-nfr6-sporanalyse.md) — apne PR for test/nfr6-sporanalyse
 - [ ] 2026-12-09 [story-3-7b-klient](970-2026-12-09-12-30-00-story-3-7b-klient.md) — informere Sebastian om overtakelsen av 3.7b og føre den i sprint-plan.md
 - [ ] 2026-12-09 [story-3-7b-klient](970-2026-12-09-12-30-00-story-3-7b-klient.md) — samordne GjennomgangForslag med Sebastian, koble 3.7b i App etter 3.5/3.6, code review, godkjenne ordlyd
 - [ ] 2026-12-09 [story-3-7b-klient](970-2026-12-09-12-30-00-story-3-7b-klient.md) — beslutte utsatte 3.7b-funn (falskt «lagret», planFor); godkjenne #45 (merge etter #22)
@@ -267,3 +270,24 @@
 - [ ] 2026-12-10 [kveld-merge-og-ferdigstilling](971-2026-12-08-22-59-09-kveld-merge-og-ferdigstilling.md) — manuell kontroll av #55 og #57 før Approve
 - [ ] 2026-12-10 [kveld-merge-og-ferdigstilling](971-2026-12-08-22-59-09-kveld-merge-og-ferdigstilling.md) — NFR-6 kalibrering N3–N5 og Chrome utsatt
 - [ ] 2026-12-07 [fellesbase-3-3b](970-2026-12-07-17-47-18-fellesbase-3-3b-og-etterproving.md) — Demo-merket bryter toppfeltet i månedsvisningen ved 1920 px (UX, Sebastian); fra #36, sjekk om fortsatt aktuelt
+- [x] 2026-12-08 [fasit-v03-sluttkontroll](972-2026-12-08-13-23-00-fasit-v03-sluttkontroll.md) — Lars: sluttgodkjenne fasit v0.3 og velge håndtering av utdatert metadata; betinget godkjent, metadata oppdateres etter Elias' svar (løst 2026-12-08)
+- [ ] 2026-12-08 [fasit-v03-sluttkontroll](972-2026-12-08-13-23-00-fasit-v03-sluttkontroll.md) — Elias: bekrefte skåringen av utledede datoer, D24 og C15 før publisering/eval
+- [ ] 2026-12-08 [fasit-v03-sluttkontroll](972-2026-12-08-13-23-00-fasit-v03-sluttkontroll.md) — KI-loggen for fasit v0.3 må med i publiserings-PR-en (publiser-fasit.ps1 tar bare med testdata/eval)
+- [ ] 2026-12-08 [fasit-v03-sluttkontroll](972-2026-12-08-13-23-00-fasit-v03-sluttkontroll.md) — etter Elias' svar: oppdatere metadata i en kopi, dokumentere, verifisere nye hasher og rette publiser-fasit.ps1 før publisering
+- [ ] 2026-12-10 [ki-logger-og-pr-stabel](971-2026-12-10-22-00-00-ki-logger-og-pr-stabel.md) — Approve #45/#53 og merge; A1-verifikasjon (Slow 3G) før UX-godkjenning av #58
+- [ ] 2026-12-10 [ki-logger-og-pr-stabel](971-2026-12-10-22-00-00-ki-logger-og-pr-stabel.md) — #58: A1, UX-godkjenning, uavhengig Approve, merge; lukk #54/#48; oppdater #30/#31
+- [ ] 2026-12-11 [ki-logger-og-pr-stabel](971-2026-12-10-22-00-00-ki-logger-og-pr-stabel.md) — #30/#31 oppdatert mot main men fortsatt draft: ferdigstill etter merge av #58 (3.7b/3.8-markører, ren-klone-kontroll, C-5, sluttverifikasjon); sensorveiledning mangler i repoet
+- [x] 2026-12-11 [samlet-ferdigstilling-58-a1](968-2026-12-11-samlet-ferdigstilling-58-a1.md) — #52 DIRTY mot main (konflikt); flett før merge (løst 2026-12-11)
+- [x] 2026-12-11 [samlet-ferdigstilling-58-a1](968-2026-12-11-samlet-ferdigstilling-58-a1.md) — Lars: dokumentasjonskontroll/godkjenning av #52 og #60 og endelig KI-logg for #52; deretter Elias' Approve (løst 2026-12-11)
+- [x] 2026-12-11 [samlet-ferdigstilling-58-a1](968-2026-12-11-samlet-ferdigstilling-58-a1.md) — harmonisere N4-ordlyd i testplan §3.2 (#60) med scripts/nfr6/README.md (#52) (løst 2026-12-11)
+- [ ] 2026-12-11 [samlet-ferdigstilling-58-a1](968-2026-12-11-samlet-ferdigstilling-58-a1.md) — godkjenne #30 og #31 (CI pågikk) før merge
+- [ ] 2026-12-11 [samlet-ferdigstilling-58-a1](968-2026-12-11-samlet-ferdigstilling-58-a1.md) — formell NFR-6, SM-3 (API-tilgang), live eval (godkjenning), 3.9/3.10/SM-2, C-5 og eksterne tester
+- [ ] 2026-12-11 [samlet-ferdigstilling-58-a1](968-2026-12-11-samlet-ferdigstilling-58-a1.md) — Elias' uavhengige Approve på #52 (`7014865`) og #60 (`8bd6b44`)
+- [ ] 2026-12-11 [samlet-ferdigstilling-58-a1](968-2026-12-11-samlet-ferdigstilling-58-a1.md) — Lars: kontrollere NFR-6-resultatet (PR #62) og føre det i sjekklisten; godkjenne #51, #30, #31, #61, #62
+- [ ] 2026-12-11 [samlet-ferdigstilling-58-a1](968-2026-12-11-samlet-ferdigstilling-58-a1.md) — API-tilgang og to modeller for live eval (ca. $3,60) og manuell TEKNISK-03
+- [ ] 2026-12-11 [samlet-ferdigstilling-58-a1](968-2026-12-11-samlet-ferdigstilling-58-a1.md) — intern/ekstern C-5, SM-1, SM-4 og 3.10-sjekklisten; formell status for Epic 1–2 og 3.3b–3.7b via bmad-code-review; avklare #19
+- [ ] 2026-12-12 [samlet-ferdigstilling-58-a1](968-2026-12-11-samlet-ferdigstilling-58-a1.md) — Live eval: godkjenn kostnad (ca. $5,90 forventet, $10,70 øvre grense for tre modeller) og start; dokument på `docs/live-eval-klargjoring-2026-12-12`
+- [ ] 2026-12-12 [samlet-ferdigstilling-58-a1](968-2026-12-11-samlet-ferdigstilling-58-a1.md) — Draft-PR #65 (1.3 done, 1.4 review) er statiske reviews fra én agent; krever bekreftelse av en reviewer. 2.1–2.4, 2.6 og 4.1 gjenstår for formell BMAD-ferdigstilling
+- [ ] 2026-12-12 [samlet-ferdigstilling-58-a1](968-2026-12-11-samlet-ferdigstilling-58-a1.md) — Godkjenne #19, #30, #51, #62; Elias reviewer #31, #62, #63; Sebastian #61
+- [ ] 2026-12-12 [samlet-ferdigstilling-58-a1](968-2026-12-11-samlet-ferdigstilling-58-a1.md) — live eval: Lars godkjenner kostnad og modellvalg (anbefalt haiku-5-5 + sonnet-5-5, 40 kall); deretter TEKNISK-03 manuelt
+- [ ] 2026-12-12 [samlet-ferdigstilling-58-a1](968-2026-12-11-samlet-ferdigstilling-58-a1.md) — KI-logg mangler for NFR-6-økten (#62) og live eval-klargjøring (#69); gruppen avgjør de tre restrisikoene i #67
