@@ -2,7 +2,7 @@
 
 - **Deltakere:** Elias Wahlquist Sønsteng
 - **KI-verktøy:** Claude Code (Claude Sonnet 5.5)
-- **Kontrollert av:** IKKE KONTROLLERT
+- **Kontrollert av:** Lars Tellef Risøy, 13.12.2026
 
 ## Oppgave
 
@@ -40,7 +40,7 @@ Ferdigstille Story 4.2 ved å koble den manglende klientfristen (`ANALYSIS_CLIEN
 
 - `client/src/analyse/analyser.ts`: én tidtaker på `ANALYSIS_CLIENT_WAIT_MS` og én `AbortController` rundt både `fetch` og lesing av svarkroppen (race, slik at fristen gjelder også om `fetch` overser signalet). Ved fristen avbrytes kallet og `analyserDokument` returnerer `{ utfall: 'feil', kode: 'ANALYSIS_TIMEOUT', melding: ANALYSEMELDINGER.ANALYSIS_TIMEOUT }`. Tidtakeren ryddes alltid.
 - `tests/client/analyser-frist.test.ts`: fire enhetstester med falsk klokke.
-- Spec 4.2 (implementasjonsnotat) og `sprint-status.yaml` (`4-2: done`).
+- Spec 4.2 (implementasjonsnotat) og `sprint-status.yaml` (`4-2: review`, rettet fra `done` 13.12 i påvente av uavhengig code review).
 - Sesjonslogg og `issues.md` i `.logs/elias-wahlquist-sonsteng/`.
 
 ## Hva vi endret og hvorfor
@@ -53,8 +53,13 @@ Ferdigstille Story 4.2 ved å koble den manglende klientfristen (`ANALYSIS_CLIEN
 - `npx vitest run tests/client/analyser-frist.test.ts tests/client/AnalyseF6.test.tsx`: 41 bestått.
 - `npx vitest run` (hele suiten): 94 filer, 2509 tester bestått.
 - `npm run build`: ok.
+- 13.12.2026, etter merge av `origin/main` inn i branchen: `npm run typecheck` ok, `npx vitest run` 96 filer og 2524 tester bestått, `npm run build` ok.
 - Ikke testet: kjøring mot ekte modell og manuell test i nettleser (spec 4.2, Verification). De nye testene ble skrevet etter implementasjonen, ikke først (avvik fra TDD-regelen); mutasjonskontroll er ikke gjort.
 
 ## Kontroll og avvik (valgfri)
 
 Selvkritisk sjekk mot Story 4.2-kriteriene: «klienten ikke har fått svar → F6 viser samme tilstand som `ANALYSIS_TIMEOUT` med meldingen fra `shared/`» er dekket; konstanten ligger i `shared/` og er ≥ fristen + 10 s (låst av `feilkoder.test.ts`). Kjent grense: etter klientfristen kan serveren fortsatt holde analysesperren til sin egen frist er ute (en ny «Prøv igjen» kan gi `ANALYSIS_BUSY`); dette følger av AD-8 og er ført i `deferred-work.md` for frakobling. Arbeidsmappen ble delt med en annen økt som byttet branch og la egne endringer i `deferred-work.md` og spec 4.3; de er ikke med i denne leveransen.
+
+## Oppdatering 13.12.2026
+
+Lars Tellef Risøy har kontrollert og godkjent loggen og faglig godkjent implementasjonen og dokumentasjonen. Etter hans instruks ble storyen satt tilbake fra `done` til `review` i `sprint-status.yaml` (uavhengig code review og øvrige kvalitetsporter gjenstår), og det doble implementasjonsnotatet i spec 4.2 ble slått sammen til ett. Endringen ble gjort av Claude Code (Claude Sonnet 5.5) i Elias' økt. Implementasjonen, TDD-avviket og `ANALYSIS_BUSY`-restrisikoen er uendret.
