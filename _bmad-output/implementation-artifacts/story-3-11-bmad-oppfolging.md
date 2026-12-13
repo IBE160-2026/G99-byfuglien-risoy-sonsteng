@@ -1,5 +1,14 @@
 # Story 3.11 – oppfølging av BMAD-prosessavviket (12.12.2026)
 
+## Flettekonflikter mot åpne PR-er (prøveintegrert 13.12)
+
+Prøvd i et midlertidig worktree: `main` (c81a905), #78, #61, #67 og #70 flettet inn i denne branchen.
+
+- `main` og #78: ingen konflikt.
+- #61: `deferred-work.md` – behold begge sider. #67 fletter deretter uten konflikt.
+- #70: `tests/client/Gjennomgang.test.tsx` – behold begge blokkene (3.11 først, avslutt den med `});` to ganger, så blokken «3.5 review 2026-12-13»). Bytt de tre `/Må rettes/` i #70-blokken til `/Manglende tittel/`; prefikset finnes ikke etter UX-02.
+- Etter løsningen: typecheck og de tre berørte testfilene grønne (115/115). Full testsuite er ikke kjørt på den integrerte varianten.
+
 ## Etter bmad-code-review (13.12.2026, kveld) – gjelder foran overleveringen under
 
 `bmad-code-review` er kjørt på `87ce12d`. Seks patch-funn er rettet, to er utsatt og 13 avvist; se «Review Findings» i specen. Beslutningspunktet er avgjort (alternativ A, Lars og Sebastian 13.12) og implementert. Spec og story står fortsatt `in-progress` til de manuelle kriteriene, PR-godkjenningen og KI-loggen er på plass. Story er ikke `done`.
