@@ -321,6 +321,9 @@
 - [ ] 2026-12-13 [ux-polering](967-2026-12-11-21-15-00-ux-polering-story-3-11.md) — #78 (FR-20): Sebastian bekrefter ordlyd, deretter merge
 - [ ] 2026-12-13 [ux-polering](967-2026-12-11-21-15-00-ux-polering-story-3-11.md) — PR #19: review og merge (ikke lukke)
 - [ ] 2026-12-13 [ux-polering](967-2026-12-11-21-15-00-ux-polering-story-3-11.md) — avtale C-5, SM-1 og SM-4 og finne innleveringsfristen
-- [ ] 2026-12-13 [ux-polering-story-3-11](967-2026-12-11-21-15-00-ux-polering-story-3-11.md) — Story 3.11: `bmad-code-review` i fersk økt mot `git diff origin/main...HEAD`
+- [x] 2026-12-13 [ux-polering-story-3-11](967-2026-12-11-21-15-00-ux-polering-story-3-11.md) — Story 3.11: `bmad-code-review` i fersk økt mot `git diff origin/main...HEAD` (løst 2026-12-13)
 - [ ] 2026-12-13 [ux-polering-story-3-11](967-2026-12-11-21-15-00-ux-polering-story-3-11.md) — Sebastian: EXPERIENCE.md har gammel feltmeldingsordlyd og mangler P04-unntaket (se deferred-work.md)
 - [x] 2026-12-13 [ux-polering-story-3-11](967-2026-12-11-21-15-00-ux-polering-story-3-11.md) — KI-logg for BMAD-oppfølgingen av 3.11 (13.12) må kontrolleres før lagring (løst 2026-12-13)
+- [ ] 2026-12-13 [ux-polering-story-3-11](967-2026-12-11-21-15-00-ux-polering-story-3-11.md) — Story 3.11: Sebastian avgjør to kunngjøringer etter hvert valg i F7 (code review)
+- [ ] 2026-12-13 [ux-polering-story-3-11](967-2026-12-11-21-15-00-ux-polering-story-3-11.md) — Story 3.11: Narrator-kontroll av F8-meldingen ved automatisk åpning
+- [ ] 2026-12-13 [ux-polering-story-3-11](967-2026-12-11-21-15-00-ux-polering-story-3-11.md) — Story 3.11: Sebastian oppdaterer DESIGN.md og EXPERIENCE.md (deferred-work.md)
