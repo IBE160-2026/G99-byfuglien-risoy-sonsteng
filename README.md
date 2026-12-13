@@ -305,7 +305,7 @@ prompts/analyse/ KI-instruksjoner (maler)
 testdata/        Fiktive testdokumenter; demo/ (demo-svar) og eval/ (fasit)
 tests/           Vitest: client/ kjører i jsdom, server/ og shared/ i node
 scripts/         Manuelle skript
-eval-rapporter/  Rapporter fra kvalitetsmålingen (bare fiktive data)
+eval-rapporter/  Ny utdata fra `npm run eval` (innleverte rapporter ligger i docs/testplan/eval-2026-12-12/)
 docs/            Testplan, KI-logg og etterprøving
 ```
 
