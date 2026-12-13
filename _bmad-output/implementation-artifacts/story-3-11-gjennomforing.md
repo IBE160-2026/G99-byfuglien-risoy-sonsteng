@@ -250,4 +250,7 @@ Utført av Claude Code etter implementasjonen, på HEAD `5c7b139` med uforplikte
 - `npx vitest run` med standard tidsgrense: 2603 av 2604; `App.test.tsx › når og viser 1999 og 2100` gikk ut på tid.
 - `npx vitest run --testTimeout=30000`: 99 filer / 2604 tester grønne.
 - Etter review-rettelsene samme dag: `npx vitest run` med standard tidsgrense 99 filer / 2604 tester grønne; typecheck og build grønne.
+- Full `npx vitest run` etter merge av `main` (`52d1078`): **2603/2604, ikke grønn** (ett tidsavbrudd på 5 s). `App.test.tsx` og `GjennomgangPaTvers.test.tsx` alene: 155/155, som ikke er en ny grønn full kjøring. CI (Node 24 og 26) grønn på `52d1078` og `9683856`.
 - Ingen manuell test er utført.
+
+**Status etter bmad-build (13.12), leveransesjekklisten kap. 13:** punkt 1: Sebastians UX-godkjenning er gitt med forbehold om sluttverifikasjon; gruppevedtak gjenstår. Punkt 2: ikke utført. Punkt 3: `bmad-build` fullført (etter implementasjonen); `bmad-code-review` gjenstår, se `story-3-11-bmad-oppfolging.md`. Punkt 10: KI-logger til kontroll.

@@ -1,5 +1,28 @@
 # Story 3.11 – oppfølging av BMAD-prosessavviket (12.12.2026)
 
+## Overlevering til bmad-code-review (13.12.2026) – gjelder; teksten under er historisk
+
+**Status:** `bmad-build` er fullført, etter implementasjonen. Spec `done`, story `review`. `bmad-code-review` er ikke kjørt. PR #64 er draft.
+
+**Start slik, i fersk økt i dette worktreet, helst hos et annet gruppemedlem:**
+
+1. `git fetch`, deretter `bmad-code-review branch diff against origin/main`.
+2. **Ikke gi specen som argument ved start.** Da bruker workflowen `baseline_commit` (`5c7b139`) og ser bare endringene fra 13.12. Oppgi specen først når workflowen spør om kontekst: `_bmad-output/implementation-artifacts/spec-3-11-ux-polering-av-kjerneflyten.md`.
+3. Ved CHECKPOINT: kontroller at diffen har `client/`, `server/`, `shared/` og `tests/` med 44 filer. Hele diffen er ca. 6 300 linjer (3 300 i kode og tester), over workflowens grense på ca. 3 000; deler du opp, ta koden og testene først og dokumentene etterpå.
+
+**Dekningen må være hele storyen:** UX-01–UX-09 (`6b9bd1c`…`05f8717`), P01–P08 (`66caa25`…`1bdb4d1`), rettelsene `886d3b8` og `1bb6fc0`, og de to siste feilrettingene i `29e33fb` (F8-melding etter lagringsfeil i `Oppsummering.tsx`; månedskunngjøring i `Manedsnavigasjon.tsx`). Alt ligger i `git diff origin/main...HEAD`. Akseptansekriterier: `epics.md › Story 3.11` og matrisen i specen.
+
+**Allerede utsatt eller åpent (ikke nye funn):**
+- `deferred-work.md` (13.12): ustabil test `1999 og 2100`; gammel ordlyd i EXPERIENCE.md og manglende P04-unntak.
+- P07 og rendret 44 px (UX-03) er bare kontrollert i CSS.
+- Sju av åtte lokale testfeil før rettelsene 13.12 er ikke undersøkt enkeltvis.
+- `bmad-build` steg 4 reviewet bare endringene fra 13.12.
+- Sebastian avklarer: live-region for telleren i F7, gjennomgangsindikatoren i EXPERIENCE.md, P04 i detaljvisningen (B6).
+
+**Godkjenninger:** Sebastian har godkjent UX-01–09 og P01–P08 med forbehold om sluttverifikasjon (PR-kommentar 13.12). Gruppevedtak (UX-08), review fra annet medlem og manuell sluttkontroll gjenstår. Elias avventer godkjenning under funksjonsfrys (PR-kommentar 12.12).
+
+## Historisk (12.12.2026)
+
 Status: **forberedt, ikke gjennomført.** Skrevet av Claude Code etter gjennomgang av `bmad-build` (`step-02-plan.md`, `step-04-review.md`, `workflow.md`) og prosjektets regler. Ingenting her er en godkjenning, og ingen workflow er påstått gjennomført.
 
 ## Hva som faktisk er gjort og hva som manglet

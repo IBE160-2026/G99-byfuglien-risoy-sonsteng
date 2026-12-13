@@ -164,6 +164,8 @@ Uavhengig kodegjennomgang (separat agent, fersk kontekst, **ikke** `bmad-code-re
 
 **Etter review-rettelsene (13.12.2026):** `npm run typecheck` og `npm run build` grønne; `npx vitest run` med standard tidsgrense: 99 filer / 2604 tester grønne.
 
+Full `npx vitest run` etter merge av `main` (`52d1078`): **2603/2604, ikke grønn** (ett tidsavbrudd på 5 s). `App.test.tsx` og `GjennomgangPaTvers.test.tsx` alene: 155/155, som ikke er en ny grønn full kjøring. CI (Node 24 og 26) grønn på `52d1078` og `9683856`.
+
 Tallene under er historiske.
 
 **Etter P01–P08 (12.12.2026, `517f6b5`):** `npm run typecheck` grønn, `npm run build` grønn, `npx vitest run` 98 filer / 2596 tester grønne; ren klone fra GitHub (Node 24.19.0, `npm ci`, uten `.env`) samme resultater; CI Node 24 og 26 grønn. Se `story-3-11-gjennomforing.md` kap. 9–10.
