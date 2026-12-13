@@ -140,3 +140,5 @@
 - [ ] 2026-12-12 [nattokt-4-3](979-2026-12-12-02-00-00-nattokt-4-3-restrisiko-og-reviews.md) — Annet gruppemedlem kontrollerer og signerer KI-loggene for #66 og nattøkten
 - [ ] 2026-12-12 [nattokt-4-3](979-2026-12-12-02-00-00-nattokt-4-3-restrisiko-og-reviews.md) — 3-3b, 3-4, 3-5, 3-6, 3-7b: spec- og sprint-status er uenige; avgjøres av bmad-code-review og manuell kontroll
 - [ ] 2026-12-12 [nattokt-4-3](979-2026-12-12-02-00-00-nattokt-4-3-restrisiko-og-reviews.md) — #66 og #30 må få main flettet inn etter at #61 er merget (konflikter i sprint-status.yaml, issues.md og README)
+- [ ] 2026-12-11 [story-4-2-klientfrist-130s](980-2026-12-11-15-00-00-story-4-2-klientfrist-130s.md) — annet gruppemedlem kontrollerer KI-loggen og gjør code review av `feat/4-2-klientfrist-130s` før merge
+- [ ] 2026-12-11 [story-4-2-klientfrist-130s](980-2026-12-11-15-00-00-story-4-2-klientfrist-130s.md) — manuell kontroll av analyse mot ekte modell (spec 4.2) og vurdering av ukommitterte endringer fra annen økt på `feat/4-2-klientfrist-og-4-3-restrisiko`
