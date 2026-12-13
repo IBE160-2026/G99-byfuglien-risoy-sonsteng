@@ -201,3 +201,30 @@ Lars godkjente prøvekjøringer og 40 formelle kall (først ramme 10 USD, derett
 ## Kontroll og avvik (valgfri)
 
 Se `.logs/lars-tellef-risoy/968-2026-12-11-samlet-ferdigstilling-58-a1.md`.
+
+## Tillegg 13.12.2026: beslutninger og resultater fra denne økten
+
+Ordrette meldinger fra Lars 13.12.2026 (lokal samtalehistorikk; tidspunkt ikke hentet):
+
+> Jeg beslutter følgende:
+>
+> - Elias' tidligere godkjenning av #62 legges til grunn.
+> - Håndteringen av rådatafilene og squash-merge av #62 godkjennes.
+> - Jeg godkjenner 1.3 som done forutsatt verifiserte akseptansekriterier, oppfylte kvalitetsporter og Elias' bekreftelse.
+> - Jeg anbefaler at em-breddene i 2.1 beholdes som dokumentert avvik. Sebastian tar beslutningen.
+> - K6/F5-09 godkjennes som testbevis for 2.6 dersom de dekker nøyaktig samme scenario.
+> - Ustabile testkjøringer dokumenteres uten kodeendring. Belastning skal omtales som sannsynlig, ikke bekreftet årsak.
+> - Min tidligere vurdering av restrisikoene i #67 opprettholdes.
+> - Safari S-04 kan stå som dokumentert begrensning dersom gjeldende krav og testplan tillater det.
+>
+> Rett de tre brutte dokumentasjonslenkene dersom riktige mål kan identifiseres. Ikke konstruer manglende dokumentasjon.
+>
+> Vis deretter alle fem KI-loggene samlet og i sin helhet, inkludert ordrette prompter. Ikke henvis til tidligere visninger. Oppdater loggene med relevante faktiske beslutninger og resultater fra denne økten.
+>
+> Jeg skal gjennomføre én samlet menneskelig kontroll og godkjenning, slik at du deretter kan ferdigstille flest mulig PR-er uten nye stopp.
+>
+> Eksisterende gjennomføringsmandat og funksjonsfrys gjelder fortsatt.
+
+- **Uavhengig kontroll:** Elias godkjente PR #69 (`APPROVED`) på commit `037482e` og regnet SM-3-tallene om fra rå-JSON-rapportene: Sonnet 266/325 = 81,8 %, 58,5 % mot fasit og 71,4 % identifisert; Haiku 264/350; kostnad 0,977 og 0,112 USD. Tallene stemmer med `sm3-vurderingsgrunnlag-2026-12-12.md`.
+- **Modellvalget** (Sonnet 5.5) står som muntlig avklart i gruppen. Lars har ikke bedt om skriftlig bekreftelse som blokkering (melding 12.12 kl. 10:19 UTC). Ingen nye API-kall er gjort 13.12.
+- Ingen av Lars' beslutninger 13.12 endrer innholdet i #69.
