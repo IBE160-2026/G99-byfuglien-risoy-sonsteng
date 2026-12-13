@@ -1,5 +1,10 @@
 # Story 3.11 – oppfølging av BMAD-prosessavviket (12.12.2026)
 
+## Etter bmad-code-review (13.12.2026, kveld) – gjelder foran overleveringen under
+
+`bmad-code-review` er kjørt på `87ce12d`. Seks patch-funn er rettet, to er utsatt og 13 avvist; se «Review Findings» i specen. **Ett beslutningspunkt er åpent** (to kunngjøringer etter hvert valg i F7, eier Sebastian), så workflowen har satt spec og story til `in-progress`. Story er ikke `done`.
+
+
 ## Overlevering til bmad-code-review (13.12.2026) – gjelder; teksten under er historisk
 
 **Status:** `bmad-build` er fullført, etter implementasjonen. Spec `done`, story `review`. `bmad-code-review` er ikke kjørt. PR #64 er draft.

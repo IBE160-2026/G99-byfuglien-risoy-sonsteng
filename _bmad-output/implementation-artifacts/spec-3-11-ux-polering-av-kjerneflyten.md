@@ -2,7 +2,7 @@
 title: 'Story 3.11: UX-polering av kjerneflyten'
 type: 'feature'
 created: '2026-12-12'
-status: 'done'
+status: 'in-progress'
 baseline_commit: '5c7b1399e4390a55cb81543dfd873db7ad9bb202'
 route: 'dispatch'
 review_loop_iteration: 0
@@ -87,6 +87,36 @@ context:
 - Given F7, when den vises, then overskrift, dokumentnavn, statusoversikt og 4 px fremdriftslinje (`aria-hidden`, samme tellinger) står kompakt øverst, telleren er ikke live-region, og demo-merke og «Gå til oppsummering» er uendret (P08)
 
 **Manuelle kriterier** (ikke verifisert før resultat er notert; hvordan: `story-3-11-manuell-testprotokoll.md`; hvem: et gruppemedlem, UX-vurdering Sebastian): synlig fokus og Narrator (A1–A9), utseende og smal bredde (B1–B4, B8, B14), alle avvist (C1–C3), kontrast (D1–D5).
+
+### Review Findings
+
+`bmad-code-review` 13.12.2026 (branch-diff mot `origin/main` på `87ce12d`, 44 filer i `client/`, `server/`, `shared/`, `tests/`; etter implementasjonen). Lag: Blind Hunter, Edge Case Hunter, Verification Gap, Acceptance Auditor; ingen feilet.
+
+- [ ] [Review][Decision] To kunngjøringer etter hvert valg i F7 (medium) — `client/src/fullforing/GaTilOppsummering.tsx` har `role="status"` på sperreårsaken, som endrer seg ved hvert «Godkjenn»/«Avvis», i tillegg til meldingen i F7. Strider mot matriseraden «Behandlingsvalg» (én kunngjøring) og UX-09. Den samme regionen er eneste opplesning av hvorfor F8 ikke åpnes og av en sperre som oppstår ved redigering, så den kan ikke bare fjernes. Eier: UX (Sebastian).
+- [x] [Review][Patch] «Usikker ansvarsområde» rettet til «Usikkert ansvarsområde» [shared/valider.ts, tests/shared/valider-semantikk.test.ts]
+- [x] [Review][Patch] Ingen test fanget at chevronene kunne peke feil vei [tests/client/Arvelger.test.tsx]
+- [x] [Review][Patch] Ingen test fanget at F8-regionen kunne settes inn ferdig utfylt [tests/client/AutomatiskOppsummering.test.tsx]
+- [x] [Review][Patch] Kommentaren på `nesteForslag` sa det motsatte av koden [client/src/analyse/gjennomgangstilstand.ts]
+- [x] [Review][Patch] Test-assert som bare leste tilbake hjelperens egen variabel, fjernet [tests/client/AutomatiskOppsummering.test.tsx]
+- [x] [Review][Patch] Tilgjengelighetssjekklisten beskrev gammel ordlyd og bygg uten merknad [docs/tilgjengelighet/sjekkliste-kjerneflyt.md]
+- [x] [Review][Defer] Meldingen når F8 åpnes automatisk leses kanskje ikke opp (medium, ikke verifisert) [client/src/fullforing/Oppsummering.tsx] — deferred: avgjøres med Narrator-kontroll
+- [x] [Review][Defer] EXPERIENCE.md og DESIGN.md beskriver fortsatt deler av atferden før storyen (medium) — deferred: UX-spinene eies av Sebastian
+
+**Avvist:**
+
+- false: automatisk F8 etter tilbakestilt verdi med KI-status «manglende» — serveren gir alltid tom verdi ved «manglende» (`server/core/forslag.ts:42`), så `valider()` fanger det.
+- false: «Manglende tittel» under utfylt felt — samme garanti; tilstanden finnes bare i testdata.
+- false: «Manglende merknad – fyll inn.» — merknader får bare «ok» eller «ugyldig» (`forslag.ts:94`).
+- false: ingen beskjed når F8 ikke åpnes — sperreårsaken er en live-region.
+- low: datovelgeren har fortsatt ◀/▶ — utenfor UX-01/03/P01, allerede notert (B4).
+- low: årsbytte meldes ikke i egen region — samme som før storyen; knappen i fokus skifter navn.
+- low: fremdriftslinjens to farger uten skille — linjen er `aria-hidden`, tallene står i tekst.
+- low: valg i listen beholder forrige melding — meldingen navngir forslagsnummeret.
+- low: ordlyden er merket [FORESLÅTT] — godkjenning er en kjent menneskelig port, ikke en kodefeil.
+- low: to kilder for ugyldig-dato-meldingen (ISO-grenen) — ingen avvikende atferd.
+- low: egen skjult-tekst-klasse i månedsnavigasjonen — ingen brukerkonsekvens.
+- low: `Oppsummering.tsx` importerer `Gjennomgang.css` — ingen brukerkonsekvens.
+- low: smale negative assert i `NyAktivitetModal.test.tsx` — foreslått `/^! /` ble prøvd og ga tre feilende tester.
 
 ## Implementation Notes
 

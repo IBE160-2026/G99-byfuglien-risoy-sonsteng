@@ -405,3 +405,8 @@
   summary: Elias foreslår at topplinjen flyttes til en venstrestilt sidemeny med faner (Årshjul, Aktivitetsoversikt, Filoversikt) som mulig v2-forbedring (low, intern UX-observasjon).
   evidence: Observasjon under gjennomgangen i Safari 18.6 (macOS Ventura 13.7.8); ikke et testresultat og ikke knyttet til S-01–S-06. Funksjonsfrysen gjelder, og forslaget er ikke et krav i PRD eller `epics.md`. Merknad (KI-agent, ikke Elias): «Aktivitetsoversikt» og «Filoversikt» finnes ikke som egne visninger i v1 (F1–F8), og v1 lagrer ikke opplastede dokumenter, så en filoversikt forutsetter en egen beslutning om lagring av dokumenter. Vurderes av UX-ansvarlig (Sebastian) ved en eventuell v2; ingen endring i v1.
   status: Åpen, utsatt til v2.
+
+## Deferred from: code review of spec-3-11-ux-polering-av-kjerneflyten (2026-12-13)
+
+- **F8-meldingen ved automatisk åpning (medium, ikke verifisert):** `Oppsummering.tsx` fyller regionen i en `useEffect` rett etter montering. `App.tsx` (D2) bruker to animasjonsrammer fordi Narrator ellers ikke leste. Avgjøres med Narrator-kontroll (manuell testprotokoll).
+- **UX-spinene henger etter (medium):** i tillegg til punktet over om EXPERIENCE.md: månedsnavigasjonen beskrives fortsatt med ◀/▶ (EXPERIENCE.md og DESIGN.md), telleren med gammel ordlyd, DESIGN.md foreskriver «! Må rettes:»/«? Kontroller:» og mangler rammen på fremdriftslinjen. Eier: Sebastian.
