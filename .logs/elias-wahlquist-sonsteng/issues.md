@@ -136,3 +136,5 @@
 - [ ] 2026-12-11 [sluttforing-3-8](980-2026-12-11-14-40-00-sluttforing-3-8-og-ki-logger.md) — 4.2: klientens ventetid på 130 s er ikke implementert i klienten
 - [ ] 2026-12-11 [sluttforing-3-8](980-2026-12-11-14-40-00-sluttforing-3-8-og-ki-logger.md) — 4.3: AC7 manuell TEKNISK-03 mot ekte modell gjenstår
 - [ ] 2026-12-11 [sluttforing-3-8](980-2026-12-11-14-40-00-sluttforing-3-8-og-ki-logger.md) — sprint-status.yaml utdatert for 3.3b, 3.4–3.6, 3.7b
+- [ ] 2026-12-11 [story-4-2-klientfrist-130s](980-2026-12-11-15-00-00-story-4-2-klientfrist-130s.md) — annet gruppemedlem kontrollerer KI-loggen og gjør code review av `feat/4-2-klientfrist-130s` før merge
+- [ ] 2026-12-11 [story-4-2-klientfrist-130s](980-2026-12-11-15-00-00-story-4-2-klientfrist-130s.md) — manuell kontroll av analyse mot ekte modell (spec 4.2) og vurdering av ukommitterte endringer fra annen økt på `feat/4-2-klientfrist-og-4-3-restrisiko`
