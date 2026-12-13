@@ -23,7 +23,7 @@ Tre gjennomkjøringer (A, B, C) og en kontrastmåling (D). Regn med å bruke A�
 | A3 | Tab til hjulet, piltaster, Enter på en måned | Månedsvisningen åpnes; overskriften får fokus og leses | FR-10, NFR-7 | OK på 87ce12d, Sebastian, 13.12.2026, Edge + Narrator |
 | A4 | Tab til «neste måned»; Enter tre ganger; så Space én gang | Fokus blir på knappen; ny måned leses **én** gang for hvert bytte; Space virker som Enter | P03 | OK på 87ce12d, Sebastian, 13.12.2026, Edge + Narrator |
 | A5 | «Til årsvisning», Tab til «Last opp dokument», Enter; velg fila med langt navn; analyser | F7 åpnes; overskriften får fokus og leses med filnavnet | P08, NFR-7 | OK på 87ce12d, Sebastian, 13.12.2026, Edge + Narrator |
-| A6 | Godkjenn forslag 1 med tastatur | Én melding «Forslag 1 er godkjent.» leses én gang; telleren oppdateres. Sperreårsaken med antall ubehandlede leses **ikke** opp (besluttet 13.12, alternativ A) | UX-09, P08 | OK på 87ce12d, Sebastian, 13.12.2026. **Retest kreves på 9874f3b eller nyere:** kunngjøringen ved «Gå til oppsummering» er endret etter 87ce12d (bfaa3ad). UX-ansvarlig vurderer dagens opplesning som tilstrekkelig; ingen separat opplesning av telleren |
+| A6 | Godkjenn forslag 1 med tastatur | Én melding «Forslag 1 er godkjent.» leses én gang; telleren oppdateres. Sperreårsaken med antall ubehandlede leses **ikke** opp (besluttet 13.12, alternativ A) | UX-09, P08 | **OK ved retest** (Sebastian, 13.12.2026, 678f98e); retestet etter endret kunngjøring (bfaa3ad) |
 | A7 | Tab til «Neste ›», Enter | Neste ubehandlede blir aktivt; ingenting registreres; forrige melding leses ikke på nytt | P05 | OK på 87ce12d, Sebastian, 13.12.2026. Innledende observasjon (manglende navigasjon) ble avklart ved vellykket retest; ingen påvist feil |
 | A8 | Tab til «Forkast gjennomgang», Enter, Esc | Dialog leses, fokus på «Fortsett gjennomgangen»; Esc lukker uten å forkaste | FR-24 | OK på 87ce12d, Sebastian, 13.12.2026, Edge + Narrator |
 | A9 | Tab gjennom resten av F7 én gang | Alle kontroller nås, rekkefølgen er logisk, fokus er alltid synlig (også på grønn og rød knapp), ingen felle | NFR-7 | OK på 87ce12d, Sebastian, 13.12.2026, Edge + Narrator |
@@ -45,15 +45,15 @@ Tre gjennomkjøringer (A, B, C) og en kontrastmåling (D). Regn med å bruke A�
 | B11 | Start serveren igjen, «Hent planen på nytt» | Meldingen sier at aktivitetene ikke finnes; du kan prøve på nytt | NFR-4 | OK på 87ce12d ifølge samlet tilbakemelding, Sebastian, 13.12.2026 (ikke registrert per punkt) |
 | B12 | Se `data\plan.json` (eller årshjulet i en ny fane) **før** du fullfører (`plan.json` finnes kanskje ikke før første lagring) | Ingen aktiviteter er lagret ennå | FR-25, FR-26 | OK på 87ce12d ifølge samlet tilbakemelding, Sebastian, 13.12.2026 (ikke registrert per punkt) |
 | B13 | «Fullfør og lagre» | Årshjulet med «N aktiviteter er lagret. De gjelder 2027.»; N stemmer med B8 | FR-26, FR-27 | OK på 87ce12d ifølge samlet tilbakemelding, Sebastian, 13.12.2026 (ikke registrert per punkt) |
-| B14 | **Utføres før B13:** gjør vinduet ca. 800 px bredt i F7 og F8 | Knapper og filnavn brytes; ingen overlapp. (Årshjulet ruller sidelengs under ca. 1100 px; det er kjent.) | P07, P08 | **AVVIK** på 87ce12d, Sebastian, 13.12.2026: datovelgeren for sluttdato vises delvis bak kildeutdragspanelet; høyre navigasjonsknapp tildekkes delvis. Se avvik V1 |
+| B14 | **Utføres før B13:** gjør vinduet ca. 800 px bredt i F7 og F8 | Knapper og filnavn brytes; ingen overlapp. (Årshjulet ruller sidelengs under ca. 1100 px; det er kjent.) | P07, P08 | **OK ved retest** (Sebastian, 13.12.2026, 678f98e), F7 og F8 (V1.1–V1.4, B14/F7, B14/F8). Tidligere avvik V1 er lukket |
 
 ## C. Alle avvist
 
 | # | Gjør | Forventet | Dekker | Resultat |
 |---|---|---|---|---|
 | C1 | Last opp TEST-01 igjen; avvis alle 12 | F8 åpnes etter det siste: «0 aktiviteter lagres · 12 forslag forkastes» | UX-08 | OK på 87ce12d, Sebastian, 13.12.2026 |
-| C2 | Se på knappene og fokus; Tab gjennom F8 med Narrator på | Fokus på «Oppsummering»; «Neste ›» har ingen rolle her. **Noter om meldingen om siste handling («Forslag N er avvist. Alle forslag er behandlet.») leses opp når F8 åpnes av seg selv** (utsatt funn fra code review 13.12) | P05, UX-08, UX-09 | OK på 87ce12d, Sebastian, 13.12.2026. **Retest kreves på 9874f3b eller nyere:** kunngjøringen ved «Gå til oppsummering» er endret etter 87ce12d (bfaa3ad) |
-| C3 | «Fullfør og lagre» | «Ingen aktiviteter ble lagret.»; planen har samme antall som før | FR-26 | Delvis: «Ingen aktiviteter ble lagret.» vist og planen uendret (Sebastian, 13.12.2026); Narrator leste ikke opp meldingen, årsak ikke bekreftet. Se avvik V2 |
+| C2 | Se på knappene og fokus; Tab gjennom F8 med Narrator på | Fokus på «Oppsummering»; «Neste ›» har ingen rolle her. **Noter om meldingen om siste handling («Forslag N er avvist. Alle forslag er behandlet.») leses opp når F8 åpnes av seg selv** (utsatt funn fra code review 13.12) | P05, UX-08, UX-09 | **OK ved retest** (Sebastian, 13.12.2026, 678f98e), C2.1 og C2.2 (kunngjøring ved automatisk overgang til F8) |
+| C3 | «Fullfør og lagre» | «Ingen aktiviteter ble lagret.»; planen har samme antall som før | FR-26 | **OK ved retest** (Sebastian, 13.12.2026, 678f98e), V2/C3: Narrator leser «Ingen aktiviteter ble lagret.». Tidligere avvik V2 er lukket |
 
 ## D. Kontrast (fargeplukker, f.eks. Colour Contrast Analyser)
 
@@ -83,3 +83,7 @@ Commit 87ce12d, Windows 11, Edge og Chrome, Windows Narrator, lokal demo på por
 
 - **V1 (B14):** Datovelgeren for sluttdato vises delvis bak kildeutdragspanelet ved ca. 800 px. Årsak (analyse, ikke observert i nettleser): CSS-grid-sporene i F7 hadde minimum 0, så skjemasonen ble smalere enn datovelgeren (ca. 342 px) og sonen etter malte over den. Første rettelsesforsøk (minimumsbredder) feilet retest; løsning er nå Lars' overlay-regler i #64 etter UX-beslutning 13.12 (kalender foran nabopaneler). Målt i Edge: innenfor vinduet og ingen dekkede dager ved 800/1366/1920 px. Målrettet manuell retest gjenstår.
 - **V2 (C3):** Narrator leste ikke «Ingen aktiviteter ble lagret.». Årsak ikke bekreftet. Sammenlign med A1 fra 10.12 (rask overgang F8 → F1; samme mønster, dokumentert begrensning).
+
+### Sluttretest 678f98e (Sebastian, 13.12.2026)
+
+Alle ti kontrollpunkter bestått uten avvik eller øvrige observasjoner: V1.1, V1.2, V1.3, V1.4, B14/F7, A6, C2.1, C2.2, B14/F8 og V2/C3. V1 og V2 er lukket. Sebastian godkjenner den manuelt verifiserte UX-løsningen for Story 3.11, inkludert Lars' datovelgerrettelse og V2-rettelsen for Narrator. **Dette er faglig UX-godkjenning, ikke formell PR-godkjenning av et ennå ikke integrert sluttbygg.** E1 og E3 gjenstår på integrert sluttbygg; D5 er ikke prøvd. Nettleserversjoner for den manuelle retesten er ikke oppgitt og ikke registrert.

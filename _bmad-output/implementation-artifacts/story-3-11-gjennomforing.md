@@ -285,3 +285,9 @@ Edge headless styrt over DevTools-protokollen, demo-modus, TEST-01, egen midlert
 - Datovelgerknappen er 44 × 45 px (UX-03, rendret). F8 ved 800 px: ingen sidelengs rulling.
 - Kontrast beregnet fra rendrede farger: statustekster 7,81–8,11:1, knappetekst 8,11:1, fremdriftslinjens ramme 10,7:1.
 
+
+## 17. Sluttretest 678f98e og UX-godkjenning (13.12.2026)
+
+Sebastian Byfuglien retestet `678f98e` (nyeste #64 `c04b482` + V2-rettelsen): V1.1–V1.4, B14/F7, A6, C2.1, C2.2, B14/F8 og V2/C3. **Alle ti bestått, ingen avvik eller øvrige observasjoner.** V1 og V2 er lukket. UX-ansvarlig godkjenner den manuelt verifiserte UX-løsningen for Story 3.11, inkludert Lars' datovelgerrettelse og V2-rettelsen. Dette er faglig UX-godkjenning, **ikke** formell PR-godkjenning av et ennå ikke integrert sluttbygg.
+
+Gjenstår før `done`/merge (ikke UX): integrasjon av V2 (`fix/3-11-datovelger-lagdeling`, to linjer i `App.tsx`) og testdokumentasjonen i #64 (Lars), E1 og E3 på integrert sluttbygg, D5 (ikke prøvd), full testkjøring, NFR-6, samlet SM-2, sensorkontroll, uavhengig PR-godkjenning og kontrollerte KI-logger.
