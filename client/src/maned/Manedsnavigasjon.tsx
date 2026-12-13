@@ -40,10 +40,11 @@ export function Manedsnavigasjon({ ar, maned, onByttManed, onTilArsvisning }: Ma
     if (iFokus) tittelRef.current?.focus();
   }, [ar, maned]);
   // The new month is told only after a change made with a button (the focus stays on the button).
-  // Otherwise the title takes the focus and is read by that, so the region stays quiet.
+  // Otherwise the title takes the focus and is read by that, and the region is emptied, so that the
+  // same month reached with a button later is a new text and is announced.
   const [kunngjort, setKunngjort] = useState('');
   useEffect(() => {
-    if (sistMedKnapp.current) setKunngjort(manedstittel({ ar, maned }));
+    setKunngjort(sistMedKnapp.current ? manedstittel({ ar, maned }) : '');
   }, [ar, maned]);
   function byttMedKnapp(ny: Maned) {
     medKnapp.current = true;

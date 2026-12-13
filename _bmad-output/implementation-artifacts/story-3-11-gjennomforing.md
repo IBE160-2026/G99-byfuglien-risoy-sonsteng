@@ -234,3 +234,20 @@ Eneste konflikt: linjen(e) for 3.8/3.10/4.2/4.3 i `sprint-status.yaml` mot 3.11-
 | 13 | Småfunn | FIKTIV og `.docx`-attributt vurdert: ingen endring nødvendig; lenker rettet i PR #73 (ikke merget); `date-fns` hos Elias |
 | 16 (ny) | Dokumentrettinger | PR #75 |
 | 17 (ny) | Årshjulet ruller sidelengs under ca. 1100 px | Kjent begrensning, ført i PR #74 |
+
+## 15. Kontrollkjøring 13.12.2026 (bmad-build mot specen)
+
+Utført av Claude Code etter implementasjonen, på HEAD `5c7b139` med uforpliktede endringer.
+
+**To rettelser i atferd (test skrevet før rettelsen):**
+- F8 (UX-09): meldingen om siste handling kom tilbake i live-regionen etter et mislykket lagringsforsøk. Den vises og meldes nå ikke på nytt.
+- Månedsnavigasjonen (P03): etter et eksternt månedsbytte beholdt live-regionen gammel tekst, slik at samme måned nådd med knapp etterpå ikke ble meldt. Regionen tømmes nå ved eksternt bytte.
+
+**Fire tester lagt til, alle skrevet etter implementasjonen:** én for hver av rettelsene, datovelgerknappens størrelse på 44 px i stilen (UX-03), og at «Neste» verken lagrer eller åpner F8 (P05).
+
+**Verifikasjon:**
+- `npm run typecheck` og `npm run build`: grønne.
+- `npx vitest run` med standard tidsgrense: 2603 av 2604; `App.test.tsx › når og viser 1999 og 2100` gikk ut på tid.
+- `npx vitest run --testTimeout=30000`: 99 filer / 2604 tester grønne.
+- Etter review-rettelsene samme dag: `npx vitest run` med standard tidsgrense 99 filer / 2604 tester grønne; typecheck og build grønne.
+- Ingen manuell test er utført.

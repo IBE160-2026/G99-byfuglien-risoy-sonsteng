@@ -140,6 +140,22 @@ describe('månedsnavigasjonen', () => {
     expect(document.activeElement).toBe(tittel());
   });
 
+  // Written after the implementation (bmad-build 13.12); test first for the fix it guards.
+  it('melder måneden igjen når samme måned nås med knapp etter et eksternt bytte (P03)', () => {
+    const props = { onByttManed: () => {}, onTilArsvisning: () => {} };
+    const { rerender } = render(<Manedsnavigasjon ar={2026} maned={3} {...props} />);
+    const region = () => document.querySelector('.manedsnavigasjon__kunngjoring')!.textContent;
+    fireEvent.click(knapp('Neste måned: April 2026'));
+    rerender(<Manedsnavigasjon ar={2026} maned={4} {...props} />);
+    expect(region()).toBe('April 2026');
+    rerender(<Manedsnavigasjon ar={2026} maned={3} {...props} />);
+    // The external change empties the region, so the same month is a new text the next time.
+    expect(region()).toBe('');
+    fireEvent.click(knapp('Neste måned: April 2026'));
+    rerender(<Manedsnavigasjon ar={2026} maned={4} {...props} />);
+    expect(region()).toBe('April 2026');
+  });
+
   it('går over årsskiftet og tilbake, med fokus på den samme knappen etter hvert bytte (P03)', () => {
     const onByttManed = vi.fn();
     render(<Navigasjon start={{ ar: 2026, maned: 12 }} onByttManed={onByttManed} />);

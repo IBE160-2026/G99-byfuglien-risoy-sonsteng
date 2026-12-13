@@ -1,5 +1,7 @@
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { useState, type ReactNode } from 'react';
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { Datofelt } from '../../client/src/aktivitet/felter/Datofelt';
 import { Kategorifelt } from '../../client/src/aktivitet/felter/Kategorifelt';
@@ -284,7 +286,7 @@ describe('Datofelt med datovelger', () => {
     expect(velger()).toBeNull();
   });
 
-  it('viser et SVG-kalenderikon skjult for skjermleser, med uendret navn og minst 44 px (UX-03)', () => {
+  it('viser et SVG-kalenderikon skjult for skjermleser, med uendret navn (UX-03)', () => {
     render(<ProveDatofelt />);
     const knapp = velgerknapp();
     const ikon = knapp.querySelector('svg');
@@ -292,6 +294,14 @@ describe('Datofelt med datovelger', () => {
     expect(ikon!.getAttribute('aria-hidden')).toBe('true');
     expect(knapp.textContent).toBe('');
     expect(knapp.getAttribute('aria-label')).toMatch(/^Åpne datovelger for /);
+  });
+
+  // Verification test, written after the implementation (bmad-build 13.12): the size is in the stylesheet, jsdom does not lay out.
+  it('har en datovelgerknapp på minst 44 px i stilen (UX-03)', () => {
+    const css = readFileSync(path.resolve(import.meta.dirname, '../../client/src/aktivitet/felter/felter.css'), 'utf8');
+    const regel = /\.felt-gruppe__velgerknapp\s*\{([^}]*)\}/.exec(css)?.[1] ?? '';
+    expect(regel).toContain('width: var(--space-target-min)');
+    expect(regel).toContain('min-height: var(--space-target-min)');
   });
 
   it('har ingen forhåndsutfylt dato', () => {

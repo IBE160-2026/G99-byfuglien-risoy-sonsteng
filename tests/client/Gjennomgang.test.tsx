@@ -752,6 +752,19 @@ describe('gjennom App: teller, skjul/vis og fokus', () => {
     expect(kall.filter(({ url, metode }) => url.startsWith('/api/activities') && metode !== 'GET')).toEqual([]);
   });
 
+  // Verification test, written after the implementation (bmad-build 13.12).
+  it('P05: «Neste» lagrer ingenting og åpner ikke F8', async () => {
+    await tilF7([forslag(1, 'A'), forslag(2, 'B')]);
+    const kallFor = fetchMock.mock.calls.length;
+    for (const nr of [2, 1, 2]) {
+      fireEvent.click(within(aktivtSone()).getByRole('button', { name: 'Neste' }));
+      expect(screen.getByRole('heading', { level: 2, name: `Aktivt forslag ${nr} av 2` })).toBeTruthy();
+    }
+    expect(screen.queryByRole('heading', { level: 1, name: 'Oppsummering' })).toBeNull();
+    expect(statustekst()).toBe('0 godkjent · 0 avvist · 2 ubehandlet · 0 av 2 behandlet');
+    expect(fetchMock.mock.calls.length).toBe(kallFor);
+  });
+
   it('aktivering fra listen holder fokus på listeknappen', async () => {
     await tilF7([forslag(1, 'A'), forslag(2, 'B')]);
     const andre = listeknapper()[1]!;

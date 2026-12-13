@@ -165,6 +165,24 @@ describe('UX-08: automatisk overgang til oppsummering', () => {
     expect(screen.queryByText('Forslag 2 er godkjent. Alle forslag er behandlet.')).toBeNull();
   });
 
+  // Written after the implementation (bmad-build 13.12); test first for the fix it guards.
+  it('siste handling meldes ikke på nytt etter en mislykket lagring (UX-09)', async () => {
+    await tilF7(2);
+    avvis();
+    godkjenn();
+    const melding = 'Forslag 2 er godkjent. Alle forslag er behandlet.';
+    await screen.findByText(melding);
+    const gammel = fetchMock.getMockImplementation()!;
+    fetchMock.mockImplementation((url, init) =>
+      url === '/api/review/commit'
+        ? Promise.resolve(jsonSvar(500, { code: 'STORE_WRITE_FAILED', message: 'Kunne ikke skrive planen.' }))
+        : gammel(url, init),
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Fullfør og lagre' }));
+    await screen.findByText(/Lagringen mislyktes/);
+    expect(screen.queryByText(melding)).toBeNull();
+  });
+
   it('lagrer ingenting før «Fullfør og lagre»: ingen kall til /api/activities eller /api/review/commit', async () => {
     await tilF7(2);
     godkjenn();

@@ -386,3 +386,13 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-3-6-gjennomgangen-holdes-aktiv-pa-tvers-av-visninger.md`
   summary: Går brukeren fra F7 til F1 mens planen ikke er hentet (henter eller feil), finnes det ingen hjul som kan ta fokus, og fokus faller til `body` (low).
   evidence: `tilArsvisning` løser det med «Ny aktivitet», men den knappen finnes ikke i F7. Trenger en fokusvei, for eksempel «Gå til gjennomgangen». Tas i 3.10 (tastaturkontroll).
+
+## Deferred from: bmad-build av spec-3-11-ux-polering-av-kjerneflyten.md (2026-12-13)
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-3-11-ux-polering-av-kjerneflyten.md`
+  summary: `App.test.tsx › når og viser 1999 og 2100` går noen ganger ut på tid (5 s) i full kjøring, så `npm test` er ikke pålitelig grønn lokalt (medium).
+  evidence: Sett på `daad55e` før Story 3.11 og i to fulle kjøringer 13.12; består alene og med `--testTimeout=30000`. Se `story-3-11-gjennomforing.md` kap. 7, 11 og 15.
+- source_spec: `_bmad-output/implementation-artifacts/spec-3-11-ux-polering-av-kjerneflyten.md`
+  summary: EXPERIENCE.md har fortsatt «? Kontroller:» og «! Må rettes: Ugyldig – …», og to beskrivelser av forslagsoversikten nevner ikke at godkjente forslag ikke viser «? Usikker» (medium).
+  evidence: Koden følger UX-02 og P04. UX-ordlyd eies av Sebastian; motsetninger mellom artefakter rettes etter AGENTS.md, ikke stille i en story.
+

@@ -2,7 +2,8 @@
 title: 'Story 3.11: UX-polering av kjerneflyten'
 type: 'feature'
 created: '2026-12-12'
-status: 'ready-for-dev'
+status: 'done'
+baseline_commit: '5c7b1399e4390a55cb81543dfd873db7ad9bb202'
 route: 'dispatch'
 review_loop_iteration: 0
 context:
@@ -67,12 +68,14 @@ context:
 **Execution:**
 - [x] UX-01…UX-09 -- implementert og testet (se Implementation Notes); ikke implementert på nytt av denne workflowen
 - [x] P01…P08 -- implementert og testet 12.12.2026 (`66caa25`…`1bdb4d1`, rettelser `886d3b8`) som sluttjusteringer etter Lars' manuelle utprøving; lå 12.12 utenfor den frosne blokken, som 13.12 er utvidet etter Lars' alternativ A. AC står i `epics.md › Story 3.11` (blokken «Sluttjusteringer P01–P08»)
-- [ ] `client/src/`, `shared/valider.ts`, `tests/` -- kontroller hvert AC mot kode og faktisk test (fil og testnavn); ingen ny implementering -- funksjonen finnes
-- [ ] `spec-3-11-…md` -- før tabell AC → kode → test → resultat (dekket / delvis / ikke dekket / manuell) -- sporbarhet
-- [ ] Repo-rot -- kjør `npm run typecheck`, `npm test`, `npm run build` på gjeldende HEAD og noter commit -- eldre tall er historiske
-- [ ] Ved avvik: rett bare faktiske tekniske feil mot dette spec-et, med test først (Lars 13.12; funksjons- og designfrys gjelder ellers). Alt annet rapporteres til Lars
-- [ ] Formell `bmad-code-review` i fersk økt -- gjenstår
-- [ ] Manuell verifikasjon (kontrast/fokus Edge og Chrome 1920 × 1080, skjermleser, tastaturflyt, ikoner) -- gjenstår, resultat noteres i `story-3-11-gjennomforing.md`
+- [x] `client/src/`, `shared/valider.ts`, `tests/` -- kontroller hvert AC mot kode og faktisk test (fil og testnavn); ingen ny implementering -- funksjonen finnes
+- [x] `spec-3-11-…md` -- før tabell AC → kode → test → resultat (dekket / delvis / ikke dekket / manuell) -- sporbarhet
+- [x] Repo-rot -- kjør `npm run typecheck`, `npm test`, `npm run build` på gjeldende HEAD og noter commit -- eldre tall er historiske
+- [x] Ved avvik: rett bare faktiske tekniske feil mot dette spec-et, med test først (Lars 13.12; funksjons- og designfrys gjelder ellers). Alt annet rapporteres til Lars
+
+**Utenfor denne kjøringen (menneske eller fersk økt, ikke utført):** formell `bmad-code-review`; manuell verifikasjon (kontrast/fokus Edge og Chrome 1920 × 1080, skjermleser, tastaturflyt, ikoner), resultat noteres i `story-3-11-gjennomforing.md`.
+
+**Rammer for kjøringen:** funksjonen er implementert; ikke bygg den på nytt og ikke beskriv verifikasjonen som test først. Ikke commit, push, merge eller endre `sprint-status.yaml`, frosset blokk eller historiske resultater. Merk verifikasjonstester som legges til etterpå som skrevet etter implementasjonen. «Les diffen» betyr også `git diff origin/main...HEAD`, fordi `baseline_commit` ligger etter implementasjonen.
 
 **Acceptance Criteria:** UX-01…UX-09 som i `epics.md › Story 3.11` (ikke kopiert). Leddet «månedsnavigeringen er uendret» i UX-01 leses med avgrensningen i «Never» (P01–P03). P03–P05 og P08 har også rader i matrisen. For P01–P08:
 - Given års- og månedsvelgeren, when de vises, then de har samme chevron-SVG, avstand og knappestruktur, med uendrede tilgjengelige navn (P01, P02)
@@ -89,6 +92,39 @@ context:
 
 Skrevet etterskuddsvis 12.12.2026. AC → automatisk dekning (testfiler): UX-01 `Arvelger.test.tsx`, `App.test.tsx`; UX-02 `valider-semantikk.test.ts` (20 tilfeller, `gyldig`/status uendret), `valider.test.ts`, `aktivitetsfelter.test.tsx`, `NyAktivitetModal`/`RedigerAktivitet`-tester, server-tester; UX-03 `aktivitetsfelter.test.tsx` (SVG, `aria-hidden`, navn, 44 px); UX-04/05/06 `Gjennomgang.test.tsx` (blokk «Story 3.11 …»), `design-tokens.test.ts`; UX-07 `Gjennomgang.test.tsx` (kun tester, ingen kodeendring); UX-08 `AutomatiskOppsummering.test.tsx` (8), justerte `FullforingIApp`/`ForkastIApp`; UX-09 `Gjennomgang.test.tsx`. Presiseringer R1–R6 og beslutninger B1–B5 står i `story-3-11-gjennomforing.md`. Nettleserkontroll i Edge headless 12.12.2026 (årsvelger, fokusring, farger, feltmelding, UX-08-flyt) er notert der; skjermleser og Chrome er ikke verifisert.
 
+13.12.2026 (bmad-build steg 3): `baseline_commit` er HEAD ved start, etter implementasjonen. Diffen fra baseline viser derfor ikke storyens kode; den står i `git diff origin/main...HEAD`. Workflowen har ingen egen rute for allerede implementert funksjonalitet.
+
+### Sporbarhet AC → kode → test → resultat (13.12.2026)
+
+Kontrollert mot koden i `git diff origin/main...HEAD` og testene i arbeidskopien (HEAD `5c7b139` + uforpliktede endringer). Testfiler uten sti ligger i `tests/client/`. «Dekket» gjelder det automatisk testbare; «manuell» er ikke verifisert.
+
+| AC | Kode | Test (fil › navn) | Resultat |
+|---|---|---|---|
+| UX-01 | `arshjul/Arvelger.tsx` | `Arvelger.test.tsx` › «har to knapper, altså ett tabulatorstopp per retning», «markerer valgt år med aria-current», «beholder fokus på samme knapp etter bytte med %s», «har ingen grense bakover eller framover»; `App.test.tsx` › «bytter hjul og velger med årsknappene» | Dekket |
+| UX-02 | `shared/valider.ts`, `felter/Feltmelding.tsx`, `Feltramme.tsx`, `gjennomgangsberegning.ts` | `tests/shared/valider-semantikk.test.ts` › «valider(): samme semantikk etter ny ordlyd», «meldingene i EXPERIENCE.md»; `Gjennomgang.test.tsx` › «3.5: KI-merknad på 5 001 tegn …» | Dekket. Eldre formuleringer står igjen i EXPERIENCE.md (se under tabellen) |
+| UX-03 | `felter/Datofelt.tsx`, `felter.css` | `aktivitetsfelter.test.tsx` › «viser et SVG-kalenderikon …», «har en datovelgerknapp på minst 44 px i stilen» (lagt til 13.12), øvrige tastaturtester for datovelgeren | Dekket; utseende manuell |
+| UX-04 | `Behandlingsikon.tsx`, `global.css`, `Gjennomgang.css` | `Gjennomgang.test.tsx` › «UX-04: status vises med ikon …», «UX-04: statuslinjen …»; `tests/shared/design-tokens.test.ts`; kontrasttabell i DESIGN.md | Dekket; målt kontrast manuell (D1–D5) |
+| UX-05 | `Forslagsoversikt.tsx` (`visteMerker`) | `Gjennomgang.test.tsx` › de tre «UX-05 …» | Dekket |
+| UX-06 | `AktivtForslag.tsx`, `global.css` | `Gjennomgang.test.tsx` › de to «UX-06 …»; `design-tokens.test.ts` | Dekket; synlig fokus manuell |
+| UX-07 | `gjennomgangsberegning.ts` (`nesteUbehandlede`, uendret) | `Gjennomgang.test.tsx` › de tre «UX-07 …» | Dekket |
+| UX-08 | `automatiskOppsummering.ts`, `App.tsx`, `Oppsummering.tsx` | `AutomatiskOppsummering.test.tsx` (alle) | Dekket |
+| UX-09 | `Gjennomgang.tsx`, `Oppsummering.tsx` | `Gjennomgang.test.tsx` › «UX-09: hver handling …»; `AutomatiskOppsummering.test.tsx` › «siste handling meldes ikke på nytt etter en mislykket lagring» | Dekket etter rettelse 13.12; skjermleser manuell |
+| P01/P02 | `felles/Chevron.tsx`, `Periodeknapp.css`, begge velgerne | `Arvelger.test.tsx` › «viser «‹ 2025» …», «har samme chevron … som månedsnavigasjonen», «har svart pil … og avstand»; `Manedsnavigasjon.test.tsx` › «har én knapp …», «har et tilgjengelig navn …» | Dekket; utseende manuell |
+| P03 | `maned/Manedsnavigasjon.tsx` | `Manedsnavigasjon.test.tsx` › «… fokus blir på den samme knappen», «gir sidetittelen fokus når …», «melder den nye måneden …», «melder måneden igjen når samme måned nås …» | Dekket etter rettelse 13.12; skjermleser manuell |
+| P04 | `Forslagsoversikt.tsx` | `Gjennomgang.test.tsx` › blokken «P04» (fire tester) | Dekket |
+| P05 | `AktivtForslag.tsx`, `gjennomgangstilstand.ts` (`nesteForslag`), `gjennomgangsberegning.ts` | `Gjennomgang.test.tsx` › blokken «P05», «P05: «Neste» lagrer ingenting og åpner ikke F8» (lagt til 13.12) | Dekket |
+| P06 | `fullforing/Oppsummering.tsx` | `fullforing/oppsummeringsutforming.test.tsx` › blokken «P06» | Dekket; kontrast manuell |
+| P07 | `fullforing/Oppsummering.css` | `fullforing/oppsummeringsutforming.test.tsx` › blokken «P07» (leser CSS) | Delvis: jsdom legger ikke ut siden; smal bredde er manuell |
+| P08 | `Gjennomgang.tsx`, `Gjennomgangsteller.tsx`, `Gjennomgang.css` | `Gjennomgang.test.tsx` › blokken «P08», «demo-merket står i toppfeltet i F7»; `GjennomgangPaTvers.test.tsx` (knappene i toppfeltet) | Dekket; utseende manuell |
+
+Matriseradene er dekket av testene over: de fire F8-scenarioene av `AutomatiskOppsummering.test.tsx`, «For lang merknad» av 5 001-testen, «Avvist forslag» av UX-05, «Bytte måned» av P03, «Godkjent usikkert forslag» av P04, begge «Neste ›»-radene av P05 og «Behandlingsvalg» av P08 og UX-09.
+
+**Rettet 13.12 (test først):** (1) F8 viste og meldte «siste handling» på nytt etter et mislykket lagringsforsøk (UX-09). (2) Månedsregionen beholdt gammel tekst etter et eksternt månedsbytte, slik at samme måned nådd med knapp etterpå ikke ble meldt (P03). De to testene og de to verifikasjonstestene er skrevet etter implementasjonen.
+
+**Rapportert, ikke endret:** EXPERIENCE.md bruker fortsatt «? Kontroller:» (F7-kategorifeltet og E1a) og «! Må rettes: Ugyldig – …» (E2), og to beskrivelser av oversikten nevner ikke P04-unntaket. Datovelgeren bruker fortsatt ◀/▶ (B4).
+
+13.12.2026 (etter review): presisering til tabellen: for UX-03 er det bare stilregelen for 44 px som er automatisk kontrollert; rendret størrelse er manuell, på samme måte som P07.
+
 ## Spec Change Log
 
 2026-12-12 (Claude Code, utenfor frosset blokk): lagt til oppgave-linje for P01–P08, review-notat og verifikasjon på `517f6b5`. Frosset intent er ikke endret.
@@ -101,9 +137,34 @@ Skrevet etterskuddsvis 12.12.2026. AC → automatisk dekning (testfiler): UX-01 
 
 Uavhengig kodegjennomgang (separat agent, fersk kontekst, **ikke** `bmad-code-review`-workflowen) før 12.12.: ingen kritiske funn; ett viktig (foreldet F8-melding, rettet i `05f8717`); flere mindre (B1, B4 m.fl.). Formell workflow gjenstår.
 
+**bmad-build steg 4, 13.12.2026** (diff fra `baseline_commit`, altså bare endringene fra 13.12; storyen som helhet er ikke reviewet her). Lagene kjørte som bakgrunnsagenter. BH = Blind Hunter, VG = Verification Gap. Edge Case Hunter: ingen funn. VG: ingen hull.
+
+| Funn | Vurdering | Utfall og begrunnelse |
+|---|---|---|
+| BH1 spec `in-review`, sprint-status `in-progress` | low | Avvist: forbigående under review; retting krever endring av spec eller `sprint-status.yaml` |
+| BH2 `npm test` ikke grønn med standard tidsgrense, oppgaver likevel krysset av | medium | Utsatt: feilen fantes på `daad55e`; siste kjøring 2604/2604. Se `deferred-work.md` |
+| BH3 sju av åtte feil før endringene ikke kontrollert | low | Avvist: bare spec kan endres; alle tidligere tester består i siste kjøring |
+| BH4 «test først» uten dokumentasjon | false | Kontrollert: med de to rettelsene tatt ut feiler nøyaktig de to tilhørende testene (2 av 30) |
+| BH5 P05-testen består om «Neste» ikke gjør noe | low | Rettet: testen kontrollerer nå at aktivt forslag flyttes |
+| BH6 og VG1: 44 px (UX-03) bare lest i CSS; gammel testtittel lover størrelse | low | Tittelen rettet. Tabellraden avvist som funn (spec); se Implementation Notes |
+| BH7 UX-02-raden nevner ikke F4- og servertestene | low | Avvist: testene finnes (Implementation Notes) og har kjørt |
+| BH8 EXPERIENCE.md har gammel ordlyd og mangler P04-unntaket | medium | Utsatt: UX-ordlyd eies av Sebastian. Se `deferred-work.md` |
+| BH9 gjennomføringsdokumentet mangler kjøringen 13.12 | low | Rettet: kap. 15 |
+| BH10 F8-rettelsen testet på én feilvei | false | `setVisSiste(false)` kjøres før kallet, uavhengig av utfallet |
+
 ## Verification
 
-**Ny verifikasjon på gjeldende HEAD:** ikke kjørt; gjøres etter Checkpoint 1. Tallene under er historiske.
+**Ny verifikasjon 13.12.2026 (HEAD `5c7b139` + uforpliktede endringer, Node 24.19.0, Windows 11):**
+- `npm run typecheck` -- grønn
+- `npm run build` -- grønn
+- `npx vitest run` -- **ikke grønn med standard tidsgrense**: 2603 av 2604 (to fulle kjøringer); `App.test.tsx › F1: kalenderår › når og viser 1999 og 2100` gikk ut på tid (5 000 ms). `App.test.tsx` alene: 143/143. Kjent belastningsavhengig test (`story-3-11-gjennomforing.md` kap. 7 og 11); ikke endret.
+- `npx vitest run --testTimeout=30000` -- 99 filer / 2604 tester grønne
+- Før endringene (rent `5c7b139`): typecheck og build grønne, 2592 av 2600 tester; 8 feil. Utskriften var avkortet; den viste feilen var et tidsavbrudd, de øvrige sju er ikke kontrollert.
+- CI er ikke kjørt på disse endringene.
+
+**Etter review-rettelsene (13.12.2026):** `npm run typecheck` og `npm run build` grønne; `npx vitest run` med standard tidsgrense: 99 filer / 2604 tester grønne.
+
+Tallene under er historiske.
 
 **Etter P01–P08 (12.12.2026, `517f6b5`):** `npm run typecheck` grønn, `npm run build` grønn, `npx vitest run` 98 filer / 2596 tester grønne; ren klone fra GitHub (Node 24.19.0, `npm ci`, uten `.env`) samme resultater; CI Node 24 og 26 grønn. Se `story-3-11-gjennomforing.md` kap. 9–10.
 

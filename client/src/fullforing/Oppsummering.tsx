@@ -132,6 +132,8 @@ export function Oppsummering({ forslag, valgtAr, planFor, sisteMelding = null, o
       return onFullfort({ melding: MELDING_INGEN_LAGRET, nyttValgtAr: valgtAr, plan: null, trengerHenting: false });
     }
     underveis.current = true;
+    // The last choice has been told once; it is not announced again after an attempt to save (UX-09).
+    setVisSiste(false);
     setBekreftetNyttForsok(false);
     setTilstand({ fase: 'sender' });
     try {
