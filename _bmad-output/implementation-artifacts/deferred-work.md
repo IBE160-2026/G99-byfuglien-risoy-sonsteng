@@ -402,12 +402,12 @@
 
 - source_spec: `docs/testplan/intern-pilot-2026-12-13.md`
   summary: Kalender-popoveren (datovelgeren) under **Sluttdato** klippes mot høyre kant av midtkolonnen. Neste-måned-pilen og feilmeldingen «sluttdato er før startdato» blir delvis skjult (medium, intern observasjon).
-  evidence: Rapportert av Elias 13.12 i Safari/macOS. Mulig sted å undersøke: `client/src/aktivitet/felter/Datovelger.tsx` og `Datovelger.css`. Ingen årsak er påvist. Rettes ikke under funksjonsfrysen; Lars avgjør om det føres som kjent begrensning eller rettes, og Sebastian (UX) vurderer plasseringen.
-  status: Åpen, ikke rettet.
+  evidence: Rapportert av Elias 13.12 i Safari/macOS. Rettes ikke i denne PR-en (funksjonsfrys). **Kandidat-retting finnes i PR #64** (draft, commit `0a29262`, `client/src/analyse/Gjennomgang.css`; målt i Edge headless, ikke i Safari). Gruppen avgjør om den tas inn; Sebastian vurderer.
+  status: Åpen; kandidat-retting i #64, ikke merget, ikke verifisert i Safari.
 - source_spec: `docs/testplan/intern-pilot-2026-12-13.md`
   summary: Kategori-feltet klipper teksten «U – Utdanning og trening». Observert visning var «U – Utdanning og trenir» (low, intern observasjon).
-  evidence: Rapportert av Elias 13.12 i Safari/macOS. Feltet er en innebygd `<select>` (`client/src/aktivitet/felter/Kategorifelt.tsx`); at klippingen skyldes feltbredden, er ikke påvist. Rettes ikke under funksjonsfrysen.
-  status: Åpen, ikke rettet.
+  evidence: Rapportert av Elias 13.12 i Safari/macOS. Feltet er en innebygd `<select>` (`client/src/aktivitet/felter/Kategorifelt.tsx`). Samme kandidat-retting i PR #64 (`0a29262`); ved 800 px kuttes det lukkede valget fortsatt (sonen er 223 px), se #64s egen «Deferred from: intern pilot, F7 ved 800 px».
+  status: Åpen; kandidat-retting i #64, ikke merget, ikke verifisert i Safari.
 
 ## Funn fra ekstern brukertest (2026-12-13): installasjonsterskel (C-5)
 
