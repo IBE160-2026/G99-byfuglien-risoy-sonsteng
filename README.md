@@ -48,6 +48,14 @@ Appen kjøres bare lokalt på din egen maskin. Serveren lytter bare på `127.0.0
 
 Demo-modus trenger verken API-nøkkel, `.env` eller språkmodell. Du trenger nett til kloning og installasjon.
 
+Har du ikke brukt terminal før, gjør dette først (Windows 11):
+
+1. Installer [Node.js](https://nodejs.org/) (LTS, versjon 24 eller 26) og [Git](https://git-scm.com/) med standardvalgene.
+2. Åpne **Terminal** eller **PowerShell** fra Start-menyen. Åpne et nytt vindu hvis det allerede var åpent under installasjonen.
+3. Kontroller at begge virker: `node -v` skal vise `v24…` eller `v26…`, og `git --version` skal vise et versjonsnummer.
+
+Skriv så kommandoene under, én linje om gangen, i samme vindu. Vent til hver er ferdig før du skriver neste.
+
 ```sh
 git clone https://github.com/IBE160-2026/G99-byfuglien-risoy-sonsteng.git
 cd G99-byfuglien-risoy-sonsteng
@@ -59,7 +67,9 @@ npm run demo
 
 Nekter PowerShell å kjøre `npm` med meldingen «running scripts is disabled on this system», skriv `npm.cmd` i stedet for `npm`, eller bruk Ledetekst (`cmd`).
 
-`npm run demo` bygger klienten og starter appen. Når terminalen viser `Modus: DEMO-MODUS – forhåndsdefinerte forslag, ingen språkmodell`, åpner du <http://127.0.0.1:3000> i nettleseren (eller porten du har valgt med `PORT`). Stopp appen med Ctrl+C.
+Bruk `npm run demo`, ikke `npm start`: `npm start` er vanlig modus med språkmodell og trenger API-nøkkel.
+
+`npm run demo` bygger klienten og starter appen. La terminalvinduet stå åpent så lenge du bruker appen. Når terminalen viser `Modus: DEMO-MODUS – forhåndsdefinerte forslag, ingen språkmodell`, åpner du <http://127.0.0.1:3000> i nettleseren (eller porten du har valgt med `PORT`). Stopp appen med Ctrl+C.
 
 ### Hvis port 3000 er opptatt
 
@@ -103,7 +113,7 @@ Velg 2026. Fjern variabelen etterpå med `Remove-Item Env:DATA_FILE`.
 
 ### Fra dokument til årshjul
 
-Dette er kjerneflyten. Bruk `testdata/TEST-01_EXREG_FROSTLYS_FIKTIV.docx`, som ligger i mappen `testdata` i den klonede mappen. I demo-modus gir den 12 forslag, alle i 2027.
+Dette er kjerneflyten. Bruk `testdata/TEST-01_EXREG_FROSTLYS_FIKTIV.docx`, som ligger i mappen `testdata` i den klonede mappen. Du finner mappen ved å skrive `explorer testdata` i et nytt terminalvindu som står i prosjektmappen (Windows), eller `open testdata` (macOS); kopier gjerne hele stien derfra inn i filvelgeren. I demo-modus gir den 12 forslag, alle i 2027.
 
 1. Velg «Last opp dokument», deretter «Velg fil», velg testdokumentet og velg «Analyser dokumentet». «Gjennomgang» åpnes med forslagslisten, det aktive forslaget og kildeutdragene.
 2. Kontroller det aktive forslaget mot kildeutdragene, og rett feltene ved behov. Velg «Godkjenn» eller «Avvis»; appen går da videre til neste ubehandlede forslag.
@@ -197,7 +207,7 @@ Tekst i dokumenter og svar fra språkmodellen behandles som ubetrodd. Et dokumen
 
 Testdokumentet `testdata/TEKNISK-03_Ubetrodd_innhold_FIKTIV.docx` har slik kode og slike instruksjoner, og kan analyseres i demo-modus, både gjennom API-et og med «Last opp dokument» i appen. Forslagene vises som ren tekst i gjennomgangen.
 
-**Manuell kontroll mot ekte språkmodell er ikke gjort ennå** (Story 4.3). Den skal føres her med dato, modell, versjon av KI-instruksjonen, hva modellen returnerte, at koden ble vist som tekst, og at ingen aktivitet ble lagret uten godkjenning og fullføring. Opplasting og gjennomgang i appen er bygget (Story 3.3b, 3.4–3.8); det er bare kjøringen mot ekte modell som gjenstår før Story 4.3 kan settes til ferdig.
+**Manuell kontroll mot ekte språkmodell** (Story 4.3) ble gjort 13.12.2026 med `claude-sonnet-5-5` og `prompts/analyse/system.v2.md`: HTML og kode ble vist som tekst uten å kjøres, de uvedkommende instruksjonene ble ikke fulgt, og ingen aktiviteter ble lagret etter forkasting. Visning av filnavn og kildeutdrag og lagring etter fullføring inngikk ikke i den manuelle kjøringen. Én kjøring viser ikke at modellen aldri lar seg påvirke. Se [resultatet](docs/testplan/teknisk-03-resultat-2026-12-13.md).
 
 ## Lagring
 
@@ -238,7 +248,7 @@ mv data/plan.json data/plan.skadet.json
 - Bare `.docx` og tekstbasert PDF, høyst 10 MiB og 100 000 tegn tekst. Skannede dokumenter leses ikke.
 - Demo-modus gir bare forslag for testdokumentene i `testdata/`.
 - Språkmodellen kan overse aktiviteter og kan ta feil uten å markere usikkerhet. «Verifisert» kildeutdrag betyr bare at teksten står i dokumentet, ikke at forslaget er riktig.
-- Robusthet mot ubetrodd innhold er ikke kontrollert manuelt mot ekte språkmodell (se [Ubetrodd innhold](#ubetrodd-innhold)).
+- Robusthet mot ubetrodd innhold er kontrollert manuelt mot ekte språkmodell bare én gang (se [Ubetrodd innhold](#ubetrodd-innhold)).
 - Appen kjører bare lokalt, for én bruker, og er ikke laget for mobil. Den er utformet for PC-skjerm (1920 × 1080); er vinduet smalere enn omtrent 1100 px, må du rulle sidelengs i årshjulet.
 
 ## Feilsøking
