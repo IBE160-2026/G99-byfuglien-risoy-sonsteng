@@ -126,6 +126,19 @@ Prompt 6:
 >
 > Når tilgjengelig arbeid er uttømt, presenter bare nye resultater og nødvendige menneskelige beslutninger. Ingen gjentakelse av tidligere statusrapporter.
 
+Prompt 7 (Lars' godkjenning av loggen med avgrensede rettelser):
+
+> Jeg har gjennomgått og godkjenner KI-loggen med følgende avgrensede rettelser:
+>
+> - Fjern den første «Prompt 6», som tilhører den andre økten.
+> - Presiser oppgavebeskrivelsen slik at KI klargjorde grunnlaget for min uavhengige godkjenning. Behold dokumentasjonen av det blokkerte godkjenningsforsøket.
+> - Oppdater loggen med faktisk merge-status for #65 og #77, grønn CI på 905caa9 og at sesjonsloggen er pushet.
+> - Fjern utdaterte formuleringer om at #77 ikke er merget.
+>
+> Registrer min kontroll og godkjenning etter disse rettelsene. Commit og push loggen på egnet branch.
+>
+> Avslutt deretter økten. Ingen ytterligere tester, reviews eller statusanalyser.
+
 ## Hva KI leverte
 
 - Status fra GitHub og git (PR-er, reviews, CI, merge-tilstand) og en kodegjennomgang av #66 (`client/src/analyse/analyser.ts`, `tests/client/analyser-frist.test.ts`) og #71 (dokumentasjon).
