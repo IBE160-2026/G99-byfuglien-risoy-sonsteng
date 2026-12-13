@@ -208,3 +208,15 @@ Hver av de fire nye testkontrollene (ring, tekstradius, linjer, feilmelding) og 
 - low: klikktesten flytter ikke fokus — kontrollert i nettleser (fokus uten ring).
 - false: størrelsesregelen i notat og kode spriker — de stemmer (109 + 16).
 - low: spesifikasjonen er `done` uten noterte manuelle kontroller — resultatene fra agentens kontroll er nå notert; de menneskelige gjenstår.
+
+### Review Findings (fersk økt 2026-12-12)
+
+`bmad-code-review` (headless) av den merget PR-en #13 (`387c599^1..387c599`) mot denne spesifikasjonen, utført i en fersk økt uten kontekst fra implementeringen; koden vurdert slik den står på `main` (`daad55e`). Gjennomgangen var manuell mot diffen (ingen underagenter) og dekker kantfall, akseptansekriterier og tester. Typecheck og tester ble ikke kjørt i denne økten.
+
+Ingen `decision-needed`, ingen `patch`, ingen nye `defer`. Det forrige funnsettet (over) er fortsatt gyldig og ført.
+
+**Rejected**
+
+- low: `Arshjul.tsx` låser toppfelthøyden (`TOPPFELT_OG_MARG = 109`) til tall i `App.css`; avhengigheten er kommentert i begge filer og ikke merkbar for brukeren.
+- low: fokuserbar `<g role="img">` i `role="application"` kan gi avvikende opplesning i noen skjermlesere; avgjort som [FORELØPIG] og dekkes av den manuelle Narrator-kontrollen.
+- low: årvelgeren uten grenser kan vise negative år; `bererManed`/`bererAr` gir da 0 aktiviteter uten feil.
