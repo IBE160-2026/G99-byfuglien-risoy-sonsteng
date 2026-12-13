@@ -27,6 +27,14 @@ Troppssjefer bruker mye tid på å holde oversikt over informasjon som allerede 
 
 **Utenfor v1:** flere brukere og deling, integrasjon eller synkronisering med andre systemer, OCR av skannede dokumenter, prioritering, konfliktanalyse og oppgavestyring, og bruk med ekte dokumenter. Hele avgrensningen står i [product-brief.md](_bmad-output/planning-artifacts/product-brief.md).
 
+## Skjermbilder
+
+Demo-modus med det fiktive testdokumentet TEST-01.
+
+![Gjennomgang av aktivitetsforslag med forslagsliste, felt og kildeutdrag](docs/skjermbilder/gjennomgang.png)
+
+![Årshjulet for 2027 etter at de godkjente aktivitetene er lagret](docs/skjermbilder/arshjulet.png)
+
 ## Krav
 
 - **Node.js 24 eller 26** (LTS), med `npm`, som følger med Node.js. Andre versjoner støttes ikke.
