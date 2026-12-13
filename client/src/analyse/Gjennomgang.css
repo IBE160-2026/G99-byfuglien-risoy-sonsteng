@@ -218,9 +218,25 @@
 
 .aktivt-forslag__rad {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
   align-items: start;
   gap: var(--space-gap-lg);
+}
+
+/* The zone can be narrower than the date picker (seven 44 px cells). The columns of the form then keep the width
+   of the zone, and the picker is drawn over the neighbouring zone, so every day and arrow can still be clicked.
+   300 px above is the longest category name plus padding and the arrow of the list. */
+.aktivt-forslag__skjema,
+.aktivt-forslag .felt-gruppe,
+.aktivt-forslag .felt-gruppe__ramme {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.aktivt-forslag .datovelger {
+  position: relative;
+  z-index: 1;
+  width: max-content;
+  max-width: none;
 }
 
 /* The status, the reason «Godkjenn» is unavailable, and the two actions, right under the fields. */
