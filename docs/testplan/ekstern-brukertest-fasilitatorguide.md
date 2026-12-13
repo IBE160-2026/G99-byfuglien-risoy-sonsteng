@@ -8,12 +8,12 @@ Gjennomføringsoppskrift for testplanens avsnitt 4–6. Bygger på Elias' utkast
 2. Testplaneieren leser og godkjenner [sm1-oppgaver.md](sm1-oppgaver.md), [sm4-sammenligning.md](sm4-sammenligning.md) og telleregelen i [sm4-fasit-ark.md](sm4-fasit-ark.md).
 3. Deltakerne har ikke vært med på utviklingen, får vite at appen testes (ikke de), og oppgis bare som «Deltaker 1/2». Ingen opptak uten skriftlig samtykke.
 
-## Ansvar (besluttet av Lars 13.12.2026)
+## Ansvar (besluttet av Lars 13.12.2026, oppdatert samme kveld)
 
 | Test | Ansvarlig | Filer | Krav til testperson |
 | --- | --- | --- | --- |
-| SM-1 | Sebastian | sm1-oppgaver.md og TEST-02 | Minst én som ikke har vært med på utviklingen (PRD §9, SM-1) |
-| SM-4 | Lars | sm4-sammenligning.md, sm4-fasit-ark.md, sm4-excel-mal.csv, TEST-01 og TEST-03 | Samme person gjør begge metodene. Bruk helst en som ikke kjenner fasiten |
+| SM-1 | Sebastian (gjennomføring), Elias (dokumentasjon) | sm1-oppgaver.md og TEST-02 | Minst én som ikke har vært med på utviklingen (PRD §9, SM-1) |
+| SM-4 | Sebastian (gjennomføring og dokumentasjon) | sm4-sammenligning.md, sm4-fasit-ark.md, sm4-excel-mal.csv, TEST-01 og TEST-03 | Samme person gjør begge metodene. Bruk helst en som ikke kjenner fasiten |
 | C-5 | Elias | Avsnitt 4 her og skjemaet i docs/etterproving/c5-demo-fra-ren-klone.md (#30) | Person utenfor gruppen (PRD C-5) |
 
 Ansvarlig organiserer, observerer og fører resultatet.

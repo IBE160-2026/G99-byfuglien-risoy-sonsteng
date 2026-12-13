@@ -1,6 +1,6 @@
 # SM-4: sammenligning med Excel
 
-Testplanen avsnitt 6. **Klart til bruk; ikke gjennomført.** KI-assistert materiell; testplaneieren (Lars) godkjenner før første økt. Excel-mal: [sm4-excel-mal.csv](sm4-excel-mal.csv). Fasit: [sm4-fasit-ark.md](sm4-fasit-ark.md) (vises ikke deltakeren).
+Testplanen avsnitt 6. **Klart til bruk; ikke gjennomført.** KI-assistert materiell. Ansvar for gjennomføring og dokumentasjon: Sebastian. Metoden og rekkefølgen er godkjent av testplaneieren (Lars, 13.12.2026), forutsatt kontroll av materiellet (fasitarket er maskinelt sammenlignet med JSON-fasiten 13.12: 40 av 40 aktiviteter, ingen avvik). Excel-mal: [sm4-excel-mal.csv](sm4-excel-mal.csv). Fasit: [sm4-fasit-ark.md](sm4-fasit-ark.md) (vises ikke deltakeren).
 
 ## Oppgavetekst til deltakeren
 
@@ -47,6 +47,11 @@ Likt for begge metoder, mot fasitarket:
 - **Duplikat:** samme fasitaktivitet ført mer enn én gang.
 - **Feil felt:** gal startdato, sluttdato, kategori eller ansvarlig, én per felt. Verdier som står som «el.» er riktige. Tittelen vurderes bare for å finne treffet.
 - **U-rader** (mangler et obligatorisk felt i dokumentet) holdes utenfor «manglende» og «feil felt»; noter hvor mange deltakeren tok med, og om verdier ble funnet på.
+
+## Før økten
+
+- Noter om deltakeren kjenner TEST-01, TEST-03, demo-svarene eller fasiten fra før (TEST-01 er bl.a. brukt i testene av Story 3.11). Velg helst en som ikke gjør det; ellers føres det som begrensning.
+- Noter commit appen kjøres på.
 
 ## Registrering
 
