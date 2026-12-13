@@ -146,7 +146,7 @@ Ingen kritiske. Rettet i `886d3b8`: F7-overskriften manglet `page-title`; måned
 | StrictMode kjører effekter to ganger | Bare dev ved mount, lik oppførsel | Ikke et problem |
 | Gammel melding synlig etter «Neste» | Reelt, lavt: «Forslag N er godkjent.» sto over et annet forslag | **Rettet:** `nesteForslag` tømmer teksten (samme `nr`, ingen ny opplesning); test oppdatert |
 | Lav kontrast på fremdriftslinjens spor (`#BDBDBD`, 1,88:1 mot hvit) | Dekorativ (`aria-hidden`, teksten bærer informasjonen), men nesten usynlig på projektor | **Rettet:** 1 px kant i `--color-text-muted`; ingen ny token |
-| Teller ikke lenger live-region | Akseptabel (UX-09, én kunngjøring). `EXPERIENCE.md` lister «gjennomgangsindikator» som aria-live, og koden har ingen aria-live der: **spesifikasjon og kode bør avklares** (til Sebastian) | Åpent |
+| Teller ikke lenger live-region | På `main` har telleren i F7 `role="status"`; P08 fjernet det (UX-09, én kunngjøring). `EXPERIENCE.md` krever bare at telleren alltid er synlig (F7, aktivt forslag). Gjennomgangsindikatoren i F1/F2 står som aria-live og **har** live-region i koden (rettet 13.12; tidligere formulering her var feil). Avklares med Sebastian | Åpent |
 
 ### Tilgjengelighet (NFR-7), kodelesing og kontrastberegning
 - Ingen kodefeil som bryter NFR-7 funnet (tastaturflyt, Tab-rekkefølge, fokusstyring, tilgjengelige navn/2.5.3, semantikk, feltmerking, farge ikke eneste bærer). Alle tekstkombinasjoner ≥ 4,5:1 (laveste 7,1:1). Fokusring 4,59:1 på hvit, 4,20:1 på panel. Klikkflater er 44 px i CSS, **ikke målt**. Årshjulets sektorer bryter 2.5.3 (kjent, uendret).
