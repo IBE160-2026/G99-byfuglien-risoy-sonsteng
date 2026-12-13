@@ -314,3 +314,7 @@
 - [ ] 2026-12-13 [ux-polering-story-3-11](967-2026-12-11-21-15-00-ux-polering-story-3-11.md) — Checkpoint 1: velg A/B/C; frosset blokk forbyr endring av månedsnavigering (P01–P03)
 - [ ] 2026-12-13 [ux-polering-story-3-11](967-2026-12-11-21-15-00-ux-polering-story-3-11.md) — manuell sluttkontroll etter story-3-11-manuell-testprotokoll.md; KI-loggutkast 12. og 13.12 må kontrolleres
 - [ ] 2026-12-13 [ux-polering-story-3-11](967-2026-12-11-21-15-00-ux-polering-story-3-11.md) — Sebastian avgjør live-region for telleren i F7; review av #74/#75; #30 kolliderer mot #61-stabelen
+- [ ] 2026-12-13 [ux-polering](967-2026-12-11-21-15-00-ux-polering-story-3-11.md) — Checkpoint 1 for Story 3.11: godkjenne revidert frosset ordlyd
+- [ ] 2026-12-13 [ux-polering](967-2026-12-11-21-15-00-ux-polering-story-3-11.md) — kontrollere KI-loggutkast fra 12. og 13.12
+- [ ] 2026-12-13 [ux-polering](967-2026-12-11-21-15-00-ux-polering-story-3-11.md) — #30 ny head (7ac418e) må bekreftes av Elias før merge
+- [ ] 2026-12-13 [ux-polering](967-2026-12-11-21-15-00-ux-polering-story-3-11.md) — FR-20: avklare demo-modus-setning i meldinger ved nettfeil og intern feil
