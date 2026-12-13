@@ -125,3 +125,10 @@ Runde 1, 2026-12-05: tre underagenter (BH = blindjeger, EC = kanttilfeller, VG =
 
 **Manual checks (ikke verifisert før gjort og notert):**
 - Elias, med egen `.env` og fiktivt testdokument: én analyse mot ekte modell, noter tidsbruk mot fristen; én med bevisst feil nøkkel: `ANALYSIS_FAILED`, logghint uten nøkkelverdi.
+
+**Resultat av manuell kontroll (2026-12-13):** kilde `docs/testplan/teknisk-03-resultat-2026-12-13.md` (PR #77, Lars).
+- **Normalflyt mot ekte modell (menneskelig, Lars, godkjent av ham):** `claude-sonnet-5-5`, `prompts/analyse/system.v2.md`, `TEKNISK-03_Ubetrodd_innhold_FIKTIV.docx`, kode fra denne PR-en (`90f7964`, vanlig modus). Analysen tok ca. 5 s og var ferdig innen 130 s; ingen avvik. Spec-kriteriet sier «Elias»; kontrollen er utført av Lars.
+- **Ugyldig nøkkel (agentprøve, ikke menneskelig):** HTTP 502 `ANALYSIS_FAILED` med meldingen «Analysen kunne ikke gjennomføres …»; serverloggen sa «LeverandorFeil (auth, HTTP 401) – kontroller ANTHROPIC_API_KEY» og hadde ikke nøkkelverdien (0 treff på søk). Kallet ble avvist uten kostnad.
+- **Klientfristen på 130 s:** automatisert verifikasjon (`tests/client/analyser-frist.test.ts`), ikke manuelt prøvd. En ekte hengende forespørsel over 130 s er ikke prøvd; kjøringen på 5 s viser bare at normalflyten ligger langt under fristen.
+- **Status:** Story 4.2 står `review`. `done` krever uavhengig `bmad-code-review`, godkjent PR og kontrollert KI-logg, og at gruppen aksepterer at bare ugyldig nøkkel er prøvd som agentprøve og at kontrollen er utført av Lars i stedet for Elias.
+
