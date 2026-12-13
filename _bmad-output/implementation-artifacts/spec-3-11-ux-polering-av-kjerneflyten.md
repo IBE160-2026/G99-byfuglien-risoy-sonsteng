@@ -171,6 +171,8 @@ Matriseradene er dekket av testene over: de fire F8-scenarioene av `AutomatiskOp
 
 2026-12-13 (Lars og Sebastian, beslutning etter code review): alternativ A for skjermleserkunngjøringer. Presiserer matriseraden «Behandlingsvalg»: meldingen etter valget er den ene kunngjøringen, med ett unntak – behandles det siste forslaget mens et godkjent forslag må rettes, kunngjøres også den setningen, ellers ville ingenting si hvorfor F8 ikke åpnes. Frosset blokk er ikke endret.
 
+2026-12-13 (natt, feilretting etter intern pilot, to CSS-avvik meldt av Elias): i F7 lå pilen for neste måned i datovelgeren bak kildeutdragssonen (1440 og 1600 px), og kategorinavnet ble kuttet (1440 og 1600 px). Kolonneoppsettet er eldre enn Story 3.11. Rettet i `Gjennomgang.css`; målt i Edge headless (Chromium) ved 800–1920 px, ikke i Safari. Ved 800 px kuttes fortsatt det lukkede kategorivalget (sonen er 223 px). Sebastian vurderer avvikene mot kravene.
+
 ## Review Triage Log
 
 Uavhengig kodegjennomgang (separat agent, fersk kontekst, **ikke** `bmad-code-review`-workflowen) før 12.12.: ingen kritiske funn; ett viktig (foreldet F8-melding, rettet i `05f8717`); flere mindre (B1, B4 m.fl.). Formell workflow gjenstår.

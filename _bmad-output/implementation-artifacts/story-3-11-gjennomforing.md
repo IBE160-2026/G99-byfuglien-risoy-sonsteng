@@ -274,3 +274,14 @@ Vedtaket er endelig. Det erstatter ikke de obligatoriske kvalitetsportene eller 
 - **V2 (C3, avvik):** Narrator leste ikke «Ingen aktiviteter ble lagret.»; planen var uendret. Årsak ikke bekreftet. Statisk analyse: `fullforGjennomgang` la meldingen i live-regionen i samme bilde som gjennomgangsvisningen lukkes, mens forkasting bruker `ventendeStripe` (to bilder senere, D2) av samme grunn. Rettelsen bruker samme mekanisme. Eksisterende tester for fullføring/forkasting/oppsummering (92) består. Retest gjenstår; hvis Narrator fortsatt tier, er årsaken en annen.
 - **Rendret kontrast (D2–D4):** målt med Edge 159.0.4402.55 via DevTools-protokollen på a39ae0e: D2 10,70:1; D3 utlinje rgb(199, 80, 0) 3 px, 4,59:1 mot hvit og 4,20:1 mot panel; D4 Godkjenn 8,11:1 og Avvis 8,11:1. D5 ikke prøvd.
 - **Retest kreves** (nyere #64 endret kunngjøringen ved «Gå til oppsummering», bfaa3ad): A6, C2, B14, C3.
+## Nettleserprøve utført av KI-agenten (natt til 14.12, AM – ikke menneskelig kontroll)
+
+Edge headless styrt over DevTools-protokollen, demo-modus, TEST-01, egen midlertidig planfil. Narrator, Safari og utseendevurdering er **ikke** dekket; feltene i testprotokollen er ikke fylt ut.
+
+- Godkjenn gir én lest melding; «Neste» ingen, og fokus går til neste forslags overskrift.
+- Godkjent forslag som brytes: «1 godkjent forslag har felt som må rettes.» settes i live-regionen. Ved siste valg settes setningen inn på nytt, ikke ved de mellomliggende. Antallet ubehandlede ligger utenfor live-regionen.
+- F8 åpnes ikke med blokkerende feil, heller ikke etter retting; «Gå til oppsummering» åpner den. Ingen planfil før «Fullfør og lagre»; 1 aktivitet etterpå. Uten feil åpnes F8 automatisk med fokus på overskriften.
+- Tabulatorrekkefølgen i F7 går gjennom alle kontroller med synlig ramme.
+- Datovelgerknappen er 44 × 45 px (UX-03, rendret). F8 ved 800 px: ingen sidelengs rulling.
+- Kontrast beregnet fra rendrede farger: statustekster 7,81–8,11:1, knappetekst 8,11:1, fremdriftslinjens ramme 10,7:1.
+

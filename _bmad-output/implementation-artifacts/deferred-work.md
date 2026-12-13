@@ -411,3 +411,7 @@
 - **F8-meldingen ved automatisk åpning (medium, ikke verifisert):** `Oppsummering.tsx` fyller regionen i en `useEffect` rett etter montering. `App.tsx` (D2) bruker to animasjonsrammer fordi Narrator ellers ikke leste. Avgjøres med Narrator-kontroll (manuell testprotokoll).
 - **UX-spinene henger etter (medium):** i tillegg til punktet over om EXPERIENCE.md: månedsnavigasjonen beskrives fortsatt med ◀/▶ (EXPERIENCE.md og DESIGN.md), telleren med gammel ordlyd, DESIGN.md foreskriver «! Må rettes:»/«? Kontroller:» og mangler rammen på fremdriftslinjen. Eier: Sebastian.
   status: Rettet 13.12 etter gruppevedtaket (EXPERIENCE.md og DESIGN.md samstemt med vedtatte kriterier). Gjelder også EXPERIENCE/P04-punktet fra bmad-build over.
+
+## Deferred from: intern pilot, F7 ved 800 px (2026-12-13)
+
+- Det lukkede kategorivalget kutter lange navn når F7 har tre soner ved ca. 800 px (sonen er 223 px). Listen viser hele navnet. En retting krever annet soneoppsett (low). Eier av vurderingen: Sebastian.
