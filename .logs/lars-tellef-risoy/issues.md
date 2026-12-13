@@ -323,4 +323,4 @@
 - [ ] 2026-12-13 [ux-polering](967-2026-12-11-21-15-00-ux-polering-story-3-11.md) — avtale C-5, SM-1 og SM-4 og finne innleveringsfristen
 - [ ] 2026-12-13 [ux-polering-story-3-11](967-2026-12-11-21-15-00-ux-polering-story-3-11.md) — Story 3.11: `bmad-code-review` i fersk økt mot `git diff origin/main...HEAD`
 - [ ] 2026-12-13 [ux-polering-story-3-11](967-2026-12-11-21-15-00-ux-polering-story-3-11.md) — Sebastian: EXPERIENCE.md har gammel feltmeldingsordlyd og mangler P04-unntaket (se deferred-work.md)
-- [ ] 2026-12-13 [ux-polering-story-3-11](967-2026-12-11-21-15-00-ux-polering-story-3-11.md) — KI-logg for BMAD-oppfølgingen av 3.11 (13.12) må kontrolleres før lagring
+- [x] 2026-12-13 [ux-polering-story-3-11](967-2026-12-11-21-15-00-ux-polering-story-3-11.md) — KI-logg for BMAD-oppfølgingen av 3.11 (13.12) må kontrolleres før lagring (løst 2026-12-13)
