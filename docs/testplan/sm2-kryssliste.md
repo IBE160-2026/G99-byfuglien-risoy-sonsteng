@@ -278,3 +278,10 @@ KI-utført (Claude Code). Ikke menneskelig kontroll. Gjelder foran §1 og §3–
 | Hvis F1–F3/navigasjon/felles kode er endret etter `6011d33` | NFR-6 (30 spor), T1 |
 | Alltid (F7 er endret av 3.11 og CSS-rettelse) | E2, E4, E6, protokoll A–D |
 | Etter README på `main` | ny C-5 |
+
+### 9.5 Kandidat `3500600` (natt til 14.12)
+
+- Endring fra `6011d33` i kode: bare `client/src/analyse/Gjennomgang.css` (datovelger og kategorifelt i F7) og en ny test for den.
+- Typecheck og build OK. Full Vitest: **2624 av 2627, 3 tidsavbrudd (5 s) under last**: «når og viser 1999 og 2100», «Fortsett gjennomgangen» og Esc beholder F7, og «← Til årshjulet» gir F1 med indikator. Filene består alene (164 tester, ifølge koordinerende økt). **Dette er ikke en grønn full suite.**
+- Kobling mot §4: alle 150 siterte testnavn i de 48 radene finnes i resultatfilen. 149 besto; ett (FR-9, «når og viser 1999 og 2100») er blant tidsavbruddene. FR-9 har øvrige beståtte tester, men raden bør bekreftes med grønn full kjøring eller CI på leveransecommiten.
+- NFR-6 er ikke gjentatt: endringen gjelder bare F7, ikke F1–F3 eller navigasjonen.
