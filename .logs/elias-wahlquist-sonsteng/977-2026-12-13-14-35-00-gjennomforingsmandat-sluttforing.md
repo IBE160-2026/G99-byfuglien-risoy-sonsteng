@@ -27,3 +27,24 @@ Ferdigstille Elias' PR-er (#66, #71, #61, #67, #70) etter Lars' beslutninger 13.
 - Gruppebekreftelse av de tre restrisikoene (#67).
 - Lars godkjenner SM-1/SM-4-utkastene (#51) og dokumentvalget; README med `git clone` (#30/#74) bør være på `main` før C-5.
 - Forventet konflikt i `issues.md` og `sprint-status.yaml` når #61/#66/#67/#70 merges etter hverandre.
+
+## 2026-12-13 kl. 17:04 — Elias
+
+### Oppgave
+Oppfølging: kjøre gyldig BMAD code review på Story 3.5, 3.6 (#70) og 3.8 (#61), oppdatere sprint-status/spec bare om alle kvalitetsporter er oppfylt, føre inn TEKNISK-03-resultatet fra #77 i spec 4.2 (#66) og 4.3 (#67), og kontrollere #77 (kun lesing).
+
+### Plan
+- `bmad-code-review` steg 1–4 per story, med fire lag (blind, edge-case, verification-gap, acceptance) som ferske underagenter på samme modell; diff fra merge-commitene (#55, #57, #58) i scratchpad.
+- Triage mot koden på `main`; funn i `### Review Findings` i spec-filene; `sprint-status.yaml` rørt bare ved oppfylte porter.
+
+### Resultat
+- **#77** lest: opplysningene stemmer med #66 `90f7964`; AC7 bare delvis dokumentert (kildeutdrag «Verifisert», filnavn som tekst, bare forkasting prøvd, modellens svar, README). Godkjenningskommando gitt til Elias; ikke kjørt av meg.
+- **Spec 4.2** (#66, `48621f1`) og **spec 4.3** (#67): resultatet ført; 4.2/4.3 uendret (`review`).
+- **Review 3.5/3.6** på #70 (`f6c5742`): 3.5: 1 beslutning + 3 patcher (to testhull, én ubrukt import); 3.6: 2 testpatcher; ingen brudd på AC. **Review 3.8** på #61 (`a115516`): 3 testpatcher, 3 utsatte funn; ingen brudd på AC.
+- **Ingen statusendring.** Åpne patcher, uavhengig menneskelig godkjenning av reviewen og ukontrollerte KI-logger (3.8) gjør at portene ikke er oppfylt; 3.5, 3.6, 3.8 står `review`. Tolv reviewerlag kjørte på samme modell som skrev koden; det er ikke uavhengig menneskelig review. Ingen tester eller UI ble kjørt i reviewen. Fem lag feilet midlertidig på bruksgrense og ble gjenopptatt.
+
+### Åpne punkter
+- Beslutning (3.5): årsakstekst for uendret ikke-ISO KI-dato («! Må rettes: Ugyldig» uten årsak); Sebastian (UX).
+- Patcher: se `### Review Findings` i spec 3.5, 3.6 og 3.8 (tester for datovelger i F7, `etterMuseslipp`, F2-forkasting og årsvalg, tastatur-Enter); ubrukt import `SKJEMAREKKEFOLGE`.
+- Et annet gruppemedlem må godkjenne reviewen og beslutte `done` for 3.5, 3.6, 3.8; deretter oppdateres `sprint-status.yaml` av workflowen.
+- Forventet trivial konflikt i `deferred-work.md`/`issues.md` ved merge av #61 og #70.
