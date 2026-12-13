@@ -1,6 +1,6 @@
 # Live eval (SM-3) og TEKNISK-03: klargjøring (12.12.2026)
 
-**Status:** evalueringen er gjennomført 12.12.2026 (se «Status etter kjøring»). TEKNISK-03 mot ekte modell gjenstår. Delene under om forberedelser beskriver situasjonen før kjøringen. Verktøyet er `npm run eval` (Story 4.4, merget); fasit v0.3 (`testdata/eval/`, 91 aktiviteter, TEST-01–04) er publisert (#59).
+**Status:** evalueringen er gjennomført 12.12.2026 (se «Status etter kjøring»). TEKNISK-03 mot ekte modell er utført 13.12.2026 (Lars, se [resultatet](teknisk-03-resultat-2026-12-13.md), #77). Delene under om forberedelser beskriver situasjonen før kjøringen. Verktøyet er `npm run eval` (Story 4.4, merget); fasit v0.3 (`testdata/eval/`, 91 aktiviteter, TEST-01–04) er publisert (#59).
 
 ## Status etter kjøring (12.12.2026)
 Evalueringen er gjennomført (40 formelle kall, ca. $1,30), og gruppen har valgt `claude-sonnet-5-5`; se `sm3-vurderingsgrunnlag-2026-12-12.md`. Stegene under er utført. Lokal `.env` står på Sonnet 5.5.
