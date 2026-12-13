@@ -10,7 +10,8 @@ import { ANALYSIS_CLIENT_WAIT_MS } from '../../../shared/grenser';
 
 /**
  * Approved wording 6a and 6b (Sebastian Byfuglien 2026-12-06). The demo sentence (approved 2026-11-22)
- * was added to both on 2026-12-13 because FR-20 requires it whenever the analysis fails; awaits UX review.
+ * was added to both on 2026-12-13 because FR-20 requires it whenever the analysis fails
+ * (wording approved by Sebastian Byfuglien 2026-12-13, decision B8 on PR #78).
  */
 export const MELDING_INGEN_FORBINDELSE = `Analysen kunne ikke fullføres fordi appen ikke fikk kontakt med serveren. Kontroller at appen kjører, og prøv igjen. Planen er uendret. ${DEMO_SETNING}`;
 
