@@ -139,3 +139,5 @@ Kontrollert mot Story 4.2 i `epics.md` etter at 3.3b er på `main` (#45, #58). I
 | **Klientens ventetid (≥ 130 s, `ANALYSIS_CLIENT_WAIT_MS`) gir samme tilstand som `ANALYSIS_TIMEOUT`** | **Ikke oppfylt.** `analyserDokument` (`client/src/analyse/analyser.ts`) kaller `fetch` uten frist, og kommentaren der sier at ventetiden hører til 4.2. Konstanten finnes i `shared/grenser.ts` og er bare brukt i `tests/shared/feilkoder.test.ts` |
 
 Storyen kan derfor ikke settes til `done` ennå. Det som gjenstår: bruk `ANALYSIS_CLIENT_WAIT_MS` i klienten (samme frist-mønster som `client/src/lagring/medFrist.ts`), vis meldingen for `ANALYSIS_TIMEOUT` fra `shared/` i F6, og test det med falske tidtakere. Sprintstatus står derfor fortsatt som `in-progress`.
+
+**Oppdatering 2026-12-13:** klientfristen er levert i PR #66 (`feat/4-2-klientfrist-130s`, ikke merget når dette ble skrevet), som setter storyen til `review`. Beskrivelsen over gjelder `main` før #66. Story 4.2 er ikke `done` før uavhengig review, manuell kontroll mot ekte modell og øvrige kvalitetsporter er oppfylt.
