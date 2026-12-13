@@ -272,3 +272,7 @@ Done etter AGENTS.md: `npm run typecheck`, `npm test` og `npm run build` grønne
 ## Tillegg 2026-12-12: sluttjusteringer P01–P08 etter manuell utprøving
 
 Lars Tellef Risøy gjennomførte hoveddelen av den manuelle sluttkontrollen og ba om sluttjusteringene P01–P08 (se `epics.md › Story 3.11` og `story-3-11-gjennomforing.md` kap. 9). Kravvurdering: alle åtte er justeringer av eksisterende kjerneflyt innenfor Story 3.11, uten endring av PRD, MVP, arkitektur, valideringsregler eller lagring. P04 (FR-21, FR-23) er begrenset til oversikten; P05 (FR-21, FR-26) innfører ingen ny status. P03 og P08 endrer UX-beskrivelser (fokus i månedsvisningen; tellerens plassering). Godkjent av Lars som grunnlag for gjennomføring på arbeidsbranchen; **ikke** godkjent av Sebastian eller gruppen.
+
+## Tillegg 2026-12-13: status etter gjennomføring
+
+Story 3.11 er implementert på branchen (PR #64, utkast), og `epics.md`, `DESIGN.md` og `EXPERIENCE.md` er endret der. Utsagnene over om at dette «ikke [er] gjort», og at revers av C6 er konfliktfri (§7.2), gjelder tidspunktet forslaget ble skrevet. Etter P01–P08 er revers ikke konfliktfri (`story-3-11-gjennomforing.md` kap. 9). Forslaget er fortsatt ikke godkjent av UX-ansvarlig eller gruppen.
