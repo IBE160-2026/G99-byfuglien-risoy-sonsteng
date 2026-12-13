@@ -311,13 +311,16 @@
 - [ ] 2026-12-12 [ux-polering-story-3-11](967-2026-12-11-21-15-00-ux-polering-story-3-11.md) — Leveransesjekkliste i story-3-11-gjennomforing.md kap. 13: kritiske punkter 1–12 og 15 gjenstår (hvem/avhengigheter står i tabellen)
 - [ ] 2026-12-12 [ux-polering-story-3-11](967-2026-12-11-21-15-00-ux-polering-story-3-11.md) — Sebastian: avklar EXPERIENCE.md (gjennomgangsindikator som aria-live) mot koden
 - [ ] 2026-12-12 [ux-polering-story-3-11](967-2026-12-11-21-15-00-ux-polering-story-3-11.md) — Etter integrering: oppdatere SM-2 (#51) med 3.11 og rettede henvisninger; README steg 3–5 i #30; rekjøre NFR-6 og tilgjengelighetskontroller
-- [ ] 2026-12-13 [ux-polering-story-3-11](967-2026-12-11-21-15-00-ux-polering-story-3-11.md) — Checkpoint 1: velg A/B/C; frosset blokk forbyr endring av månedsnavigering (P01–P03)
+- [x] 2026-12-13 [ux-polering-story-3-11](967-2026-12-11-21-15-00-ux-polering-story-3-11.md) — Checkpoint 1: velg A/B/C; frosset blokk forbyr endring av månedsnavigering (P01–P03) (løst 2026-12-13)
 - [ ] 2026-12-13 [ux-polering-story-3-11](967-2026-12-11-21-15-00-ux-polering-story-3-11.md) — manuell sluttkontroll etter story-3-11-manuell-testprotokoll.md; KI-loggutkast 12. og 13.12 må kontrolleres
 - [ ] 2026-12-13 [ux-polering-story-3-11](967-2026-12-11-21-15-00-ux-polering-story-3-11.md) — Sebastian avgjør live-region for telleren i F7; review av #74/#75; #30 kolliderer mot #61-stabelen
-- [ ] 2026-12-13 [ux-polering](967-2026-12-11-21-15-00-ux-polering-story-3-11.md) — Checkpoint 1 for Story 3.11: godkjenne revidert frosset ordlyd
+- [x] 2026-12-13 [ux-polering](967-2026-12-11-21-15-00-ux-polering-story-3-11.md) — Checkpoint 1 for Story 3.11: godkjenne revidert frosset ordlyd (løst 2026-12-13)
 - [ ] 2026-12-13 [ux-polering](967-2026-12-11-21-15-00-ux-polering-story-3-11.md) — kontrollere KI-loggutkast fra 12. og 13.12
 - [ ] 2026-12-13 [ux-polering](967-2026-12-11-21-15-00-ux-polering-story-3-11.md) — #30 ny head (7ac418e) må bekreftes av Elias før merge
 - [x] 2026-12-13 [ux-polering](967-2026-12-11-21-15-00-ux-polering-story-3-11.md) — (løst 2026-12-13, #78) FR-20: avklare demo-modus-setning i meldinger ved nettfeil og intern feil
 - [ ] 2026-12-13 [ux-polering](967-2026-12-11-21-15-00-ux-polering-story-3-11.md) — #78 (FR-20): Sebastian bekrefter ordlyd, deretter merge
 - [ ] 2026-12-13 [ux-polering](967-2026-12-11-21-15-00-ux-polering-story-3-11.md) — PR #19: review og merge (ikke lukke)
 - [ ] 2026-12-13 [ux-polering](967-2026-12-11-21-15-00-ux-polering-story-3-11.md) — avtale C-5, SM-1 og SM-4 og finne innleveringsfristen
+- [ ] 2026-12-13 [ux-polering-story-3-11](967-2026-12-11-21-15-00-ux-polering-story-3-11.md) — Story 3.11: `bmad-code-review` i fersk økt mot `git diff origin/main...HEAD`
+- [ ] 2026-12-13 [ux-polering-story-3-11](967-2026-12-11-21-15-00-ux-polering-story-3-11.md) — Sebastian: EXPERIENCE.md har gammel feltmeldingsordlyd og mangler P04-unntaket (se deferred-work.md)
+- [ ] 2026-12-13 [ux-polering-story-3-11](967-2026-12-11-21-15-00-ux-polering-story-3-11.md) — KI-logg for BMAD-oppfølgingen av 3.11 (13.12) må kontrolleres før lagring
