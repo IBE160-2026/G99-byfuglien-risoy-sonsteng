@@ -211,3 +211,26 @@ Eneste konflikt: linjen(e) for 3.8/3.10/4.2/4.3 i `sprint-status.yaml` mot 3.11-
 | 13 | `date-fns` ubrukt; `*.docx binary`; `FIKTIV` på `testdata/demo/*.json`; ødelagte lenker i én KI-logg | Ønskelig | Elias (avhengigheter) / Lars | Ikke gjort |
 | 14 | Testkonfigurasjon for belastningsavhengige tester | Ønskelig | Gruppen | Kap. 11 |
 | 15 | Endelig leveransecommit definert, ingen merge før 1–12 er avklart | Kritisk | Gruppen | Ikke avklart |
+
+## 14. Samlet ferdigstilling 13.12.2026 (foreløpig)
+
+**Integrasjon:** 13 åpne PR-er flettet lokalt (`1f4ba84`, ikke pushet): typecheck, build og 99 filer / 2600 tester grønne; kjerneflyten kjørt scriptet i Chrome 159 og Edge 158 uten konsollfeil; FR-13 (20 aktiviteter i én måned, alle åpnet) bestått; foreløpig NFR-6 30/30 under 1 s (høyest 157,5 ms). Ikke menneskelig testet, ikke `main`. Kap. 13s påstand om at bare `sprint-status.yaml` kolliderer var ufullstendig: #30 kolliderer også i `README.md` mot #61-stabelen.
+
+**Ny status på `main`:** #62, #31 og #69 merget 13.12. `main` er flettet inn i denne branchen.
+
+**Nye dokumenter:** `story-3-11-checkpoint1-grunnlag.md` (merk: den frosne blokken i specen forbyr endring av månedsnavigering, som P01–P03 gjør), `story-3-11-manuell-testprotokoll.md`.
+
+**Leveransesjekklisten (kap. 13), endret status:**
+
+| # | Punkt | Status 13.12 |
+|---|---|---|
+| 2 | Lars' manuelle sluttkontroll | Protokoll klar; ikke utført |
+| 3 | BMAD for 3.11 | Godkjenningsgrunnlag klart; venter på Lars' valg A/B/C |
+| 4 | README | Forslag i PR #74 (oppå #30); venter på #30, #61 og #64 |
+| 6 | Live eval / TEKNISK-03 | SM-3 gjennomført og merget (#69); TEKNISK-03 gjenstår |
+| 7 | NFR-6 på sluttversjonen | Foreløpig grønn på integrasjonen; formell måling gjenstår |
+| 8 | SM-2 | Fylt ut (KI, foreløpig) i PR #51; signering gjenstår |
+| 11 | Sensorveiledning | Finnes ikke i repoet; intern vurdering mot kjente vekter gjort (lokalt) |
+| 13 | Småfunn | FIKTIV og `.docx`-attributt vurdert: ingen endring nødvendig; lenker rettet i PR #73; `date-fns` hos Elias |
+| 16 (ny) | Dokumentrettinger | PR #75 |
+| 17 (ny) | Årshjulet ruller sidelengs under ca. 1100 px | Kjent begrensning, ført i PR #74 |

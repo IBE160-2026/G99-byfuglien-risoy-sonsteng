@@ -1,0 +1,70 @@
+# Story 3.11 – manuell sluttkontroll (protokoll)
+
+Skrevet av Claude Code 13.12.2026. **Ingen av testene er utført.** «Forventet» er ikke et resultat: fyll inn «Resultat» selv med OK, AVVIK (beskriv) eller IKKE PRØVD. Protokollen erstatter testinstruksen i gjennomføringsdokumentet kap. 6 (som nevner NVDA; her brukes Windows Narrator). Skripts og komponenttester har kontrollert mye av flyten; her prøves det som krever øyne, ører og hender.
+
+## Før du starter
+
+| | |
+|---|---|
+| Versjon | Branch `planning/ux-polering-2026-12-11`, HEAD (siste endring i klientkoden: `1bb6fc0`). Noter commit: __________ |
+| Start | I worktreet: `npm ci` (bare første gang), `npm run demo`, åpne http://127.0.0.1:3000. Annen port: `$env:PORT=3010; npm run demo` |
+| Tom plan | Flytt `data\plan.json` til `data\plan.kopi.json` hvis den finnes |
+| Dokumenter | `testdata\TEST-01_EXREG_FROSTLYS_FIKTIV.docx` (12 forslag; nr. 3, 6, 8 og 10 har felt som må rettes). Lag en kopi med langt navn: `TEST-01_EXREG_FROSTLYS_med_svært_langt_navn_for_å_prøve_linjebryting_i_overskriften_FIKTIV.docx` (demo-modus kjenner igjen innholdet, ikke navnet) |
+| Nettleser | Edge, 100 % zoom, maksimert på 1920 × 1080. Chrome: gjenta bare B1–B4 |
+
+Tre gjennomkjøringer (A, B, C) og en kontrastmåling (D). Regn med å bruke A–C i rekkefølge uten å starte på nytt imellom.
+
+## A. Uten mus, med Narrator (Ctrl+Win+Enter av/på)
+
+| # | Gjør | Forventet | Dekker | Resultat |
+|---|---|---|---|---|
+| A1 | Tab til årsvelgeren i F1 | To stopp; leses «Forrige kalenderår, 2025» og «Neste kalenderår, 2027»; synlig oransje ramme | UX-01, P01 | |
+| A2 | Enter på «Neste kalenderår», så Enter igjen | Året skifter; fokus står på samme knapp | UX-01 | |
+| A3 | Tab til hjulet, piltaster, Enter på en måned | Månedsvisningen åpnes; overskriften får fokus og leses | FR-10, NFR-7 | |
+| A4 | Tab til «neste måned»; Enter tre ganger; så Space én gang | Fokus blir på knappen; ny måned leses **én** gang for hvert bytte; Space virker som Enter | P03 | |
+| A5 | «Til årsvisning», Tab til «Last opp dokument», Enter; velg fila med langt navn; analyser | F7 åpnes; overskriften får fokus og leses med filnavnet | P08, NFR-7 | |
+| A6 | Godkjenn forslag 1 med tastatur | Én melding «Forslag 1 er godkjent.» leses én gang; telleren oppdateres. **Noter om du savner opplesning av antallene** (avgjøres av Sebastian) | UX-09, P08 | |
+| A7 | Tab til «Neste ›», Enter | Neste ubehandlede blir aktivt; ingenting registreres; forrige melding leses ikke på nytt | P05 | |
+| A8 | Tab til «Forkast gjennomgang», Enter, Esc | Dialog leses, fokus på «Fortsett gjennomgangen»; Esc lukker uten å forkaste | FR-24 | |
+| A9 | Tab gjennom resten av F7 én gang | Alle kontroller nås, rekkefølgen er logisk, fokus er alltid synlig (også på grønn og rød knapp), ingen felle | NFR-7 | |
+
+## B. Med mus: utseende og atferd (fortsetter fra A)
+
+| # | Gjør | Forventet | Dekker | Resultat |
+|---|---|---|---|---|
+| B1 | Sammenlign års- og månedsvelgeren | Samme piltegn, størrelse og avstand | P01, P02 | |
+| B2 | Se på toppen av F7 | «Gjennomgang» og filnavnet (med ikon) på én linje eller ryddig brutt; statuslinje og tynn fremdriftslinje under; ingen sidelengs rulling; demo-merket synlig | P08 | |
+| B3 | Forslag 6: les feltene, rett ansvarsområdet, Godkjenn | Usikkert felt har stiplet ramme og «? Usikker dato – kontroller mot kilden.»; etter godkjenning viser oversikten **ikke** «? Usikker», men merknaden står ved feltet | P04, FR-21, FR-23 | |
+| B4 | Forslag 3: se Godkjenn; avvis | Godkjenn er utilgjengelig med synlig årsak; etter avvisning ingen problemmerker i oversikten | UX-02, UX-05, UX-06 | |
+| B5 | Godkjenn et forslag, velg det igjen og tøm tittelen | «Må rettes» vises; «Gå til oppsummering» blir utilgjengelig med årsak | FR-2 | |
+| B6 | Behandle alle de andre forslagene (godkjenn eller avvis) | Oppsummeringen åpnes **ikke** av seg selv mens B5-forslaget er blokkert | UX-08 | |
+| B7 | Skriv inn tittelen igjen | Oppsummeringen åpnes ikke av redigeringen alene; «Gå til oppsummering» blir tilgjengelig | UX-08 | |
+| B8 | «Gå til oppsummering» | F8 med fargede ikoner og tekst, riktige tall, kalenderår og duplikatvarsel; jevn knappeavstand | P06, P07 | |
+| B9 | «Tilbake til gjennomgangen», omgjør ett forslag | Du blir i F7; ingen automatisk overgang | UX-08 | |
+| B10 | Gå til F8, **stopp serveren (Ctrl+C)**, velg «Fullfør og lagre» | Melding «Fikk ikke svar fra appen …» og «Fikk ikke hentet planen …»; «Fullfør og lagre» utilgjengelig; valgene beholdt | NFR-4, FR-26 | |
+| B11 | Start serveren igjen, «Hent planen på nytt» | Meldingen sier at aktivitetene ikke finnes; du kan prøve på nytt | NFR-4 | |
+| B12 | Se `data\plan.json` (eller årshjulet i en ny fane) **før** du fullfører | Ingen aktiviteter er lagret ennå | FR-25, FR-26 | |
+| B13 | «Fullfør og lagre» | Årshjulet med «N aktiviteter er lagret. De gjelder 2027.»; N stemmer med B8 | FR-26, FR-27 | |
+| B14 | Gjør vinduet ca. 800 px bredt i F7 og F8 | Knapper og filnavn brytes; ingen overlapp. (Årshjulet ruller sidelengs under ca. 1100 px; det er kjent.) | P07, P08 | |
+
+## C. Alle avvist
+
+| # | Gjør | Forventet | Dekker | Resultat |
+|---|---|---|---|---|
+| C1 | Last opp TEST-01 igjen; avvis alle 12 | F8 åpnes etter det siste: «0 aktiviteter lagres · 12 forslag forkastes» | UX-08 | |
+| C2 | Se på knappene og fokus | Fokus på «Oppsummering»; «Neste ›» har ingen rolle her | P05, UX-08 | |
+| C3 | «Fullfør og lagre» | «Ingen aktiviteter ble lagret.»; planen har samme antall som før | FR-26 | |
+
+## D. Kontrast (fargeplukker, f.eks. Colour Contrast Analyser)
+
+| # | Mål | Krav | Målt | Resultat |
+|---|---|---|---|---|
+| D1 | «Godkjent», «Avvist», «Ubehandlet»-tekst mot bakgrunnen i oversikten | ≥ 4,5:1 (beregnet 7,8–8,1:1 for de fargede) | | |
+| D2 | Fremdriftslinjens ramme mot bakgrunnen | ≥ 3:1 | | |
+| D3 | Fokusring mot hvit og mot grått panel | ≥ 3:1 (beregnet 4,59 og 4,20) | | |
+| D4 | Tekst på Godkjenn-knappen; rød tekst på Avvis | ≥ 4,5:1 | | |
+| D5 | Projektor eller storskjerm, hvis tilgjengelig | Lesbart fra bakerste plass | | |
+
+## Etter testen
+
+Noter dato, nettleser med versjon, commit og hvem som testet. AVVIK føres i `story-3-11-gjennomforing.md`. Resultatene skal ikke fylles inn av en KI-agent ut fra forventningene.
