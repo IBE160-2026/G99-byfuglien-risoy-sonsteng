@@ -396,3 +396,12 @@
   summary: EXPERIENCE.md har fortsatt «? Kontroller:» og «! Må rettes: Ugyldig – …», og to beskrivelser av forslagsoversikten nevner ikke at godkjente forslag ikke viser «? Usikker» (medium).
   evidence: Koden følger UX-02 og P04. UX-ordlyd eies av Sebastian; motsetninger mellom artefakter rettes etter AGENTS.md, ikke stille i en story.
 
+
+## Intern UX-observasjon fra Safari-gjennomgangen (2026-12-12): mulig v2-forbedring
+
+**Skille:** dette er en *intern UX-observasjon* fra Elias under den interne Safari-stikkprøven (`docs/testplan/safari-stikkprove-2026-12-12.md`). Den er **ikke** et funn fra de eksterne brukertestene (SM-1, C-5, SM-4) og skal ikke føres sammen med dem. Funn fra de eksterne testene føres i sine egne dokumenter. Ingen brukertest har prøvd forslaget.
+
+- source_spec: `docs/testplan/safari-stikkprove-2026-12-12.md`
+  summary: Elias foreslår at topplinjen flyttes til en venstrestilt sidemeny med faner (Årshjul, Aktivitetsoversikt, Filoversikt) som mulig v2-forbedring (low, intern UX-observasjon).
+  evidence: Observasjon under gjennomgangen i Safari 18.6 (macOS Ventura 13.7.8); ikke et testresultat og ikke knyttet til S-01–S-06. Funksjonsfrysen gjelder, og forslaget er ikke et krav i PRD eller `epics.md`. Merknad (KI-agent, ikke Elias): «Aktivitetsoversikt» og «Filoversikt» finnes ikke som egne visninger i v1 (F1–F8), og v1 lagrer ikke opplastede dokumenter, så en filoversikt forutsetter en egen beslutning om lagring av dokumenter. Vurderes av UX-ansvarlig (Sebastian) ved en eventuell v2; ingen endring i v1.
+  status: Åpen, utsatt til v2.
