@@ -77,7 +77,7 @@ Testplanen avsnitt 8. Generert 2026-12-08 fra `epics.md`, `sprint-status.yaml` o
 | C-7 | Dokument, tekst og kildeutdrag lagres ikke | 3.3a, 3.7a, 3.7b | Oppfylt (automatisk) | |
 | C-8 | Brukergrensesnitt på norsk bokmål | 1.1 | Krever menneske | |
 
-**Sum (48 krav):** Oppfylt (automatisk) 36, Oppfylt (auto + menneske) 1, Delvis 9, Krever menneske 2, Ikke verifisert 0, Avvik 0. «Avvik 0» gjelder PRD-kravene; kjente avvik fra story-kriterier og repo-regler står i avsnitt 5.
+**Sum (48 krav):** Oppfylt (automatisk) 37, Oppfylt (auto + menneske) 1, Delvis 8, Krever menneske 2, Ikke verifisert 0, Avvik 0. «Avvik 0» gjelder PRD-kravene; kjente avvik fra story-kriterier og repo-regler står i avsnitt 5.
 
 ## 4. Bevis per krav
 
