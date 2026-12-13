@@ -132,3 +132,5 @@
 - [ ] 2026-12-09 [kveld-og-natt](981-2026-12-09-07-30-00-kveld-og-natt-pr-stabel-og-3-8.md) — bmad-code-review og manuell fokus-/skjermleser-sjekk av Story 3.8
 - [ ] 2026-12-09 [kveld-og-natt](981-2026-12-09-07-30-00-kveld-og-natt-pr-stabel-og-3-8.md) — Elias godkjenner kostnad/modell for live `npm run eval`; Lars publiserer eval-fasit v0.3
 - [ ] 2026-12-09 [kveld-og-natt](981-2026-12-09-07-30-00-kveld-og-natt-pr-stabel-og-3-8.md) — KI-loggutkast for natten (`/tmp/ki-logg-utkast-2026-12-09-natt.md`) må kontrolleres før lagring
+- [ ] 2026-12-11 [story-4-2-klientfrist-130s](980-2026-12-11-15-00-00-story-4-2-klientfrist-130s.md) — annet gruppemedlem kontrollerer KI-loggen og gjør code review av `feat/4-2-klientfrist-130s` før merge
+- [ ] 2026-12-11 [story-4-2-klientfrist-130s](980-2026-12-11-15-00-00-story-4-2-klientfrist-130s.md) — manuell kontroll av analyse mot ekte modell (spec 4.2) og vurdering av ukommitterte endringer fra annen økt på `feat/4-2-klientfrist-og-4-3-restrisiko`
