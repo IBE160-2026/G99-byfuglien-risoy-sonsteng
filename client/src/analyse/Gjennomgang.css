@@ -13,11 +13,14 @@
 }
 
 .gjennomgang__soner--tre {
-  grid-template-columns: minmax(260px, 340fr) minmax(0, 760fr) minmax(0, 756fr);
+  /* The form zone never gets narrower than the date picker (about 342 px) plus the zone padding, and the source zone
+     keeps room for its text. Below that the page scrolls sideways, as the year wheel already does under about
+     1100 px; the zones never paint over each other (Story 3.11, B14). */
+  grid-template-columns: minmax(260px, 340fr) minmax(400px, 760fr) minmax(260px, 756fr);
 }
 
 .gjennomgang__soner--to {
-  grid-template-columns: minmax(0, 940fr) minmax(0, 932fr);
+  grid-template-columns: minmax(400px, 940fr) minmax(260px, 932fr);
 }
 
 .gjennomgang__sone {
