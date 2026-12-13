@@ -276,3 +276,8 @@ Lars Tellef Risøy gjennomførte hoveddelen av den manuelle sluttkontrollen og b
 ## Tillegg 2026-12-13: status etter gjennomføring
 
 Story 3.11 er implementert på branchen (PR #64, utkast), og `epics.md`, `DESIGN.md` og `EXPERIENCE.md` er endret der. Utsagnene over om at dette «ikke [er] gjort», og at revers av C6 er konfliktfri (§7.2), gjelder tidspunktet forslaget ble skrevet. Etter P01–P08 er revers ikke konfliktfri (`story-3-11-gjennomforing.md` kap. 9). Forslaget er fortsatt ikke godkjent av UX-ansvarlig eller gruppen.
+
+## Tillegg 2026-12-13: intensjonen utvides til P01–P08 (etter implementering)
+
+Lars Tellef Risøy valgte 13.12 at P01–P08 innarbeides i Story 3.11 (alternativ A). Dette er en **etterfølgende endring av intensjonen**: P01–P08 var allerede implementert, og specen ble skrevet etter implementeringen. P01–P03 endrer månedsnavigeringen, som den frosne blokken i specen utelukket; ny ordlyd står i `story-3-11-checkpoint1-grunnlag.md` §3 og påføres først ved Checkpoint 1. Sebastians beslutninger B1–B3 (UX-godkjenning med forbehold om sluttverifikasjon, støtte til UX-08 og Story 3.11, støtte til alternativ A) står i kommentar på PR #64. Gruppevedtak er ikke fattet, og Checkpoint 1 er ikke passert. Ingen nytt endringsforslag er opprettet; dette tillegget utfyller forslaget.
+

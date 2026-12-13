@@ -23,7 +23,7 @@ Skranken ble skrevet etterskuddsvis (12.12) og gjengir avgrensningen for UX-01�
 
 ## 3. Revidert frosset blokk: gammel og ny ordlyd (forslag til godkjenning, ikke påført)
 
-Du har 13.12 godkjent **alternativ A som retning** (D8). Det er ikke en godkjenning av Checkpoint 1 eller av teksten under.
+Lars valgte 13.12 **alternativ A** og **godkjente ordlyden under, med presiseringen i 3.3, som grunnlag for behandlingen ved Checkpoint 1**. Det er ikke en passering av Checkpoint 1: den skjer i `bmad-build`.
 
 ### 3.1 Intent › Problem
 
@@ -41,9 +41,9 @@ Du har 13.12 godkjent **alternativ A som retning** (D8). Det er ikke en godkjenn
 
 **Gammel:** «… ny kontroll for direkte årsvalg; endring av månedsnavigering; automatisk lagring; …»
 
-**Ny:** «… ny kontroll for direkte årsvalg; endring av månedsnavigeringen utover (a) samme piltegn og knappestruktur som i årsvelgeren (P01–P02) og (b) at fokus blir stående på knappen etter månedsbytte, med ny måned meldt i en usynlig live-region (P03) – månedsrekkefølge, årsskifte, hvor man kan navigere, tastaturbetjening og «← Til årshjulet» er uendret; automatisk lagring; …»
+**Ny:** «… ny kontroll for direkte årsvalg; endring av månedsnavigeringen utover (a) samme piltegn og knappestruktur som i årsvelgeren (P01–P02) og (b) at fokus blir stående på knappen etter månedsbytte, med ny måned meldt i en usynlig live-region (P03) – månedsrekkefølge, årsskifte, hvor man kan navigere og «← Til årshjulet» er uendret, og tastaturbetjeningen er uendret utover den beskrevne fokusendringen i (b); automatisk lagring; …»
 
-Resten av «Never» og hele «Always» står uendret.
+Resten av «Never» og hele «Always» står uendret. **Presisering (Lars 13.12):** alle tidligere krav om individuell godkjenning, validering, kildeverifisering og eksplisitt fullføring og lagring gjelder uendret. Denne setningen legges til sist i «Always».
 
 ### 3.4 I/O & Edge-Case Matrix
 
@@ -91,6 +91,14 @@ Checkpoint 1 kan passeres før de andre godkjenningene, men storyen kan ikke bli
 | B | Godkjenn blokken for UX-01…UX-09 og registrer P01–P08 som egen oppfølging | Krever ny nøkkel i `epics.md` og sprintplanen. Det er en endring av backloggen og krever gruppens godkjenning |
 | C | Avvis hele eller deler | Koden reverseres. UX-08 kan reverseres, men ikke konfliktfritt (gjennomføringsdokumentet kap. 9) |
 
+## 4A. Status for godkjenninger 13.12
+
+| Fra | Hva | Kilde |
+|---|---|---|
+| Lars | Alternativ A og ordlyden som grunnlag for Checkpoint 1 | instruks i Claude-økten 13.12 |
+| Sebastian (UX) | B1: godkjenner UX-01–09 og P01–P08 **med forbehold om sluttverifikasjon**; B2: støtter UX-08 og Story 3.11 som sitt bidrag til gruppevedtaket; B3: støtter alternativ A | [kommentar på PR #64](https://github.com/IBE160-2026/G99-byfuglien-risoy-sonsteng/pull/64), 13.12 kl. 13:27 UTC, skrevet med KI på hans vegne |
+| Gruppen | **Ikke fattet.** Sebastians støtte er én stemme; Lars' og Elias' standpunkt til gruppevedtaket er ikke ført her | – |
+
 ## 5. Konsekvenser
 
 | Område | Konsekvens | Hvem avgjør |
@@ -121,9 +129,9 @@ Lim inn i en fersk økt:
 ```text
 Story 3.11 (hele nøkkelen: 3-11-ux-polering-av-kjerneflyten), branch planning/ux-polering-2026-12-11.
 Les _bmad-output/implementation-artifacts/story-3-11-checkpoint1-grunnlag.md.
-Mitt valg 13.12: alternativ A (retning). Checkpoint 1 er ikke passert.
+13.12: alternativ A og ordlyden i avsnitt 3 er godkjent som grunnlag. Checkpoint 1 er ikke passert.
 Kjør bmad-build. Implementasjonen finnes allerede og skal ikke gjøres på nytt: vis meg
-den frosne blokken med ny ordlyd fra avsnitt 3 (3.1–3.4) ved Checkpoint 1 og vent på svaret mitt.
+den frosne blokken med ny ordlyd fra avsnitt 3 (3.1–3.4, inkludert presiseringen) ved Checkpoint 1 og vent på svaret mitt.
 Legg til i prosessavviket over blokken (ikke erstatt): «13.12.2026: Lars valgte alternativ A; intensjonen ble utvidet til P01–P08 etter implementering.»
 Kontroller deretter hvert akseptansekriterium mot koden. Dokumenter at dette skjer etter
 implementasjonen. Ikke sett status for hånd, ikke merge.
