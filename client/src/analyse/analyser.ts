@@ -5,16 +5,17 @@
  * the call is aborted and the outcome is the same as for ANALYSIS_TIMEOUT.
  */
 import { AnalyzeResponse, FeilSvar, FILNAVN_HEADER, type Aktivitetsforslag } from '../../../shared/api';
-import { ANALYSEMELDINGER, type Feilkode } from '../../../shared/feilkoder';
+import { ANALYSEMELDINGER, DEMO_SETNING, type Feilkode } from '../../../shared/feilkoder';
 import { ANALYSIS_CLIENT_WAIT_MS } from '../../../shared/grenser';
 
-/** Approved wording 6a (Sebastian Byfuglien 2026-12-06): fetch was rejected. */
-export const MELDING_INGEN_FORBINDELSE =
-  'Analysen kunne ikke fullføres fordi appen ikke fikk kontakt med serveren. Kontroller at appen kjører, og prøv igjen. Planen er uendret.';
+/**
+ * Approved wording 6a and 6b (Sebastian Byfuglien 2026-12-06). The demo sentence (approved 2026-11-22)
+ * was added to both on 2026-12-13 because FR-20 requires it whenever the analysis fails; awaits UX review.
+ */
+export const MELDING_INGEN_FORBINDELSE = `Analysen kunne ikke fullføres fordi appen ikke fikk kontakt med serveren. Kontroller at appen kjører, og prøv igjen. Planen er uendret. ${DEMO_SETNING}`;
 
 /** Approved wording 6b (Sebastian Byfuglien 2026-12-06): the server answered, but not in a form we can read. */
-export const MELDING_UGYLDIG_SVAR =
-  'Analysen kunne ikke fullføres fordi svaret fra serveren ikke kunne leses. Prøv igjen. Planen er uendret.';
+export const MELDING_UGYLDIG_SVAR = `Analysen kunne ikke fullføres fordi svaret fra serveren ikke kunne leses. Prøv igjen. Planen er uendret. ${DEMO_SETNING}`;
 
 export type Analyseutfall =
   | { utfall: 'forslag'; demoMode: boolean; forslag: Aktivitetsforslag[] }
@@ -85,7 +86,9 @@ export async function analyserDokument(fil: File): Promise<Analyseutfall> {
   }
   const feil = FeilSvar.safeParse(kropp);
   if (!svar.ok && feil.success) {
-    return { utfall: 'feil', kode: feil.data.code, melding: feil.data.message };
+    const { code, message } = feil.data;
+    // An unexpected server error is also a failed analysis (FR-20); the server message is shared with other endpoints.
+    return { utfall: 'feil', kode: code, melding: code === 'INTERNAL_ERROR' ? `${message} ${DEMO_SETNING}` : message };
   }
   return UGYLDIG;
 }
