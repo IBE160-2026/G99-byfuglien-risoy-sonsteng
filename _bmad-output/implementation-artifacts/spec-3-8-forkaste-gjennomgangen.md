@@ -47,7 +47,7 @@ context: []
 - [x] Når 3.6 er inne: gjennomgangen forkastes også etter navigasjon til F1/F2, og indikatoren forsvinner (`ForkastIApp.test.tsx`, «etter et besøk i F1»)
 - [x] Når 3.5 er inne: endringer i forslag ligger i samme tilstand og tømmes (`ForkastIApp.test.tsx`, «etter redigering og godkjenning»)
 - [x] Manuelt (Sebastian eller Elias): synlig fokus, utseende og skjermleser i Edge (A1 verifisert 11.12 med 3G-profil og Narrator; endelig UX-godkjenning av #58 ført av Lars, muntlig delegert fra Sebastian)
-- [x] `bmad-code-review` i en fersk økt (delta-review av 3.8-delen i #58 av Elias 10.–11.12; godkjent 2026-12-11)
+- [ ] `bmad-code-review` i en fersk økt, uavhengig av forfatteren (delta-review av 3.8-delen i #58 er gjort av Elias 10.–11.12 og godkjent av ham 2026-12-11, men Story 3.8 står som `review` i `sprint-status.yaml` til en uavhengig review og de øvrige kvalitetsportene er oppfylt)
 
 ## Valg som må bekreftes
 
