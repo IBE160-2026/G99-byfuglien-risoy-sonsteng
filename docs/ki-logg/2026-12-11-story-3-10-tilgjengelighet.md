@@ -130,3 +130,46 @@ Agentresultater er ført med egne koder (`AM`, `AF`) og aldri som menneskelig `B
 ## Kontroll og avvik (valgfri)
 
 Elias godkjente PR-en 12.12 på `a1605da`. Se `.logs/lars-tellef-risoy/968-2026-12-11-samlet-ferdigstilling-58-a1.md`.
+
+## Tillegg 13.12.2026: beslutninger og resultater fra denne økten
+
+Ordrette meldinger fra Lars 13.12.2026 (lokal samtalehistorikk; tidspunkt ikke hentet):
+
+> Fortsett selvstendig under eksisterende gjennomføringsmandat. Jeg ønsker nå at du kommer så langt som mulig før neste samlede menneskelige kontroll.
+>
+> Jeg autoriserer følgende:
+>
+> - Elias' tidligere godkjenning av #62 kan legges til grunn dersom dokumentasjonsendringene ikke inneholder nye faglige beslutninger og kvalitetsportene tillater det.
+> - #62 skal squash-merges når KI-loggen er godkjent. Kontroller først at de utilsiktet committede rådatafilene ikke inneholder sensitiv informasjon, og at nødvendige testbevis er bevart.
+> - Bruk eksplisitte filstier ved staging fremfor git add -A.
+>
+> Fortsett deretter med alt tilgjengelig arbeid, særlig:
+>
+> - Undersøk de åtte testfeilene fra Epic 2 og gjennomfør manglende obligatorisk build.
+> - Følg opp dokumentasjonsfunnene for 2.2 og 2.4.
+> - Avklar om K6/F5-09 dekker funnet for 2.6, og om Safari S-04 er obligatorisk.
+> [...]
+
+> Jeg beslutter følgende:
+>
+> - Elias' tidligere godkjenning av #62 legges til grunn.
+> - Håndteringen av rådatafilene og squash-merge av #62 godkjennes.
+> - Jeg godkjenner 1.3 som done forutsatt verifiserte akseptansekriterier, oppfylte kvalitetsporter og Elias' bekreftelse.
+> - Jeg anbefaler at em-breddene i 2.1 beholdes som dokumentert avvik. Sebastian tar beslutningen.
+> - K6/F5-09 godkjennes som testbevis for 2.6 dersom de dekker nøyaktig samme scenario.
+> - Ustabile testkjøringer dokumenteres uten kodeendring. Belastning skal omtales som sannsynlig, ikke bekreftet årsak.
+> - Min tidligere vurdering av restrisikoene i #67 opprettholdes.
+> - Safari S-04 kan stå som dokumentert begrensning dersom gjeldende krav og testplan tillater det.
+>
+> Rett de tre brutte dokumentasjonslenkene dersom riktige mål kan identifiseres. Ikke konstruer manglende dokumentasjon.
+>
+> Vis deretter alle fem KI-loggene samlet og i sin helhet, inkludert ordrette prompter. Ikke henvis til tidligere visninger. Oppdater loggene med relevante faktiske beslutninger og resultater fra denne økten.
+>
+> Jeg skal gjennomføre én samlet menneskelig kontroll og godkjenning, slik at du deretter kan ferdigstille flest mulig PR-er uten nye stopp.
+>
+> Eksisterende gjennomføringsmandat og funksjonsfrys gjelder fortsatt.
+
+- **Elias' godkjenning:** Elias godkjente PR #31 (`APPROVED`) på `a1605da` etter at de fire funnene var rettet; han peker til Safari-stikkprøven i #71 (`docs/testplan/safari-stikkprove-2026-12-12.md`). Denne KI-logg-filen (commit `afe9591`) kom etter hans godkjenning.
+- **K6/F5-09 og 2.6:** sjekklisten fører K6 («fokusring på månedsoverskriften etter sletting med tastatur», Chrome, bestått, F5-09) og F5-09 (slett fra rutenett og dagsoversikt; B, Lars, 11.12, Chrome 159.0.8154.58, viewport ikke registrert). Lars godkjenner K6/F5-09 som bevis for Story 2.6 dersom de dekker nøyaktig samme scenario; sammenligningen er ført i Epic 2-loggen (#72).
+- **Safari S-04:** Lars lar S-04 stå som dokumentert begrensning dersom krav og testplan tillater det. Sjekklisten fører Safari som ikke kjørt (Mac mangler); dette er ikke endret.
+- Ingen kodeendring.
