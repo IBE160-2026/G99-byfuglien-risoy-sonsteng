@@ -65,6 +65,10 @@ Tre gjennomkjøringer (A, B, C) og en kontrastmåling (D). Regn med å bruke A�
 | D4 | Tekst på Godkjenn-knappen; rød tekst på Avvis | ≥ 4,5:1 | | |
 | D5 | Projektor eller storskjerm, hvis tilgjengelig | Lesbart fra bakerste plass | | |
 
+## E. SM-2-tester som ikke dekkes av A–D (kjøres på endelig `main`)
+
+Testene E1–E10 står med handling, forventet resultat og godkjenner i `docs/testplan/sm2-kryssliste.md` §8 (PR #51). De gjentas ikke her. Kjør dem etter at PR-ene er merget, så de ikke må tas to ganger.
+
 ## Etter testen
 
 Noter dato, nettleser med versjon, commit og hvem som testet. AVVIK føres i `story-3-11-gjennomforing.md`. Resultatene skal ikke fylles inn av en KI-agent ut fra forventningene.
