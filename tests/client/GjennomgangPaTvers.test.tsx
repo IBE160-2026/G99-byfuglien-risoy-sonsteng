@@ -192,6 +192,24 @@ describe('teller og hjul', () => {
     expect(etter).toEqual(for_);
   });
 
+  it('månedsvisningen (F2) er uendret av godkjente forslag, og ingen ny plan hentes', async () => {
+    await tilF7([forslag(1, 'A')]);
+    const planKall = () => fetchMock.mock.calls.filter(([url]) => url === '/api/plan').length;
+    fireEvent.click(tilArshjulet());
+    fireEvent.click(within(screen.getByRole('application')).getAllByRole('button')[2]!);
+    const hovedinnhold = () => screen.getByRole('main').textContent;
+    const for_ = hovedinnhold();
+    expect(for_).toMatch(/\S/);
+    expect(screen.queryByRole('application')).toBeNull(); // the month view, not the wheel
+    const planKallFor = planKall();
+    fireEvent.click(gaTil());
+    fireEvent.click(screen.getByRole('button', { name: 'Godkjenn' }));
+    fireEvent.click(tilArshjulet());
+    fireEvent.click(within(screen.getByRole('application')).getAllByRole('button')[2]!);
+    expect(hovedinnhold()).toBe(for_);
+    expect(planKall()).toBe(planKallFor);
+  });
+
   it('årsbytte i F1 påvirker ikke gjennomgangen', async () => {
     await tilF7();
     fireEvent.click(screen.getByRole('button', { name: 'Avvis' }));
@@ -214,8 +232,9 @@ describe('opplasting under gjennomgang', () => {
     expect(arsak.textContent).toBe(ARSAK);
     knapp.focus();
     expect(document.activeElement).toBe(knapp);
+    // A native button turns Enter and Space into a click, so the click covers the keyboard too;
+    // jsdom does not make that translation, and user-event is not installed (review 2026-12-13).
     fireEvent.click(knapp);
-    fireEvent.keyDown(knapp, { key: 'Enter' });
     expect(screen.queryByRole('dialog')).toBeNull();
     expect(analysekall()).toHaveLength(1);
   });
@@ -223,6 +242,8 @@ describe('opplasting under gjennomgang', () => {
 
 describe('ingen lagring', () => {
   it('ingen kall til /api/activities, /api/review/commit eller ny /api/analyze, og ingenting i nettleserlagring', async () => {
+    const indexedDb = { open: vi.fn(), deleteDatabase: vi.fn() };
+    vi.stubGlobal('indexedDB', indexedDb);
     await tilF7();
     fireEvent.click(screen.getByRole('button', { name: 'Godkjenn' }));
     fireEvent.click(tilArshjulet());
@@ -232,6 +253,8 @@ describe('ingen lagring', () => {
     expect(skrivekall()).toHaveLength(0);
     expect(analysekall()).toHaveLength(1);
     for (const spion of lagringsspioner) expect(spion).not.toHaveBeenCalled();
+    expect(indexedDb.open).not.toHaveBeenCalled();
+    expect(indexedDb.deleteDatabase).not.toHaveBeenCalled();
   });
 
   it('ny montering av App gir ingen gjennomgang, ingen indikator og tilgjengelig «Last opp dokument»', async () => {
