@@ -4,7 +4,7 @@
 
 - **Deltakere:** Lars Tellef Risøy (ordre og godkjenning); Elias Wahlquist Sønsteng (uavhengig review og godkjenning av PR-en, se under)
 - **KI-verktøy:** Claude Code (Claude Sonnet 5.5)
-- **Kontrollert av:** IKKE KONTROLLERT
+- **Kontrollert av:** Lars Tellef Risøy, 13.12.2026 (godkjent uten ytterligere endringer). Registrert av Claude Code etter Lars' uttrykkelige instruks; uavhengig PR-godkjenning av annet gruppemedlem gjelder separat.
 
 ## Oppgave
 
