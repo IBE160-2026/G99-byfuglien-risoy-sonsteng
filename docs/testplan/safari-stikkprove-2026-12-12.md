@@ -13,7 +13,10 @@ Punkt-ID-ene S-01–S-06 er de samme som i avsnitt 8 («Stikkprøve i Firefox og
 | Nettleser | Safari 18.6 (`18621.3.11.19.1, 18621`) |
 | Operativsystem og maskin | macOS Ventura 13.7.8, MacBook Pro 13-tommers (2017) |
 | Startmåte | Lokalt med `npm run demo` (demo-modus, ingen API-nøkkel, ingen språkmodell) |
-| Commit, Node.js-versjon, viewport og skalering | Ikke notert under stikkprøven. Fylles inn av Elias hvis de er kjent; ellers står de som ikke notert. |
+| Grunncommit | `adf6149` («Merge pull request #68 …»), avlest 2026-12-13 med `git merge-base` mellom denne branchen (før merge av `origin/main` 13.12) og `origin/main`. Ikke notert under selve stikkprøven; dokumentasjonsendringene på denne branchen endrer ingen kode. |
+| Node.js-versjon | v24.22.3, avlest 2026-12-13 med `node -v` på samme Mac. Ikke notert under selve stikkprøven. |
+| Viewport | Standard skrivebordsvindu på MacBook Pro 13" (oppgitt av Elias; ikke målt i piksler) |
+| Skalering | Ikke notert |
 | Skjermbilder og rådata | Ingen lagret i repoet |
 
 ## Resultat
@@ -25,18 +28,17 @@ Punkt-ID-ene S-01–S-06 er de samme som i avsnitt 8 («Stikkprøve i Firefox og
 | S-03 | Opprette, redigere og slette aktivitet | **Godkjent** | Aktiviteten «Test» (`18.12.2026–18.03.2028`, kategori `Ø`) ble opprettet, redigert og deretter slettet. Statusbanneret «Test er slettet.» vistes, og månedsvisning og årshjul ble oppdatert umiddelbart. |
 | S-04 | Dokumentgjennomgang og fullføring i demo-modus (F6–F8) | **Ikke gjennomført** | Bare macOS-filvelgeren ble åpnet ved «Last opp dokument». Opplasting, analyse, gjennomgang og fullføring er ikke prøvd i Safari. |
 | S-05 | Fokusring ved klikk og navigasjon | **Godkjent** | Tydelig fokusmarkering på knapper og skjemafelter. |
-| S-06 | Datovelger i Safari | **Godkjent** | Kalendervelgeren under startdato («Desember 2026») åpner seg ryddig inni modalen, med riktig ukedagsoppsett og datomarkering. Uten avvik. |
+| S-06 | Datovelger i Safari | **Godkjent** | Kalendervelgeren under startdato («Desember 2026») åpner seg ryddig inni modalen, med riktig ukedagsoppsett og datomarkering. Uten avvik. Presisert av Elias 2026-12-13: datovelgeren ble stående åpen ved klikk på kalenderknappen med mus/styreflate, og lot ham velge dato uten feil. |
 
-Ingen avvik ble rapportert i de fem punktene som er gjennomført. Ingen sidefeil, konsollmeldinger eller nettverksfeil er notert; det er heller ikke sagt at konsollen ble åpnet.
+Ingen avvik ble rapportert i de fem punktene som er gjennomført. S-04 er akseptert som dokumentert begrensning (Lars Tellef Risøy, 2026-12-13); den er ikke prøvd i Safari og er ikke ført som bestått. Ingen sidefeil, konsollmeldinger eller nettverksfeil er notert; det er heller ikke sagt at konsollen ble åpnet.
 
 ## Ikke eksplisitt dekket av rapporten
 
-Rapporten sier ikke noe om disse delene av punktene i sjekklisten (#31 avsnitt 8). De er **ikke** ført som bestått, og kan føres hvis Elias bekrefter dem:
+Rapporten sier ikke noe om disse delene av punktene i sjekklisten (#31 avsnitt 8). De er **ikke** ført som bestått, og kan føres hvis Elias bekrefter dem. (S-06 var opprinnelig også med her; Elias presiserte 13.12 at velgeren ble stående åpen ved museklikk, se resultattabellen.)
 
 - **S-01:** tastaturnavigasjon i hjulet (piltaster, Home og End). Rapporten dekker utseende, tilgjengelighet og respons, ikke hjulets tastaturoppførsel.
 - **S-02:** dagsoversikten med «+N flere». Det er ikke notert at en dag med flere enn to aktiviteter ble prøvd.
 - **S-05:** at fokusringen vises ved tastatur og **ikke** ved museklikk (forventet resultat i #31). Rapporten sier «tydelig fokusmarkering på knapper og skjemafelter» uten å skille mellom tastatur og mus. Safaris egen innstilling for Tab til knapper er ikke notert.
-- **S-06:** at datovelgeren blir stående åpen når knappen klikkes med mus mens fokus står i «Startdato» (det utsatte funnet i #31). Rapporten sier at velgeren åpner seg ryddig, ikke om den ble stående.
 
 ## Begrensninger
 

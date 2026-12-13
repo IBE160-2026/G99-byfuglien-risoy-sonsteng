@@ -2,7 +2,7 @@
 
 - **Deltakere:** Elias Wahlquist Sønsteng
 - **KI-verktøy:** Claude Code (Claude Sonnet 5.5)
-- **Kontrollert av:** IKKE KONTROLLERT
+- **Kontrollert av:** Lars Tellef Risøy, 13.12.2026
 
 ## Oppgave
 
@@ -85,3 +85,7 @@ Sluttspurt før levering av Sambandet v1 (funksjonsfrys, ingen nye modelltester 
 ## Kontroll og avvik (valgfri)
 
 Ingen menneskelig kontroll er gjort ennå. Safari-resultatene må leses gjennom av et annet gruppemedlem før PR-en godkjennes.
+
+## Oppdatering 13.12.2026
+
+Lars Tellef Risøy har kontrollert og godkjent denne loggen. Etter hans beslutning er S-04 akseptert som dokumentert begrensning og Sonnet 5.5 endelig godkjent. I `docs/testplan/safari-stikkprove-2026-12-12.md` er miljøopplysningene supplert: Node-versjon (`node -v`) og grunncommit (`git merge-base`) er avlest fra miljøet 13.12 og er merket som avlest etter stikkprøven, viewport er oppgitt av Elias, og S-06 er presisert etter Elias' bekreftelse (datovelgeren ble stående åpen ved museklikk). Forbeholdet under S-05 (tastatur- versus museklikkfokus) er beholdt. Ingen ny Safari-test er gjort.
