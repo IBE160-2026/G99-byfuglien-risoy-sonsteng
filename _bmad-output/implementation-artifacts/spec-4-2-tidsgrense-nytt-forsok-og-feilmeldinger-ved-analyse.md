@@ -2,7 +2,7 @@
 title: 'Story 4.2: Tidsgrense, nytt forsøk og feilmeldinger ved analyse'
 type: 'feature'
 created: '2026-12-05'
-status: 'done'
+status: 'review'
 route: 'dispatch'
 review_loop_iteration: 0
 baseline_commit: '58c77cd041df21c9af829d39ff3618160ad576be'
