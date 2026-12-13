@@ -111,3 +111,7 @@ Avvik fra prompten, begrunnet:
 - Ingen betalte API-kall, ingen live `npm run eval`, ingen kjøring av `TEKNISK-03` mot ekte modell (AC7 gjenstår).
 - Review av #62: tabellen med 30 målinger er maskinelt sammenlignet med de to JSON-oppsummeringene (0 avvik, høyeste verdier regnet om).
 - Review av #63 og #30: lest og kontrollert mot `main`; ingen tester kjørt (bare dokumentasjon).
+
+## Oppdatering 13.12.2026
+
+Etter Lars' støtte (kommentar på #67, 12.12) er ordlyden i `deferred-work.md` og spec 4.3 skjerpet i Elias' økt med Claude Code (Claude Sonnet 5.5): de tre punktene står nå som «foreslått, ikke vedtatt» med Lars' støtte og hans to presiseringer, og en tabell i spec 4.3 viser at gruppebekreftelse ikke er gitt (Elias, Sebastian og Lars bekrefter i #67 eller fører navn og dato i specen). Doble `status:`-linjer i `deferred-work.md` er rettet (den eldre linjen heter nå `historikk:`), og `sprint-status.yaml` er flettet med #61 (3-7b `review`, 3-8 `review`). Ingen kodeendring. Loggen er fortsatt **ikke kontrollert**.

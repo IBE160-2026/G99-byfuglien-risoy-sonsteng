@@ -111,11 +111,21 @@ De tre åpne punktene i `deferred-work.md` er avklart i den filen (2026-12-11): 
 
 ### Restrisikopunkter: formell konklusjon (2026-12-11)
 
-Gjennomgått av Elias med KI-agent (Claude Code) under funksjonsfrys; ingen kodeendring. Konklusjonene og begrunnelsene står i `deferred-work.md` og er et forslag som må bekreftes av gruppen (arkitektur: Elias). De tre punktene er førstegangs akseptert som restrisiko i v1, og ingen av dem blokkerer `done` for 4.3.
+Gjennomgått av Elias med KI-agent (Claude Code) under funksjonsfrys; ingen kodeendring. Konklusjonene og begrunnelsene står i `deferred-work.md`.
 
-- **PDF-størrelsesgrense: akseptert restrisiko i v1.** `.docx` er lukket med egne grenser for utpakket størrelse (`MAX_DOCX_UNPACKED_BYTES`, `MAX_DOCX_TAGS`, `MAX_DOCX_MARKUP`). For PDF gjelder `MAX_FILE_BYTES` (10 MiB), `MAX_TEXT_CHARS` (100 000 tegn), analysefristen på 120 s og sperren mot parallelle analyser (AD-8). Ingen PDF med uforholdsmessig minnebruk er påvist, men det er heller ikke målt. Avgrenset konsekvens: lokal app med én bruker, feil og omstart, ingen datalekkasje, planen uendret. En grense for PDF krever ny feilkode og dermed `bmad-correct-course`.
-- **`behandleSvar`-grense: ingen ekstra grense i v1.** Målt under 0,4 s på 200 forslag med opptil 20 utdrag hver mot en tekst på `MAX_TEXT_CHARS`. Råsvaret er begrenset av `max_tokens` (16 000) og inputet av `MAX_TEXT_CHARS` og `MAX_FILE_BYTES`; alle verdier og utdrag valideres uansett. Tas opp på nytt hvis `max_tokens` økes vesentlig.
-- **`AbortSignal` i uttrekket: akseptert restrisiko i v1.** Verken mammoth eller unpdf tar `AbortSignal`. Fristen gir `ANALYSIS_TIMEOUT` også under uttrekket, leverandøren kalles ikke etter fristen, sperren holdes til uttrekket er ferdig (`ANALYSIS_BUSY`), og planen er uendret. Et hengende uttrekk krever omstart av appen. Egen tråd eller prosess for uttrekket ville vært ny funksjonalitet.
+**Beslutningsstatus: foreslått, ikke vedtatt.** De tre punktene er forslag om å akseptere restrisiko i v1. Lars støtter dem (kommentar på #67, 2026-12-12) forutsatt gruppebekreftelse og at vedtatte krav ikke brytes, og har bedt om to presiseringer, som er tatt inn under og i `deferred-work.md`: (1) fil- og tokenbegrensningene begrenser ikke nødvendigvis utpakket PDF-innhold eller arbeidet uttrekket gjør (en liten fil kan gi mye utpakket innhold, og tekstgrensen avviser først etter uttrekket); (2) analysefristen garanterer ikke avbrudd av synkront arbeid (tidtakeren kan utsettes mens uttrekket kjører, og verken mammoth eller unpdf tar `AbortSignal`), og sperren (AD-8) og at leverandøren ikke kalles etter fristen avgrenser konsekvensen.
+
+| Punkt | Forslag | Lars | Gruppebekreftelse |
+|---|---|---|---|
+| PDF-størrelsesgrense | Akseptert restrisiko i v1 | Støtter, med presisering 1 | Ikke gitt |
+| `behandleSvar`-grense | Ingen ekstra grense i v1 | Støtter | Ikke gitt |
+| `AbortSignal` i uttrekket | Akseptert restrisiko i v1 | Støtter, med presisering 2 | Ikke gitt |
+
+Bekreftelsen gis av arkitektureier (Elias), Sebastian og Lars i #67 eller ved at hver fører navn og dato her: *Bekreftet av: ________ (dato) ________*. Før den er ført, er punktene forslag. Forutsatt bekreftelse blokkerer ingen av dem `done` for 4.3.
+
+- **PDF-størrelsesgrense: foreslått akseptert restrisiko i v1.** `.docx` er lukket med egne grenser for utpakket størrelse (`MAX_DOCX_UNPACKED_BYTES`, `MAX_DOCX_TAGS`, `MAX_DOCX_MARKUP`). For PDF gjelder `MAX_FILE_BYTES` (10 MiB), `MAX_TEXT_CHARS` (100 000 tegn), analysefristen på 120 s og sperren mot parallelle analyser (AD-8). Ingen PDF med uforholdsmessig minnebruk er påvist, men det er heller ikke målt. Avgrenset konsekvens: lokal app med én bruker, feil og omstart, ingen datalekkasje, planen uendret. En grense for PDF krever ny feilkode og dermed `bmad-correct-course`.
+- **`behandleSvar`-grense: foreslått ingen ekstra grense i v1.** Målt under 0,4 s på 200 forslag med opptil 20 utdrag hver mot en tekst på `MAX_TEXT_CHARS`. Råsvaret er begrenset av `max_tokens` (16 000) og inputet av `MAX_TEXT_CHARS` og `MAX_FILE_BYTES`; alle verdier og utdrag valideres uansett. Tas opp på nytt hvis `max_tokens` økes vesentlig.
+- **`AbortSignal` i uttrekket: foreslått akseptert restrisiko i v1.** Verken mammoth eller unpdf tar `AbortSignal`. Fristen gir `ANALYSIS_TIMEOUT` også under uttrekket, leverandøren kalles ikke etter fristen, sperren holdes til uttrekket er ferdig (`ANALYSIS_BUSY`), og planen er uendret. Et hengende uttrekk krever omstart av appen. Egen tråd eller prosess for uttrekket ville vært ny funksjonalitet.
 
 Status står fortsatt `in-progress`. Det gjenstår bare **AC7**: manuell `TEKNISK-03`-kjøring mot ekte modell, ført i README (Lars).
 
