@@ -327,6 +327,6 @@
 - [x] 2026-12-13 [ux-polering-story-3-11](967-2026-12-11-21-15-00-ux-polering-story-3-11.md) — Story 3.11: Sebastian avgjør to kunngjøringer etter hvert valg i F7 (code review) (løst 2026-12-13)
 - [ ] 2026-12-13 [ux-polering-story-3-11](967-2026-12-11-21-15-00-ux-polering-story-3-11.md) — Story 3.11: Narrator-kontroll av F8-meldingen ved automatisk åpning
 - [x] 2026-12-13 [ux-polering-story-3-11](967-2026-12-11-21-15-00-ux-polering-story-3-11.md) — Story 3.11: Sebastian oppdaterer DESIGN.md og EXPERIENCE.md (deferred-work.md) (løst 2026-12-13)
-- [ ] 2026-12-14 [ux-polering-story-3-11](967-2026-12-11-21-15-00-ux-polering-story-3-11.md) — Story 3.11: KI-loggen for 13.–14.12 må kontrolleres før lagring
-- [ ] 2026-12-14 [ux-polering-story-3-11](967-2026-12-11-21-15-00-ux-polering-story-3-11.md) — Story 3.11: Sebastian retester A6, B3, B6 og datovelgeren i Safari
-- [ ] 2026-12-14 [ux-polering-story-3-11](967-2026-12-11-21-15-00-ux-polering-story-3-11.md) — F7: kategorivalget kuttes ved ca. 800 px
+- [ ] 2026-12-13 [ux-polering-story-3-11](967-2026-12-11-21-15-00-ux-polering-story-3-11.md) — Story 3.11: KI-loggen for 13.–14.12 må kontrolleres før lagring
+- [ ] 2026-12-13 [ux-polering-story-3-11](967-2026-12-11-21-15-00-ux-polering-story-3-11.md) — Story 3.11: Sebastian retester A6, B3, B6 og datovelgeren i Safari
+- [ ] 2026-12-13 [ux-polering-story-3-11](967-2026-12-11-21-15-00-ux-polering-story-3-11.md) — F7: kategorivalget kuttes ved ca. 800 px
