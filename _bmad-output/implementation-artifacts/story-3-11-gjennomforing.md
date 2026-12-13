@@ -226,11 +226,11 @@ Eneste konflikt: linjen(e) for 3.8/3.10/4.2/4.3 i `sprint-status.yaml` mot 3.11-
 |---|---|---|
 | 2 | Lars' manuelle sluttkontroll | Protokoll klar; ikke utført |
 | 3 | BMAD for 3.11 | Godkjenningsgrunnlag klart; venter på Lars' valg A/B/C |
-| 4 | README | Forslag i PR #74 (oppå #30); venter på #30, #61 og #64 |
+| 4 | README | Forslag i PR #74 (oppå #30); venter på #30 (merge-konflikt mot `main` 13.12), #61 og #64 |
 | 6 | Live eval / TEKNISK-03 | SM-3 gjennomført og merget (#69); TEKNISK-03 gjenstår |
 | 7 | NFR-6 på sluttversjonen | Foreløpig grønn på integrasjonen; formell måling gjenstår |
 | 8 | SM-2 | Fylt ut (KI, foreløpig) i PR #51; signering gjenstår |
 | 11 | Sensorveiledning | Finnes ikke i repoet; intern vurdering mot kjente vekter gjort (lokalt) |
-| 13 | Småfunn | FIKTIV og `.docx`-attributt vurdert: ingen endring nødvendig; lenker rettet i PR #73; `date-fns` hos Elias |
+| 13 | Småfunn | FIKTIV og `.docx`-attributt vurdert: ingen endring nødvendig; lenker rettet i PR #73 (ikke merget); `date-fns` hos Elias |
 | 16 (ny) | Dokumentrettinger | PR #75 |
 | 17 (ny) | Årshjulet ruller sidelengs under ca. 1100 px | Kjent begrensning, ført i PR #74 |

@@ -34,25 +34,25 @@ Tre gjennomkjøringer (A, B, C) og en kontrastmåling (D). Regn med å bruke A�
 |---|---|---|---|---|
 | B1 | Sammenlign års- og månedsvelgeren | Samme piltegn, størrelse og avstand | P01, P02 | |
 | B2 | Se på toppen av F7 | «Gjennomgang» og filnavnet (med ikon) på én linje eller ryddig brutt; statuslinje og tynn fremdriftslinje under; ingen sidelengs rulling; demo-merket synlig | P08 | |
-| B3 | Forslag 6: les feltene, rett ansvarsområdet, Godkjenn | Usikkert felt har stiplet ramme og «? Usikker dato – kontroller mot kilden.»; etter godkjenning viser oversikten **ikke** «? Usikker», men merknaden står ved feltet | P04, FR-21, FR-23 | |
+| B3 | Forslag 6: les feltene, rett ansvarsområdet, Godkjenn | Usikkert felt har stiplet ramme og «? Usikker dato – kontroller mot kilden.»; etter godkjenning (velg forslag 6 igjen) viser oversikten **ikke** «? Usikker», men merknaden står ved feltet | P04, FR-21, FR-23 | |
 | B4 | Forslag 3: se Godkjenn; avvis | Godkjenn er utilgjengelig med synlig årsak; etter avvisning ingen problemmerker i oversikten | UX-02, UX-05, UX-06 | |
-| B5 | Godkjenn et forslag, velg det igjen og tøm tittelen | «Må rettes» vises; «Gå til oppsummering» blir utilgjengelig med årsak | FR-2 | |
+| B5 | Godkjenn et forslag, velg det igjen og tøm tittelen | Etter at feltet er forlatt: «! Manglende tittel – fyll inn.» og merket «! 1 må rettes»; årsaken under «Gå til oppsummering» nevner også «1 godkjent forslag har felt som må rettes.» | FR-2 | |
 | B6 | Behandle alle de andre forslagene (godkjenn eller avvis) | Oppsummeringen åpnes **ikke** av seg selv mens B5-forslaget er blokkert | UX-08 | |
 | B7 | Skriv inn tittelen igjen | Oppsummeringen åpnes ikke av redigeringen alene; «Gå til oppsummering» blir tilgjengelig | UX-08 | |
 | B8 | «Gå til oppsummering» | F8 med fargede ikoner og tekst, riktige tall, kalenderår og duplikatvarsel; jevn knappeavstand | P06, P07 | |
 | B9 | «Tilbake til gjennomgangen», omgjør ett forslag | Du blir i F7; ingen automatisk overgang | UX-08 | |
 | B10 | Gå til F8, **stopp serveren (Ctrl+C)**, velg «Fullfør og lagre» | Melding «Fikk ikke svar fra appen …» og «Fikk ikke hentet planen …»; «Fullfør og lagre» utilgjengelig; valgene beholdt | NFR-4, FR-26 | |
 | B11 | Start serveren igjen, «Hent planen på nytt» | Meldingen sier at aktivitetene ikke finnes; du kan prøve på nytt | NFR-4 | |
-| B12 | Se `data\plan.json` (eller årshjulet i en ny fane) **før** du fullfører | Ingen aktiviteter er lagret ennå | FR-25, FR-26 | |
+| B12 | Se `data\plan.json` (eller årshjulet i en ny fane) **før** du fullfører (`plan.json` finnes kanskje ikke før første lagring) | Ingen aktiviteter er lagret ennå | FR-25, FR-26 | |
 | B13 | «Fullfør og lagre» | Årshjulet med «N aktiviteter er lagret. De gjelder 2027.»; N stemmer med B8 | FR-26, FR-27 | |
-| B14 | Gjør vinduet ca. 800 px bredt i F7 og F8 | Knapper og filnavn brytes; ingen overlapp. (Årshjulet ruller sidelengs under ca. 1100 px; det er kjent.) | P07, P08 | |
+| B14 | **Utføres før B13:** gjør vinduet ca. 800 px bredt i F7 og F8 | Knapper og filnavn brytes; ingen overlapp. (Årshjulet ruller sidelengs under ca. 1100 px; det er kjent.) | P07, P08 | |
 
 ## C. Alle avvist
 
 | # | Gjør | Forventet | Dekker | Resultat |
 |---|---|---|---|---|
 | C1 | Last opp TEST-01 igjen; avvis alle 12 | F8 åpnes etter det siste: «0 aktiviteter lagres · 12 forslag forkastes» | UX-08 | |
-| C2 | Se på knappene og fokus | Fokus på «Oppsummering»; «Neste ›» har ingen rolle her | P05, UX-08 | |
+| C2 | Se på knappene og fokus; Tab gjennom F8 med Narrator på | Fokus på «Oppsummering»; «Neste ›» har ingen rolle her | P05, UX-08 | |
 | C3 | «Fullfør og lagre» | «Ingen aktiviteter ble lagret.»; planen har samme antall som før | FR-26 | |
 
 ## D. Kontrast (fargeplukker, f.eks. Colour Contrast Analyser)
