@@ -17,6 +17,7 @@
 - P07 og rendret 44 px (UX-03) er bare kontrollert i CSS.
 - Sju av åtte lokale testfeil før rettelsene 13.12 er ikke undersøkt enkeltvis.
 - `bmad-build` steg 4 reviewet bare endringene fra 13.12.
+- Avvik ved Checkpoint 1 (Split-valget og risikoforklaringen manglet), akseptert av Lars 13.12; «Keep full spec».
 - Sebastian avklarer: live-region for telleren i F7, gjennomgangsindikatoren i EXPERIENCE.md, P04 i detaljvisningen (B6).
 
 **Godkjenninger:** Sebastian har godkjent UX-01–09 og P01–P08 med forbehold om sluttverifikasjon (PR-kommentar 13.12). Gruppevedtak (UX-08), review fra annet medlem og manuell sluttkontroll gjenstår. Elias avventer godkjenning under funksjonsfrys (PR-kommentar 12.12).

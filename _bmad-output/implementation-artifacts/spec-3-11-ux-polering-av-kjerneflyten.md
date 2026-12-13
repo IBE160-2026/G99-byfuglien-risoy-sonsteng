@@ -133,6 +133,8 @@ Matriseradene er dekket av testene over: de fire F8-scenarioene av `AutomatiskOp
 
 2026-12-13 (Lars, ved godkjenning av Checkpoint 1): knappenavnet i «Never» rettet til «Til årsvisning (ÅÅÅÅ)»; tastaturleddet avgrenset til månedsvelgeren; merket at reversering av UX-08 kan kreve manuell konfliktløsning; matrisen sier uttrykkelig at «Neste ›» verken endrer behandlingsstatus eller forkaster redigeringer. UX-01 i `epics.md` harmonisert med P01–P03.
 
+2026-12-13 (Lars, etter fullført bmad-build): «Keep full spec» bekreftet og risikoen akseptert. Avvik ved Checkpoint 1, akseptert av Lars uten ny kjøring: «Split» ble ikke tilbudt, risikoen ved lang spec ble ikke forklart, og tokenantallet var et anslag. Workflowen ble altså ikke fulgt fullt ut.
+
 ## Review Triage Log
 
 Uavhengig kodegjennomgang (separat agent, fersk kontekst, **ikke** `bmad-code-review`-workflowen) før 12.12.: ingen kritiske funn; ett viktig (foreldet F8-melding, rettet i `05f8717`); flere mindre (B1, B4 m.fl.). Formell workflow gjenstår.
