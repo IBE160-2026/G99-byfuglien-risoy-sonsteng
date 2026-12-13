@@ -41,3 +41,8 @@ Status per story (alle merget på `main` med grønn CI på Node 24 og 26):
 - Lars' tre novemberlogger satt tilbake til `IKKE KONTROLLERT` (signaturene var maskinell sjekk, ikke menneskelig kontroll).
 - Omtalen av R1–R7 rettet: bare R2 og R3 var manuelle (Sebastian); resten automatisk eller eksisterende tester.
 - `last_updated` i `sprint-status.yaml` satt til `12-13-2026 14:00`, identisk med #61, #66 og #67, så de ikke konflikter på den linjen.
+
+### Oppdatering 2026-12-13 kl. 22:50 — Elias (nattmandat)
+- **3-3b tilbake til `review`** (spec `done` → `in-review`) fordi FR-20 (#78) ikke er integrert; mandatet forbyr `done` før den er merget og verifisert. 3-4 forblir `done`. Statusnotat i spec 3.3b; tillegg i KI-loggen.
+- Bekreftelse av Enter-aktivering (3.6) i Safari ført i spec 3.6 fra Elias' interne pilot 13.12 (bare Safari).
+- Merk: PR-tittelen sier fortsatt «3.3b–3.6 til done»; rettet i PR-teksten. Lars' Approve (13f3892) gjelder før denne endringen og må fornyes.

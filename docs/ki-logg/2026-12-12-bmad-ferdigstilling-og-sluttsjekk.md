@@ -82,3 +82,7 @@ Innlimingsmarkeringene er fjernet. Prompten er ellers uendret.
 ## Oppdatering 13.12.2026
 
 Etter gjennomgang i Elias' økt (Claude Code, Claude Sonnet 5.5) er tre ting rettet: (1) Lars' tre novemberlogger er satt tilbake til `IKKE KONTROLLERT`, fordi signaturene ikke bygde på faktisk menneskelig kontroll; (2) Story 3.5 og 3.6 står på `review` i `sprint-status.yaml`, fordi ingen BMAD-workflow med uavhengig `bmad-code-review` er gjennomført for dem; (3) bare R2 og R3 i 3.3b-regresjonsrunden var manuelle (Sebastian), mens R1 og R4–R7 var automatiske kontroller eller eksisterende tester, som spec 3.3b sier. Kvalitetsporten «uavhengig code review» er ikke oppfylt for 3.5 og 3.6. Ingen kodeendring. Loggen er fortsatt **ikke kontrollert**.
+
+## Oppdatering 13.12.2026 (natt)
+
+Story 3.3b er satt tilbake fra `done` til `review` (spec `done` → `in-review`). Grunn: FR-20 (demo-modus-informasjon ved alle analysefeil) er ikke integrert på `main`; rettingen er PR #78, og Elias' mandat 13.12 forbyr `done` før den er integrert og verifisert. Den første beskrivelsen av 3.3b som `done` i denne loggen og i PR-teksten står som historikk. 3.4 forblir `done` (uavhengig `bmad-code-review` 8.12., to Approve fra Lars på #53). Loggen er fortsatt `IKKE KONTROLLERT`. Ingen tester ble kjørt for denne endringen (kun status og spec-tekst).

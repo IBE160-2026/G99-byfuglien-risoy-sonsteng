@@ -2,7 +2,7 @@
 title: 'Story 3.3b: Laste opp dokument og se analysen i F6'
 type: 'feature'
 created: '2026-12-06'
-status: 'done'
+status: 'in-review'
 baseline_commit: '0be2b90247299c4ab269001901a22be00a26fe9e'
 route: 'dispatch'
 review_loop_iteration: 0
@@ -193,3 +193,5 @@ Meldingene 6a og 6b bor i klienten (`client/src/analyse/`), siden de ikke har no
 - Nettlesere: Edge og Chrome (testes), Firefox stikkprøve.
 
 **Resultat 2026-12-08 (Sebastian, manuelt; ført av KI-agenten etter Sebastians rapporterte resultater):** gjennomført uten bekreftede avvik. `npm run demo`, `data/plan.json` fantes ikke før testingen og ble ikke opprettet. Kontrollert: F6 fra F1 og F2; TEST-01–04 (12 forslag hver, status 200, F7 med fokus på overskriften, demo-merket, ingen `POST /api/activities`); TEKNISK-02 (ingen aktiviteter); TEKNISK-01 (422, avvist); ukjent fiktivt dokument (422, godkjent ordlyd ordrett); ingen forbindelse (6a) og «Prøv igjen» etter omstart; Esc under analyse og etter resultat; fokusretur og fokusfelle; Narrator i Edge; Edge, Chrome 158.0.8127.108, Firefox 162.0 (stikkprøve); 1920 × 1080 ved 125 %. Fokusring på F7-overskriften vises bare ved tastaturbruk (`:focus-visible`, UX-DR3); fokus er bekreftet med `document.activeElement` ved musebruk. Tab fra F7-overskriften går til nettleseren, fordi F7 ikke har flere fokuserbare elementer (vei ut hører til 3.6). Bare automatisk dekket: `ANALYSIS_BUSY`, `ANALYSIS_TIMEOUT`, `ANALYSIS_FAILED`, `MODEL_NOT_CONFIGURED`, 413/415, ugyldig svar (6b), dobbel aktivering. Begrensninger: Edge-versjonen er ikke notert, Narrator-opplesningen er ikke transkribert, fokusobservasjonen i ett gjennomløp (Tab til årsvelgeren) har ikke fastslått årsak, og skjermbildene ligger utenfor repoet. Protokoll: `docs/testplan/3-3b-manuell-verifikasjon.md`.
+
+**Statusnotat 2026-12-13 (Elias, KI-assistert):** `done` fra 2026-12-12 er trukket tilbake til `in-review` / `review`. Grunn: FR-20 krever at feilmeldingene også ved analyse uten analysefeilkode (ingen forbindelse 6a, uleselig svar 6b og `INTERNAL_ERROR`) har informasjon om demo-modus. Det mangler på `main`; rettingen er PR #78 (Lars, ordlyden godkjent av Sebastian 2026-12-13, B8), og den er ikke merget eller verifisert integrert ennå. Storyen settes til `done` først når #78 er merget og verifisert på `main`, og statusen settes av workflowen (ikke for hånd). Øvrige grunnlag (uavhengig `bmad-code-review` 2026-12-09, manuell verifikasjon R2/R3, D3 rettet i #57) er uendret.
