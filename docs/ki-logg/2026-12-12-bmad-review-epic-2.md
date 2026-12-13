@@ -2,7 +2,7 @@
 
 - **Deltakere:** Underagent (Claude Code) på oppdrag fra Lars Tellef Risøy
 - **KI-verktøy:** Claude Code, Claude Sonnet 5.5, skill `bmad-code-review` (statisk, én agent)
-- **Kontrollert av:** IKKE KONTROLLERT
+- **Kontrollert av:** Lars Tellef Risøy, 13.12.2026 (godkjent etter presisering av testavsnittet og kontroll av baseline-commit `adf6149`). Registrert av Claude Code etter Lars' uttrykkelige instruks; uavhengig PR-godkjenning av annet gruppemedlem gjelder separat.
 
 ## Oppgave
 
@@ -26,7 +26,7 @@ Ingen appkode endret (funksjonsfrys). Decision-needed er listet, ikke avgjort.
 
 ## Testing
 
-`npm ci` og `npm run typecheck` grønne. `npm test`: første kjøring 8 feilede av 2301 (ikke analysert), andre kjøring 2520 grønne (95 filer). `npm run build` ikke kjørt. Ingen manuelle kontroller utført.
+`npm ci` og `npm run typecheck` grønne. `npm test`: første kjøring 8 feilede av 2301 (ikke analysert; belastning er en sannsynlig, ikke bekreftet, årsak), andre kjøring 2520 grønne (95 filer). `npm run build` ble ikke kjørt i denne økten (kjørt senere, se tillegget). Ingen manuelle kontroller utført. Referert baseline `adf6149` er kontrollert 13.12: det er merge av PR #68 og toppen av `main` da gjennomgangen ble gjort (fortsatt toppen 13.12), og branchen er laget fra den.
 
 ## Kontroll og avvik
 
@@ -34,7 +34,7 @@ Ikke kontrollert av gruppemedlem.
 
 ## Tillegg 12.12.2026 (oppfølging)
 
-- `npm run build` er kjørt (grønn). `npm test` ble kjørt to ganger til: én fullt grønn (95 filer, 2 520 tester) og én med én feilet test, `tests/client/App.test.tsx › F1: kalenderår › når og viser 1999 og 2100`, som feilet på standard testtidsgrense (5 045 ms) under belastning. De åtte feilene fra første kjøring er ikke identifisert enkeltvis; mønsteret er tidsavbrudd under belastning, ikke en funksjonsfeil. Ingen kodeendring gjort (funksjonsfrys).
+- `npm run build` er kjørt (grønn). `npm test` ble kjørt to ganger til: én fullt grønn (95 filer, 2 520 tester) og én med én feilet test, `tests/client/App.test.tsx › F1: kalenderår › når og viser 1999 og 2100`, som feilet på standard testtidsgrense (5 045 ms). De åtte feilene fra første kjøring er ikke identifisert enkeltvis; belastning er en sannsynlig, ikke bekreftet, årsak. Ingen kodeendring gjort (funksjonsfrys).
 - Dokumentasjonsfunnene for 2.2, 2.4 og 2.6 er avklart i spec-filene (`132874d`).
 
 ## Tillegg 13.12.2026: beslutninger og resultater fra denne økten
@@ -76,7 +76,7 @@ Ordrette meldinger fra Lars 13.12.2026 (lokal samtalehistorikk; tidspunkt ikke h
 > Eksisterende gjennomføringsmandat og funksjonsfrys gjelder fortsatt.
 
 - **Tester (rettet formulering):** i kjøringene 13.12 var `npm run build` grønn; `npm test` var én gang fullt grønn (95 filer, 2 520 tester) og én gang feilet testen `App.test.tsx › F1: kalenderår › når og viser 1999 og 2100` på 5-sekundersgrensen (5 045 ms). Belastning er en **sannsynlig** årsak, ikke en bekreftet. De åtte feilene i første kjøring ble ikke identifisert enkeltvis. Dokumentert uten kodeendring, som Lars bestemte.
-- **2.1:** Lars anbefaler at de faste `em`-bredde i `Manedsnavigasjon.css` beholdes som dokumentert avvik; **Sebastian tar beslutningen** (ikke tatt).
+- **2.1:** Lars anbefaler at de faste `em`-breddene i `Manedsnavigasjon.css` beholdes som dokumentert avvik; **Sebastian tar beslutningen** (ikke tatt).
 - **2.2 og 2.4:** dokumentasjonsfunnene er avklart i spec-filene (`132874d`): `epics.md` 2.2 har den rettede ordlyden fra sprint change proposal 08.12; «Kjent avvik 2» er definert i `manuell-kontroll-pr27-29-2x.md`.
 - **2.6:** sammenligning av scenariene. Åpent avvik i 2.6: ingen synlig fokusring på månedsoverskriften etter sletting med tastatur, Chrome. K6 i sjekklisten (#31): «fokusring på månedsoverskriften etter sletting med tastatur», Chrome, bestått, F5-09 (Lars, Chrome 159.0.8154.58, 11.12). Scenariet er det samme (Chrome, tastatur, sletting fra rutenettet, månedsoverskriften). K6 er ikke kontrollert av andre enn Lars, og sjekklisten er ikke på `main` før #31 merges. Lars' vilkår («nøyaktig samme scenario») ser dermed oppfylt ut; han må bekrefte.
 - **Safari S-04:** dokumentert begrensning, jf. #31 og #71. NFR-8 krever en stikkprøve; den er Elias' (#71).
