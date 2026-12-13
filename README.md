@@ -6,9 +6,28 @@ Sambandet er et lokalt, KI-assistert årshjul: troppssjefen ser og vedlikeholder
 
 > **Bruk bare fiktive dokumenter.** Alle testdokumenter og testdata i repoet er fiktive, og ingen stammer fra Forsvaret. Ekte dokumenter fra Forsvaret skal ikke lastes opp.
 
-> **Status:** årshjulet, månedsvisningen og det å opprette, åpne, redigere og slette aktiviteter virker i grensesnittet. Man kan laste opp et dokument, se analysen og gjennomgå forslagene med kildeutdrag, redigere, godkjenne og avvise dem (Story 3.3b–3.6). Man kan også fullføre gjennomgangen med oppsummering og lagring av godkjente forslag, eller forkaste den (Story 3.7b og 3.8, PR #58).
+<!-- Til gruppen: README beskriver oppførsel fra Story 3.11 (PR #64: automatisk oppsummering, «Neste», «? Usikker» skjult på godkjente forslag) og modellvalget fra PR #61/#69. Merges sammen med eller etter disse PR-ene. -->
+
+> **Status:** hele kjerneflyten virker i demo-modus: opprette og vedlikeholde aktiviteter, laste opp et fiktivt dokument, gjennomgå forslagene, fullføre og se resultatet i årshjulet. Se [Kjente begrensninger](#kjente-begrensninger).
 
 **Til sensor:** du trenger verken API-nøkkel eller `.env`. Følg [Kom i gang](#kom-i-gang-demo-modus) og deretter [Prøv appen](#prøv-appen). [Hvor dokumentasjonen ligger](#hvor-dokumentasjonen-ligger) viser veien til krav, arkitektur, testplan og KI-logg.
+
+## Problem og formål
+
+Troppssjefer bruker mye tid på å holde oversikt over informasjon som allerede finnes: aktiviteter og frister ligger spredt i ordre, Excel-ark og andre dokumenter, og må tastes inn på nytt for hånd. Sambandet samler dem i ett årshjul. En språkmodell kan foreslå aktiviteter fra et dokument, men brukeren kontrollerer hvert forslag mot kildeutdrag og bestemmer hva som lagres.
+
+**Målgruppe:** primært troppssjefen, som planlegger og følger opp øvelser, utdanning og frister. Andre lederroller er aktuelle på sikt.
+
+**Omfang (MVP, første versjon):**
+
+- årshjul med valg av kalenderår, månedsvisning med ukenumre og detaljer per aktivitet
+- opprette, redigere og slette aktiviteter (én bruker)
+- opplasting av Word-dokument (`.docx`) eller tekstbasert PDF
+- KI-forslag der manglende eller usikker informasjon markeres, med gjennomgang mot kildeutdrag
+- bare godkjente forslag lagres, og bare når brukeren fullfører
+- demo-modus uten betalt KI-tilgang
+
+**Utenfor v1:** flere brukere og deling, integrasjon eller synkronisering med andre systemer, OCR av skannede dokumenter, prioritering, konfliktanalyse og oppgavestyring, og bruk med ekte dokumenter. Hele avgrensningen står i [product-brief.md](_bmad-output/planning-artifacts/product-brief.md).
 
 ## Krav
 
@@ -60,11 +79,11 @@ PORT=3001 npm run demo
 ### Årshjul og aktiviteter
 
 1. Årshjulet viser antall aktiviteter per måned og fordelingen på kategorier, med tegnforklaring ved siden av. Bytt kalenderår øverst. En ny installasjon har en tom plan.
-2. Velg «Ny aktivitet», fyll ut skjemaet og lagre. Meldingen øverst har en lenke til måneden aktiviteten ligger i.
+2. Velg «Ny aktivitet», fyll ut skjemaet og lagre. Ligger aktiviteten utenfor året eller måneden du ser på, har meldingen øverst en lenke til måneden den starter i.
 3. Åpne måneden fra hjulet. Rutenettet viser norske ukenumre (ISO 8601). Har en dag flere enn to aktiviteter, åpner «+N flere» en liste under rutenettet.
 4. Klikk en aktivitet for å se detaljene, og bruk «Rediger» eller «Slett». En slettet aktivitet kan ikke gjenopprettes.
 
-Alt kan gjøres med tastatur: Tab mellom kontrollene, piltaster mellom månedene i hjulet, Enter eller mellomrom for å åpne, Esc for å lukke.
+Alt kan gjøres med tastatur: Tab mellom kontrollene, piltaster (og Home/End) mellom månedene i hjulet, Enter eller mellomrom for å åpne, Esc for å lukke.
 
 Vil du se en fylt plan uten å skrive den inn, start med en kopi av en fiktiv testplan (PowerShell, fra prosjektmappen):
 
@@ -78,13 +97,19 @@ Velg 2026. Fjern variabelen etterpå med `Remove-Item Env:DATA_FILE`.
 
 ### Fra dokument til årshjul
 
-1. Velg «Last opp dokument», «Velg fil», et støttet testdokument og «Analyser dokumentet». Testdokumentene ligger i mappen `testdata/` i den klonede mappen, for eksempel `testdata/TEST-01_EXREG_FROSTLYS_FIKTIV.docx`.
-2. Gå gjennom forslagene og kildeutdragene.
-3. Behandle hvert forslag med «Godkjenn» eller «Avvis», og godkjenn minst ett. Felt som må rettes, hindrer godkjenning til de er rettet.
-4. Velg «Gå til oppsummering» og deretter «Fullfør og lagre».
-5. Se aktiviteten i årshjulet.
+Dette er kjerneflyten. Bruk `testdata/TEST-01_EXREG_FROSTLYS_FIKTIV.docx`, som ligger i mappen `testdata` i den klonede mappen. I demo-modus gir den 12 forslag, alle i 2027.
 
-«Forkast gjennomgang» avslutter gjennomgangen uten å lagre noe. Ingen aktiviteter fra et dokument lagres før du har fullført gjennomgangen. Gjennomgangen går tapt hvis du laster siden på nytt før den er fullført.
+1. Velg «Last opp dokument», deretter «Velg fil», velg testdokumentet og velg «Analyser dokumentet». «Gjennomgang» åpnes med forslagslisten, det aktive forslaget og kildeutdragene.
+2. Kontroller det aktive forslaget mot kildeutdragene, og rett feltene ved behov. Velg «Godkjenn» eller «Avvis»; appen går da videre til neste ubehandlede forslag.
+3. «Neste» går til neste ubehandlede forslag uten å velge noe, så forslaget blir liggende ubehandlet. Du kan også velge et forslag i listen.
+4. Behandle alle forslagene, og godkjenn minst ett. Et forslag med manglende eller ugyldige obligatoriske felt (merket «må rettes») kan ikke godkjennes før feltene er rettet. Vil du bli raskt ferdig, godkjenner du dem som kan godkjennes, og avviser resten.
+5. Når siste forslag er behandlet, åpnes «Oppsummering» av seg selv. Den viser hvor mange aktiviteter som lagres, hvor mange forslag som forkastes og hvilke kalenderår det gjelder. Vil du endre noe, velg «Tilbake til gjennomgangen»; derfra kommer du til oppsummeringen igjen med «Gå til oppsummering».
+6. Velg «Fullfør og lagre». **Først nå lagres aktivitetene.**
+7. Årshjulet vises med en melding om hva som ble lagret. Berører ingen av de nye aktivitetene året du hadde valgt, bytter hjulet til året til den tidligste av dem (med TEST-01: 2027). Åpne februar for å se aktivitetene.
+
+**Usikre forslag:** «? Usikker» i forslagslisten betyr at språkmodellen (i demo-modus: demo-svaret) er usikker på minst ett felt. Feltet har da en merknad om å kontrollere det, for eksempel «Usikker dato – kontroller mot kilden.» Usikkerhet hindrer ikke godkjenning, så kontroller feltet mot kildeutdraget først. Et godkjent forslag viser ikke lenger «? Usikker» i listen, men merknaden står fortsatt ved feltet så lenge det ikke er endret.
+
+**Avbryte og ta pause:** «← Til årshjulet» beholder gjennomgangen; fortsett med «Gå til gjennomgangen». Et nytt dokument kan ikke lastes opp før gjennomgangen er fullført eller forkastet. «Forkast gjennomgang» (nederst i gjennomgangen) avslutter uten å lagre noe, etter bekreftelse. **Gjennomgangen lagres ikke underveis: den går tapt hvis du laster siden på nytt eller lukker fanen før du har fullført.**
 
 ### Slik virker demo-modus
 
@@ -134,13 +159,13 @@ Modus (vanlig eller demo) skrives i terminalen ved oppstart og kan ikke endres m
 
 ### Vanlig modus med språkmodellen
 
-I vanlig modus analyseres dokumenter med en språkmodell fra Anthropic, foreløpig gjennom API-et (`POST /api/analyze`).
+Dette trengs ikke for å prøve appen. I vanlig modus analyseres dokumentet du laster opp (eller sender til `POST /api/analyze`), med en språkmodell fra Anthropic.
 
 1. Kopier `.env.example` til `.env`.
 2. Sett `ANTHROPIC_API_KEY` til din egen API-nøkkel og `ANTHROPIC_MODEL` til modellen du vil bruke.
 3. Start med `npm start` (etter `npm run build`) eller `npm run dev`. Terminalen viser om nøkkel og modell er satt (ja/nei), aldri verdiene.
 
-Konkret modell er ikke valgt ennå. Gruppen velger den etter kvalitetsmålingen (`npm run eval`, Story 4.4), og appen har ingen standardmodell. Modellen må støtte strukturert svar (JSON-skjema) og innstillingen `effort`; det gjelder for eksempel `claude-haiku-5-5`, `claude-sonnet-5-5` og `claude-opus-5-5` (kontrollert mot Anthropics dokumentasjon 2026-12-05).
+**Modell for Sambandet v1: `claude-sonnet-5-5`** (gruppebeslutning 2026-12-12, meddelt av Lars Tellef Risøy; muntlig avklart med Elias og Sebastian), valgt etter `npm run eval` mot fasit v0.3 (fem kjøringer per dokument, Haiku 5.5 og Sonnet 5.5; grunnlag i `docs/testplan/sm3-vurderingsgrunnlag-2026-12-12.md`). SM-3-vurderingen (Lars, 2026-12-12): hypotesen støttes, 82 % av identifiserte forslag krever høyst én feltendring. Begrensninger: mot hele fasiten er andelen 58,5 %, og bare 71,4 % av aktivitetene ble identifisert; det kan også forekomme falsk sikkerhet på enkeltfelt. **Brukeren må kontrollere både aktivitetsforslagene og originaldokumentet.** Appen har fortsatt ingen standardmodell i kode: `ANTHROPIC_MODEL` må settes. Modellen må støtte strukturert svar (JSON-skjema) og innstillingen `effort`; det gjelder for eksempel `claude-haiku-5-5`, `claude-sonnet-5-5` og `claude-opus-5-5` (kontrollert mot Anthropics dokumentasjon 2026-12-05).
 
 - Uten `ANTHROPIC_MODEL` får du melding om at språkmodellen ikke er satt opp. Mangler eller avvises nøkkelen, feiler analysen. Appen går aldri over til demo-modus av seg selv.
 - Til språkmodellen sendes bare instruksjonene i `prompts/analyse/` med kategorilisten, og teksten fra dokumentet. Filnavnet og aktivitetene i planen sendes ikke. Bruk bare fiktive dokumenter.
@@ -199,6 +224,30 @@ cp data/plan.json data/plan.kopi.json
 mv data/plan.json data/plan.skadet.json
 ```
 
+## Kjente begrensninger
+
+- En gjennomgang som ikke er fullført, går tapt ved ny lasting av siden eller når fanen lukkes.
+- Faner og vinduer synkroniseres ikke, og siste lagring vinner (se [Lagring](#lagring)).
+- Appen kontrollerer ikke om aktivitetene allerede finnes i planen. Analyserer og fullfører du samme dokument to ganger, må du selv se etter duplikater.
+- Bare `.docx` og tekstbasert PDF, høyst 10 MiB og 100 000 tegn tekst. Skannede dokumenter leses ikke.
+- Demo-modus gir bare forslag for testdokumentene i `testdata/`.
+- Språkmodellen kan overse aktiviteter og kan ta feil uten å markere usikkerhet. «Verifisert» kildeutdrag betyr bare at teksten står i dokumentet, ikke at forslaget er riktig.
+- Robusthet mot ubetrodd innhold er ikke kontrollert manuelt mot ekte språkmodell (se [Ubetrodd innhold](#ubetrodd-innhold)).
+- Appen kjører bare lokalt, for én bruker, og er ikke laget for mobil. Den er utformet for PC-skjerm (1920 × 1080); er vinduet smalere enn omtrent 1100 px, må du rulle sidelengs i årshjulet.
+
+## Feilsøking
+
+| Du ser | Gjør dette |
+| --- | --- |
+| PowerShell: «running scripts is disabled on this system» | Skriv `npm.cmd` i stedet for `npm`, eller bruk Ledetekst (`cmd`). |
+| `allow-scripts`-advarsel om `esbuild` under `npm ci` | Kan ses bort fra; bygget virker likevel. |
+| Terminalen sier at porten allerede er i bruk | Velg en annen port med `PORT`, se [Hvis port 3000 er opptatt](#hvis-port-3000-er-opptatt). |
+| «Dokumentet støttes ikke i demo-modus» | Bruk et av testdokumentene i `testdata/`, uendret. |
+| `TEKNISK-01`-dokumentet avvises | Forventet: det er en skannet PDF uten tekstlag. |
+| «Last opp dokument» er utilgjengelig | En gjennomgang pågår. Velg «Gå til gjennomgangen», og fullfør eller forkast den. |
+| Appen får ikke kontakt med serveren, eller planen kan ikke hentes | Kontroller at terminalen med `npm run demo` fortsatt kjører, og last siden på nytt. |
+| `STORE_CORRUPT` | Se [Hvis planfilen ikke kan leses](#hvis-planfilen-ikke-kan-leses-store_corrupt). |
+
 ## Utvikling
 
 | Kommando | Hva den gjør |
@@ -211,7 +260,7 @@ CI (GitHub Actions) kjører `npm ci`, `npm run typecheck`, `npm test` og `npm ru
 
 ### Måle KI-kvalitet mot fasit (`npm run eval`)
 
-`npm run eval` kjører hvert dokument med fasit i `testdata/eval/` gjennom samme analysepipeline som `POST /api/analyze` (`createAnalyse` med tekstuttrekket og Anthropic-adapteren), sammenligner forslagene med fasiten og skriver en rapport (Markdown og JSON) i `eval-rapporter/`. Skriptet velger ingen modell, gir ingen poengsum og rangerer ikke; **modellvalget (`ANTHROPIC_MODEL`) er en åpen gruppebeslutning** som tas ved å lese rapportene, ikke av skriptet.
+`npm run eval` kjører hvert dokument med fasit i `testdata/eval/` gjennom samme analysepipeline som `POST /api/analyze` (`createAnalyse` med tekstuttrekket og Anthropic-adapteren), sammenligner forslagene med fasiten og skriver en rapport (Markdown og JSON) i `eval-rapporter/`. Skriptet velger ingen modell, gir ingen poengsum og rangerer ikke; modellvalget (`ANTHROPIC_MODEL`) er tatt av gruppen 2026-12-12 (`claude-sonnet-5-5`) ved å lese rapportene, ikke av skriptet.
 
 1. Sett `ANTHROPIC_API_KEY` og `ANTHROPIC_MODEL` i `.env` (som i vanlig modus). Uten dem avslutter skriptet med en norsk melding og kode 1, uten noe kall.
 2. Legg fasitfiler i `testdata/eval/` med navnet `FIKTIV-<navn>.fasit.json`, og det dokumentet de gjelder for (`.docx` eller tekstbasert PDF) under `testdata/`. Formatet er beskrevet under Design Notes i `_bmad-output/implementation-artifacts/spec-4-4-male-ki-kvalitet-mot-fasit-med-npm-run-eval.md`: `filhash` og `teksthash` må stemme med den faktiske filen og det faktiske tekstuttrekket, og hvert anker i `kildeankre` må være minst 10 tegn og stå ordrett i dokumentteksten. Fasitfiler lages og endres bare av testplaneieren (Lars); skriptet skriver aldri til `testdata/eval/`.
