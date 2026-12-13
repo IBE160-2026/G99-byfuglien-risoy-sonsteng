@@ -1919,7 +1919,7 @@ So that jeg raskere ser hva som må gjøres.
 **When** årsvelgeren vises
 **Then** den har to knapper («‹ 2025» og «2027 ›») med tilgjengelig navn som inneholder den synlige teksten, og dermed ett tabulatorstopp per retning
 **And** valgt år er tekst med `aria-current`, ikke knapp
-**And** overgang over årsskifte, ingen grenser og fokus på samme posisjon etter bytte er bevart, og månedsnavigeringen er uendret
+**And** overgang over årsskifte, ingen grenser og fokus på samme posisjon etter bytte er bevart, og månedsnavigeringen er uendret utover sluttjusteringene P01–P03 under (harmonisert 13.12.2026)
 
 **UX-02 Feltmeldinger**
 **Given** felt- og problemmeldinger i F4, F7 og serversvar

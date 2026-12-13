@@ -137,7 +137,7 @@ Kontroller deretter hvert akseptansekriterium mot koden. Dokumenter at dette skj
 implementasjonen. Ikke sett status for hånd, ikke merge.
 ```
 
-Deretter i en ny økt, helst hos et annet gruppemedlem: `bmad-code-review` mot diffen fra `daad55e` til branchens HEAD (utelat endringer som er flettet inn fra `main`).
+Deretter i en ny økt, helst hos et annet gruppemedlem: `bmad-code-review` mot storyens egne endringer etter `daad55e`: `git diff origin/main...HEAD` (presisert 13.12; `daad55e..HEAD` tar også med #62, #31, #69 og #66 fra `main`).
 
 ## 9. Gjenstår før `done`
 

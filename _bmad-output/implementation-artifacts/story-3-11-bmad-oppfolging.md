@@ -24,7 +24,7 @@ Status: **forberedt, ikke gjennomført.** Skrevet av Claude Code etter gjennomga
 
 ## Anbefalt gjennomføring (fersk økt, helst annet gruppemedlem for review)
 
-1. Start `bmad-build` med hele nøkkelen `3-11-ux-polering-av-kjerneflyten`. Svar «Approve and stop» ved Checkpoint 1 hvis implementasjonen ikke skal gjøres på nytt, og kjør step-03/04 mot eksisterende diff (`735daa3..HEAD` på `planning/ux-polering-2026-12-11`) uten å implementere funksjonaliteten på nytt.
+1. Start `bmad-build` med hele nøkkelen `3-11-ux-polering-av-kjerneflyten`. Svar «Approve and stop» ved Checkpoint 1 hvis implementasjonen ikke skal gjøres på nytt, og kjør step-03/04 mot eksisterende diff (`git diff origin/main...HEAD`; rettet 13.12 – tidligere sto `735daa3..HEAD`, som utelater UX-01…UX-09) uten å implementere funksjonaliteten på nytt.
 2. Kjør `bmad-code-review` i en ny økt; dokumenter at den kjøres etter implementasjonen, med dato.
 3. Etter vellykket review: la workflowen sette `review` → `done`; sett aldri status for hånd.
 4. `bmad-correct-course` er allerede brukt (Sprint Change Proposal). Eventuelt nytt endringsforslag er bare nødvendig hvis P03/P08 (UX-beskrivelser) eller UX-08 krever gruppevedtak.
