@@ -192,8 +192,10 @@ export function App({ klokke }: AppEgenskaper) {
     setSistBesokt(null);
     setValgtAr(r.nyttValgtAr);
     setFokusTilHjulet(plan.status === 'klar' || r.plan !== null);
-    setVentendeStripe(null);
-    setStripe({ fullfort: { id: `fullfort-${++fullforTeller.current}`, tekst: r.melding } });
+    // Like after discarding (D2): the review view closes and the live region is back in the tree two frames later;
+    // text put in the same frame was not read by Narrator (V2, 13.12.2026; cause not confirmed, retest needed).
+    setStripe(null);
+    setVentendeStripe({ fullfort: { id: `fullfort-${++fullforTeller.current}`, tekst: r.melding } });
   }
 
   // D2: a modal closes and the background stops being inert in one commit. Text
