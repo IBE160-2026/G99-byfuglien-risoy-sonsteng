@@ -23,7 +23,7 @@ Tre gjennomkjøringer (A, B, C) og en kontrastmåling (D). Regn med å bruke A�
 | A3 | Tab til hjulet, piltaster, Enter på en måned | Månedsvisningen åpnes; overskriften får fokus og leses | FR-10, NFR-7 | |
 | A4 | Tab til «neste måned»; Enter tre ganger; så Space én gang | Fokus blir på knappen; ny måned leses **én** gang for hvert bytte; Space virker som Enter | P03 | |
 | A5 | «Til årsvisning», Tab til «Last opp dokument», Enter; velg fila med langt navn; analyser | F7 åpnes; overskriften får fokus og leses med filnavnet | P08, NFR-7 | |
-| A6 | Godkjenn forslag 1 med tastatur | Én melding «Forslag 1 er godkjent.» leses én gang; telleren oppdateres. **Noter om du savner opplesning av antallene** (avgjøres av Sebastian) | UX-09, P08 | |
+| A6 | Godkjenn forslag 1 med tastatur | Én melding «Forslag 1 er godkjent.» leses én gang; telleren oppdateres. Sperreårsaken med antall ubehandlede leses **ikke** opp (besluttet 13.12, alternativ A) | UX-09, P08 | |
 | A7 | Tab til «Neste ›», Enter | Neste ubehandlede blir aktivt; ingenting registreres; forrige melding leses ikke på nytt | P05 | |
 | A8 | Tab til «Forkast gjennomgang», Enter, Esc | Dialog leses, fokus på «Fortsett gjennomgangen»; Esc lukker uten å forkaste | FR-24 | |
 | A9 | Tab gjennom resten av F7 én gang | Alle kontroller nås, rekkefølgen er logisk, fokus er alltid synlig (også på grønn og rød knapp), ingen felle | NFR-7 | |
@@ -37,7 +37,7 @@ Tre gjennomkjøringer (A, B, C) og en kontrastmåling (D). Regn med å bruke A�
 | B3 | Forslag 6: les feltene, rett ansvarsområdet, Godkjenn | Usikkert felt har stiplet ramme og «? Usikker dato – kontroller mot kilden.»; etter godkjenning (velg forslag 6 igjen) viser oversikten **ikke** «? Usikker», men merknaden står ved feltet | P04, FR-21, FR-23 | |
 | B4 | Forslag 3: se Godkjenn; avvis | Godkjenn er utilgjengelig med synlig årsak; etter avvisning ingen problemmerker i oversikten | UX-02, UX-05, UX-06 | |
 | B5 | Godkjenn et forslag, velg det igjen og tøm tittelen | Etter at feltet er forlatt: «! Manglende tittel – fyll inn.» og merket «! 1 må rettes»; årsaken under «Gå til oppsummering» nevner også «1 godkjent forslag har felt som må rettes.» | FR-2 | |
-| B6 | Behandle alle de andre forslagene (godkjenn eller avvis) | Oppsummeringen åpnes **ikke** av seg selv mens B5-forslaget er blokkert | UX-08 | |
+| B6 | Behandle alle de andre forslagene (godkjenn eller avvis), med Narrator på ved det siste | Oppsummeringen åpnes **ikke** av seg selv mens B5-forslaget er blokkert; etter det siste leses både valget og «1 godkjent forslag har felt som må rettes.» | UX-08 | |
 | B7 | Skriv inn tittelen igjen | Oppsummeringen åpnes ikke av redigeringen alene; «Gå til oppsummering» blir tilgjengelig | UX-08 | |
 | B8 | «Gå til oppsummering» | F8 med fargede ikoner og tekst, riktige tall, kalenderår og duplikatvarsel; jevn knappeavstand | P06, P07 | |
 | B9 | «Tilbake til gjennomgangen», omgjør ett forslag | Du blir i F7; ingen automatisk overgang | UX-08 | |
@@ -71,7 +71,7 @@ Testene E1–E10 står med handling, forventet resultat og godkjenner i `docs/te
 
 ## Meldt status (ikke ført i resultatkolonnene)
 
-Sebastian, kommentar på PR #64 13.12 (19:14 UTC): B10 – han gjennomfører de praktiske UX-testene. A1–A4 meldt bestått på `31df4ed`, A3–A4 kontrollert målrettet på `87ce12d`. Endringer i `client/`/`shared/` etter `87ce12d`: én tekststreng («Usikkert ansvarsområde») og en kommentar; ingen av A1–A4 berøres. Resultatene føres av testeren.
+Sebastian, kommentar på PR #64 13.12 (19:14 UTC): B10 – han gjennomfører de praktiske UX-testene. A1–A4 meldt bestått på `31df4ed`, A3–A4 kontrollert målrettet på `87ce12d`. Endringer i `client/`/`shared/` etter `87ce12d`: én tekststreng («Usikkert ansvarsområde»), en kommentar og kunngjøringen under «Gå til oppsummering» (alternativ A); A6 og B6 bør kjøres på siste commit, A1–A4 berøres ikke. Resultatene føres av testeren.
 
 ## Etter testen
 

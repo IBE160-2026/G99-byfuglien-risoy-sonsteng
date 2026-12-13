@@ -92,7 +92,7 @@ context:
 
 `bmad-code-review` 13.12.2026 (branch-diff mot `origin/main` på `87ce12d`, 44 filer i `client/`, `server/`, `shared/`, `tests/`; etter implementasjonen). Lag: Blind Hunter, Edge Case Hunter, Verification Gap, Acceptance Auditor; ingen feilet.
 
-- [ ] [Review][Decision] To kunngjøringer etter hvert valg i F7 (medium) — `client/src/fullforing/GaTilOppsummering.tsx` har `role="status"` på sperreårsaken, som endrer seg ved hvert «Godkjenn»/«Avvis», i tillegg til meldingen i F7. Strider mot matriseraden «Behandlingsvalg» (én kunngjøring) og UX-09. Den samme regionen er eneste opplesning av hvorfor F8 ikke åpnes og av en sperre som oppstår ved redigering, så den kan ikke bare fjernes. Eier: UX (Sebastian).
+- [x] [Review][Patch] To kunngjøringer etter hvert valg i F7 (medium) — **besluttet 13.12 av Lars og Sebastian: alternativ A.** Antallet ubehandlede forslag kunngjøres ikke; setningen om godkjente forslag som må rettes er fortsatt live-region, og leses på nytt når siste forslag behandles mens den står. Synlig tekst er uendret. [client/src/fullforing/GaTilOppsummering.tsx, regler.ts, tests/client/fullforing/gatil-kunngjoring.test.tsx]
 - [x] [Review][Patch] «Usikker ansvarsområde» rettet til «Usikkert ansvarsområde» [shared/valider.ts, tests/shared/valider-semantikk.test.ts]
 - [x] [Review][Patch] Ingen test fanget at chevronene kunne peke feil vei [tests/client/Arvelger.test.tsx]
 - [x] [Review][Patch] Ingen test fanget at F8-regionen kunne settes inn ferdig utfylt [tests/client/AutomatiskOppsummering.test.tsx]
@@ -168,6 +168,8 @@ Matriseradene er dekket av testene over: de fire F8-scenarioene av `AutomatiskOp
 2026-12-13 (gruppevedtak, etter code review): Lars, Sebastian og Elias har enstemmig godkjent at Story 3.11 med UX-01–UX-09 og P01–P08 inngår i v1, at UX-08 beholdes, og at eksplisitt fullføring før lagring gjelder uendret. Eldre utsagn over om manglende gruppegodkjenning er historiske. Sluttverifikasjon og åpent beslutningsfunn gjenstår.
 
 2026-12-13 (etter code review): B9 (Sebastian, PR #64): årsaksteksten for ugyldig KI-dato gjenbrukes i #64 uten parallell implementering; koden bruker `arsakUtenGrunn(felt, 'ugyldig')` i `gjennomgangsberegning.ts`, ingen endring. B10: Sebastian gjennomfører de praktiske UX-testene. Prosessavvikene i code review (HALT i steg 1 og 4 uten menneskelig bekreftelse, patcher før beslutningen, asynkrone lag) kan ikke gjøres om; de står her og i KI-loggen til PR-reviewen. Steg 4 står åpent for beslutningsfunnet.
+
+2026-12-13 (Lars og Sebastian, beslutning etter code review): alternativ A for skjermleserkunngjøringer. Presiserer matriseraden «Behandlingsvalg»: meldingen etter valget er den ene kunngjøringen, med ett unntak – behandles det siste forslaget mens et godkjent forslag må rettes, kunngjøres også den setningen, ellers ville ingenting si hvorfor F8 ikke åpnes. Frosset blokk er ikke endret.
 
 ## Review Triage Log
 
