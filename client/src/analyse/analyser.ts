@@ -1,10 +1,12 @@
 /**
  * The client side of POST /api/analyze (Story 3.3b): sends the file as raw
  * bytes and sorts the answer into the outcomes F6 shows. Never throws. The plan
- * is never touched; the call has no deadline here (the wait limit is Story 4.2).
+ * is never touched. The wait is limited to ANALYSIS_CLIENT_WAIT_MS (Story 4.2): after that
+ * the call is aborted and the outcome is the same as for ANALYSIS_TIMEOUT.
  */
 import { AnalyzeResponse, FeilSvar, FILNAVN_HEADER, type Aktivitetsforslag } from '../../../shared/api';
-import type { Feilkode } from '../../../shared/feilkoder';
+import { ANALYSEMELDINGER, type Feilkode } from '../../../shared/feilkoder';
+import { ANALYSIS_CLIENT_WAIT_MS } from '../../../shared/grenser';
 
 /** Approved wording 6a (Sebastian Byfuglien 2026-12-06): fetch was rejected. */
 export const MELDING_INGEN_FORBINDELSE =
@@ -23,21 +25,50 @@ export type Analyseutfall =
 
 const UGYLDIG: Analyseutfall = { utfall: 'ugyldig-svar', melding: MELDING_UGYLDIG_SVAR };
 
-/** Uploads `fil` for analysis. One call; the caller guards against parallel calls. */
+const TIDSAVBRUDD: Analyseutfall = {
+  utfall: 'feil',
+  kode: 'ANALYSIS_TIMEOUT',
+  melding: ANALYSEMELDINGER.ANALYSIS_TIMEOUT,
+};
+
+/**
+ * Uploads `fil` for analysis. One call; the caller guards against parallel calls.
+ * One deadline covers both the headers and the body; when it expires the request is
+ * aborted, even if the call never settles.
+ */
 export async function analyserDokument(fil: File): Promise<Analyseutfall> {
-  let svar: Response;
-  let tekst: string;
+  const avbryter = new AbortController();
+  let tidtaker: ReturnType<typeof setTimeout> | undefined;
+  const frist = new Promise<'frist'>((resolve) => {
+    tidtaker = setTimeout(() => {
+      resolve('frist');
+      avbryter.abort();
+    }, ANALYSIS_CLIENT_WAIT_MS);
+  });
+  const hent = async (): Promise<{ svar: Response; tekst: string } | null> => {
+    try {
+      const svar = await fetch('/api/analyze', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/octet-stream', [FILNAVN_HEADER]: encodeURIComponent(fil.name) },
+        body: fil,
+        signal: avbryter.signal,
+      });
+      // A connection that drops while the body is read is also «no contact».
+      return { svar, tekst: await svar.text() };
+    } catch {
+      return null;
+    }
+  };
+
+  let hentet: Awaited<ReturnType<typeof hent>> | 'frist';
   try {
-    svar = await fetch('/api/analyze', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/octet-stream', [FILNAVN_HEADER]: encodeURIComponent(fil.name) },
-      body: fil,
-    });
-    // A connection that drops while the body is read is also «no contact».
-    tekst = await svar.text();
-  } catch {
-    return { utfall: 'ingen-forbindelse', melding: MELDING_INGEN_FORBINDELSE };
+    hentet = await Promise.race([hent(), frist]);
+  } finally {
+    clearTimeout(tidtaker);
   }
+  if (hentet === 'frist') return TIDSAVBRUDD;
+  if (hentet === null) return { utfall: 'ingen-forbindelse', melding: MELDING_INGEN_FORBINDELSE };
+  const { svar, tekst } = hentet;
 
   let kropp: unknown;
   try {
