@@ -76,7 +76,7 @@ Gruppevedtak 2026-11-11, opplyst av Sebastian Byfuglien (OQ-3 avklart, memlog). 
 | F4 Aktivitetsskjema | Nedtrekksliste med de ni kategoriene, vist som «Ø – Øvelser og oppdrag». Ingen fritekst, ingen «opprett ny». | Vedtatt 2026-11-11 (FR-1, FR-2). |
 | F5 Sletting | Ingen kategorivisning. | Uendret. |
 | F6 Opplasting og analyse | Ingen kategorivisning. | Uendret. |
-| F7 Gjennomgang | Kategorifeltet i aktivt forslag viser «Ø – Øvelser og oppdrag» og velges som i F4. *Manglende*: velg fra listen. *Usikker*: «? Kontroller:», kan godkjennes. «Annet» er en vanlig kategori, ikke en feltstatus (FR-17, UJ-1 E1a). | Vedtatt 2026-11-11. |
+| F7 Gjennomgang | Kategorifeltet i aktivt forslag viser «Ø – Øvelser og oppdrag» og velges som i F4. *Manglende*: velg fra listen. *Usikker*: «? Usikker kategori – kontroller forslaget.», kan godkjennes. «Annet» er en vanlig kategori, ikke en feltstatus (FR-17, UJ-1 E1a). | Vedtatt 2026-11-11. |
 | F8 Oppsummering | Ingen kategorivisning. | Uendret. |
 
 ## Information Architecture
@@ -214,7 +214,7 @@ Faste formuleringer (vedtatt):
 | Merknader over grensen | `! Merknaden er 120 tegn for lang – kort ned eller fjern den. Den forkortes ikke automatisk.` (ved 1 tegn: «1 tegn for lang») |
 | Usikker: dato | `? Usikker dato – kontroller mot kilden.` |
 | Usikker: kategori | `? Usikker kategori – kontroller forslaget.` |
-| Usikker: tittel / ansvarsområde / merknader | `? Usikker tittel – kontroller mot kilden.` (tilsvarende for ansvarsområde; for merknader «? Usikker merknad – kontroller mot kilden.», presisert i Story 3.11) |
+| Usikker: tittel / ansvarsområde / merknader | `? Usikker tittel – kontroller mot kilden.` («? Usikkert ansvarsområde – kontroller mot kilden.» for ansvarsområde; for merknader «? Usikker merknad – kontroller mot kilden.», presisert i Story 3.11) |
 
 Feiloppsummeringens tittel, «Kan ikke godkjennes ennå: …», «Kan ikke gå til oppsummering ennå: …», oversiktsmerkene og kildeutdragsstatus er uendret.
 
@@ -256,7 +256,7 @@ Atferd. Utseende står i DESIGN.md › Components med samme navn.
 | **Fokusring** | Alle interaktive elementer | Vises bare ved tastaturfokus (`:focus-visible`), ikke ved museklikk. Ingen andre betydninger. |
 | **Valgt/aktiv-markering** | Valgt måned i F1, valgt kalenderår i F1, aktivt forslag i F7 | Skilles fra fokus og fra blokkerende feil. Bæres av tekst («Valgt: Mars 2026», «Aktiv»). I F1 markeres sist besøkte måned nøytralt når brukeren kommer tilbake fra F2 (vedtatt 2026-11-09). Valgt kalenderår i årvelgeren i F1 bruker samme nøytrale markering i begge F1-tilstander, tydelig forskjellig fra primærknappen «Ny aktivitet» (gruppevedtak 2026-11-12, alternativ B; ingen nye navigasjonsregler eller komponenter). I kalenderårvelgeren er årstallet (f.eks. «2026») sammen med den nøytrale markeringen og `aria-current` tilstrekkelig; ordet «Valgt:» kreves ikke der. Presiseringen gjelder bare denne velgeren, ikke andre komponenter (gruppevedtak 2026-11-13). Aldri oransje. |
 | **Felt med etikett** | F4, aktivt forslag i F7 | Synlig etikett over feltet. «(obligatorisk)» som tekst. Kategori er nedtrekksliste med bare kategorilisten (de ni vedtatte kategoriene) – ingen fritekst, ingen «opprett ny» (FR-1, FR-2). Datoer i formatet dd.mm.åååå, med både tastaturinntasting og datovelger (vedtatt 2026-11-09). Merknader har tegnteller. Grensen er 5 000 tegn, telt som Unicode-kodepunkter i `rensTekst()` (NFC + CRLF/CR → `\n`) (AD-12, gruppevedtak 2026-11-22; presisering 2026-11-30, se Videreført etter Finalize). Telleren og valideringen bruker samme telling (`tellTegn()` i `shared/`, AD-6 og AD-12), slik at tallet i telleren og i feilmeldingen alltid stemmer med valideringen. Et linjeskift teller som ett tegn. Noen emoji og sammensatte tegn teller som flere tegn. Feltet har ingen `maxlength`, så innlimt tekst kuttes aldri (FR-6). Godkjente formuleringer (F4-mocken 2026-11-13): «0 tegn» for tom merknad og «N tegn over grensen» når merknaden er for lang. Grensen vises ved telleren som «· maks 5 000 tegn» (godkjent av Sebastian Byfuglien 2026-11-22). Tallet «120» i mockene er fiktivt. |
-| **Feltstatusmelding** | Under felt i F4 og F7 | «Må rettes» (manglende/ugyldig) blokkerer lagring og godkjenning; «Kontroller» (usikker) blokkerer ikke. Status står direkte ved feltet, uten hover. KI-status vises straks; brukerendrede felt valideres når feltet forlates og ved lagring. Avhengige felt vurderes på nytt (f.eks. forsvinner «ugyldig sluttdato» når startdatoen rettes). Når brukeren har endret et felt, gjelder ikke lenger KI-statusen (FR-22). Fritekst med bare mellomrom = manglende (FR-2). |
+| **Feltstatusmelding** | Under felt i F4 og F7 | «!»-melding (manglende/ugyldig) blokkerer lagring og godkjenning; «?»-melding (usikker) blokkerer ikke. Status står direkte ved feltet, uten hover. KI-status vises straks; brukerendrede felt valideres når feltet forlates og ved lagring. Avhengige felt vurderes på nytt (f.eks. forsvinner «ugyldig sluttdato» når startdatoen rettes). Når brukeren har endret et felt, gjelder ikke lenger KI-statusen (FR-22). Fritekst med bare mellomrom = manglende (FR-2). |
 | **Feiloppsummering** | F4 ved «Lagre» med feil; aktivt forslag i F7 | Lister feltene som må rettes. I F4 flyttes fokus til første relevante feil. Hvert felt i oppsummeringen er en lenke som flytter fokus til feltet (vedtatt 2026-11-09). |
 | **Kildeutdragskort** | F7 | Ett kort per kildeutdrag, vist samtidig med forslagets felt (FR-27). Status per utdrag (FR-28). Tomt utdrag eller bare mellomrom/linjeskift = mangler, ikke verifisert. Mangler/ikke verifisert blokkerer ikke godkjenning (FR-29). Ren tekst (NFR-9). Ingen dokumentviser eller navigasjon i dokumentet (§4.5). |
 | **Kategorimerke** | F1, F2, F3, F7 | Viser kategori som bokstavkode (og antall i F1). Samme identitet i F1 og F2 og mellom økter (FR-12). Koder: Ø, U, S, M, P, L, E, F, A – se Kategoriliste og klassifisering (gruppevedtak 2026-11-11). |
@@ -267,7 +267,7 @@ Atferd. Utseende står i DESIGN.md › Components med samme navn.
 | **Årshjulsirkel** | F1 | Ett tabulatorstopp. Piltaster flytter fokus mellom måneder uten å åpne eller bytte visning; Home/End til januar/desember; Enter/Space åpner F2 for måneden i fokus. Klikk på en måned åpner F2 direkte, uten mellomsteg. Månedstall = antall unike aktiviteter som berører måneden (FR-8, FR-11); summen kan være større enn antall aktiviteter, og dette forklares i visningen. Aktiviteter kan ikke åpnes direkte fra hjulet; veien går via F2 (FR-3, vedtatt tolkning). Kategorifordeling (gruppevedtak 2026-11-11): inntil to kategorimerker med kode og antall for de to største kategoriene, sortert etter antall og ved likt antall Ø, U, S, M, P, L, E, F, A; «+N øvrige aktiviteter» når andre kategorier også har aktiviteter (N = antall aktiviteter), slik at merketallene + N = månedens antall; ingen merker eller restindikator ved 0. Månedens tilgjengelige navn gir hele fordelingen, f.eks. «Mars 2026, 20 aktiviteter: U 4, M 4, Ø 3, F 3, P 2, L 2, E 2» (skjermleser ikke testet). |
 | **Månedsrutenett** | F2 | Viser alle ISO-uker som berører måneden, men bare aktiviteter som faktisk berører kalendermåneden (M6-1). Maks to aktivitetsblokker per dag; «+N flere» er en knapp som åpner dagsoversikten. Flerukesaktiviteter har fortsettelsesmerking i hver ukerad, er én aktivitet og telles én gang. |
 | **Dagsoversikt** | F2 | Utvidbar liste i månedsvisningen, **ikke en modal** (vedtatt 2026-11-09). «+N flere» åpner listen; den viser alle aktiviteter den dagen. F3 kan åpnes som modal fra listen; når F3 lukkes, er brukeren tilbake i samme dagsoversikt og måned. Ingen egen modal fokusfelle. Esc eller «Lukk» lukker listen med fokus tilbake til «+N flere». Ikke en dagsvisning med tidsluker (PRD §7). Hver rad viser tittel, datoer og kategorikode; tilgjengelig tekst gir fullt kategorinavn (gruppevedtak 2026-11-11). |
-| **Forslagsoversikt** | F7 | Synlig som standard; kan skjules og åpnes igjen («Vis alle forslag (15)»). Viser behandlingsstatus og problemmerker hver for seg, også «? Usikker». Velg et forslag for å gjøre det aktivt. Piltaster innenfor listen. Valget om å skjule oversikten huskes i den aktive gjennomgangen, ikke på tvers av gjennomganger (vedtatt 2026-11-09). |
+| **Forslagsoversikt** | F7 | Synlig som standard; kan skjules og åpnes igjen («Vis alle forslag (15)»). Viser behandlingsstatus og problemmerker hver for seg, også «? Usikker» (ikke for godkjente forslag, P04; avviste forslag har ingen problemmerker, UX-05). Velg et forslag for å gjøre det aktivt. Piltaster innenfor listen. Valget om å skjule oversikten huskes i den aktive gjennomgangen, ikke på tvers av gjennomganger (vedtatt 2026-11-09). |
 | **Demo-modus-merke** | Alle flater i demo-modus | Står fast i toppfeltet så lenge appen kjører i demo-modus (FR-18). Demo-modus slås på eksplisitt ved oppstart (`npm run demo`, flagget `--demo` eller `DEMO_MODE`) og er fast hele kjøringen. Det finnes ingen modusvelger i grensesnittet, og appen bytter aldri modus automatisk (AD-10, gruppevedtak 2026-11-22). Klienten viser merket bare ut fra serverens `demoMode` (`GET /api/status` og hvert analysesvar), aldri ut fra egen antakelse. Hva som vises før statussvaret er mottatt, avgjør ikke AD-10 **[ÅPENT: teknisk presisering – Elias]**. |
 | **Fremdriftsindikator** | F6 under analyse | Ubestemt; statusteksten annonseres via aria-live. Ingen avbryt-knapp. |
 
@@ -309,7 +309,7 @@ Statiske illustrasjoner (spinene vinner ved konflikt): F1 årshjulet og gjennomg
 | F6 | Ingen aktiviteter funnet | «Fant ingen aktiviteter … Planen er uendret.» Ingen gjennomgang blir aktiv (FR-19, UJ-1 E3). |
 | F6 | Demo-modus | Demo-modus-merke; støttet testdokument gir forhåndsdefinerte forslag. Dokument som ikke støttes: tydelig melding, ingen forslag, planen uendret (FR-18). Et testdokument gjenkjennes på teksten i dokumentet, ikke på filnavnet. Den uttrukne teksten må være identisk med testdokumentets, bortsett fra forskjeller i mellomrom og linjeskift. Ellers gjelder regelen for dokument som ikke støttes (AD-11). |
 | F6 | Forslag funnet | Gjennomgangen blir aktiv; F7 åpnes. |
-| F7 | Aktivt forslag | Felt og kildeutdrag samtidig; teller «Godkjent · Avvist · Ubehandlet» alltid synlig (FR-21, E9). |
+| F7 | Aktivt forslag | Felt og kildeutdrag samtidig; statusoversikten «✓ N godkjent · ✕ N avvist · ○ N ubehandlet · N av M behandlet» alltid synlig (Story 3.11, P08) (FR-21, E9). |
 | F7 | Blokkerende feil i forslaget | «Godkjenn» utilgjengelig med synlig liste over felt og årsak (FR-23, UJ-1 E1, E1a). «Avvis» er tilgjengelig. |
 | F7 | Usikkert felt | «? Usikker …» (se Voice and Tone); kan godkjennes uendret. Vises også i forslagsoversikten, unntatt for avviste forslag (Story 3.11, UX-05 **[VEDTATT – gruppen 13.12.2026, Story 3.11]**: ingen problemmerker for avviste i oversikten; detaljvisningen viser feltstatus som før, og «Godkjenn» krever fortsatt rettede felt). |
 | F7 | Ingen eller ikke verifiserte kildeutdrag | Kildeutdragskort «Mangler»/«Ikke verifisert»; blokkerer ikke (UJ-1 E4). |
@@ -330,7 +330,7 @@ Statiske illustrasjoner (spinene vinner ved konflikt): F1 årshjulet og gjennomg
 ## Interaction Primitives
 
 - **År ↔ måned:** direkte visningsbytte uten zoomanimasjon, med tydelig overskrift og riktig tastaturfokus (FR-10, NFR-7).
-- **Månedsnavigasjon:** ◀/▶ til forrige/neste måned, også over årsskiftet. «Til årsvisning» gir kalenderåret til måneden som vises.
+- **Månedsnavigasjon:** ‹/› til forrige/neste måned (Story 3.11, P02), også over årsskiftet. «Til årsvisning» gir kalenderåret til måneden som vises.
 - **Kalenderår:** i F1 én knapp per retning med pil og årstall («‹ 2025», «2027 ›»), ett tabulatorstopp per retning, ingen fast grense (FR-9; Story 3.11, UX-01 **[VEDTATT – gruppen 13.12.2026, Story 3.11]**).
 - **«+N flere»:** knapp i dagcellen; åpner dagsoversikten i F2.
 - **Modaler:** én aktiv modal om gangen. F4 og F5 erstatter F3-innholdet i samme modal; bekreftelse av ulagrede endringer vises inne i samme modal. Ingen stablede modaler eller konkurrerende fokusfeller.
@@ -389,12 +389,12 @@ Feilveier:
 | Feilvei | Flate | Tilstand |
 |---|---|---|
 | E1 obligatorisk felt manglende/ugyldig | F7 | «Godkjenn» utilgjengelig med felt og årsak |
-| E1a kategori manglende/usikker | F7 | Manglende: velg fra kategorilisten. Usikker: «? Kontroller:», kan godkjennes |
+| E1a kategori manglende/usikker | F7 | Manglende: velg fra kategorilisten. Usikker: «? Usikker kategori – kontroller forslaget.», kan godkjennes |
 | E2 skannet PDF, bilde, feil format | F6 | Avvist med melding; ingen forslag |
 | E3 ingen aktiviteter funnet | F6 | Melding; planen uendret; ingen gjennomgang |
 | E4 kildeutdrag mangler / ikke verifisert | F7 | Kildeutdragskort «Mangler»/«Ikke verifisert»; blokkerer ikke |
 | E5 til årshjulet og tilbake; økten avsluttes | F1, F7 | Indikator; valg beholdes. Tapt ved lukking/krasj/omlasting |
-| E6, E6a sluttdato/dato uten grunnlag | F7 | Feltstatus manglende («! Må rettes») eller usikker («? Kontroller») |
+| E6, E6a sluttdato/dato uten grunnlag | F7 | Feltstatus manglende («! Manglende …») eller usikker («? Usikker …») |
 | E7 språkmodell utilgjengelig / ugyldig svar / tidsgrense / manglende eller ugyldig API-nøkkel | F6 | «Prøv igjen»/«Lukk»; info om demo-modus; ingen automatisk overgang |
 | E8 ny opplasting under aktiv gjennomgang | F1, F2 | «Last opp dokument» utilgjengelig med forklaring; opplasting blir tilgjengelig igjen etter fullføring eller forkasting i F8 |
 | E9 ubehandlede forslag ved fullføring | F7 | «Gå til oppsummering» utilgjengelig med årsak |
@@ -417,7 +417,7 @@ Feilveier:
 | Feilvei | Flate | Tilstand |
 |---|---|---|
 | E1 obligatorisk felt mangler | F4 | Feiloppsummering + «! Må rettes»; fokus til første feil |
-| E2 sluttdato før startdato | F4 | «! Må rettes: Ugyldig – sluttdato er før startdato» |
+| E2 sluttdato før startdato | F4 | «! Sluttdato kan ikke være før startdato.» |
 | E3 avbryter sletting | F5 → F3 | Aktiviteten uendret; ingen melding |
 | E4 éndagsaktivitet | F4 | Lik start- og sluttdato lagres |
 | Lagrings-/slettefeil | F4, F5 | Melding i modalen/dialogen; aktiviteten uendret (NFR-1) |
@@ -429,7 +429,7 @@ Feilveier:
 
 1. **F1** viser 2026: antall aktiviteter per måned og hvilke kategorier som preger periodene. Troppsledelsen ser uten klikk at mars er travel (20) og juli tom.
 2. Berg bytter til 2027 for å sjekke en øvelse i januar, og tilbake til 2026.
-3. Noen spør «Hva skjer i mars?». Berg velger mars → **F2** med ISO-uker 9–14 og alle 20 aktivitetene. Deretter ◀/▶ direkte til april.
+3. Noen spør «Hva skjer i mars?». Berg velger mars → **F2** med ISO-uker 9–14 og alle 20 aktivitetene. Deretter ‹/› direkte til april.
 4. Berg åpner en aktivitet → **F3**: tittel, datoer, kategori, ansvarsområde og merknader.
 5. Berg velger «Til årsvisning» → **F1** for kalenderåret til måneden som vises, med sist besøkte måned nøytralt markert («Valgt: April 2026»).
 6. **Klimaks:** Spørsmål om når noe skjer og hvem som har ansvaret, besvares med noen få klikk på skjermen, uten leting i Excel-ark eller ordre.

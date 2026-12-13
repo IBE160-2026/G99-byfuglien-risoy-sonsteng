@@ -69,6 +69,10 @@ Tre gjennomkjøringer (A, B, C) og en kontrastmåling (D). Regn med å bruke A�
 
 Testene E1–E10 står med handling, forventet resultat og godkjenner i `docs/testplan/sm2-kryssliste.md` §8 (PR #51). De gjentas ikke her. Kjør dem etter at PR-ene er merget, så de ikke må tas to ganger.
 
+## Meldt status (ikke ført i resultatkolonnene)
+
+Sebastian, kommentar på PR #64 13.12 (19:14 UTC): B10 – han gjennomfører de praktiske UX-testene. A1–A4 meldt bestått på `31df4ed`, A3–A4 kontrollert målrettet på `87ce12d`. Endringer i `client/`/`shared/` etter `87ce12d`: én tekststreng («Usikkert ansvarsområde») og en kommentar; ingen av A1–A4 berøres. Resultatene føres av testeren.
+
 ## Etter testen
 
 Noter dato, nettleser med versjon, commit og hvem som testet. AVVIK føres i `story-3-11-gjennomforing.md`. Resultatene skal ikke fylles inn av en KI-agent ut fra forventningene.

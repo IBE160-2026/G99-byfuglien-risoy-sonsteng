@@ -280,9 +280,9 @@ Paletten er monokrom med vilje: på projektor er kontrast og tekst tryggere enn 
 | `{colors.secondary-bg}` / `-text` / `-line` | `#FFFFFF` / `#0B0B0B` / `#0B0B0B` | Sekundærknapp | – |
 | `{colors.focus}` | `#C75000` | **Bare** tastaturfokus | Valgt, aktiv, kategori, status, feil, destruktive handlinger |
 | `{colors.focus-offset}` | `#FFFFFF` | 3 px hvit luft mellom element og fokusring | – |
-| `{colors.status-blocking-text}` | `#7D1010` | Tekst i «! Må rettes:» (manglende/ugyldig) | Pynt |
+| `{colors.status-blocking-text}` | `#7D1010` | Tekst i «!»-meldingen (manglende/ugyldig) | Pynt |
 | `{colors.status-blocking-line}` | `#0B0B0B` | Tykk heltrukken ramme (4 px) rundt blokkerende felt/melding | – |
-| `{colors.status-uncertain-text}` | `#5C4300` | Tekst i «? Kontroller:» (usikker) | Pynt |
+| `{colors.status-uncertain-text}` | `#5C4300` | Tekst i «?»-meldingen (usikker) | Pynt |
 | `{colors.status-uncertain-line}` | `#3E3E3E` | Tynn stiplet ramme (1 px) | – |
 | `{colors.status-blocking-bg}` / `{colors.status-uncertain-bg}` | `#FFFFFF` | Flate bak statusmeldinger | – |
 | `{colors.status-approved-text}` | `#0F5C2E` | «✓ Godkjent» (ikon og tekst); bakgrunn i «Godkjenn»-knappen (hvit tekst) **[VEDTATT – gruppen 13.12.2026, Story 3.11]** | Pynt, ikon uten tekst |
@@ -413,7 +413,7 @@ Statiske illustrasjoner (spinene vinner ved konflikt): Årshjulsirkel, Periodena
 | **Modal/dialog** (`modal-dialog`) | Hvit flate, `{rounded.lg}`, 1 px hårlinjekant, padding 24 px, dempet bakgrunn bak. Tittel i `{typography.section-title}`. Knapper: trygt standardvalg først/til venstre, destruktiv handling til høyre (vedtatt 2026-11-09). |
 | **Gjennomgangsindikator** (`gjennomgangsindikator`) | Stripe i full bredde under toppfeltet i F1 og F2: «Gjennomgang pågår: 8 av 15 forslag gjenstår» + sekundærknapp «Gå til gjennomgangen». Panel med 1 px sterk kant. |
 | **Meldingsstripe** (`meldingsstripe`) | Stripe i full bredde under toppfeltet for bekreftelser og feil, f.eks. «Aktiviteten «Skytedag» er lagret (24.03.2026).» Panel med hårlinjekant og «Lukk». Forsvinner ikke automatisk (vedtatt 2026-11-09). Ruller man forbi plassen, følger stripen toppen av vinduet (presisert 2026-12-07). |
-| **Periodenavigasjon** (`periodenavigasjon`) | Kalenderårvelger «‹ 2025 \| 2026 \| 2027 ›» i F1, med én knapp per retning (pil og årstall i samme knapp, ett tabulatorstopp per retning, tilgjengelig navn med synlig tekst; **[VEDTATT – gruppen 13.12.2026, Story 3.11]**) og månedsnavigasjon «◀ Februar 2026 \| Mars 2026 \| April 2026 ▶» + «Til årsvisning (2026)» i F2. Knapper min. 44 px. Valgt kalenderår i F1 har valgt/aktiv-markering (se den raden; gruppevedtak 2026-11-12, alternativ B). Oransje brukes bare til tastaturfokus. Fra 1366 px har månedsplassene i F2 fast minstebredde, så knappene står stille når månedsnavnet skifter (presisert 2026-12-07). |
+| **Periodenavigasjon** (`periodenavigasjon`) | Kalenderårvelger «‹ 2025 \| 2026 \| 2027 ›» i F1, med én knapp per retning (pil og årstall i samme knapp, ett tabulatorstopp per retning, tilgjengelig navn med synlig tekst; **[VEDTATT – gruppen 13.12.2026, Story 3.11]**) og månedsnavigasjon «‹ Februar 2026 \| Mars 2026 \| April 2026 ›» + «Til årsvisning (2026)» i F2. Knapper min. 44 px. Valgt kalenderår i F1 har valgt/aktiv-markering (se den raden; gruppevedtak 2026-11-12, alternativ B). Oransje brukes bare til tastaturfokus. Fra 1366 px har månedsplassene i F2 fast minstebredde, så knappene står stille når månedsnavnet skifter (presisert 2026-12-07). |
 | **Årshjulsirkel** (`arshjulsirkel`) | Sirkel med 12 like sektorer, sterke sektorlinjer. Per sektor: månedsnavn (`label`), antall (`wheel-count`) og kategorifordeling (gruppevedtak 2026-11-11): inntil to kategorimerker med kode og antall («Ø 8», «U 5») og eventuelt restindikatoren «+N øvrige aktiviteter». Hvilke kategorier som vises, sorteringen, beregningen av N og månedens tilgjengelige navn står i EXPERIENCE.md › Årshjulsirkel. Ingen restindikator når det ikke finnes øvrige aktiviteter. Ved siden av hjulet, når det er plass: alltid synlig, kompakt tegnforklaring med alle ni koder og fulle navn. Størrelse, plassering og lesbarhet **[VALIDERES]** på PC og projektor. Måned med 0 viser «0» og «Ingen aktiviteter», uten kategorimerker. Sentrum: kalenderåret (`year-in-wheel`) – aldri summen av månedstall. Valgt måned: valgt/aktiv-markering. Fokus: fokusring rundt sektoren. |
 | **Månedsrutenett** (`manedsrutenett`) | Ukenummerkolonne + mandag–søndag. Alle ISO-uker som berører måneden; dager utenfor måneden i `{colors.panel}` med dempet dato. Maks to aktivitetsblokker per dag (tittel + bokstavkode, f.eks. «Skyteøvelse [Ø]»), deretter knappen «+N flere». Flerukesaktiviteter vises som én blokk per ukerad med fortsettelsesmerking («forts. →», «← forts.»). |
 | **Dagsoversikt** (`dagsoversikt`) | Utvidbar liste i månedsvisningen – ikke modal og ikke egen dagsvisning: overskrift «Onsdag 18. mars 2026 – 5 aktiviteter», én rad per aktivitet: tittel på første linje, datoer og kategorikode på neste (fullt kategorinavn i tilgjengelig tekst og i F3; gruppevedtak 2026-11-11 gjelder innholdet, ikke plasseringen), «Lukk». |
@@ -426,7 +426,7 @@ Statiske illustrasjoner (spinene vinner ved konflikt): Årshjulsirkel, Periodena
 | Gjør | Ikke gjør |
 |---|---|
 | Bruk oransje `{colors.focus}` bare som tastaturfokus | Oransje for valgt måned, aktivt forslag, kategori, status, feil eller destruktive handlinger |
-| La status bæres av tekst («! Må rettes:», «? Kontroller:») og linjetype | Status med farge alene, eller bare ikon |
+| La status bæres av tekst («! …», «? Usikker …») og linjetype | Status med farge alene, eller bare ikon |
 | Gi paneler hårlinjekant når de skal skilles fra bakgrunnen | Skille flater med skygge alene |
 | Hold tekst ≥ 16 px, og ≥ 18 px for status og handling | Tekst under 16 px |
 | Vis kategori som bokstavkode + antall | Innføre kategorifarger uten eget vedtak |
@@ -440,5 +440,5 @@ Statiske illustrasjoner (spinene vinner ved konflikt): Årshjulsirkel, Periodena
 ## Sluttjusteringer P01–P08 (Story 3.11) **[VEDTATT – gruppen 13.12.2026, Story 3.11]**
 
 - **Periodeknapp:** felles chevron-SVG (20 px, strek 2,5, `currentColor` = svart tekst), avstand pil–tekst `--space-2`, brukt i års- og månedsvelger.
-- **Fremdriftslinje i F7:** 4 px høy, avrundet; godkjent `--color-status-approved-text`, avvist `--color-status-rejected-text`, resten `--color-line-hairline`. Dekorativ (`aria-hidden`); teksten bærer all informasjon, så farge er aldri eneste bærer.
+- **Fremdriftslinje i F7:** 4 px høy, avrundet; godkjent `--color-status-approved-text`, avvist `--color-status-rejected-text`, resten `--color-line-hairline`; 1 px ramme i `--color-text-muted`. Dekorativ (`aria-hidden`); teksten bærer all informasjon, så farge er aldri eneste bærer.
 - **«Neste ›»:** `button--secondary` med chevron; konkurrerer ikke med Godkjenn/Avvis.

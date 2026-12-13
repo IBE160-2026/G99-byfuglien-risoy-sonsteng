@@ -410,3 +410,4 @@
 
 - **F8-meldingen ved automatisk åpning (medium, ikke verifisert):** `Oppsummering.tsx` fyller regionen i en `useEffect` rett etter montering. `App.tsx` (D2) bruker to animasjonsrammer fordi Narrator ellers ikke leste. Avgjøres med Narrator-kontroll (manuell testprotokoll).
 - **UX-spinene henger etter (medium):** i tillegg til punktet over om EXPERIENCE.md: månedsnavigasjonen beskrives fortsatt med ◀/▶ (EXPERIENCE.md og DESIGN.md), telleren med gammel ordlyd, DESIGN.md foreskriver «! Må rettes:»/«? Kontroller:» og mangler rammen på fremdriftslinjen. Eier: Sebastian.
+  status: Rettet 13.12 etter gruppevedtaket (EXPERIENCE.md og DESIGN.md samstemt med vedtatte kriterier). Gjelder også EXPERIENCE/P04-punktet fra bmad-build over.

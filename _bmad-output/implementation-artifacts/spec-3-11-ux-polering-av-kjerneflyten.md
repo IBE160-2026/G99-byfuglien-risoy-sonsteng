@@ -100,7 +100,7 @@ context:
 - [x] [Review][Patch] Test-assert som bare leste tilbake hjelperens egen variabel, fjernet [tests/client/AutomatiskOppsummering.test.tsx]
 - [x] [Review][Patch] Tilgjengelighetssjekklisten beskrev gammel ordlyd og bygg uten merknad [docs/tilgjengelighet/sjekkliste-kjerneflyt.md]
 - [x] [Review][Defer] Meldingen når F8 åpnes automatisk leses kanskje ikke opp (medium, ikke verifisert) [client/src/fullforing/Oppsummering.tsx] — deferred: avgjøres med Narrator-kontroll
-- [x] [Review][Defer] EXPERIENCE.md og DESIGN.md beskriver fortsatt deler av atferden før storyen (medium) — deferred: UX-spinene eies av Sebastian
+- [x] [Review][Defer] EXPERIENCE.md og DESIGN.md beskriver fortsatt deler av atferden før storyen (medium) — deferred: UX-spinene eies av Sebastian. **Rettet senere 13.12**, etter gruppevedtaket.
 
 **Avvist:**
 
@@ -166,6 +166,8 @@ Matriseradene er dekket av testene over: de fire F8-scenarioene av `AutomatiskOp
 2026-12-13 (Lars, etter fullført bmad-build): «Keep full spec» bekreftet og risikoen akseptert. Avvik ved Checkpoint 1, akseptert av Lars uten ny kjøring: «Split» ble ikke tilbudt, risikoen ved lang spec ble ikke forklart, og tokenantallet var et anslag. Workflowen ble altså ikke fulgt fullt ut.
 
 2026-12-13 (gruppevedtak, etter code review): Lars, Sebastian og Elias har enstemmig godkjent at Story 3.11 med UX-01–UX-09 og P01–P08 inngår i v1, at UX-08 beholdes, og at eksplisitt fullføring før lagring gjelder uendret. Eldre utsagn over om manglende gruppegodkjenning er historiske. Sluttverifikasjon og åpent beslutningsfunn gjenstår.
+
+2026-12-13 (etter code review): B9 (Sebastian, PR #64): årsaksteksten for ugyldig KI-dato gjenbrukes i #64 uten parallell implementering; koden bruker `arsakUtenGrunn(felt, 'ugyldig')` i `gjennomgangsberegning.ts`, ingen endring. B10: Sebastian gjennomfører de praktiske UX-testene. Prosessavvikene i code review (HALT i steg 1 og 4 uten menneskelig bekreftelse, patcher før beslutningen, asynkrone lag) kan ikke gjøres om; de står her og i KI-loggen til PR-reviewen. Steg 4 står åpent for beslutningsfunnet.
 
 ## Review Triage Log
 
