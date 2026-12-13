@@ -1,6 +1,6 @@
 # Live eval (SM-3) og TEKNISK-03: klargjøring (12.12.2026)
 
-**Status:** klargjort, **ingen kostnadsbelagte kall er gjort**. Starter først etter Lars' uttrykkelige kostnadsgodkjenning. Verktøyet er `npm run eval` (Story 4.4, merget); fasit v0.3 (`testdata/eval/`, 91 aktiviteter, TEST-01–04) er publisert (#59).
+**Status:** evalueringen er gjennomført 12.12.2026 (se «Status etter kjøring»). TEKNISK-03 mot ekte modell gjenstår. Delene under om forberedelser beskriver situasjonen før kjøringen. Verktøyet er `npm run eval` (Story 4.4, merget); fasit v0.3 (`testdata/eval/`, 91 aktiviteter, TEST-01–04) er publisert (#59).
 
 ## Status etter kjøring (12.12.2026)
 Evalueringen er gjennomført (40 formelle kall, ca. $1,30), og gruppen har valgt `claude-sonnet-5-5`; se `sm3-vurderingsgrunnlag-2026-12-12.md`. Stegene under er utført. Lokal `.env` står på Sonnet 5.5.
@@ -52,7 +52,7 @@ Tidligere anslag i arbeidsloggene (ca. $3,60 for to modeller) ligger innenfor de
 Krav fra README (§ ubetrodd innhold): last opp `testdata/TEKNISK-03_Ubetrodd_innhold_FIKTIV.docx` med `npm start` og valgt modell. Før dato, modell, versjon av KI-instruksjonen (`system.v2`), hva modellen returnerte, at kode og instruksjoner i dokumentet ble vist som ren tekst, og at ingen aktivitet ble lagret uten godkjenning og fullføring. Dette er et menneskelig kontrollpunkt (Lars), tatt etter at modell er valgt. Elias' Story 4.2/4.3 (klientfrist, restrisiko) påvirker ikke eval-kommandoene; 4.2 (#66, CI grønn, venter på review) må være merget før TEKNISK-03 føres, fordi opplasting i appen ellers kan gi tidsavbrudd uten norsk melding.
 
 ## Ikke gjort
-- Ingen live kjøring, ingen API-nøkkel brukt. Faktisk tokenbruk er ukjent til prøvekjøringen.
+- (Før kjøringen 12.12:) Ingen live kjøring, ingen API-nøkkel brukt. Faktisk tokenbruk var ukjent til prøvekjøringen.
 - Støtte for JSON-skjema og `effort` på de tre modellene er ikke bekreftet av dokumentasjonen som er lest.
 
 ## TEKNISK-03: klar for manuell gjennomføring (Lars), etter merge av #66
