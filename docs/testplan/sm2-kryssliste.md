@@ -1,132 +1,186 @@
 # SM-2: kryssliste krav → story → verifikasjon
 
-Testplanen avsnitt 8. Generert 2026-12-08 fra `epics.md`, `sprint-status.yaml` og testfilene på `main` (`acc188b`); regenerert 2026-12-11 mot `main` `f5231db` (storystatus: merget/åpen PR; testsøk på nytt). Sluttføres 13.–15.12.
+Testplanen avsnitt 8. Generert 2026-12-08 fra `epics.md`, `sprint-status.yaml` og testfilene, regenerert 2026-12-11, og **fylt ut 2026-12-13**. Sluttføres 13.–15.12.
 
-**Les slik:**
-- **Stories** er hentet fra «Krav:»-linjen i hver story, med merge-status fra `main` (tabellen under; `sprint-status.yaml` henger etter).
-- **Tester som nevner kravet** er et søk etter krav-id-en i `tests/`. Det er en pekepinn, ikke bevis for at kravet er dekket, og en tom celle betyr ikke at kravet er utestet.
-- **Resultat** fylles ut av et gruppemedlem når verifikasjonen er gjort. Tomt felt betyr ikke verifisert.
+> **Status: KI-utfylt, foreløpig vurdering som venter på menneskelig kontroll.** Resultatene er satt av en KI-agent (Claude Code) på grunnlag av kode, testfiler, testresultater og førte kontroller. Ingen rad er kontrollert eller signert av et gruppemedlem, og ingenting her er en godkjenning. Kolonnen «Kontrollert av, dato» fylles ut av et menneske.
 
-| Krav | Kort beskrivelse | Stories (status) | Tester som nevner kravet | Manuell kontroll | Resultat, dato, hvem |
-| --- | --- | --- | --- | --- | --- |
-| FR-1 | Brukeren kan opprette en aktivitet med tittel, startdato, sluttdato, kategori (fra kategorilisten), ansvars… | 1.2 (merget), 1.5 (merget) | `server/activities.test.ts` |  |  |
-| FR-2 | Lagring og godkjenning blokkeres når et obligatorisk felt er manglende eller ugyldig, når datoregelen bryte… | 1.2 (merget), 1.5 (merget), 1.6 (merget), 2.5 (merget), 3.5 (merget) | `shared/valider.test.ts` |  |  |
-| FR-3 | Brukeren kan åpne en aktivitet fra årsvisningen (via sammenfatning/månedsvisning) og månedsvisningen og se … | 2.4 (merget) |  |  |  |
-| FR-4 | Brukeren kan endre alle felt og lagre | 2.5 (merget) | `server/activities-put.test.ts` |  |  |
-| FR-5 | Brukeren kan slette en aktivitet etter bekreftelse | 2.6 (merget) | `server/activities.test.ts` |  |  |
-| FR-6 | Valgfrie merknader over flere avsnitt med romslig tegngrense (5 000 kodepunkter, AD-12) | 1.2 (merget), 1.5 (merget), 1.6 (merget), 2.4 (merget), 2.5 (merget), 3.5 (merget) | `shared/valider.test.ts` |  |  |
-| FR-7 | Alle aktiviteter lagres lokalt og er tilgjengelige etter omstart av nettleser og app | 1.2 (merget), 1.5 (merget), 3.6 (merget), 3.7a (merget) | `server/activities.test.ts` |  |  |
-| FR-8 | Årsvisningen er et sirkulært, interaktivt årshjul med 12 måneder for valgt kalenderår | 1.3 (merget), 1.5 (merget), 2.5 (merget), 2.6 (merget), 3.7b (merget) | `client/aktiviteterPerManed.test.ts` |  |  |
-| FR-9 | Inneværende kalenderår vises ved oppstart | 1.3 (merget), 3.7b (merget) |  |  |  |
-| FR-10 | Zoom fra årsvisning til månedsvisning og tilbake | 2.1 (merget), 2.2 (merget) |  |  |  |
-| FR-11 | En flerdagsaktivitet vises i alle måneder og uker den berører, også over årsskiftet, men lagres som én akti… | 1.3 (merget), 2.2 (merget), 2.5 (merget), 2.6 (merget) | `client/App.test.tsx`, `client/aktiviteterPerManed.test.ts` |  |  |
-| FR-12 | Hver kategori har en fast visuell identitet (bokstavkode) som er lik i årsvisning og månedsvisning, ikke en… | 1.4 (merget), 2.2 (merget), 2.3 (merget), 2.4 (merget) |  |  |  |
-| FR-13 | Årsvisningen er lesbar med mange aktiviteter i én måned (akseptansescenario | 1.4 (merget), 2.2 (merget), 2.3 (merget) | `client/App.test.tsx`, `client/beregnManedsrutenett.test.ts`, `client/planeksempler.ts` | Sjekklisten V-01–V-04 |  |
-| FR-14 | Tom årsvisning eller månedsvisning viser tydelig at ingen aktiviteter er lagt inn | 1.3 (merget), 2.1 (merget) |  |  |  |
-| FR-15 | Ett dokument om gangen, .docx eller tekstbasert PDF | 3.3a (merget), 3.3b (merget), 3.6 (merget), 3.8 (merget) |  |  |  |
-| FR-16 | Dokument og dokumenttekst brukes kun til analyse (inkl | 3.3a (merget), 3.7b (merget) | `server/analyse-ingen-skriving.test.ts`, `server/analyze-http.test.ts` |  |  |
-| FR-17 | Analysen gir aktivitetsforslag med alle felt og feltstatus | 3.2 (merget), 4.1 (merget), 4.4 (merget) | `server/analyze-anthropic.test.ts`, `server/anthropic-prompt.test.ts`, `server/forslag-kjede.test.ts`, `server/forslag.test.ts` |  |  |
-| FR-18 | Demo-modus med forhåndsdefinerte forslag for støttede fiktive testdokumenter | 3.1 (merget), 3.3a (merget), 3.3b (merget) | `server/analyze-demo-dokumenter.test.ts`, `server/analyze-http.test.ts`, `server/demo-adapter.test.ts` |  |  |
-| FR-19 | Finner analysen ingen aktiviteter, får brukeren tydelig melding, og planen er uendret | 3.2 (merget), 3.3a (merget), 3.3b (merget) | `server/analyse.test.ts`, `server/analyze-anthropic.test.ts`, `server/analyze-demo-dokumenter.test.ts`, `server/analyze-http.test.ts` (+6) |  |  |
-| FR-20 | Når språkmodellen er utilgjengelig, analysen feiler eller svaret er ugyldig | 3.3a (merget), 3.3b (merget), 4.1 (merget), 4.2 (merget) | `server/analyse-frist.test.ts`, `server/analyze-anthropic.test.ts`, `server/analyze-frist.test.ts`, `server/anthropic-adapter.test.ts` (+1) |  |  |
-| FR-21 | Alle aktivitetsforslag vises med alle felt (datoer med årstall) og tydelig feltstatus | 3.4 (merget) |  |  |  |
-| FR-22 | Alle felt i et forslag kan endres fram til fullføring, også etter godkjenning/avvisning | 3.5 (merget) |  |  |  |
-| FR-23 | Hvert forslag godkjennes individuelt | 3.5 (merget), 3.7a (merget), 3.7b (merget) |  |  |  |
-| FR-24 | Brukeren kan avvise et forslag | 3.5 (merget), 3.7b (merget), 3.8 (merget) |  |  |  |
-| FR-25 | Ingen KI-generert aktivitet legges inn i planen uten eksplisitt godkjenning og fullføring | 3.7a (merget), 3.7b (merget), 4.3 (merget) | `server/review.test.ts`, `server/ubetrodd-innhold.test.ts` |  |  |
-| FR-26 | Fullføring blokkeres så lenge forslag er ubehandlet | 3.6 (merget), 3.7a (merget), 3.7b (merget), 3.8 (merget) | `server/review.test.ts` |  |  |
-| FR-27 | Kildeutdragene vises samtidig med forslagets felt | 3.2 (merget), 3.4 (merget) |  |  |  |
-| FR-28 | Hvert kildeutdrag verifiseres individuelt mot dokumentteksten etter normalisering av mellomrom og linjeskift | 3.2 (merget), 3.4 (merget), 4.3 (merget) | `server/analyze-anthropic.test.ts`, `server/forslag-kjede.test.ts`, `server/forslag.test.ts`, `server/manifest-kontroll.ts` (+2) |  |  |
-| FR-29 | Manglende eller ikke verifiserte kildeutdrag blokkerer ikke godkjenning | 3.4 (merget), 3.5 (merget), 3.7b (merget), 3.8 (merget) |  |  |  |
-| FR-30 | Demo-modus har kildeutdrag som finnes i testdokumentet, vist og verifisert på samme måte | 3.1 (merget), 3.2 (merget), 3.4 (merget) | `server/analyze-demo-dokumenter.test.ts`, `server/forslag-kjede.test.ts` |  |  |
-| NFR-1 | Konsistent lagring | 1.2 (merget), 1.5 (merget), 2.5 (merget), 2.6 (merget), 3.7a (merget), 3.7b (merget) | `server/activities-put.test.ts`, `server/activities.test.ts`, `server/json-store.test.ts`, `server/review.test.ts` |  |  |
-| NFR-2 | Robusthet ved feil | 1.2 (merget), 3.3a (merget), 4.1 (merget), 4.2 (merget) | `server/analyse-ingen-skriving.test.ts`, `server/analyze-anthropic.test.ts`, `server/analyze-frist.test.ts`, `server/analyze-http.test.ts` |  |  |
-| NFR-3 | Analysen henger ikke | 4.2 (merget), 4.4 (merget) | `server/analyse-frist.test.ts`, `server/analyze-frist.test.ts` |  |  |
-| NFR-4 | Forståelige meldinger | 1.2 (merget), 1.3 (merget), 1.5 (merget), 1.6 (merget), 2.5 (merget), 2.6 (merget), 3.3a (merget), 3.3b (merget), 3.5 (merget), 3.7a (merget), 3.7b (merget), 4.2 (merget) | `server/activities.test.ts`, `shared/feilkoder.test.ts` |  |  |
-| NFR-5 | Synlig fremdrift under analyse | 3.3b (merget) |  |  |  |
-| NFR-6 | Responsiv navigasjon (bytte år, zoom, månedsnavigasjon, åpne aktivitet) under 1 s | 1.3 (merget), 2.1 (merget), 2.4 (merget) | `server/nfr6-testdata.test.ts` | Sjekklisten avsnitt 9 |  |
-| NFR-7 | Grunnleggende tilgjengelighet i kjerneflyten | 1.1 (merget), 1.3 (merget), 1.4 (merget), 1.5 (merget), 1.6 (merget), 2.1 (merget), 2.2 (merget), 2.3 (merget), 2.4 (merget), 2.5 (merget), 2.6 (merget), 3.3b (merget), 3.4 (merget), 3.5 (merget), 3.6 (merget), 3.8 (merget), 3.10 (PR åpen, ikke merget) | `client/AnalyseF6.test.tsx` | Sjekklisten (3.10) |  |
-| NFR-8 | PC og storskjerm/projektor | 1.1 (merget), 3.9 (PR åpen, ikke merget), 3.10 (PR åpen, ikke merget) |  | Sjekklisten (3.10) |  |
-| NFR-9 | Ubetrodd innhold | 2.2 (merget), 2.3 (merget), 2.4 (merget), 3.2 (merget), 3.3a (merget), 3.3b (merget), 3.4 (merget), 4.1 (merget), 4.3 (merget) | `client/AnalyseF6.test.tsx`, `server/forslag.test.ts`, `server/klient-uten-html.test.ts`, `server/ubetrodd-innhold.test.ts` | Manuell kontroll mot ekte modell (4.3) |  |
-| NFR-10 | Automatiske tester uten API-nøkkel for | 1.2 (merget), 2.1 (merget), 2.2 (merget), 3.1 (merget), 3.2 (merget), 3.3a (merget), 3.7a (merget), 4.1 (merget), 4.2 (merget), 4.3 (merget) |  |  |  |
-| C-1 | Kun fiktive dokumenter og testdata | 3.1 (merget), 3.9 (PR åpen, ikke merget), 4.3 (merget), 4.4 (merget) | `server/demo-manifest.test.ts`, `server/kontrolldokumenter.ts`, `server/manifest-kontroll.ts`, `server/merkekontroll.ts` | Gjennomgang av `testdata/` |  |
-| C-2 | Én ekstern språkmodell via API (Anthropic, AD-9) | 4.1 (merget), 4.4 (merget) |  |  |  |
-| C-3 | Til språkmodellen sendes bare dokumenttekst, kategorikontekst og instruksjoner | 3.1 (merget), 3.3a (merget), 4.1 (merget), 4.3 (merget) | `server/anthropic-adapter.test.ts`, `server/demo-adapter.test.ts`, `server/demo-skript.test.ts`, `server/ubetrodd-innhold.test.ts` |  |  |
-| C-4 | Hemmeligheter i miljøvariabler, aldri i Git | 1.1 (merget), 3.9 (PR åpen, ikke merget), 4.1 (merget), 4.4 (merget) |  | Historikkontroll i C-5-dokumentet |  |
-| C-5 | Kjørbar lokalt etter README uten gruppens nøkler | 3.1 (merget), 3.9 (PR åpen, ikke merget) |  | `docs/etterproving/c5-demo-fra-ren-klone.md` |  |
-| C-6 | Lokal enkeltbrukerløsning uten innlogging | 1.1 (merget) |  |  |  |
-| C-7 | Dokument, dokumenttekst og kildeutdrag lagres ikke | 3.3a (merget), 3.7a (merget), 3.7b (merget) | `server/analyse-ingen-skriving.test.ts`, `server/analyze-http.test.ts` |  |  |
-| C-8 | Brukergrensesnitt på norsk bokmål | 1.1 (merget) |  | Gjennomgang i SM-1 |  |
+## 1. Grunnlag
 
-## Statusvurdering 2026-12-11, regenerert mot `main` `f5231db` (forslag, ikke gruppeverifisert)
+- **Vurdert versjon:** lokal, foreløpig integrasjon `1f4ba84` (ikke pushet). Den består av `main` `adf6149` og PR #61 (`5373148`), #67 (`0976f52`), #66 (`90f7964`), #62 (`03ad890`), #69 (`037482e`), #70 (`3a77fef`), #65 (`0ac0753`), #72 (`55036f4`), #71 (`eb84318`), #30 (`a87110a`), #31 (`afe9591`), #64 (`ccce1d4`, Story 3.11, draft) og #51 (`2ad7282`). **Dette er ikke `main`.**
+- **Automatiske tester:** typecheck, build og full testsuite er grønne på `1f4ba84` (99 filer, 2600 tester, ingen feilet eller hoppet over; lokal kjøring, ikke CI). Alle testtilfeller sitert under står som `passed` i resultatfilen fra kjøringen. Kjente belastningsavhengige tidsavbrudd er beskrevet i `story-3-11-gjennomforing.md` kap. 11.
+- **Menneskelige kontroller** det vises til, er gjort på eldre bygg (`e2ae060` 10.12, `e6c4614` 11.12, Story 3.11-branchen 12.12). Bygget står i hver rad der det betyr noe.
+- **Metode:** testtilfellene er lest på navnenivå mot konsekvensene i PRD-en, med stikkprøver av testkoden. Testkoden er ikke lest linje for linje.
+- **Oppdatert 13.12.2026:** #62 (squash `7f88252`), #31 (`cab21f2`) og #69 (`e425aaa`) er merget til `main`. I vurdert versjon over er de dermed ikke lenger «ikke på `main`»; 3.10* gjelder fortsatt bare til en ny integrasjon er vurdert. Elias' Safari-stikkprøve (#71) er ikke merget.
+- **Merge-status:** stories merket `*` i tabellen er helt eller delvis ikke på `main` (3.9 i #30, 3.10 i #31, 3.11 i #64; 4.2s klientfrist i #66). «Merget» betyr ikke formelt `done`: i `sprint-status.yaml` står 1.4, 2.1–2.4, 2.6, 3.7b og 4.1 som `review`, og 3.9–3.11, 4.3 og 4.4 som `in-progress`.
 
-Grunnlag: hvilke stories som er merget på `main` (alle unntatt 3.9 og 3.10, som har åpne PR-er) og krav-id-søk i `tests/` (pekepinn, ikke bevis). BMAD-statusen i `sprint-status.yaml` henger etter (flere merget stories står som review/backlog fordi statusen settes av workflowene); den er ikke brukt som grunnlag her, og «merget» er ikke det samme som formelt ferdig (`done`). Rutenettet erstatter ikke «Resultat»-kolonnen over, som fylles ut av et gruppemedlem.
+## 2. Resultatverdier
 
-- **Verifisert (automatisk):** alle tilknyttede stories er merget og automatiske tester nevner kravet. Menneskelige sluttkontroller (SM-1, SM-4, C-5, formell NFR-6) gjenstår der de er påkrevd.
-- **Delvis:** minst én story mangler automatisk test på krav-id, eller kravet har en manuell kontroll som ikke er ført.
-- **Avventer:** minst én tilknyttet story er ikke merget (3.9, 3.10).
+| Verdi | Betydning |
+| --- | --- |
+| **Oppfylt (automatisk)** | Konsekvensene i PRD-en er dekket av navngitte automatiske tester eller en teknisk kontroll som er gjort. Gjelder `1f4ba84` i jsdom/node, ikke en menneskelig observasjon i nettleser. |
+| **Oppfylt (auto + menneske)** | Som over, og den delen som krever observasjon er ført av et gruppemedlem på kode som ikke er endret siden. |
+| **Delvis** | Noe er verifisert, men en del av kravet mangler test eller kontroll, eller beviset er gjort før en senere endring. |
+| **Krever menneske** | Det avgjørende beviset er en menneskelig kontroll som ikke er gjort eller ført. |
+| **Ikke verifisert** | Intet bevis funnet. |
+| **Avvik** | Kontroll viser at kravet ikke er oppfylt. |
 
-| Krav | Vurdering | Grunnlag og det som gjenstår |
-| --- | --- | --- |
-| FR-1 | Verifisert (automatisk) | Alle stories merget og tester nevner kravet |
-| FR-2 | Verifisert (automatisk) | Alle stories merget og tester nevner kravet |
-| FR-3 | Delvis | Alle stories merget; ingen test nevner krav-id. Kandidattester etter filnavn (innhold ikke kontrollert linje for linje mot kravteksten): tests/client/Aktivitetsdetaljer.test.tsx, useApenAktivitet.test.tsx. Avklares ved kravgjennomgang |
-| FR-4 | Verifisert (automatisk) | Alle stories merget og tester nevner kravet |
-| FR-5 | Verifisert (automatisk) | Alle stories merget og tester nevner kravet |
-| FR-6 | Verifisert (automatisk) | Alle stories merget og tester nevner kravet |
-| FR-7 | Verifisert (automatisk) | Alle stories merget og tester nevner kravet |
-| FR-8 | Verifisert (automatisk) | Alle stories merget og tester nevner kravet |
-| FR-9 | Delvis | Alle stories merget; ingen test nevner krav-id. Kandidattester etter filnavn (innhold ikke kontrollert linje for linje mot kravteksten): Arvelger.test.tsx, aktiviteterPerManed.test.ts. Avklares ved kravgjennomgang |
-| FR-10 | Delvis | Alle stories merget; ingen test nevner krav-id. Kandidattester etter filnavn (innhold ikke kontrollert linje for linje mot kravteksten): Manedsvisning.test.tsx, Manedsnavigasjon.test.tsx, Manedsrutenett.test.tsx. Avklares ved kravgjennomgang |
-| FR-11 | Verifisert (automatisk) | Alle stories merget og tester nevner kravet |
-| FR-12 | Delvis | Alle stories merget; ingen automatisk test funnet ved søk på krav-id |
-| FR-13 | Delvis | Alle stories merget og tester nevner kravet; manuell kontroll ikke ført: Sjekklisten V-01–V-04 |
-| FR-14 | Delvis | Alle stories merget; ingen automatisk test funnet ved søk på krav-id |
-| FR-15 | Delvis | Alle stories merget; ingen automatisk test funnet ved søk på krav-id |
-| FR-16 | Verifisert (automatisk) | Alle stories merget og tester nevner kravet |
-| FR-17 | Verifisert (automatisk); kvalitet mot fasit evaluert og faglig vurdert 12.12 | Alle stories merget og tester nevner kravet. Eval mot fasit v0.3 gjennomført (Sonnet 5.5: 266 av 325 funnede forslag med høyst én feltendring, 82 %; se SM-3 under). **Faglig vurdering godkjent av Lars 12.12; uavhengig kontroll av #69 (Elias) gjenstår.** |
-| FR-18 | Verifisert (automatisk) | Alle stories merget og tester nevner kravet |
-| FR-19 | Verifisert (automatisk) | Alle stories merget og tester nevner kravet |
-| FR-20 | Verifisert (automatisk) | Alle stories merget og tester nevner kravet |
-| FR-21 | Delvis | Alle stories merget; ingen test nevner krav-id. Kandidattester etter filnavn (innhold ikke kontrollert linje for linje mot kravteksten): Gjennomgang.test.tsx, feltvisning.test.ts. Avklares ved kravgjennomgang |
-| FR-22 | Delvis | Alle stories merget; ingen test nevner krav-id. Kandidattester etter filnavn (innhold ikke kontrollert linje for linje mot kravteksten): Gjennomgang.test.tsx, RedigerAktivitet.test.tsx. Avklares ved kravgjennomgang |
-| FR-23 | Delvis | Alle stories merget; ingen test nevner krav-id. Kandidattester etter filnavn (innhold ikke kontrollert linje for linje mot kravteksten): Gjennomgang.test.tsx, FullforingIApp.test.tsx. Avklares ved kravgjennomgang |
-| FR-24 | Delvis | Alle stories merget; ingen test nevner krav-id. Kandidattester etter filnavn (innhold ikke kontrollert linje for linje mot kravteksten): Gjennomgang.test.tsx, ForkastGjennomgang.test.tsx. Avklares ved kravgjennomgang |
-| FR-25 | Verifisert (automatisk) | Alle stories merget og tester nevner kravet |
-| FR-26 | Verifisert (automatisk) | Alle stories merget og tester nevner kravet |
-| FR-27 | Delvis | Alle stories merget; ingen test nevner krav-id. Kandidattester etter filnavn (innhold ikke kontrollert linje for linje mot kravteksten): Gjennomgang.test.tsx, feltvisning.test.ts. Avklares ved kravgjennomgang |
-| FR-28 | Verifisert (automatisk) | Alle stories merget og tester nevner kravet |
-| FR-29 | Delvis | Alle stories merget; ingen test nevner krav-id. Kandidattester etter filnavn (innhold ikke kontrollert linje for linje mot kravteksten): Gjennomgang.test.tsx, FullforingIApp.test.tsx. Avklares ved kravgjennomgang |
-| FR-30 | Verifisert (automatisk) | Alle stories merget og tester nevner kravet |
-| NFR-1 | Verifisert (automatisk) | Alle stories merget og tester nevner kravet |
-| NFR-2 | Verifisert (automatisk) | Alle stories merget og tester nevner kravet |
-| NFR-3 | Verifisert (automatisk) | Alle stories merget og tester nevner kravet |
-| NFR-4 | Verifisert (automatisk) | Alle stories merget og tester nevner kravet |
-| NFR-5 | Delvis | Alle stories merget; ingen automatisk test funnet ved søk på krav-id |
-| NFR-6 | Delvis | 30 formelle automatiske målinger kjørt 11.12.2026 (Edge 158, Chrome 159, 300 aktiviteter): høyeste 88,6 ms, alle under 1 s (#62; metode vedtatt av Lars, testplan §3.2). **Resultat og begrensninger kontrollert og godkjent av Lars 12.12.2026; Elias har godkjent #62** (ikke merget; venter på KI-loggkontroll). Ført i sjekklisten avsnitt 9 (#31). Gjenstår: merge; Story 4.2 (klientfrist) berører ikke målt flyt, rekjøres bare hvis diffen rører delt `App`-tilstand |
-| NFR-7 | Delvis | Tastatur og fokus: menneskelig kontroll i Edge og Chrome (F1–F8, ingen avvik, Lars 11.12); kontrast og klikkmål målt automatisk med axe-core i Edge og Chrome (0 brudd, 0 mål under 44 px, godkjent av Lars som metode); gråtoner og skalering kontrollert av Lars. Narrator: delvis (F3-10 avvik **FU-01**, kjent og dokumentert avvik i v1; **FU-02** forsinket opplesing, begrensning). Sjekkliste i #31 (åpen PR, venter på review av Elias) |
-| NFR-8 | Delvis, avventer merge av 3.9 og 3.10 | Edge og Chrome: tastaturgjennomgang og automatiske målinger ført i 3.10 (#31, 11.12). Firefox: automatisk stikkprøve S-01–S-06 (agentprøve, Firefox 159.0). **Safari: ikke gjennomført, Mac ikke tilgjengelig (begrensning, Lars 11.12.2026).** Projektor/storskjerm: ikke gjennomført, utelatt som supplerende (Story 3.10 krever føring som «ikke gjennomført med begrunnelse»). Story ikke merget: 3.9, 3.10 (åpen PR) |
-| NFR-9 | Delvis | Alle stories merget og tester nevner kravet; manuell kontroll mot ekte modell (TEKNISK-03) er klargjort (modell valgt 12.12, Sonnet 5.5) og venter på merge av #66 og Lars' gjennomføring, se `docs/testplan/live-eval-og-teknisk-03-klargjoring.md` (#69) |
-| NFR-10 | Delvis | Alle stories merget; ingen automatisk test funnet ved søk på krav-id |
-| C-1 | Delvis | Bare fiktive dokumenter i `testdata/` (merget). README og C-5-dokumentasjon i #30 (åpen PR) |
-| C-2 | Delvis | Alle stories merget; ingen automatisk test funnet ved søk på krav-id. Modell valgt av gruppen 12.12: `claude-sonnet-5-5` (meddelt av Lars, muntlig avklart; ikke skriftlig bekreftet av Elias og Sebastian) |
-| C-3 | Verifisert (automatisk) | Alle stories merget og tester nevner kravet |
-| C-4 | Delvis | `.env` er git-ignorert og `.env.example` uten verdier (merget); ingen nøkkel i repo. Ren-klone-bekreftelsen ligger i #30 (åpen PR) |
-| C-5 | Delvis | Intern prøve fra ren klone bestått 11.12.2026 (Lars, Edge 158, Node 24.19.0; dokumentert i #30). **Ekstern C-5 gjenstår** (skjema finnes) og er et separat resultat; #30 er ikke merget |
-| C-6 | Delvis | Alle stories merget; ingen automatisk test funnet ved søk på krav-id |
-| C-7 | Verifisert (automatisk) | Alle stories merget og tester nevner kravet |
-| C-8 | Delvis | Alle stories merget; ingen automatisk test funnet ved søk på krav-id; manuell kontroll ikke ført: Gjennomgang i SM-1 |
+## 3. Oversikt
 
-Sammendrag (oppdatert 12.12.2026): Verifisert (automatisk) 23, Delvis 25, Avventer 0 av 48 krav.
+| Krav | Kort beskrivelse (PRD) | Stories (`*` = ikke merget) | Resultat (KI 13.12, foreløpig) | Kontrollert av, dato |
+| --- | --- | --- | --- | --- |
+| FR-1 | Opprette aktivitet med tittel, start, slutt, kategori, ansvarsområde og valgfrie merknader | 1.2, 1.5 | Oppfylt (automatisk) | |
+| FR-2 | Blokkere lagring og godkjenning ved manglende/ugyldig felt, brutt datoregel eller for lang merknad | 1.2, 1.5, 1.6, 2.5, 3.5, 3.11* | Oppfylt (automatisk) | |
+| FR-3 | Åpne aktivitet fra års- og månedsvisningen og se alle feltene | 2.4 | Oppfylt (automatisk) | |
+| FR-4 | Redigere alle felt og lagre | 2.5 | Oppfylt (automatisk) | |
+| FR-5 | Slette etter bekreftelse | 2.6 | Oppfylt (automatisk) | |
+| FR-6 | Valgfrie merknader over flere avsnitt med øvre tegngrense, aldri forkortet automatisk | 1.2, 1.5, 1.6, 2.4, 2.5, 3.5, 3.11* | Oppfylt (automatisk) | |
+| FR-7 | Varig lokal lagring, også etter omstart | 1.2, 1.5, 3.6, 3.7a | Oppfylt (automatisk) | |
+| FR-8 | Sirkulært, interaktivt årshjul med 12 måneder | 1.3, 1.5, 2.5, 2.6, 3.7b | Oppfylt (automatisk) | |
+| FR-9 | Inneværende år ved oppstart, fritt valg av kalenderår | 1.3, 3.7b | Oppfylt (automatisk) | |
+| FR-10 | Zoom til måned og tilbake, navigasjon mellom måneder, ISO-uker | 2.1, 2.2 | Oppfylt (automatisk) | |
+| FR-11 | Flerdagsaktivitet vises i alle berørte perioder, lagres én gang | 1.3, 2.2, 2.5, 2.6 | Oppfylt (automatisk) | |
+| FR-12 | Fast visuell identitet per kategori, gjenkjennelig uten farge | 1.4, 2.2, 2.3, 2.4, 3.11* | Oppfylt (auto + menneske) | |
+| FR-13 | Lesbar årsvisning med mange aktiviteter i én måned, alle kan åpnes | 1.4, 2.2, 2.3 | Delvis | |
+| FR-14 | Tydelig tom tilstand | 1.3, 2.1 | Oppfylt (automatisk) | |
+| FR-15 | Laste opp ett dokument om gangen, .docx eller tekstbasert PDF | 3.3a, 3.3b, 3.6, 3.8 | Oppfylt (automatisk) | |
+| FR-16 | Dokument og dokumenttekst lagres ikke permanent | 3.3a, 3.7b | Oppfylt (automatisk) | |
+| FR-17 | Aktivitetsforslag med alle felt og feltstatus | 3.2, 3.11*, 4.1, 4.4 | Oppfylt (automatisk) | |
+| FR-18 | Demo-modus uten nøkkel og språkmodell | 3.1, 3.3a, 3.3b | Oppfylt (automatisk) | |
+| FR-19 | Melding når ingen aktiviteter finnes, planen uendret | 3.2, 3.3a, 3.3b | Oppfylt (automatisk) | |
+| FR-20 | Forståelig feil ved analyse, uten automatisk demo-modus, planen uendret | 3.3a, 3.3b, 4.1, 4.2* | Oppfylt (automatisk) | |
+| FR-21 | Alle forslag vises med alle felt, datoer med årstall og tydelig feltstatus | 3.4, 3.11* | Delvis | |
+| FR-22 | Redigere og komplettere forslag fram til fullføring | 3.5, 3.11* | Oppfylt (automatisk) | |
+| FR-23 | Individuell godkjenning med blokkering ved feil | 3.5, 3.7a, 3.7b, 3.11* | Oppfylt (automatisk) | |
+| FR-24 | Avvise forslag, kan omgjøres | 3.5, 3.7b, 3.8, 3.11* | Oppfylt (automatisk) | |
+| FR-25 | Ingen KI-aktivitet i planen uten godkjenning og fullføring | 3.7a, 3.7b, 3.11*, 4.3 | Oppfylt (automatisk) | |
+| FR-26 | Fullføring sperret ved ubehandlede; atomisk lagring; forkasting | 3.6, 3.7a, 3.7b, 3.8, 3.11* | Oppfylt (automatisk) | |
+| FR-27 | Kildeutdrag vises sammen med forslaget | 3.2, 3.4 | Oppfylt (automatisk) | |
+| FR-28 | Hvert kildeutdrag verifiseres mot dokumentteksten | 3.2, 3.4, 4.3 | Oppfylt (automatisk) | |
+| FR-29 | Manglende/uverifisert kildeutdrag blokkerer ikke og lagres ikke | 3.4, 3.5, 3.7b, 3.8 | Oppfylt (automatisk) | |
+| FR-30 | Demo-modus har kildeutdrag som finnes i testdokumentet | 3.1, 3.2, 3.4 | Oppfylt (automatisk) | |
+| NFR-1 | Konsistent og atomisk lagring | 1.2, 1.5, 2.5, 2.6, 3.7a, 3.7b | Oppfylt (automatisk) | |
+| NFR-2 | Robusthet ved feil | 1.2, 3.3a, 4.1, 4.2* | Oppfylt (automatisk) | |
+| NFR-3 | Analysen henger ikke (tidsgrense) | 4.2*, 4.4 | Oppfylt (automatisk) | |
+| NFR-4 | Forståelige feil- og valideringsmeldinger | 1.2, 1.3, 1.5, 1.6, 2.5, 2.6, 3.3a, 3.3b, 3.5, 3.7a, 3.7b, 4.2* | Delvis | |
+| NFR-5 | Synlig fremdrift under analyse | 3.3b | Delvis | |
+| NFR-6 | Navigasjon under 1 s (foreløpig mål) | 1.3, 2.1, 2.4 | Delvis | |
+| NFR-7 | Grunnleggende tilgjengelighet i kjerneflyten | 1.1, 1.3–1.6, 2.1–2.6, 3.3b–3.6, 3.8, 3.10*, 3.11* | Delvis | |
+| NFR-8 | PC og storskjerm/projektor; dokumenterte nettlesere | 1.1, 3.9*, 3.10* | Delvis | |
+| NFR-9 | Ubetrodd innhold | 2.2–2.4, 3.2–3.4, 4.1, 4.3 | Delvis | |
+| NFR-10 | Automatiske tester av sentrale regler uten API-nøkkel | 1.2, 2.1, 2.2, 3.1–3.3a, 3.7a, 4.1–4.3 | Oppfylt (automatisk) | |
+| C-1 | Bare fiktive dokumenter og testdata | 3.1, 3.9*, 4.3, 4.4 | Delvis | |
+| C-2 | Én ekstern språkmodell, valg begrunnet i arkitekturen | 4.1, 4.4 | Oppfylt (automatisk) | |
+| C-3 | Bare dokumenttekst, kategorikontekst og instruksjoner sendes | 3.1, 3.3a, 4.1, 4.3 | Oppfylt (automatisk) | |
+| C-4 | Hemmeligheter utenfor Git | 1.1, 3.9*, 4.1, 4.4 | Oppfylt (automatisk) | |
+| C-5 | Kjørbar lokalt etter README; ekstern person gjennomfører kjerneflyten | 3.1, 3.9* | Krever menneske | |
+| C-6 | Lokal enkeltbrukerløsning uten innlogging | 1.1 | Oppfylt (automatisk) | |
+| C-7 | Dokument, tekst og kildeutdrag lagres ikke | 3.3a, 3.7a, 3.7b | Oppfylt (automatisk) | |
+| C-8 | Brukergrensesnitt på norsk bokmål | 1.1 | Krever menneske | |
 
-**Forhold rutenettet ikke fanger:** NFR-6 hviler på formell måling (automatisert metode godkjent, kjøres etter at samlet produkt er på `main`); NFR-7 og NFR-8 krever sjekklisten i 3.10; C-5 krever ekstern prøve; FR-12 og FR-13 henger på 1.4 (merget; projektorkontroll F9 ikke gjort); SM-1 og SM-4 er menneskelige tester som ikke er gjennomført.
+**Sum (48 krav):** Oppfylt (automatisk) 36, Oppfylt (auto + menneske) 1, Delvis 9, Krever menneske 2, Ikke verifisert 0, Avvik 0. «Avvik 0» gjelder PRD-kravene; kjente avvik fra story-kriterier og repo-regler står i avsnitt 5.
 
-## SM-3: KI-uttrekk mot fasit (12.12.2026)
+## 4. Bevis per krav
 
-**Gjennomført evaluering (dokumentert):** `npm run eval` mot fasit v0.3 (TEST-01–04), Sonnet 5.5 og Haiku 5.5, fem kjøringer per dokument = 40 formelle kall, alle vellykkede; to separate prøvekjøringer teller ikke. Rapporter og beregninger: `docs/testplan/eval-2026-12-12/` og `docs/testplan/sm3-vurderingsgrunnlag-2026-12-12.md` (#69). Sonnet: ingen feilaktige forslag, falsk sikkerhet 0 på TEST-01–03 og 1 på TEST-04, 82 % av funnede forslag med høyst én feltendring (58 % regnet mot hele fasiten).
+Stier: implementering fra repo-roten; testfiler under `tests/`. Tekst i anførselstegn er (deler av) navnet på et testtilfelle.
 
-**Faglig vurdering godkjent av Lars 12.12.2026:** hypotesen støttes (82 % av identifiserte forslag med høyst én nødvendig feltendring). Vesentlige begrensninger som skal dokumenteres: 58,5 % mot hele fasiten og 71,4 % identifiserte aktiviteter; brukeren må kontrollere både forslagene og originaldokumentet. Modellvalget `claude-sonnet-5-5` er endelig muntlig godkjent av gruppen (ikke skriftlig bekreftet av Elias og Sebastian).
+### 4.1 Aktiviteter og årshjul (FR-1–FR-14)
 
-**Gjenstår:** uavhengig kontroll av #69 (Elias), KI-loggkontroll for #69, og at vurderingen og begrensningene føres i README (gjort i #69). SM-3 er **evaluert og faglig vurdert/godkjent av testplaneier**, men ikke uavhengig kontrollert.
+| Krav | Implementering | Automatiske tester | Dekning, øvrig bevis og hull | Ny kontroll |
+| --- | --- | --- | --- | --- |
+| FR-1 | `server/http/`, `client/src/aktivitet/` | `server/activities.test.ts` "POST lagrer og svarer 201 med aktiviteten", "godtar éndagsaktivitet og aktivitet over årsskiftet"; `client/NyAktivitetModal.test.tsx` "lagrer med ett POST, lukker, melder fra"; `client/aktivitetsfelter.test.tsx` "de ni kategoriene i rekkefølgen fra shared/" | Dekket. Intern demo-prøve (Lars, 11.12, `59fe9a7`) omfattet opprettelse. | Nei |
+| FR-2 | `shared/valider.ts` | `shared/valider.test.ts` "tittel og ansvarsområde", "sluttdato før startdato er ugyldig på sluttdato", "5 001 er ugyldig"; `shared/valider-semantikk.test.ts`; `client/NyAktivitetModal.test.tsx` "et tomt skjema gir melding under alle obligatoriske felt"; `client/Gjennomgang.test.tsx` "sperret «Godkjenn» har synlig årsak" | Dekket ved opprettelse, redigering og godkjenning. 3.11 har endret meldingstekstene, ikke reglene. | Nei (ordlyd: se NFR-4) |
+| FR-3 | `client/src/aktivitet/`, `client/src/maned/` | `client/App.test.tsx` "åpnes fra blokken i første ukerad med alle feltene", "fra en rad: dagsoversikten ligger bak"; `client/Aktivitetsdetaljer.test.tsx` "bevarer avsnitt og linjeskift i merknaden", "har «Rediger», «Slett» og «Lukk»" | Dekket: vei via måned og dagsoversikt, alle felt, videre til rediger/slett. | Nei |
+| FR-4 | `server/http/` (PUT), `client/src/aktivitet/` | `server/activities-put.test.ts` "svarer 200 med samme id og de nye verdiene", "byte for byte uendret planfil"; `client/RedigerAktivitet.test.tsx` "sender PUT med AktivitetInput"; `client/App.test.tsx` "flyttet en uke: F2 og F1 er oppdatert" | Dekket. Godkjente forslag lagres som vanlige aktiviteter (`server/review.test.ts` "ukjent felt kildeutdrag avviser hele kallet"). Kjent story-avvik FU-01, se avsnitt 5. | Nei |
+| FR-5 | `server/http/` (DELETE), slettebekreftelsen | `server/activities.test.ts` "svarer 204 uten kropp og fjerner bare den aktiviteten"; `client/Slettebekreftelse.test.tsx` "«Avbryt» gir F3 med fokus på «Slett»", "sletting sender ett DELETE" | Dekket. | Nei |
+| FR-6 | `shared/valider.ts`, `shared/` (grenser) | `shared/valider.test.ts` "nøyaktig MAX_NOTE_CHARS = 5 000 er gyldig"; `client/NyAktivitetModal.test.tsx` "6 000 tegn beholdes uendret og blokkerer lagring", "merknader med tomme linjer sendes uendret"; `server/forslag.test.ts` "og forkortes aldri"; `client/Gjennomgang.test.tsx` "KI-merknad på 5 001 tegn: uforkortet" | Dekket, grensen 5 000 kodepunkter (AD-12). | Nei |
+| FR-7 | `server/adapters/` (JSON-fil) | `server/activities.test.ts` "som finnes etter omstart"; `server/json-store.test.ts` "en ny store på samme fil ser aktiviteten"; `server/review.test.ts` "de finnes etter omstart" | Dekket med ny app-/lagerinstans (simulert omstart). | Nei |
+| FR-8 | `client/src/arshjul/` | `client/Arshjul.test.tsx` "tolv månedselementer i rekkefølgen Jan–Des", "tolv like sektorer med januar fra klokken 12"; `client/aktiviteterPerManed.test.ts` "teller eksemplene fra epics.md i 2026"; `client/App.test.tsx` "blir i samme år med melding under toppfeltet", "tallene i F1 flytter seg", "F2 og F1 er oppdatert uten GET" | Dekket, inkl. oppdatering uten omstart. | Nei |
+| FR-9 | `client/src/App.tsx`, `client/src/arshjul/Arvelger.tsx` | `client/App.test.tsx` "starter i året i lokal tid", "setter valgt år bare ved oppstart", "når og viser 1999 og 2100"; `client/Arvelger.test.tsx` "har ingen grense bakover eller framover" | Dekket. «1999 og 2100» er belastningsavhengig (tidsavbrudd under last). | Nei |
+| FR-10 | `client/src/maned/`, `shared/dato.ts` | `shared/dato.test.ts` "2025-12-29 er uke 1 i ISO-året 2026", "2026-12-31 er uke 53", "2027-01-02 er uke 53", "2026-01-29 er uke 5"; `client/Manedsnavigasjon.test.tsx` "går over årsskiftet og tilbake"; `client/App.test.tsx` "viser kalenderåret til måneden" | Dekket, alle PRD-eksemplene. | Nei |
+| FR-11 | `client/src/` (beregning av års- og månedsvisning) | `client/Manedsrutenett.test.tsx` "viser 2026-09-29–2026-10-02", "viser 2026-12-30–2027-01-02"; `client/App.test.tsx` "FR-11: sluttdatoen flyttes", "FR-11: en aktivitet over årsskiftet slettet fra januar 2027"; `client/aktiviteterPerManed.test.ts` "hver bare én gang" | Dekket. | Nei |
+| FR-12 | Kategorimerke og tegnforklaring i `client/src/` | `client/Tegnforklaring.test.tsx` "alle ni kodene med fulle navn"; `client/Aktivitetsblokk.test.tsx` "viser «Tittel [Kode]»"; `client/App.test.tsx` "er lik for samme plan i en ny økt" | Gråtoner: F1-06 og F2-06 ført `S` (skjermbildekontroll, Lars 11.12, `e6c4614`); års- og månedsvisningens kategorikode er ikke endret siden. Lesbarhet i hjulet (V-01–V-03) er ikke vurdert, se FR-13. | Nei |
+| FR-13 | `client/src/arshjul/`, dagsoversikten | `client/App.test.tsx` "fra F1 finnes hver av 20 aktiviteter i mars 2026 som blokk eller som rad"; `client/Arshjul.test.tsx` "har restindikatoren på to linjer", "klipper aldri et merke", "holder linjene i en måned fra hverandre"; `client/Manedsrutenett.test.tsx` "5 aktiviteter på en dag gir 2 blokker" | **Delvis.** Testet: alle 20 finnes som blokk eller rad, og overflyt angis. Ikke testet: at hver av de 20 faktisk kan åpnes (åpning testes generelt). At teksten ikke overlapper er bare beregnet i jsdom; sjekklisten V-01, V-02 og V-04 er `IG` (ikke prøvd). | Ja: V-04 i nettleser (menneske) |
+| FR-14 | `client/src/App.tsx`, månedsrutenettet | `client/App.test.tsx` "beholder tolv måneder i et tomt år og sier at ingenting er lagt inn", "sier når måneden er tom"; `client/Manedsrutenett.test.tsx` "hele rutenettet og meldingen ved tom plan" | Dekket. | Nei |
 
-SM-2 12.12.2026 (selvstendig gjennomgang): statusene over er uendret utover SM-3-, NFR-6- og modellvalg-oppdateringene. Rader merket «ingen test nevner krav-id» skyldes at søket gjelder krav-id i testtekst, ikke at tester mangler; de er ikke gjennomgått testfil for testfil og er ikke oppgradert til verifisert uten bevis.
+### 4.2 Dokument, analyse og demo-modus (FR-15–FR-20)
+
+| Krav | Implementering | Automatiske tester | Dekning, øvrig bevis og hull | Ny kontroll |
+| --- | --- | --- | --- | --- |
+| FR-15 | `server/core/`, `server/adapters/`, `client/src/analyse/` | `server/tekstuttrekk.test.ts` "fra en .docx", "fra en tekstbasert PDF"; `server/analyze-http.test.ts` "NO_TEXT for en skannet PDF", "avgjør formatet ut fra innholdet"; `server/analyse.test.ts` "avviser et nytt kall mens analysen pågår"; `client/GjennomgangPaTvers.test.tsx` "utilgjengelig med årsak knyttet til knappen, og åpner ikke F6" | Dekket. Sperren under aktiv gjennomgang er også ført av Sebastian (M2, 10.12, `e2ae060`). | Nei |
+| FR-16 | Analysepipelinen (i minnet) | `server/analyse-ingen-skriving.test.ts` "vellykket demo-analyse" og øvrige utfall; `server/review.test.ts` "ukjent felt kildeutdrag avviser hele kallet" | Dekket for alle analyseutfall og for fullføring. | Nei |
+| FR-17 | `server/core/`, `server/adapters/anthropic/`, `prompts/analyse/` | `server/forslag.test.ts` "gir alle feltene med verdi og status", "gir manglende og tom verdi, aldri ugyldig", "sluttdato før startdato gir sluttdato ugyldig"; `server/anthropic-prompt.test.ts` "instruksjonsmalen beskriver ønsket atferd etter FR-17" | Den deterministiske delen er dekket. Modellatferden evalueres etter PRD i SM-3, ikke som bestått/ikke bestått (avsnitt 6). | Nei |
+| FR-18 | Demo-adapteren, `testdata/demo/`, `client/src/` | `server/analyze-http.test.ts` "likt ved hver analyse (FR-18)", "DEMO_UNKNOWN_DOCUMENT"; `server/demo-adapter.test.ts` "gjør ingen nettverkskall og leser ingen API-nøkkel"; `client/DemoMerke.test.tsx` "vises i toppfeltet", "kan ikke lukkes" | Dekket. Intern demo-prøve av hele flyten bestått (Lars, 11.12, `59fe9a7`, før 3.11). | Nei (se C-5) |
+| FR-19 | `server/core/`, F6 | `server/analyze-anthropic.test.ts` "gir en vellykket tom liste (FR-19)"; `client/AnalyseF6.test.tsx` "ingen forslag: melding i aria-live, ingen gjennomgang" | Dekket. | Nei |
+| FR-20 | `server/core/`, `shared/feilkoder.ts`, `client/src/analyse/analyser.ts` | `server/analyze-anthropic.test.ts` "gir ANALYSIS_FAILED ved ugyldig JSON", "aldri demo-forslag"; `server/analyze-frist.test.ts` "ANALYSIS_TIMEOUT (504)"; `shared/feilkoder.test.ts` "har setningen om demo-modus"; `client/AnalyseF6.test.tsx` "ikke-JSON gir melding 6b uten gjennomgang"; `client/analyser-frist.test.ts` "i 130 s" | Dekket med falsk leverandør. Klientfristen ligger i #66. | Ja: kjør suiten etter merge av #66 |
+
+### 4.3 Gjennomgang og kildeutdrag (FR-21–FR-30)
+
+| Krav | Implementering | Automatiske tester | Dekning, øvrig bevis og hull | Ny kontroll |
+| --- | --- | --- | --- | --- |
+| FR-21 | `client/src/analyse/` (`Gjennomgang.tsx`, `Forslagsoversikt.tsx`, `AktivtForslag.tsx`) | `client/AnalyseF6.test.tsx` "F7 viser overskrift med fokus og forslagene i rekkefølge"; `client/Gjennomgang.test.tsx` "dato som dd.mm.åååå", "en ugyldig KI-dato", "manglende felt", "usikkert felt: stiplet ramme", "detaljvisningen beholder den opprinnelige usikkerheten" | **Delvis.** Funksjonen er testet. «Tydelig markert» er observert av Lars 12.12 på 3.11-branchen (manglende/usikre felt bestått), men P01–P08 kom etterpå: P04 skjuler «? Usikker» i oversikten for godkjente forslag (detaljvisningen beholder markeringen; åpent punkt B6), og P08 flytter telleren. Ikke kontrollert av menneske etter disse. | Ja: visuell kontroll av F7 på sluttbygget |
+| FR-22 | `client/src/analyse/` | `client/Gjennomgang.test.tsx` "alle felt kan endres også i godkjente og avviste forslag", "redigering av et usikkert felt fjerner", "et godkjent forslag som blir ugyldig"; `client/fullforing/regler.test.ts` "teller ubehandlede og godkjente med feil" | Dekket. | Nei |
+| FR-23 | `client/src/analyse/`, `shared/valider.ts`, `server/http/` | `client/Gjennomgang.test.tsx` "godkjenning med usikkert felt og kilde som ikke er verifisert", "ingen «godkjenn alle»", "avvisning uten dialog, også fra godkjent", "sender ingen kall"; `client/FullforingIApp.test.tsx` "sender bare godkjente forslag med redigerte verdier" | Dekket. M5 (Sebastian 10.12) gjaldt knappene før 3.11. | Nei (farger/fokus: se NFR-7) |
+| FR-24 | `client/src/analyse/`, `client/src/fullforing/` | `client/Gjennomgang.test.tsx` "omgjøring tilbake krever gyldige felt"; `client/FullforingIApp.test.tsx` "alle avvist: «Fullfør» gir «Ingen aktiviteter ble lagret.»" | Dekket. | Nei |
+| FR-25 | `POST /api/review/commit`, klientens fullføring | `client/GjennomgangPaTvers.test.tsx` "ingen kall til /api/activities, /api/review/commit"; `client/FullforingIApp.test.tsx` "sender bare godkjente forslag"; `server/ubetrodd-innhold.test.ts` "lagres bare når brukeren selv sender en aktivitet" | Dekket. | Nei |
+| FR-26 | `client/src/fullforing/`, `server/core/`, `server/adapters/` | Sperre: `client/FullforingIApp.test.tsx` "utilgjengelig med årsak mens forslag er ubehandlet", `client/fullforing/oppsummering.test.tsx` "F8 sender ingenting når forslag er ubehandlet". Atomisk: `server/review.test.ts` "writeFile feiler etter halve innholdet". Feil: `client/FullforingIApp.test.tsx` "bekreftet feil beholder gjennomgangen". Forkasting: `client/ForkastIApp.test.tsx` "forkasting sender ingenting". Omlasting/navigasjon: `client/GjennomgangPaTvers.test.tsx` "ny montering av App gir ingen gjennomgang", "bevarer aktivt forslag". Duplikatvarsel: `client/fullforing/oppsummering.test.tsx` "F8 viser tall, kalenderår og påminnelsen" | Alle konsekvensene er dekket; omlasting som ny montering. 3.11 (UX-08) åpner nå oppsummeringen automatisk; det endrer flyten i 3.5/3.7b og **mangler gruppevedtak**. Narrator-kontrollen av oppsummeringen (M7, 10.12) gjelder gammel flyt (se NFR-7). | Ja: ved endring i UX-08 (kan reverseres) |
+| FR-27 | `client/src/analyse/` | `client/Gjennomgang.test.tsx` "ved siden av feltene", "uten utdrag viser sonen «Mangler»" | Dekket (flere utdrag, manglende utdrag). | Nei |
+| FR-28 | `server/core/` | `server/forslag.test.ts` "bare avviker i mellomrom, linjeskift", "er ikke verifisert ved en annen bokstav", "gir hvert utdrag sin egen status"; `server/forslag-kjede.test.ts` "verifiserer mot teksten den får" | Dekket. | Nei |
+| FR-29 | `client/src/analyse/`, commit-skjemaet | `client/Gjennomgang.test.tsx` "godkjenning med usikkert felt og kilde som ikke er verifisert" (dekker også uten utdrag); `server/review.test.ts` "ukjent felt kildeutdrag avviser hele kallet" | Dekket. | Nei |
+| FR-30 | `testdata/demo/` | `server/demo-manifest.test.ts` "et demo-svar der alle kildeutdrag finnes i teksten"; `server/forslag-kjede.test.ts` "alle kildeutdrag er verifisert, og ingen er forkastet" | Dekket for alle støttede testdokumenter. | Nei |
+
+### 4.4 Ikke-funksjonelle krav
+
+| Krav | Implementering | Tester og verifikasjon | Dekning og hull | Ny kontroll |
+| --- | --- | --- | --- | --- |
+| NFR-1 | JSON-lageret i `server/adapters/` | `server/json-store.test.ts` "rename feiler: StoreWriteError og byte for byte uendret fil"; `server/review.test.ts` "writeFile feiler etter halve innholdet"; `client/fullforing/oppsummering.test.tsx` "blir i F8 uten suksessmelding" | Dekker PRD-etterprøvingen (simulert feil, også midt i fullføring). | Nei |
+| NFR-2 | `server/core/`, `server/adapters/` | `server/analyze-http.test.ts` "tar imot en ny analyse etterpå (NFR-2)"; `server/tekstuttrekk-grense.test.ts` "avviser en .docx over grensen"; `server/analyze-frist.test.ts` "kan brukes videre"; `server/analyse-ingen-skriving.test.ts` | Skadet dokument, for stort dokument og ugyldig modellsvar er testet. | Nei |
+| NFR-3 | Frist 120 s (server), 130 s (klient, #66) | `server/analyse-frist.test.ts` "er 120 s når ingen annen frist er satt"; `client/analyser-frist.test.ts` "i 130 s" | Dekket med simulert tid. Målte analyser mot modellen tok 15–48 s (SM-3). | Ja: etter merge av #66 |
+| NFR-4 | `shared/feilkoder.ts`, `shared/valider.ts`, klientmeldinger | `shared/feilkoder.test.ts` "ingen melding er bare en teknisk kode"; meldingstestene i `client/NyAktivitetModal.test.tsx` og `client/AnalyseF6.test.tsx` | **Delvis.** PRD-etterprøvingen er en gjennomgang av alle meldingene i FR-2, FR-15, FR-18, FR-19, FR-20 og FR-26; den er ikke ført. 3.11 (UX-02) har skrevet om valideringsmeldingene; Lars har sett feltmeldingene (12.12), men Sebastian har ikke godkjent ordlyden. | Ja: menneskelig gjennomgang av meldingene |
+| NFR-5 | F6 i `client/src/analyse/` | `client/AnalyseF6.test.tsx` "viser fremdrift i aria-live og sperrer lukking" (statustekst og fremdriftslinje i DOM) | **Delvis.** Ingen observasjon av indikatoren under en analyse som tar tid (V-14 `IG`; demo-modus svarer umiddelbart). F6-06 (gråtoner, skjermbilder) og F6-10 (Narrator, delvis) dekker ikke dette fullt ut. | Ja: se indikatoren i nettleser ved treg analyse, f.eks. under TEKNISK-03 |
+| NFR-6 | — (målekrav) | `server/nfr6-testdata.test.ts`, `server/nfr6-sporanalyse.test.ts`, `client/nfr6-sluttbetingelser.test.ts` (tester verktøyet og testdata, ikke tiden). Måling: `docs/testplan/nfr6-formell-maling-2026-12-11.md`: 30 av 30 under 1 s, høyeste 88,6 ms, 300 aktiviteter, Edge 158 og Chrome 159, `daad55e`; godkjent av Lars 12.12 | **Delvis.** Målingen er gjort før 3.11, som endrer `App.tsx`, `Arvelger.tsx` og `Manedsnavigasjon.tsx` (N1 og N4 går gjennom dem). Målingens eget vilkår for ny kjøring er dermed trolig oppfylt. Øvrige begrensninger: én maskin, viewport 1920×1080 på annen fysisk skjerm. | **Ja: 30 nye målinger på sluttbygget** |
+| NFR-7 | Hele klienten | Komponenttester for tastatur, fokus og etiketter, bl.a. `client/Arshjul.test.tsx` "årshjulet: tastatur", `client/aktivitetsfelter.test.tsx` "har synlig etikett". Manuelt: `docs/tilgjengelighet/sjekkliste-kjerneflyt.md`: tastatur og fokus F1–F5, F8 og deler av F6/F7 i Edge og Chrome (Lars 11.12), axe-core 0 kontrastbrudd, Narrator delvis | **Delvis.** (1) Alle manuelle kontroller er gjort før 3.11 (årsvelger, månedsnavigasjon, F7-knapper og -topp, automatisk oppsummering er endret). (2) F7-01/F7-09 (hele gjennomgangen med tastatur) og punktene for etiketter (04) og feil i tekst (05) er `IG`. (3) Kontrast for tilstandene i K-08/K-22 og for nye 3.11-elementer er ikke målt i verktøy. (4) Kjent avvik FU-01 og begrensning FU-02. | **Ja: tastatur, fokus, kontrast og skjermleser på sluttbygget** |
+| NFR-8 | CSS/layout, `README.md` («Krav», nettlesere) | Ingen automatisk layouttest. Edge/Chrome (Lars 11.12, før 3.11); Firefox agentprøve S-01–S-06 (11.12); Safari menneskelig stikkprøve (Elias 12.12, `docs/testplan/safari-stikkprove-2026-12-12.md`): S-01–S-03, S-05, S-06 godkjent, **S-04 (dokumentflyten) ikke gjennomført** (Lars 13.12: kan stå som dokumentert begrensning; NFR-8/AD-12 krever en stikkprøve, ikke hvert steg, og Firefox S-04 er dekket av agentprøve) | **Delvis.** Nettleserne er dokumentert. Visning på storskjerm eller projektor er aldri prøvd (`IG`, utelatt som supplerende). Safari-dokumentet mangler commit og er ikke kontrollert av en annen. | Ja: storskjerm 1920×1080 på sluttbygget |
+| NFR-9 | Ren tekst i klienten, avgrensning av dokumenttekst, egen validering | `server/klient-uten-html.test.ts` "bruker ingen API-er som tolker en streng som HTML eller kode"; `server/ubetrodd-innhold.test.ts` "koden tilbake tegn for tegn", "uten å endre planen"; `client/AnalyseF6.test.tsx` "fra TEKNISK-03 som ren tekst i F7" | **Delvis.** PRD-etterprøvingen er dekket automatisk (jsdom, demo og falsk modell). Kontrollen mot ekte språkmodell (Story 4.3, TEKNISK-03) er ikke gjort, og «ingen kjørt kode» er ikke observert i ekte nettleser. | Ja: TEKNISK-03 (menneske, ett betalt kall) |
+| NFR-10 | `tests/`, CI | `shared/valider.test.ts` (FR-2), `shared/dato.test.ts` (FR-10), `client/Manedsrutenett.test.tsx` (FR-11), `server/forslag.test.ts` (FR-17, FR-28), `server/analyze-anthropic.test.ts` (FR-20), `server/review.test.ts` (FR-26, NFR-1), `server/demo-kanttilfeller.test.ts` og `server/analyze-demo-dokumenter.test.ts` (FR-18, FR-30) | Alle områdene PRD lister, har tester som kjører uten nøkkel og nett. CI er ikke kjørt på den integrerte versjonen. | Ja: grønn CI på sluttcommit |
+
+### 4.5 Rammebetingelser
+
+| Krav | Kontroll og bevis | Dekning og hull | Ny kontroll |
+| --- | --- | --- | --- |
+| C-1 | `server/demo-manifest.test.ts` "ingen dokumenter uten _FIKTIV i filnavnet", "dekker hvert fiktive dokument i testdata/"; alle sju dokumentene i `testdata/` har `FIKTIV` i navnet; `testdata/README.md` erklærer at ingen stammer fra Forsvaret | **Delvis.** Ingen ført menneskelig gjennomgang av innholdet i sluttversjonen. `testdata/demo/*.json` og `testdata/eval/KJENTE-BEGRENSNINGER.md` mangler `FIKTIV` i filnavn og tekst (avvik fra AGENTS.md; `manifest.json` har ordet). | Ja: gjennomgang av `testdata/` |
+| C-2 | Bare `server/adapters/anthropic/index.ts` importerer SDK-en (søk 13.12). Leverandør: arkitekturspinen AD-9; modell `claude-sonnet-5-5` med begrunnelse i arkitekturens `.memlog.md` (12.12), `README.md` og `sm3-vurderingsgrunnlag-2026-12-12.md` | Oppfylt. Modellvalget er muntlig avklart, ikke skriftlig bekreftet av Elias og Sebastian. Memlog-oppføringen må være med til `main`. | Nei |
+| C-3 | `server/anthropic-adapter.test.ts` "bare dokumentteksten i brukermeldingen"; `server/ubetrodd-innhold.test.ts` "ingen nøkkel"; `server/demo-adapter.test.ts` "gjør ingen nettverkskall"; `server/demo-skript.test.ts` "laster aldri .env" | Dekket. Tekniske headere (nøkkel, modell, SDK-versjon, OS) sendes også, som beskrevet i README. | Nei |
+| C-4 | Teknisk søk 13.12 over alle lokale referanser (`git log --all`): ingen treff på lange `sk-ant-`-nøkler, AWS- eller GitHub-nøkler eller private nøkler; `.env` og `data/` aldri lagt til; `.env.example` har tomme verdier | Oppfylt innenfor det et mønstersøk kan vise. | Ja: gjenta på sluttcommit |
+| C-5 | `docs/etterproving/c5-demo-fra-ren-klone.md`: tekniske forkontroller og intern prøve bestått (Lars 11.12, `59fe9a7`) | **Krever menneske.** PRD-etterprøvingen krever en person utenfor gruppen; skjemaet er tomt. README steg 4 sier fortsatt «Velg «Gå til oppsummering»», mens 3.11 åpner oppsummeringen automatisk. | **Ja: ekstern prøve på sluttversjonen** |
+| C-6 | `server/http/listen.ts` (`127.0.0.1`), Host- og Origin-sjekk: `server/app.test.ts` "rejects a foreign host with 403", `server/origin-check.test.ts`; ingen innloggingskode og ingen innloggingsavhengighet (søk 13.12) | Dekket. | Nei |
+| C-7 | `server/analyse-ingen-skriving.test.ts` (alle utfall); `server/review.test.ts` "ukjent felt kildeutdrag avviser hele kallet"; `client/GjennomgangPaTvers.test.tsx` "ingenting i nettleserlagring" | Dekket. | Nei |
+| C-8 | `shared/design-tokens.test.ts` "declares Norwegian Bokmål"; norske tekster hevdes i komponenttestene | **Krever menneske.** Ingen test kan avgjøre at all brukertekst er godt bokmål, og ingen språkgjennomgang er ført. Brukergrensesnittet har fått ny tekst i 3.11. | Ja: les alle flater (kan tas i SM-1) |
+
+## 5. Viktigste hull, avvik og manglende tester
+
+**Må kontrolleres på sluttbygget** (Story 3.11 og senere merger):
+
+1. NFR-6: ny kjøring av de 30 målingene.
+2. NFR-7/NFR-8 og FR-21: tastatur, fokus, kontrast, skjermleser og visuell kontroll av F1, F2, F7 og F8; storskjerm.
+3. C-5: ekstern prøve, etter at README er oppdatert for den automatiske oppsummeringen.
+4. TEKNISK-03 mot ekte modell (NFR-9, Story 4.3).
+5. Full suite og CI på den faktiske sluttcommiten; `1f4ba84` er ikke `main`.
+
+**Kjente avvik og åpne punkter** (ingen av dem er vurdert som brudd på en PRD-konsekvens):
+
+- FU-01: «Endringene er lagret.» ble ikke lest opp av Narrator (kriterium i Story 2.5, kjent og akseptert av Lars for v1).
+- Story 3.11 (bl.a. UX-08) mangler UX-godkjenning, gruppevedtak og formell `bmad-build`/`bmad-code-review`.
+- `testdata/demo/*.json` uten `FIKTIV`-merking (AGENTS.md).
+
+**Tester som bør vurderes skrevet:**
+
+- FR-13: fra årsvisningen, åpne hver av de 20 aktivitetene i mars (i dag bekreftes bare at de finnes).
+- NFR-6/NFR-7/NFR-8 kan ikke erstattes av jsdom-tester; der trengs nettleser og menneske.
+
+## 6. SM-3: KI-uttrekk mot fasit (12.12.2026)
+
+`npm run eval` mot fasit v0.3 (TEST-01–04), Sonnet 5.5 og Haiku 5.5, fem kjøringer per dokument = 40 formelle kall, alle vellykkede; to prøvekjøringer teller ikke. Rapporter og beregninger: `docs/testplan/eval-2026-12-12/` og `docs/testplan/sm3-vurderingsgrunnlag-2026-12-12.md` (#69). Sonnet: ingen feilaktige forslag, falsk sikkerhet 0 på TEST-01–03 og 1 på TEST-04.
+
+Faglig vurdering godkjent av Lars 12.12: hypotesen støttes (82 % av identifiserte forslag med høyst én nødvendig feltendring). Begrensninger: 58,5 % mot hele fasiten og 71,4 % identifiserte aktiviteter; brukeren må kontrollere både forslagene og originaldokumentet. Gjenstår: uavhengig kontroll og KI-loggkontroll for #69. Tallene er ikke etterregnet i denne krysslisten.
+
+SM-1 (hele arbeidsflyten uten veiledning) og SM-4 (sammenligning med Excel) er menneskelige tester uten førte resultater i det vurderte grunnlaget.
