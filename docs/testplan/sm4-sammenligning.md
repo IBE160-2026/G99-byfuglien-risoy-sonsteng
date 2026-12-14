@@ -1,6 +1,6 @@
 # SM-4: sammenligning med Excel
 
-Testplanen avsnitt 6. **Klart til bruk; ikke gjennomført.** KI-assistert materiell. Ansvar for gjennomføring og dokumentasjon: Sebastian. Metoden og rekkefølgen er godkjent av testplaneieren (Lars, 13.12.2026), forutsatt kontroll av materiellet (fasitarket er maskinelt sammenlignet med JSON-fasiten 13.12: 40 av 40 aktiviteter, ingen avvik). Excel-mal: [sm4-excel-mal.csv](sm4-excel-mal.csv). Fasit: [sm4-fasit-ark.md](sm4-fasit-ark.md) (vises ikke deltakeren).
+Testplanen avsnitt 6. **Klart til bruk; ikke gjennomført.** KI-assistert materiell. Ansvar for praktisk gjennomføring og dokumentasjon: Sebastian (bekreftet 14.12). Ansvar for testmetode, telleregler og samlet resultatvurdering: Lars. Metoden og rekkefølgen er godkjent av testplaneieren (Lars, 13.12.2026), forutsatt kontroll av materiellet (fasitarket er maskinelt sammenlignet med JSON-fasiten 13.12: 40 av 40 aktiviteter, ingen avvik). Excel-mal: [sm4-excel-mal.csv](sm4-excel-mal.csv). Fasit: [sm4-fasit-ark.md](sm4-fasit-ark.md) (vises ikke deltakeren).
 
 ## Oppgavetekst til deltakeren
 

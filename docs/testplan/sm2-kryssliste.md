@@ -393,3 +393,21 @@ Ingen kravstatus er endret. Se Review Findings i specene (PR #87).
 - **NFR-6: oppfylt på kandidat `4087dc5`.** Lars har godkjent målingen (30 av 30 under 1 s) som menneskelig vurdering, med dokumenterte forbehold. Se `nfr6-formell-maling-2026-12-14.md`.
 - Telling på `4087dc5`: **38 oppfylt, 9 delvis** (FR-13, FR-21, NFR-4, NFR-5, NFR-7, NFR-8, NFR-9, C-1, C-8), **1 ikke oppfylt** (C-5).
 - Tallene gjelder kandidaten, ikke `main`. Gyldigheten kontrolleres når leveransen ligger på `main`. Projektortest og øvrige manuelle tester er ikke bestått ved denne godkjenningen.
+
+### 10.13 De ni delvis oppfylte kravene på `4087dc5` (14.12)
+
+Ingen status er endret. Sebastians resultater fra 3.11 er tatt på `87ce12d`/`678f98e`; om de gjelder kandidaten, avgjøres i UX-retesten.
+
+| Krav | Gjenstår | Ansvarlig | Grunnlag som finnes |
+| --- | --- | --- | --- |
+| FR-13 | E1: tresifrede tall og UX-vurdering | Sebastian | T1 (Lars, 20 i mars), `Arshjul`-tester, skriptet åpning av 20/20 |
+| FR-21 | E2: TEST-04 | Sebastian | B2, B3, B4, B8; `AnalyseF6`/`Gjennomgang`-tester |
+| NFR-4 | E3: feilmeldinger (testøkt K1–K2, D1–D4, D7) | Lars; ordlyd Sebastian | B4, B5, B10, B11; meldingstester |
+| NFR-5 | E4: synlig fremdrift (D6) | Lars | Komponenttest, skriptet kontroll i Edge |
+| NFR-7 | E6: tastatur (K1–K5); B6 på kandidaten | Lars; B6 Sebastian | A1–A9, B1–B14, D1; tastaturtester |
+| NFR-8 | D5: projektor/storskjerm hvis tilgjengelig | Lars | B1–B4, B14; Firefox (agent), Safari (Elias, uten S-04) |
+| NFR-9 | Visning av TEKNISK-03 i demo-modus på kandidaten (D5 i testøkten) | Lars | TEKNISK-03 mot ekte modell med observasjoner (§10.10); automatiske tester |
+| C-1 | E8: lese de sju dokumentene (C1) | Lars | KI-gjennomlesing; TEKNISK-03 godkjent av dataeier |
+| C-8 | E10: språkgjennomgang | Sebastian | Delvis gjennom A–C; `lang="nb"`-test |
+
+**Andre åpne punkter:** historisk B2-kontroll (Sebastian); ny ekstern C-5 (Elias organiserer; forsøk 1 beholdes som ikke oppfylt); SM-4 (Sebastian bekreftet, §10.4 oppdatert av dette); beslutningspunkt hos Elias: `jszip` 3.10.2 som direkte avhengighet og de to DOCX-konstantene skal godtas av arkitektureier (AD-12), jf. `spec-docx-utpakket-grense.md`; PDF har ingen tilsvarende grense (restrisiko bekreftet av gruppen, dokumenteres av Elias).
