@@ -388,6 +388,12 @@ describe('F8 forlates etter ukjent utfall (sperren følger gjennomgangen)', () =
     await waitFor(() => expect(stripetekst()).toContain('Planen kunne ikke hentes på nytt. Last siden på nytt før du kontrollerer den.'));
   });
 
+  it('«← Til årshjulet» sier fra når planen ikke kan hentes på nytt', async () => {
+    await tapteSvaret();
+    tilArshjulet();
+    await waitFor(() => expect(stripetekst()).toContain('Planen kunne ikke hentes på nytt. Planen som vises, er fra før lagringsforsøket.'));
+  });
+
   it('melder at det sendte finnes i planen når valgene er endret etterpå', async () => {
     const svarerIgjen = await tapteSvaret();
     fireEvent.click(screen.getByRole('button', { name: 'Tilbake til gjennomgangen' }));

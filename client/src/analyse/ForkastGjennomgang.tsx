@@ -14,7 +14,9 @@ export const FORKASTET_MELDING = 'Gjennomgangen er forkastet. Ingen aktiviteter 
 /** [FORELØPIG – awaits UX] After an attempt to save with unknown outcome. */
 export const FORKASTET_ETTER_UKJENT_MELDING =
   'Gjennomgangen er forkastet. Et tidligere forsøk kan likevel være lagret. Kontroller planen.';
-/** [FORELØPIG] Added when the plan could not be fetched after that: the one shown is from before the call. */
+/** [FORELØPIG] «← Til årshjulet» after an unknown outcome, when the plan could not be fetched again. */
+export const PLAN_FRA_FOR_KALLET_MELDING = 'Planen kunne ikke hentes på nytt. Planen som vises, er fra før lagringsforsøket.';
+/** [FORELØPIG] As above, after discarding. */
 export const PLAN_IKKE_HENTET_TILLEGG = 'Planen kunne ikke hentes på nytt. Last siden på nytt før du kontrollerer den.';
 
 export function ForkastGjennomgang({ onForkast }: { onForkast: () => void }) {
