@@ -14,22 +14,30 @@ Meldt av Elias Wahlquist Sønsteng med skrivetillatelse, videreformidlet av Lars
 
 **Begrensninger:** deltakeren kjente oppgaven fra forsøk 1, så tidsforbedringen og selvstendigheten kan ikke tilskrives README alene. Uten SHA kan resultatet ikke knyttes til en bestemt versjon.
 
-## Etterfølgende observatøropplysninger (Elias, 14.12.2026)
+## Etterfølgende bekreftelse (Elias, 14.12.2026)
 
-Tillegg. Tabellen og begrensningene over er uendret. Opplysningene under er gitt i ettertid av Elias Wahlquist Sønsteng, som var observatør, og er ført av KI uten at de er etterprøvd mot andre kilder. Ingen testbevis er lagt til.
+Tabellen og begrensningene over er uendret. Elias Wahlquist Sønsteng (observatør) bekrefter i ettertid, etter samtale med testpersonen, og på bakgrunn av egen kjennskap til gjennomføringen. Dette er etterfølgende bekreftelse, ikke samtidige tekniske målinger, og er ikke etterprøvd mot andre kilder.
 
 | Opplysning | Kilde |
 | --- | --- |
-| Deltakeren brukte bare README, uten tilleggsinstruksjoner | Elias, i ettertid |
-| Testen ble ikke gjennomført på Windows-maskinen som senere ble undersøkt | Elias, i ettertid |
+| Appen ble kjørt i demo-modus | Elias, i ettertid |
+| Egen maskin tilhørende testpersonen, uten gruppens API-nøkler eller tilhørende API-konfigurasjon | Elias, etter samtale med testpersonen |
+| Alle ni steg selvstendig, bare README, uten tilleggsinstrukser | Elias, i ettertid |
+| Samlet tidsbruk 12 minutter | Elias, i ettertid |
+| Ikke gjort på Windows-maskinen som senere ble undersøkt | Elias, i ettertid |
 
-**Fortsatt uavklart (ikke rekonstruert):** eksakt testet SHA og API-konfigurasjonen på maskinen. Planlagt commit var `4087dc5`, men det er ikke bekreftet at den ble testet, og den skal ikke leses som testet versjon.
+**Fortsatt ukjent:** eksakt testet SHA. Planlagt commit `4087dc5` er ikke bekreftet som testet og skal ikke leses som testet versjon.
 
-### Vurdering mot etterprøvingen i PRD C-5 (KI-forslag til Lars)
+### Kravvurdering mot Story 3.9 / PRD C-5 (forslag til Lars, venter på menneskelig godkjenning)
 
-PRD-kravet er at en person utenfor gruppen kloner repoet, følger README og gjennomfører kjerneflyten i demo-modus (opplasting, gjennomgang, godkjenning, fullføring, visning i årshjulet).
+| Kriterium | Vurdering | Grunnlag |
+| --- | --- | --- |
+| Person utenfor gruppen | Oppfylt | Samme eksterne deltaker som i forsøk 1 |
+| Maskin uten gruppens nøkler | Oppfylt, bekreftet i ettertid | Egen maskin, ingen nøkler/konfigurasjon (Elias etter samtale med testpersonen) |
+| Ren klone | Oppfylt | Ren klone (tabellen over) |
+| Bare README | Oppfylt, bekreftet i ettertid | Ingen tilleggsinstrukser (Elias) |
+| Kjerneflyten i demo-modus | Oppfylt, bekreftet i ettertid | 9/9 steg; demo-modus bekreftet av Elias |
 
-- **Dokumentert og tilstrekkelig for kravet:** ekstern deltaker, ren klone, 9/9 steg, demo-modus, Lars' godkjenning 14.12. Elias' tillegg om at bare README ble brukt dekker kravet «følger README».
-- **Ikke avgjørende for kravet:** SHA. Den svekker sporbarheten til en bestemt versjon, ikke at kjerneflyten ble gjennomført fra README. API-konfigurasjon: demo-modus leser ikke `.env` (FR-18), så en nøkkel på maskinen påvirker ikke demo-flyten.
-- **Forbehold som beholdes:** samme deltaker som i forsøk 1 (læringseffekt, som testplanen §5 vil føre som begrensning), og at testet versjon ikke kan knyttes til en SHA.
-- **Konklusjon:** «Oppfylt med forbehold» står. Ny test er ikke nødvendig for kravet. Det er Lars' avgjørelse; godkjenningen hans er ikke endret.
+**Metodiske begrensninger som beholdes:** (1) deltakeren kjente oppgaven fra forsøk 1 (læringseffekt), så tidsforbedring 20 til 12 minutter og selvstendighet kan ikke tilskrives README alene; (2) SHA er ukjent, så resultatet kan ikke knyttes til en bestemt versjon; (3) kriteriene om demo-modus, nøkler og bare README er bekreftet i ettertid, ikke målt underveis.
+
+**Forslag:** C-5 føres som **oppfylt med forbehold** (de tre begrensningene). Forsøk 1 står uendret som ikke oppfylt. Gyldig først når Lars har godkjent denne vurderingen.

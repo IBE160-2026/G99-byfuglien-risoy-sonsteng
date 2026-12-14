@@ -2,7 +2,7 @@
 
 Kan en person utenfor gruppen, på en maskin uten gruppens nøkler, få appen i gang ved bare å følge [README](../../README.md) og gjennomføre kjerneflyten i demo-modus? Kravet står i Story 3.9 (`_bmad-output/planning-artifacts/epics.md`) og [testplanen §4](../testplan/testplan.md).
 
-**Status C-5: ikke bestått.** Ekstern test er gjennomført 2026-12-13 (se under), men deltakeren trengte hjelp med oppsettet, så kravet «bare README» er ikke oppfylt. Ny ekstern test gjenstår. Kjerneflyten (opplasting, gjennomgang, fullføring) er på `main` siden 11.12 (Story 3.3b–3.8, #58). Intern prøve (ikke C-5) er bestått 2026-12-11, se «Intern prøve»; Teknisk forkontroll 11.12 av README-kandidaten (`2a8874a`, Node 24.19.0): `npm ci`, `typecheck`, `build` og demo-oppstart (HTTP 200) gikk; dette er ikke C-5.
+**Status C-5: oppfylt med forbehold (forslag 14.12.2026, venter på Lars' godkjenning).** Forsøk 1 (13.12) er uendret *ikke bestått*: deltakeren trengte hjelp med oppsettet. Retest 14.12 (samme deltaker): 9/9 steg selvstendig, bare README, 12 minutter, demo-modus, egen maskin uten gruppens nøkler. De tre siste forholdene er bekreftet i ettertid av Elias etter samtale med testpersonen, ikke målt underveis; se [retest-resultatet](../testplan/c5-retest-resultat-2026-12-14.md). Forbehold: læringseffekt (samme deltaker) og ukjent SHA. Kjerneflyten er på `main` siden 11.12 (Story 3.3b–3.8, #58). Intern prøve (ikke C-5) er bestått 2026-12-11; teknisk forkontroll 11.12 av `2a8874a` (Node 24.19.0) er ikke C-5.
 
 ## Regler for føringen
 
@@ -19,7 +19,7 @@ Kan en person utenfor gruppen, på en maskin uten gruppens nøkler, få appen i 
 | Dato | 2026-12-13 |
 | Person (rolle) | Ekstern deltaker (Deltaker 2), uten erfaring med programmering eller terminal |
 | Utenfor gruppen, har ikke utviklet appen (ja/nei) | Ja |
-| Maskin uten gruppens nøkler (ja/nei) | Ikke avklart (maskinen tilhører et gruppemedlem) |
+| Maskin uten gruppens nøkler (ja/nei) | Ikke avklart (maskinen tilhører et gruppemedlem); retest 14.12: se over |
 | Brukte bare README (ja/nei; hvis nei, hvilken hjelp) | Nei: hjelp med det tekniske oppsettet, ingen hjelp i appen |
 | Commit | Ikke notert |
 | Node.js-versjon | v26.7.0 |
@@ -45,7 +45,11 @@ Kan en person utenfor gruppen, på en maskin uten gruppens nøkler, få appen i 
 
 | Avvik | Steg | Hva som ble rettet (commit/PR) | Kontrollert på nytt (dato, resultat) |
 | --- | --- | --- | --- |
-| Terminal, prosjektmappe, testfiler og riktig startkommando var vanskelig å finne | 1–5 | README for Windows-brukere utvidet (PR #74) | Ikke prøvd med ny deltaker |
+| Terminal, prosjektmappe, testfiler og riktig startkommando var vanskelig å finne | 1–5 | README for Windows-brukere utvidet (PR #74) | Retest 14.12: 9/9 steg selvstendig (samme deltaker), se retest-resultatet |
+
+## C-5: retest 14.12.2026
+
+Fullt resultat, bekreftelse og kravvurdering: [c5-retest-resultat-2026-12-14.md](../testplan/c5-retest-resultat-2026-12-14.md). Sammendrag: samme eksterne deltaker, ren klone, Windows 11, Chrome, Node.js 26.7.0, 9/9 steg bestått, 12 minutter (forsøk 1: 20). Demo-modus, egen maskin uten gruppens nøkler og bare README er bekreftet i ettertid av Elias. Eksakt SHA er ukjent. Forsøk 1 ovenfor beholdes uendret.
 
 ## Intern prøve (ikke C-5)
 
