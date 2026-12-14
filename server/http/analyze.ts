@@ -66,7 +66,7 @@ export function createAnalyzeRouter(analyse: Analyse, demoMode: boolean): expres
         res.json(svar);
       } catch (err) {
         // Nobody is left to answer, and a disconnect is not a server error.
-        if (err !== frakoblet.reason) throw err;
+        if (!frakoblet.aborted || err !== frakoblet.reason) throw err;
       }
     },
   );

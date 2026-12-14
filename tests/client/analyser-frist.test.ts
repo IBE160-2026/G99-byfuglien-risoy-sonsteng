@@ -50,10 +50,15 @@ describe('analyserDokument: klientfrist', () => {
 
   it('avbryter også når svarkroppen henger etter at hodene er mottatt', async () => {
     const svar = { status: 200, ok: true, text: () => new Promise<string>(() => {}) } as unknown as Response;
-    fetchMock.mockResolvedValue(svar);
+    let signal: AbortSignal | null | undefined;
+    fetchMock.mockImplementation((_url, init) => {
+      signal = init?.signal;
+      return Promise.resolve(svar);
+    });
     const utfall = analyserDokument(fil);
     await vi.advanceTimersByTimeAsync(ANALYSIS_CLIENT_WAIT_MS);
     expect(await utfall).toMatchObject({ utfall: 'feil', kode: 'ANALYSIS_TIMEOUT' });
+    expect(signal?.aborted).toBe(true);
   });
 
   it('avvist fetch før fristen er fortsatt «ingen forbindelse», og tidtakeren ryddes', async () => {
