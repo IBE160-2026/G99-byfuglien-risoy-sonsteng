@@ -460,7 +460,7 @@ Ingen status er endret.
 
 ### 10.18 Lars' avsluttende manuelle resultater på `4087dc5` og statusendring (14.12)
 
-Miljø: Microsoft Edge 158.0.4370.61 (64-bit), Chromium 158.0.8127.108, Windows 11 26H2 build 26300.9974. Skjermoppløsning og zoom er ikke oppgitt. Rapportert av Lars, ført av KI.
+Miljø: Microsoft Edge 158.0.4370.61 (64-bit), Chromium 158.0.8127.108, Windows 11 26H2 build 26300.9974. Fysisk skjermoppløsning 3000 × 2000, Windows-skalering 200 % (tillagt 14.12). Nettleserzoom og eksakt viewport er ikke bekreftet. Rapportert av Lars, ført av KI.
 
 | ID | Resultat |
 | --- | --- |
