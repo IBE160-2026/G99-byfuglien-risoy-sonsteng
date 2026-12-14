@@ -1,0 +1,145 @@
+{
+  "status": "FORELØPIG – automatisk analyse av Performance-spor; ikke formell NFR-6-måling før metoden er godkjent",
+  "kanal": "msedge",
+  "versjon": "158.0.4370.61",
+  "tid": "2026-12-13T21:07:29.988Z",
+  "node": "v24.19.0",
+  "maskin": {
+    "cpu": "Intel(R) Core(TM) i7-8650U CPU @ 1.90GHz",
+    "kjerner": 8,
+    "minneGB": 8
+  },
+  "vindu": "1920×1080 (headed)",
+  "planfil": "FIKTIV-nfr6-300-aktiviteter.json",
+  "app": ".",
+  "hoyestePerType": {
+    "N1": 105.6,
+    "N2": 121.9,
+    "N3": 30.2,
+    "N4": 30.4,
+    "N5": 30.1
+  },
+  "alleUnder1s": true,
+  "resultater": [
+    {
+      "id": "N1",
+      "beskrivelse": "Neste kalenderår → 2027",
+      "spor": "01-N1.json",
+      "ms": 105.6,
+      "eventTimingMs": 107.075,
+      "inndata": "click"
+    },
+    {
+      "id": "N1",
+      "beskrivelse": "Neste kalenderår → 2028",
+      "spor": "02-N1.json",
+      "ms": 43.3,
+      "eventTimingMs": 43.504,
+      "inndata": "click"
+    },
+    {
+      "id": "N1",
+      "beskrivelse": "Forrige kalenderår → 2027",
+      "spor": "03-N1.json",
+      "ms": 25.7,
+      "eventTimingMs": 26.02,
+      "inndata": "click"
+    },
+    {
+      "id": "N2",
+      "beskrivelse": "årsvisning 2026 → mars 2026",
+      "spor": "04-N2.json",
+      "ms": 121.9,
+      "eventTimingMs": 122.104,
+      "inndata": "click"
+    },
+    {
+      "id": "N3",
+      "beskrivelse": "mars 2026 → årsvisning",
+      "spor": "05-N3.json",
+      "ms": 29.9,
+      "eventTimingMs": 30.037,
+      "inndata": "click"
+    },
+    {
+      "id": "N2",
+      "beskrivelse": "årsvisning 2026 → juni 2026",
+      "spor": "06-N2.json",
+      "ms": 65.4,
+      "eventTimingMs": 65.538,
+      "inndata": "click"
+    },
+    {
+      "id": "N3",
+      "beskrivelse": "juni 2026 → årsvisning",
+      "spor": "07-N3.json",
+      "ms": 30.2,
+      "eventTimingMs": 30.384,
+      "inndata": "click"
+    },
+    {
+      "id": "N2",
+      "beskrivelse": "årsvisning 2026 → desember 2026",
+      "spor": "08-N2.json",
+      "ms": 28.1,
+      "eventTimingMs": 28.249,
+      "inndata": "click"
+    },
+    {
+      "id": "N3",
+      "beskrivelse": "desember 2026 → årsvisning",
+      "spor": "09-N3.json",
+      "ms": 28.7,
+      "eventTimingMs": 29.282,
+      "inndata": "click"
+    },
+    {
+      "id": "N4",
+      "beskrivelse": "neste måned → Januar 2027",
+      "spor": "10-N4.json",
+      "ms": 29.9,
+      "eventTimingMs": 30.105,
+      "inndata": "click"
+    },
+    {
+      "id": "N4",
+      "beskrivelse": "forrige måned → Desember 2026",
+      "spor": "11-N4.json",
+      "ms": 30.4,
+      "eventTimingMs": 30.591,
+      "inndata": "click"
+    },
+    {
+      "id": "N4",
+      "beskrivelse": "forrige måned → November 2026",
+      "spor": "12-N4.json",
+      "ms": 30.3,
+      "eventTimingMs": 30.463,
+      "inndata": "click"
+    },
+    {
+      "id": "N5",
+      "beskrivelse": "åpne «FIKTIV øvelse 202 [Ø]»",
+      "spor": "13-N5.json",
+      "ms": 29.8,
+      "eventTimingMs": 29.999,
+      "inndata": "click"
+    },
+    {
+      "id": "N5",
+      "beskrivelse": "åpne «FIKTIV materiellkontroll 203 [L]»",
+      "spor": "14-N5.json",
+      "ms": 30.1,
+      "eventTimingMs": 30.308,
+      "inndata": "click"
+    },
+    {
+      "id": "N5",
+      "beskrivelse": "åpne «FIKTIV øvelse 204 [Ø]»",
+      "spor": "15-N5.json",
+      "ms": 28,
+      "eventTimingMs": 28.22,
+      "inndata": "click"
+    }
+  ]
+}
