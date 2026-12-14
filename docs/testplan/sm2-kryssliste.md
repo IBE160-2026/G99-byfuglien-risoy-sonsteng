@@ -363,3 +363,17 @@ Statustallene i §9.2 er uendret: 37 oppfylt på kandidaten, 10 delvis, 1 ikke o
 - **Full Vitest på `c86a73e`: 2634 av 2634 bestått (102 av 102 filer), typecheck og build OK** (koordinerende KI-økt). Alle 151 siterte testnavn i §4 finnes og består i dette resultatet. Dette erstatter forbeholdet i §10.6 om manglende full kjøring.
 - Code review av Story 4.1 og 4.2 (PR #87): ingen feil vurdert som høy eller middels i produktkoden. Endrer ingen status her. To beslutninger står til gruppen: bevis for F7/årshjul i vanlig modus (4.1), og aksept av at Lars kontrollerte normalflyten og at ugyldig nøkkel bare er agentprøvd (4.2).
 - Sluttkandidaten får #86-oppdateringen (og eventuelt nytt produktnavn) etter `c86a73e`; tallene her må da bekreftes på den nye SHA-en. Formell NFR-6 står igjen.
+
+### 10.8 Sluttkandidat uten navneendring `a2709e4` (14.12, gjelder foran 10.6 og 10.7 for testresultat)
+
+- **Full Vitest: 2649 av 2649 bestått (102 av 102 filer), typecheck og build OK, sensorprøve i Chrome 16/16 (KI-assistert)** (koordinerende KI-økt). Alle 151 siterte testnavn i §4 finnes og består.
+- **Formell NFR-6 er ikke kjørt på denne SHA-en:** maskinen gikk på batteri (45 %). Målingen i §10.6 gjelder `c86a73e` og er foreløpig.
+- Produktnavnet «Sambandet v1» med overskriften «Årshjul» er besluttet, men ikke med i `a2709e4`. Får kandidaten endringen, må resultatene bekreftes på ny SHA.
+
+### 10.9 Lars' avklaringer om Story 4.1 og 4.2 (14.12)
+
+Ingen kravstatus er endret. Se Review Findings i specene (PR #87).
+
+- **4.1:** TEKNISK-03 godtas av Lars bare for det den faktisk dekker: forslag i gjennomgangen fra ekte modell, ren tekst, ignorerte instruksjoner og forkasting uten lagring. Redigering, utvalg, lagring, kildeutdrag/markeringer i F7 og årshjulet i vanlig modus er ikke ført som observert.
+- **4.2:** normalflyten er prøvd av Lars (menneskelig). Feil API-nøkkel er prøvd i en KI-assistert teknisk kontroll, ikke av et menneske.
+- Begge specene navngir Elias i «Manual checks». Elias' bekreftelse av at Lars' kontroll kan brukes, står igjen.
