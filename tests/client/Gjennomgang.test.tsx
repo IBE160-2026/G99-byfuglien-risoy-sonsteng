@@ -1081,3 +1081,50 @@ describe('Story 3.11 sluttjustering P08: kompakt toppfelt med statusoversikt og 
     expect(css).not.toMatch(/#[0-9a-f]{3,8}\b|\brgba?\(/i);
   });
 });
+
+describe('3.5 review 2026-12-13: datovelger og museslipp i F7', () => {
+  const startvelgerknapp = () => within(aktivtSone()).getByRole('button', { name: 'Åpne datovelger for startdato' });
+  const startvelger = () => within(aktivtSone()).queryByRole('group', { name: 'Datovelger for startdato' });
+
+  it('datovelgeren åpner på dagens dato, og et valg setter feltet og låser opp «Godkjenn»', () => {
+    vis([forslag(1, 'Skytedag', { startdato: felt('', 'manglende'), sluttdato: felt('2026-12-05') })]);
+    expect(godkjennKnapp().getAttribute('aria-disabled')).toBe('true');
+    startvelgerknapp().focus();
+    fireEvent.click(startvelgerknapp());
+    expect(startvelger()).not.toBeNull();
+    // `idag` reaches the picker from the harness: today is marked and has focus.
+    const idag = within(startvelger()!).getByRole('button', { name: '28. november 2026' });
+    expect(idag.getAttribute('aria-current')).toBe('date');
+    expect(document.activeElement).toBe(idag);
+    fireEvent.click(within(startvelger()!).getByRole('button', { name: '24. november 2026' }));
+    expect(kontroll('Startdato').value).toBe('24.11.2026');
+    expect(godkjennKnapp().getAttribute('aria-disabled')).not.toBe('true');
+  });
+
+  it('en åpen datovelger følger ikke med til neste forslag', () => {
+    vis([forslag(1, 'A'), forslag(2, 'B')]);
+    fireEvent.click(startvelgerknapp());
+    expect(startvelger()).not.toBeNull();
+    fireEvent.click(listeknapper()[1]!);
+    expect(screen.getByRole('heading', { level: 2, name: 'Aktivt forslag 2 av 2' })).toBeTruthy();
+    expect(startvelger()).toBeNull();
+  });
+
+  it('meldingen om et forlatt felt kommer først når museknappen slippes, og klikket treffer', async () => {
+    vis([forslag(1, 'Skytedag')]);
+    const tittel = kontroll('Tittel');
+    tittel.focus();
+    fireEvent.change(tittel, { target: { value: '' } });
+    const annet = kontroll('Ansvarsområde');
+    fireEvent.mouseDown(annet, { buttons: 1 });
+    act(() => annet.focus());
+    // Leaving the field with the button held must not move the content yet.
+    expect(within(feltgruppe('Tittel')).queryByText(/Manglende tittel/)).toBeNull();
+    fireEvent.mouseUp(annet);
+    fireEvent.click(annet);
+    expect(within(feltgruppe('Tittel')).queryByText(/Manglende tittel/)).toBeNull();
+    await act(() => new Promise<void>((ferdig) => setTimeout(ferdig, 0)));
+    expect(within(feltgruppe('Tittel')).getByText(/Manglende tittel/)).toBeTruthy();
+    expect(document.activeElement).toBe(annet);
+  });
+});
