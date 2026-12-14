@@ -104,3 +104,20 @@ Alle tekster i `fullfor.ts` som ikke står ordrett i `epics.md` er [FORELØPIG]:
 ## Statusavklaring (2026-12-12)
 
 Koden og testene for 3.7b ligger på `origin/main` (#54 og koblingen i `App` via #58, godkjent av Elias; `client/src/fullforing/`, `tests/client/FullforingIApp.test.tsx`). Status er satt til `review` (var `in-progress` her og `backlog` i `sprint-status.yaml`). Storyen er ikke `done`: ekstern `bmad-code-review` i fersk økt av et annet gruppemedlem, og manuell kontroll av tastatur og skjermleser (3.10), gjenstår. Ingen kodeendring.
+
+## Uavhengig review 14.12.2026 (`bmad-code-review`)
+
+Fire ferske underagenter (Blind Hunter, Edge Case Hunter, Verification Gap, Acceptance Auditor), startet fra en KI-økt som ikke skrev 3.7b. Samme modell, ikke et menneske. Omfang: `client/src/fullforing/`, testene deres og App-koblingen (`bb45527`, `47cc09b`) mot `origin/main` (`1b69332`). Ingen lag feilet. Ingen tester ble kjørt i reviewen. Ingen kode er endret; ingen status er satt. Triagen er gjort av KI.
+
+### Review Findings
+
+- [ ] [Review][Patch] **Sperren etter ukjent lagringsutfall forsvinner når brukeren går ut av F8 (høy).** `tilstand`, `bekreftetNyttForsok` og `basis` ligger bare i `Oppsummering`. Etter «← Til årshjulet» eller «Tilbake» er F8 ny: «Fullfør og lagre» er tilgjengelig uten henting eller bekreftelse, så samme aktiviteter kan lagres to ganger. Meldingen for «uavklart» ber selv brukeren gå til årshjulet. Bryter AC om henting og bekreftelse. Verifisert i koden, ikke kjørt. [Oppsummering.tsx, App.tsx]
+- [ ] [Review][Patch] Fokus mistes når F8 lukkes uten kjent plan, og når «Hent planen på nytt» fjernes mens den har fokus (medium) [App.tsx, Oppsummering.tsx]
+- [ ] [Review][Patch] Tester mangler (medium): knappene ut av F8 sperret under sending; ny bekreftelse etter andre «uavklart»; henting i App når planen er ukjent; fokus etter «Tilbake»; F1 etter lagring; meldingen fjernes ved ny gjennomgang; App-testen spesifikasjonen krever (plan endret mens F8 vises)
+- [ ] [Review][Patch] To tester beviser ikke det navnet sier, ett regulært uttrykk (`aktiviteter?`) fanger ikke entall, og en ubrukt hjelper (lav) [tests/client/fullforing/, FullforingIApp.test.tsx]
+- [ ] [Review][Patch] Spesifikasjonens «Avgrensning» og verifikasjon sier fortsatt at App-koblingen mangler (lav, dokumentasjon)
+- [ ] [Review][Decision] «Ikke funnet» tillater nytt forsøk straks, selv om det første kallet kan bli lagret senere
+- [ ] [Review][Decision] Bekreftet feil etter et tidligere ukjent utfall sier «Ingen aktiviteter er lagret», uten å nevne det første forsøket
+- [ ] [Review][Decision] To primærknapper på F7 («Gå til oppsummering» og «Godkjenn») mot «én per flate» i EXPERIENCE.md
+- [ ] [Review][Defer] 413 gir bare «Prøv igjen»; egne planhentinger i F8 går utenom rekkefølgevernet i `usePlan`; mislykket henting etter lagring er stille; holdt Enter kan sende på nytt etter bekreftet feil; tilbakeknappene bruker `disabled`; dupliserte definisjoner; melding ved forkasting etter ukjent utfall
+
