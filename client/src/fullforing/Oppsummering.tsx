@@ -12,9 +12,11 @@ import { utilgjengelig } from '../felles/utilgjengelig';
 import { hentPlan } from '../plan/hentPlan';
 import {
   MELDING_AVSLUTTET_ETTER_UKJENT,
+  MELDING_FORTSATT_UAVKLART,
   MELDING_HENTING_FEILET,
   MELDING_IKKE_FUNNET,
   MELDING_INGEN_LAGRET,
+  MELDING_SENDT_FINNES,
   MELDING_UAVKLART,
   MELDING_USIKKER,
   bekreftetFeiltekst,
@@ -68,7 +70,7 @@ type Tilstand =
   | { fase: 'klar' }
   | { fase: 'sender' }
   | { fase: 'bekreftet-feil'; tekst: string; maBekreftes: boolean }
-  | { fase: 'usikker'; plan: 'henter' | 'ikke-hentet' | 'ikke-funnet' | 'uavklart' };
+  | { fase: 'usikker'; plan: 'henter' | 'ikke-hentet' | 'ikke-funnet' | 'uavklart'; tekst?: string };
 
 export function Oppsummering({ forslag, valgtAr, planFor, sisteMelding = null, onTilbake, onFullfort, onTilArshjulet, onPlanHentet, usikkert }: OppsummeringProps) {
   const overskriftRef = useRef<HTMLHeadingElement>(null);
@@ -140,10 +142,17 @@ export function Oppsummering({ forslag, valgtAr, planFor, sisteMelding = null, o
     if (utfall.utfall !== 'hentet') return setTilstand({ fase: 'usikker', plan: 'ikke-hentet' });
     const sendt = forsok.current?.sendt ?? kropp.aktiviteter;
     let avklaring = avklarFullforing(basis.current, utfall.aktiviteter, sendt);
+    let tekst = MELDING_UAVKLART;
     // Saved, but the choices were changed afterwards: the review must not end as if they were saved.
-    if (avklaring === 'lagret' && JSON.stringify(sendt) !== JSON.stringify(kropp.aktiviteter)) avklaring = 'uavklart';
+    if (avklaring === 'lagret' && JSON.stringify(sendt) !== JSON.stringify(kropp.aktiviteter)) {
+      avklaring = 'uavklart';
+      tekst = MELDING_SENDT_FINNES;
+    }
     // Once unsettled, a later unchanged plan settles nothing: the activities may already be in the compared plan.
-    if (avklaring === 'ikke-funnet' && forsok.current?.maBekreftes) avklaring = 'uavklart';
+    if (avklaring === 'ikke-funnet' && forsok.current?.maBekreftes) {
+      avklaring = 'uavklart';
+      tekst = MELDING_FORTSATT_UAVKLART;
+    }
     if (avklaring !== 'lagret') onPlanHentet?.(utfall.aktiviteter);
     if (avklaring === 'lagret') {
       forsok.current = null;
@@ -153,7 +162,7 @@ export function Oppsummering({ forslag, valgtAr, planFor, sisteMelding = null, o
     basis.current = utfall.aktiviteter;
     if (forsok.current) forsok.current = { basis: utfall.aktiviteter, sendt, maBekreftes: avklaring === 'uavklart' };
     setBekreftetNyttForsok(false);
-    setTilstand({ fase: 'usikker', plan: avklaring });
+    setTilstand({ fase: 'usikker', plan: avklaring, tekst });
   }
 
   async function fullfor() {
@@ -239,7 +248,7 @@ export function Oppsummering({ forslag, valgtAr, planFor, sisteMelding = null, o
           {usikker === 'henter' && <p>Henter planen …</p>}
           {usikker === 'ikke-hentet' && <p>{MELDING_HENTING_FEILET}</p>}
           {usikker === 'ikke-funnet' && <p>{MELDING_IKKE_FUNNET}</p>}
-          {usikker === 'uavklart' && <p>{MELDING_UAVKLART}</p>}
+          {tilstand.fase === 'usikker' && usikker === 'uavklart' && <p>{tilstand.tekst}</p>}
         </div>
       )}
       {maBekreftes && (

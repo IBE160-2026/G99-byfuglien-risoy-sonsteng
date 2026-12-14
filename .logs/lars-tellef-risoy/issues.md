@@ -343,3 +343,7 @@
 - [ ] 2026-12-13 [samlet-ferdigstilling-58-a1](968-2026-12-11-samlet-ferdigstilling-58-a1.md) — sluttbygget: full testkjøring i eksklusivt vindu, sensorkontroll, NFR-6, SM-2, 4.2/4.3 til done (se kjøreinstruks i loggen)
 - [ ] 2026-12-14 [ux-polering-story-3-11](967-2026-12-11-21-15-00-ux-polering-story-3-11.md) — Story 3.11: Sebastian retester B6 og R1 på endelig #64 (erstatter A6/B3/B6/datovelger-punktet)
 - [ ] 2026-12-14 [ux-polering-story-3-11](967-2026-12-11-21-15-00-ux-polering-story-3-11.md) — 3.7b: Lars avgjør tre beslutningsfunn; øvrige patch-funn i #85 gjenstår; #86 reviewes og merges etter #64
+- [ ] 2026-12-14 [ux-polering-story-3-11](967-2026-12-11-21-15-00-ux-polering-story-3-11.md) — Sebastian: ordlyd i #86, F7-knappene, retest B6/R1/U1/U2
+- [ ] 2026-12-14 [ux-polering-story-3-11](967-2026-12-11-21-15-00-ux-polering-story-3-11.md) — Sebastian og Elias: bekrefte produktnavnet (#88) før kode skrives
+- [ ] 2026-12-14 [ux-polering-story-3-11](967-2026-12-11-21-15-00-ux-polering-story-3-11.md) — F8-restrisikoen (#85) venter på bekreftelse fra Sebastian og Elias
+- [ ] 2026-12-14 [ux-polering-story-3-11](967-2026-12-11-21-15-00-ux-polering-story-3-11.md) — Sebastian: ordlyd for tre nye [FORELØPIG]-meldinger i `ae583b7` (#86)
