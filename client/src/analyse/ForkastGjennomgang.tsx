@@ -11,6 +11,10 @@ import './ForkastGjennomgang.css';
 /** Shown in the message strip after discarding (UX-DR41). */
 export const FORKASTET_MELDING = 'Gjennomgangen er forkastet. Ingen aktiviteter ble lagret.';
 
+/** [FORELØPIG – awaits UX] After an attempt to save with unknown outcome. */
+export const FORKASTET_ETTER_UKJENT_MELDING =
+  'Gjennomgangen er forkastet. Et tidligere forsøk kan likevel være lagret. Kontroller planen.';
+
 export function ForkastGjennomgang({ onForkast }: { onForkast: () => void }) {
   const [apen, setApen] = useState(false);
   const lukk = () => setApen(false);

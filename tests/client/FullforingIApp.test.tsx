@@ -79,7 +79,6 @@ async function tilF7(fraManed = false) {
   await screen.findByRole('heading', { level: 1, name: 'Gjennomgang – Ordre_FIKTIV.docx' });
 }
 
-const sone = () => document.querySelector<HTMLElement>('[aria-label^="Aktivt forslag"], .aktivt-forslag') ?? document.body;
 const godkjenn = () => fireEvent.click(screen.getByRole('button', { name: 'Godkjenn' }));
 const avvis = () => fireEvent.click(screen.getByRole('button', { name: 'Avvis' }));
 const gaTilOppsummering = () => screen.getByRole('button', { name: 'Gå til oppsummering' });
@@ -384,3 +383,77 @@ describe('F8 forlates etter ukjent utfall (sperren følger gjennomgangen)', () =
   });
 });
 
+describe('meldinger og fokus etter F8 (review 14.12)', () => {
+  const stripe = () => document.querySelector('[aria-live="polite"]')?.textContent ?? '';
+  const tapt = () => Promise.reject(new TypeError('nett')) as unknown as Response;
+
+  async function taptSvarOgTilbake() {
+    commit = tapt;
+    await tilF7();
+    await behandleAlle();
+    fireEvent.click(fullfor());
+    await screen.findByText(/Aktivitetene finnes ikke i planen nå/);
+    fireEvent.click(screen.getByRole('button', { name: 'Tilbake til gjennomgangen' }));
+  }
+
+  it('forkasting etter ukjent utfall påstår ikke at ingenting ble lagret', async () => {
+    await taptSvarOgTilbake();
+    fireEvent.click(screen.getByRole('button', { name: 'Forkast gjennomgang' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Forkast uten å lagre' }));
+    await waitFor(() => expect(stripe()).toContain('Gjennomgangen er forkastet. Et tidligere forsøk kan likevel være lagret. Kontroller planen.'));
+    expect(stripe()).not.toContain('Ingen aktiviteter');
+  });
+
+  it('alle avvist etter ukjent utfall påstår ikke at ingenting ble lagret', async () => {
+    await taptSvarOgTilbake();
+    for (const nr of [1, 3]) {
+      fireEvent.click(document.querySelectorAll('.forslagsoversikt__navn')[nr - 1]!.closest('button')!);
+      avvis();
+    }
+    fireEvent.click(gaTilOppsummering());
+    await tilOppsummeringen();
+    await waitFor(() => expect(screen.queryByText('Henter planen …')).toBeNull());
+    fireEvent.click(fullfor());
+    await waitFor(() => expect(stripe()).toContain('Et tidligere forsøk kan likevel være lagret. Kontroller planen.'));
+    expect(stripe()).not.toContain('Ingen aktiviteter');
+  });
+
+  it('«Tilbake til gjennomgangen» gir fokus til overskriften i F7', async () => {
+    await taptSvarOgTilbake();
+    expect(document.activeElement).toBe(screen.getByRole('heading', { level: 1, name: /^Gjennomgang/ }));
+  });
+
+  it('en ny gjennomgang fjerner meldingen om forrige lagring', async () => {
+    commit = () => {
+      plan = sluttplan();
+      return jsonSvar(200, { aktiviteter: plan.slice(-2) });
+    };
+    await tilF7();
+    await behandleAlle();
+    fireEvent.click(fullfor());
+    await waitFor(() => expect(stripe()).toContain('er lagret'));
+    fireEvent.click(screen.getByRole('button', { name: 'Last opp dokument' }));
+    fireEvent.change(document.querySelector<HTMLInputElement>('input[type="file"]')!, { target: { files: [new File(['x'], 'Ny_FIKTIV.docx')] } });
+    fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Analyser dokumentet' }));
+    await screen.findByRole('heading', { level: 1, name: 'Gjennomgang – Ny_FIKTIV.docx' });
+    expect(stripe()).not.toContain('er lagret');
+  });
+
+  it('uten kjent plan får «Ny aktivitet» fokus når F8 lukkes, ikke body', async () => {
+    plan = [];
+    fetchMock.mockImplementation((url) =>
+      url === '/api/analyze' ? Promise.resolve(jsonSvar(200, { demoMode: false, forslag: FORSLAG })) : Promise.reject(new TypeError('nett')),
+    );
+    render(<App klokke={KLOKKE} />);
+    fireEvent.click(await screen.findByRole('button', { name: 'Last opp dokument' }));
+    fireEvent.change(document.querySelector<HTMLInputElement>('input[type="file"]')!, { target: { files: [new File(['x'], 'Ordre_FIKTIV.docx')] } });
+    fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Analyser dokumentet' }));
+    await screen.findByRole('heading', { level: 1, name: 'Gjennomgang – Ordre_FIKTIV.docx' });
+    avvis();
+    avvis();
+    avvis();
+    await tilOppsummeringen();
+    fireEvent.click(fullfor());
+    await waitFor(() => expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Ny aktivitet' })));
+  });
+});
