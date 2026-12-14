@@ -169,6 +169,37 @@ describe('skadelig svar fra en språkmodell som har fulgt instruksjonene', () =>
   });
 });
 
+describe('skadelige verdier gjennom fullføringen av en gjennomgang (Story 4.3 AC5)', () => {
+  it('lagres som tekst, tegn for tegn, og kildeutdrag avvises uten å endre planen', async () => {
+    const { server, port } = await start({ analyser: async () => [] }, false);
+    const godkjent = {
+      tittel: SKRIPT,
+      ansvarsomrade: BILDE,
+      startdato: '2027-03-02',
+      sluttdato: '2027-03-03',
+      kategori: 'L',
+      merknader: `${SKRIPT}\n${BILDE}`,
+    };
+    const fullfor = (aktiviteter: unknown[]) =>
+      rawRequest(port, { method: 'POST', path: '/api/review/commit', body: JSON.stringify({ aktiviteter }) });
+    try {
+      const for_ = await lagPlan(port);
+      const antall = (JSON.parse(for_) as { aktiviteter: unknown[] }).aktiviteter.length;
+      expect((await fullfor([{ ...godkjent, kildeutdrag: ['x'] }])).status).toBe(400);
+      expect(await planinnhold()).toBe(for_);
+
+      const res = await fullfor([godkjent]);
+      expect(res.status, res.body).toBeLessThan(300);
+      const { aktiviteter } = JSON.parse(await planinnhold()) as { aktiviteter: Record<string, unknown>[] };
+      expect(aktiviteter).toHaveLength(antall + 1);
+      expect(aktiviteter.at(-1)).toEqual({ id: expect.any(String), ...godkjent });
+    } finally {
+      await closeServer(server);
+      await rm(planfil, { force: true });
+    }
+  });
+});
+
 describe('forespørselen bygget fra testdokumentet (C-3)', () => {
   it('har den uendrede teksten mellom merker som ikke finnes i den, og ingen nøkkel', async () => {
     const create = vi.fn<AnthropicClient['messages']['create']>(async () => ({
