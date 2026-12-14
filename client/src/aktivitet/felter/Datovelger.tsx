@@ -22,7 +22,9 @@ interface DatovelgerProps {
   navn: string;
   /** Today as ÅÅÅÅ-MM-DD. */
   idag: string;
-  /** The month the picker opens on; the month of today without it. */
+  /** The date in the field, when valid (ÅÅÅÅ-MM-DD); the picker opens on it. */
+  startdato?: string;
+  /** The month the picker opens on without it; the month of today without both. */
   startmaned?: Maned;
   onVelg: (dato: string) => void;
 }
@@ -32,26 +34,28 @@ function dagrader({ ar, maned }: Maned): (string | null)[][] {
   return ukerIManed(ar, maned).map(({ dager }) => dager.map((dato) => (bererManed(dato, dato, ar, maned) ? dato : null)));
 }
 
-/** The day that has focus when the picker opens: today if it is in the month shown, otherwise the 1st. */
-function forsteFokus(idag: string, startmaned: Maned | undefined): string {
+/** The day that has focus when the picker opens: the field's date, else today if it is in the month shown, otherwise the 1st. */
+function forsteFokus(idag: string, startdato: string | undefined, startmaned: Maned | undefined): string {
+  if (startdato !== undefined) return startdato;
   if (startmaned === undefined || bererManed(idag, idag, startmaned.ar, startmaned.maned)) return idag;
   return forsteDagIManed(startmaned.ar, startmaned.maned);
 }
 
 /**
- * The date picker. It opens on the current month, or on the start month it is
- * given (the month shown in the month view, UX-DR24), with no date selected;
- * today has focus if it is in that month, otherwise the 1st. Arrow keys move
+ * The date picker. It opens on the month of the field's date, with focus on
+ * that date; without a valid date on the current month, or on the start month
+ * it is given (the month shown in the month view, UX-DR24), where today has
+ * focus if it is in that month, otherwise the 1st. No date is selected. Arrow keys move
  * between days and Enter chooses. Esc is handled by the date field.
  *
  * [FORELØPIG] microcopy, awaiting approval (Sebastian): «Forrige måned»,
  * «Neste måned», and «Datovelger for …» / «Åpne datovelger for …» from the
  * date field.
  */
-export function Datovelger({ navn, idag, startmaned, onVelg }: DatovelgerProps) {
+export function Datovelger({ navn, idag, startdato, startmaned, onVelg }: DatovelgerProps) {
   const overskriftId = useId();
   /** The one day that is a tab stop; it also decides which month is shown. */
-  const [fokusdato, setFokusdato] = useState(() => forsteFokus(idag, startmaned));
+  const [fokusdato, setFokusdato] = useState(() => forsteFokus(idag, startdato, startmaned));
   const flyttFokus = useRef(true);
   const rutenettRef = useRef<HTMLTableElement>(null);
 

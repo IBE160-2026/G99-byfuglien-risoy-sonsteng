@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type Ref } from 'react';
-import { formaterDato, type Maned } from '../../../../shared/dato';
+import { formaterDato, tolkVisningsdato, type Maned } from '../../../../shared/dato';
 import { useEtterMuseslipp } from '../../felles/useEtterMuseslipp';
 import { Datovelger } from './Datovelger';
 import type { Feltegenskaper } from './Feltegenskaper';
@@ -8,11 +8,11 @@ import { Feltramme } from './Feltramme';
 interface DatofeltProps extends Feltegenskaper {
   /** Used in the names of the date picker, for example «startdato». */
   feltnavn: string;
-  /** Today as ÅÅÅÅ-MM-DD; the picker opens on this month unless a start month is given. */
+  /** Today as ÅÅÅÅ-MM-DD; the picker opens on this month unless the field holds a date or a start month is given. */
   idag: string;
   /** The text input. */
   ref?: Ref<HTMLInputElement>;
-  /** The month the picker opens on instead, whatever the field holds. */
+  /** The month the picker opens on instead, when the field holds no valid date. */
   startmaned?: Maned;
 }
 
@@ -94,6 +94,7 @@ export function Datofelt({
             <Datovelger
               navn={`Datovelger for ${feltnavn}`}
               idag={idag}
+              startdato={tolkVisningsdato(verdi)}
               startmaned={startmaned}
               onVelg={(dato) => {
                 onEndre(formaterDato(dato));
