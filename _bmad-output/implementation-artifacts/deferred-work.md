@@ -416,3 +416,9 @@ Gjort ved gjennomgang av `main` etter #58. Dette er en oversikt over faktisk sta
   summary: Elias foreslår at topplinjen flyttes til en venstrestilt sidemeny med faner (Årshjul, Aktivitetsoversikt, Filoversikt) som mulig v2-forbedring (low, intern UX-observasjon).
   evidence: Observasjon under gjennomgangen i Safari 18.6 (macOS Ventura 13.7.8); ikke et testresultat og ikke knyttet til S-01–S-06. Funksjonsfrysen gjelder, og forslaget er ikke et krav i PRD eller `epics.md`. Merknad (KI-agent, ikke Elias): «Aktivitetsoversikt» og «Filoversikt» finnes ikke som egne visninger i v1 (F1–F8), og v1 lagrer ikke opplastede dokumenter, så en filoversikt forutsetter en egen beslutning om lagring av dokumenter. Vurderes av UX-ansvarlig (Sebastian) ved en eventuell v2; ingen endring i v1.
   status: Åpen, utsatt til v2.
+
+## Deferred from: code review of spec-4-1-analysere-dokument-med-anthropic-sprakmodellen.md (2026-12-14)
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-4-1-analysere-dokument-med-anthropic-sprakmodellen.md`
+  summary: Instruksjonen har ingen regel for gjentakende aktiviteter, avlyste eller historiske datoer eller tabellrader delt over linjer (maybe-false; ikke målt).
+  evidence: `prompts/analyse/`. En endring krever ny eval-kjøring, og nye betalte kjøringer er ikke godkjent.
