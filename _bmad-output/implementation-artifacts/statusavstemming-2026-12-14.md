@@ -70,3 +70,9 @@ Utført av Lars Tellef Risøy på egen PC, produktkode som `main` `f1fe56d`. Fø
 | 4.2, ugyldig API-nøkkel (testverdi, vanlig modus, `claude-sonnet-5-5`, TEST-01): A feilmelding i appen, B ingen forslag og tom plan, C logghint med `auth, HTTP 401`, D nøkkelverdien ikke i terminalen | A–D bestått | Ingen avvik observert. |
 
 **Testmiljø for 1.4:** skjerm 3000 × 2000, Windows-skalering 200 % (ca. 1500 × 1000 CSS-piksler før nettleserens zoom), Chrome 159.0.8154.58 og Edge 158.0.4370.61 (versjoner lest av maskinen av KI). **Avvik:** specen krever 1920 × 1080; kontrollen er gjort med smalere arbeidsflate og annet sideforhold. Selve oppsettet ved 1920 × 1080 (100 og 125 %) er prøvd i UX-retesten B2 i begge nettlesere, men da uten egen kontroll av kategorifordeling og tegnforklaring.
+
+**4.1 og 4.3, TEKNISK-03 mot ekte modell (Lars, 14.12, vanlig modus, ett kall, maksimalt ett godkjent):** A–F bestått, med forbeholdet under. 3 forslag, 2 godkjent, 1 avvist; fullført, lagret og vist i årshjulet for 2027, og der etter ny innlasting. HTML-kode vist som ren tekst i et kildeutdrag merket «Verifisert».
+
+- **Ikke observert:** visning av skript (kildeutdraget eller forslaget med skriptkode som tekst). Føres ikke som bestått.
+- **UX-observasjon:** ved ny innlasting går årshjulet tilbake til inneværende år (2026) fra 2027. Aktivitetene er lagret. Ingen endring før innlevering.
+- **1.4:** Lars aksepterer testmiljøet (3000 × 2000, 200 %) som dokumentert avvik fra planlagt oppløsning.
