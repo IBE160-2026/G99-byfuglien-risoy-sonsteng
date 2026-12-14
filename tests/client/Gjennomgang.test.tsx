@@ -824,9 +824,6 @@ describe('3.5 review 2026-12-13: datovelger og museslipp i F7', () => {
   });
 });
 
-  });
-});
-
 describe('Story 3.11: behandlingsstatus, avviste forslag og knapper (UX-04, UX-05, UX-06)', () => {
   const MED_FEIL = (id: number, tittel: string) =>
     forslag(id, tittel, { sluttdato: felt('', 'manglende'), kildeutdrag: [{ tekst: 'x', status: 'ikke verifisert' }] });
@@ -1129,9 +1126,6 @@ describe('Story 3.11 sluttjustering P08: kompakt toppfelt med statusoversikt og 
     expect(css).toMatch(/\.gjennomgang\s*\{[^}]*overflow-wrap: anywhere/);
     expect(/\.gjennomgang__overskrift\s*\{([^}]*)\}/.exec(css)?.[1]).toMatch(/flex-wrap: wrap/);
     expect(css).not.toMatch(/#[0-9a-f]{3,8}\b|\brgba?\(/i);
-  });
-});
-
   });
 });
 
