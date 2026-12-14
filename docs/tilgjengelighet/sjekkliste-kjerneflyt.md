@@ -408,6 +408,8 @@ F1, F7 og F8 vises på projektor eller storskjerm (1920 × 1080; ekte projektor 
 
 **Ikke gjennomført, begrunnelse (Lars 11.12.2026):** ingen projektor eller storskjerm er prøvd; ekte projektortest er utelatt som supplerende testdybde. Story 3.10 krever at det føres som ikke gjennomført med begrunnelse når tilgang mangler. Skjermbildene i `agentprover-2026-12-11.md` (1920 × 1080, 125 % og 200 %) er ikke en projektorvurdering og er ikke ført her.
 
+**Avklaring 14.12.2026 (Lars):** den eksterne skjermen som er nevnt i SM-2 (P1, «Prøvd på ekstern skjerm, fungerer») var en vanlig PC-skjerm, ikke storskjerm eller projektor. Storskjerm- og projektorkontrollen er derfor fortsatt **ikke gjennomført**, og radene under står som `IG`.
+
 | ID | Flate | Vurder | Edge | Chrome |
 |---|---|---|---|---|
 | P-01 | F1 | Tekst: månedsnavn, antall, år, toppfelt, forklaringer | IG · begrunnelse i avsnitt 7 | IG · begrunnelse i avsnitt 7 |

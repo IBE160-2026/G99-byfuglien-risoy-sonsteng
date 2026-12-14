@@ -86,7 +86,7 @@ context:
 **2026-12-14, `bmad-code-review` i fersk økt (Claude Code).** Avvik fra workflowen: gjennomført uten de parallelle underreviewerne; ingen tester eller nye kontroller. Ingen leveranseblokkerende funn. Triage, besluttet av Lars 14.12:
 
 - B1 (etiketter og feiltekster ikke ført per flate, feil begrunnelse): akseptert testavvik; begrunnelsen rettet.
-- B2 (ekstern skjerm mot «ingen storskjerm prøvd», AK3): venter på avklaring.
+- B2 (ekstern skjerm mot «ingen storskjerm prøvd», AK3): avklart av Lars. Det var en vanlig PC-skjerm. Storskjerm/projektor er ikke gjennomført, ført med begrunnelse (sjekklisten §7).
 - B3 (FU-01): tidligere aksept for v1 opprettholdes; F3-10 ikke bestått.
 - Dokumentasjon (funnlograder, henvisninger, kode `M`, utdaterte statuser, fokusfunnet): rettet 14.12.
 - Øvrige testhull og restrisiko (eldre bygg `e6c4614`, F6/F7 punkt 01 og 09, viewport i Chrome): akseptert, ikke ført som bestått.
