@@ -330,3 +330,10 @@
 - [ ] 2026-12-13 [ux-polering-story-3-11](967-2026-12-11-21-15-00-ux-polering-story-3-11.md) — Story 3.11: KI-loggen for 13.–14.12 må kontrolleres før lagring
 - [ ] 2026-12-13 [ux-polering-story-3-11](967-2026-12-11-21-15-00-ux-polering-story-3-11.md) — Story 3.11: Sebastian retester A6, B3, B6 og datovelgeren i Safari
 - [ ] 2026-12-13 [ux-polering-story-3-11](967-2026-12-11-21-15-00-ux-polering-story-3-11.md) — F7: kategorivalget kuttes ved ca. 800 px
+- [ ] 2026-12-12 [samlet-ferdigstilling-58-a1](968-2026-12-11-samlet-ferdigstilling-58-a1.md) — oppfølging: 8 feilede tester i første npm test-kjøring (andre grønn, 2520; årsak ikke analysert) og npm run build ikke kjørt i Epic 2-reviewen (#72)
+- [ ] 2026-12-12 [samlet-ferdigstilling-58-a1](968-2026-12-11-samlet-ferdigstilling-58-a1.md) — Epic 2-funn (#72): 2.1 em-bredder mot AGENTS.md (Sebastian); 2.6 Chrome-fokusring (trolig dekket av K6/F5-09, bekreft); 2.2 epics.md ikke bekreftet rettet etter sprint-change-proposal 08.12; 2.4 «Kjent avvik 2» udefinert; sjekklisten (#31) ikke på main
+- [ ] 2026-12-13 [samlet-ferdigstilling-58-a1](968-2026-12-11-samlet-ferdigstilling-58-a1.md) — #71 har konflikt i Elias' issues.md (behold begge sider); push til hans branch ble avvist, må løses av Elias eller etter avtale
+- [ ] 2026-12-13 [samlet-ferdigstilling-58-a1](968-2026-12-11-samlet-ferdigstilling-58-a1.md) — kontrollkjør full testsuite på origin/main etter #66 uten konkurrerende prosesser; ren klone ga 5 feil under last, 0 feil med eksklusiv maskin (årsak ikke bevist)
+- [ ] 2026-12-13 [samlet-ferdigstilling-58-a1](968-2026-12-11-samlet-ferdigstilling-58-a1.md) — sensorkontroll (README, ren installasjon, demo) mot origin/main ikke fullført; avsluttende NFR-6 og SM-2 venter på sluttbygget
+- [ ] 2026-12-13 [samlet-ferdigstilling-58-a1](968-2026-12-11-samlet-ferdigstilling-58-a1.md) — Lars kontrollerer KI-loggutkastene (#77 og denne økten) før de committes; #77 merges etterpå
+- [ ] 2026-12-13 [samlet-ferdigstilling-58-a1](968-2026-12-11-samlet-ferdigstilling-58-a1.md) — sluttbygget: full testkjøring i eksklusivt vindu, sensorkontroll, NFR-6, SM-2, 4.2/4.3 til done (se kjøreinstruks i loggen)
