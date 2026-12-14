@@ -29,7 +29,7 @@ Utført med `bmad-sprint-planning`, intensjon `fix`, på `main` `f1fe56d`. Forsl
 | 3.7b | Noen testhull, og punkter utsatt til etter v1 (PR #86). F8-restrisikoen er akseptert av Lars, Elias og Sebastian (PR #85). |
 | 3.9 | `bmad-code-review` ikke funnet. C-5-retesten har forbehold. |
 | 3.10 | `bmad-code-review` ikke funnet. Kontroller utelatt etter sjekklisten §1.7 (Lars 11.12) er ikke gjennomført. |
-| 3.11 | KI-loggen `2026-12-12-story-3-11-sluttjustering` er merket som utkast. R1 ved ca. 1440 px er ført som delvis i UX-retesten. |
+| 3.11 | (Rettet 14.12) KI-loggen `2026-12-12-story-3-11-sluttjustering` er kontrollert av Elias 14.12; banneret «UTKAST» øverst i filen er foreldet. R1 ved ca. 1440 px: se beslutningene under. |
 | 4.1 | Lagring av forslag fra ekte modell er ikke prøvd. |
 | 4.2 | Feil nøkkel er bare prøvd av KI-agent. Elias' godkjenning av Lars som testperson (PR #87) dekker ikke dette. |
 | 4.3 | Enkelte punkter i TEKNISK-03 er ikke ført. Gruppen har vedtatt de tre restrisikoene (spec 4.3). |
@@ -42,3 +42,20 @@ FU-01 (Story 2.5, `done` fra før): Narrator leste ikke «Endringene er lagret.�
 ## Ikke oppdatert
 
 Spec-frontmatter, review-avkryssinger og `docs/testplan/sm2-kryssliste.md` §10.20 er ikke endret og kan avvike fra `sprint-status.yaml`. Beslutningene fra PR #85, #86 og #87 finnes i PR-kommentarer på GitHub.
+
+## Beslutninger 14.12.2026 (meddelt av Lars Tellef Risøy)
+
+Sebastians og Elias' beslutninger er gjengitt av Lars og ført av KI. Godkjenning av PR-en med dette dokumentet er deres skriftlige bekreftelse. Ingen beslutning gjør en uutført kontroll bestått.
+
+| Story | Beslutning | Av | Grunnlag det gir for `done` |
+| --- | --- | --- | --- |
+| 3.3b | **Unntak fra KI-loggkravet** for byggeøkten 06.12. Loggen rekonstrueres ikke | Alle tre | `done`: kravet er unntatt ved gruppevedtak, ikke oppfylt. Review 09.12, FR-20 (#78) og PR #45 dekker øvrige porter |
+| 3.7b | Restfunn kan utsettes til etter v1 hvis de ikke innebærer kritiske, uoppfylte akseptansekriterier. Sebastian kjenner ingen ytterligere blokkerende UX-problemer og opprettholder restrisiko og tekster | Lars, Sebastian | `done`: restfunnene (testhull, én svak test, dokumentasjon, punktene utsatt i #86) er ikke kritiske kriterier |
+| 3.11 | Ikke-kritiske UX-begrensninger akseptert: POST-antall ikke målt, R1 ikke prøvd ved eksakt ca. 1440 px, kategorifeltet ved ca. 800 px. Ingen ny R1-retest | Sebastian | `done`: review 13.12, gruppevedtak, manuell protokoll, godkjent PR #94, kontrollerte KI-logger. R1 står som delvis |
+| 4.3 | Uprøvde kontrollpunkter er dokumenterte begrensninger, ikke beståtte tester | Lars | `done` når kontrolløkten er notert |
+| 4.1 | Maksimalt ett nytt betalt API-kall med fiktivt materiale for lagring og visning i årshjulet | Lars | `done` hvis kontrollen består |
+| 4.2 | Lars godtas som testperson for ugyldig API-nøkkel. README-funnet om 130 s og lukking av fanen utsettes (lav, dokumentasjon) | Elias (tester), Lars | `done` hvis kontrollen består |
+| 4.4 | Lars håndkontrollerer en eksisterende evalueringsrapport. Ingen ny evaluering | Gruppen | `done` hvis kontrollen består |
+| 1.4 | B2 dekket ikke kategorifordeling og tegnforklaring. Lars kontrollerer dette i Chrome | Sebastian, Lars | `done` hvis kontrollen består |
+
+3.9 og 3.10 får code review i egne, ferske økter. C-5 behandles i PR #95.
