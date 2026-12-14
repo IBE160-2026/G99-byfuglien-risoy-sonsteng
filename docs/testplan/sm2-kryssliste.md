@@ -513,6 +513,8 @@ Miljø: Microsoft Edge 158.0.4370.61 (64-bit), Chromium 158.0.8127.108, Windows 
 - `c692b5f` ble pushet etter en testkjøring med to tidsavbrudd.
 - Full testkjøring med standardoppsett gir tidsavbrudd under last på testmaskinen; grønn med to arbeidere (§10.19).
 
+**Tillegg 14.12.2026 (statusavstemming):** listen over gjelder tidspunktet den ble skrevet. På dokumentasjonsbranchen er alle 29 stories `done`, med unntak og begrensninger i `statusavstemming-2026-12-14.md`. Gjelder `main` først etter godkjent PR og grønn CI. Gjeldende kravregnskap står i §10.25.
+
 ### 10.21 Elias' målrettede Safari-retest på `31581b5` (14.12 kl. 19.32)
 
 Safari 18.6, macOS 13.7.8. Elias prøvde datovelgeren, også i gjennomgangsvisningen med TEST-01: bestått målrettet manuell stikkprøve, ingen avvik og ingen anbefalte rettinger. Meddelt av Lars, ført av KI. Resultatet gjenbrukes på sluttversjonen så lenge `client/` og `shared/` er uendret (samle-PR #94 `b664396` har identisk produktkode). Manuell retest av datovelgeren i Edge eller Chrome, navnet og meldingstekstene på `31581b5` er ikke dekket av dette.

@@ -2,7 +2,7 @@
 title: 'Story 3.10: Tastatur- og tilgjengelighetskontroll av kjerneflyten'
 type: 'chore'
 created: '2026-12-04'
-status: 'in-progress'
+status: 'done'
 baseline_commit: 'cbae06010d22657b6ed65fccb1571c87c79b513b'
 route: 'dispatch'
 review_loop_iteration: 0
@@ -112,3 +112,9 @@ context:
 **2026-12-10 – sjekklisten oppdatert mot `main` `821ad1d` (KI-agent, nattmandat fra Lars).** `main` flettet inn. Markører for 1.4 og 3.3b–3.6 fjernet (merket betyr ikke at noe er kontrollert); gjenværende merker gjelder 3.7b og 3.8 (PR #58). Nytt avsnitt 1.2 viser Sebastians M1–M7 (M7 delvis, avvik A1) med forbehold. Ingen kontroll er markert som bestått utover det Sebastian har rapportert. Formell sluttverifikasjon av samlet produkt venter til #58 er merget.
 
 **2026-12-11 – sjekklisten oppdatert mot `main` `33d4b66` (KI-agent, mandat fra Lars).** #58 (3.7b og 3.8) er merget; markørene for 3.7b og 3.8 er fjernet (merket betyr ikke at noe er kontrollert). A1 (M7) er ført inn: Lars' verifikasjon 11.12 med 3G-profil og Narrator, lukket uten kodeendring, og Lars' beslutning om M7 etter muntlig delegasjon fra Sebastian. Ingen nye kontroller er markert som bestått. Gjenstående: projektor, kontrast, gråtoner, klikkmål, 125 %-skalering og øvrige punkter i avsnitt 4.
+
+## Ferdigstilling 2026-12-14
+
+Code review 14.12 uten de parallelle underreviewerne (dokumentert unntak). Testhull og FU-01 beholdes.
+
+Besluttet av Lars Tellef Risøy (og gruppen der det står). Endelig først etter godkjent PR fra et annet medlem, bekreftelse av unntakene og grønn CI. Grunnlag: `statusavstemming-2026-12-14.md`.

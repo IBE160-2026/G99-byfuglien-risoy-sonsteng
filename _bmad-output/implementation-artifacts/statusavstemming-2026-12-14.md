@@ -81,7 +81,7 @@ Utført av Lars Tellef Risøy på egen PC, produktkode som `main` `f1fe56d`. Fø
 
 Lars har avsluttet den manuelle testingen 14.12.
 
-## Forslag til endelig statusavstemming (ikke utført)
+## Forslaget til statusavstemming (historikk; utført under)
 
 | Story | Forslag | Gjenstående forbehold |
 | --- | --- | --- |
@@ -96,3 +96,26 @@ Lars har avsluttet den manuelle testingen 14.12.
 | 3.9, 3.10 | avventer | Code review i egne økter |
 
 Epic 1 og 4 kan settes til `done` når forslaget er utført. Epic 3 avhenger av 3.9 og 3.10. Retrospektivene er valgfrie.
+
+## Endelig statusavstemming på dokumentasjonsbranchen (14.12.2026)
+
+Klarsignal fra Lars. Statusene er satt i spec og `sprint-status.yaml` etter code review-workflowens steg 4 og sprint-planning-skriptet.
+
+| Story | Status | Unntak og begrensninger |
+| --- | --- | --- |
+| 1.4 | `done` | Manuell kontroll i Chrome og Edge bestått (A–D) ved 3000 × 2000 / 200 %, ikke 1920 × 1080. Projektor ikke prøvd. |
+| 3.3b | `done` | KI-logg for byggeøkten 06.12 mangler; unntak vedtatt av alle tre. Ikke rekonstruert. |
+| 3.7b | `done` | Ikke-kritiske restfunn (testhull, én svak test, dokumentasjon, punktene utsatt i PR #86) utsatt til etter v1. Uavkryssede reviewpunkter står som utsatt. |
+| 3.9 | `done` | Code review 14.12 behandlet (se Review Triage Log). C-5 oppfylt med forbehold; Safari S-04 ikke prøvd. |
+| 3.10 | `done` | Code review 14.12 uten de parallelle underreviewerne (dokumentert unntak). Testhull og FU-01 beholdes. |
+| 3.11 | `done` | R1 delvis, POST-antall ikke målt, kategorifeltet ved ca. 800 px: akseptert av Sebastian. |
+| 4.1 | `done` | Kontroll mot ekte modell 14.12 bestått. Lave reviewfunn (test, dokumentasjon) utsatt; uavkryssede punkter står som utsatt. |
+| 4.2 | `done` | Kontroll med ugyldig nøkkel 14.12 bestått (Lars som testperson, godtatt av Elias). Lave reviewfunn utsatt, blant dem README om 130 s og lukking av fanen. |
+| 4.3 | `done` | TEKNISK-03 13.12 og 14.12. Visning av skript er ikke observert. Øvrige uprøvde punkter er godtatt som begrensninger. |
+| 4.4 | `done` | Stikkprøve med KI-assistert sammenligning og menneskelig kontroll: TEST-04, kjøring 1, radene D2, D3, D5, D21 og tallene for kjøringen. Ikke en verifikasjon av hele rapporten. |
+
+Epic 1, 3 og 4 er satt til `done` (Epic 2 tidligere). 29 av 29 stories er `done` på branchen.
+
+Godkjent av Lars: prosessunntakene for 3.3b og 3.10 med alle dokumenterte avvik fra review-workflowen (også 3.9-øktens: checkpoint passert uten bekreftelse, underagenter i bakgrunnen), øvrige restfunn og restrisiko, B2 (vanlig PC-skjerm) og NFR-7 som delvis (SM-2: 42 oppfylt, 6 delvis, 0 ikke oppfylt). FU-05 har foreslått, ubekreftet eier (Sebastian).
+
+**Ikke endelig:** ferdigstillingen forutsetter godkjent PR fra et annet gruppemedlem, at godkjenningen bekrefter unntakene, og grønn CI. Retrospektivene er ikke gjennomført (valgfrie).

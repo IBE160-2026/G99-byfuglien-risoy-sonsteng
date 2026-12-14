@@ -2,7 +2,7 @@
 title: 'Story 4.4: Måle KI-kvalitet mot fasit med `npm run eval`'
 type: 'feature'
 created: '2026-12-06'
-status: 'in-progress'
+status: 'done'
 route: 'dispatch'
 review_loop_iteration: 0
 baseline_commit: '8da8566fb7bd3bed247c4489fee5ac601681d2af'
@@ -191,3 +191,9 @@ Ikke endret (low, til orientering): et utdrag på 10 tegn eller mer som bare er 
 - Lars: les side-ved-side-visningen av tvetydige treff og tekstavvik, og bekreft at fasitformatet og matchingen er brukbare for SM-3-vurderingen.
 
 **Oppdatering 2026-12-13 (Elias, KI-assistert):** «Ikke verifisert»-avsnittet og de manuelle kontrollene under Verification er historiske (2026-12-07). Fasit v0.3 ligger nå i `testdata/eval/` (Lars; `npm run eval -- --sjekk-fasit` ble brukt til å kontrollere den), og verktøyet er kjørt live 2026-12-12 mot `claude-sonnet-5-5` og `claude-haiku-5-5` med fem kjøringer per dokument og fire fasitdokumenter. Rapportene ligger i `docs/testplan/eval-2026-12-12/`, og vurderingen i `docs/testplan/sm3-vurderingsgrunnlag-2026-12-12.md` er godkjent av Lars. Ikke ført: at en stikkprøve av rapporten for hånd er gjort av Elias (Verification, siste punkt), og Lars' menneskelige vurdering av «høyst ett felt å rette». Story 4.4 er ikke `done`; se `epic-4-verifikasjon-2026-12-13.md`.
+
+## Ferdigstilling 2026-12-14
+
+Stikkprøve med KI-assistert sammenligning og menneskelig kontroll: TEST-04, kjøring 1, radene D2, D3, D5, D21 og tallene for kjøringen. Ikke en verifikasjon av hele rapporten.
+
+Besluttet av Lars Tellef Risøy (og gruppen der det står). Endelig først etter godkjent PR fra et annet medlem, bekreftelse av unntakene og grønn CI. Grunnlag: `statusavstemming-2026-12-14.md`.

@@ -350,6 +350,6 @@
 - [ ] 2026-12-14 [bmad-statusavstemming](966-2026-12-14-21-14-46-bmad-statusavstemming.md) — Lars: ta stilling til 3.3b til done (FR-20 merget i #78; KI-logg 06.12 mangler)
 - [ ] 2026-12-14 [bmad-statusavstemming](966-2026-12-14-21-14-46-bmad-statusavstemming.md) — Lars: kontrollere KI-loggutkastet for statusavstemmingen
 - [ ] 2026-12-14 [bmad-statusavstemming](966-2026-12-14-21-14-46-bmad-statusavstemming.md) — Lars: push og PR for docs/sprint-status-avstemming-2026-12-14 før 15.12 kl. 15.00
-- [ ] 2026-12-14 [manuelle-sluttkontroller](965-2026-12-14-22-07-22-manuelle-sluttkontroller.md) — Code review av 3.9 og 3.10, deretter statusavstemming via workflowen
+- [x] 2026-12-14 [manuelle-sluttkontroller](965-2026-12-14-22-07-22-manuelle-sluttkontroller.md) — Code review av 3.9 og 3.10, deretter statusavstemming via workflowen (løst 2026-12-14)
 - [ ] 2026-12-14 [manuelle-sluttkontroller](965-2026-12-14-22-07-22-manuelle-sluttkontroller.md) — Kontrollere KI-logg for sluttkontrolløkten
 - [ ] 2026-12-14 [manuelle-sluttkontroller](965-2026-12-14-22-07-22-manuelle-sluttkontroller.md) — Push, PR og merge av statusbranchen før 15.12 kl. 15.00 (etter PR #95)

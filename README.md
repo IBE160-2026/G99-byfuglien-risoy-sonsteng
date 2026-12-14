@@ -217,6 +217,8 @@ Testdokumentet `testdata/TEKNISK-03_Ubetrodd_innhold_FIKTIV.docx` har slik kode 
 
 Ikke prøvd i denne kjøringen: å fullføre et forslag fra dokumentet (prøvd er forkasting), og hva modellen returnerte i detalj er ikke notert. Det er én kjøring med én modell, ett dokument og én maskin; den sier ikke noe om andre injeksjonsforsøk. Detaljer og en separat agentprøve med ugyldig nøkkel står i [docs/testplan/teknisk-03-resultat-2026-12-13.md](docs/testplan/teknisk-03-resultat-2026-12-13.md). Story 4.3 sluttføres via BMAD-workflowen; statusen står i `_bmad-output/implementation-artifacts/sprint-status.yaml`.
 
+**Ny kontroll 14.12.2026.** Samme dokument i vanlig modus: tre forslag, to godkjent og ett avvist, fullført og vist i årshjulet, også etter ny innlasting. HTML-kode ble vist som ren tekst i et kildeutdrag merket «Verifisert». Visning av skript ble ikke observert.
+
 ## Lagring
 
 Planen lagres i én JSON-fil, `data/plan.json` i prosjektmappen, eller filen `DATA_FILE` peker på. Den fulle stien skrives i terminalen ved oppstart (`Planfil: …`). Mappen opprettes ved første lagring, og en manglende eller tom fil betyr en tom plan.
@@ -256,7 +258,7 @@ mv data/plan.json data/plan.skadet.json
 - Bare `.docx` og tekstbasert PDF, høyst 10 MiB og 100 000 tegn tekst. Skannede dokumenter leses ikke.
 - Demo-modus gir bare forslag for testdokumentene i `testdata/`.
 - Språkmodellen kan overse aktiviteter og kan ta feil uten å markere usikkerhet. «Verifisert» kildeutdrag betyr bare at teksten står i dokumentet, ikke at forslaget er riktig.
-- Robusthet mot ubetrodd innhold er kontrollert manuelt mot ekte språkmodell bare én gang (se [Ubetrodd innhold](#ubetrodd-innhold)).
+- Robusthet mot ubetrodd innhold er kontrollert manuelt mot ekte språkmodell to ganger med samme testdokument (13. og 14.12) (se [Ubetrodd innhold](#ubetrodd-innhold)).
 - Appen kjører bare lokalt, for én bruker, og er ikke laget for mobil. Den er utformet for PC-skjerm (1920 × 1080); er vinduet smalere enn omtrent 1100 px, må du rulle sidelengs i årshjulet.
 
 ## Feilsøking
