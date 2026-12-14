@@ -164,3 +164,9 @@ Kjørt 2026-12-14 i Lars' økt (vindu C, KI-assistert) med fire kontekstfrie und
 Avvist (kort): første leverandørfeil logges ikke, og `Retry-After` leses ikke (avvist før, BH4; `Retry-After` er utelukket i specen); ukjente feil prøves på nytt (avvist før, BH7); «Prøv igjen» gir `ANALYSIS_BUSY` og ingen logg når uttrekket henger (avvist før, BH5/EC5; står i README); hengende eller synkront uttrekk (egen tråd er utelukket i specen); ingen avbryt-knapp (utelukket); opplastingstid innenfor 10 s margin (lokal app); 408/409 (følger AD-9); ingen test for brudd midt i opplastingen, og 100 ms/1 s ventetid i tester (ingen observert feil); test skrevet etter koden (ført som avvik 2026-12-11); utdatert restrisikonotat i specen (retting av spec-tekst føres ikke som funn).
 
 Patch-punktene over (unntatt README, som tas på #74) er gjort i PR #89, ikke merget ennå.
+
+### Supplerende testbevis 14.12.2026
+
+Lars bekrefter 14.12.2026 følgende egne, menneskelige observasjoner fra TEKNISK-03 (13.12, vanlig modus, `claude-sonnet-5-5`, `system.v2`, commit `90f7964`): (1) markering av manglende, usikre eller ikke verifiserte felt; (2) kildeutdrag ved forslagene; (3) han redigerte et felt; (4) han valgte bort eller inn enkeltforslag; (5) årshjulet var uendret etter forkasting. Observasjonene er ført i etterkant, 14.12. Testen endte med forkasting og viser **ikke** at KI-genererte forslag kan lagres.
+
+Observasjonene endrer ikke bildet for 4.2: «Manual checks» er dekket av analysetiden (ca. 5 s, Lars) og den KI-assisterte prøven med feil nøkkel. Elias' bekreftelse på alternativ testperson gjenstår.
