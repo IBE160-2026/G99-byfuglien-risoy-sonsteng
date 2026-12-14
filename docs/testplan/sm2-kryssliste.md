@@ -377,3 +377,8 @@ Ingen kravstatus er endret. Se Review Findings i specene (PR #87).
 - **4.1:** TEKNISK-03 godtas av Lars bare for det den faktisk dekker: forslag i gjennomgangen fra ekte modell, ren tekst, ignorerte instruksjoner og forkasting uten lagring. Redigering, utvalg, lagring, kildeutdrag/markeringer i F7 og årshjulet i vanlig modus er ikke ført som observert.
 - **4.2:** normalflyten er prøvd av Lars (menneskelig). Feil API-nøkkel er prøvd i en KI-assistert teknisk kontroll, ikke av et menneske.
 - Begge specene navngir Elias i «Manual checks». Elias' bekreftelse av at Lars' kontroll kan brukes, står igjen.
+
+### 10.10 Supplerende observasjoner fra TEKNISK-03 (Lars, ført 14.12)
+
+- Menneskelig observert: markeringer, kildeutdrag, redigering av et felt, utvalg av forslag og uendret årshjul etter forkasting. **Ikke** prøvd: lagring og fullføring av forslag fra ekte modell.
+- Gjelder Story 4.1 (F7 i vanlig modus) og 4.3 AC7. Ingen kravstatus i §4 er endret. 4.1/4.2 venter på Elias' bekreftelse; 4.3 AC7 mangler README-oppføringen på `main`.
