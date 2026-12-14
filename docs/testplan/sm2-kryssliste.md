@@ -357,3 +357,9 @@ Statustallene i §9.2 er uendret: 37 oppfylt på kandidaten, 10 delvis, 1 ikke o
 - Alle 151 siterte testnavn i §4 finnes og består i `c11d04c`-resultatet.
 - FR-26: rettelsen i #86 er med, så avviket i §10.5 gjelder `main`, ikke kandidaten.
 - **NFR-6 (foreløpig), `c86a73e`, 14.12 kl. 07:55:** 30 av 30 under 1 s. Edge 158.0.4370.61 og Chrome 159.0.8154.58, 300 aktiviteter, Node 24.19.0. Høyeste N1–N5: Edge 39,3 / 92,5 / 37,9 / 38,1 / 38,3 ms; Chrome 38,4 / 57,4 / 36,2 / 35,9 / 34,8 ms. **Maskinen gikk på batteri** (strømplan «Balansert»), og en ubrukt demo-server kjørte samtidig. Kjøreinstruksen krever nettstrøm, så dette er ikke den formelle målingen.
+
+### 10.7 Full kjøring på `c86a73e` og code review av 4.1/4.2 (14.12, gjelder foran 10.6 for testresultat)
+
+- **Full Vitest på `c86a73e`: 2634 av 2634 bestått (102 av 102 filer), typecheck og build OK** (koordinerende KI-økt). Alle 151 siterte testnavn i §4 finnes og består i dette resultatet. Dette erstatter forbeholdet i §10.6 om manglende full kjøring.
+- Code review av Story 4.1 og 4.2 (PR #87): ingen feil vurdert som høy eller middels i produktkoden. Endrer ingen status her. To beslutninger står til gruppen: bevis for F7/årshjul i vanlig modus (4.1), og aksept av at Lars kontrollerte normalflyten og at ugyldig nøkkel bare er agentprøvd (4.2).
+- Sluttkandidaten får #86-oppdateringen (og eventuelt nytt produktnavn) etter `c86a73e`; tallene her må da bekreftes på den nye SHA-en. Formell NFR-6 står igjen.
