@@ -352,8 +352,11 @@ describe('F8 forlates etter ukjent utfall (sperren følger gjennomgangen)', () =
 
   it('gir ikke et nytt kall: planen hentes ved retur, og det lagrede meldes som lagret', async () => {
     const svarerIgjen = await tapteSvaret();
-    tilArshjulet();
     svarerIgjen();
+    tilArshjulet();
+    // The plan is fetched as F8 is left, so the user checks the plan as it is now.
+    const mars = sluttplan().filter((a) => a.startdato <= '2026-03-31' && a.sluttdato >= '2026-03-01').length;
+    await screen.findByRole('button', { name: new RegExp(`^Mars 2026, ${mars} aktivitet`) });
     await tilbakeTilF8();
     // What the user would do next: before the fix this sent the same activities a second time.
     fireEvent.click(fullfor());
@@ -361,6 +364,63 @@ describe('F8 forlates etter ukjent utfall (sperren følger gjennomgangen)', () =
     expect(await screen.findByText(/2 aktiviteter er lagret\./)).toBeTruthy();
     expect(commitKall()).toHaveLength(1);
     expect(screen.queryByText(/Gjennomgang pågår/)).toBeNull();
+  });
+
+  const forkast = () => {
+    fireEvent.click(screen.getByRole('button', { name: 'Tilbake til gjennomgangen' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Forkast gjennomgang' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Forkast uten å lagre' }));
+  };
+  const stripetekst = () => document.querySelector('[aria-live="polite"]')?.textContent ?? '';
+
+  it('forkasting henter planen, så det brukeren kontrollerer ikke er fra før kallet', async () => {
+    const svarerIgjen = await tapteSvaret();
+    svarerIgjen();
+    forkast();
+    const mars = sluttplan().filter((a) => a.startdato <= '2026-03-31' && a.sluttdato >= '2026-03-01').length;
+    expect(await screen.findByRole('button', { name: new RegExp(`^Mars 2026, ${mars} aktivitet`) })).toBeTruthy();
+    await waitFor(() => expect(stripetekst()).toContain('Et tidligere forsøk kan likevel være lagret. Kontroller planen.'));
+  });
+
+  it('forkasting sier fra når planen ikke kan hentes på nytt', async () => {
+    await tapteSvaret();
+    forkast();
+    await waitFor(() => expect(stripetekst()).toContain('Planen kunne ikke hentes på nytt. Last siden på nytt før du kontrollerer den.'));
+  });
+
+  it('melder at det sendte finnes i planen når valgene er endret etterpå', async () => {
+    const svarerIgjen = await tapteSvaret();
+    fireEvent.click(screen.getByRole('button', { name: 'Tilbake til gjennomgangen' }));
+    avvis();
+    svarerIgjen();
+    fireEvent.click(gaTilOppsummering());
+    expect(await screen.findByText(/Det du sendte sist, finnes i planen\. Valgene er endret siden/)).toBeTruthy();
+  });
+
+  it('en ny gjennomgang arver ikke et ukjent utfall', async () => {
+    commit = () => Promise.reject(new TypeError('nett')) as unknown as Response;
+    await tilF7();
+    await behandleAlle();
+    fireEvent.click(fullfor());
+    await screen.findByText(/Aktivitetene finnes ikke i planen nå/);
+    fireEvent.click(screen.getByRole('button', { name: 'Tilbake til gjennomgangen' }));
+    for (const nr of [1, 3]) {
+      fireEvent.click(document.querySelectorAll('.forslagsoversikt__navn')[nr - 1]!.closest('button')!);
+      avvis();
+    }
+    fireEvent.click(gaTilOppsummering());
+    await waitFor(() => expect(screen.queryByText('Henter planen …')).toBeNull());
+    fireEvent.click(fullfor());
+    fireEvent.click(await screen.findByRole('button', { name: 'Last opp dokument' }));
+    fireEvent.change(document.querySelector<HTMLInputElement>('input[type="file"]')!, { target: { files: [new File(['x'], 'Ny_FIKTIV.docx')] } });
+    fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Analyser dokumentet' }));
+    await screen.findByRole('heading', { level: 1, name: 'Gjennomgang – Ny_FIKTIV.docx' });
+    avvis();
+    avvis();
+    avvis();
+    await tilOppsummeringen();
+    expect(screen.queryByText('Henter planen …')).toBeNull();
+    expect(screen.queryByText(/Fikk ikke svar fra appen/)).toBeNull();
   });
 
   it('er «Fullfør og lagre» fortsatt sperret så lenge planen ikke kan hentes', async () => {

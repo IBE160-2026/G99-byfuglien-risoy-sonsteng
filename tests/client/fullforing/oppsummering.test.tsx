@@ -247,6 +247,46 @@ describe('manglende svar', () => {
 
 });
 
+describe('sperren etter ukjent utfall (andre review 14.12)', () => {
+  const tapt = () => Promise.reject(new TypeError('nett')) as unknown as Response;
+  const hake = () => screen.getByRole('checkbox', { name: /Jeg har kontrollert planen/ });
+  const godkjentA = () => [f('godkjent', { tittel: 'A' })];
+
+  it('sier ikke at planen er endret når den er uendret etter et nytt forsøk', async () => {
+    let commit = 0;
+    const plan = [...planFor, akt('5', { tittel: 'Fra annen fane' })];
+    falskApi((url) => (url === '/api/activities' ? json(200, { aktiviteter: plan }) : (commit++, tapt())));
+    vis(godkjentA());
+    fireEvent.click(fullforKnapp());
+    await screen.findByText(/Planen er ikke som før kallet/);
+    fireEvent.click(hake());
+    fireEvent.click(fullforKnapp());
+    expect(await screen.findByText(/Det er fortsatt uklart om aktivitetene ble lagret/)).toBeTruthy();
+    expect(screen.queryByText(/Planen er ikke som før kallet/)).toBeNull();
+    // The confirmation is still required after the new unknown outcome.
+    expect(commit).toBe(2);
+    expect(fullforKnapp().getAttribute('aria-disabled')).toBe('true');
+    expect(hake()).toBeTruthy();
+  });
+
+  it('to avslag etter et ukjent utfall påstår fortsatt ikke at ingenting er lagret', async () => {
+    let commit = 0;
+    falskApi((url) => {
+      if (url === '/api/activities') return json(200, { aktiviteter: planFor });
+      return ++commit === 1 ? tapt() : feil(500, 'STORE_WRITE_FAILED', 'x');
+    });
+    vis(godkjentA());
+    fireEvent.click(fullforKnapp());
+    await screen.findByText(/Aktivitetene finnes ikke i planen nå/);
+    for (const nr of [2, 3]) {
+      fireEvent.click(fullforKnapp());
+      await waitFor(() => expect(commit).toBe(nr));
+      expect(await screen.findByText(/Et tidligere forsøk kan likevel være lagret/)).toBeTruthy();
+      expect(screen.queryByText(/Ingen aktiviteter er lagret/)).toBeNull();
+    }
+  });
+});
+
 describe('rettinger etter uavhengig review', () => {
   it('kalenderåret følger aktivitetene, ikke bare valgt år (2027-aktivitet mens 2026 er valgt)', async () => {
     falskApi((url) => (url === '/api/review/commit' ? json(200, { aktiviteter: [akt('2', { startdato: '2027-02-01', sluttdato: '2027-02-02' })] }) : json(200, { aktiviteter: [...planFor, akt('2', { startdato: '2027-02-01', sluttdato: '2027-02-02' })] })));

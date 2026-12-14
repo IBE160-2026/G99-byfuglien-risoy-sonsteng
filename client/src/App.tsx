@@ -56,7 +56,11 @@ function statustekst(plan: Plantilstand, ar: number): string {
 }
 
 /** What the message strip can be about. */
-type Stripemelding = { lagret: Aktivitet } | { slettet: Slettemelding } | { fullfort: Slettemelding } | { forkastet: number; etterUkjent: boolean };
+type Stripemelding =
+  | { lagret: Aktivitet }
+  | { slettet: Slettemelding }
+  | { fullfort: Slettemelding }
+  | { forkastet: number; etterUkjent: boolean; planIkkeHentet?: boolean };
 
 export interface AppEgenskaper {
   /** Read to find today's date; the system clock unless a test injects another. */
@@ -167,6 +171,8 @@ export function App({ klokke }: AppEgenskaper) {
     setVistManed(null);
     setFokusTilHjulet(plan.status === 'klar');
     if (plan.status !== 'klar') setUtenHjul((n) => n + 1);
+    // The message may ask the user to check the plan, so it must not be the plan from before the call.
+    if (usikkertForsok.current !== null) void hentOgGiVidere(startHenting);
   }
 
   /** Ends the review without saving: F1 in the chosen calendar year, and nothing is sent (Story 3.8). */
@@ -181,7 +187,13 @@ export function App({ klokke }: AppEgenskaper) {
     setSistBesokt(null);
     setFokusTilHjulet(false);
     setStripe(null);
-    setVentendeStripe({ forkastet: forkastinger + 1, etterUkjent });
+    const melding = { forkastet: forkastinger + 1, etterUkjent };
+    if (!etterUkjent) setVentendeStripe(melding);
+    // The user is told to check the plan: fetch it first, and say so if it cannot be fetched.
+    else {
+      setVentendeStripe(null);
+      void hentOgGiVidere(startHenting).then((u) => setVentendeStripe({ ...melding, planIkkeHentet: u.utfall !== 'hentet' }));
+    }
     setForkastinger(forkastinger + 1);
   }
 
@@ -345,6 +357,7 @@ export function App({ klokke }: AppEgenskaper) {
         slettemelding={stripe && 'slettet' in stripe ? stripe.slettet : stripe && 'fullfort' in stripe ? stripe.fullfort : null}
         forkastet={stripe && 'forkastet' in stripe ? stripe.forkastet : null}
         forkastetEtterUkjent={stripe !== null && 'forkastet' in stripe && stripe.etterUkjent}
+        planIkkeHentet={stripe !== null && 'forkastet' in stripe && stripe.planIkkeHentet === true}
         vist={vistManed ?? { ar: valgtAr }}
         // The link disappears when used; the month view puts the focus on its title.
         onApneManed={setVistManed}

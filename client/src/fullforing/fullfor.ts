@@ -15,6 +15,12 @@ export const MELDING_IKKE_FUNNET =
   'Aktivitetene finnes ikke i planen nå. Du kan prøve å fullføre og lagre på nytt.';
 export const MELDING_UAVKLART =
   'Planen er ikke som før kallet, og det er uklart om aktivitetene ble lagret. Kontroller årshjulet selv før du prøver igjen. Gjennomgangen er fortsatt aktiv.';
+/** [FORELØPIG] «uavklart» that no plan comparison can settle any more; the plan may well be as it was. */
+export const MELDING_FORTSATT_UAVKLART =
+  'Det er fortsatt uklart om aktivitetene ble lagret. Kontroller årshjulet selv før du prøver igjen. Gjennomgangen er fortsatt aktiv.';
+/** [FORELØPIG] What was sent is in the plan, but the choices have been changed since. */
+export const MELDING_SENDT_FINNES =
+  'Det du sendte sist, finnes i planen. Valgene er endret siden, og et nytt forsøk kan lagre aktivitetene en gang til. Kontroller årshjulet selv først. Gjennomgangen er fortsatt aktiv.';
 export const MELDING_HENTING_FEILET =
   'Fikk ikke hentet planen. Kontroller at appen kjører, og velg «Hent planen på nytt».';
 export const MELDING_INGEN_LAGRET = 'Ingen aktiviteter ble lagret.';
