@@ -76,3 +76,23 @@ Utført av Lars Tellef Risøy på egen PC, produktkode som `main` `f1fe56d`. Fø
 - **Ikke observert:** visning av skript (kildeutdraget eller forslaget med skriptkode som tekst). Føres ikke som bestått.
 - **UX-observasjon:** ved ny innlasting går årshjulet tilbake til inneværende år (2026) fra 2027. Aktivitetene er lagret. Ingen endring før innlevering.
 - **1.4:** Lars aksepterer testmiljøet (3000 × 2000, 200 %) som dokumentert avvik fra planlagt oppløsning.
+
+**4.4, stikkprøve av evalueringsrapporten `2026-12-12T09-55-43Z_claude-sonnet-5-5` (Lars, 14.12):** menneskelig kontroll med KI-assistert sammenligning av rapport og fasit (ChatGPT, modell ikke oppgitt). A–E stemmer, F (side-ved-side-visningen) tilfredsstillende. **Avgrenset til TEST-04, kjøring 1, utvalgte rader og tall;** ikke en fullstendig verifikasjon av rapporten. Ingen ny evaluering.
+
+Lars har avsluttet den manuelle testingen 14.12.
+
+## Forslag til endelig statusavstemming (ikke utført)
+
+| Story | Forslag | Gjenstående forbehold |
+| --- | --- | --- |
+| 1.4 | `done` | Testet ved 3000 × 2000 / 200 %, ikke 1920 × 1080. Projektor ikke prøvd |
+| 3.3b | `done` | Unntak fra KI-loggkravet (gruppevedtak) |
+| 3.7b | `done` | Ikke-kritiske restfunn utsatt til etter v1 |
+| 3.11 | `done` | R1 delvis, POST-antall ikke målt, kategorifeltet ved ca. 800 px |
+| 4.1 | `done` | Lave reviewfunn (test, dokumentasjon) utsatt |
+| 4.2 | `done` | Lave reviewfunn utsatt, blant dem README om 130 s og lukking av fanen |
+| 4.3 | `done` | Skriptvisning ikke observert. Andre uførte punkter er godtatt som begrensninger |
+| 4.4 | `done` | Stikkprøve, ikke full verifikasjon |
+| 3.9, 3.10 | avventer | Code review i egne økter |
+
+Epic 1 og 4 kan settes til `done` når forslaget er utført. Epic 3 avhenger av 3.9 og 3.10. Retrospektivene er valgfrie.
