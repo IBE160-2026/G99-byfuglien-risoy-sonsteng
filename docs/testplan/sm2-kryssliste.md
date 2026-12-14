@@ -527,6 +527,10 @@ Lars Tellef Risøy har godkjent SM-4 som gjennomført og evaluert: tidsbruken va
 
 ### 10.24 C-5 retest (14.12)
 
-Se `c5-retest-resultat-2026-12-14.md`: ekstern person gjennomførte 9/9 steg selvstendig etter README på 12 minutter. **C-5 settes til oppfylt med forbehold:** samme deltaker som i forsøk 1, og eksakt SHA og API-konfigurasjon er ikke avklart. Demo-modus leser ikke `.env`. Forsøk 1 står som ikke oppfylt i historikken. Dette erstatter C-5-statusen i §10.20 og §10.22.
+Se `c5-retest-resultat-2026-12-14.md`: ekstern person gjennomførte 9/9 steg selvstendig etter README på 12 minutter. **C-5 settes til oppfylt med forbehold:** samme deltaker som i forsøk 1 (læringseffekt) og eksakt SHA er ukjent. Demo-modus, egen maskin uten gruppens nøkler og bare README er bekreftet i ettertid av Elias etter samtale med testpersonen (ikke samtidige målinger). Forsøk 1 står som ikke oppfylt i historikken. Dette erstatter C-5-statusen i §10.20 og §10.22.
+
+**Vurdering mot Story 3.9 (godkjent av Lars 14.12.2026):** ekstern person, ren klone, bare README, maskin uten gruppens nøkler og demo-modus er alle bekreftet, de tre siste i ettertid. Planlagt commit `4087dc5` er ikke bekreftet som testet. Se `c5-retest-resultat-2026-12-14.md`.
+
+**Lars' godkjenning 14.12.2026:** «Jeg har gjennomgått KI-loggen og godkjenner den, samt kravvurderingen av C-5 som oppfylt med dokumenterte metodiske forbehold.» Menneskelig godkjent; forbeholdene og forsøk 1 er uendret.
 
 **Sum nå:** 43 oppfylt, 5 delvis (FR-13, FR-21, NFR-4, NFR-8, C-8), 0 ikke oppfylt.
