@@ -4,8 +4,8 @@
  * `onFullfort` with the plan to show, the calendar year for F1 and the message for the strip; the
  * owner then ends the review. Nothing is ever repeated automatically, and nothing is stored in the browser.
  */
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import type { Aktivitet } from '../../../shared/api';
+import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from 'react';
+import type { Aktivitet, AktivitetInput } from '../../../shared/api';
 import { Behandlingsikon } from '../analyse/Behandlingsikon';
 import { utilgjengelig } from '../felles/utilgjengelig';
 import { hentPlan } from '../plan/hentPlan';
@@ -37,6 +37,12 @@ export interface FullforingResultat {
   trengerHenting: boolean;
 }
 
+/** A commit whose outcome is not known: the plan to compare with, and what was sent. */
+export interface UsikkertForsok {
+  basis: readonly Aktivitet[] | null;
+  sendt: readonly AktivitetInput[];
+}
+
 interface OppsummeringProps {
   forslag: readonly GjennomgangForslag[];
   valgtAr: number;
@@ -50,6 +56,8 @@ interface OppsummeringProps {
   onTilArshjulet: () => void;
   /** A plan this component fetched after an unknown outcome, so the owner shows what the user is told to check. */
   onPlanHentet?: (plan: Aktivitet[]) => void;
+  /** Kept by the owner with the review, so that leaving F8 does not release an unknown outcome. */
+  usikkert?: RefObject<UsikkertForsok | null>;
 }
 
 type Tilstand =
@@ -58,9 +66,11 @@ type Tilstand =
   | { fase: 'bekreftet-feil'; tekst: string }
   | { fase: 'usikker'; plan: 'henter' | 'ikke-hentet' | 'ikke-funnet' | 'uavklart' };
 
-export function Oppsummering({ forslag, valgtAr, planFor, sisteMelding = null, onTilbake, onFullfort, onTilArshjulet, onPlanHentet }: OppsummeringProps) {
+export function Oppsummering({ forslag, valgtAr, planFor, sisteMelding = null, onTilbake, onFullfort, onTilArshjulet, onPlanHentet, usikkert }: OppsummeringProps) {
   const overskriftRef = useRef<HTMLHeadingElement>(null);
-  const [tilstand, setTilstand] = useState<Tilstand>({ fase: 'klar' });
+  const [tilstand, setTilstand] = useState<Tilstand>(() =>
+    usikkert?.current ? { fase: 'usikker', plan: 'henter' } : { fase: 'klar' },
+  );
   const [bekreftetNyttForsok, setBekreftetNyttForsok] = useState(false);
   const underveis = useRef(false);
   /** The region is empty as F8 appears and gets its text afterwards, so it is read (as Statusomrade). */
@@ -78,13 +88,18 @@ export function Oppsummering({ forslag, valgtAr, planFor, sisteMelding = null, o
     };
   }, []);
   /** The plan a commit is compared with: the plan before the first call, then the latest one fetched. */
-  const basis = useRef<readonly Aktivitet[] | null>(planFor);
+  const basis = useRef<readonly Aktivitet[] | null>(usikkert?.current ? usikkert.current.basis : planFor);
   // Binding integration requirement: `planFor` is the plan the owner shows now. Before a commit is sent, or
   // after a confirmed failure, the comparison basis follows it; once the outcome is unknown, the basis is the
   // last plan this component fetched itself (see hentOgAvklar).
   const planForRef = useRef(planFor);
   useLayoutEffect(() => {
     overskriftRef.current?.focus();
+  }, []);
+  // Back in F8 with an unknown outcome: fetch the plan and compare, as right after the call. Nothing is sent.
+  useEffect(() => {
+    if (usikkert?.current) void hentOgAvklar();
+    // Only when F8 is opened.
   }, []);
 
   if (planForRef.current !== planFor) {
@@ -117,11 +132,18 @@ export function Oppsummering({ forslag, valgtAr, planFor, sisteMelding = null, o
     henter.current = false;
     if (!montert.current) return;
     if (utfall.utfall !== 'hentet') return setTilstand({ fase: 'usikker', plan: 'ikke-hentet' });
-    const avklaring = avklarFullforing(basis.current, utfall.aktiviteter, kropp.aktiviteter);
+    const sendt = usikkert?.current?.sendt ?? kropp.aktiviteter;
+    let avklaring = avklarFullforing(basis.current, utfall.aktiviteter, sendt);
+    // Saved, but the choices were changed afterwards: the review must not end as if they were saved.
+    if (avklaring === 'lagret' && JSON.stringify(sendt) !== JSON.stringify(kropp.aktiviteter)) avklaring = 'uavklart';
     if (avklaring !== 'lagret') onPlanHentet?.(utfall.aktiviteter);
-    if (avklaring === 'lagret') return ferdig(utfall.aktiviteter);
+    if (avklaring === 'lagret') {
+      if (usikkert) usikkert.current = null;
+      return ferdig(utfall.aktiviteter);
+    }
     // A new attempt is judged against what the plan looks like now (a change from another tab included).
     basis.current = utfall.aktiviteter;
+    if (usikkert?.current) usikkert.current = { basis: utfall.aktiviteter, sendt };
     setBekreftetNyttForsok(false);
     setTilstand({ fase: 'usikker', plan: avklaring });
   }
@@ -137,7 +159,9 @@ export function Oppsummering({ forslag, valgtAr, planFor, sisteMelding = null, o
     setBekreftetNyttForsok(false);
     setTilstand({ fase: 'sender' });
     try {
+      if (usikkert) usikkert.current = { basis: basis.current, sendt: kropp.aktiviteter };
       const utfall = await fullforKall(kropp);
+      if (utfall.utfall !== 'ukjent' && usikkert) usikkert.current = null;
       if (utfall.utfall === 'lagret') {
         // The plan is fetched again; if that fails, the plan is what it was plus what the server saved.
         const hentet = await hentPlan();
