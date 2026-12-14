@@ -2,7 +2,7 @@
 
 - **Deltakere:** Lars Tellef Risøy
 - **KI-verktøy:** Claude Code med modellen Claude Opus 5.5 (`claude-opus-5-5`) og BMAD-skillene `bmad-help`, `bmad-deep-recon` (type `competitive`, Run) og `bmad-review` (linsene structure og prose). Tolv underagenter (general-purpose) ble brukt: seks til nettsøk i to runder, tre til kritisk motgjennomgang («red team»), én til semantisk sitatkontroll og to til språk- og strukturgjennomgang. ChatGPT (OpenAI) ble brukt til kritisk vurdering av Claude Codes resultater, utforming av promptene og planlegging av videre arbeid.
-- **Kontrollert av:** <fylles inn av gruppemedlemmet som har godkjent loggen>
+- **Kontrollert av:** IKKE KONTROLLERT
 
 ## Oppgave
 

@@ -2,7 +2,7 @@
 
 Kan en person utenfor gruppen, på en maskin uten gruppens nøkler, få appen i gang ved bare å følge [README](../../README.md) og gjennomføre kjerneflyten i demo-modus? Kravet står i Story 3.9 (`_bmad-output/planning-artifacts/epics.md`) og [testplanen §4](../testplan/testplan.md).
 
-**Status C-5: ikke gjennomført.** Kjerneflyten (opplasting, gjennomgang, fullføring) er på `main` siden 11.12 (Story 3.3b–3.8, #58). Intern prøve og ekstern test gjenstår; ekstern test er planlagt 12.–13.12. Teknisk forkontroll 11.12 av README-kandidaten (`2a8874a`, Node 24.19.0): `npm ci`, `typecheck`, `build` og demo-oppstart (HTTP 200) gikk; dette er ikke C-5.
+**Status C-5: ikke bestått.** Ekstern test er gjennomført 2026-12-13 (se under), men deltakeren trengte hjelp med oppsettet, så kravet «bare README» er ikke oppfylt. Ny ekstern test gjenstår. Kjerneflyten (opplasting, gjennomgang, fullføring) er på `main` siden 11.12 (Story 3.3b–3.8, #58). Intern prøve (ikke C-5) er bestått 2026-12-11, se «Intern prøve»; Teknisk forkontroll 11.12 av README-kandidaten (`2a8874a`, Node 24.19.0): `npm ci`, `typecheck`, `build` og demo-oppstart (HTTP 200) gikk; dette er ikke C-5.
 
 ## Regler for føringen
 
@@ -16,36 +16,36 @@ Kan en person utenfor gruppen, på en maskin uten gruppens nøkler, få appen i 
 
 | Felt | Verdi |
 | --- | --- |
-| Dato | |
-| Person (rolle) | |
-| Utenfor gruppen, har ikke utviklet appen (ja/nei) | |
-| Maskin uten gruppens nøkler (ja/nei) | |
-| Brukte bare README (ja/nei; hvis nei, hvilken hjelp) | |
-| Commit | |
-| Node.js-versjon | |
-| Operativsystem | |
-| Nettleser og versjon | |
-| Støttet testdokument som ble brukt | |
+| Dato | 2026-12-13 |
+| Person (rolle) | Ekstern deltaker (Deltaker 2), uten erfaring med programmering eller terminal |
+| Utenfor gruppen, har ikke utviklet appen (ja/nei) | Ja |
+| Maskin uten gruppens nøkler (ja/nei) | Ikke avklart (maskinen tilhører et gruppemedlem) |
+| Brukte bare README (ja/nei; hvis nei, hvilken hjelp) | Nei: hjelp med det tekniske oppsettet, ingen hjelp i appen |
+| Commit | Ikke notert |
+| Node.js-versjon | v26.7.0 |
+| Operativsystem | Windows 11 |
+| Nettleser og versjon | Google Chrome, versjon ikke notert |
+| Støttet testdokument som ble brukt | `TEST-01_EXREG_FROSTLYS_FIKTIV.docx` |
 
 | Steg | Bestått / ikke bestått | Merknad |
 | --- | --- | --- |
-| 1. Klone repoet | | |
-| 2. `npm ci` | | |
-| 3. `npm run demo` starter appen i demo-modus | | |
-| 4. Åpne appen i nettleseren | | |
-| 5. Laste opp et støttet testdokument | | |
-| 6. Gå gjennom forslagene | | |
-| 7. Godkjenne minst ett forslag | | |
-| 8. Fullføre gjennomgangen | | |
-| 9. Se aktiviteten i årshjulet | | |
+| 1. Klone repoet | Ikke selvstendig bestått | Med hjelp |
+| 2. `npm ci` | Ikke selvstendig bestått | Med hjelp; fremsto som stillestående |
+| 3. `npm run demo` starter appen i demo-modus | Ikke selvstendig bestått | Med hjelp; første forsøk startet i vanlig modus |
+| 4. Åpne appen i nettleseren | Ikke selvstendig bestått | Med hjelp |
+| 5. Laste opp et støttet testdokument | Bestått i appen | Trengte hjelp til å finne filene |
+| 6. Gå gjennom forslagene | Bestått | 12 forslag |
+| 7. Godkjenne minst ett forslag | Bestått | 2 godkjent, 10 avvist |
+| 8. Fullføre gjennomgangen | Bestått |  |
+| 9. Se aktiviteten i årshjulet | Bestått |  |
 
-**Samlet resultat:**
+**Samlet resultat:** Ikke bestått. Kjerneflyten i demo-modus virket etter korrekt oppstart; installasjon og oppstart krevde hjelp. Rådataene er oppgitt av Elias Wahlquist Sønsteng og ført i `docs/testplan/c5-resultat-2026-12-13.md` (PR #80). README-versjonen deltakeren brukte, er ikke notert.
 
 ### Avvik og rettinger
 
 | Avvik | Steg | Hva som ble rettet (commit/PR) | Kontrollert på nytt (dato, resultat) |
 | --- | --- | --- | --- |
-| | | | |
+| Terminal, prosjektmappe, testfiler og riktig startkommando var vanskelig å finne | 1–5 | README for Windows-brukere utvidet (PR #74) | Ikke prøvd med ny deltaker |
 
 ## Intern prøve (ikke C-5)
 

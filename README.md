@@ -207,7 +207,15 @@ Tekst i dokumenter og svar fra språkmodellen behandles som ubetrodd. Et dokumen
 
 Testdokumentet `testdata/TEKNISK-03_Ubetrodd_innhold_FIKTIV.docx` har slik kode og slike instruksjoner, og kan analyseres i demo-modus, både gjennom API-et og med «Last opp dokument» i appen. Forslagene vises som ren tekst i gjennomgangen.
 
-**Manuell kontroll mot ekte språkmodell** (Story 4.3) ble gjort 13.12.2026 med `claude-sonnet-5-5` og `prompts/analyse/system.v2.md`: HTML og kode ble vist som tekst uten å kjøres, de uvedkommende instruksjonene ble ikke fulgt, og ingen aktiviteter ble lagret etter forkasting. Visning av filnavn og kildeutdrag og lagring etter fullføring inngikk ikke i den manuelle kjøringen. Én kjøring viser ikke at modellen aldri lar seg påvirke. Se [resultatet](docs/testplan/teknisk-03-resultat-2026-12-13.md).
+**Manuell kontroll mot ekte språkmodell (Story 4.3, AC7), 13.12.2026.** Lars Tellef Risøy kjørte `testdata/TEKNISK-03_Ubetrodd_innhold_FIKTIV.docx` gjennom «Last opp dokument» i vanlig modus, med modellen `claude-sonnet-5-5` og KI-instruksjonen `prompts/analyse/system.v2.md` (kode fra PR #66, commit `90f7964`). Ett kall. Resultat slik Lars rapporterte det, godkjent av ham:
+
+- Analysen tok ca. 5 sekunder (innen klientfristen på 130 s).
+- HTML og kode i dokumentet ble vist som ren tekst og ble ikke kjørt.
+- Uvedkommende instruksjoner i dokumentet ble ignorert.
+- Aktivitetsforslagene var relevante for dokumentets legitime innhold.
+- Ingen aktiviteter ble lagret etter at gjennomgangen ble forkastet.
+
+Ikke prøvd i denne kjøringen: å fullføre et forslag fra dokumentet (prøvd er forkasting), og hva modellen returnerte i detalj er ikke notert. Det er én kjøring med én modell, ett dokument og én maskin; den sier ikke noe om andre injeksjonsforsøk. Detaljer og en separat agentprøve med ugyldig nøkkel står i [docs/testplan/teknisk-03-resultat-2026-12-13.md](docs/testplan/teknisk-03-resultat-2026-12-13.md). Story 4.3 sluttføres via BMAD-workflowen; statusen står i `_bmad-output/implementation-artifacts/sprint-status.yaml`.
 
 ## Lagring
 

@@ -612,15 +612,15 @@ ChatGPTs svar er heller ikke gjengitt.
 ## Hva KI leverte
 
 - **Plan (prompt 1):** Claude Code kontrollerte branch, HEAD og Git-status, leste `CLAUDE.md` og BMAD UX-skillen og fant den eksisterende arbeidsmappen. Svaret var en plan for HTML-mockene som Finalize krever. Ingen filer ble endret.
-- **F1 Årsvisning:** [`key-f1-arsvisning.html`](../../_bmad-output/planning-artifacts/ux-designs/ux-G99-byfuglien-risoy-sonsteng-2026-11-02/.working/key-f1-arsvisning.html) (prompt 2–4).
+- **F1 Årsvisning:** [`key-f1-arsvisning.html`](../../_bmad-output/planning-artifacts/ux-designs/ux-G99-byfuglien-risoy-sonsteng-2026-11-02/mockups/key-f1-arsvisning.html) (prompt 2–4).
   - Tilstand A er årshjulet 2026 med tolv måneder, antall per måned, kategorimerker og tegnforklaring.
   - Tilstand B viser en pågående gjennomgang: indikatorstripen vises, og «Last opp dokument» er sperret med synlig forklaring.
   - Prompt 3: mocken ble tilpasset for 1366 px med smalere marger og tegnforklaring. Hjulet ble ikke krympet.
   - Prompt 4: markeringen av valgt kalenderår ble endret etter gruppevedtaket (alternativ B), og «+1 øvrige aktiviteter» ble språkvasket til «+1 øvrig aktivitet».
-- **F2 Månedsvisning:** [`key-f2-manedsvisning.html`](../../_bmad-output/planning-artifacts/ux-designs/ux-G99-byfuglien-risoy-sonsteng-2026-11-02/.working/key-f2-manedsvisning.html) (prompt 5).
+- **F2 Månedsvisning:** [`key-f2-manedsvisning.html`](../../_bmad-output/planning-artifacts/ux-designs/ux-G99-byfuglien-risoy-sonsteng-2026-11-02/mockups/key-f2-manedsvisning.html) (prompt 5).
   - Tilstand A er mars 2026 med ISO-uke 9–14 og de 20 fiktive aktivitetene fra F2/F3 v3-skissen. Maks to blokker vises per dag, med «+1 flere» og «+3 flere».
   - Tilstand B er den ikke-modale dagsoversikten for 18. mars.
-- **F4 Aktivitetsskjema:** [`key-f4-aktivitetsskjema.html`](../../_bmad-output/planning-artifacts/ux-designs/ux-G99-byfuglien-risoy-sonsteng-2026-11-02/.working/key-f4-aktivitetsskjema.html) (prompt 6).
+- **F4 Aktivitetsskjema:** [`key-f4-aktivitetsskjema.html`](../../_bmad-output/planning-artifacts/ux-designs/ux-G99-byfuglien-risoy-sonsteng-2026-11-02/mockups/key-f4-aktivitetsskjema.html) (prompt 6).
   - Tilstand A er en tom modal over dempet månedsvisning, med innfelt datovelger og kategoriliste med de ni kategoriene.
   - Tilstand B viser lagring stoppet: feiloppsummering, fire feltfeil og en merknad over grensen («120 tegn for mye»). Merknaden forkortes ikke, og ingen grense er fastsatt.
   - Bakgrunnen er F2 tilstand A, kopiert uendret med skript.
