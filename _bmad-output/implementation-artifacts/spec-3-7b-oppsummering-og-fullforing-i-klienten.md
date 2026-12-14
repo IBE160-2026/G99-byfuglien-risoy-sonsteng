@@ -124,7 +124,7 @@ Lars besluttet 14.12: dobbeltlagringsfeilen prioriteres; restrisikoen om sent gj
 | Funn | Status |
 |---|---|
 | Sperren forsvinner når F8 forlates | Rettet i #86. Ny review av #86 fant at «uavklart» kunne bli til «ikke funnet» ved ny åpning; også rettet |
-| «Ikke funnet» tillater nytt forsøk straks (sent gjennomført lagring) | Beholdt. Aksept 3.12 i `spec-1-5` gjaldt skjemaet; Lars utvidet den til F8 14.12. Ingen idempotensnøkkel |
+| «Ikke funnet» tillater nytt forsøk straks (sent gjennomført lagring) | Aksept 3.12 i `spec-1-5` gjaldt bare skjemaet. For F8 er det en ny beslutning: Lars støtter aksept, gruppebekreftelse gjenstår (se «Restrisiko i F8») |
 | Bekreftet feil etter ukjent utfall | Rettet med den godkjente teksten fra Story 1.5. Meldingene ved forkasting og «alle avvist» er [FORELØPIG] til Sebastian svarer |
 | To primærknapper på F7 | Åpent, venter på Sebastian |
 | Fokus ved lukking uten hjul og ved «Hent planen på nytt»; holdt Enter | Rettet i #86 |
@@ -133,3 +133,21 @@ Lars besluttet 14.12: dobbeltlagringsfeilen prioriteres; restrisikoen om sent gj
 | 413-tekst, rekkefølgevern for F8s egne hentinger, stille henting etter lagring, `disabled` på tilbakeknapper, dupliserte definisjoner | Utsatt til etter v1 |
 | Valgene endret etter et lagret, men ubekreftet forsøk: meldingen sier «uklart» selv om det forrige settet er funnet | Utsatt; krever ny UX-tekst |
 
+## Restrisiko i F8: sent gjennomført lagring [venter på gruppebekreftelse]
+
+**Scenario**
+
+1. Brukeren trykker «Fullfør og lagre» i F8.
+2. Svaret kommer ikke fram (tidsavbrudd eller brutt forbindelse), mens serveren fortsatt behandler lagringen.
+3. Klienten henter planen før skrivingen er ferdig, finner ikke aktivitetene og tilbyr nytt forsøk.
+4. Brukeren prøver igjen, og begge skrivingene gjennomføres.
+
+**Følge:** de samme aktivitetene ligger to ganger i planen. Ingen andre aktiviteter endres eller går tapt, og duplikatene kan slettes i årshjulet.
+
+**Sannsynlighet:** lav i v1 (lokal server, én bruker), men ikke null.
+
+**Tiltak i v1:** meldingen ber brukeren kontrollere planen. Ingen idempotensmekanisme; det ville endre API og lagring under funksjonsfrys.
+
+**Ikke omfattet:** duplikat fordi klienten selv glemmer at utfallet var ukjent. Det er en feil og rettes i #86.
+
+**Beslutningsstatus (14.12.2026):** Lars støtter aksept for F8. Aksepten i Story 1.5 dekket ikke F8. Sebastian: ikke bekreftet. Elias: ikke bekreftet.
