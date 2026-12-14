@@ -59,3 +59,14 @@ Sebastians og Elias' beslutninger er gjengitt av Lars og ført av KI. Godkjennin
 | 1.4 | B2 dekket ikke kategorifordeling og tegnforklaring. Lars kontrollerer dette i Chrome | Sebastian, Lars | `done` hvis kontrollen består |
 
 3.9 og 3.10 får code review i egne, ferske økter. C-5 behandles i PR #95.
+
+## Manuelle kontroller 14.12.2026
+
+Utført av Lars Tellef Risøy på egen PC, produktkode som `main` `f1fe56d`. Ført av KI etter Lars' rapport.
+
+| Kontroll | Resultat | Merknad |
+| --- | --- | --- |
+| 1.4 i Chrome og Edge, datasettene med 20 og tresifrede aktiviteter, mars 2026, 100 % og 125 % zoom: A månedsinnhold, B tegnforklaring, C det samme ved 125 %, D tresifrede tall | A–D bestått | Ingen overlapp, avkapping eller andre avvik observert. Projektor ikke prøvd. |
+| 4.2, ugyldig API-nøkkel (testverdi, vanlig modus, `claude-sonnet-5-5`, TEST-01): A feilmelding i appen, B ingen forslag og tom plan, C logghint med `auth, HTTP 401`, D nøkkelverdien ikke i terminalen | A–D bestått | Ingen avvik observert. |
+
+**Testmiljø for 1.4:** skjerm 3000 × 2000, Windows-skalering 200 % (ca. 1500 × 1000 CSS-piksler før nettleserens zoom), Chrome 159.0.8154.58 og Edge 158.0.4370.61 (versjoner lest av maskinen av KI). **Avvik:** specen krever 1920 × 1080; kontrollen er gjort med smalere arbeidsflate og annet sideforhold. Selve oppsettet ved 1920 × 1080 (100 og 125 %) er prøvd i UX-retesten B2 i begge nettlesere, men da uten egen kontroll av kategorifordeling og tegnforklaring.
