@@ -393,6 +393,17 @@
   summary: Går brukeren fra F7 til F1 mens planen ikke er hentet (henter eller feil), finnes det ingen hjul som kan ta fokus, og fokus faller til `body` (low).
   evidence: `tilArsvisning` løser det med «Ny aktivitet», men den knappen finnes ikke i F7. Trenger en fokusvei, for eksempel «Gå til gjennomgangen». Tas i 3.10 (tastaturkontroll).
 
+
+## Deferred from: bmad-build av spec-3-11-ux-polering-av-kjerneflyten.md (2026-12-13)
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-3-11-ux-polering-av-kjerneflyten.md`
+  summary: `App.test.tsx › når og viser 1999 og 2100` går noen ganger ut på tid (5 s) i full kjøring, så `npm test` er ikke pålitelig grønn lokalt (medium).
+  evidence: Sett på `daad55e` før Story 3.11 og i to fulle kjøringer 13.12; består alene og med `--testTimeout=30000`. Se `story-3-11-gjennomforing.md` kap. 7, 11 og 15.
+- source_spec: `_bmad-output/implementation-artifacts/spec-3-11-ux-polering-av-kjerneflyten.md`
+  summary: EXPERIENCE.md har fortsatt «? Kontroller:» og «! Må rettes: Ugyldig – …», og to beskrivelser av forslagsoversikten nevner ikke at godkjente forslag ikke viser «? Usikker» (medium).
+  evidence: Koden følger UX-02 og P04. UX-ordlyd eies av Sebastian; motsetninger mellom artefakter rettes etter AGENTS.md, ikke stille i en story.
+
+
 ## Avklaring av de tre åpne punktene fra Story 4.3 (2026-12-11)
 
 Gjort ved gjennomgang av `main` etter #58. Dette er en oversikt over faktisk status. **Ingen av de tre punktene er vedtatt:** de er forslag fra KI-agenten i Elias' økt, støttet av Lars 2026-12-12 (kommentar på #67) og Sebastian 2026-12-13 (B5–B7, kommentar på #67); Elias' bekreftelse gjenstår forutsatt gruppebekreftelse og at vedtatte krav ikke brytes. De regnes som vedtatt først når gruppen har bekreftet (arkitektur: Elias; Lars og Sebastian), og bekreftelsen føres i Story 4.3 med dato og navn. Forutsatt bekreftelse blokkerer ingen av dem at 4.3 settes til `done`; det som gjenstår for 4.3, er AC7 (manuell `TEKNISK-03` mot ekte modell).
@@ -439,6 +450,8 @@ Gjort ved gjennomgang av `main` etter #58. Dette er en oversikt over faktisk sta
 ## Deferred from: intern pilot, F7 ved 800 px (2026-12-13)
 
 - Det lukkede kategorivalget kutter lange navn når F7 har tre soner ved ca. 800 px (sonen er 223 px). Listen viser hele navnet. En retting krever annet soneoppsett (low). Eier av vurderingen: Sebastian.
+
+
 ## Interne UX-observasjoner fra intern pilot (2026-12-13): kjente begrensninger i v1
 
 **Skille:** dette er *interne* observasjoner fra Elias' pilot i Safari på macOS 13.12 (`docs/testplan/intern-pilot-2026-12-13.md`). De er **ikke** funn fra de eksterne brukertestene (SM-1, C-5, SM-4) og er ikke ført sammen med dem. Funksjons- og designfrys gjelder: produktkoden er ikke endret. Ingen av dem er reprodusert eller undersøkt av KI-agenten; i hvilken visning de ble sett, og vindusbredden, er ikke notert.
@@ -465,3 +478,4 @@ Gjort ved gjennomgang av `main` etter #58. Dette er en oversikt over faktisk sta
 - source_spec: `_bmad-output/implementation-artifacts/spec-4-1-analysere-dokument-med-anthropic-sprakmodellen.md`
   summary: Instruksjonen har ingen regel for gjentakende aktiviteter, avlyste eller historiske datoer eller tabellrader delt over linjer (maybe-false; ikke målt).
   evidence: `prompts/analyse/`. En endring krever ny eval-kjøring, og nye betalte kjøringer er ikke godkjent.
+
