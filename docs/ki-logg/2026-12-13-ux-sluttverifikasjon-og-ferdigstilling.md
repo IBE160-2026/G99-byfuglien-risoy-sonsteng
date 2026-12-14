@@ -389,3 +389,9 @@ Ingen tester kjørt i denne delen av Claude-økten. Kun lesing, diff, dokumentas
 - #78 mangler kontrollert KI-logg for FR-20-arbeidet dersom dette ikke er dekket av en eksisterende logg; obligatorisk kontroll før merge. Ingen godkjenninger konstruert.
 - SM-1 og C-5 ble rapportert av Elias. C-5 kan ikke føres som fullt bestått fordi teknisk oppsett krevde hjelp. SM-4 gjenstår. Ingen nye betalte API-kall rapportert i disse arbeidsdelene.
 - Denne loggen kombinerer to dokumenter med samme Claude-økt-ID, bekreftet av Sebastian. Prompt 8 er tidsstemplet 22:03 UTC 13.12 (23:03 norsk tid). Datoen for eventuelt arbeid etter midnatt må bekreftes mot lokal øktutskrift; denne loggen er datert etter øktens start. Sebastian har kontrollert og uttrykkelig godkjent den samlede loggen. Usikkerheten om eksakt antall F7-/layouttester er beholdt; ingen nye testresultater er konstruert.
+
+## Uavhengig kontroll 14.12.2026
+
+> **Uavhengig kontroll:** Lars Tellef Risøy, 14.12.2026 (med KI-assistert beslutningsstøtte). Godkjent med forbehold: originalpromptene er ikke uavhengig sammenlignet med Sebastians lokale samtalehistorikk; historiske testkjøringer er ikke gjentatt; usikkerheten om 93 eller 94 F7-tester beholdes; B10–B13 er bekreftet samlet, ikke enkeltvis; uutførte tester og dokumenterte begrensninger gjelder fortsatt; UX-godkjenningen gjelder den testede versjonen, ikke automatisk senere sluttbygg.
+
+Ført inn av KI-agent med Sebastians tillatelse, meddelt av Lars. Sebastians egen kontroll over er uendret.
