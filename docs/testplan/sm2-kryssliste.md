@@ -411,3 +411,9 @@ Ingen status er endret. Sebastians resultater fra 3.11 er tatt på `87ce12d`/`67
 | C-8 | E10: språkgjennomgang | Sebastian | Delvis gjennom A–C; `lang="nb"`-test |
 
 **Andre åpne punkter:** historisk B2-kontroll (Sebastian); ny ekstern C-5 (Elias organiserer; forsøk 1 beholdes som ikke oppfylt); SM-4 (Sebastian bekreftet, §10.4 oppdatert av dette); beslutningspunkt hos Elias: `jszip` 3.10.2 som direkte avhengighet og de to DOCX-konstantene skal godtas av arkitektureier (AD-12), jf. `spec-docx-utpakket-grense.md`; PDF har ingen tilsvarende grense (restrisiko bekreftet av gruppen, dokumenteres av Elias).
+
+### 10.14 Synkroniseringen av #64/#86 etter #70 (14.12)
+
+- Nye hoder `e829552` (#64) og `739d3f0` (#86). Eneste produktfilendring siden hodene i kandidaten er at en ubrukt import er fjernet i `AktivtForslag.tsx`, pluss tester.
+- Vurdering (KI): NFR-6-målingen og testresultatene på `4087dc5` gjelder fortsatt for `4087dc5`. De er ikke testbevis for de nye hodene eller for `main`.
+- Å flette `739d3f0` inn i kandidaten gir konflikt i `tests/client/Gjennomgang.test.tsx`. Endelig `main` må få full kjøring, og NFR-6 sjekkes mot den SHA-en.
