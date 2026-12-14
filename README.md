@@ -192,7 +192,7 @@ Dette trengs ikke for å prøve appen. I vanlig modus analyseres dokumentet du l
 
 #### Tidsgrense
 
-En analyse har en samlet frist på 120 sekunder, medregnet tekstuttrekket og et eventuelt nytt forsøk. Går fristen ut, avbrytes kallet til språkmodellen, og svaret er `ANALYSIS_TIMEOUT`. Planen er uendret. Fristen gjelder også i demo-modus.
+En analyse har en samlet frist på 120 sekunder, medregnet tekstuttrekket og et eventuelt nytt forsøk. Går fristen ut, avbrytes kallet til språkmodellen, og svaret er `ANALYSIS_TIMEOUT`. Planen er uendret. Fristen gjelder også i demo-modus. Klienten venter i 130 sekunder før den gir opp. Lukkes eller avbrytes forbindelsen før svaret kommer, avbryter serveren analysen. I vanlig modus kan et avbrutt kall til språkmodellen likevel bli fakturert.
 
 Selve tekstuttrekket kan ikke avbrytes. Er det ikke ferdig når fristen går ut, svarer appen `ANALYSIS_BUSY` på nye analyser til det er ferdig. Blir det aldri ferdig, må appen startes på nytt.
 
