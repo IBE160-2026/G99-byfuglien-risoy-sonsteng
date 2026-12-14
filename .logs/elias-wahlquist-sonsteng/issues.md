@@ -170,3 +170,8 @@
 - [ ] 2026-12-13 [nattokt-brukertest-og-bmad-status](976-2026-12-13-22-00-00-nattokt-brukertest-og-bmad-status.md) — #64: gruppevedtak om kandidat-retting av pilotavvikene (`0a29262`) under funksjonsfrys, Safari-retest og Sebastians sluttverifikasjon; merge-rekkefølge #78 → #64 → 3.3b via workflow
 - [ ] 2026-12-13 [nattokt-brukertest-og-bmad-status](976-2026-12-13-22-00-00-nattokt-brukertest-og-bmad-status.md) — #19: gruppevedtak om arbeidsfordeling før eventuell lukking; unikt innhold må ivaretas
 - [ ] 2026-12-13 [nattokt-brukertest-og-bmad-status](976-2026-12-13-22-00-00-nattokt-brukertest-og-bmad-status.md) — Lars' novemberlogger (competitive-research, ansvarsfordeling-logger, saerpreg-brief-prd) står `IKKE KONTROLLERT`; 4.1–4.4-loggene er signert av forfatteren Elias selv og bør kontrolleres uavhengig
+- [ ] 2026-12-14 [fridrift-logg4-og-logg9-10](975-2026-12-14-16-57-00-fridrift-logg4-og-logg9-10.md) — #61 logg 4 venter på Lars' kontroll av gjenopprettet prompt
+- [ ] 2026-12-14 [fridrift-logg4-og-logg9-10](975-2026-12-14-16-57-00-fridrift-logg4-og-logg9-10.md) — Beslutning A/B/C (#88, #85, #87) venter på Elias og Sebastian
+- [ ] 2026-12-14 [fridrift-logg4-og-logg9-10](975-2026-12-14-16-57-00-fridrift-logg4-og-logg9-10.md) — Prioritet 3–8 (loggkontrollgrunnlag, #67-vedtak, reviews, C-5, Safari-retest, BMAD) ikke påbegynt
+- [ ] 2026-12-14 [fridrift-logg4-og-logg9-10](975-2026-12-14-16-57-00-fridrift-logg4-og-logg9-10.md) — Lars må sende til-kontroll-elias-sebastian.md (kontrollgrunnlag logg 13, 8, 12, 19, 15–17 blokkert)
+- [ ] 2026-12-14 [fridrift-logg4-og-logg9-10](975-2026-12-14-16-57-00-fridrift-logg4-og-logg9-10.md) — #67 head b3554b2 venter på Lars' godkjenning; fornyet Approve på #30 og #89 er Elias' avgjørelse
