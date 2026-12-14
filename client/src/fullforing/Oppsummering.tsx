@@ -142,7 +142,8 @@ export function Oppsummering({ forslag, valgtAr, planFor, sisteMelding = null, o
     if (utfall.utfall !== 'hentet') return setTilstand({ fase: 'usikker', plan: 'ikke-hentet' });
     const sendt = forsok.current?.sendt ?? kropp.aktiviteter;
     let avklaring = avklarFullforing(basis.current, utfall.aktiviteter, sendt);
-    let tekst = MELDING_UAVKLART;
+    // Without a plan from before the call, nothing can be said about whether it has changed.
+    let tekst = basis.current === null ? MELDING_FORTSATT_UAVKLART : MELDING_UAVKLART;
     // Saved, but the choices were changed afterwards: the review must not end as if they were saved.
     if (avklaring === 'lagret' && JSON.stringify(sendt) !== JSON.stringify(kropp.aktiviteter)) {
       avklaring = 'uavklart';

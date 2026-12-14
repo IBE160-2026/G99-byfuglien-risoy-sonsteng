@@ -30,6 +30,7 @@ import { Statusomrade } from './felles/Statusomrade';
 import { utilgjengelig } from './felles/utilgjengelig';
 import { Manedsnavigasjon } from './maned/Manedsnavigasjon';
 import { Manedsvisning } from './maned/Manedsvisning';
+import { PLAN_FRA_FOR_KALLET_MELDING } from './analyse/ForkastGjennomgang';
 import { hentOgGiVidere } from './plan/hentOgGiVidere';
 import { usePlan, type Plantilstand } from './plan/usePlan';
 import './App.css';
@@ -172,7 +173,11 @@ export function App({ klokke }: AppEgenskaper) {
     setFokusTilHjulet(plan.status === 'klar');
     if (plan.status !== 'klar') setUtenHjul((n) => n + 1);
     // The message may ask the user to check the plan, so it must not be the plan from before the call.
-    if (usikkertForsok.current !== null) void hentOgGiVidere(startHenting);
+    if (usikkertForsok.current !== null) {
+      void hentOgGiVidere(startHenting).then((u) => {
+        if (u.utfall !== 'hentet') setVentendeStripe({ fullfort: { id: `plan-ikke-hentet-${++fullforTeller.current}`, tekst: PLAN_FRA_FOR_KALLET_MELDING } });
+      });
+    }
   }
 
   /** Ends the review without saving: F1 in the chosen calendar year, and nothing is sent (Story 3.8). */

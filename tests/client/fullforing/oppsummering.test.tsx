@@ -269,6 +269,15 @@ describe('sperren etter ukjent utfall (andre review 14.12)', () => {
     expect(hake()).toBeTruthy();
   });
 
+  it('sier ikke at planen er endret når planen før kallet er ukjent', async () => {
+    falskApi((url) => (url === '/api/activities' ? json(200, { aktiviteter: planFor }) : tapt()));
+    vis(godkjentA(), null);
+    fireEvent.click(fullforKnapp());
+    expect(await screen.findByText(/Det er fortsatt uklart om aktivitetene ble lagret/)).toBeTruthy();
+    expect(screen.queryByText(/Planen er ikke som før kallet/)).toBeNull();
+    expect(fullforKnapp().getAttribute('aria-disabled')).toBe('true');
+  });
+
   it('to avslag etter et ukjent utfall påstår fortsatt ikke at ingenting er lagret', async () => {
     let commit = 0;
     falskApi((url) => {
