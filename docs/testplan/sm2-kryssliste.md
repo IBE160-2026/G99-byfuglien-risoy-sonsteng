@@ -292,3 +292,54 @@ KI-utført (Claude Code). Ikke menneskelig kontroll. Gjelder foran §1 og §3–
 - Typecheck og build OK. **Full Vitest grønn: 2629 av 2629 (102 filer), standard antall arbeidere** (kjørt av koordinerende KI-økt, lokalt, ikke CI).
 - Kobling mot §4: alle siterte testnavn i de 48 radene finnes og består (FR-9 siterer nå to navn). 
 - Statusene i §9.2 er uendret. Kandidaten er ikke `main`; kjøringen må bekreftes med CI på leveransecommiten.
+
+## 10. Oppdatering 14.12 formiddag (gjelder foran §9 ved motstrid)
+
+KI-utført (Claude Code). Ikke menneskelig kontroll og ingen godkjenning. Menneskelige resultater under er ført av testeren selv eller rapportert av et gruppemedlem, med kilde oppgitt.
+
+### 10.1 Versjon
+
+- `main` er `1b69332` (#76: bare logger siden `c81a905`, ingen endring i `client/`, `server/`, `shared/` eller `tests/`).
+- Siste grønne kandidat med kjent innhold er `c5f4dee` (2629 av 2629, lokalt). En senere kandidat `ee64c8c` (2632 av 2632) inneholder UX-minstebredder som er trukket tilbake, og brukes ikke som bevis. Ny kandidat kommer når #64 er oppdatert.
+- #78 (FR-20) alene: 2528 av 2528, typecheck og build OK (Elias, macOS, Node 24.22.3, ført i KI-logg på #80).
+
+### 10.2 Innholdskontroll av siterte tester
+
+Testtilfellene som siteres i §4 er lest på `c5f4dee` (de første ca. 20 linjene av hvert), ikke bare navnene. Ingen rad viste seg å hvile på en test som bare har et passende navn. Testene er ikke prøvd ved å ødelegge koden, og hjelpefunksjoner er ikke fulgt. Begrensninger i bevisene:
+
+| Krav | Begrensning |
+| --- | --- |
+| FR-13 | Testen viser at alle 20 finnes som blokk eller rad, ikke at hver kan åpnes. Åpning av alle er skriptkontrollert (§9.3). |
+| NFR-4 | Den siterte `feilkoder`-testen gjelder bare analysemeldingene; øvrige meldinger dekkes av komponenttester. |
+| NFR-6, NFR-8 | Ingen automatisk test beviser kravet; bare måling og menneskelig kontroll. |
+| C-8 | Testen kontrollerer `lang="nb"` og sidetittelen. Språkkvaliteten er ikke testet. |
+
+Merknad til C-8: nettleserfanen og toppfeltet viser «Årshjul (arbeidstittel)». Det følger vedtatt UX-dokumentasjon (OQ-2, produktnavn ikke bestemt), men prosjektet heter Sambandet. Gruppen bør enten lukke OQ-2 eller nevne det i rapporten. Ingen kodeendring er gjort (funksjonsfrys).
+
+### 10.3 Menneskelig verifikasjon fra andre gruppemedlemmer
+
+Sebastians manuelle protokoll for Story 3.11 (`story-3-11-manuell-testprotokoll.md`, `71c1650` på `fix/3-11-datovelger-lagdeling`): `87ce12d` 13.12 i Edge og Chrome med Windows Narrator, og sluttretest på `678f98e` (ti punkter bestått). Nettleserversjoner er ikke registrert. B10–B13 er ført samlet, ikke per punkt. D2–D4 er målt av KI, ikke av et menneske.
+
+**Gjelder ikke `main`.** Resultatene teller for leveransen først når #64 er merget uten senere endringer i de berørte delene. Etter `87ce12d` er det endret en tekststreng, kunngjøringen ved «Gå til oppsummering», datovelger-CSS og fullføringsmeldingen. B6 bør tas på nytt med Narrator på endelig #64 (vindu A).
+
+| Krav | Allerede gjort av et menneske | Gjenstår | Hvem |
+| --- | --- | --- | --- |
+| FR-13 | T1 (Lars, `2141a83`): 20 aktiviteter i mars | Tresifrede tall (andre del av E1) og UX-vurdering | Sebastian |
+| FR-21 | B2, B3, B4, B8 (Sebastian) | E2 (TEST-04) | Sebastian |
+| NFR-4 | B4, B5, B10, B11 (Sebastian) | E3 | Lars |
+| NFR-5 | – | E4 | Lars |
+| NFR-6 | – (måling) | E5 på sluttcommiten | KI måler, Lars godkjenner |
+| NFR-7 | A1–A9, B1–B14, D1 (Sebastian) | E6, og B6 på endelig #64 | E6: Lars. B6: Sebastian |
+| NFR-8 | B1–B4 i Edge og Chrome, B14 (Sebastian) | D5 (projektor/storskjerm, hvis tilgjengelig) | Lars |
+| NFR-9 | E7: TEKNISK-03 mot ekte modell (Lars, `90f7964`, #77). Server og prompt er uendret siden | Én visning av TEKNISK-03 i demo-modus på sluttbygget (klienten er endret). Ingen betalt kall | Lars |
+| C-1 | TEKNISK-03 godkjent av dataeier 08.12 | E8: lese de sju dokumentene | Lars |
+| C-8 | Delvis gjennom A–C | E10 | Sebastian |
+
+### 10.4 SM-1, C-5 og intern pilot (#80, ikke merget)
+
+- **SM-1:** én ekstern deltaker (macOS/Safari, 8 minutter, UJ-1–UJ-3 uten hjelp, 0 feil). Bestått etter observatørens rapport. Testet commit, Safari-versjon og oppgaveark er ikke notert. Inngår ikke i de 48 radene.
+- **C-5, forsøk 1:** selvstendig oppsett fra README **ikke oppfylt**; brukerflyten i appen besto. Resultatet beholdes også hvis en ny test består. Skjemaet ligger i #30, resultatet i `c5-resultat-2026-12-13.md` (#80).
+- **Intern pilot (Elias):** tastaturaktivering verifisert i Safari; to klippefeil i F7 rapportert. Rettingen ligger i #64 og er ikke prøvd på nytt i Safari.
+- **SM-4:** ikke gjennomført. Tildelt Sebastian etter Lars' siste beslutning; Sebastians tilgjengelighet er ikke bekreftet.
+
+Statustallene i §9.2 er uendret: 37 oppfylt på kandidaten, 10 delvis, 1 ikke oppfylt.
