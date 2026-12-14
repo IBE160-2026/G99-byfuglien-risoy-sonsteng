@@ -343,3 +343,9 @@ Sebastians manuelle protokoll for Story 3.11 (`story-3-11-manuell-testprotokoll.
 - **SM-4:** ikke gjennomført. Tildelt Sebastian etter Lars' siste beslutning; Sebastians tilgjengelighet er ikke bekreftet.
 
 Statustallene i §9.2 er uendret: 37 oppfylt på kandidaten, 10 delvis, 1 ikke oppfylt.
+
+### 10.5 Tillegg 14.12: #64 `44e7ac9` og funn i 3.7b (#86)
+
+- **Funn (vindu A, code review 14.12):** gikk brukeren ut av F8 etter et ukjent lagringsutfall, kunne de samme aktivitetene lagres to ganger. Dette berører **FR-26** (og NFR-1 i ånden) og gjelder `main`. Rettet i **#86** (test først; 2621/2621 på `f22f38e` ifølge vindu A), som er stablet på #64, ikke merget og ikke reviewet av et menneske. FR-26 regnes derfor som **avvik på `main`** og oppfylt først på en kandidat som inneholder #86. Den siterte testen «bekreftet feil beholder gjennomgangen» dekker bekreftet feil, ikke ukjent utfall med navigasjon ut av F8.
+- **#64 `44e7ac9`** (kode `b7e8186`): 2618/2618, typecheck og build (vindu A). Sebastian gjenstår med B6 (Narrator) og R1 (start- og sluttdato side om side, begge datovelgerne ved ca. 1440 px), se `story-3-11-gjennomforing.md` kap. 18. R1 kommer i tillegg til restene i §10.3.
+- På kandidater uten #86 er tellingen 36 oppfylt, 10 delvis, 2 ikke oppfylt (C-5 og FR-26).
