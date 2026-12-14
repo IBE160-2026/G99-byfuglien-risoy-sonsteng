@@ -89,7 +89,7 @@ Kvoteøkonomisk arbeidsøkt for å frigjøre avhengigheter før BMAD fase 4 (10.
 >
 > Start med Steg 1 umiddelbart.
 
-(Prompten er gjengitt i sin helhet og ordrett. Den manglet tidligere fem utelatelser markert med `[...]`; originalteksten er gjenopprettet 2026-12-14 fra Claude Code-samtalehistorikken for prosjektet på Elias' maskin (økt 5552b4d4, første brukermelding 2026-12-10 kl. 18:26 UTC, 7484 tegn), og de to delene som stod igjen i den tidligere versjonen er sammenholdt tegn for tegn mot originalen. Ingenting er omformulert eller utelatt.)
+(Prompten er gjengitt i sin helhet og ordrett. Den manglet tidligere fem utelatelser markert med `[...]`; originalteksten er gjenopprettet 2026-12-14 fra Claude Code-samtalehistorikken for prosjektet på Elias' maskin (økt 5552b4d4, første brukermelding 2026-12-10 kl. 18:26 UTC, 7484 tegn), og de utdragene som stod ordrett i den tidligere versjonen er sammenholdt mot originalen og stemmer. Den siste markerte delen i den tidligere versjonen (stegoversikten «Steg 1 … Steg 7») var en sammenfatning og ikke ordrett tekst; den er erstattet av originalens fulle stegtekst. Ingenting i originalen er omformulert eller utelatt.)
 
 ## Hva KI leverte
 
