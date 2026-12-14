@@ -144,3 +144,11 @@ describe('POST /api/analyze når klienten kobler fra', () => {
     expect(leverandor.analyser).toHaveBeenCalledTimes(1);
   });
 });
+
+describe('POST /api/analyze: avvisning uten feilobjekt', () => {
+  it('svarer 500 når klienten fortsatt er tilkoblet, i stedet for å la forespørselen henge', async () => {
+    const port = await start({ analyser: () => Promise.reject(undefined) });
+    const svar = await postBytes(port, '/api/analyze', lagDocx());
+    expect(svar.status).toBe(500);
+  }, 5_000);
+});

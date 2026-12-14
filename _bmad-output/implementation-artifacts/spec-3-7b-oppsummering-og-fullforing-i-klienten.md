@@ -2,7 +2,7 @@
 title: 'Story 3.7b: Oppsummering og fullføring i klienten'
 type: 'feature'
 created: '2026-12-09'
-status: 'in-progress'
+status: 'review'
 route: 'dispatch'
 baseline_commit: 'acc188b'
 context:
@@ -100,3 +100,7 @@ Alle tekster i `fullfor.ts` som ikke står ordrett i `epics.md` er [FORELØPIG]:
 - Elias' 3.8 (forkasting, #47/#48) er portet til 3.5/3.6-grunnlaget på denne branchen (`ForkastGjennomgang`, `forkastet` i `LagretMelding`, `onForkast` i `Gjennomgang`). #48 er stablet på 3.3b og må rebases på denne når stabelen er på `main`; Elias bør enten ta over denne porteringen eller forkaste den.
 - Delta-review (én fersk KI-agent): 1 medium (plan hentet etter ukjent utfall ble ikke gitt til App) rettet; 3 low rettet (nullstilling av `visOppsummering`, `sistBesokt` og ventende melding); testhull dekket med fem nye App-tester (uavklart utfall, bare 2027, alle avvist, åpnet fra F2, henting feiler etter lagring). Ikke menneskelig review.
 - Verifisert: typecheck, 2501 tester, build. Agentprøve i ekte Edge og Chrome (demo-modus, `parallellarbeid-2026-12-09/e2e/kjerneflyt-full.mjs`): opplasting → analyse (12 forslag) → redigering/godkjenning/avvisning → F8 → dobbeltklikk «Fullfør» (ett kall) → 6 aktiviteter i planfil, hjul og kalender → ny gjennomgang → forkasting uten skriving; 27 kontroller OK i begge nettlesere, ingen konsollfeil, axe uten brudd i F7 og F8 (kjent «label-content-name-mismatch» i F2 er det dokumenterte funnet). Dette er ikke manuell C-5-kontroll.
+
+## Statusavklaring (2026-12-12)
+
+Koden og testene for 3.7b ligger på `origin/main` (#54 og koblingen i `App` via #58, godkjent av Elias; `client/src/fullforing/`, `tests/client/FullforingIApp.test.tsx`). Status er satt til `review` (var `in-progress` her og `backlog` i `sprint-status.yaml`). Storyen er ikke `done`: ekstern `bmad-code-review` i fersk økt av et annet gruppemedlem, og manuell kontroll av tastatur og skjermleser (3.10), gjenstår. Ingen kodeendring.

@@ -7,7 +7,8 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-3-1-demo-modus-med-fiktive-testdokumenter-og-demo-svar.md`
   summary: `TextExtractor.trekkUt` tar ikke `AbortSignal`, så et tungt PDF-uttrekk kan ikke avbrytes innenfor analysefristen (antatt medium, ikke verifisert).
   evidence: Avgjøres i Story 3.3a: mål uttrekkstid for en stor PDF under `MAX_FILE_BYTES` mot 120 s-fristen (AD-12).
-  status: Delvis håndtert i Story 4.2 (2026-12-05): fristen gir `ANALYSIS_TIMEOUT` også under uttrekket, og sperren holdes til uttrekket er ferdig. Uttrekket kan fortsatt ikke avbrytes, synkront regnearbeid utsetter tidtakeren, og uttrekkstid for en stor PDF er ikke målt. Målingen følges opp i Story 4.3, sammen med W1 og zip-bombe-punktet (videreført 2026-12-05 ved avslutningen av 3.3a).
+  historikk: Delvis håndtert i Story 4.2 (2026-12-05): fristen gir `ANALYSIS_TIMEOUT` også under uttrekket, og sperren holdes til uttrekket er ferdig. Uttrekket kan fortsatt ikke avbrytes, synkront regnearbeid utsetter tidtakeren, og uttrekkstid for en stor PDF er ikke målt. Målingen følges opp i Story 4.3, sammen med W1 og zip-bombe-punktet (videreført 2026-12-05 ved avslutningen av 3.3a).
+  status: **Vedtatt** akseptert restrisiko for v1. Foreslått av KI-agenten i Elias' økt 2026-12-11. Vedtatt av gruppen 2026-12-14: Lars (kommentar på #67 12.12 og gruppebekreftelse 14.12), Sebastian (B5–B7, kommentar på #67 13.12) og Elias (uttrykkelig godkjent 13.12; gjengitt av Lars 14.12 og bekreftet av Elias i mandat 14.12, ikke postet av ham i PR-en). Forutsetning: vedtatte krav brytes ikke. Aksepten gir ikke grunnlag for å innføre nye robusthetstiltak i v1. Begrunnelse: uttrekket kan ikke avbrytes (verken mammoth eller unpdf tar `AbortSignal`), men konsekvensen er avgrenset. Analysefristen på 120 s gir `ANALYSIS_TIMEOUT` også under uttrekket, leverandøren kalles aldri etter fristen, og planen røres ikke. Sperren (AD-8) holdes til uttrekket er ferdig, så ny analyse gir `ANALYSIS_BUSY` så lenge det varer. Tjeneren er lokal og brukes av én person (AD-8), så en hengende analyse rammer bare brukerens egen økt, og en omstart av appen løser det. Egen tråd eller prosess for uttrekket er utelukket i 4.2 og ville være ny funksjonalitet. Ingen kodeendring. Presisering (Lars): analysefristen (120 s, 130 s i klienten) garanterer ikke avbrudd av synkront arbeid, siden tidtakeren kan utsettes mens uttrekket kjører og verken mammoth eller unpdf tar `AbortSignal`; sperren (AD-8) og at leverandøren ikke kalles etter fristen avgrenser konsekvensen.
 - source_spec: `_bmad-output/implementation-artifacts/spec-3-1-demo-modus-med-fiktive-testdokumenter-og-demo-svar.md`
   summary: `sammenligningsnokkel` normaliserer ikke nullbredde-tegn, myk bindestrek eller ligaturer som pdf.js kan gi, så hash og FR-28-verifisering kan feile for PDF (antatt medium, ikke verifisert).
   evidence: Avgjøres når Lars' PDF-er hashes: sammenlign uttrukket tekst fra .docx og PDF av samme innhold. Endring krever `bmad-correct-course` (spinens Tekstnormalisering).
@@ -16,7 +17,8 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-3-2-aktivitetsforslag-med-feltstatus-og-verifiserte-kildeutdrag.md`
   summary: Grense for antall forslag, antall kildeutdrag og lengde på verdier i et ubetrodd råsvar (medium, ikke verifisert).
   evidence: `behandleSvar` har ingen grense; verifiseringen er O(utdrag × tekstlengde). Avgjøres i Story 4.3 (robusthet mot ubetrodd innhold) sammen med `max_tokens` i Epic 4.
-  status: Målt i review av Story 4.3 (2026-12-07): `behandleSvar` brukte under 0,4 s på 200 forslag, med 1 eller 20 utdrag hver, mot en tekst på `MAX_TEXT_CHARS`. Ingen grense er innført; beslutningen står åpen.
+  historikk: Målt i review av Story 4.3 (2026-12-07): `behandleSvar` brukte under 0,4 s på 200 forslag, med 1 eller 20 utdrag hver, mot en tekst på `MAX_TEXT_CHARS`. Ingen grense er innført; beslutningen står åpen.
+  status: **Vedtatt**: ingen ekstra grense i `behandleSvar` i v1. Foreslått av KI-agenten i Elias' økt 2026-12-11. Vedtatt av gruppen 2026-12-14: Lars (kommentar på #67 12.12 og gruppebekreftelse 14.12), Sebastian (B5–B7, kommentar på #67 13.12) og Elias (uttrykkelig godkjent 13.12; gjengitt av Lars 14.12 og bekreftet av Elias i mandat 14.12, ikke postet av ham i PR-en). Forutsetning: vedtatte krav brytes ikke. Aksepten gir ikke grunnlag for å innføre nye robusthetstiltak i v1. Målt under 0,4 s på 200 forslag med opptil 20 utdrag hver mot en tekst på `MAX_TEXT_CHARS`. Råsvarets størrelse er allerede begrenset av `max_tokens` (`MAX_TOKENS` = 16 000 i `server/adapters/anthropic/index.ts`) og inputet av `MAX_TEXT_CHARS` (100 000 tegn) og `MAX_FILE_BYTES` (10 MiB). Svaret kommer fra en modell med fast tokentak, ikke fra en angriper med fri størrelse, og alle verdier og utdrag valideres og saneres uansett (Story 4.3). Foreslått som akseptert restrisiko for v1; tas opp på nytt hvis `max_tokens` økes vesentlig.
 - source_spec: `_bmad-output/implementation-artifacts/spec-3-2-aktivitetsforslag-med-feltstatus-og-verifiserte-kildeutdrag.md`
   summary: Feltstatus og kildeutdrag for ekte demo-svar kontrolleres mot dekningsmatrisen når Lars' testdokumenter er i manifestet (medium, ikke verifisert).
   evidence: Manifestet er tomt; testen i `tests/server/forslag-kjede.test.ts` står som `it.todo` og låser kildeutdragene når oppføringer kommer, men feltstatusene må også sjekkes mot dekningsmatrisen.
@@ -25,7 +27,8 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-3-3a-analyse-api-med-tydelige-avvisninger.md`
   summary: En .docx/PDF under 10 MiB som pakker ut til svært mye tekst (zip-bombe) leses helt før `MAX_TEXT_CHARS` sjekkes, mens sperren holdes (medium, ikke verifisert).
   evidence: `TextExtractor.trekkUt` har ingen grense for utpakket størrelse. Avgjøres sammen med punktet om `AbortSignal` i uttrekket: mål minne og tid for et konstruert dokument mot 120 s-fristen i Epic 4 (Story 4.3).
-  status: Målt i review av Story 4.3 (2026-12-07), ikke løst: en .docx på 104 KiB ga 20 millioner tegn, 5,8 s uttrekk og ca. 500 MiB økt minne. Større filer er ikke prøvd. En grense for utpakket størrelse krever en beslutning (grenseverdi og feilkode).
+  historikk: Målt i review av Story 4.3 (2026-12-07), ikke løst: en .docx på 104 KiB ga 20 millioner tegn, 5,8 s uttrekk og ca. 500 MiB økt minne. Større filer er ikke prøvd. En grense for utpakket størrelse krever en beslutning (grenseverdi og feilkode).
+  status: `.docx`-delen lukket (`MAX_DOCX_UNPACKED_BYTES`, `MAX_DOCX_TAGS` og `MAX_DOCX_MARKUP` i `shared/grenser.ts`; se punktet om `spec-docx-utpakket-grense.md` under). PDF-delen er vedtatt akseptert som restrisiko for v1 (gruppen 2026-12-14; se under). DOCX-grensene og `jszip` 3.10.2 som direkte avhengighet er godtatt av arkitektureier (Elias) i review på #44, 2026-12-08.
 
 - source_spec: `_bmad-output/implementation-artifacts/spec-3-3a-analyse-api-med-tydelige-avvisninger.md`
   summary: `DEMO_UNKNOWN_DOCUMENT` viser til testdokumentene «som er beskrevet i README», men README beskriver dem ikke ennå (re-review av PR #10, W2).
@@ -44,11 +47,11 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-4-1-analysere-dokument-med-anthropic-sprakmodellen.md`
   summary: Manuell kontroll mot ekte språkmodell er ikke utført (ingen API-nøkkel). Bare et ekte kall viser om API-et godtar `output_config` (effort og JSON-skjema).
   evidence: Specen › Verification › Manual checks. Tas samlet før eval-kjøringen i Story 4.4 og føres der med dato, modell, instruksjonsversjon og utfall.
-  status: Åpen, venter på nøkkel.
+  status: Oppdatert 2026-12-14: den ekte modellen er siden brukt gjennom samme adapter (SM-3 2026-12-12, TEKNISK-03 2026-12-13). Den spesifikke kontrollen i «Manual checks» er ikke utført; gruppen avgjør om dette er tilstrekkelig (code review 2026-12-14).
 - source_spec: `_bmad-output/implementation-artifacts/spec-4-1-analysere-dokument-med-anthropic-sprakmodellen.md`
   summary: Akseptansekriteriene «årshjulet virker» og «gjennomgangen i F7 virker som i demo-modus» kan ikke prøves ennå.
   evidence: Årshjulet (Story 1.3, PR #13) og opplasting med gjennomgang (Story 3.3b og 3.4) er ikke i `main`. Verifiseres manuelt når de er merget.
-  status: Åpen.
+  status: Oppdatert 2026-12-14: Story 1.3, 3.3b og 3.4 er på `main`, så kriteriene kan prøves. Bevis i vanlig modus er ikke ført (code review 2026-12-14).
 - source_spec: `_bmad-output/implementation-artifacts/spec-4-1-analysere-dokument-med-anthropic-sprakmodellen.md`
   summary: En avkuttet eller avvist modellrespons gir bare `ANALYSIS_FAILED`; `stop_reason` skiller ikke årsakene for mislykkede eval-kjøringer.
   evidence: Vurderes i Story 4.4 før kjøringene til SM-3.
@@ -273,6 +276,7 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-2-3-dagsoversikt.md`
   summary: Radens tilgjengelige navn i dagsoversikten («tittel, fullt kategorinavn, periode») har ikke den synlige koden «[U]» og skilletegnet «·» (WCAG 2.5.3 «label in name»; low–medium). Samme sak som blokkenes navn i 2.2 (`spec-2-2-aktiviteter-i-manedsrutenettet.md`, åpen decision-needed); ikke ført som egen oppføring for 2.2 her.
   evidence: Funn fra Blind Hunter og Acceptance Auditor. Lars besluttet 2026-12-06 (B19/B20) at tilgjengelige navn for blokker (2.2) og rader (2.3) avklares samlet med Sebastian (UX), særlig forholdet mellom synlig tekst, kategorikoder og WCAG 2.5.3, og at det ikke gjøres kodeendring før avklaringen. Navnet er [FORELØPIG]. Beslutningen regnes ikke som løst.
+  status: Løst på `main` (kontrollert 2026-12-14): radnavnet bygger på de synlige linjene, med koden («tittel, periode · [U], kategorinavn», `cef12b2`), og blokknavnet i 2.2 begynner med «Tittel [kode]». Pilteksten «← forts.»/«forts. →» sies med ord. Ordlyden er fortsatt merket [FORELØPIG].
 
 
 
@@ -307,11 +311,12 @@
   summary: F6-kriteriene i Story 4.2 gjenstår: tilstanden for feilet analyse ved `ANALYSIS_TIMEOUT`, «Prøv igjen» og «Lukk»/Esc med fokusretur, og at klientens ventetid (`ANALYSIS_CLIENT_WAIT_MS`) gir samme tilstand (valgt av Elias 2026-12-05).
   evidence: F6 bygges i Story 3.3b, som ikke er startet. Tas i egen PR etter 3.3b; Story 4.2 står `in-progress` til da.
   status: Oppdatert 2026-12-08 (Sebastian): 3.3b er implementert på `feat/3-3b-opplasting-og-f6` (status `review`; ingen PR ennå, branchen er stablet på #13 → #14 → #21). F6 viser i dag serverens `ANALYSIS_TIMEOUT`-melding med «Prøv igjen»; klientens ventetid og 4.2-kriteriene for F6 er fortsatt Elias' og gjenstår.
+  oppdatering: 2026-12-14: klientfristen er levert i PR #66 (`tests/client/analyser-frist.test.ts`), og F6 viser samme tilstand som ved serverens tidsavbrudd.
 
 - source_spec: `_bmad-output/implementation-artifacts/spec-4-2-tidsgrense-nytt-forsok-og-feilmeldinger-ved-analyse.md`
   summary: Kobler klienten fra under en analyse, avbrytes ikke analysen, så sperren holdes til fristen, og et nytt forsøk kan sende et betalt kall som ingen får svaret på (low).
   evidence: `server/http/analyze.ts` har siden 3.3a sendt et signal som aldri avbrytes; kjernen støtter allerede avbrudd fra kalleren. Vurderes sammen med F6 i Story 3.3b.
-  status: Vurdert 2026-12-08 (Sebastian, 3.3b-eier): implementeres ikke i 3.3b. 3.3b forbyr serverendringer, klientfrist og avbryt-knapp, og F6 kan ikke lukkes under analysen, så ingen 3.3b-kriterier brytes. Anbefalt fulgt opp i Story 4.2 (Elias); ansvaret er ikke bekreftet av Elias ennå.
+  historikk: Vurdert 2026-12-08 (Sebastian, 3.3b-eier): implementeres ikke i 3.3b. 3.3b forbyr serverendringer, klientfrist og avbryt-knapp, og F6 kan ikke lukkes under analysen, så ingen 3.3b-kriterier brytes. Anbefalt fulgt opp i Story 4.2 (Elias); ansvaret er ikke bekreftet av Elias ennå.
   status: Håndtert 2026-12-08 på serveren: `server/http/analyze.ts` avbryter analysen når tilkoblingen lukkes før svaret er sendt (`tests/server/analyze-frakobling.test.ts`). Et pågående tekstuttrekk kan fortsatt ikke avbrytes og holder sperren til det er ferdig (AD-8).
 
 ## Deferred from: code review of spec-4-4-male-ki-kvalitet-mot-fasit-med-npm-run-eval.md (2026-12-07)
@@ -362,6 +367,7 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-docx-utpakket-grense.md`
   summary: `.docx`-delen av zip-bombe-punktet fra 3.3a er håndtert; PDF har ingen tilsvarende minnegrense, og tekstuttrekket kan ikke avbrytes.
   evidence: `server/adapters/tekstuttrekk/index.ts` kontrollerer bare `.docx`; verken `unpdf` eller mammoth får et `AbortSignal`.
+  status: **Vedtatt** akseptert restrisiko for v1. Foreslått av KI-agenten i Elias' økt 2026-12-11. Vedtatt av gruppen 2026-12-14: Lars (kommentar på #67 12.12 og gruppebekreftelse 14.12), Sebastian (B5–B7, kommentar på #67 13.12) og Elias (uttrykkelig godkjent 13.12; gjengitt av Lars 14.12 og bekreftet av Elias i mandat 14.12, ikke postet av ham i PR-en). Forutsetning: vedtatte krav brytes ikke. Aksepten gir ikke grunnlag for å innføre nye robusthetstiltak i v1. Eksisterende rammer for PDF: `MAX_FILE_BYTES` (10 MiB) avviser store filer straks, `MAX_TEXT_CHARS` (100 000 tegn) avviser for lang tekst etter uttrekket, analysefristen på 120 s gir `ANALYSIS_TIMEOUT`, og sperren hindrer parallelle analyser (AD-8). `.docx` er et zip-arkiv med kjent oppblåsingsrisiko og har derfor egne grenser for utpakket størrelse; en PDF har ikke samme utpakkingsmekanisme på filnivå, og det er ikke påvist en PDF under 10 MiB som gir uforholdsmessig minnebruk (ikke målt, bare resonnert). Restrisiko: en konstruert PDF kan gi mye tekst eller regnetid før `MAX_TEXT_CHARS` sjekkes. Konsekvensen er avgrenset til en lokal app med én bruker (feil og omstart, ingen datalekkasje, planen uendret). Måling av en konstruert PDF og en grense for den krever ny feilkode og ny story via `bmad-correct-course`; ikke gjort i v1. Presisering (Lars): fil- og tokenbegrensningene (`MAX_FILE_BYTES`, `MAX_TEXT_CHARS`, `max_tokens`) begrenser ikke nødvendigvis utpakket PDF-innhold eller arbeidet uttrekket gjør; en liten fil kan gi mye utpakket innhold, og tekstgrensen avviser først etter uttrekket.
 
 ## Deferred from: code review of spec-3-5-redigere-godkjenne-og-avvise-forslag.md (2026-12-09)
 
@@ -397,6 +403,23 @@
   evidence: Koden følger UX-02 og P04. UX-ordlyd eies av Sebastian; motsetninger mellom artefakter rettes etter AGENTS.md, ikke stille i en story.
 
 
+## Avklaring av de tre åpne punktene fra Story 4.3 (2026-12-11)
+
+Gjort ved gjennomgang av `main` etter #58. Dette er en oversikt over faktisk status. **Ingen av de tre punktene er vedtatt:** de er forslag fra KI-agenten i Elias' økt, støttet av Lars 2026-12-12 (kommentar på #67) og Sebastian 2026-12-13 (B5–B7, kommentar på #67); Elias' bekreftelse gjenstår forutsatt gruppebekreftelse og at vedtatte krav ikke brytes. De regnes som vedtatt først når gruppen har bekreftet (arkitektur: Elias; Lars og Sebastian), og bekreftelsen føres i Story 4.3 med dato og navn. Forutsatt bekreftelse blokkerer ingen av dem at 4.3 settes til `done`; det som gjenstår for 4.3, er AC7 (manuell `TEKNISK-03` mot ekte modell).
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-4-3-robusthet-mot-ubetrodd-innhold-og-prompt-injection.md`
+  summary: Grense for utpakket størrelse på `.docx` (zip-bombe).
+  evidence: `spec-docx-utpakket-grense.md` er `done` og på `main`: `MAX_DOCX_UNPACKED_BYTES` (50 MiB), `MAX_DOCX_TAGS` (300 000) og `MAX_DOCX_MARKUP` i `shared/grenser.ts`, kontrollert i `server/adapters/tekstuttrekk/utpakket-grense.ts` med `DOCUMENT_UNREADABLE`. Testet i `tests/server/tekstuttrekk-grense.test.ts`.
+  status: Løst for `.docx`. Restpunkt: PDF har ingen tilsvarende minnegrense (se punktet om `AbortSignal` under). Grenseverdiene er forslag fra specen; bekreftelse fra arkitektureier (Elias) er ikke ført.
+- source_spec: `_bmad-output/implementation-artifacts/spec-3-2-aktivitetsforslag-med-feltstatus-og-verifiserte-kildeutdrag.md`
+  summary: Grense for antall forslag, kildeutdrag og verdilengde i `behandleSvar`.
+  evidence: Målt 2026-12-07: under 0,4 s på 200 forslag mot en tekst på `MAX_TEXT_CHARS`. Svarlengden er allerede begrenset av `max_tokens` i `server/adapters/anthropic/index.ts`.
+  status: Vedtatt av gruppen 2026-12-14: ingen egen grense i v1, siden `max_tokens` setter taket og målt tid er lav; innføres en grense, krever den grenseverdi og feilkode via `bmad-correct-course`.
+- source_spec: `_bmad-output/implementation-artifacts/spec-3-1-demo-modus-med-fiktive-testdokumenter-og-demo-svar.md`
+  summary: `TextExtractor.trekkUt` tar ikke `AbortSignal`.
+  evidence: `trekkUt(bytes, format)` i `server/core/ports.ts` har fortsatt ingen signal; verken `unpdf` eller mammoth får et. Fristen på 120 s gir likevel `ANALYSIS_TIMEOUT` også under uttrekket, og sperren holdes til uttrekket er ferdig (Story 4.2).
+  status: Vedtatt av gruppen 2026-12-14 som akseptert restrisiko i v1: et hengende uttrekk kan ikke avbrytes og krever omstart. Står til etter v1; uttrekkstid for en stor PDF er ikke målt.
+
 ## Intern UX-observasjon fra Safari-gjennomgangen (2026-12-12): mulig v2-forbedring
 
 **Skille:** dette er en *intern UX-observasjon* fra Elias under den interne Safari-stikkprøven (`docs/testplan/safari-stikkprove-2026-12-12.md`). Den er **ikke** et funn fra de eksterne brukertestene (SM-1, C-5, SM-4) og skal ikke føres sammen med dem. Funn fra de eksterne testene føres i sine egne dokumenter. Ingen brukertest har prøvd forslaget.
@@ -415,3 +438,25 @@
 ## Deferred from: intern pilot, F7 ved 800 px (2026-12-13)
 
 - Det lukkede kategorivalget kutter lange navn når F7 har tre soner ved ca. 800 px (sonen er 223 px). Listen viser hele navnet. En retting krever annet soneoppsett (low). Eier av vurderingen: Sebastian.
+
+## Interne UX-observasjoner fra intern pilot (2026-12-13): kjente begrensninger i v1
+
+**Skille:** dette er *interne* observasjoner fra Elias' pilot i Safari på macOS 13.12 (`docs/testplan/intern-pilot-2026-12-13.md`). De er **ikke** funn fra de eksterne brukertestene (SM-1, C-5, SM-4) og er ikke ført sammen med dem. Funksjons- og designfrys gjelder: produktkoden er ikke endret. Ingen av dem er reprodusert eller undersøkt av KI-agenten; i hvilken visning de ble sett, og vindusbredden, er ikke notert.
+
+- source_spec: `docs/testplan/intern-pilot-2026-12-13.md`
+  summary: Kalender-popoveren (datovelgeren) under **Sluttdato** klippes mot høyre kant av midtkolonnen. Neste-måned-pilen og feilmeldingen «sluttdato er før startdato» blir delvis skjult (medium, intern observasjon).
+  evidence: Rapportert av Elias 13.12 i Safari/macOS. Rettes ikke i denne PR-en (funksjonsfrys). **Kandidat-retting finnes i PR #64** (draft, commit `0a29262`, `client/src/analyse/Gjennomgang.css`; målt i Edge headless, ikke i Safari). Gruppen avgjør om den tas inn; Sebastian vurderer.
+  status: Åpen; kandidat-retting i #64, ikke merget, ikke verifisert i Safari.
+- source_spec: `docs/testplan/intern-pilot-2026-12-13.md`
+  summary: Kategori-feltet klipper teksten «U – Utdanning og trening». Observert visning var «U – Utdanning og trenir» (low, intern observasjon).
+  evidence: Rapportert av Elias 13.12 i Safari/macOS. Feltet er en innebygd `<select>` (`client/src/aktivitet/felter/Kategorifelt.tsx`). Samme kandidat-retting i PR #64 (`0a29262`); ved 800 px kuttes det lukkede valget fortsatt (sonen er 223 px), se #64s egen «Deferred from: intern pilot, F7 ved 800 px».
+  status: Åpen; kandidat-retting i #64, ikke merget, ikke verifisert i Safari.
+
+## Funn fra ekstern brukertest (2026-12-13): installasjonsterskel (C-5)
+
+**Skille:** dette er et funn fra den *eksterne* C-5-testen med Deltaker 2 (`docs/testplan/c5-resultat-2026-12-13.md`), og er ikke ført sammen med de interne observasjonene over eller med SM-1 (som ga 0 funn).
+
+- source_spec: `docs/testplan/c5-resultat-2026-12-13.md`
+  summary: En ekstern deltaker uten erfaring med programmering og terminal trengte hjelp til det tekniske oppsettet (`npm ci` virket stillestående, vanskelig å finne prosjektmappen og testdokumentene på Windows, første analyse startet i vanlig modus uten modellkonfigurasjon) og opplevde README som vanskelig å lese. Etter korrekt oppstart med `npm run demo` gjennomførte deltakeren kjerneflyten selvstendig (medium: C-5-kravet «bare README» er ikke oppfylt).
+  evidence: Elias' rapport og rånotat 13.12 (ikke et verifisert ordrett sitat). README-versjonen og om klonen var ren er ikke notert; `README.md` på `main` mangler `git clone` og filplassering, som #30 og #74 har. Ingen kodeendring under funksjonsfrysen. Forslag til README-forbedringer og om C-5 skal gjentas på sluttbygget står i resultatfilen, avsnitt 4, og avgjøres av Lars og gruppen.
+  status: Åpen; avventer gruppebeslutning.
