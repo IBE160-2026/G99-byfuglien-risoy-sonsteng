@@ -334,13 +334,12 @@ describe('F1: kalenderår', () => {
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 
-  it('når og viser 1999 og 2100', async () => {
+  // One test per end of the range: each year step renders the whole app, and both
+  // walks together (128 steps) passed the 5 s limit when the suite ran in parallel.
+  it.each([1999, 2100])('når og viser %i', async (ar) => {
     await start();
-    ga(1999);
-    expect(screen.getByRole('application', { name: 'Årshjul 1999' })).toBeTruthy();
-    expect(maneder()).toHaveLength(12);
-    ga(2100);
-    expect(screen.getByRole('application', { name: 'Årshjul 2100' })).toBeTruthy();
+    ga(ar);
+    expect(screen.getByRole('application', { name: `Årshjul ${ar}` })).toBeTruthy();
     expect(maneder()).toHaveLength(12);
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
