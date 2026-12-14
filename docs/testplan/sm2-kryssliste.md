@@ -512,3 +512,7 @@ Miljø: Microsoft Edge 158.0.4370.61 (64-bit), Chromium 158.0.8127.108, Windows 
 - Flere code reviews har KI-triage uten menneskelige bekreftelser; kodeendringene i #89 hadde ikke menneskelig review da de ble loggført.
 - `c692b5f` ble pushet etter en testkjøring med to tidsavbrudd.
 - Full testkjøring med standardoppsett gir tidsavbrudd under last på testmaskinen; grønn med to arbeidere (§10.19).
+
+### 10.21 Elias' målrettede Safari-retest på `31581b5` (14.12 kl. 19.32)
+
+Safari 18.6, macOS 13.7.8. Elias prøvde datovelgeren, også i gjennomgangsvisningen med TEST-01: bestått målrettet manuell stikkprøve, ingen avvik og ingen anbefalte rettinger. Meddelt av Lars, ført av KI. Resultatet gjenbrukes på sluttversjonen så lenge `client/` og `shared/` er uendret (samle-PR #94 `b664396` har identisk produktkode). Manuell retest av datovelgeren i Edge eller Chrome, navnet og meldingstekstene på `31581b5` er ikke dekket av dette.
