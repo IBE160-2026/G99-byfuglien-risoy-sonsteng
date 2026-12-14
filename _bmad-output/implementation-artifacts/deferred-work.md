@@ -452,6 +452,13 @@ Gjort ved gjennomgang av `main` etter #58. Dette er en oversikt over faktisk sta
 - Det lukkede kategorivalget kutter lange navn når F7 har tre soner ved ca. 800 px (sonen er 223 px). Listen viser hele navnet. En retting krever annet soneoppsett (low). Eier av vurderingen: Sebastian.
 
 
+
+## Deferred from: code review of spec-4-1-analysere-dokument-med-anthropic-sprakmodellen.md (2026-12-14)
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-4-1-analysere-dokument-med-anthropic-sprakmodellen.md`
+  summary: Instruksjonen har ingen regel for gjentakende aktiviteter, avlyste eller historiske datoer eller tabellrader delt over linjer (maybe-false; ikke målt).
+  evidence: `prompts/analyse/`. En endring krever ny eval-kjøring, og nye betalte kjøringer er ikke godkjent.
+
 ## Interne UX-observasjoner fra intern pilot (2026-12-13): kjente begrensninger i v1
 
 **Skille:** dette er *interne* observasjoner fra Elias' pilot i Safari på macOS 13.12 (`docs/testplan/intern-pilot-2026-12-13.md`). De er **ikke** funn fra de eksterne brukertestene (SM-1, C-5, SM-4) og er ikke ført sammen med dem. Funksjons- og designfrys gjelder: produktkoden er ikke endret. Ingen av dem er reprodusert eller undersøkt av KI-agenten; i hvilken visning de ble sett, og vindusbredden, er ikke notert.
@@ -478,4 +485,5 @@ Gjort ved gjennomgang av `main` etter #58. Dette er en oversikt over faktisk sta
 - source_spec: `_bmad-output/implementation-artifacts/spec-4-1-analysere-dokument-med-anthropic-sprakmodellen.md`
   summary: Instruksjonen har ingen regel for gjentakende aktiviteter, avlyste eller historiske datoer eller tabellrader delt over linjer (maybe-false; ikke målt).
   evidence: `prompts/analyse/`. En endring krever ny eval-kjøring, og nye betalte kjøringer er ikke godkjent.
+
 
