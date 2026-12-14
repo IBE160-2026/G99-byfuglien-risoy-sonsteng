@@ -2,7 +2,7 @@
 
 - **Deltakere:** Elias Wahlquist Sønsteng (ikke til stede under arbeidet)
 - **KI-verktøy:** Claude Code (Claude Sonnet 5.5), én tråd uten underagenter
-- **Kontrollert av:** IKKE KONTROLLERT — skal kontrolleres og signeres av et annet gruppemedlem enn Elias før PR-en godkjennes
+- **Kontrollert av:** Lars Tellef Risøy, 14.12.2026 (se «Menneskelig kontroll» nederst)
 
 ## Oppgave
 
@@ -72,7 +72,7 @@ prøveintegrere hele kodebasen og tette testhull i Epic 4 mens Elias var borte.
 ## Hva KI leverte
 
 - `main` flettet inn i #16, #32, #34, #35 og #37; konflikter i `deferred-work.md`
-  og `sprint-status.yaml` løst. Ingen PR merget.
+  og `sprint-status.yaml` løst. Ingen PR merget av KI-en.
 - `ace2816` (#35): tester for testhullene fra Lars' review, retting av
   «[object Object]» i fasitmeldingen (`scripts/eval/fasit.ts`) og «Annet» hentet
   fra `shared/` (`scripts/eval/feltvurdering.ts`).
@@ -107,3 +107,9 @@ Ikke testet: nettleser, skjermleser, Windows, kall mot ekte språkmodell.
   (reprodusert med midlertidig test). 2.x mangler `2806fb1` fra #17.
 - Integrasjonsworktreen ble lagt i øktens scratchpad-mappe, ikke i
   `/tmp/sambandet-integrasjon`.
+
+## Menneskelig kontroll 14.12.2026
+
+Godkjent med presisering. «Ingen PR merget» er presisert til «Ingen PR merget av KI-en». Menneskelig gjennomgang var ikke utført da økten ble loggført; utsagnene om det står som historikk.
+
+Kontrollen gjelder loggens innhold, beslutninger, dokumenterte resultater, begrensninger og prosessavvik, støttet av KI-assistert gjennomgang (ChatGPT og Claude Code) og maskinell konsistenskontroll. Lars har ikke selv sammenlignet alle prompter mot Elias' originale samtalehistorikk eller gjentatt de historiske testkjøringene. Kontrollen er ingen PR-godkjenning og ingen godkjenning av uutførte tester. Ført inn av KI-agent etter Lars' instruks.

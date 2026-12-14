@@ -115,3 +115,8 @@ Avvik fra prompten, begrunnet:
 ## Oppdatering 13.12.2026
 
 Etter Lars' støtte (kommentar på #67, 12.12) er ordlyden i `deferred-work.md` og spec 4.3 skjerpet i Elias' økt med Claude Code (Claude Sonnet 5.5): de tre punktene står nå som «foreslått, ikke vedtatt» med Lars' støtte og hans to presiseringer, og en tabell i spec 4.3 viser at gruppebekreftelse ikke er gitt (Elias, Sebastian og Lars bekrefter i #67 eller fører navn og dato i specen). Doble `status:`-linjer i `deferred-work.md` er rettet (den eldre linjen heter nå `historikk:`), og `sprint-status.yaml` er flettet med #61 (3-7b `review`, 3-8 `review`). Ingen kodeendring. Loggen er fortsatt **ikke kontrollert**.
+
+## Tillegg 14.12.2026 (etter økten)
+
+- **Restrisikoene** var foreslått, ikke vedtatt, da økten ble loggført. Senere: Lars støttet dem 12.12 og Sebastian 13.12 (kommentarer på #67). Gruppebekreftelsen ble ført på #67 14.12.2026; Elias' bekreftelse der er gjengitt av Lars, ikke postet av Elias selv.
+- **Status for 3.7b** (`backlog` → `review` i sprint-status, `in-progress` → `review` i specen, commit `0976f52`) ble satt direkte av KI-agenten under kryssjekken. Det er ikke dokumentert at noen BMAD-workflow ble kjørt for endringen. Det er et prosessavvik mot regelen om at statusene settes av workflowene.
