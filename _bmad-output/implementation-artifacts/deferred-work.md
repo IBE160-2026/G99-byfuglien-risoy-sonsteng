@@ -415,3 +415,25 @@
 ## Deferred from: intern pilot, F7 ved 800 px (2026-12-13)
 
 - Det lukkede kategorivalget kutter lange navn når F7 har tre soner ved ca. 800 px (sonen er 223 px). Listen viser hele navnet. En retting krever annet soneoppsett (low). Eier av vurderingen: Sebastian.
+
+## Interne UX-observasjoner fra intern pilot (2026-12-13): kjente begrensninger i v1
+
+**Skille:** dette er *interne* observasjoner fra Elias' pilot i Safari på macOS 13.12 (`docs/testplan/intern-pilot-2026-12-13.md`). De er **ikke** funn fra de eksterne brukertestene (SM-1, C-5, SM-4) og er ikke ført sammen med dem. Funksjons- og designfrys gjelder: produktkoden er ikke endret. Ingen av dem er reprodusert eller undersøkt av KI-agenten; i hvilken visning de ble sett, og vindusbredden, er ikke notert.
+
+- source_spec: `docs/testplan/intern-pilot-2026-12-13.md`
+  summary: Kalender-popoveren (datovelgeren) under **Sluttdato** klippes mot høyre kant av midtkolonnen. Neste-måned-pilen og feilmeldingen «sluttdato er før startdato» blir delvis skjult (medium, intern observasjon).
+  evidence: Rapportert av Elias 13.12 i Safari/macOS. Rettes ikke i denne PR-en (funksjonsfrys). **Kandidat-retting finnes i PR #64** (draft, commit `0a29262`, `client/src/analyse/Gjennomgang.css`; målt i Edge headless, ikke i Safari). Gruppen avgjør om den tas inn; Sebastian vurderer.
+  status: Åpen; kandidat-retting i #64, ikke merget, ikke verifisert i Safari.
+- source_spec: `docs/testplan/intern-pilot-2026-12-13.md`
+  summary: Kategori-feltet klipper teksten «U – Utdanning og trening». Observert visning var «U – Utdanning og trenir» (low, intern observasjon).
+  evidence: Rapportert av Elias 13.12 i Safari/macOS. Feltet er en innebygd `<select>` (`client/src/aktivitet/felter/Kategorifelt.tsx`). Samme kandidat-retting i PR #64 (`0a29262`); ved 800 px kuttes det lukkede valget fortsatt (sonen er 223 px), se #64s egen «Deferred from: intern pilot, F7 ved 800 px».
+  status: Åpen; kandidat-retting i #64, ikke merget, ikke verifisert i Safari.
+
+## Funn fra ekstern brukertest (2026-12-13): installasjonsterskel (C-5)
+
+**Skille:** dette er et funn fra den *eksterne* C-5-testen med Deltaker 2 (`docs/testplan/c5-resultat-2026-12-13.md`), og er ikke ført sammen med de interne observasjonene over eller med SM-1 (som ga 0 funn).
+
+- source_spec: `docs/testplan/c5-resultat-2026-12-13.md`
+  summary: En ekstern deltaker uten erfaring med programmering og terminal trengte hjelp til det tekniske oppsettet (`npm ci` virket stillestående, vanskelig å finne prosjektmappen og testdokumentene på Windows, første analyse startet i vanlig modus uten modellkonfigurasjon) og opplevde README som vanskelig å lese. Etter korrekt oppstart med `npm run demo` gjennomførte deltakeren kjerneflyten selvstendig (medium: C-5-kravet «bare README» er ikke oppfylt).
+  evidence: Elias' rapport og rånotat 13.12 (ikke et verifisert ordrett sitat). README-versjonen og om klonen var ren er ikke notert; `README.md` på `main` mangler `git clone` og filplassering, som #30 og #74 har. Ingen kodeendring under funksjonsfrysen. Forslag til README-forbedringer og om C-5 skal gjentas på sluttbygget står i resultatfilen, avsnitt 4, og avgjøres av Lars og gruppen.
+  status: Åpen; avventer gruppebeslutning.
