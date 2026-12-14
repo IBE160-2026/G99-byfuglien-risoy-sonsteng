@@ -382,3 +382,8 @@ Ingen kravstatus er endret. Se Review Findings i specene (PR #87).
 
 - Menneskelig observert: markeringer, kildeutdrag, redigering av et felt, utvalg av forslag og uendret årshjul etter forkasting. **Ikke** prøvd: lagring og fullføring av forslag fra ekte modell.
 - Gjelder Story 4.1 (F7 i vanlig modus) og 4.3 AC7. Ingen kravstatus i §4 er endret. 4.1/4.2 venter på Elias' bekreftelse; 4.3 AC7 mangler README-oppføringen på `main`.
+
+### 10.11 Sluttkandidat `4087dc5` (14.12, gjelder foran 10.6–10.8 for testresultat og NFR-6)
+
+- Full Vitest 2657 av 2657, typecheck og build OK, sensorprøve i Chrome 16/16 (koordinerende KI-økt).
+- **NFR-6:** 30 av 30 under 1 s på nettstrøm, se `nfr6-formell-maling-2026-12-14.md`. Menneskelig vurdering gjenstår; NFR-6 endrer ikke status før den er gjort.
