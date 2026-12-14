@@ -72,7 +72,7 @@ Testplanen avsnitt 8. Generert 2026-12-08 fra `epics.md`, `sprint-status.yaml` o
 | C-2 | Én ekstern språkmodell, valg begrunnet i arkitekturen | 4.1, 4.4 | Oppfylt (automatisk) | |
 | C-3 | Bare dokumenttekst, kategorikontekst og instruksjoner sendes | 3.1, 3.3a, 4.1, 4.3 | Oppfylt (automatisk) | |
 | C-4 | Hemmeligheter utenfor Git | 1.1, 3.9*, 4.1, 4.4 | Oppfylt (automatisk) | |
-| C-5 | Kjørbar lokalt etter README; ekstern person gjennomfører kjerneflyten | 3.1, 3.9* | Avvik (forsøk 13.12), se §9 | |
+| C-5 | Kjørbar lokalt etter README; ekstern person gjennomfører kjerneflyten | 3.1, 3.9* | Oppfylt (menneske), med forbehold, se §10.24 | |
 | C-6 | Lokal enkeltbrukerløsning uten innlogging | 1.1 | Oppfylt (automatisk) | |
 | C-7 | Dokument, tekst og kildeutdrag lagres ikke | 3.3a, 3.7a, 3.7b | Oppfylt (automatisk) | |
 | C-8 | Brukergrensesnitt på norsk bokmål | 1.1 | Krever menneske | |
@@ -524,3 +524,9 @@ Lars Tellef Risøy har godkjent produktfrys, de dokumenterte ikke-kritiske resta
 ### 10.23 SM-4 avsluttet (14.12)
 
 Lars Tellef Risøy har godkjent SM-4 som gjennomført og evaluert: tidsbruken var 61,8 % lavere og antall registrerte feil 47,1 % lavere med Sambandet (§10.20, `sm4-resultat-2026-12-14.md`). Lars aksepterer metodebegrensningene, den skjønnsmessige matchingen og at opptellingen ikke er uavhengig etterprøvd mot råfilene. KI har kontrollert at summene stemmer med fasiten og tellereglene. Resultatet støtter hypotesen om kortere tidsbruk uten flere feil **i denne testen**, og skal ikke generaliseres utover testgrunnlaget. Ingen flere kontroller eller tester.
+
+### 10.24 C-5 retest (14.12)
+
+Se `c5-retest-resultat-2026-12-14.md`: ekstern person gjennomførte 9/9 steg selvstendig etter README på 12 minutter. **C-5 settes til oppfylt med forbehold:** samme deltaker som i forsøk 1, og eksakt SHA og API-konfigurasjon er ikke avklart. Demo-modus leser ikke `.env`. Forsøk 1 står som ikke oppfylt i historikken. Dette erstatter C-5-statusen i §10.20 og §10.22.
+
+**Sum nå:** 43 oppfylt, 5 delvis (FR-13, FR-21, NFR-4, NFR-8, C-8), 0 ikke oppfylt.

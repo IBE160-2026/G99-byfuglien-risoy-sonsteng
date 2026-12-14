@@ -56,3 +56,15 @@ Ingen tester kjørt lokalt. CI på `main` etter merge av #15 var grønn.
 
 Oppføringen ble kontrollert 5.12. Den er
 holdt kort; detaljene står i sesjonsloggen for økten.
+
+## Elias' kontroll (14.12.2026)
+
+Ordrett fra e-post 14.12.2026 kl. 19.36, meddelt av Lars Tellef Risøy og ført av KI. Lars' innholdskontroll fra 05.12 står uendret.
+
+> Jeg har personlig lest og kontrollert KI-loggen «2026-12-03 – Avslutning og overlevering» på #19, med støtte fra ChatGPT.
+>
+> Godkjent. Jeg finner ingen misvisende opplysninger eller vesentlige mangler. Historiske testresultater og originalprompten er ikke uavhengig etterprøvd.
+>
+> Du har min tillatelse til å dokumentere kontrollen med dato 14.12.2026. Bevar din opprinnelige innholdskontroll fra 05.12.
+>
+> Jeg ser at #19 allerede er merget.
