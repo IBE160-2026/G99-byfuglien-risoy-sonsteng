@@ -165,8 +165,12 @@ describe('F3 → «Rediger»', () => {
     expect(fireEvent.keyDown(rediger(), { key: 'Enter', repeat: true })).toBe(false);
   });
 
-  it('datovelgeren åpner på vist måned', () => {
+  it('datovelgeren åpner på aktivitetens dato, og på vist måned når feltet tømmes', () => {
     apneSkjema([{ ...kurs, startdato: '2026-07-01', sluttdato: '2026-07-01' }]);
+    fireEvent.click(knapp('Åpne datovelger for startdato'));
+    expect(dialog().querySelector('.datovelger')!.textContent).toMatch(/juli 2026/i);
+    fireEvent.click(knapp('Åpne datovelger for startdato'));
+    fireEvent.change(within(dialog()).getByLabelText(/^Startdato/), { target: { value: '' } });
     fireEvent.click(knapp('Åpne datovelger for startdato'));
     expect(dialog().querySelector('.datovelger')!.textContent).toMatch(/mars 2026/i);
   });

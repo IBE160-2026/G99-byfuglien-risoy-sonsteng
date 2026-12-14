@@ -138,6 +138,7 @@ flowchart LR
 
 - «Ny aktivitet» og «Last opp dokument» står i toppfeltet i både F1 og F2 (FR-1, FR-15).
 - «Ny aktivitet» fra F2: datovelgeren åpner på måneden som vises, men ingen dato er forhåndsutfylt.
+- Datovelgeren (F4 og F7): har feltet en gyldig dato, åpner den på datoens måned og år med fokus på datoen, ikke forhåndsvalgt; med tomt eller ugyldig felt gjelder reglene ellers (endret 14.12.2026: muntlig godkjent av Sebastian 14.12, meddelt av Lars).
 - Mens en gjennomgang er aktiv, er «Last opp dokument» synlig, men utilgjengelig, med synlig forklaring og vei tilbake til gjennomgangen (UJ-1 E8).
 
 ### Gjennomgangsindikator

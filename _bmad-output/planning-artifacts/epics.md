@@ -170,7 +170,7 @@ Dette dokumentet bryter ned kravene i PRD-en, UX-spesifikasjonen (DESIGN.md + EX
 **F3–F5 Aktivitetsdetaljer, skjema, sletting**
 
 - UX-DR23: F3 lesevisning: alle felt, kategori «Ø – Øvelser og oppdrag», merknader med avsnitt som ren tekst, «Rediger», «Slett», «Lukk»; ingen KI-opprinnelse.
-- UX-DR24: F4 skjema: «Tittel» får innledende fokus; ingen dato forhåndsutfylt; fra F2 åpner datovelgeren på vist måned; «Lagre» alltid aktiverbar; lagringsfeil øverst i modalen med verdiene beholdt; «Forkaste endringene?» i samme modal med «Fortsett redigeringen» som trygt standardvalg; uten endringer lukkes direkte.
+- UX-DR24: F4 skjema: «Tittel» får innledende fokus; ingen dato forhåndsutfylt; fra F2 åpner datovelgeren på vist måned når feltet ikke har en gyldig dato, ellers på datoens måned (endret 14.12.2026: muntlig godkjent av Sebastian 14.12, meddelt av Lars); «Lagre» alltid aktiverbar; lagringsfeil øverst i modalen med verdiene beholdt; «Forkaste endringene?» i samme modal med «Fortsett redigeringen» som trygt standardvalg; uten endringer lukkes direkte.
 - UX-DR25: F5 bekreftelse i samme modal: «Slette aktiviteten? «‹Tittel›» (dd.mm.åååå) fjernes fra planen. Slettingen kan ikke angres.»; «Avbryt» trygt og fremhevet; feil gir «Prøv igjen» som primær uten automatisk gjentakelse.
 - UX-DR26: Returregler og fokusretur etter lagring, redigering, avbrudd og sletting som i EXPERIENCE.md › Returregler og › Fokusretur, inkl. lenke «Gå til ‹måned år› →» når ny aktivitet ligger utenfor vist periode.
 
@@ -622,7 +622,7 @@ So that endringer som ikke står i noe dokument, kommer inn i planen og vises i 
 **When** brukeren skriver en dato som `24.03.2026`
 **Then** datoen godtas i formatet dd.mm.åååå og sendes til serveren som `2026-03-24`
 **And** feltet har også en datovelger som kan brukes med tastatur (piltaster mellom dager, Enter velger, Esc lukker bare datovelgeren og gir fokus tilbake til datovelgerknappen) og mus
-**And** datovelgeren åpner på inneværende måned uten forhåndsvalgt dato
+**And** har feltet en gyldig dato, åpner datovelgeren på datoens måned og år med fokus på datoen, også når intervallet er ugyldig; med tomt eller ugyldig felt åpner den på inneværende måned. Ingen dato er forhåndsvalgt (endret 14.12.2026: muntlig godkjent av Sebastian 14.12, meddelt av Lars)
 
 **Given** et datofelt med tekst som ikke er en ekte dato skrevet som dd.mm.åååå (for eksempel `2026-03-14`, `1.3.2026`, `24.3.2026` eller `30.02.2026`)
 **When** brukeren velger «Lagre»

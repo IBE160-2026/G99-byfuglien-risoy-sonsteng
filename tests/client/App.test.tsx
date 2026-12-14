@@ -679,8 +679,8 @@ describe('F2: «Ny aktivitet»', () => {
     expect(felt(/^Startdato/).value).toBe('');
     expect(felt(/^Sluttdato/).value).toBe('');
     for (const navn of ['startdato', 'sluttdato']) {
-      // Also when the field holds text.
-      fireEvent.change(felt(new RegExp(`^${navn}`, 'i')), { target: { value: '24.12.2026' } });
+      // Also when the field holds text that is not a date; a valid date decides the month instead (14.12).
+      fireEvent.change(felt(new RegExp(`^${navn}`, 'i')), { target: { value: '24.13.2026' } });
       fireEvent.click(knapp(`Åpne datovelger for ${navn}`));
       const velgeren = screen.getByRole('group', { name: `Datovelger for ${navn}` });
       expect(within(velgeren).getByText('Mars 2026')).toBeTruthy();
@@ -1503,13 +1503,14 @@ describe('F4: redigering fra visningene (Story 2.5)', () => {
     expect(hentinger()).toHaveLength(1);
   });
 
-  it('datovelgeren i redigeringen åpner på vist måned', async () => {
+  it('datovelgeren i redigeringen åpner på aktivitetens dato, ikke på vist måned', async () => {
     await startMedRedigering([{ ...aktivitet('2026-02-25', '2026-03-03'), tittel: 'Over skiftet' }]);
     fireEvent.click(maned(3));
     fireEvent.click(blokker('Over skiftet')[0]!);
     fireEvent.click(knapp('Rediger'));
     fireEvent.click(knapp('Åpne datovelger for startdato'));
-    expect(document.querySelector('.datovelger')!.textContent).toMatch(/mars 2026/i);
+    expect(document.querySelector('.datovelger')!.textContent).toMatch(/februar 2026/i);
+    expect(document.activeElement?.getAttribute('aria-label')).toBe('25. februar 2026');
   });
 });
 

@@ -309,7 +309,7 @@ describe('Datofelt med datovelger', () => {
     expect(datofelt().value).toBe('');
   });
 
-  it.each(['', '24.03.2026', 'tull'])(
+  it.each(['', 'tull', '30.02.2026'])(
     'åpner på inneværende måned uten forhåndsvalgt dato (feltet har «%s»)',
     (tekst) => {
       render(<ProveDatofelt start={tekst} />);
@@ -324,7 +324,7 @@ describe('Datofelt med datovelger', () => {
     },
   );
 
-  it.each(['', '24.12.2026', 'tull'])(
+  it.each(['', 'tull', '30.02.2026'])(
     'med startmåned åpner den på måneden uten forhåndsvalgt dato, med fokus på den 1. (feltet har «%s»)',
     (tekst) => {
       render(<ProveDatofelt start={tekst} startmaned={{ ar: 2026, maned: 3 }} />);
@@ -336,6 +336,25 @@ describe('Datofelt med datovelger', () => {
       expect(datofelt().value).toBe(tekst);
     },
   );
+
+  it.each([undefined, { ar: 2026, maned: 3 }])('med en gyldig dato i feltet åpner den på datoens måned og år, med fokus på datoen (startmåned %o)', (startmaned) => {
+    render(<ProveDatofelt start="17.08.2027" startmaned={startmaned} />);
+    apneVelger();
+    expect(screen.getByText('August 2027')).toBeTruthy();
+    expect(iFokus()).toBe('17. august 2027');
+    expect(velger()!.querySelector('[aria-selected="true"], [aria-pressed="true"]')).toBeNull();
+    expect(datofelt().value).toBe('17.08.2027');
+  });
+
+  it('følger en dato som er skrevet inn etter forrige åpning', () => {
+    render(<ProveDatofelt />);
+    apneVelger();
+    fireEvent.click(velgerknapp());
+    fireEvent.change(datofelt(), { target: { value: ' 05.01.2025 ' } });
+    apneVelger();
+    expect(screen.getByText('Januar 2025')).toBeTruthy();
+    expect(iFokus()).toBe('5. januar 2025');
+  });
 
   it('med startmåneden til «i dag» får dagen i dag fokus', () => {
     render(<ProveDatofelt startmaned={{ ar: 2026, maned: 12 }} />);
