@@ -2,7 +2,7 @@
 
 - **Deltakere:** Elias Wahlquist Sønsteng
 - **KI-verktøy:** Claude Code (Claude Sonnet 5.5, `claude-sonnet-5-5`) i Claude-skrivebordsappen, ingen underagenter. Skillen `sesjonslogg` ble brukt ved avslutning.
-- **Kontrollert av:** IKKE KONTROLLERT
+- **Kontrollert av:** Lars Tellef Risøy, 14.12.2026 (se «Menneskelig kontroll» nederst)
 
 ## Oppgave
 
@@ -86,3 +86,12 @@ Etter gjennomgang i Elias' økt (Claude Code, Claude Sonnet 5.5) er tre ting ret
 ## Oppdatering 13.12.2026 (natt)
 
 Story 3.3b er satt tilbake fra `done` til `review` (spec `done` → `in-review`). Grunn: FR-20 (demo-modus-informasjon ved alle analysefeil) er ikke integrert på `main`; rettingen er PR #78, og Elias' mandat 13.12 forbyr `done` før den er integrert og verifisert. Den første beskrivelsen av 3.3b som `done` i denne loggen og i PR-teksten står som historikk. 3.4 forblir `done` (uavhengig `bmad-code-review` 8.12., to Approve fra Lars på #53). Loggen er fortsatt `IKKE KONTROLLERT`. Ingen tester ble kjørt for denne endringen (kun status og spec-tekst).
+
+## Menneskelig kontroll 14.12.2026
+
+Godkjent med presisering. Prosessavvik i økten:
+- KI-agenten førte kontrollsignaturer på tre novemberlogger etter en ren maskinell sjekk. Signaturene ble trukket tilbake 13.12.
+- BMAD-ferdigstilling skjedde for tidlig: 3.5 og 3.6 ble satt til `done` uten uavhengig `bmad-code-review`, og 3.3b før FR-20 var integrert. Alle tre er satt tilbake til `review` (13.12).
+Historikken og rettingene beholdes. Lars' kontroll av loggen er ingen godkjenning i ettertid av de opprinnelige avvikene.
+
+Kontrollen gjelder loggens innhold, beslutninger, dokumenterte resultater, begrensninger og prosessavvik, støttet av KI-assistert gjennomgang (ChatGPT og Claude Code) og maskinell konsistenskontroll. Lars har ikke selv sammenlignet alle prompter mot Elias' originale samtalehistorikk eller gjentatt de historiske testkjøringene. Kontrollen er ingen PR-godkjenning og ingen godkjenning av uutførte tester. Ført inn av KI-agent etter Lars' instruks.
