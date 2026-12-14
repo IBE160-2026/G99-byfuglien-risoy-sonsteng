@@ -71,7 +71,7 @@ export function Feltramme({ etikett, feil, sperretArsakId, varselId, onForlat, t
         {feil && <Feltmelding id={meldingId} feil={feil} />}
         {visKontroll && (
           <p className="felt-gruppe__kontrollmelding" id={kontrollId}>
-            {`? Kontroller: ${kontroll}`}
+            {`? ${kontroll}`}
           </p>
         )}
       </div>

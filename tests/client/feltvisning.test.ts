@@ -24,7 +24,7 @@ const GYLDIG: AktivitetFelter = {
   merknader: '',
 };
 const med = (endring: Partial<AktivitetFelter>) => ({ ...GYLDIG, ...endring });
-const FOR_SEN = { status: 'ugyldig', arsak: 'sluttdato er før startdato' };
+const FOR_SEN = { status: 'ugyldig', arsak: 'Sluttdato kan ikke være før startdato.' };
 const SERVER = { status: 'ugyldig', arsak: 'serverens årsak' } as const;
 
 describe('skjemarekkefølgen', () => {

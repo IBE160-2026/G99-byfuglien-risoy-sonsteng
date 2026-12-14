@@ -255,7 +255,7 @@ describe('ugyldig i skjemaet', () => {
     const oppsummering = dialog().querySelector<HTMLElement>('.feiloppsummering')!;
     expect(within(oppsummering).getAllByRole('link').map((a) => a.textContent)).toEqual([lenke]);
     expect(document.activeElement).toBe(felt(etikett));
-    expect(dialog().textContent).toContain('! Må rettes:');
+    expect(dialog().textContent).toMatch(/! (Manglende|Ugyldig|Sluttdato|Merknaden)/);
     expect(fetchMock).not.toHaveBeenCalled();
     expect(onPlanEndret).not.toHaveBeenCalled();
   });

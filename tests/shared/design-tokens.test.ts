@@ -147,6 +147,18 @@ describe('design tokens in global.css', () => {
     expect(rule('.button--secondary')).toContain('border-color: var(--color-secondary-line)');
     expect(rule('.button')).toContain('border: 2px solid');
   });
+
+  it('has the status tokens and button variants of Story 3.11 (UX-04, UX-06), built on tokens only', () => {
+    expect(cssVar('--color-status-approved-text')).toBe('#0F5C2E');
+    expect(cssVar('--color-status-rejected-text')).toBe('#9F141A');
+    expect(cssVar('--color-status-pending-text')).toBe('#525252');
+    const rule = (selector: string) =>
+      new RegExp(`${selector.replace(/[.-]/g, '\\$&')}\\s*\\{([^}]*)\\}`).exec(css)?.[1] ?? '';
+    expect(rule('.button--bekreft')).toContain('background: var(--color-status-approved-text)');
+    expect(rule('.button--bekreft')).toContain('color: var(--color-on-primary)');
+    expect(rule('.button--avvis')).toContain('color: var(--color-status-rejected-text)');
+    expect(rule('.button--avvis')).toContain('border-color: var(--color-status-rejected-text)');
+  });
 });
 
 describe('dependencies (AD-15)', () => {

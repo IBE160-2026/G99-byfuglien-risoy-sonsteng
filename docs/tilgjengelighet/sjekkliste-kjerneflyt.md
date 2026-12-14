@@ -6,6 +6,8 @@ Manuell sjekkliste for Story 3.10 (NFR-7, NFR-8). Akseptansekriteriene står i [
 
 Story 3.6–3.8 er på `main`. Kontrollene er gjennomført av Lars 11.12.2026; PR-en venter på Elias' review.
 
+> **Merknad 13.12.2026 (code review av Story 3.11):** Resultatene i denne listen gjelder bygget før Story 3.11. Ordlyden i F4-02, F4-05, F7-05, V-07, K-18, K-19 og P-08 («! Må rettes:», «? Kontroller:») er erstattet av nye feltmeldinger (UX-02), og statusfarger, knappene «Godkjenn»/«Avvis», fremdriftslinjen og den automatiske overgangen til F8 er nye. Ingen av disse er kontrollert her; se `story-3-11-manuell-testprotokoll.md` i `_bmad-output/implementation-artifacts/`. Historiske resultater er ikke endret.
+
 ## 1. Slik føres resultater
 
 - **Tomt felt betyr ikke kontrollert.**

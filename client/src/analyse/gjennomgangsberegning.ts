@@ -12,7 +12,7 @@
 import type { Aktivitetsforslag } from '../../../shared/api';
 import { erGyldigDato, formaterDato } from '../../../shared/dato';
 import { rensTekst } from '../../../shared/tekst';
-import { FELTNAVN, valider, type Feltfeil, type Feltnavn } from '../../../shared/valider';
+import { FELTNAVN, arsakUtenGrunn, valider, type Feltfeil, type Feltnavn } from '../../../shared/valider';
 import { SKJEMAREKKEFOLGE } from '../aktivitet/feltvisning';
 import type { Behandling, Forslagsredigering, GjennomgangTilstand } from './gjennomgangstilstand';
 
@@ -79,10 +79,10 @@ export function effektivStatus(ft: Forslagstilstand, felt: Feltnavn): Effektivst
   if (!erEndret(ft, felt)) {
     const { status } = ft.forslag[felt];
     if (status === 'usikker') return { status: 'usikker' };
-    if (status === 'manglende') return { status: 'manglende', arsak: '' };
+    if (status === 'manglende') return { status: 'manglende', arsak: arsakUtenGrunn(felt, 'manglende') };
     // A date that is not ISO is null in the state (#50), so valider() on its text may accept it; the status stays.
     // Other «ugyldig» fields are decided by valider(), so a dependent date is judged anew when the other is fixed.
-    if (status === 'ugyldig' && erDatofelt(felt) && ft.redigering.verdier[felt] === null) return { status: 'ugyldig', arsak: '' };
+    if (status === 'ugyldig' && erDatofelt(felt) && ft.redigering.verdier[felt] === null) return { status: 'ugyldig', arsak: arsakUtenGrunn(felt, 'ugyldig') };
   }
   return { status: 'ok' };
 }
@@ -146,6 +146,16 @@ export function hindertekst(ft: Forslagstilstand): string | null {
 export function nesteUbehandlede(t: Pick<GjennomgangTilstand, 'forslag' | 'behandling'>, fraId: number): number | undefined {
   const indeks = t.forslag.findIndex((f) => f.id === fraId);
   const ubehandlet = (f: Aktivitetsforslag) => (t.behandling[f.id] ?? 'ubehandlet') === 'ubehandlet';
+  return (t.forslag.slice(indeks + 1).find(ubehandlet) ?? t.forslag.find(ubehandlet))?.id;
+}
+
+/**
+ * «Neste» (P05): the next unprocessed suggestion after the given one, else the first unprocessed one,
+ * never the given one itself; undefined when no other is left.
+ */
+export function nesteAndreUbehandlede(t: Pick<GjennomgangTilstand, 'forslag' | 'behandling'>, fraId: number): number | undefined {
+  const indeks = t.forslag.findIndex((f) => f.id === fraId);
+  const ubehandlet = (f: Aktivitetsforslag) => f.id !== fraId && (t.behandling[f.id] ?? 'ubehandlet') === 'ubehandlet';
   return (t.forslag.slice(indeks + 1).find(ubehandlet) ?? t.forslag.find(ubehandlet))?.id;
 }
 
