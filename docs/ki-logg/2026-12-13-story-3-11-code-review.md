@@ -654,3 +654,10 @@ Elias Wahlquist Sønsteng har selv lest loggen, med støtte fra Claude og ChatGP
 - Endret etter at kontrollpakken ble laget 14.12 kl. 16.50 (prompt 15–16 og tillegg del 5–7 kan ha kommet til). Endringene er samlet i et eget tillegg til Elias; det er ikke bekreftet at han har lest det.
 - Kontrollen gjelder KI-loggen. Den er ingen PR-godkjenning, godkjenner ikke prosessavvik og er ingen teknisk testverifikasjon.
 - Ført inn av KI-agent etter instruks fra Lars, med Elias' skrivetillatelse meddelt av Lars.
+
+## Tilleggskontroll 14.12.2026
+
+- Elias bekreftet 14.12.2026 kl. 18.01 tilleggskontroll av versjonen på 647 linjer (SHA-256 begynner `5bc3ee29b810`), inkludert del 4–7, integreringskandidaten og prompt 15–16.
+- Safari-retesten er dokumentert i #90 (`c171c45`, 14.12.2026), som nevnt over.
+- **Refleksjonspunkt fra Elias (meddelt av Lars):** brukervennligheten i selve applikasjonen er en annen ting enn den tekniske terskelen for installasjon og oppstart, slik den opprinnelige C-5-testen viste.
+- De tidligere forbeholdene opprettholdes. Ført inn av KI-agent etter instruks fra Lars, med Elias' skrivetillatelse meddelt av Lars.
