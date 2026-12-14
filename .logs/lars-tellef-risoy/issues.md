@@ -337,3 +337,5 @@
 - [ ] 2026-12-13 [samlet-ferdigstilling-58-a1](968-2026-12-11-samlet-ferdigstilling-58-a1.md) — sensorkontroll (README, ren installasjon, demo) mot origin/main ikke fullført; avsluttende NFR-6 og SM-2 venter på sluttbygget
 - [ ] 2026-12-13 [samlet-ferdigstilling-58-a1](968-2026-12-11-samlet-ferdigstilling-58-a1.md) — Lars kontrollerer KI-loggutkastene (#77 og denne økten) før de committes; #77 merges etterpå
 - [ ] 2026-12-13 [samlet-ferdigstilling-58-a1](968-2026-12-11-samlet-ferdigstilling-58-a1.md) — sluttbygget: full testkjøring i eksklusivt vindu, sensorkontroll, NFR-6, SM-2, 4.2/4.3 til done (se kjøreinstruks i loggen)
+- [ ] 2026-12-14 [ux-polering-story-3-11](967-2026-12-11-21-15-00-ux-polering-story-3-11.md) — Story 3.11: Sebastian retester B6 og R1 på endelig #64 (erstatter A6/B3/B6/datovelger-punktet)
+- [ ] 2026-12-14 [ux-polering-story-3-11](967-2026-12-11-21-15-00-ux-polering-story-3-11.md) — 3.7b: Lars avgjør tre beslutningsfunn; øvrige patch-funn i #85 gjenstår; #86 reviewes og merges etter #64
