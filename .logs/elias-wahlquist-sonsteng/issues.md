@@ -178,3 +178,4 @@
 - [ ] 2026-12-14 [fridrift-logg4-og-logg9-10](975-2026-12-14-16-57-00-fridrift-logg4-og-logg9-10.md) — Safari-retest S1–S3 på kandidat 4087dc5 (instruks i docs/testplan/safari-og-c5-retest-2026-12-14-klargjoring.md); Elias utfører
 - [ ] 2026-12-14 [fridrift-logg4-og-logg9-10](975-2026-12-14-16-57-00-fridrift-logg4-og-logg9-10.md) — ny ekstern C-5: README kloner main, ikke kandidaten; trenger deltaker og avklaring med Lars
 - [ ] 2026-12-14 [fridrift-logg4-og-logg9-10](975-2026-12-14-16-57-00-fridrift-logg4-og-logg9-10.md) — A, B, C og E (#88, #85, #87, #19) ubesvart og ikke dokumentert
+- [ ] 2026-12-14 [c5-retest-samordning](974-2026-12-14-22-00-00-c5-retest-samordning.md) — Lars godkjenner kravvurdering for C-5 (oppfylt med forbehold); ikke gitt
