@@ -55,6 +55,7 @@ Likt for begge metoder, mot fasitarket:
 - Sebastian har selv testet Story 3.11 med TEST-01 og bør være observatør, ikke deltaker.
 - Telleregelen i fasitarket (U-rader holdes utenfor) bekreftes av Lars før første økt.
 - Noter commit appen kjøres på.
+- **Fra 14.12:** produktkoden er frosset på kandidat `4087dc5`. Kjør SM-4 på den (`npm ci`, `npm run demo`, som aldri leser `.env`) og før SHA-en i registreringen. Brukes en annen commit, føres det som avvik.
 
 ## Registrering
 
