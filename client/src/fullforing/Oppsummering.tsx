@@ -142,6 +142,8 @@ export function Oppsummering({ forslag, valgtAr, planFor, sisteMelding = null, o
     let avklaring = avklarFullforing(basis.current, utfall.aktiviteter, sendt);
     // Saved, but the choices were changed afterwards: the review must not end as if they were saved.
     if (avklaring === 'lagret' && JSON.stringify(sendt) !== JSON.stringify(kropp.aktiviteter)) avklaring = 'uavklart';
+    // Once unsettled, a later unchanged plan settles nothing: the activities may already be in the compared plan.
+    if (avklaring === 'ikke-funnet' && forsok.current?.maBekreftes) avklaring = 'uavklart';
     if (avklaring !== 'lagret') onPlanHentet?.(utfall.aktiviteter);
     if (avklaring === 'lagret') {
       forsok.current = null;
@@ -167,7 +169,7 @@ export function Oppsummering({ forslag, valgtAr, planFor, sisteMelding = null, o
     setTilstand({ fase: 'sender' });
     try {
       const tidligere = forsok.current;
-      forsok.current = { basis: basis.current, sendt: kropp.aktiviteter };
+      forsok.current = { basis: basis.current, sendt: kropp.aktiviteter, maBekreftes: tidligere?.maBekreftes };
       const utfall = await fullforKall(kropp);
       if (utfall.utfall === 'lagret') forsok.current = null;
       // This attempt saved nothing; an earlier unknown one still stands.

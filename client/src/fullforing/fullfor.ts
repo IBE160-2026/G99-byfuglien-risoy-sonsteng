@@ -61,6 +61,7 @@ export function bekreftetFeiltekst(feil: BekreftetFeil, sendte: readonly Gjennom
       return `forslag ${nr ?? indeks + 1}${navn.length ? ` (${navn.join(', ')})` : ''}`;
     });
     if (deler.length) tekst += ` Det gjelder ${deler.join(', ')}.`;
+    else if (tidligereUkjent && feil.message) tekst += ` ${feil.message}`;
   }
   return tekst;
 }

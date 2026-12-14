@@ -227,12 +227,12 @@ export function App({ klokke }: AppEgenskaper) {
     if (forkastinger > 0) lastOppRef.current?.focus();
   }, [forkastinger]);
 
-  // «Skjul» in F7 disappears when used; «Vis alle forslag» in the top bar takes the focus (fokusmal, Story 3.4).
   // F8 or F7 closed without a wheel to take the focus (NFR-7).
   useLayoutEffect(() => {
     if (utenHjul > 0) nyAktivitetRef.current?.focus();
   }, [utenHjul]);
 
+  // «Skjul» in F7 disappears when used; «Vis alle forslag» in the top bar takes the focus (fokusmal, Story 3.4).
   const fokusmal = gjennomgang?.fokusmal ?? null;
   useLayoutEffect(() => {
     if (fokusmal !== 'vis-alle') return;

@@ -448,3 +448,54 @@ describe('etter et forsøk med ukjent utfall (Story 3.7b, review 14.12)', () => 
     expect(document.activeElement).toBe(screen.getByRole('heading', { name: 'Oppsummering' }));
   });
 });
+
+describe('F8 åpnet på nytt etter «uavklart» (review av #86)', () => {
+  const tapt = () => Promise.reject(new TypeError('nett')) as unknown as Response;
+  const delt = () => [...planFor, akt('2', { tittel: 'Annen' })];
+
+  function visMedForsok() {
+    const usikkert = { current: null as import('../../../client/src/fullforing/Oppsummering').UsikkertForsok | null };
+    const element = (
+      <Oppsummering forslag={[f('godkjent', { tittel: 'A' })]} valgtAr={2026} planFor={planFor} usikkert={usikkert} onTilbake={vi.fn()} onFullfort={vi.fn()} onTilArshjulet={vi.fn()} />
+    );
+    return { apne: () => render(element) };
+  }
+
+  it('krever fortsatt bekreftelse, selv om planen er uendret siden sist', async () => {
+    falskApi((url) => (url === '/api/review/commit' ? tapt() : json(200, { aktiviteter: delt() })));
+    const { apne } = visMedForsok();
+    apne();
+    fireEvent.click(fullforKnapp());
+    await screen.findByRole('checkbox');
+    cleanup();
+    apne();
+    await waitFor(() => expect(screen.queryByText('Henter planen …')).toBeNull());
+    expect(screen.queryByText(/Aktivitetene finnes ikke i planen nå/)).toBeNull();
+    expect(screen.getByRole('checkbox')).toBeTruthy();
+    expect(fullforKnapp().getAttribute('aria-disabled')).toBe('true');
+    fireEvent.click(fullforKnapp());
+    expect(commitKall()).toHaveLength(1);
+  });
+
+  it('to vanlige avslag etter hverandre nevner ikke et tidligere forsøk', async () => {
+    falskApi(() => feil(500, 'STORE_WRITE_FAILED', 'x'));
+    vis([f('godkjent')]);
+    fireEvent.click(fullforKnapp());
+    await screen.findByRole('alert');
+    fireEvent.click(fullforKnapp());
+    await waitFor(() => expect(commitKall()).toHaveLength(2));
+    expect((await screen.findByRole('alert')).textContent).toContain('Ingen aktiviteter er lagret');
+    expect(screen.queryByText(/Et tidligere forsøk/)).toBeNull();
+  });
+
+  it('avvist forespørsel uten felttreff etter ukjent utfall viser også serverens melding', async () => {
+    let commit = 0;
+    falskApi((url) => (url === '/api/review/commit' ? (++commit === 1 ? tapt() : feil(400, 'VALIDATION_FAILED', 'Forespørselen ble avvist.')) : json(200, { aktiviteter: planFor })));
+    vis([f('godkjent')]);
+    fireEvent.click(fullforKnapp());
+    await screen.findByText(/Aktivitetene finnes ikke i planen nå/);
+    fireEvent.click(fullforKnapp());
+    expect(await screen.findByText(/Et tidligere forsøk kan likevel være lagret\..*Forespørselen ble avvist\./)).toBeTruthy();
+  });
+});
+
