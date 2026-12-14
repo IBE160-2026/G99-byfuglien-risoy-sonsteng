@@ -13,7 +13,6 @@
 import { createRef, useId, useState, type Ref } from 'react';
 import type { Feltnavn } from '../../../shared/valider';
 import { Feiloppsummering } from '../aktivitet/Feiloppsummering';
-import { SKJEMAREKKEFOLGE } from '../aktivitet/feltvisning';
 import { Kategorifelt } from '../aktivitet/felter/Kategorifelt';
 import { Merknadsfelt } from '../aktivitet/felter/Merknadsfelt';
 import { Tekstfelt } from '../aktivitet/felter/Tekstfelt';

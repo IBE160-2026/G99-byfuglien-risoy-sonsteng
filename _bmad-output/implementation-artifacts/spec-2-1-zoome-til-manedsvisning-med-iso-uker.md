@@ -166,7 +166,7 @@ Review 2026-12-04, tre lag (BH = Blind Hunter, EC = Edge Case Hunter, VG = Verif
 
 Code review 2026-12-06 (andre runde; `bmad-code-review`, fire lag som underagenter: Blind Hunter, Edge Case Hunter, Verification Gap, Acceptance Auditor; diff `origin/feat/1-5-opprette-aktivitet...HEAD`, 27 filer, ca. 3000 linjer). Verification Gap: ingen funn. Acceptance Auditor: ingen brudd på kriteriene eller matrisen.
 
-- [ ] [Review][Decision] Faste `em`-minstebredder i `Manedsnavigasjon.css` (9em, 8.5em fra 1440 px) er ikke CSS-variabler — «Farger, typografi og avstander bare via CSS-variablene i global.css» (AGENTS.md; spesifikasjonens «Bare CSS-variablene fra global.css»). Valg: godta `em` for tekstbredde, eller innføre token i `global.css` (UX-valg). [client/src/maned/Manedsnavigasjon.css:47-53]
+- [x] [Review][Decision] Faste `em`-minstebredder i `Manedsnavigasjon.css` (9em, 8.5em fra 1440 px) er ikke CSS-variabler — «Farger, typografi og avstander bare via CSS-variablene i global.css» (AGENTS.md; spesifikasjonens «Bare CSS-variablene fra global.css»). Valg: godta `em` for tekstbredde, eller innføre token i `global.css` (UX-valg). [client/src/maned/Manedsnavigasjon.css:47-53] **Avgjort 2026-12-13:** Sebastian Byfuglien (UX) godkjente de eksisterende `em`-breddene som dokumentert unntak i v1 (beslutning B4, kommentar på PR #64). Ingen kodeendring.
 - [x] [Review][Patch] Statusområdet («montert først, tekst etterpå») var kopiert i `App.tsx` og `Manedsrutenett.tsx`; flyttet til `client/src/felles/Statusomrade.tsx` og gjenbrukt [client/src/felles/Statusomrade.tsx]
 - [x] [Review][Patch] Den synlige «Valgt: ‹måned år›»-teksten under hjulet manglet [FORELØPIG]-merke i koden [client/src/arshjul/Arshjul.tsx]
 - [x] [Review][Patch] Spesifikasjonens `status` sto som `done` mens `sprint-status.yaml` har `review`, og manuelle kontroller og godkjenning fra annet gruppemedlem mangler; satt til `review`
@@ -230,3 +230,14 @@ Endrer levert atferd: lenken «Gå til ‹år›» fra Story 1.5 erstattes av «
 - NFR-6: visningsbytte under 1 s med testmengden i testplanen (OQ-10, åpen)
 
 Steg 7 (Lars 2026-12-07): valg 3, ferdig; workflowen er avsluttet. Status beholdes som `review`.
+
+### Review Findings (bmad-code-review 2026-12-12, statisk enkeltagent)
+
+Statisk gjennomgang av koden på `main` (`adf6149`) mot spesifikasjonen og akseptansekriteriene i `epics.md`, utført av én KI-agent i fersk kontekst. Dette er verken firelags-review eller uavhengig menneskelig review, og ingen nye tester eller manuelle kontroller er kjørt for denne storyen; eksisterende bevis er gjenbrukt. Sjekklisten `docs/tilgjengelighet/sjekkliste-kjerneflyt.md` finnes ikke på `main` og er ikke brukt.
+
+- [x] [Review][Decision] Åpen fra 2026-12-06 (B18): faste `em`-minstebredder i `Manedsnavigasjon.css` er ikke CSS-variabler (AGENTS.md: avstander bare via variablene i `global.css`). Valg: godta `em` for tekstbredde, eller innføre token (UX-valg). Ikke avgjort her. **Avgjort (B4, Sebastian Byfuglien, UX-ansvarlig, 2026-12-13; kommentar på PR #64):** eksisterende `em`-bredder beholdes som dokumentert unntak i v1. Ingen token innføres.
+- Akseptansekriteriene (klikk/Enter/Space til F2, ukeradene 49–53 m.fl., månedsnavigasjon og «Til årsvisning (2027)», tomt rutenett, «Ny aktivitet»-retur, «Gå til januar 2027 →», ingen API-kall) har automatiske tester og manuelt bevis (G1, G3 Edge/Chrome, G11, G8/G9 Narrator med notert merknad; `manuell-kontroll-pr27-29-2x.md`).
+- Gjenstår: G5-etterkontroll ved 1366 og 1440 px etter `403e3bb` (ikke utført), pilplassering (Lars' vilkår 2026-12-07), NFR-6/OQ-10 (`nfr6-sluttbetingelser.test.ts` finnes; manuell måling ikke notert).
+- Resultat: status uendret `review` (åpen decision-needed og åpne kontroller).
+
+`npm run typecheck` grønn. `npm test` på `adf6149`: 2520 grønne i andre kjøring (første kjøring hadde 8 feilede, ikke analysert; trolig belastning). Se KI-loggen `docs/ki-logg/2026-12-12-bmad-review-epic-2.md`. `done` settes ikke: prosjektets DoD krever også godkjent PR fra annet gruppemedlem og kontrollert KI-logg, som en statisk agent-review ikke kan gi.

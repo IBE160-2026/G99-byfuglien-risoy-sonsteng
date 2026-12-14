@@ -48,7 +48,7 @@ Besluttet av Lars Tellef Risøy 2026-12-03, for alle seks dokumentene. Erstatter
 
 Plassholderne «TEST-TLF-01», «TEST-INO-001» og «TEST-KOST-01» i TEST-01 er innhold i den godkjente ordren og er beholdt.
 
-### Avklaringspunkt med Elias: kontroll av fiktiv-merkingen
+### Kontroll av fiktiv-merkingen (avklart 2026-12-05, se «Rettet 2026-12-05»)
 
 Manifesttesten i Story 3.1 krever «FIKTIV» i teksten appen trekker ut. `mammoth` leser ikke topptekst, så testen avviser TEST-01, TEST-03 og TEKNISK-02 når de føres i manifestet. TEST-02 og TEST-04 består. TEKNISK-01 har ikke tekstlag og hører hjemme i `UNNTAK`. Akseptansekriteriet sier merket «i filnavnet … og i selve teksten»; om gjennomgående topptekst oppfyller det, må avklares. Verken test, kode eller kriterium er endret.
 
