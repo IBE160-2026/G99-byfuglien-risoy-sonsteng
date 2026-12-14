@@ -814,12 +814,12 @@ describe('3.5 review 2026-12-13: datovelger og museslipp i F7', () => {
     fireEvent.mouseDown(annet, { buttons: 1 });
     act(() => annet.focus());
     // Leaving the field with the button held must not move the content yet.
-    expect(within(feltgruppe('Tittel')).queryByText(/Må rettes/)).toBeNull();
+    expect(within(feltgruppe('Tittel')).queryByText(/Manglende tittel/)).toBeNull();
     fireEvent.mouseUp(annet);
     fireEvent.click(annet);
-    expect(within(feltgruppe('Tittel')).queryByText(/Må rettes/)).toBeNull();
+    expect(within(feltgruppe('Tittel')).queryByText(/Manglende tittel/)).toBeNull();
     await act(() => new Promise<void>((ferdig) => setTimeout(ferdig, 0)));
-    expect(within(feltgruppe('Tittel')).getByText(/Må rettes/)).toBeTruthy();
+    expect(within(feltgruppe('Tittel')).getByText(/Manglende tittel/)).toBeTruthy();
     expect(document.activeElement).toBe(annet);
   });
 });
