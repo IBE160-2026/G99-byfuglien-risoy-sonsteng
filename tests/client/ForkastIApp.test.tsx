@@ -1,7 +1,7 @@
 /**
  * Story 3.8: discarding the active review from F7. Fake /api answers, no network (AD-18).
  */
-import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { App } from '../../client/src/App';
 import type { Aktivitetsforslag } from '../../shared/api';
@@ -40,11 +40,15 @@ afterEach(() => {
 
 const knapp = (navn: string) => screen.getByRole('button', { name: navn });
 
-/** From the year view with 2027 chosen, through F6, to F7. */
-async function tilGjennomgangen() {
+/**
+ * From the year view, through F6, to F7. `forberedelse` runs in the year view
+ * before the upload, to choose another year or open a month (review 2026-12-13).
+ */
+async function tilGjennomgangen(forberedelse: () => void = () => {}) {
   render(<App klokke={() => new Date(2026, 10, 28, 12, 0)} />);
   await screen.findByRole('application');
-  const arFor = screen.getByRole('application').getAttribute('aria-label');
+  forberedelse();
+  const arFor = screen.queryByRole('application')?.getAttribute('aria-label') ?? null;
   fireEvent.click(knapp('Last opp dokument'));
   const fil = new File(['x'], 'FIKTIV_ordre.docx');
   fireEvent.change(document.querySelector('input[type="file"]')!, { target: { files: [fil] } });
@@ -102,6 +106,8 @@ describe('forkasting av gjennomgangen i appen', () => {
     expect(screen.queryByText(MELDING)).toBeNull();
     await act(async () => {});
     await forkast();
+    // The second discard also moves focus, not only the first.
+    expect(document.activeElement).toBe(knapp('Last opp dokument'));
     fireEvent.click(knapp('Lukk'));
     expect(screen.queryByText(MELDING)).toBeNull();
   });
@@ -127,5 +133,38 @@ describe('forkasting av gjennomgangen i appen', () => {
     fireEvent.click(await screen.findByRole('button', { name: 'Gå til gjennomgangen' }));
     await forkast();
     expect(screen.queryByText(/Gjennomgang pågår/)).toBeNull();
+  });
+
+  it('forkasting etter et annet kalenderår enn standard gir F1 i det året, ikke i klokkeåret', async () => {
+    const foregaendeAr = () =>
+      fireEvent.click(within(screen.getByRole('navigation', { name: 'Kalenderår' })).getAllByRole('button')[0]!);
+    const arFor = await tilGjennomgangen(foregaendeAr);
+    expect(arFor).toBe('Årshjul 2025');
+    await forkast();
+    expect((await screen.findByRole('application')).getAttribute('aria-label')).toBe('Årshjul 2025');
+  });
+
+  it('forkasting av en gjennomgang startet fra månedsvisningen (F2) gir årsvisning, ikke F2', async () => {
+    await tilGjennomgangen(() => {
+      fireEvent.click(within(screen.getByRole('application')).getAllByRole('button')[2]!);
+      expect(screen.getByRole('navigation', { name: 'Måned' })).toBeTruthy();
+    });
+    await forkast();
+    expect(await screen.findByRole('application')).toBeTruthy();
+    expect(screen.queryByRole('navigation', { name: 'Måned' })).toBeNull();
+    expect(screen.queryByText(/Gjennomgang pågår/)).toBeNull();
+  });
+
+  it('forkasting etter et besøk i en måned og tilbake: ingen måned står igjen som valgt på hjulet', async () => {
+    await tilGjennomgangen(() => {
+      fireEvent.click(within(screen.getByRole('application')).getAllByRole('button')[2]!);
+      fireEvent.click(screen.getByRole('button', { name: /^Til årsvisning/ }));
+      // Back in the year view with the month marked, as the visit left it.
+      expect(document.querySelector('[aria-label^="Valgt:"]')).not.toBeNull();
+    });
+    await forkast();
+    expect(await screen.findByRole('application')).toBeTruthy();
+    expect(document.querySelector('[aria-label^="Valgt:"]')).toBeNull();
+    expect(document.body.textContent).not.toMatch(/Valgt: /);
   });
 });
