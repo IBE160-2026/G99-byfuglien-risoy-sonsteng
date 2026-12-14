@@ -273,6 +273,7 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-2-3-dagsoversikt.md`
   summary: Radens tilgjengelige navn i dagsoversikten («tittel, fullt kategorinavn, periode») har ikke den synlige koden «[U]» og skilletegnet «·» (WCAG 2.5.3 «label in name»; low–medium). Samme sak som blokkenes navn i 2.2 (`spec-2-2-aktiviteter-i-manedsrutenettet.md`, åpen decision-needed); ikke ført som egen oppføring for 2.2 her.
   evidence: Funn fra Blind Hunter og Acceptance Auditor. Lars besluttet 2026-12-06 (B19/B20) at tilgjengelige navn for blokker (2.2) og rader (2.3) avklares samlet med Sebastian (UX), særlig forholdet mellom synlig tekst, kategorikoder og WCAG 2.5.3, og at det ikke gjøres kodeendring før avklaringen. Navnet er [FORELØPIG]. Beslutningen regnes ikke som løst.
+  status: Løst på `main` (kontrollert 2026-12-14): radnavnet bygger på de synlige linjene, med koden («tittel, periode · [U], kategorinavn», `cef12b2`), og blokknavnet i 2.2 begynner med «Tittel [kode]». Pilteksten «← forts.»/«forts. →» sies med ord. Ordlyden er fortsatt merket [FORELØPIG].
 
 
 
