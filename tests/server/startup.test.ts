@@ -206,11 +206,16 @@ describe('server startup', () => {
   }, 20_000);
 
   it('in demo mode with a key and a model uses the demo adapter and says nothing about them', async () => {
-    const app = await startet(['--demo'], { ANTHROPIC_API_KEY: NOKKEL, ANTHROPIC_MODEL: MODELL });
+    const app = await startet(['--demo'], { ANTHROPIC_API_KEY: NOKKEL, ANTHROPIC_MODEL: MODELL }, [
+      '--import',
+      './tests/server/falsk-fetch.mjs',
+    ]);
     const svar = await app.analyser();
     expect(svar).toMatchObject({ status: 200, body: { demoMode: true } });
     expect(svar.body.forslag?.length).toBeGreaterThan(0);
     expect(app.text).not.toContain('ANTHROPIC');
+    // Nothing is sent to the language model in demo mode, also with a key and a model set.
+    expect(app.output.stderr()).not.toContain('FALSK-FETCH');
   }, 20_000);
 
   it('exits with a Norwegian message for an invalid PORT', async () => {
