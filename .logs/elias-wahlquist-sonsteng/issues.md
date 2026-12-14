@@ -132,6 +132,10 @@
 - [ ] 2026-12-09 [kveld-og-natt](981-2026-12-09-07-30-00-kveld-og-natt-pr-stabel-og-3-8.md) — bmad-code-review og manuell fokus-/skjermleser-sjekk av Story 3.8
 - [ ] 2026-12-09 [kveld-og-natt](981-2026-12-09-07-30-00-kveld-og-natt-pr-stabel-og-3-8.md) — Elias godkjenner kostnad/modell for live `npm run eval`; Lars publiserer eval-fasit v0.3
 - [ ] 2026-12-09 [kveld-og-natt](981-2026-12-09-07-30-00-kveld-og-natt-pr-stabel-og-3-8.md) — KI-loggutkast for natten (`/tmp/ki-logg-utkast-2026-12-09-natt.md`) må kontrolleres før lagring
+- [ ] 2026-12-11 [sluttforing-3-8](980-2026-12-11-14-40-00-sluttforing-3-8-og-ki-logger.md) — annet gruppemedlem kontrollerer/signerer fire nye KI-logger (de manglende promptene for 12-09-formiddag og 12-09-natt er hentet ordrett fra lokal historikk 13.12)
+- [ ] 2026-12-11 [sluttforing-3-8](980-2026-12-11-14-40-00-sluttforing-3-8-og-ki-logger.md) — 4.2: klientens ventetid på 130 s er ikke implementert i klienten
+- [ ] 2026-12-11 [sluttforing-3-8](980-2026-12-11-14-40-00-sluttforing-3-8-og-ki-logger.md) — 4.3: AC7 manuell TEKNISK-03 mot ekte modell gjenstår
+- [ ] 2026-12-11 [sluttforing-3-8](980-2026-12-11-14-40-00-sluttforing-3-8-og-ki-logger.md) — sprint-status.yaml utdatert for 3.3b, 3.4–3.6, 3.7b
 - [ ] 2026-12-13 [gjennomforingsmandat-sluttforing](977-2026-12-13-14-35-00-gjennomforingsmandat-sluttforing.md) — uavhengig `bmad-code-review` for 3.5, 3.6, 3.8 og 4.2 før `done`
 - [ ] 2026-12-13 [gjennomforingsmandat-sluttforing](977-2026-12-13-14-35-00-gjennomforingsmandat-sluttforing.md) — gruppebekreftelse av de tre restrisikoene (#67) og kontroll av KI-loggene på #61, #67, #70 og Lars' tre novemberlogger
 - [ ] 2026-12-13 [gjennomforingsmandat-sluttforing](977-2026-12-13-14-35-00-gjennomforingsmandat-sluttforing.md) — ekstern brukertest: Lars godkjenner SM-1/SM-4-utkast og dokumentvalg; README med `git clone` (#30/#74) på `main` før C-5
