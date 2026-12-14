@@ -442,3 +442,18 @@ Utført av Lars Tellef Risøy, demo-modus, egen planfil. Nettleser, versjon og o
 | S1–S3 | Elias, personlig i Safari 18.6, macOS 13.7.8, viewport 1441 × 772 | 3/3 bestått, ingen avvik |
 
 Detaljene om Safari-retesten står i `safari-og-c5-retest-2026-12-14-klargjoring.md` på #90 (head `c171c45`) og gjentas ikke her. Ingen status er endret ennå. Den godkjente datovelgerendringen er ikke med i `4087dc5`; når den integreres, må S1 og datovelgeren prøves på nytt.
+
+### 10.17 D6, D7, F1–F3 og maskinell del av C1 på `4087dc5` (14.12): utført av KI
+
+**Ikke menneskelig test.** Metode: `playwright-core` mot Edge 158.0.4370.61 (headless, 1920 × 1080), egen port og planfil, miljø uten API-nøkkel og modell, ingen betalte kall. Skriptene ligger ikke i repoet.
+
+| ID | Faktisk resultat (automatisert) | Begrensning |
+| --- | --- | --- |
+| D6 | 8000 ms forsinkelse: «Analyserer «…» …», fremdriftslinje og forklaring ved 0,2, 4,0 og 7,5 s; «Velg fil» og «Analyser dokumentet» utilgjengelige; gjennomgang etter 8,4 s; forkastet uten planfil | Synlighet vurdert av KI (skjermbilde ved 4 s), ikke av menneske |
+| D7 | Serveren stoppet før analyse: forventet melding ordrett, med «Prøv igjen»; ingen planfil | – |
+| F1 | Vanlig modus: forventet melding for manglende språkmodell, med demo-setningen; `demoMode` forble `false`; ingen planfil | – |
+| F2 | Årshjulet vist; fiktiv aktivitet registrert manuelt, lagret og ført i planfilen | Lesbarhet ikke vurdert |
+| F3 | Terminalen viste vanlig modus, nøkkel «nei», modell «nei», ingen verdier. Loggen har også «Serverfeil ved POST /api/analyze: ModelNotConfiguredError» | Ordlyden «Serverfeil» for manglende oppsett er en mindre observasjon |
+| C1 (delvis) | Ingen treff på e-post, telefonnummer eller fødselsnummer i tekstlaget. Alle fire `.docx` har FIKTIV i topptekst, TEST-02 og TEST-04 i teksten | TEKNISK-01 har ikke tekstlag. Navn, enheter og opphav må leses av menneske |
+
+Ingen status er endret.
