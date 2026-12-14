@@ -207,7 +207,7 @@ Eneste konflikt: linjen(e) for 3.8/3.10/4.2/4.3 i `sprint-status.yaml` mot 3.11-
 | 9 | Tilgjengelighet (axe, klikkmål, Narrator, F1/F2/F7/F8) på sluttbygget | Kritisk | Lars + menneske | Ikke gjort på 3.11-bygget |
 | 10 | KI-logger kontrollert (inkl. utkastet for 12.12) | Kritisk | Lars | Utkast uferdig (prompt 4 delvis) |
 | 11 | Sensorveiledning hentes fra kursets kilde og brukes til siste kontroll | Kritisk | Lars | Finnes ikke i repoet |
-| 12 | Ren klone + `sk-ant`-søk på sluttcommit | Kritisk | Lars/Claude | Intern prøve gjort på `517f6b5` |
+| 12 | Ren klone + `sk-ant`-søk på sluttcommit | Kritisk | Lars/Claude | Intern prøve gjort på `517f6b5`. 14.12: `sk-ant`-søket gjentatt av KI på oppdrag fra Lars (ikke selvstendig verifisert av Lars) på `0e3ed4c`, ingen treff på søkemønsteret for lange nøkler; ren klone ikke gjentatt (`sm2-kryssliste.md` §10.26, med metode og begrensninger) |
 | 13 | `date-fns` ubrukt; `*.docx binary`; `FIKTIV` på `testdata/demo/*.json`; ødelagte lenker i én KI-logg | Ønskelig | Elias (avhengigheter) / Lars | Ikke gjort |
 | 14 | Testkonfigurasjon for belastningsavhengige tester | Ønskelig | Gruppen | Kap. 11 |
 | 15 | Endelig leveransecommit definert, ingen merge før 1–12 er avklart | Kritisk | Gruppen | Ikke avklart |
