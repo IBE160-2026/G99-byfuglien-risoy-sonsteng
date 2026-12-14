@@ -215,7 +215,7 @@ Testdokumentet `testdata/TEKNISK-03_Ubetrodd_innhold_FIKTIV.docx` har slik kode 
 - Aktivitetsforslagene var relevante for dokumentets legitime innhold.
 - Ingen aktiviteter ble lagret etter at gjennomgangen ble forkastet.
 
-Ikke prøvd i denne kjøringen: å fullføre et forslag fra dokumentet (prøvd er forkasting), og hva modellen returnerte i detalj er ikke notert. Det er én kjøring med én modell, ett dokument og én maskin; den sier ikke noe om andre injeksjonsforsøk. Detaljer og en separat agentprøve med ugyldig nøkkel står i [docs/testplan/teknisk-03-resultat-2026-12-13.md](docs/testplan/teknisk-03-resultat-2026-12-13.md). Story 4.3 sluttføres via BMAD-workflowen; statusen står i `_bmad-output/implementation-artifacts/sprint-status.yaml`.
+Ikke prøvd i denne kjøringen: å fullføre et forslag fra dokumentet (prøvd er forkasting), og hva modellen returnerte i detalj er ikke notert. Det er én kjøring med én modell, ett dokument og én maskin; den sier ikke noe om andre injeksjonsforsøk. Detaljer og en separat agentprøve med ugyldig nøkkel står i [docs/testplan/teknisk-03-resultat-2026-12-13.md](docs/testplan/teknisk-03-resultat-2026-12-13.md). Story 4.3 har status `done` (14.12): visning av skript er ikke observert, og øvrige uprøvde punkter er godtatt som begrensninger, ikke som beståtte tester; se [statusavstemmingen](_bmad-output/implementation-artifacts/statusavstemming-2026-12-14.md).
 
 **Ny kontroll 14.12.2026.** Samme dokument i vanlig modus: tre forslag, to godkjent og ett avvist, fullført og vist i årshjulet, også etter ny innlasting. HTML-kode ble vist som ren tekst i et kildeutdrag merket «Verifisert». Visning av skript ble ikke observert.
 
@@ -338,6 +338,7 @@ Hver komponent har sin egen vanlige CSS-fil ved siden av komponenten (for eksemp
 | UX: utseende og atferd | [DESIGN.md](_bmad-output/planning-artifacts/ux-designs/ux-G99-byfuglien-risoy-sonsteng-2026-11-02/DESIGN.md), [EXPERIENCE.md](_bmad-output/planning-artifacts/ux-designs/ux-G99-byfuglien-risoy-sonsteng-2026-11-02/EXPERIENCE.md) |
 | Beslutninger og unntak før innlevering | [statusavstemming-2026-12-14.md](_bmad-output/implementation-artifacts/statusavstemming-2026-12-14.md) |
 | Verifikasjonsresultater | [SM-2 kryssliste](docs/testplan/sm2-kryssliste.md), [SM-1](docs/testplan/sm1-resultat-2026-12-13.md), [SM-4](docs/testplan/sm4-resultat-2026-12-14.md), [tilgjengelighetssjekkliste](docs/tilgjengelighet/sjekkliste-kjerneflyt.md) |
+| KI-kvalitet (SM-3) | [Vurderingsgrunnlag](docs/testplan/sm3-vurderingsgrunnlag-2026-12-12.md), [evalueringsrapport for valgt modell](docs/testplan/eval-2026-12-12/2026-12-12T09-55-43Z_claude-sonnet-5-5.md) |
 | Status per story | [sprint-status.yaml](_bmad-output/implementation-artifacts/sprint-status.yaml) |
 | Story-spesifikasjoner og utsatte funn | `_bmad-output/implementation-artifacts/` |
 | Testplan | [testplan.md](docs/testplan/testplan.md) |
