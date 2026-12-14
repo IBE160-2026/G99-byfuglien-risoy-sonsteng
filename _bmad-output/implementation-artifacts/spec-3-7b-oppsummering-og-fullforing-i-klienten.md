@@ -117,3 +117,19 @@ Fire ferske underagenter (Blind Hunter, Edge Case Hunter, Verification Gap, Acce
 - [ ] [Review][Decision] To primærknapper på F7 («Gå til oppsummering» og «Godkjenn») mot «én per flate» i EXPERIENCE.md
 - [ ] [Review][Defer] 413 gir bare «Prøv igjen»; egne planhentinger i F8 går utenom rekkefølgevernet i `usePlan`; mislykket henting etter lagring er stille; holdt Enter kan sende på nytt etter bekreftet feil; tilbakeknappene bruker `disabled`; dupliserte definisjoner; melding ved forkasting etter ukjent utfall
 
+### Oppfølging 14.12 (rettelser i #86, oppå #64)
+
+Lars besluttet 14.12: dobbeltlagringsfeilen prioriteres; restrisikoen om sent gjennomført lagring beholdes; appen skal ikke påstå at ingenting er lagret når et tidligere utfall er ukjent; F7-knappene står til Sebastian har avklart.
+
+| Funn | Status |
+|---|---|
+| Sperren forsvinner når F8 forlates | Rettet i #86. Ny review av #86 fant at «uavklart» kunne bli til «ikke funnet» ved ny åpning; også rettet |
+| «Ikke funnet» tillater nytt forsøk straks (sent gjennomført lagring) | Beholdt. Aksept 3.12 i `spec-1-5` gjaldt skjemaet; Lars utvidet den til F8 14.12. Ingen idempotensnøkkel |
+| Bekreftet feil etter ukjent utfall | Rettet med den godkjente teksten fra Story 1.5. Meldingene ved forkasting og «alle avvist» er [FORELØPIG] til Sebastian svarer |
+| To primærknapper på F7 | Åpent, venter på Sebastian |
+| Fokus ved lukking uten hjul og ved «Hent planen på nytt»; holdt Enter | Rettet i #86 |
+| Testhull | De fleste dekket i #86. Ikke dekket: henting i App når planen er ukjent, F1-markering etter lagring, plan endret mens F8 vises |
+| Svake tester og ubrukt hjelper | Regulært uttrykk og hjelper rettet; dobbeltklikktesten er uendret |
+| 413-tekst, rekkefølgevern for F8s egne hentinger, stille henting etter lagring, `disabled` på tilbakeknapper, dupliserte definisjoner | Utsatt til etter v1 |
+| Valgene endret etter et lagret, men ubekreftet forsøk: meldingen sier «uklart» selv om det forrige settet er funnet | Utsatt; krever ny UX-tekst |
+
