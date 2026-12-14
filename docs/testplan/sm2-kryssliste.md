@@ -349,3 +349,11 @@ Statustallene i §9.2 er uendret: 37 oppfylt på kandidaten, 10 delvis, 1 ikke o
 - **Funn (vindu A, code review 14.12):** gikk brukeren ut av F8 etter et ukjent lagringsutfall, kunne de samme aktivitetene lagres to ganger. Dette berører **FR-26** (og NFR-1 i ånden) og gjelder `main`. Rettet i **#86** (test først; 2621/2621 på `f22f38e` ifølge vindu A), som er stablet på #64, ikke merget og ikke reviewet av et menneske. FR-26 regnes derfor som **avvik på `main`** og oppfylt først på en kandidat som inneholder #86. Den siterte testen «bekreftet feil beholder gjennomgangen» dekker bekreftet feil, ikke ukjent utfall med navigasjon ut av F8.
 - **#64 `44e7ac9`** (kode `b7e8186`): 2618/2618, typecheck og build (vindu A). Sebastian gjenstår med B6 (Narrator) og R1 (start- og sluttdato side om side, begge datovelgerne ved ca. 1440 px), se `story-3-11-gjennomforing.md` kap. 18. R1 kommer i tillegg til restene i §10.3.
 - På kandidater uten #86 er tellingen 36 oppfylt, 10 delvis, 2 ikke oppfylt (C-5 og FR-26).
+
+### 10.6 Kandidat `c86a73e` (14.12, gjelder foran 10.1 og 10.5 for testresultat og NFR-6)
+
+- Lokal integrasjon av alle åpne PR-er, også #64 (`44e7ac9`) og #86. Ikke `main`.
+- Full Vitest på `c11d04c`: 2633 av 2634. Den ene feilen var en ordlydstest mellom #70 og #64, rettet (bare test) i `c86a73e`, der filen består 94 av 94. **Ingen full kjøring er gjort på `c86a73e` selv.** typecheck og build OK; sensorprøve i Edge 16/16 (KI-assistert). Kjørt av koordinerende KI-økt.
+- Alle 151 siterte testnavn i §4 finnes og består i `c11d04c`-resultatet.
+- FR-26: rettelsen i #86 er med, så avviket i §10.5 gjelder `main`, ikke kandidaten.
+- **NFR-6 (foreløpig), `c86a73e`, 14.12 kl. 07:55:** 30 av 30 under 1 s. Edge 158.0.4370.61 og Chrome 159.0.8154.58, 300 aktiviteter, Node 24.19.0. Høyeste N1–N5: Edge 39,3 / 92,5 / 37,9 / 38,1 / 38,3 ms; Chrome 38,4 / 57,4 / 36,2 / 35,9 / 34,8 ms. **Maskinen gikk på batteri** (strømplan «Balansert»), og en ubrukt demo-server kjørte samtidig. Kjøreinstruksen krever nettstrøm, så dette er ikke den formelle målingen.
