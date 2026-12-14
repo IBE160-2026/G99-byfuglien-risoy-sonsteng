@@ -2,7 +2,10 @@
 
 - **Deltakere:** Elias Wahlquist Sønsteng
 - **KI-verktøy:** Claude Code (Claude Sonnet 5.5, `claude-sonnet-5-5`), én hovedøkt, ingen underagenter. Økten startet 13.12.2026 kl. ca. 22:00 og gikk inn i natten til 14.12.2026.
-- **Kontrollert av:** IKKE KONTROLLERT
+- **Kontrollert av:** Lars Tellef Risøy, 14.12.2026
+- **Kontrollstatus og forbehold (Lars' ordlyd):** «Godkjent med forbehold. Brukertestresultatene bygger på Elias' rapporterte observasjoner. C-5 står som ikke bestått for selvstendig oppsett. Opprinnelig testgjennomføring, avvik og historikk beholdes.»
+- **Kontrollgrunnlag:** «Kontrollen gjelder innhold, beslutninger, dokumenterte resultater, begrensninger og prosessavvik, støttet av KI-assistert gjennomgang og maskinell konsistenskontroll. Lars har ikke selv sammenlignet alle prompter mot originalhistorikken eller gjentatt de historiske testkjøringene.»
+- **Kilde:** Kilde: Lars' kommentar på PR #80, 2026-12-14 kl. 11:35 UTC (skrevet av en KI-agent på vegne av Lars etter hans instruks). Kontrollresultatet er ført hit av Elias' KI-økt 14.12.2026 og gjelder bare det Lars har bekreftet; det er ingen PR-godkjenning.
 
 ## Oppgave
 
