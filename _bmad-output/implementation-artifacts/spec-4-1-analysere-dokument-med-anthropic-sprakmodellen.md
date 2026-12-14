@@ -2,7 +2,7 @@
 title: 'Story 4.1: Analysere dokument med Anthropic-språkmodellen'
 type: 'feature'
 created: '2026-12-05'
-status: 'done'
+status: 'review'
 baseline_commit: 'de4f62df739d08fb15973aa8231b4ca4cf29e65a'
 route: 'dispatch'
 review_loop_iteration: 0
