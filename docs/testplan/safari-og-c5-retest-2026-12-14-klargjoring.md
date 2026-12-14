@@ -34,12 +34,15 @@ Kjent og utsatt: kategorivalget kan fortsatt kuttes ved ca. 800 px (ikke en feil
 
 ### Resultat (rapportert av Elias 14.12.2026, ført av KI-økten)
 
-Resultatene er Elias' egne observasjoner, rapportert muntlig i chat. Ingen skjermbilder er lagret.
+Resultatene er Elias' egne observasjoner, rapportert muntlig i chat. Ingen skjermbilder er lagret. Miljøopplysningene er oppgitt av Elias.
 
 | Felt | Verdi |
 | --- | --- |
 | Testet commit | `4087dc5` (bekreftet mot worktreen `~/G99-wt-kandidat-1412`: `git rev-parse` viser `4087dc5`, arbeidstreet rent) |
-| Nettleser og OS | Safari på macOS (Safari-versjon og macOS-versjon er ikke oppgitt til KI-økten og er ikke ført) |
+| Tester | Elias Wahlquist Sønsteng |
+| Safari | 18.6 (18621.3.11.19.1, 18621) |
+| macOS | 13.7.8 (22H730) |
+| Skjerm | 13,3 tommer, 2560 × 1600 |
 | Viewport | **1441 × 772 CSS-piksler**, målt direkte i Sambandet med nettinspektøren i separat vindu. Erstatter en tidligere oppgitt måling på 1441 × 272 px, som var feil |
 | S1 – navigasjonspiler i sluttdato-datovelgeren | Bestått, ingen observerte avvik |
 | S2 – feilmelding ved ugyldig sluttdato | Bestått, ingen observerte avvik |
