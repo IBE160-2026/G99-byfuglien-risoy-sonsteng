@@ -481,5 +481,5 @@ Miljø: Microsoft Edge 158.0.4370.61 (64-bit), Chromium 158.0.8127.108, Windows 
 
 - **Typecheck og build:** grønne.
 - **Tester:** 102 filer, 2664/2664 med `--maxWorkers=2`. Tre tidligere kjøringer var ikke grønne: to med standardoppsett og en med 4 arbeidere ga 1–2 tidsavbrudd på 5 s under last, i ulike tester. Tidsgrensen er ikke endret.
-- **NFR-6:** 30 av 30 under 1 s, samme metode, datasett og låsefil som 14.12 kl. 15.49. Nettstrøm, 0,9 GB ledig minne, andre programmer åpne. Høyest N1–N5: Edge 158.0.4370.61 56,7 / 82,1 / 31,7 / 32,5 / 35,0 ms; Chrome 159.0.8154.58 31,4 / 48,6 / 31,7 / 31,8 / 31,3 ms. Menneskelig godkjenning av denne målingen gjenstår.
+- **NFR-6:** 30 av 30 under 1 s, samme metode, datasett og låsefil som 14.12 kl. 15.49. Nettstrøm, 0,9 GB ledig minne, andre programmer åpne. Høyest N1–N5: Edge 158.0.4370.61 56,7 / 82,1 / 31,7 / 32,5 / 35,0 ms; Chrome 159.0.8154.58 31,4 / 48,6 / 31,7 / 31,8 / 31,3 ms. **Godkjent av Lars Tellef Risøy 14.12.2026**, som også aksepterer testkjøringen med to arbeidere som gyldig testbevis, med de tidligere tidsavbruddene dokumentert.
 - **Manuelle resultater** i §10.15–10.18 gjelder `4087dc5`. Kandidaten har senere endringer i navn, ordlyd og gjennomgang.
