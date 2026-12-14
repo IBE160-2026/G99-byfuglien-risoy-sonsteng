@@ -7,7 +7,7 @@ updated: 2026-11-30
 
 # PRD: KI-assistert interaktivt årshjul
 
-*Arbeidstittel – bekreftes.*
+*Produktnavn: Sambandet v1 (avklart 14.12.2026).*
 
 ## 0. Document Purpose
 
@@ -782,7 +782,7 @@ Samme planleggingsoppgave gjennomføres manuelt i Excel og i applikasjonen. For 
 
 | ID | Spørsmål |
 |---|---|
-| OQ-2 | Endelig produktnavn. Arbeidstittelen brukes inntil videre. |
+| OQ-2 | [AVKLART 14.12.2026] Produktnavnet er «Sambandet v1». |
 
 ### 10.3 Avklares i UX-workflowen
 

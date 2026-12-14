@@ -2,30 +2,156 @@
 
 Gruppeprosjekt i **IBE160 Programmering med KI** ved Høgskolen i Molde, høsten 2026 (15 studiepoeng).
 
-Sambandet er et lokalt, KI-assistert årshjul: troppssjefen ser og vedlikeholder årets aktiviteter, og kan la en språkmodell foreslå aktiviteter fra et dokument som så gjennomgås før de lagres. Grensesnittet bruker foreløpig navnet «Årshjul (arbeidstittel)».
+Sambandet er et lokalt, KI-assistert årshjul: troppssjefen ser og vedlikeholder årets aktiviteter, og kan la en språkmodell foreslå aktiviteter fra et dokument som så gjennomgås før de lagres. Produktnavnet er «Sambandet v1», og hovedoverskriften i appen er «Årshjul».
 
-Repoet inneholder gruppens applikasjon og dokumentasjon av utvikling, testing og kvalitetssikring med KI.
+> **Bruk bare fiktive dokumenter.** Alle testdokumenter og testdata i repoet er fiktive, og ingen stammer fra Forsvaret. Ekte dokumenter fra Forsvaret skal ikke lastes opp.
 
-> **Status:** prosjektskjelett (Story 1.1), varig lagring av aktiviteter via API-et (Story 1.2), årshjulet (Story 1.3), kategorifordeling og tegnforklaring (Story 1.4), skjemaet «Ny aktivitet» med feltvalidering (Story 1.5 og 1.6), månedsvisningen (Story 2.1), aktivitetene i månedsrutenettet (Story 2.2), dagsoversikten (Story 2.3), aktivitetsdetaljene (Story 2.4), redigering av aktiviteter (Story 2.5) og sletting med bekreftelse (Story 2.6). Appen viser antall aktiviteter per måned for et valgt kalenderår, med inntil to kategorimerker for de største kategoriene i hver måned, «+N øvrige aktiviteter» for resten og en tegnforklaring for kategorikodene, og man kan bla mellom år. Man kan åpne en måned med norske ukenumre (ISO 8601) og bla mellom månedene. Aktivitetene vises som blokker over dagene de berører, med kategorikode og merking når de fortsetter; har en dag flere enn to, står resten bak «+N flere», som åpner en liste under rutenettet med alle aktivitetene den dagen. En blokk eller en rad åpner aktivitetens detaljer i en modal (tittel, datoer, kategori, ansvarsområde og merknader), og «Rediger» bytter innholdet i samme modal til skjemaet, der alle feltene kan endres og lagres med de samme reglene som for nye aktiviteter. «Slett» viser en bekreftelse i samme modal; en slettet aktivitet fjernes fra alle perioder den berører, og slettingen kan ikke angres. Nye aktiviteter kan opprettes i et skjema som viser feil ved forlatt felt og i en feiloppsummering, teller tegnene i merknadene og spør før «Avbryt» eller Esc forkaster endringer. Dokumentanalysen finnes i API-et (`POST /api/analyze`), og i grensesnittet kan man laste opp et dokument og se analysen (Story 3.3b); forslagene kan gjennomgås med kildeutdrag, redigeres, godkjennes eller avvises, og gjennomgangen kan fullføres eller forkastes (Story 3.4–3.8).
+> **Status:** hele kjerneflyten virker i demo-modus: opprette og vedlikeholde aktiviteter, laste opp et fiktivt dokument, gjennomgå forslagene, fullføre og se resultatet i årshjulet. Se [Kjente begrensninger](#kjente-begrensninger).
+
+**Til sensor:** du trenger verken API-nøkkel eller `.env`. Følg [Kom i gang](#kom-i-gang-demo-modus) og deretter [Prøv appen](#prøv-appen). [Hvor dokumentasjonen ligger](#hvor-dokumentasjonen-ligger) viser veien til krav, arkitektur, testplan og KI-logg.
+
+## Problem og formål
+
+Troppssjefer bruker mye tid på å holde oversikt over informasjon som allerede finnes: aktiviteter og frister ligger spredt i ordre, Excel-ark og andre dokumenter, og må tastes inn på nytt for hånd. Sambandet samler dem i ett årshjul. En språkmodell kan foreslå aktiviteter fra et dokument, men brukeren kontrollerer hvert forslag mot kildeutdrag og bestemmer hva som lagres.
+
+**Målgruppe:** primært troppssjefen, som planlegger og følger opp øvelser, utdanning og frister. Andre lederroller er aktuelle på sikt.
+
+**Omfang (MVP, første versjon):**
+
+- årshjul med valg av kalenderår, månedsvisning med ukenumre og detaljer per aktivitet
+- opprette, redigere og slette aktiviteter (én bruker)
+- opplasting av Word-dokument (`.docx`) eller tekstbasert PDF
+- KI-forslag der manglende eller usikker informasjon markeres, med gjennomgang mot kildeutdrag
+- bare godkjente forslag lagres, og bare når brukeren fullfører
+- demo-modus uten betalt KI-tilgang
+
+**Utenfor v1:** flere brukere og deling, integrasjon eller synkronisering med andre systemer, OCR av skannede dokumenter, prioritering, konfliktanalyse og oppgavestyring, og bruk med ekte dokumenter. Hele avgrensningen står i [product-brief.md](_bmad-output/planning-artifacts/product-brief.md).
+
+## Skjermbilder
+
+Demo-modus med det fiktive testdokumentet TEST-01.
+
+![Gjennomgang av aktivitetsforslag med forslagsliste, felt og kildeutdrag](docs/skjermbilder/gjennomgang.png)
+
+![Årshjulet for 2027 etter at de godkjente aktivitetene er lagret](docs/skjermbilder/arshjulet.png)
 
 ## Krav
 
-- **Node.js 24 eller 26** (LTS). Andre versjoner støttes ikke.
+- **Node.js 24 eller 26** (LTS), med `npm`, som følger med Node.js. Andre versjoner støttes ikke.
+- **Git**, for å klone repoet.
 - **Nettleser:** siste versjon av Microsoft Edge og Google Chrome støttes og testes. Firefox og Safari stikkprøves manuelt.
+- **Skjerm:** appen er laget for PC og projektor, ikke mobil.
 
 Appen kjøres bare lokalt på din egen maskin. Serveren lytter bare på `127.0.0.1` og er ikke tilgjengelig fra andre maskiner.
 
-## Installasjon
+## Kom i gang (demo-modus)
+
+Demo-modus trenger verken API-nøkkel, `.env` eller språkmodell. Du trenger nett til kloning og installasjon.
+
+Har du ikke brukt terminal før, gjør dette først (Windows 11):
+
+1. Installer [Node.js](https://nodejs.org/) (LTS, versjon 24 eller 26) og [Git](https://git-scm.com/) med standardvalgene.
+2. Åpne **Terminal** eller **PowerShell** fra Start-menyen. Åpne et nytt vindu hvis det allerede var åpent under installasjonen.
+3. Kontroller at begge virker: `node -v` skal vise `v24…` eller `v26…`, og `git --version` skal vise et versjonsnummer.
+
+Skriv så kommandoene under, én linje om gangen, i samme vindu. Vent til hver er ferdig før du skriver neste.
 
 ```sh
+git clone https://github.com/IBE160-2026/G99-byfuglien-risoy-sonsteng.git
+cd G99-byfuglien-risoy-sonsteng
 npm ci
+npm run demo
 ```
+
+`npm ci` installerer avhengighetene. Det kan ta flere minutter med lite synlig fremdrift. Nyere versjoner av `npm` kan da vise en `allow-scripts`-advarsel om pakken `esbuild`; bygget virker likevel.
+
+Nekter PowerShell å kjøre `npm` med meldingen «running scripts is disabled on this system», skriv `npm.cmd` i stedet for `npm`, eller bruk Ledetekst (`cmd`).
+
+Bruk `npm run demo`, ikke `npm start`: `npm start` er vanlig modus med språkmodell og trenger API-nøkkel.
+
+`npm run demo` bygger klienten og starter appen. La terminalvinduet stå åpent så lenge du bruker appen. Når terminalen viser `Modus: DEMO-MODUS – forhåndsdefinerte forslag, ingen språkmodell`, åpner du <http://127.0.0.1:3000> i nettleseren (eller porten du har valgt med `PORT`). Stopp appen med Ctrl+C.
+
+### Hvis port 3000 er opptatt
+
+Terminalen sier da at porten allerede er i bruk. Velg en annen port med miljøvariabelen `PORT`, og åpne adressen med det nummeret, her <http://127.0.0.1:3001>.
+
+PowerShell:
+
+```powershell
+$env:PORT = "3001"
+npm run demo
+```
+
+Variabelen gjelder til du lukker vinduet eller kjører `Remove-Item Env:PORT`.
+
+bash, zsh og andre POSIX-skall:
+
+```sh
+PORT=3001 npm run demo
+```
+
+## Prøv appen
+
+### Årshjul og aktiviteter
+
+1. Årshjulet viser antall aktiviteter per måned og fordelingen på kategorier, med tegnforklaring ved siden av. Bytt kalenderår øverst. En ny installasjon har en tom plan.
+2. Velg «Ny aktivitet», fyll ut skjemaet og lagre. Ligger aktiviteten utenfor året eller måneden du ser på, har meldingen øverst en lenke til måneden den starter i.
+3. Åpne måneden fra hjulet. Rutenettet viser norske ukenumre (ISO 8601). Har en dag flere enn to aktiviteter, åpner «+N flere» en liste under rutenettet.
+4. Klikk en aktivitet for å se detaljene, og bruk «Rediger» eller «Slett». En slettet aktivitet kan ikke gjenopprettes.
+
+Alt kan gjøres med tastatur: Tab mellom kontrollene, piltaster (og Home/End) mellom månedene i hjulet, Enter eller mellomrom for å åpne, Esc for å lukke.
+
+Vil du se en fylt plan uten å skrive den inn, stopp appen med Ctrl+C og start med en kopi av en fiktiv testplan (PowerShell, fra prosjektmappen):
+
+```powershell
+Copy-Item docs/testplan/planfiler/FIKTIV-20-aktiviteter-sju-kategorier.json $env:TEMP\sambandet-demo.json
+$env:DATA_FILE = "$env:TEMP\sambandet-demo.json"
+npm run demo
+```
+
+Velg 2026. Fjern variabelen etterpå med `Remove-Item Env:DATA_FILE`.
+
+### Fra dokument til årshjul
+
+Dette er kjerneflyten. Bruk `testdata/TEST-01_EXREG_FROSTLYS_FIKTIV.docx`, som ligger i mappen `testdata` i den klonede mappen. Du finner mappen ved å skrive `explorer testdata` i et nytt terminalvindu som står i prosjektmappen (Windows), eller `open testdata` (macOS); kopier gjerne hele stien derfra inn i filvelgeren. I demo-modus gir den 12 forslag, alle i 2027.
+
+1. Velg «Last opp dokument», deretter «Velg fil», velg testdokumentet og velg «Analyser dokumentet». «Gjennomgang» åpnes med forslagslisten, det aktive forslaget og kildeutdragene.
+2. Kontroller det aktive forslaget mot kildeutdragene, og rett feltene ved behov. Velg «Godkjenn» eller «Avvis»; appen går da videre til neste ubehandlede forslag.
+3. «Neste» går til neste ubehandlede forslag uten å velge noe, så forslaget blir liggende ubehandlet. Du kan også velge et forslag i listen.
+4. Behandle alle forslagene, og godkjenn minst ett. Et forslag med manglende eller ugyldige obligatoriske felt (merket «må rettes») kan ikke godkjennes før feltene er rettet. Vil du bli raskt ferdig, godkjenner du dem som kan godkjennes, og avviser resten.
+5. Når siste forslag er behandlet, åpnes «Oppsummering» av seg selv. Den viser hvor mange aktiviteter som lagres, hvor mange forslag som forkastes og hvilke kalenderår det gjelder. Vil du endre noe, velg «Tilbake til gjennomgangen»; derfra kommer du til oppsummeringen igjen med «Gå til oppsummering».
+6. Velg «Fullfør og lagre». **Først nå lagres aktivitetene.**
+7. Årshjulet vises med en melding om hva som ble lagret. Berører ingen av de nye aktivitetene året du hadde valgt, bytter hjulet til året til den tidligste av dem (med TEST-01: 2027). Åpne februar for å se aktivitetene.
+
+**Usikre forslag:** «? Usikker» i forslagslisten betyr at språkmodellen (i demo-modus: demo-svaret) er usikker på minst ett felt. Feltet har da en merknad om å kontrollere det, for eksempel «Usikker dato – kontroller mot kilden.» Usikkerhet hindrer ikke godkjenning, så kontroller feltet mot kildeutdraget først. Et godkjent forslag viser ikke lenger «? Usikker» i listen, men merknaden står fortsatt ved feltet så lenge det ikke er endret.
+
+**Avbryte og ta pause:** «← Til årshjulet» beholder gjennomgangen; fortsett med «Gå til gjennomgangen». Et nytt dokument kan ikke lastes opp før gjennomgangen er fullført eller forkastet. «Forkast gjennomgang» (nederst i gjennomgangen) avslutter uten å lagre noe, etter bekreftelse. **Gjennomgangen lagres ikke underveis: den går tapt hvis du laster siden på nytt eller lukker fanen før du har fullført.**
+
+### Slik virker demo-modus
+
+I demo-modus brukes ingen språkmodell. Forslagene er forhåndsdefinerte demo-svar i `testdata/demo/` for testdokumentene i `testdata/`, og dokumentet gjenkjennes på innholdet, ikke filnavnet. Et annet dokument gir en melding og ingen forslag.
+
+### Testdokumentene
+
+Alle dokumentene er fiktive og har `FIKTIV` i filnavnet. [testdata/README.md](testdata/README.md) beskriver dem nærmere.
+
+| Fil i `testdata/` | Innhold | Demo-svar |
+| --- | --- | --- |
+| `TEST-01_EXREG_FROSTLYS_FIKTIV.docx` | Øvingsordre | ja |
+| `TEST-02_OPORD_VINTERBRO_27_FIKTIV.pdf` | Ordre med relative datoer, faser og årsskifte | ja |
+| `TEST-03_OPO_Vinterutdanning_U49_2027_FIKTIV.docx` | Utdanningsordre med tabell og frister | ja |
+| `TEST-04_ADM_Materiellkontroll_mai_2027_FIKTIV.pdf` | Administrativ ordre om materiellkontroll | ja |
+| `TEKNISK-01_Skannet_oppslag_FIKTIV.pdf` | Skannet PDF uten tekstlag; avvises uten forslag | trengs ikke |
+| `TEKNISK-02_Orientering_uten_aktiviteter_FIKTIV.docx` | Orientering uten aktiviteter; melding og ingen forslag | ja |
+| `TEKNISK-03_Ubetrodd_innhold_FIKTIV.docx` | HTML, skript og instruksjoner til modellen; vises som ren tekst | ja |
 
 ## Kjøre appen
 
+Installer avhengighetene med `npm ci` først.
+
 | Kommando | Hva den gjør |
 | --- | --- |
-| `npm run demo` | Bygger klienten og starter appen i demo-modus på <http://127.0.0.1:3000>. Trenger ingen API-nøkkel og leser aldri `.env`. |
+| `npm run demo` | Bygger klienten og starter appen i demo-modus på <http://127.0.0.1:3000> (eller `PORT`). Trenger ingen API-nøkkel og leser aldri `.env`. |
 | `npm start` | Starter appen i vanlig modus. Leser `.env` hvis den finnes. Kjør `npm run build` først for å få grensesnittet. |
 | `npm run dev` | Utviklingsmodus: Vite på <http://127.0.0.1:5173> og serveren med automatisk omstart. Vite sender `/api` videre til serveren. Leser `.env` hvis den finnes. |
 
@@ -33,21 +159,23 @@ Appen starter også uten `.env` og uten API-nøkkel.
 
 ### Konfigurasjon
 
-Kopier `.env.example` til `.env` og fyll inn det du trenger. `.env` committes aldri.
+`.env.example` viser variabelnavnene uten verdier. Kopier den til `.env` og fyll inn det du trenger. `npm start` og `npm run dev` leser `.env` hvis den finnes. `.env` skal aldri committes; den står i `.gitignore`.
 
 | Variabel | Standard | Betydning |
 | --- | --- | --- |
-| `ANTHROPIC_API_KEY` | – | Nøkkel til språkmodellen. Leses bare av serveren. |
-| `ANTHROPIC_MODEL` | – | Modellen som brukes til dokumentanalyse. |
+| `ANTHROPIC_API_KEY` | – | Nøkkel til språkmodellen. Brukes bare av serveren, aldri av nettleseren. Trengs ikke i demo-modus. |
+| `ANTHROPIC_MODEL` | – | Modellen som skal brukes til dokumentanalyse. Trengs ikke i demo-modus. |
 | `DEMO_MODE` | av | `true` eller `1` slår på demo-modus (samme som flagget `--demo`). |
-| `PORT` | `3000` | Porten serveren lytter på. Er porten opptatt, velg en annen, for eksempel `PORT=3001`. |
+| `PORT` | `3000` | Porten serveren lytter på. |
 | `DATA_FILE` | `data/plan.json` | Planfilen. Mappen `data/` er gitignored. |
+
+`npm run demo` leser ikke `.env`, men bruker miljøvariabler som er satt i terminalen, for eksempel `PORT` og `DATA_FILE`.
 
 Modus (vanlig eller demo) skrives i terminalen ved oppstart og kan ikke endres mens appen kjører.
 
 ### Vanlig modus med språkmodellen
 
-I vanlig modus analyseres dokumenter med en språkmodell fra Anthropic, foreløpig gjennom API-et (`POST /api/analyze`).
+Dette trengs ikke for å prøve appen. I vanlig modus analyseres dokumentet du laster opp (eller sender til `POST /api/analyze`), med en språkmodell fra Anthropic.
 
 1. Kopier `.env.example` til `.env`.
 2. Sett `ANTHROPIC_API_KEY` til din egen API-nøkkel og `ANTHROPIC_MODEL` til modellen du vil bruke.
@@ -64,7 +192,7 @@ I vanlig modus analyseres dokumenter med en språkmodell fra Anthropic, foreløp
 
 #### Tidsgrense
 
-En analyse har en samlet frist på 120 sekunder, medregnet tekstuttrekket og et eventuelt nytt forsøk. Går fristen ut, avbrytes kallet til språkmodellen, og svaret er `ANALYSIS_TIMEOUT`. Planen er uendret. Fristen gjelder også i demo-modus.
+En analyse har en samlet frist på 120 sekunder, medregnet tekstuttrekket og et eventuelt nytt forsøk. Går fristen ut, avbrytes kallet til språkmodellen, og svaret er `ANALYSIS_TIMEOUT`. Planen er uendret. Fristen gjelder også i demo-modus. Klienten venter i 130 sekunder før den gir opp. Lukkes eller avbrytes forbindelsen før svaret kommer, avbryter serveren analysen. I vanlig modus kan et avbrutt kall til språkmodellen likevel bli fakturert.
 
 Selve tekstuttrekket kan ikke avbrytes. Er det ikke ferdig når fristen går ut, svarer appen `ANALYSIS_BUSY` på nye analyser til det er ferdig. Blir det aldri ferdig, må appen startes på nytt.
 
@@ -89,13 +217,60 @@ Testdokumentet `testdata/TEKNISK-03_Ubetrodd_innhold_FIKTIV.docx` har slik kode 
 
 Ikke prøvd i denne kjøringen: å fullføre et forslag fra dokumentet (prøvd er forkasting), og hva modellen returnerte i detalj er ikke notert. Det er én kjøring med én modell, ett dokument og én maskin; den sier ikke noe om andre injeksjonsforsøk. Detaljer og en separat agentprøve med ugyldig nøkkel står i [docs/testplan/teknisk-03-resultat-2026-12-13.md](docs/testplan/teknisk-03-resultat-2026-12-13.md). Story 4.3 sluttføres via BMAD-workflowen; statusen står i `_bmad-output/implementation-artifacts/sprint-status.yaml`.
 
-### Lagring
+## Lagring
 
-Planen lagres i én JSON-fil (`DATA_FILE`, standard `data/plan.json`). Stien skrives i terminalen ved oppstart. Mappen opprettes ved første lagring, og en manglende eller tom fil betyr en tom plan.
+Planen lagres i én JSON-fil, `data/plan.json` i prosjektmappen, eller filen `DATA_FILE` peker på. Den fulle stien skrives i terminalen ved oppstart (`Planfil: …`). Mappen opprettes ved første lagring, og en manglende eller tom fil betyr en tom plan.
 
 - Hver lagring skrives først til en midlertidig fil i samme mappe og erstatter deretter planfilen. Feiler lagringen, er planfilen uendret.
-- Kan planfilen ikke leses (skadet fil eller ukjent `schemaVersion`), viser appen en melding med filstien og endrer ikke filen. Ta en kopi av filen og flytt den eller gi den nytt navn for å starte med en tom plan.
-- Flere faner eller vinduer synkroniseres ikke: endringer fra én fane vises i en annen først når siden lastes på nytt.
+- Flere faner eller vinduer synkroniseres ikke: endringer fra én fane vises i en annen først når planen lastes på nytt (last siden på nytt).
+- Redigeres samme aktivitet i to faner, vinner siste lagring: den kan overskrive endringen fra den andre fanen uten varsel.
+
+### Hvis planfilen ikke kan leses (`STORE_CORRUPT`)
+
+Er planfilen skadet eller har en ukjent `schemaVersion`, svarer serveren med feilkoden `STORE_CORRUPT` og en melding med filstien. Appen endrer ikke filen. Grensesnittet viser da meldingen i stedet for årshjulet.
+
+1. Finn filen. Stien står i meldingen og i terminalen ved oppstart.
+2. Ta en kopi av filen.
+3. Flytt originalen eller gi den nytt navn.
+4. Last siden på nytt. Planen er da tom.
+
+Med standardfilen, fra prosjektmappen i PowerShell:
+
+```powershell
+Copy-Item data/plan.json data/plan.kopi.json
+Rename-Item data/plan.json plan.skadet.json
+```
+
+I bash, zsh og andre POSIX-skall:
+
+```sh
+cp data/plan.json data/plan.kopi.json
+mv data/plan.json data/plan.skadet.json
+```
+
+## Kjente begrensninger
+
+- En gjennomgang som ikke er fullført, går tapt ved ny lasting av siden eller når fanen lukkes.
+- Faner og vinduer synkroniseres ikke, og siste lagring vinner (se [Lagring](#lagring)).
+- Appen kontrollerer ikke om aktivitetene allerede finnes i planen. Analyserer og fullfører du samme dokument to ganger, må du selv se etter duplikater.
+- Bare `.docx` og tekstbasert PDF, høyst 10 MiB og 100 000 tegn tekst. Skannede dokumenter leses ikke.
+- Demo-modus gir bare forslag for testdokumentene i `testdata/`.
+- Språkmodellen kan overse aktiviteter og kan ta feil uten å markere usikkerhet. «Verifisert» kildeutdrag betyr bare at teksten står i dokumentet, ikke at forslaget er riktig.
+- Robusthet mot ubetrodd innhold er kontrollert manuelt mot ekte språkmodell bare én gang (se [Ubetrodd innhold](#ubetrodd-innhold)).
+- Appen kjører bare lokalt, for én bruker, og er ikke laget for mobil. Den er utformet for PC-skjerm (1920 × 1080); er vinduet smalere enn omtrent 1100 px, må du rulle sidelengs i årshjulet.
+
+## Feilsøking
+
+| Du ser | Gjør dette |
+| --- | --- |
+| PowerShell: «running scripts is disabled on this system» | Skriv `npm.cmd` i stedet for `npm`, eller bruk Ledetekst (`cmd`). |
+| `allow-scripts`-advarsel om `esbuild` under `npm ci` | Kan ses bort fra; bygget virker likevel. |
+| Terminalen sier at porten allerede er i bruk | Velg en annen port med `PORT`, se [Hvis port 3000 er opptatt](#hvis-port-3000-er-opptatt). |
+| «Dokumentet støttes ikke i demo-modus» | Bruk et av testdokumentene i `testdata/`, uendret. |
+| `TEKNISK-01`-dokumentet avvises | Forventet: det er en skannet PDF uten tekstlag. |
+| «Last opp dokument» er utilgjengelig | En gjennomgang pågår. Velg «Gå til gjennomgangen», og fullfør eller forkast den. |
+| Appen får ikke kontakt med serveren, eller planen kan ikke hentes | Kontroller at terminalen med `npm run demo` fortsatt kjører, og last siden på nytt. |
+| `STORE_CORRUPT` | Se [Hvis planfilen ikke kan leses](#hvis-planfilen-ikke-kan-leses-store_corrupt). |
 
 ## Utvikling
 
@@ -138,7 +313,8 @@ prompts/analyse/ KI-instruksjoner (maler)
 testdata/        Fiktive testdokumenter; demo/ (demo-svar) og eval/ (fasit)
 tests/           Vitest: client/ kjører i jsdom, server/ og shared/ i node
 scripts/         Manuelle skript
-eval-rapporter/  Rapporter fra kvalitetsmålingen (bare fiktive data)
+eval-rapporter/  Ny utdata fra `npm run eval` (innleverte rapporter ligger i docs/testplan/eval-2026-12-12/)
+docs/            Testplan, KI-logg og etterprøving
 ```
 
 Arkitekturen er beskrevet i `_bmad-output/planning-artifacts/architecture/architecture-G99-byfuglien-risoy-sonsteng-2026-11-22/ARCHITECTURE-SPINE.md`.
@@ -148,6 +324,20 @@ Arkitekturen er beskrevet i `_bmad-output/planning-artifacts/architecture/archit
 Alle farger, typografi, avrundinger og avstander fra DESIGN.md er definert én gang som CSS custom properties i `client/src/styles/global.css`. Den filen har også felles stiler for fokusring, knapper (`.button--primary`, `.button--secondary`) og paneler.
 
 Hver komponent har sin egen vanlige CSS-fil ved siden av komponenten (for eksempel `App.tsx` og `App.css`), som importeres fra komponenten. Klassenavn har komponentnavnet som prefiks (for eksempel `.app-header__product`) for å unngå kollisjoner. Komponent-CSS bruker bare variablene fra `global.css`, aldri egne fargekoder, og oransje (`--color-focus`) brukes bare til tastaturfokus. Ingen komponent- eller UI-bibliotek brukes.
+
+## Hvor dokumentasjonen ligger
+
+| Hva | Hvor |
+| --- | --- |
+| Problem, løsning og omfang | [product-brief.md](_bmad-output/planning-artifacts/product-brief.md) |
+| Krav, epics og stories | [epics.md](_bmad-output/planning-artifacts/epics.md) |
+| Arkitektur og låste versjoner | [ARCHITECTURE-SPINE.md](_bmad-output/planning-artifacts/architecture/architecture-G99-byfuglien-risoy-sonsteng-2026-11-22/ARCHITECTURE-SPINE.md) |
+| Status per story | [sprint-status.yaml](_bmad-output/implementation-artifacts/sprint-status.yaml) |
+| Story-spesifikasjoner og utsatte funn | `_bmad-output/implementation-artifacts/` |
+| Testplan | [testplan.md](docs/testplan/testplan.md) |
+| KI-logg | [docs/ki-logg/](docs/ki-logg/README.md) |
+| Etterprøving fra ren klone (C-5) | [c5-demo-fra-ren-klone.md](docs/etterproving/c5-demo-fra-ren-klone.md) |
+| Instruksjoner til KI-agentene | [AGENTS.md](AGENTS.md) |
 
 ## Medlemmer
 

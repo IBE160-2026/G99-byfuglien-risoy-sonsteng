@@ -104,3 +104,54 @@ Alle tekster i `fullfor.ts` som ikke står ordrett i `epics.md` er [FORELØPIG]:
 ## Statusavklaring (2026-12-12)
 
 Koden og testene for 3.7b ligger på `origin/main` (#54 og koblingen i `App` via #58, godkjent av Elias; `client/src/fullforing/`, `tests/client/FullforingIApp.test.tsx`). Status er satt til `review` (var `in-progress` her og `backlog` i `sprint-status.yaml`). Storyen er ikke `done`: ekstern `bmad-code-review` i fersk økt av et annet gruppemedlem, og manuell kontroll av tastatur og skjermleser (3.10), gjenstår. Ingen kodeendring.
+
+## Uavhengig review 14.12.2026 (`bmad-code-review`)
+
+Fire ferske underagenter (Blind Hunter, Edge Case Hunter, Verification Gap, Acceptance Auditor), startet fra en KI-økt som ikke skrev 3.7b. Samme modell, ikke et menneske. Omfang: `client/src/fullforing/`, testene deres og App-koblingen (`bb45527`, `47cc09b`) mot `origin/main` (`1b69332`). Ingen lag feilet. Ingen tester ble kjørt i reviewen. Ingen kode er endret; ingen status er satt. Triagen er gjort av KI.
+
+### Review Findings
+
+- [ ] [Review][Patch] **Sperren etter ukjent lagringsutfall forsvinner når brukeren går ut av F8 (høy).** `tilstand`, `bekreftetNyttForsok` og `basis` ligger bare i `Oppsummering`. Etter «← Til årshjulet» eller «Tilbake» er F8 ny: «Fullfør og lagre» er tilgjengelig uten henting eller bekreftelse, så samme aktiviteter kan lagres to ganger. Meldingen for «uavklart» ber selv brukeren gå til årshjulet. Bryter AC om henting og bekreftelse. Verifisert i koden, ikke kjørt. [Oppsummering.tsx, App.tsx]
+- [ ] [Review][Patch] Fokus mistes når F8 lukkes uten kjent plan, og når «Hent planen på nytt» fjernes mens den har fokus (medium) [App.tsx, Oppsummering.tsx]
+- [ ] [Review][Patch] Tester mangler (medium): knappene ut av F8 sperret under sending; ny bekreftelse etter andre «uavklart»; henting i App når planen er ukjent; fokus etter «Tilbake»; F1 etter lagring; meldingen fjernes ved ny gjennomgang; App-testen spesifikasjonen krever (plan endret mens F8 vises)
+- [ ] [Review][Patch] To tester beviser ikke det navnet sier, ett regulært uttrykk (`aktiviteter?`) fanger ikke entall, og en ubrukt hjelper (lav) [tests/client/fullforing/, FullforingIApp.test.tsx]
+- [ ] [Review][Patch] Spesifikasjonens «Avgrensning» og verifikasjon sier fortsatt at App-koblingen mangler (lav, dokumentasjon)
+- [ ] [Review][Decision] «Ikke funnet» tillater nytt forsøk straks, selv om det første kallet kan bli lagret senere
+- [ ] [Review][Decision] Bekreftet feil etter et tidligere ukjent utfall sier «Ingen aktiviteter er lagret», uten å nevne det første forsøket
+- [ ] [Review][Decision] To primærknapper på F7 («Gå til oppsummering» og «Godkjenn») mot «én per flate» i EXPERIENCE.md
+- [ ] [Review][Defer] 413 gir bare «Prøv igjen»; egne planhentinger i F8 går utenom rekkefølgevernet i `usePlan`; mislykket henting etter lagring er stille; holdt Enter kan sende på nytt etter bekreftet feil; tilbakeknappene bruker `disabled`; dupliserte definisjoner; melding ved forkasting etter ukjent utfall
+
+### Oppfølging 14.12 (rettelser i #86, oppå #64)
+
+Lars besluttet 14.12: dobbeltlagringsfeilen prioriteres; restrisikoen om sent gjennomført lagring beholdes; appen skal ikke påstå at ingenting er lagret når et tidligere utfall er ukjent; F7-knappene står til Sebastian har avklart.
+
+| Funn | Status |
+|---|---|
+| Sperren forsvinner når F8 forlates | Rettet i #86. Ny review av #86 fant at «uavklart» kunne bli til «ikke funnet» ved ny åpning; også rettet |
+| «Ikke funnet» tillater nytt forsøk straks (sent gjennomført lagring) | Aksept 3.12 i `spec-1-5` gjaldt bare skjemaet. For F8 er det en ny beslutning: Lars støtter aksept, gruppebekreftelse gjenstår (se «Restrisiko i F8») |
+| Bekreftet feil etter ukjent utfall | Rettet med den godkjente teksten fra Story 1.5. Meldingene ved forkasting og «alle avvist» er [FORELØPIG] til Sebastian svarer |
+| To primærknapper på F7 | Åpent, venter på Sebastian |
+| Fokus ved lukking uten hjul og ved «Hent planen på nytt»; holdt Enter | Rettet i #86 |
+| Testhull | De fleste dekket i #86. Ikke dekket: henting i App når planen er ukjent, F1-markering etter lagring, plan endret mens F8 vises |
+| Svake tester og ubrukt hjelper | Regulært uttrykk og hjelper rettet; dobbeltklikktesten er uendret |
+| 413-tekst, rekkefølgevern for F8s egne hentinger, stille henting etter lagring, `disabled` på tilbakeknapper, dupliserte definisjoner | Utsatt til etter v1 |
+| Valgene endret etter et lagret, men ubekreftet forsøk: meldingen sier «uklart» selv om det forrige settet er funnet | Utsatt; krever ny UX-tekst |
+
+## Restrisiko i F8: sent gjennomført lagring [akseptert 14.12.2026]
+
+**Scenario**
+
+1. Brukeren trykker «Fullfør og lagre» i F8.
+2. Svaret kommer ikke fram (tidsavbrudd eller brutt forbindelse), mens serveren fortsatt behandler lagringen.
+3. Klienten henter planen før skrivingen er ferdig, finner ikke aktivitetene og tilbyr nytt forsøk.
+4. Brukeren prøver igjen, og begge skrivingene gjennomføres.
+
+**Følge:** de samme aktivitetene ligger to ganger i planen. Ingen andre aktiviteter endres eller går tapt, og duplikatene kan slettes i årshjulet.
+
+**Sannsynlighet:** lav i v1 (lokal server, én bruker), men ikke null.
+
+**Tiltak i v1:** meldingen ber brukeren kontrollere planen. Ingen idempotensmekanisme; det ville endre API og lagring under funksjonsfrys.
+
+**Ikke omfattet:** duplikat fordi klienten selv glemmer at utfallet var ukjent. Det er en feil og rettes i #86.
+
+**Beslutningsstatus (14.12.2026):** akseptert for v1. Aksepten i Story 1.5 dekket ikke F8, så dette er en egen beslutning: Lars, Sebastian (kommentar på #85) og Elias (kommentar på #85).

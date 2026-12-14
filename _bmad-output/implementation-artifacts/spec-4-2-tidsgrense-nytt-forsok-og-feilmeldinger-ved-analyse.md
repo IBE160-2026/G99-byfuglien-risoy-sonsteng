@@ -149,3 +149,24 @@ Storyen kan derfor ikke settes til `done` ennå. Det som gjenstår: bruk `ANALYS
 - **Klientfristen på 130 s:** automatisert verifikasjon (`tests/client/analyser-frist.test.ts`), ikke manuelt prøvd. En ekte hengende forespørsel over 130 s er ikke prøvd; kjøringen på 5 s viser bare at normalflyten ligger langt under fristen.
 - **Status:** Story 4.2 står `review`. `done` krever uavhengig `bmad-code-review`, godkjent PR og kontrollert KI-logg, og at gruppen aksepterer at bare ugyldig nøkkel er prøvd som agentprøve og at kontrollen er utført av Lars i stedet for Elias.
 
+### Review Findings
+
+Kjørt 2026-12-14 i Lars' økt (vindu C, KI-assistert) med fire kontekstfrie underagenter per story (Blind Hunter, Edge Case Hunter, Verification Gap, Acceptance Auditor), samme modell som hovedagenten. Lars godkjente oppstarten. Triagen er gjort av KI-agenten og er ikke kontrollert av et menneske. Underagentene og hovedagenten har ikke kjørt testsuiten, typecheck eller build i denne reviewen. Grunnlag: diffene fra merge-commitene, kontrollert mot koden på `0209345`. Ingen kode er endret, og ingen status er satt. Diff: merge-commitene `48f0780`, `a239d3a` og `c73ddd1`. Verification Gap fant ingen hull. Akseptanserevisoren fant ingen brudd på akseptansekriteriene eller I/O-matrisen i produktkoden.
+
+- [ ] [Review][Decision] Godtar gruppen at normalflyten mot ekte modell er kontrollert av Lars (ikke Elias), og at ugyldig nøkkel bare er prøvd av en agent? — Specen setter dette selv som vilkår for `done`.
+  - **Lars 2026-12-14:** godkjenner bruk av eget testbevis for normalflyten (TEKNISK-03 del A), forutsatt at testkravet ikke uttrykkelig krever en annen testperson. «Manual checks» sier «Elias, med egen `.env`», så forutsetningen er ikke oppfylt uten Elias' bekreftelse (bedt om på PR #87). Feil API-nøkkel er prøvd i en **KI-assistert teknisk kontroll** (TEKNISK-03 del B); det er ikke en menneskelig test.
+- [ ] [Review][Patch] Testen for hengende svarkropp heter «avbryter også …», men kontrollerer ikke at signalet ble avbrutt; uten `avbryter.abort()` i den fasen ville den fortsatt bestå (lav, test) [tests/client/analyser-frist.test.ts:51]
+- [ ] [Review][Patch] `if (err !== frakoblet.reason) throw err;` svelger en avvisning med `undefined` mens klienten er tilkoblet; krev også `frakoblet.aborted` (lav; krever en adapter eller uttrekker som avviser uten feilobjekt) [server/http/analyze.ts]
+- [ ] [Review][Patch] Kommentaren sier at klienten «is to use» teksten ved egen frist; det er gjort (triviell) [shared/feilkoder.ts:64]
+- [ ] [Review][Patch] `deferred-work.md`: F6-oppføringen sier fortsatt at klientens ventetid gjenstår (lav, dokumentasjon) [_bmad-output/implementation-artifacts/deferred-work.md:312]
+- [ ] [Review][Patch] README beskriver serverfristen på 120 s, men ikke klientens 130 s, at lukking eller omlasting av fanen avbryter analysen, eller at et avbrutt kall likevel kan bli fakturert (lav, dokumentasjon) [README.md:67]
+
+Avvist (kort): første leverandørfeil logges ikke, og `Retry-After` leses ikke (avvist før, BH4; `Retry-After` er utelukket i specen); ukjente feil prøves på nytt (avvist før, BH7); «Prøv igjen» gir `ANALYSIS_BUSY` og ingen logg når uttrekket henger (avvist før, BH5/EC5; står i README); hengende eller synkront uttrekk (egen tråd er utelukket i specen); ingen avbryt-knapp (utelukket); opplastingstid innenfor 10 s margin (lokal app); 408/409 (følger AD-9); ingen test for brudd midt i opplastingen, og 100 ms/1 s ventetid i tester (ingen observert feil); test skrevet etter koden (ført som avvik 2026-12-11); utdatert restrisikonotat i specen (retting av spec-tekst føres ikke som funn).
+
+Patch-punktene over (unntatt README, som tas på #74) er gjort i PR #89, ikke merget ennå.
+
+### Supplerende testbevis 14.12.2026
+
+Lars bekrefter 14.12.2026 følgende egne, menneskelige observasjoner fra TEKNISK-03 (13.12, vanlig modus, `claude-sonnet-5-5`, `system.v2`, commit `90f7964`): (1) markering av manglende, usikre eller ikke verifiserte felt; (2) kildeutdrag ved forslagene; (3) han redigerte et felt; (4) han valgte bort eller inn enkeltforslag; (5) årshjulet var uendret etter forkasting. Observasjonene er ført i etterkant, 14.12. Testen endte med forkasting og viser **ikke** at KI-genererte forslag kan lagres.
+
+Observasjonene endrer ikke bildet for 4.2: «Manual checks» er dekket av analysetiden (ca. 5 s, Lars) og den KI-assisterte prøven med feil nøkkel. Elias' bekreftelse på alternativ testperson gjenstår.

@@ -1,0 +1,14 @@
+/* The buttons of the year picker and the month navigation (Story 3.11, P01 and P02): the same arrow, size,
+   colour and distance between arrow and text. Uses only the tokens from styles/global.css (AD-15). */
+
+.periodeknapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  color: var(--color-text);
+}
+
+.periodeknapp__chevron {
+  flex: none;
+}

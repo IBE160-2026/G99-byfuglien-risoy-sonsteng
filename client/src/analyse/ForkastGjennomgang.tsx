@@ -11,6 +11,15 @@ import './ForkastGjennomgang.css';
 /** Shown in the message strip after discarding (UX-DR41). */
 export const FORKASTET_MELDING = 'Gjennomgangen er forkastet. Ingen aktiviteter ble lagret.';
 
+/** Godkjent av Sebastian 14.12 (#64). After an attempt to save with unknown outcome. */
+export const FORKASTET_ETTER_UKJENT_MELDING =
+  'Gjennomgangen er forkastet. Et tidligere forsøk kan likevel være lagret. Kontroller planen.';
+/** Godkjent av Sebastian 14.12 (#64). «← Til årshjulet» after an unknown outcome, when the plan could not be fetched again. */
+export const PLAN_FRA_FOR_KALLET_MELDING = 'Planen kunne ikke hentes på nytt. Planen som vises, er fra før lagringsforsøket.';
+/** Godkjent av Sebastian 14.12 (#64). As above, after discarding. */
+export const PLAN_IKKE_HENTET_TILLEGG =
+  'Planen kunne ikke hentes på nytt. Last siden på nytt når appen igjen er tilgjengelig, før du kontrollerer planen.';
+
 export function ForkastGjennomgang({ onForkast }: { onForkast: () => void }) {
   const [apen, setApen] = useState(false);
   const lukk = () => setApen(false);

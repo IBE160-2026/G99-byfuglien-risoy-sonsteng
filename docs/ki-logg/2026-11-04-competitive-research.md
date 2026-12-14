@@ -2,7 +2,7 @@
 
 - **Deltakere:** Lars Tellef Risøy
 - **KI-verktøy:** Claude Code med modellen Claude Opus 5.5 (`claude-opus-5-5`) og BMAD-skillene `bmad-help`, `bmad-deep-recon` (type `competitive`, Run) og `bmad-review` (linsene structure og prose). Tolv underagenter (general-purpose) ble brukt: seks til nettsøk i to runder, tre til kritisk motgjennomgang («red team»), én til semantisk sitatkontroll og to til språk- og strukturgjennomgang. ChatGPT (OpenAI) ble brukt til kritisk vurdering av Claude Codes resultater, utforming av promptene og planlegging av videre arbeid.
-- **Kontrollert av:** IKKE KONTROLLERT
+- **Kontrollert av:** Sebastian Byfuglien, 14.12.2026 (se «Menneskelig kontroll» nederst)
 
 ## Oppgave
 
@@ -267,3 +267,12 @@ BMAD-prosessen. Etter nye innspill fra forelesningen vurderte vi det likevel som
 hensiktsmessig å gå tilbake og undersøke eksisterende løsninger. Dette ga oss et
 bedre grunnlag for å vurdere produktets særpreg og viste verdien av å revurdere
 tidligere beslutninger når vi får ny kunnskap.
+
+## Menneskelig kontroll 14.12.2026
+
+Sebastian Byfuglien har personlig kontrollert loggen, med KI-assistert beslutningsstøtte fra ChatGPT. Godkjent. Hovedkonklusjoner, kildekritikk og BMAD-prosessavvik er vurdert.
+
+- Originalprompter og researchresultater er ikke uavhengig etterprøvd.
+- Deltakerfeltet må avklares. Det er ikke endret eller gjettet.
+- Dette er en ny kontroll, ikke en gjenoppretting av en tidligere signatur, og ingen formell PR-godkjenning.
+- Ført inn av KI-agent etter instruks fra Lars, med Sebastians skrivetillatelse meddelt av Lars.

@@ -11,13 +11,15 @@
  * every rendering.
  */
 import { createRef, useId, useState, type Ref } from 'react';
-import type { Feltnavn } from '../../../shared/valider';
+import { usikkerTekst, type Feltnavn } from '../../../shared/valider';
 import { Feiloppsummering } from '../aktivitet/Feiloppsummering';
 import { Kategorifelt } from '../aktivitet/felter/Kategorifelt';
 import { Merknadsfelt } from '../aktivitet/felter/Merknadsfelt';
 import { Tekstfelt } from '../aktivitet/felter/Tekstfelt';
+import { Chevron } from '../felles/Chevron';
 import type { EtterMuseslipp } from '../felles/useEtterMuseslipp';
 import { utilgjengelig } from '../felles/utilgjengelig';
+import { Behandlingsikon } from './Behandlingsikon';
 import { ForslagsDatofelt } from './ForslagsDatofelt';
 import {
   effektivStatus,
@@ -33,12 +35,11 @@ import {
   endreFelt,
   forlatFelt,
   godkjenn,
+  nesteForslag,
   type Behandling,
   type Gjennomgangsendring,
 } from './gjennomgangstilstand';
 import '../aktivitet/felter/felter.css';
-
-const KONTROLLER = 'Usikker – sammenlign med kildeutdraget';
 
 /* [FORELØPIG] */
 const BEHANDLINGSTEKST: Record<Behandling, string> = {
@@ -58,15 +59,18 @@ export interface AktivtForslagEgenskaper {
   /** Today as ÅÅÅÅ-MM-DD, for the date pickers. */
   idag: string;
   onEndre: (endring: Gjennomgangsendring) => void;
+  /** True when another suggestion is unprocessed, so «Neste» has somewhere to go (P05). */
+  harNeste: boolean;
   /** The heading «Aktivt forslag N av M»; it takes the focus after a choice. */
   overskriftRef: Ref<HTMLHeadingElement>;
   /** Owned by F7, which outlives this form: a field left by a press on another suggestion is still marked. */
   etterMuseslipp: EtterMuseslipp;
 }
 
-export function AktivtForslag({ tilstand, behandling, nummer, antall, idag, onEndre, overskriftRef, etterMuseslipp }: AktivtForslagEgenskaper) {
+export function AktivtForslag({ tilstand, behandling, nummer, antall, idag, onEndre, harNeste, overskriftRef, etterMuseslipp }: AktivtForslagEgenskaper) {
   const id = useId();
   const hinderId = `${id}-hinder`;
+  const nesteArsakId = `${id}-neste`;
   const forslagId = tilstand.forslag.id;
   const { redigering } = tilstand;
   const tekst = visningsverdier(tilstand);
@@ -82,7 +86,7 @@ export function AktivtForslag({ tilstand, behandling, nummer, antall, idag, onEn
   /** The message under a field: at once for a field that is not changed, otherwise once it is left. */
   const melding = (navn: Feltnavn) =>
     !erEndret(tilstand, navn) || redigering.besokt.includes(navn) ? feltarsak(tilstand, navn) : undefined;
-  const kontroll = (navn: Feltnavn) => (effektivStatus(tilstand, navn).status === 'usikker' ? KONTROLLER : undefined);
+  const kontroll = (navn: Feltnavn) => (effektivStatus(tilstand, navn).status === 'usikker' ? usikkerTekst(navn) : undefined);
   const felles = (navn: Feltnavn) => ({
     feil: melding(navn),
     kontroll: kontroll(navn),
@@ -141,7 +145,7 @@ export function AktivtForslag({ tilstand, behandling, nummer, antall, idag, onEn
             {...felles('sluttdato')}
           />
         </div>
-        <div className="aktivt-forslag__rad">
+        <div className="aktivt-forslag__rad aktivt-forslag__rad--valg">
           <Kategorifelt
             etikett="Kategori (obligatorisk)"
             ref={kontroller.kategori}
@@ -166,7 +170,10 @@ export function AktivtForslag({ tilstand, behandling, nummer, antall, idag, onEn
         />
       </div>
       <div className="aktivt-forslag__handlingsomrade">
-        <p className="aktivt-forslag__behandling">{BEHANDLINGSTEKST[behandling]}</p>
+        <p className={`aktivt-forslag__behandling behandlingsstatus behandlingsstatus--${behandling}`}>
+          <Behandlingsikon type={behandling} />
+          {BEHANDLINGSTEKST[behandling]}
+        </p>
         {hinder !== null && (
           <p className="aktivt-forslag__hinder" id={hinderId}>
             {hinder}
@@ -175,18 +182,37 @@ export function AktivtForslag({ tilstand, behandling, nummer, antall, idag, onEn
         <div className="aktivt-forslag__handlinger">
           <button
             type="button"
-            className="button button--primary"
+            className="button button--bekreft"
             {...utilgjengelig(hinder !== null ? hinderId : undefined)}
             onClick={() => {
               if (hinder === null) onEndre(godkjenn(forslagId));
             }}
           >
+            <Behandlingsikon type="godkjent" />
             Godkjenn
           </button>
-          <button type="button" className="button button--secondary" onClick={() => onEndre(avvis(forslagId))}>
+          <button type="button" className="button button--avvis" onClick={() => onEndre(avvis(forslagId))}>
+            <Behandlingsikon type="avvist" />
             Avvis
           </button>
+          {/* P05: leaves this suggestion unprocessed and goes on. Neutral, so it does not compete with the choices. */}
+          <button
+            type="button"
+            className="button button--secondary"
+            {...utilgjengelig(!harNeste ? nesteArsakId : undefined)}
+            onClick={() => {
+              if (harNeste) onEndre(nesteForslag(forslagId));
+            }}
+          >
+            Neste
+            <Chevron retning="hoyre" />
+          </button>
         </div>
+        {!harNeste && (
+          <p className="aktivt-forslag__hinder aktivt-forslag__neste-arsak" id={nesteArsakId}>
+            Ingen andre ubehandlede forslag.
+          </p>
+        )}
       </div>
     </section>
   );

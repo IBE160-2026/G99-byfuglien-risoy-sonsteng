@@ -156,7 +156,7 @@ Dette dokumentet bryter ned kravene i PRD-en, UX-spesifikasjonen (DESIGN.md + EX
 - UX-DR13: Årshjulsirkel: SVG-sirkel med 12 like sektorer, januar øverst, med klokka; per sektor månedsnavn, antall unike aktiviteter og inntil to kategorimerker (største kategorier, likt antall sortert Ø, U, S, M, P, L, E, F, A) + «+N øvrige aktiviteter» slik at merketall + N = månedens antall; måned med 0 viser «0» og «Ingen aktiviteter»; kalenderåret i sentrum (aldri sum); forklaring av at summen av månedstall kan overstige antall aktiviteter.
 - UX-DR14: Alltid synlig, kompakt tegnforklaring med alle ni koder og fulle navn ved siden av hjulet; ved vindusbredder under 1580 px kan den stå under teksten, uten overlapp og med bevart lesbarhet (besluttet av Lars 2026-12-08; gruppegodkjenning åpen).
 - UX-DR15: Hjulets tastaturmodell: ett tabulatorstopp, piltaster flytter fokus mellom måneder, Home/End = januar/desember, Enter/Space åpner F2; klikk åpner F2 direkte; tilgjengelig navn per måned med hele fordelingen («Mars 2026, 20 aktiviteter: U 4, M 4, …»).
-- UX-DR16: Kalenderårvelger «◀ 2025 | 2026 | 2027 ▶» uten fast grense; sist besøkte måned nøytralt markert ved retur fra F2.
+- UX-DR16: Kalenderårvelger «‹ 2025 | 2026 | 2027 ›» uten fast grense, med én knapp per retning (pil og årstall i samme knapp; Story 3.11, UX-01, vedtatt av gruppen 13.12.2026); sist besøkte måned nøytralt markert ved retur fra F2.
 - UX-DR17: Tomt kalenderår: hjulet beholder 12 måneder med «0» og meldingen «Ingen aktiviteter er lagt inn i ‹år›».
 
 **F2 Månedsvisning og dagsoversikt**
@@ -170,7 +170,7 @@ Dette dokumentet bryter ned kravene i PRD-en, UX-spesifikasjonen (DESIGN.md + EX
 **F3–F5 Aktivitetsdetaljer, skjema, sletting**
 
 - UX-DR23: F3 lesevisning: alle felt, kategori «Ø – Øvelser og oppdrag», merknader med avsnitt som ren tekst, «Rediger», «Slett», «Lukk»; ingen KI-opprinnelse.
-- UX-DR24: F4 skjema: «Tittel» får innledende fokus; ingen dato forhåndsutfylt; fra F2 åpner datovelgeren på vist måned; «Lagre» alltid aktiverbar; lagringsfeil øverst i modalen med verdiene beholdt; «Forkaste endringene?» i samme modal med «Fortsett redigeringen» som trygt standardvalg; uten endringer lukkes direkte.
+- UX-DR24: F4 skjema: «Tittel» får innledende fokus; ingen dato forhåndsutfylt; fra F2 åpner datovelgeren på vist måned når feltet ikke har en gyldig dato, ellers på datoens måned (endret 14.12.2026: muntlig godkjent av Sebastian 14.12, meddelt av Lars); «Lagre» alltid aktiverbar; lagringsfeil øverst i modalen med verdiene beholdt; «Forkaste endringene?» i samme modal med «Fortsett redigeringen» som trygt standardvalg; uten endringer lukkes direkte.
 - UX-DR25: F5 bekreftelse i samme modal: «Slette aktiviteten? «‹Tittel›» (dd.mm.åååå) fjernes fra planen. Slettingen kan ikke angres.»; «Avbryt» trygt og fremhevet; feil gir «Prøv igjen» som primær uten automatisk gjentakelse.
 - UX-DR26: Returregler og fokusretur etter lagring, redigering, avbrudd og sletting som i EXPERIENCE.md › Returregler og › Fokusretur, inkl. lenke «Gå til ‹måned år› →» når ny aktivitet ligger utenfor vist periode.
 
@@ -181,7 +181,7 @@ Dette dokumentet bryter ned kravene i PRD-en, UX-spesifikasjonen (DESIGN.md + EX
 - UX-DR29: F6-tilstander: feil format, for stor fil, skannet PDF, ingen aktiviteter, ukjent demo-dokument, feilet analyse/tidsgrense («Prøv igjen» primær, «Lukk»); brukeren blir i tilstanden til egen handling; «Lukk» gir fokus til «Last opp dokument».
 - UX-DR30: Demo-modus-merke fast i toppfeltet på alle flater: «DEMO-MODUS – forhåndsdefinerte forslag, ingen språkmodell» (godkjent av Sebastian 2026-11-22), tekst + stiplet ramme.
 - UX-DR31: Gjennomgangsindikator i F1 og F2: «Gjennomgang pågår: N av M forslag gjenstår» + «Gå til gjennomgangen», ikke lukkbar, aria-live; «Last opp dokument» synlig men utilgjengelig med forklaring.
-- UX-DR32: F7 forslagsoversikt: nummer + kort tittel, behandlingsstatus og separate problemmerker («! 2 må rettes», «? Usikker», «Kilde ikke verifisert», «Ingen kilde»); «Aktiv»-markering; piltaster i listen; kan skjules («Vis alle forslag (15)»), valget huskes i aktiv gjennomgang.
+- UX-DR32: F7 forslagsoversikt: nummer + kort tittel, behandlingsstatus (ikon og tekst, Story 3.11 UX-04) og separate problemmerker («! 2 må rettes», «? Usikker», «Kilde ikke verifisert», «Ingen kilde»), men ingen problemmerker for avviste forslag (Story 3.11, UX-05, vedtatt av gruppen 13.12.2026); «Aktiv»-markering; piltaster i listen; kan skjules («Vis alle forslag (15)»), valget huskes i aktiv gjennomgang.
 - UX-DR33: F7 aktivt forslag: felt og kildeutdrag samtidig; teller «Godkjent · Avvist · Ubehandlet» alltid synlig; «Godkjenn» utilgjengelig med liste over felt og årsak; «Avvis» alltid tilgjengelig; automatisk videre til neste ubehandlede etter valg; ingen sortering/filtrering; ingen «godkjenn alle».
 - UX-DR34: Kildeutdragskort: ett kort per utdrag, ren tekst i panelboks; «Verifisert – Teksten finnes i dokumentet. Det betyr ikke at forslaget er riktig.» / «Ikke verifisert – Teksten ble ikke funnet i dokumentet. Kontroller forslaget selv.» / «Mangler»; aldri «korrekt»/«bekreftet».
 - UX-DR35: «Gå til oppsummering» utilgjengelig med årsak («Kan ikke gå til oppsummering ennå: 8 forslag er ikke behandlet. 1 godkjent forslag har felt som må rettes.»).
@@ -278,6 +278,7 @@ Troppssjefen kan analysere egne (fiktive) dokumenter med Anthropic-språkmodelle
 | 3 | 3.8 | Forkaste gjennomgangen |
 | 3 | 3.9 | Sensorens vei: README og demo fra ren klone |
 | 3 | 3.10 | Tastatur- og tilgjengelighetskontroll av kjerneflyten |
+| 3 | 3.11 | UX-polering av kjerneflyten (vedtatt av gruppen 13.12.2026) |
 | 4 | 4.1 | Analysere dokument med Anthropic-språkmodellen |
 | 4 | 4.2 | Tidsgrense, nytt forsøk og feilmeldinger ved analyse |
 | 4 | 4.3 | Robusthet mot ubetrodd innhold og prompt injection |
@@ -345,7 +346,7 @@ So that alle senere stories bygger på samme struktur, samme sikkerhetsgrenser o
 
 **Given** appen åpnes i Edge eller Chrome
 **When** siden er lastet
-**Then** et app-skall vises med toppfelt som har produktnavnet «Årshjul (arbeidstittel)», og et hovedinnhold (`<main>`) under
+**Then** et app-skall vises med toppfelt som har produktnavnet «Sambandet v1» i mindre tekst over «Årshjul» (endret 14.12.2026, OQ-2), og et hovedinnhold (`<main>`) under
 **And** dokumentet har `lang="nb"` og bare lys modus
 **And** tabulatorrekkefølgen er toppfelt → hovedinnhold
 
@@ -621,7 +622,7 @@ So that endringer som ikke står i noe dokument, kommer inn i planen og vises i 
 **When** brukeren skriver en dato som `24.03.2026`
 **Then** datoen godtas i formatet dd.mm.åååå og sendes til serveren som `2026-03-24`
 **And** feltet har også en datovelger som kan brukes med tastatur (piltaster mellom dager, Enter velger, Esc lukker bare datovelgeren og gir fokus tilbake til datovelgerknappen) og mus
-**And** datovelgeren åpner på inneværende måned uten forhåndsvalgt dato
+**And** har feltet en gyldig dato, åpner datovelgeren på datoens måned og år med fokus på datoen, også når intervallet er ugyldig; med tomt eller ugyldig felt åpner den på inneværende måned. Ingen dato er forhåndsvalgt (endret 14.12.2026: muntlig godkjent av Sebastian 14.12, meddelt av Lars)
 
 **Given** et datofelt med tekst som ikke er en ekte dato skrevet som dd.mm.åååå (for eksempel `2026-03-14`, `1.3.2026`, `24.3.2026` eller `30.02.2026`)
 **When** brukeren velger «Lagre»
@@ -656,7 +657,7 @@ So that endringer som ikke står i noe dokument, kommer inn i planen og vises i 
 
 **Given** at serveren svarer `STORE_WRITE_FAILED` eller `STORE_CORRUPT`, eller avviser kroppen som for stor (413) – svar som betyr at ingenting er lagret (bekreftet lagringsfeil)
 **When** brukeren har valgt «Lagre»
-**Then** øverst i modalen vises «Lagringen mislyktes. Ingen endringer er lagret. Prøv igjen.», og ved `STORE_CORRUPT` i tillegg serverens melding om planfilen
+**Then** øverst i modalen vises «Lagringsforsøket mislyktes. Prøv igjen.» [FORELØPIG], og ved `STORE_CORRUPT` i tillegg serverens melding om planfilen
 **And** alle verdiene i skjemaet er beholdt, meldingen kan nås med tastatur og skjermleser, og ingen melding om vellykket lagring vises (NFR-1)
 **And** et nytt trykk på «Lagre» prøver igjen
 
@@ -666,7 +667,7 @@ So that endringer som ikke står i noe dokument, kommer inn i planen og vises i 
 **And** øverst i modalen står at det er usikkert om aktiviteten ble lagret, og hva brukeren kan gjøre (for eksempel «Fikk ikke svar fra appen. Aktiviteten kan være lagret. Kontroller planen før du prøver igjen.» [FORELØPIG]), og «Lagre» er utilgjengelig med synlig årsak til planen er hentet på nytt
 **And** klienten henter planen én gang straks og ellers når brukeren velger «Hent planen på nytt»; svarer ikke serveren, beholdes tilstanden med beskjed om å kontrollere at appen kjører
 **And** når planen er hentet, sammenlignes den med planen klienten hadde før kallet: *lagret* (nøyaktig én ny `id` med de innsendte feltene) behandles som vellykket lagring; *ikke funnet* (ingen slik aktivitet, og planen ellers uendret) gjør «Lagre» tilgjengelig igjen med beskjed om at aktiviteten ikke finnes i planen; *uavklart* (alle andre tilfeller, for eksempel endringer fra en annen fane) ber brukeren kontrollere årshjulet selv, og et nytt forsøk krever at brukeren bekrefter det (for eksempel «Lagre likevel» [FORELØPIG])
-**And** planen hentes først når skrivekallet er avsluttet (svar eller brudd), og *ikke funnet* vises aldri som bekreftet mislykket lagring: teksten «Ingen endringer er lagret» brukes bare for bekreftede feilsvar fra serveren
+**And** planen hentes først når skrivekallet er avsluttet (svar eller brudd), og *ikke funnet* vises aldri som bekreftet mislykket lagring: meldingen om at lagringsforsøket mislyktes brukes bare for bekreftede feilsvar fra serveren, og den sier bare noe om det aktuelle forsøket
 
 **Given** at en lagring pågår
 **When** brukeren trykker «Lagre» på nytt før svaret er kommet
@@ -854,7 +855,7 @@ So that jeg kan svare på «hva skjer i mars?» i planleggingsmøtet uten å gå
 **And** appens tilstand (valgt år, meldingsstripe og annen tilstand på øverste nivå) nullstilles ikke av visningsbyttet
 
 **Tekniske notater:**
-- `shared/dato.ts` (eksisterende dato-hjelpere fra Epic 1) utvides med `isoUke(dato) → { uke, aar }` og `ukerIMaaned(aar, maaned) → { uke, aar, dager: string[7] }[]` (mandag først, datoer som `ÅÅÅÅ-MM-DD`). date-fns brukes internt, men inn og ut er strenger (AD-5); omregning skjer bare her.
+- `shared/dato.ts` (eksisterende dato-hjelpere fra Epic 1) utvides med `isoUke(dato) → { uke, ar }` og `ukerIManed(ar, maned) → { uke, ar, dager: string[7] }[]` (mandag først, datoer som `ÅÅÅÅ-MM-DD`). ISO-uker regnes med heltall, uten `Date` eller `date-fns` (godkjent av Lars 2026-12-04); inn og ut er strenger (AD-5), og omregning skjer bare her.
 - Vitest i `tests/`: de fire FR-10-eksemplene; radene for desember 2025, januar 2026, mars 2026 (9–14), desember 2026, januar 2027 og februar 2021 (4 rader); samme resultat når testen kjøres med `TZ=America/New_York` og `TZ=Pacific/Auckland` (ingen dag forskyves).
 - Visningsvalg (`F1`/`F2`, vist år og måned, sist besøkte måned) ligger i tilstanden på øverste nivå i `client/` – ingen router som nullstiller tilstand (AD-2). Visningen beregnes fra planen som allerede er hentet (NFR-6, Capability Map).
 - Hjulets tastaturmodell fra Story 1.3 utvides bare med Enter/Space og klikk; Home/End og piltaster er uendret.
@@ -925,7 +926,7 @@ So that jeg ser hva som skjer hvilke dager, også for øvelser som går over fle
 **And** hver blokk og knapp har synlig fokusring ved tastaturfokus og klikkmål på minst 44 px
 
 **Tekniske notater:**
-- Ren funksjon i `client/` (f.eks. `beregnManedsrutenett(aktiviteter, aar, maaned)`) som bruker `ukerIMaaned` fra Story 2.1 og hjelperen fra Epic 1 for om en aktivitet berører en måned. Utdata per ukerad: blokksegmenter (aktivitet, første og siste dag i raden, `fortsFra`, `fortsTil`) og per dag synlige blokker og `flere`.
+- Ren funksjon i `client/` (f.eks. `beregnManedsrutenett(aktiviteter, ar, maned)`) som bruker `ukerIManed` fra Story 2.1 og hjelperen fra Epic 1 for om en aktivitet berører en måned. Utdata per ukerad: blokksegmenter (aktivitet, første og siste dag i raden, `fortsFra`, `fortsTil`) og per dag synlige blokker og `flere`.
 - Deterministisk rekkefølge: startdato, deretter sluttdato, deretter tittel, deretter `id`. Bare to plasser per dag vises; en flerdagsblokk som ikke får plass på en dag, telles i dagens «+N flere».
 - «+N flere» vises bare i dager innenfor måneden; aktiviteter som ikke får plass på dager utenfor måneden, er alltid nåbare fra en dag i måneden (siste AC).
 - Vitest (uten DOM): FR-11-eksemplene 29.09–02.10 og 30.12.2026–02.01.2027 i begge måneder; Vinterøvelse 02.03–13.03; 16.02–03.03; M6-1 (01.04–02.04 ikke i mars); 0, 2, 3 og 5 aktiviteter samme dag; egenskapstest «synlige + N = antall som berører dagen» og «hver aktivitet nåbar» på generert plan med 20 aktiviteter i én måned.
@@ -1575,6 +1576,8 @@ So that jeg kan kontrollere hvert forslag mot det som faktisk står i dokumentet
 
 ### Story 3.5: Redigere, godkjenne og avvise forslag
 
+> **Endret av Story 3.11 (vedtatt av gruppen 13.12.2026):** meldingsordlyden i UX-02, ingen problemmerker for avviste forslag (UX-05), fargede knapper (UX-06) og én melding per handling (UX-09). Kriteriene under er ellers uendret; se Story 3.11.
+
 As a troppssjef,
 I want å rette, fylle inn og deretter godkjenne eller avvise hvert forslag for seg,
 So that bare forslag jeg selv har kontrollert og godkjent kan bli aktiviteter.
@@ -1629,6 +1632,7 @@ So that bare forslag jeg selv har kontrollert og godkjent kan bli aktiviteter.
 **Then** en tydelig tilbakemelding annonseres i aria-live (for eksempel «Forslag 4 er godkjent.» [FORELØPIG]), telleren og forslagsoversikten oppdateres
 **And** neste ubehandlede forslag etter det gjeldende (ellers det første ubehandlede) blir aktivt, og fokus flyttes til overskriften «Aktivt forslag N av M»
 **And** finnes ingen ubehandlede forslag, blir det gjeldende forslaget stående aktivt, og F7 viser at alle forslag er behandlet [FORELØPIG ordlyd]
+**And** *(endret av Story 3.11, UX-08, forslag)* hvis ingen godkjente forslag har blokkerende feil, åpnes i stedet F8 automatisk (se Story 3.11); har et godkjent forslag blokkerende feil, blir F7 stående
 
 **Given** F7
 **When** alle handlinger gjennomgås
@@ -1750,7 +1754,7 @@ So that jeg ser hva som lagres og hvor aktivitetene havnet, og aldri får feil b
 **And** avviste forslag med feil hindrer ikke oppsummering
 
 **Given** alle forslag er behandlet og ingen godkjente forslag har blokkerende feil
-**When** brukeren velger «Gå til oppsummering»
+**When** brukeren velger «Gå til oppsummering» *(eller F8 åpnes automatisk etter siste behandling; Story 3.11, UX-08, forslag)*
 **Then** F8 viser antall aktiviteter som lagres og antall forslag som forkastes (for eksempel «9 aktiviteter lagres · 6 forslag forkastes»), berørte kalenderår (for eksempel «Gjelder kalenderår: 2026 og 2027») og påminnelsen «Appen kontrollerer ikke om aktivitetene allerede finnes i planen. Mulige duplikater må du sjekke selv.»
 **And** et godkjent forslag 30.12.2026–02.01.2027 gir berørte år 2026 og 2027
 **And** F8 har «Fullfør og lagre» som primærknapp og «Tilbake til gjennomgangen», som viser F7 med valgene uendret
@@ -1896,6 +1900,89 @@ So that appen kan brukes i planleggingsmøter uten mus og med god lesbarhet.
 **Tekniske notater:**
 - Fil for eksempel `docs/tilgjengelighet/sjekkliste-kjerneflyt.md`. Ingen ny produktfunksjonalitet. Sjekklisten kan skrives før Story 3.8 er merget; gjennomføringen krever 3.8.
 - Playwright-test av demo-flyten er «bør» (AR-22) og ikke påkrevd i denne storyen.
+
+### Story 3.11: UX-polering av kjerneflyten
+
+*Vedtatt av gruppen 13.12.2026. Kilde: `sprint-change-proposal-2026-12-11-ux-polering.md`. Faglig beslutning av Lars Tellef Risøy 2026-12-11; godkjent av gruppen før merge.*
+
+As a troppssjef,
+I want tydeligere navigering, meldinger og behandlingsstatus i gjennomgangen,
+So that jeg raskere ser hva som må gjøres.
+
+**Krav:** FR-2, FR-6, FR-12, FR-17, FR-21, FR-22, FR-23, FR-24, FR-25, FR-26, NFR-7, UX-DR2, UX-DR3, UX-DR16, UX-DR32, UX-DR33
+**Avhenger av:** Story 3.5, Story 3.6, Story 3.7b (kode merget på `origin/main`). Story 3.9 (PR #30) og 3.10 (PR #31) avhenger av 3.11 bare for sluttverifikasjon, ikke for innhold. Ingen nye avhengigheter (pakker). Ingen endring av PRD, MVP, valideringsregler, vilkår for godkjenning eller lagring.
+
+**Acceptance Criteria:**
+
+**UX-01 Årsnavigering**
+**Given** F1
+**When** årsvelgeren vises
+**Then** den har to knapper («‹ 2025» og «2027 ›») med tilgjengelig navn som inneholder den synlige teksten, og dermed ett tabulatorstopp per retning
+**And** valgt år er tekst med `aria-current`, ikke knapp
+**And** overgang over årsskifte, ingen grenser og fokus på samme posisjon etter bytte er bevart, og månedsnavigeringen er uendret utover sluttjusteringene P01–P03 under (harmonisert 13.12.2026)
+
+**UX-02 Feltmeldinger**
+**Given** felt- og problemmeldinger i F4, F7 og serversvar
+**When** de vises
+**Then** de følger tabellen i EXPERIENCE.md › Voice and Tone (korte, handlingsorienterte, «gyldig dato», `!`/`?` og rammetype beholdt)
+**And** for alle testtilfeller gir `valider()` samme `gyldig` og samme `feltstatus[felt].status` som før; bare `arsak`-teksten er endret
+**And** godkjenning og lagring blokkeres som før, og en merknad over grensen forkortes aldri automatisk og meldingen sier at den må kortes ned eller fjernes
+
+**UX-03 Kalenderikon**
+**Given** en datovelgerknapp
+**When** den vises
+**Then** den har et inline SVG-kalenderikon (`aria-hidden`, ingen ny avhengighet), uendret tilgjengelig navn og tastaturstøtte, og er minst 44 px
+
+**UX-04 Behandlingsstatus**
+**Given** oversikten og statuslinjen i aktivt forslag
+**When** status vises
+**Then** «Godkjent» (`#0F5C2E`, ✓), «Avvist» (`#9F141A`, ✕) og «Ubehandlet» (`#525252`, ○) vises med ikon og tekst via tokens i `global.css`
+**And** farge er aldri eneste informasjonsbærer, kontrastberegninger er dokumentert i DESIGN.md, og oransje brukes bare til tastaturfokus
+
+**UX-05 Avviste forslag**
+**Given** et avvist forslag
+**When** oversikten vises
+**Then** det har ingen problemmerker (heller ikke kildemerker), mens ubehandlede og godkjente forslag beholder sine
+**And** detaljvisningen viser feltstatus som før, og omgjøring til godkjent krever fortsatt rettede blokkerende felt
+
+**UX-06 Knapper**
+**Given** F7
+**When** «Godkjenn» og «Avvis» vises
+**Then** «Godkjenn» er grønn med ✓ og tekst, og «Avvis» har rød tekst, rød kant og ✕
+**And** sperret «Godkjenn» ser sperret ut og har synlig årsak, tastaturfokus er synlig på begge, og svart er fortsatt ordinær primærknapp
+
+**UX-07 Automatisk navigering (kontroll)**
+**Given** behandling av forslag i vilkårlig rekkefølge og omgjøring av tidligere valg
+**When** et forslag godkjennes eller avvises
+**Then** neste ubehandlede forslag etter det gjeldende (ellers det første ubehandlede) blir aktivt; dette er allerede implementert og dekkes bare av nye tester
+
+**UX-08 Automatisk overgang til oppsummering** *(egen commit C6, reverserbar alene)*
+**Given** F7 med ett ubehandlet forslag igjen
+**When** det godkjennes eller avvises og ingen godkjente forslag har blokkerende feil
+**Then** F8 åpnes automatisk, utløst av selve handlingen, med fokus på overskriften «Oppsummering»
+**And** F8 viser siste handling som én live-melding, antall godkjent og avvist, antall aktiviteter som lagres, berørte kalenderår og duplikatvarselet, og alle avvist gir «0 aktiviteter lagres» uten lagring
+**And** har et godkjent forslag blokkerende feil, åpnes F8 ikke, og «Gå til oppsummering» er utilgjengelig med årsak
+**And** «Tilbake til gjennomgangen» holder brukeren i F7; omgjøring eller redigering åpner ikke F8 igjen
+**And** ingen kall til `/api/activities` eller `/api/review/commit` før «Fullfør og lagre»
+
+**UX-09 Én statusmelding**
+**Given** en behandlingshandling i F7
+**When** den er registrert
+**Then** det vises én synlig melding som også er live-region (`role="status"`), uten duplikat for syn eller skjermleser, og uten egen synlig «Alle forslag er behandlet»-linje i tillegg
+
+**Sluttjusteringer P01–P08** *(etter Lars' manuelle utprøving 2026-12-12; vedtatt av gruppen 13.12.2026)*
+
+- **P01/P02** Årsvelger og månedsvelger bruker samme chevron-SVG (svart, `currentColor`), samme pilstørrelse, avstand (`--space-2`) og knappestruktur: «‹ 2029 | 2030 | 2031 ›» og «‹ November 2033 | Desember 2033 | Januar 2034 ›». Pil og tekst er én knapp, navn og navigeringslogikk er uendret.
+- **P03** Etter bytte av måned med en av de to knappene blir fokus på samme knapp (som i årsvelgeren); sidetittelen får fokus bare når visningen åpnes eller måneden byttes på annen måte (f.eks. lenken i meldingen). Den nye måneden meldes i en usynlig `aria-live`-region. Endrer en UX-beskrivelse (fokus til måneden), ikke PRD (FR-10 krever ikke fokusflytting).
+- **P04** Godkjent forslag viser ikke «? Usikker» i forslagsoversikten. Detaljvisningen beholder feltmarkeringene (FR-21 krever at usikre felt er tydelig markert; en godkjenning kan omgjøres), manglende/ugyldige felt og kildemerker skjules aldri, validering uendret. Å fjerne markeringen i detaljvisningen krever avklaring av FR-21 og er ikke gjort.
+- **P05** «Neste ›» (nøytral sekundærknapp) etter «Godkjenn» og «Avvis»: går til neste ubehandlede forslag (ellers fra begynnelsen), aldri til det aktive; forslaget forblir ubehandlet (ingen ny status); redigeringer beholdes; utilgjengelig med synlig årsak når ingen andre er ubehandlet; åpner aldri F8 og lagrer ikke. FR-21 (valgfri rekkefølge) og FR-26 (alle eksplisitt behandlet) er uendret.
+- **P06** F8-linjen «N godkjent · M avvist» bruker statusikoner og tokens (`#0F5C2E`, `#9F141A`) med tekst; linjen «N aktiviteter lagres · M forslag forkastes» beholdes i vanlig tekstfarge (B1).
+- **P07** Knappene i F8 har konsistent avstand og brytes ved smal bredde.
+- **P08** Kompakt F7-topp: «Gjennomgang» og dokumentnavn (sekundært, dokumentikon) på én linje; statusoversikten «✓ N godkjent · ✕ N avvist · ○ N ubehandlet · N av M behandlet» ligger under overskriften (ikke lenger i toppfeltet) med en 4 px fremdriftslinje tegnet fra de samme tellingene (skjult for skjermleser, ikke egen kilde til status). Telleren er ikke lenger egen live-region (meldingen etter valget er den ene kunngjøringen, UX-09). Demo-merket, «Gå til oppsummering» med årsak og produktnavnet er uendret.
+
+**Tester:** TDD for automatiske kriterier (se sprint change proposal › Tester). Manuelt (resultat noteres i storyen): kontrast og fokusring i Edge og Chrome på 1920 × 1080, skjermleser, tastaturflyt og visuell kontroll av ikoner.
+
+**Commit-rekkefølge:** C1 dokumentasjon og tokens · C2 UX-01 og UX-03 · C3 UX-04, UX-05 og UX-06 · C4 UX-02 · C5 UX-07 og UX-09 · C6 UX-08 (reverserbar alene).
 
 ## Epic 4: KI-analyse med språkmodellen og kvalitetsmåling
 

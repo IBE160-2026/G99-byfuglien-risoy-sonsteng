@@ -61,7 +61,7 @@ describe('klassifisering av svar på et skrivekall', () => {
   });
 
   it('tar med feltdetaljene ved VALIDATION_FAILED', async () => {
-    const felt = { tittel: { status: 'manglende', arsak: 'tittel er ikke fylt ut' } };
+    const felt = { tittel: { status: 'manglende', arsak: 'Manglende tittel – fyll inn.' } };
     fetchMock.mockResolvedValueOnce(jsonSvar(400, { code: 'VALIDATION_FAILED', message: 'Må rettes.', details: { felt } }));
     await expect(opprett()).resolves.toMatchObject({ utfall: 'bekreftet-feil', felt });
   });
