@@ -60,8 +60,8 @@ const DEMO_SETNING = 'Demo-modus finnes for støttede testdokumenter.';
 
 /**
  * One Norwegian message per analysis code (NFR-4, Story 3.3a). The server
- * sends it as `message`, and the client is to use the same text when it checks
- * the file itself or gives up waiting (Story 3.3b and later). Only ANALYSIS_TIMEOUT, ANALYSIS_FAILED
+ * sends it as `message`, and the client uses the same text when it checks
+ * the file itself or gives up waiting. Only ANALYSIS_TIMEOUT, ANALYSIS_FAILED
  * and MODEL_NOT_CONFIGURED end with the sentence about demo mode (FR-20).
  */
 export const ANALYSEMELDINGER: Readonly<Record<Analysefeilkode, string>> = {
