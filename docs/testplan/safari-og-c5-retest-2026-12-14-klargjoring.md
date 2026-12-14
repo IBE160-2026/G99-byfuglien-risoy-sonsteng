@@ -32,18 +32,23 @@ Last opp `testdata/TEST-01_EXREG_FROSTLYS_FIKTIV.docx`, gå til gjennomgangen (F
 
 Kjent og utsatt: kategorivalget kan fortsatt kuttes ved ca. 800 px (ikke en feil å melde som ny).
 
-### Resultat (fylles ut av Elias)
+### Resultat (rapportert av Elias 14.12.2026, ført av KI-økten)
+
+Resultatene er Elias' egne observasjoner, rapportert muntlig i chat. Ingen skjermbilder er lagret.
 
 | Felt | Verdi |
 | --- | --- |
-| Testet commit | `4087dc5` (bekreft) |
-| Safari-versjon | |
-| macOS-versjon | |
-| S1 resultat / viewport | |
-| S2 resultat / viewport | |
-| S3 resultat / viewport | |
-| Skjermbilder (filnavn) | |
-| Leveranseblokkerende feil (ja/nei, beskrivelse) | |
+| Testet commit | `4087dc5` (bekreftet mot worktreen `~/G99-wt-kandidat-1412`: `git rev-parse` viser `4087dc5`, arbeidstreet rent) |
+| Nettleser og OS | Safari på macOS (Safari-versjon og macOS-versjon er ikke oppgitt til KI-økten og er ikke ført) |
+| Viewport | **1441 × 772 CSS-piksler**, målt direkte i Sambandet med nettinspektøren i separat vindu. Erstatter en tidligere oppgitt måling på 1441 × 272 px, som var feil |
+| S1 – navigasjonspiler i sluttdato-datovelgeren | Bestått, ingen observerte avvik |
+| S2 – feilmelding ved ugyldig sluttdato | Bestått, ingen observerte avvik |
+| S3 – «U – Utdanning og trening» i kategorifeltet | Bestått, ingen observerte avvik |
+| Kjent og utsatt begrensning | Kategorivalget kan fortsatt kuttes ved ca. 800 px; ikke testet i denne kjøringen |
+| Skjermbilder | Ingen lagret |
+| Leveranseblokkerende feil | Nei, ingen observert |
+
+**Dekning:** testen dekker S1–S3 fra Sebastians retestpakke på ett viewport (1441 × 772). Den dekker ikke smalere viewport, og at redigering og lagring fortsatt fungerer er ikke ført som testet her. Pilotavvikene P-1 og P-2 (intern pilot 13.12) kan dermed føres som **rettet i Safari ved ca. 1440 px på `4087dc5`**, ikke ved 800 px.
 
 Ved leveranseblokkerende feil: meld til Sebastian og Lars' vindu A. Ingen parallell CSS-implementering.
 
