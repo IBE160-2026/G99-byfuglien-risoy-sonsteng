@@ -488,6 +488,10 @@ NFR-6 er ikke et akseptansekriterium i Story 3.10; resultatet føres her fordi t
 | Høyeste verdi, Edge | 65,6 | 75,5 | 70,8 | 45,5 | 69,9 | B · 11.12 · viewport 1920×1080; godkjent av Lars 12.12 |
 | Høyeste verdi, Chrome | 50,2 | 88,6 | 59,3 | 37,5 | 73,9 | B · 11.12 · viewport 1920×1080; godkjent av Lars 12.12 |
 
+### Formell måling 14.12.2026 på sluttkandidat `4087dc5`
+
+30 av 30 under 1 s (høyeste 109,3 ms), godkjent av Lars 14.12.2026 med dokumenterte forbehold. Miljø, datasett, alle målinger og forbehold: `docs/testplan/nfr6-formell-maling-2026-12-14.md`.
+
 ## 10. Funnlogg
 
 Hvert funn (`IB` eller vurdering som krever oppfølging) skal enten være rettet med henvisning til commit eller PR, eller registrert som åpent punkt med eier. Rettelser testes først der de kan automatiseres (G4), og punktet kontrolleres på nytt manuelt; det nye resultatet føres i cellen etter det gamle. Endrer en rettelse scope, krav eller en vedtatt beslutning, går den gjennom `bmad-correct-course`.

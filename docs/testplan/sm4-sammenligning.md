@@ -1,6 +1,6 @@
 # SM-4: sammenligning med Excel
 
-Testplanen avsnitt 6. **Klart til bruk; ikke gjennomført.** KI-assistert materiell. Ansvar for gjennomføring og dokumentasjon: Sebastian. Metoden og rekkefølgen er godkjent av testplaneieren (Lars, 13.12.2026), forutsatt kontroll av materiellet (fasitarket er maskinelt sammenlignet med JSON-fasiten 13.12: 40 av 40 aktiviteter, ingen avvik). Excel-mal: [sm4-excel-mal.csv](sm4-excel-mal.csv). Fasit: [sm4-fasit-ark.md](sm4-fasit-ark.md) (vises ikke deltakeren).
+Testplanen avsnitt 6. **Klart til bruk; ikke gjennomført.** KI-assistert materiell. Ansvar for praktisk gjennomføring og dokumentasjon: Sebastian (bekreftet 14.12). Ansvar for testmetode, telleregler og samlet resultatvurdering: Lars. Metoden og rekkefølgen er godkjent av testplaneieren (Lars, 13.12.2026), forutsatt kontroll av materiellet (fasitarket er maskinelt sammenlignet med JSON-fasiten 13.12: 40 av 40 aktiviteter, ingen avvik). Excel-mal: [sm4-excel-mal.csv](sm4-excel-mal.csv). Fasit: [sm4-fasit-ark.md](sm4-fasit-ark.md) (vises ikke deltakeren).
 
 ## Oppgavetekst til deltakeren
 
@@ -55,6 +55,7 @@ Likt for begge metoder, mot fasitarket:
 - Sebastian har selv testet Story 3.11 med TEST-01 og bør være observatør, ikke deltaker.
 - Telleregelen i fasitarket (U-rader holdes utenfor) bekreftes av Lars før første økt.
 - Noter commit appen kjøres på.
+- **Fra 14.12:** produktkoden er frosset på kandidat `4087dc5`. Kjør SM-4 på den (`npm ci`, `npm run demo`, som aldri leser `.env`) og før SHA-en i registreringen. Brukes en annen commit, føres det som avvik.
 
 ## Registrering
 

@@ -62,13 +62,13 @@ Testplanen avsnitt 8. Generert 2026-12-08 fra `epics.md`, `sprint-status.yaml` o
 | NFR-2 | Robusthet ved feil | 1.2, 3.3a, 4.1, 4.2* | Oppfylt (automatisk) | |
 | NFR-3 | Analysen henger ikke (tidsgrense) | 4.2*, 4.4 | Oppfylt (automatisk) | |
 | NFR-4 | Forståelige feil- og valideringsmeldinger | 1.2, 1.3, 1.5, 1.6, 2.5, 2.6, 3.3a, 3.3b, 3.5, 3.7a, 3.7b, 4.2* | Delvis | |
-| NFR-5 | Synlig fremdrift under analyse | 3.3b | Delvis | |
+| NFR-5 | Synlig fremdrift under analyse | 3.3b | Oppfylt (auto + menneske) | |
 | NFR-6 | Navigasjon under 1 s (foreløpig mål) | 1.3, 2.1, 2.4 | Delvis | |
 | NFR-7 | Grunnleggende tilgjengelighet i kjerneflyten | 1.1, 1.3–1.6, 2.1–2.6, 3.3b–3.6, 3.8, 3.10*, 3.11* | Delvis | |
 | NFR-8 | PC og storskjerm/projektor; dokumenterte nettlesere | 1.1, 3.9*, 3.10* | Delvis | |
-| NFR-9 | Ubetrodd innhold | 2.2–2.4, 3.2–3.4, 4.1, 4.3 | Delvis | |
+| NFR-9 | Ubetrodd innhold | 2.2–2.4, 3.2–3.4, 4.1, 4.3 | Oppfylt (auto + menneske) | |
 | NFR-10 | Automatiske tester av sentrale regler uten API-nøkkel | 1.2, 2.1, 2.2, 3.1–3.3a, 3.7a, 4.1–4.3 | Oppfylt (automatisk) | |
-| C-1 | Bare fiktive dokumenter og testdata | 3.1, 3.9*, 4.3, 4.4 | Delvis | |
+| C-1 | Bare fiktive dokumenter og testdata | 3.1, 3.9*, 4.3, 4.4 | Oppfylt (auto + menneske) | |
 | C-2 | Én ekstern språkmodell, valg begrunnet i arkitekturen | 4.1, 4.4 | Oppfylt (automatisk) | |
 | C-3 | Bare dokumenttekst, kategorikontekst og instruksjoner sendes | 3.1, 3.3a, 4.1, 4.3 | Oppfylt (automatisk) | |
 | C-4 | Hemmeligheter utenfor Git | 1.1, 3.9*, 4.1, 4.4 | Oppfylt (automatisk) | |
@@ -136,18 +136,18 @@ Stier: implementering fra repo-roten; testfiler under `tests/`. Tekst i anførse
 | NFR-2 | `server/core/`, `server/adapters/` | `server/analyze-http.test.ts` "tar imot en ny analyse etterpå (NFR-2)"; `server/tekstuttrekk-grense.test.ts` "avviser en .docx over grensen"; `server/analyze-frist.test.ts` "kan brukes videre"; `server/analyse-ingen-skriving.test.ts` | Skadet dokument, for stort dokument og ugyldig modellsvar er testet. | Nei |
 | NFR-3 | Frist 120 s (server), 130 s (klient, #66) | `server/analyse-frist.test.ts` "er 120 s når ingen annen frist er satt"; `client/analyser-frist.test.ts` "i 130 s" | Dekket med simulert tid. Målte analyser mot modellen tok 15–48 s (SM-3). | Ja: etter merge av #66 |
 | NFR-4 | `shared/feilkoder.ts`, `shared/valider.ts`, klientmeldinger | `shared/feilkoder.test.ts` "ingen melding er bare en teknisk kode"; meldingstestene i `client/NyAktivitetModal.test.tsx` og `client/AnalyseF6.test.tsx` | **Delvis.** Andrekontroll 13.12: de statiske brukertekstene i `shared/`, `client/src/` og `server/` er lest mot NFR-4. Ingen melding viser bare en teknisk kode. Observasjoner til UX: «Sluttdato kan ikke være før startdato.» og «Fant ingen aktiviteter i «…». Planen er uendret.» sier ikke uttrykkelig hva brukeren kan gjøre; «et kall uten svar kan bli lagret senere», «Planen er ikke som før kallet» og «Forespørselen …» er teknisk språk. **Mangler:** PRD-etterprøvingen (gjennomgang av meldingene slik brukeren møter dem) er ikke ført av et menneske, og Sebastian har ikke godkjent ordlyden fra 3.11 og tekster merket [FORELØPIG]. | **Ja: B4, B5, B10, B11 og E3** |
-| NFR-5 | F6 i `client/src/analyse/` | `client/AnalyseF6.test.tsx` "viser fremdrift i aria-live og sperrer lukking" (statustekst og fremdriftslinje i DOM) | **Delvis.** Andrekontroll 13.12: komponenttesten er lest (holder svaret tilbake; krever statustekst, `progressbar` og sperrede knapper med synlig årsak). Scriptet kontroll i Edge (headless, 1920×1080, demo, 8 s kunstig nettforsinkelse): fremdriftslinjen (830×18 px, ubestemt) og teksten lå øverst i dialogen etter 2 s og 3,5 s; ett skjermbilde er sett av agenten. **Mangler:** menneskelig observasjon og Narrator-opplesning; analyse mot ekte modell er ikke observert. | **Ja: E4** (kan tas under E7) |
+| NFR-5 | F6 i `client/src/analyse/` | `client/AnalyseF6.test.tsx` "viser fremdrift i aria-live og sperrer lukking" (statustekst og fremdriftslinje i DOM) | **Oppfylt 14.12 (se §10.18).** Vurderingen før dette: Andrekontroll 13.12: komponenttesten er lest (holder svaret tilbake; krever statustekst, `progressbar` og sperrede knapper med synlig årsak). Scriptet kontroll i Edge (headless, 1920×1080, demo, 8 s kunstig nettforsinkelse): fremdriftslinjen (830×18 px, ubestemt) og teksten lå øverst i dialogen etter 2 s og 3,5 s; ett skjermbilde er sett av agenten. **Mangler:** menneskelig observasjon og Narrator-opplesning; analyse mot ekte modell er ikke observert. | **Ja: E4** (kan tas under E7) |
 | NFR-6 | — (målekrav) | `server/nfr6-testdata.test.ts`, `server/nfr6-sporanalyse.test.ts`, `client/nfr6-sluttbetingelser.test.ts` (tester verktøyet og testdata, ikke tiden). Måling: `docs/testplan/nfr6-formell-maling-2026-12-11.md`: 30 av 30 under 1 s, høyeste 88,6 ms, 300 aktiviteter, Edge 158 og Chrome 159, `daad55e`; godkjent av Lars 12.12 | **Delvis.** Målingen er gjort før 3.11, som endrer `App.tsx`, `Arvelger.tsx` og `Manedsnavigasjon.tsx` (N1 og N4 går gjennom dem). Målingens eget vilkår for ny kjøring er dermed trolig oppfylt. Foreløpig ny kjøring 13.12 på `1f4ba84` (samme verktøy og planfil, automatisert, ingen menneskelig vurdering av sporene): 30 av 30 under 1 s, høyeste per type Edge 50,4/157,5/42,3/39,4/42,4 ms og Chrome 41,2/103/41,1/55/55,6 ms (N1–N5). Den erstatter ikke den formelle målingen. Øvrige begrensninger: én maskin, viewport 1920×1080 på annen fysisk skjerm. Andrekontroll: ingen ny måling. | **Ja: E5** (30 nye målinger på sluttbygget) |
 | NFR-7 | Hele klienten | Komponenttester for tastatur, fokus og etiketter, bl.a. `client/Arshjul.test.tsx` "årshjulet: tastatur", `client/aktivitetsfelter.test.tsx` "har synlig etikett". Manuelt: `docs/tilgjengelighet/sjekkliste-kjerneflyt.md`: tastatur og fokus F1–F5, F8 og deler av F6/F7 i Edge og Chrome (Lars 11.12), axe-core 0 kontrastbrudd, Narrator delvis | **Delvis.** (1) Alle manuelle kontroller er gjort før 3.11 (årsvelger, månedsnavigasjon, F7-knapper og -topp, automatisk oppsummering er endret). (2) F7-01/F7-09 (hele gjennomgangen med tastatur) og punktene for etiketter (04) og feil i tekst (05) er `IG`. (3) Kontrast for tilstandene i K-08/K-22 og for nye 3.11-elementer er ikke målt i verktøy. (4) Kjent avvik FU-01 og begrensning FU-02. Andrekontroll 13.12: scriptet kontrastmåling av synlig HTML-tekst i Edge på `1f4ba84` (F1 med tom plan, F6, F7 før og etter én godkjenning, F8): ingen under 4,5:1 (3:1 for stor tekst), laveste 7,15:1. Ikke målt: SVG-tekst i hjulet, sperrede kontroller, F2–F5, linjer og fokusring (D2, D3). | **Ja: A1–A9, B1–B14, D1–D4 og E6** |
 | NFR-8 | CSS/layout, `README.md` («Krav», nettlesere) | Ingen automatisk layouttest. Edge/Chrome (Lars 11.12, før 3.11); Firefox agentprøve S-01–S-06 (11.12); Safari menneskelig stikkprøve (Elias 12.12, `docs/testplan/safari-stikkprove-2026-12-12.md`): S-01–S-03, S-05, S-06 godkjent, **S-04 (dokumentflyten) ikke gjennomført** (Lars 13.12: kan stå som dokumentert begrensning; NFR-8/AD-12 krever en stikkprøve, ikke hvert steg, og Firefox S-04 er dekket av agentprøve) | **Delvis.** Nettleserne er dokumentert. Visning på storskjerm eller projektor er aldri prøvd (`IG`, utelatt som supplerende). Safari-dokumentet mangler commit og er ikke kontrollert av en annen. **Mangler:** visning på faktisk storskjerm/projektor. Viewport-emulering kan ikke erstatte den. | **Ja: D5** (og B1–B4 i Chrome, B14) |
-| NFR-9 | Ren tekst i klienten, avgrensning av dokumenttekst, egen validering | `server/klient-uten-html.test.ts` "bruker ingen API-er som tolker en streng som HTML eller kode"; `server/ubetrodd-innhold.test.ts` "koden tilbake tegn for tegn", "uten å endre planen"; `client/AnalyseF6.test.tsx` "fra TEKNISK-03 som ren tekst i F7" | **Delvis.** Automatiske tester dekker ren tekst og at planen ikke endres. Andrekontroll 13.12: `TEKNISK-03` lastet opp i ekte Edge i demo-modus på `1f4ba84`; de tre forslagene ble åpnet, skriptkoden sto som tekst, ingen dialog, ingen injiserte `img`/`script`/`b`-elementer, og planen hadde 0 aktiviteter. Fullføring ble ikke nådd i denne kjøringen. Mot ekte språkmodell: **Lars utførte og godkjente TEKNISK-03 13.12** på `90f7964` (#66, `claude-sonnet-5-5`), ført i PR #77. **Mangler:** koden er ikke endelig (3.11 endrer F7); Lars avgjør ved signering om observasjonen kan bæres over, eller om F7-visningen ses på nytt i demo-modus. | Avgjørelse ved signering; nytt betalt kall er ikke nødvendig for visningen |
+| NFR-9 | Ren tekst i klienten, avgrensning av dokumenttekst, egen validering | `server/klient-uten-html.test.ts` "bruker ingen API-er som tolker en streng som HTML eller kode"; `server/ubetrodd-innhold.test.ts` "koden tilbake tegn for tegn", "uten å endre planen"; `client/AnalyseF6.test.tsx` "fra TEKNISK-03 som ren tekst i F7" | **Oppfylt 14.12 (se §10.18).** Vurderingen før dette: Automatiske tester dekker ren tekst og at planen ikke endres. Andrekontroll 13.12: `TEKNISK-03` lastet opp i ekte Edge i demo-modus på `1f4ba84`; de tre forslagene ble åpnet, skriptkoden sto som tekst, ingen dialog, ingen injiserte `img`/`script`/`b`-elementer, og planen hadde 0 aktiviteter. Fullføring ble ikke nådd i denne kjøringen. Mot ekte språkmodell: **Lars utførte og godkjente TEKNISK-03 13.12** på `90f7964` (#66, `claude-sonnet-5-5`), ført i PR #77. **Mangler:** koden er ikke endelig (3.11 endrer F7); Lars avgjør ved signering om observasjonen kan bæres over, eller om F7-visningen ses på nytt i demo-modus. | Avgjørelse ved signering; nytt betalt kall er ikke nødvendig for visningen |
 | NFR-10 | `tests/`, CI | `shared/valider.test.ts` (FR-2), `shared/dato.test.ts` (FR-10), `client/Manedsrutenett.test.tsx` (FR-11), `server/forslag.test.ts` (FR-17, FR-28), `server/analyze-anthropic.test.ts` (FR-20), `server/review.test.ts` (FR-26, NFR-1), `server/demo-kanttilfeller.test.ts` og `server/analyze-demo-dokumenter.test.ts` (FR-18, FR-30) | Alle områdene PRD lister, har tester som kjører uten nøkkel og nett. CI er ikke kjørt på den integrerte versjonen. | Ja: grønn CI på sluttcommit |
 
 ### 4.5 Rammebetingelser
 
 | Krav | Kontroll og bevis | Dekning og hull | Ny kontroll |
 | --- | --- | --- | --- |
-| C-1 | `server/demo-manifest.test.ts` "ingen dokumenter uten _FIKTIV i filnavnet", "dekker hvert fiktive dokument i testdata/"; alle sju dokumentene i `testdata/` har `FIKTIV` i navnet; `testdata/README.md` erklærer at ingen stammer fra Forsvaret | **Delvis.** Andrekontroll 13.12: teksten i de sju dokumentene er lest (PDF-ene via `unpdf`, det skannede bildet visuelt) og søkt for e-post, telefon, fødselsnummer, URL-er og graderingsmerker: ingen treff. Enhetene er oppdiktede (Kompani FIKS, ØVKP, KP1), telefonfelt er `TEST-TLF-…`, og DOCX/PDF-metadata inneholder ikke forfatternavn. Personnavnene (bl.a. Ada Testvik, Einar Varde, Silje Tind, Henrik Li) står i oppdiktede roller; at ingen viser til en virkelig person, kan bare eier bekrefte. Git-historikken har ingen andre DOCX/PDF-filer enn disse. Gruppemedlemmers navn står i README og eval-fasit som eier/godkjenner, ikke som testpersoner. **Mangler:** menneskelig bekreftelse av opphavet (ikke fra Forsvaret). `testdata/demo/*.json` og `testdata/eval/` er vurdert som fixtures og dokumentasjon, ikke testdokumenter. | Ja: **E8** |
+| C-1 | `server/demo-manifest.test.ts` "ingen dokumenter uten _FIKTIV i filnavnet", "dekker hvert fiktive dokument i testdata/"; alle sju dokumentene i `testdata/` har `FIKTIV` i navnet; `testdata/README.md` erklærer at ingen stammer fra Forsvaret | **Oppfylt 14.12 (se §10.18).** Vurderingen før dette: Andrekontroll 13.12: teksten i de sju dokumentene er lest (PDF-ene via `unpdf`, det skannede bildet visuelt) og søkt for e-post, telefon, fødselsnummer, URL-er og graderingsmerker: ingen treff. Enhetene er oppdiktede (Kompani FIKS, ØVKP, KP1), telefonfelt er `TEST-TLF-…`, og DOCX/PDF-metadata inneholder ikke forfatternavn. Personnavnene (bl.a. Ada Testvik, Einar Varde, Silje Tind, Henrik Li) står i oppdiktede roller; at ingen viser til en virkelig person, kan bare eier bekrefte. Git-historikken har ingen andre DOCX/PDF-filer enn disse. Gruppemedlemmers navn står i README og eval-fasit som eier/godkjenner, ikke som testpersoner. **Mangler:** menneskelig bekreftelse av opphavet (ikke fra Forsvaret). `testdata/demo/*.json` og `testdata/eval/` er vurdert som fixtures og dokumentasjon, ikke testdokumenter. | Ja: **E8** |
 | C-2 | Bare `server/adapters/anthropic/index.ts` importerer SDK-en (søk 13.12). Leverandør: arkitekturspinen AD-9; modell `claude-sonnet-5-5` med begrunnelse i arkitekturens `.memlog.md` (12.12), `README.md` og `sm3-vurderingsgrunnlag-2026-12-12.md` | Oppfylt. Modellvalget er muntlig avklart, ikke skriftlig bekreftet av Elias og Sebastian. Memlog-oppføringen ligger på `main` (`e425aaa`). | Nei |
 | C-3 | `server/anthropic-adapter.test.ts` "bare dokumentteksten i brukermeldingen"; `server/ubetrodd-innhold.test.ts` "ingen nøkkel"; `server/demo-adapter.test.ts` "gjør ingen nettverkskall"; `server/demo-skript.test.ts` "laster aldri .env" | Dekket. Tekniske headere (nøkkel, modell, SDK-versjon, OS) sendes også, som beskrevet i README. | Nei |
 | C-4 | Teknisk søk 13.12 over alle lokale referanser (`git log --all`): ingen treff på lange `sk-ant-`-nøkler, AWS- eller GitHub-nøkler eller private nøkler; `.env` og `data/` aldri lagt til; `.env.example` har tomme verdier | Oppfylt innenfor det et mønstersøk kan vise. Mønstersøket over `git log --all -p` ble gjentatt i andrekontrollen: 0 treff. | Ja: gjenta på sluttcommit |
@@ -382,3 +382,97 @@ Ingen kravstatus er endret. Se Review Findings i specene (PR #87).
 
 - Menneskelig observert: markeringer, kildeutdrag, redigering av et felt, utvalg av forslag og uendret årshjul etter forkasting. **Ikke** prøvd: lagring og fullføring av forslag fra ekte modell.
 - Gjelder Story 4.1 (F7 i vanlig modus) og 4.3 AC7. Ingen kravstatus i §4 er endret. 4.1/4.2 venter på Elias' bekreftelse; 4.3 AC7 mangler README-oppføringen på `main`.
+
+### 10.11 Sluttkandidat `4087dc5` (14.12, gjelder foran 10.6–10.8 for testresultat og NFR-6)
+
+- Full Vitest 2657 av 2657, typecheck og build OK, sensorprøve i Chrome 16/16 (koordinerende KI-økt).
+- **NFR-6:** 30 av 30 under 1 s på nettstrøm, se `nfr6-formell-maling-2026-12-14.md`. Menneskelig vurdering gjenstår; NFR-6 endrer ikke status før den er gjort.
+
+### 10.12 NFR-6 godkjent (14.12, gjelder foran 10.11)
+
+- **NFR-6: oppfylt på kandidat `4087dc5`.** Lars har godkjent målingen (30 av 30 under 1 s) som menneskelig vurdering, med dokumenterte forbehold. Se `nfr6-formell-maling-2026-12-14.md`.
+- Telling på `4087dc5`: **38 oppfylt, 9 delvis** (FR-13, FR-21, NFR-4, NFR-5, NFR-7, NFR-8, NFR-9, C-1, C-8), **1 ikke oppfylt** (C-5).
+- Tallene gjelder kandidaten, ikke `main`. Gyldigheten kontrolleres når leveransen ligger på `main`. Projektortest og øvrige manuelle tester er ikke bestått ved denne godkjenningen.
+
+### 10.13 De ni delvis oppfylte kravene på `4087dc5` (14.12)
+
+Ingen status er endret. Sebastians resultater fra 3.11 er tatt på `87ce12d`/`678f98e`; om de gjelder kandidaten, avgjøres i UX-retesten.
+
+| Krav | Gjenstår | Ansvarlig | Grunnlag som finnes |
+| --- | --- | --- | --- |
+| FR-13 | E1: tresifrede tall og UX-vurdering | Sebastian | T1 (Lars, 20 i mars), `Arshjul`-tester, skriptet åpning av 20/20 |
+| FR-21 | E2: TEST-04 | Sebastian | B2, B3, B4, B8; `AnalyseF6`/`Gjennomgang`-tester |
+| NFR-4 | E3: feilmeldinger (testøkt K1–K2, D1–D4, D7) | Lars; ordlyd Sebastian | B4, B5, B10, B11; meldingstester |
+| NFR-5 | E4: synlig fremdrift (D6) | Lars | Komponenttest, skriptet kontroll i Edge |
+| NFR-7 | E6: tastatur (K1–K5); B6 på kandidaten | Lars; B6 Sebastian | A1–A9, B1–B14, D1; tastaturtester |
+| NFR-8 | D5: projektor/storskjerm hvis tilgjengelig | Lars | B1–B4, B14; Firefox (agent), Safari (Elias, uten S-04) |
+| NFR-9 | Visning av TEKNISK-03 i demo-modus på kandidaten (D5 i testøkten) | Lars | TEKNISK-03 mot ekte modell med observasjoner (§10.10); automatiske tester |
+| C-1 | E8: lese de sju dokumentene (C1) | Lars | KI-gjennomlesing; TEKNISK-03 godkjent av dataeier |
+| C-8 | E10: språkgjennomgang | Sebastian | Delvis gjennom A–C; `lang="nb"`-test |
+
+**Andre åpne punkter:** historisk B2-kontroll (Sebastian); ny ekstern C-5 (Elias organiserer; forsøk 1 beholdes som ikke oppfylt); SM-4 (Sebastian bekreftet, §10.4 oppdatert av dette); beslutningspunkt hos Elias: `jszip` 3.10.2 som direkte avhengighet og de to DOCX-konstantene skal godtas av arkitektureier (AD-12), jf. `spec-docx-utpakket-grense.md`; PDF har ingen tilsvarende grense (restrisiko bekreftet av gruppen, dokumenteres av Elias).
+
+### 10.14 Synkroniseringen av #64/#86 etter #70 (14.12)
+
+- Nye hoder `e829552` (#64) og `739d3f0` (#86). Eneste produktfilendring siden hodene i kandidaten er at en ubrukt import er fjernet i `AktivtForslag.tsx`, pluss tester.
+- Vurdering (KI): NFR-6-målingen og testresultatene på `4087dc5` gjelder fortsatt for `4087dc5`. De er ikke testbevis for de nye hodene eller for `main`.
+- Å flette `739d3f0` inn i kandidaten gir konflikt i `tests/client/Gjennomgang.test.tsx`. Endelig `main` må få full kjøring, og NFR-6 sjekkes mot den SHA-en.
+
+### 10.15 Lars' manuelle testøkt på `4087dc5` (14.12): bare tastatur
+
+Utført av Lars Tellef Risøy, demo-modus, egen planfil. Nettleser, versjon og oppløsning er ikke oppgitt. Ført av KI etter Lars' rapport.
+
+| ID | Innhold | Resultat |
+| --- | --- | --- |
+| K1 | Tomt skjema, feilmeldinger, fokus og Esc | Bestått |
+| K2 | Ugyldig datointervall og blokkert lagring | Bestått |
+| K3 | Oppretting og lagring | Bestått |
+| K4 | Redigering uten duplikater | Bestått |
+| K5 | Avbrutt og bekreftet sletting | Bestått |
+
+- **UX-observasjon:** datovelgeren åpner på inneværende måned, ikke måneden til datoen som står i feltet. Ikke vurdert som kravbrudd; følges opp med Sebastian.
+- **Status:** ingen endring. NFR-7 venter på B6 (Sebastian), NFR-4 på D1–D4 og D7.
+
+### 10.16 Lars' D1–D5 og Elias' Safari-retest på `4087dc5` (14.12)
+
+| ID | Utført av | Resultat |
+| --- | --- | --- |
+| D1, D3, D4, D5 | Lars, manuelt i demo-modus | Bestått |
+| D2 | Lars, manuelt | Bestått, med begrensning: PNG-filen kunne ikke velges i filvelgeren. Avvisning etter opplasting er ikke testet |
+| S1–S3 | Elias, personlig i Safari 18.6, macOS 13.7.8, viewport 1441 × 772 | 3/3 bestått, ingen avvik |
+
+Detaljene om Safari-retesten står i `safari-og-c5-retest-2026-12-14-klargjoring.md` på #90 (head `c171c45`) og gjentas ikke her. Ingen status er endret ennå. Den godkjente datovelgerendringen er ikke med i `4087dc5`; når den integreres, må S1 og datovelgeren prøves på nytt.
+
+### 10.17 D6, D7, F1–F3 og maskinell del av C1 på `4087dc5` (14.12): utført av KI
+
+**Ikke menneskelig test.** Metode: `playwright-core` mot Edge 158.0.4370.61 (headless, 1920 × 1080), egen port og planfil, miljø uten API-nøkkel og modell, ingen betalte kall. Skriptene ligger ikke i repoet.
+
+| ID | Faktisk resultat (automatisert) | Begrensning |
+| --- | --- | --- |
+| D6 | 8000 ms forsinkelse: «Analyserer «…» …», fremdriftslinje og forklaring ved 0,2, 4,0 og 7,5 s; «Velg fil» og «Analyser dokumentet» utilgjengelige; gjennomgang etter 8,4 s; forkastet uten planfil | Synlighet vurdert av KI (skjermbilde ved 4 s), ikke av menneske |
+| D7 | Serveren stoppet før analyse: forventet melding ordrett, med «Prøv igjen»; ingen planfil | – |
+| F1 | Vanlig modus: forventet melding for manglende språkmodell, med demo-setningen; `demoMode` forble `false`; ingen planfil | – |
+| F2 | Årshjulet vist; fiktiv aktivitet registrert manuelt, lagret og ført i planfilen | Lesbarhet ikke vurdert |
+| F3 | Terminalen viste vanlig modus, nøkkel «nei», modell «nei», ingen verdier. Loggen har også «Serverfeil ved POST /api/analyze: ModelNotConfiguredError» | Ordlyden «Serverfeil» for manglende oppsett er en mindre observasjon |
+| C1 (delvis) | Ingen treff på e-post, telefonnummer eller fødselsnummer i tekstlaget. Alle fire `.docx` har FIKTIV i topptekst, TEST-02 og TEST-04 i teksten | TEKNISK-01 har ikke tekstlag. Navn, enheter og opphav må leses av menneske |
+
+Ingen status er endret.
+
+### 10.18 Lars' avsluttende manuelle resultater på `4087dc5` og statusendring (14.12)
+
+Miljø: Microsoft Edge 158.0.4370.61 (64-bit), Chromium 158.0.8127.108, Windows 11 26H2 build 26300.9974. Fysisk skjermoppløsning 3000 × 2000, Windows-skalering 200 % (tillagt 14.12). Nettleserzoom og eksakt viewport er ikke bekreftet. Rapportert av Lars, ført av KI.
+
+| ID | Resultat |
+| --- | --- |
+| D6 | Bestått manuelt: fremdriftsindikatoren fungerer som forventet |
+| C1 | Bestått: alle sju testdokumentene personlig gjennomgått, ingen avvik |
+| P1 | Prøvd på ekstern skjerm, fungerer. Projektor ikke tilgjengelig |
+
+| Krav | Ny status | Grunnlag |
+| --- | --- | --- |
+| NFR-5 | Oppfylt | Komponenttest, D6 automatisert (§10.17) og manuelt |
+| NFR-9 | Oppfylt | Automatiske tester, TEKNISK-03 mot ekte modell (§10.10) og D5 manuelt i demo-modus |
+| C-1 | Oppfylt | Merking i filnavn og tekst (§10.17), «ingen fra Forsvaret» bekreftet ved C1 av eier av testdata |
+| NFR-8 | Fortsatt delvis | Ekstern skjerm prøvd; visning på projektor er ikke verifisert |
+
+**Sum nå:** 41 oppfylt, 6 delvis (FR-13, FR-21, NFR-4, NFR-7, NFR-8, C-8), 1 ikke oppfylt (C-5).
