@@ -150,3 +150,9 @@ Kjørt 2026-12-14 i Lars' økt (vindu C, KI-assistert) med fire kontekstfrie und
 Avvist (kort): ugyldig tegn i nøkkelen logges som `nettverk` (avvist før, BH3/EC4; nå med ett nytt forsøk, men uten kall til leverandøren); 408/409 regnes som `klient` (følger AD-9); mal mangler ved oppstart (avvist før, BH2/EC3); `ugyldig_svar` skiller ikke årsaker (avvist før, BH5); andre headere fra miljøet (rettet før, BH4/EC5); `</dokument>` i dokumentet (løst i Story 4.3); modellkrav til `output_config` (står i README); manglende README-avsnitt (finnes i koden, lå utenfor diffen).
 
 Patch-punktene over (unntatt README, som tas på #74) er gjort i PR #89, ikke merget ennå.
+
+### Supplerende testbevis 14.12.2026
+
+Lars bekrefter 14.12.2026 følgende egne, menneskelige observasjoner fra TEKNISK-03 (13.12, vanlig modus, `claude-sonnet-5-5`, `system.v2`, commit `90f7964`): (1) markering av manglende, usikre eller ikke verifiserte felt; (2) kildeutdrag ved forslagene; (3) han redigerte et felt; (4) han valgte bort eller inn enkeltforslag; (5) årshjulet var uendret etter forkasting. Observasjonene er ført i etterkant, 14.12. Testen endte med forkasting og viser **ikke** at KI-genererte forslag kan lagres.
+
+Vurdering mot akseptansekriteriene (KI, ikke vedtatt): «`demoMode: false`, og gjennomgangen i F7 virker» er dekket for visning, markeringer, kildeutdrag, redigering, utvalg og forkasting. Lagring og fullføring med forslag fra ekte modell er ikke observert; lagringsveien er den samme i begge moduser og er prøvd i demo-modus og automatisk, og gruppen må avgjøre om det holder. «Årshjulet og manuell registrering virker» uten nøkkel og modell dekkes ikke av TEKNISK-03 (kjørt med nøkkel). «Manual checks» navngir Elias; hans bekreftelse gjenstår.

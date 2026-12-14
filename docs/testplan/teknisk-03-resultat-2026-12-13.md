@@ -42,3 +42,7 @@ Dekket av `tests/client/analyser-frist.test.ts` i #66 (falsk klokke): normal fly
 
 - Elias fører resultatet i README («Ubetrodd innhold»), Story 4.3 AC7 (spec 4.3, i #67) og spec 4.2 Verification (i #66), eller gir tillatelse til at det gjøres på hans branches.
 - Story 4.2 og 4.3 settes `done` først via `bmad-code-review` etter godkjent PR og kontrollert KI-logg.
+
+## Supplerende observasjoner (ført 14.12.2026)
+
+Lars bekrefter 14.12.2026 følgende egne, menneskelige observasjoner fra TEKNISK-03 (13.12, vanlig modus, `claude-sonnet-5-5`, `system.v2`, commit `90f7964`): (1) markering av manglende, usikre eller ikke verifiserte felt; (2) kildeutdrag ved forslagene; (3) han redigerte et felt; (4) han valgte bort eller inn enkeltforslag; (5) årshjulet var uendret etter forkasting. Observasjonene er ført i etterkant, 14.12. Testen endte med forkasting og viser **ikke** at KI-genererte forslag kan lagres.
