@@ -520,3 +520,7 @@ Safari 18.6, macOS 13.7.8. Elias prøvde datovelgeren, også i gjennomgangsvisni
 ### 10.22 Lars' avsluttende beslutninger (14.12 kveld)
 
 Lars Tellef Risøy har godkjent produktfrys, de dokumenterte ikke-kritiske restavvikene, SM-4 med metodebegrensningene og kontrollert feiltelling, og en begrenset sluttverifikasjon. NFR-4 og NFR-8 står som **delvis oppfylt**. C-5 står som **ikke oppfylt** hvis ny test ikke lar seg gjennomføre. Godkjenningen av SM-4 erstatter merknaden i §10.20 om at tellingen ikke er menneskelig kontrollert. FR-13, FR-21 og C-8 er fortsatt delvis. Sum: 42 oppfylt, 5 delvis, 1 ikke oppfylt.
+
+### 10.23 SM-4 avsluttet (14.12)
+
+Lars Tellef Risøy har godkjent SM-4 som gjennomført og evaluert: tidsbruken var 61,8 % lavere og antall registrerte feil 47,1 % lavere med Sambandet (§10.20, `sm4-resultat-2026-12-14.md`). Lars aksepterer metodebegrensningene, den skjønnsmessige matchingen og at opptellingen ikke er uavhengig etterprøvd mot råfilene. KI har kontrollert at summene stemmer med fasiten og tellereglene. Resultatet støtter hypotesen om kortere tidsbruk uten flere feil **i denne testen**, og skal ikke generaliseres utover testgrunnlaget. Ingen flere kontroller eller tester.
