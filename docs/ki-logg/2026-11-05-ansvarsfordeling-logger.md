@@ -3,7 +3,7 @@
 - **Deltakere:** Lars Tellef Risøy
 - **KI-verktøy:** Claude Code med modellen Claude Opus 5.5 (`claude-opus-5-5`).
   ChatGPT (OpenAI) ble brukt til vurdering og utforming av promptene.
-- **Kontrollert av:** IKKE KONTROLLERT
+- **Kontrollert av:** Sebastian Byfuglien, 14.12.2026 (se «Menneskelig kontroll» nederst)
 
 ## Oppgave
 
@@ -146,3 +146,11 @@ promptene er ikke tatt med.
 Ikke testet. Endringen gjelder bare dokumentasjon. Diffen (`git diff`) og
 Git-statusen ble vist og bekreftet at bare `docs/ki-logg/README.md` var endret.
 Lars Tellef Risøy gikk gjennom diffen og godkjente endringen.
+
+## Menneskelig kontroll 14.12.2026
+
+Sebastian Byfuglien har personlig kontrollert loggen, med KI-assistert beslutningsstøtte fra ChatGPT. Godkjent. Ansvarsfordeling, begrunnelser og menneskelige kontrollpunkter er gjennomgått.
+
+- Originalprompter og historisk diff er ikke uavhengig etterprøvd.
+- Dette er en ny kontroll, ikke en gjenoppretting av en tidligere signatur, og ingen formell PR-godkjenning.
+- Ført inn av KI-agent etter instruks fra Lars, med Sebastians skrivetillatelse meddelt av Lars.
