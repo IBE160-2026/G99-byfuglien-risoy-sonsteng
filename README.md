@@ -2,7 +2,7 @@
 
 Gruppeprosjekt i **IBE160 Programmering med KI** ved Høgskolen i Molde, høsten 2026 (15 studiepoeng).
 
-Sambandet er et lokalt, KI-assistert årshjul: troppssjefen ser og vedlikeholder årets aktiviteter, og kan la en språkmodell foreslå aktiviteter fra et dokument som så gjennomgås før de lagres. Produktnavnet er «Sambandet v1», og hovedoverskriften i appen er «Årshjul».
+Sambandet er et lokalt, KI-assistert årshjul: troppssjefen ser og vedlikeholder årets aktiviteter, og kan la en språkmodell foreslå aktiviteter fra et dokument som så gjennomgås før de lagres. Produktnavnet er «Sambandet v1», og hovedoverskriften i appen er «Årshjulet» (topplinjen viser «Årshjul»).
 
 > **Bruk bare fiktive dokumenter.** Alle testdokumenter og testdata i repoet er fiktive, og ingen stammer fra Forsvaret. Ekte dokumenter fra Forsvaret skal ikke lastes opp.
 
@@ -113,13 +113,13 @@ Velg 2026. Fjern variabelen etterpå med `Remove-Item Env:DATA_FILE`.
 
 ### Fra dokument til årshjul
 
-Dette er kjerneflyten. Bruk `testdata/TEST-01_EXREG_FROSTLYS_FIKTIV.docx`, som ligger i mappen `testdata` i den klonede mappen. Du finner mappen ved å skrive `explorer testdata` i et nytt terminalvindu som står i prosjektmappen (Windows), eller `open testdata` (macOS); kopier gjerne hele stien derfra inn i filvelgeren. I demo-modus gir den 12 forslag, alle i 2027.
+Dette er kjerneflyten. Bruk `testdata/TEST-01_EXREG_FROSTLYS_FIKTIV.docx`, som ligger i mappen `testdata` i den klonede mappen. Du finner mappen ved å skrive `explorer testdata` i et nytt terminalvindu som står i prosjektmappen (Windows), eller `open testdata` (macOS); kopier gjerne hele stien derfra inn i filvelgeren. I demo-modus gir den 12 forslag til 2027; to av dem mangler dato.
 
 1. Velg «Last opp dokument», deretter «Velg fil», velg testdokumentet og velg «Analyser dokumentet». «Gjennomgang» åpnes med forslagslisten, det aktive forslaget og kildeutdragene.
 2. Kontroller det aktive forslaget mot kildeutdragene, og rett feltene ved behov. Velg «Godkjenn» eller «Avvis»; appen går da videre til neste ubehandlede forslag.
 3. «Neste» går til neste ubehandlede forslag uten å velge noe, så forslaget blir liggende ubehandlet. Du kan også velge et forslag i listen.
 4. Behandle alle forslagene, og godkjenn minst ett. Et forslag med manglende eller ugyldige obligatoriske felt (merket «må rettes») kan ikke godkjennes før feltene er rettet. Vil du bli raskt ferdig, godkjenner du dem som kan godkjennes, og avviser resten.
-5. Når siste forslag er behandlet, åpnes «Oppsummering» av seg selv. Den viser hvor mange aktiviteter som lagres, hvor mange forslag som forkastes og hvilke kalenderår det gjelder. Vil du endre noe, velg «Tilbake til gjennomgangen»; derfra kommer du til oppsummeringen igjen med «Gå til oppsummering».
+5. Når siste forslag er behandlet, åpnes «Oppsummering» av seg selv (ikke hvis et godkjent forslag har felt som må rettes). Den viser hvor mange aktiviteter som lagres, hvor mange forslag som forkastes og hvilke kalenderår det gjelder. Vil du endre noe, velg «Tilbake til gjennomgangen»; derfra kommer du til oppsummeringen igjen med «Gå til oppsummering».
 6. Velg «Fullfør og lagre». **Først nå lagres aktivitetene.**
 7. Årshjulet vises med en melding om hva som ble lagret. Berører ingen av de nye aktivitetene året du hadde valgt, bytter hjulet til året til den tidligste av dem (med TEST-01: 2027). Åpne februar for å se aktivitetene.
 
@@ -332,6 +332,10 @@ Hver komponent har sin egen vanlige CSS-fil ved siden av komponenten (for eksemp
 | Problem, løsning og omfang | [product-brief.md](_bmad-output/planning-artifacts/product-brief.md) |
 | Krav, epics og stories | [epics.md](_bmad-output/planning-artifacts/epics.md) |
 | Arkitektur og låste versjoner | [ARCHITECTURE-SPINE.md](_bmad-output/planning-artifacts/architecture/architecture-G99-byfuglien-risoy-sonsteng-2026-11-22/ARCHITECTURE-SPINE.md) |
+| Produktkrav (PRD) | [prd.md](_bmad-output/planning-artifacts/prds/prd-G99-byfuglien-risoy-sonsteng-2026-10-19/prd.md) |
+| UX: utseende og atferd | [DESIGN.md](_bmad-output/planning-artifacts/ux-designs/ux-G99-byfuglien-risoy-sonsteng-2026-11-02/DESIGN.md), [EXPERIENCE.md](_bmad-output/planning-artifacts/ux-designs/ux-G99-byfuglien-risoy-sonsteng-2026-11-02/EXPERIENCE.md) |
+| Beslutninger og unntak før innlevering | [statusavstemming-2026-12-14.md](_bmad-output/implementation-artifacts/statusavstemming-2026-12-14.md) |
+| Verifikasjonsresultater | [SM-2 kryssliste](docs/testplan/sm2-kryssliste.md), [SM-1](docs/testplan/sm1-resultat-2026-12-13.md), [SM-4](docs/testplan/sm4-resultat-2026-12-14.md), [tilgjengelighetssjekkliste](docs/tilgjengelighet/sjekkliste-kjerneflyt.md) |
 | Status per story | [sprint-status.yaml](_bmad-output/implementation-artifacts/sprint-status.yaml) |
 | Story-spesifikasjoner og utsatte funn | `_bmad-output/implementation-artifacts/` |
 | Testplan | [testplan.md](docs/testplan/testplan.md) |

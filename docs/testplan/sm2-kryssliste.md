@@ -537,4 +537,4 @@ Se `c5-retest-resultat-2026-12-14.md`: ekstern person gjennomførte 9/9 steg sel
 
 ### 10.25 Code review av Story 3.10 (14.12.2026)
 
-Lars har godtatt at etiketter og feiltekster (sjekklisten punkt 04 og 05) ikke er kontrollert separat per flate. **NFR-7** står som oppfylt, nå med dette forbeholdet: kravet om manuell kontroll er bare delvis dekket for etiketter (K1–K2, B3–B5 og automatiske etikettester). FU-01 er fortsatt et kjent avvik fra Story 2.5 (aria-live). Ingen kravstatus eller sum er endret.
+Lars har godtatt at etiketter og feiltekster (sjekklisten punkt 04 og 05) ikke er kontrollert separat per flate. Etter §2 er et krav **delvis** når en del av det mangler test eller kontroll. **NFR-7 settes derfor fra oppfylt til delvis**: manuell kontroll av etiketter og feiltekster finnes bare for deler (K1–K2, B3–B5), supplert av automatiske etikettester. FU-01 er fortsatt et kjent avvik fra Story 2.5 (aria-live). **Ny sum: 42 oppfylt, 6 delvis (FR-13, FR-21, NFR-4, NFR-7, NFR-8, C-8), 0 ikke oppfylt** (erstatter summen i §10.24).

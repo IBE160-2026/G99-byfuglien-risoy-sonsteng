@@ -509,4 +509,4 @@ Hvert funn (`IB` eller vurdering som krever oppfølging) skal enten være rettet
 | FU-02 | F1/F2/F5-10 | Opprettings- og slettebekreftelse leses med forsinkelse (Narrator leser overskrift og innhold øverst først). Begrensning, ikke kravbrudd | Ingen kodeendring | Forbedringspunkt for senere versjon; eier Sebastian (UX) |
 | FU-03 | F1 (axe) | `label-content-name-mismatch` på hjulets tolv sektorer (`agentprover-2026-12-11.md`) | Ingen kodeendring | Kjent, akseptert begrensning (Lars); eier Lars Tellef Risøy |
 | FU-04 | F1, 200 % (960 × 540) | Vannrett rulling (`agentprover-2026-12-11.md`) | Ingen kodeendring | Kjent, akseptert begrensning (Lars); eier Lars Tellef Risøy |
-| FU-05 | F2 | Tab mellom aktiviteter i månedsvisningen oppleves lite intuitivt (Kontroll B, 11.12). Forbedringspunkt, ikke kravbrudd | Ingen kodeendring | Senere versjon; eier Sebastian (UX), satt 14.12 |
+| FU-05 | F2 | Tab mellom aktiviteter i månedsvisningen oppleves lite intuitivt (Kontroll B, 11.12). Forbedringspunkt, ikke kravbrudd | Ingen kodeendring | Senere versjon; foreslått eier Sebastian (UX), ikke bekreftet av Sebastian (14.12) |

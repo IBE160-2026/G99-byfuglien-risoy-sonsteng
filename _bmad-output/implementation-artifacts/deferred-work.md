@@ -33,6 +33,7 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-3-3a-analyse-api-med-tydelige-avvisninger.md`
   summary: `DEMO_UNKNOWN_DOCUMENT` viser til testdokumentene «som er beskrevet i README», men README beskriver dem ikke ennå (re-review av PR #10, W2).
   evidence: Rettes i Story 3.9 (README) eller ved ny ordlyd i Story 3.3b.
+  status: løst (kontrollert 14.12.2026): README beskriver testdokumentene og viser til `testdata/README.md`.
 - source_spec: `_bmad-output/implementation-artifacts/spec-3-3a-analyse-api-med-tydelige-avvisninger.md`
   summary: Meldingene for `STORE_CORRUPT`, `STORE_WRITE_FAILED` og `INTERNAL_ERROR` ligger i serverens feilhåndterer, ikke i feilkodemodulen i `shared/` (re-review av PR #10, N3; spinen: én melding per kode i `shared/`).
   evidence: Avklares i Story 3.3b, der klienten skal bruke de samme tekstene.
