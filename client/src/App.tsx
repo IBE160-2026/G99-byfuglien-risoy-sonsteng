@@ -25,7 +25,7 @@ import { Arvelger } from './arshjul/Arvelger';
 import { Tegnforklaring } from './arshjul/Tegnforklaring';
 import { DemoMerke, useDemoModus } from './DemoMerke';
 import { GaTilOppsummering } from './fullforing/GaTilOppsummering';
-import { Oppsummering, type FullforingResultat } from './fullforing/Oppsummering';
+import { Oppsummering, type FullforingResultat, type UsikkertForsok } from './fullforing/Oppsummering';
 import { Statusomrade } from './felles/Statusomrade';
 import { utilgjengelig } from './felles/utilgjengelig';
 import { Manedsnavigasjon } from './maned/Manedsnavigasjon';
@@ -135,6 +135,8 @@ export function App({ klokke }: AppEgenskaper) {
   const erF7 = iGjennomgang && !visOppsummering;
   const erF8 = iGjennomgang && visOppsummering;
   const fullforTeller = useRef(0);
+  /** A commit with unknown outcome belongs to the review, not to F8, which can be left (Story 3.7b). */
+  const usikkertForsok = useRef<UsikkertForsok | null>(null);
   /** Counts discarded reviews, so every message is new to the live region; focus follows. */
   const [forkastinger, setForkastinger] = useState(0);
   const opplastingArsakId = useId();
@@ -167,6 +169,7 @@ export function App({ klokke }: AppEgenskaper) {
 
   /** Ends the review without saving: F1 in the chosen calendar year, and nothing is sent (Story 3.8). */
   function forkastGjennomgangen() {
+    usikkertForsok.current = null;
     setGjennomgang(null);
     setVisGjennomgang(false);
     setVisOppsummering(false);
@@ -346,6 +349,7 @@ export function App({ klokke }: AppEgenskaper) {
         {erF8 ? (
           // F8. `planFor` is always the plan shown now (a binding requirement of Story 3.7b).
           <Oppsummering
+            usikkert={usikkertForsok}
             forslag={tilGjennomgangForslag(gjennomgang)}
             valgtAr={valgtAr}
             planFor={plan.status === 'klar' ? plan.aktiviteter : null}
@@ -417,6 +421,7 @@ export function App({ klokke }: AppEgenskaper) {
       {analyseApen && (
         <AnalyseModal
           onForslag={(resultat) => {
+            usikkertForsok.current = null;
             setGjennomgang(startGjennomgang(resultat, resultat.filnavn));
             setVisOppsummering(false);
             setOppsummeringsmelding(null);

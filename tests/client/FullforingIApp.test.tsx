@@ -322,3 +322,65 @@ describe('F7 → F8 → lagring → F1', () => {
     expect(await screen.findByRole('button', { name: new RegExp(`^Mars 2026, ${mars} aktivitet`) })).toBeTruthy();
   });
 });
+
+describe('F8 forlates etter ukjent utfall (sperren følger gjennomgangen)', () => {
+  const tilArshjulet = () => fireEvent.click(screen.getByRole('button', { name: '← Til årshjulet' }));
+  const tilbakeTilF8 = async () => {
+    fireEvent.click(await screen.findByRole('button', { name: 'Gå til gjennomgangen' }));
+    fireEvent.click(gaTilOppsummering());
+  };
+
+  /** The server saves, the answer is lost, and the plan cannot be fetched until `svarerIgjen`. */
+  async function tapteSvaret() {
+    let serverenSvarer = true;
+    commit = () => {
+      plan = sluttplan();
+      serverenSvarer = false;
+      return Promise.reject(new TypeError('nett'));
+    };
+    await tilF7();
+    const vanlig = fetchMock.getMockImplementation()!;
+    fetchMock.mockImplementation((url, init) =>
+      url === '/api/activities' && !serverenSvarer ? Promise.reject(new TypeError('nett')) : vanlig(url, init),
+    );
+    await behandleAlle();
+    fireEvent.click(fullfor());
+    await screen.findByRole('button', { name: 'Hent planen på nytt' });
+    return () => {
+      serverenSvarer = true;
+    };
+  }
+
+  it('gir ikke et nytt kall: planen hentes ved retur, og det lagrede meldes som lagret', async () => {
+    const svarerIgjen = await tapteSvaret();
+    tilArshjulet();
+    svarerIgjen();
+    await tilbakeTilF8();
+    // What the user would do next: before the fix this sent the same activities a second time.
+    fireEvent.click(fullfor());
+    expect(commitKall()).toHaveLength(1);
+    expect(await screen.findByText(/2 aktiviteter er lagret\./)).toBeTruthy();
+    expect(commitKall()).toHaveLength(1);
+    expect(screen.queryByText(/Gjennomgang pågår/)).toBeNull();
+  });
+
+  it('er «Fullfør og lagre» fortsatt sperret så lenge planen ikke kan hentes', async () => {
+    await tapteSvaret();
+    fireEvent.click(screen.getByRole('button', { name: 'Tilbake til gjennomgangen' }));
+    fireEvent.click(gaTilOppsummering());
+    await screen.findByRole('button', { name: 'Hent planen på nytt' });
+    expect(fullfor().getAttribute('aria-disabled')).toBe('true');
+  });
+
+  it('melder ikke «lagret» og avslutter ikke når valgene er endret etter kallet', async () => {
+    const svarerIgjen = await tapteSvaret();
+    fireEvent.click(screen.getByRole('button', { name: 'Tilbake til gjennomgangen' }));
+    avvis();
+    svarerIgjen();
+    fireEvent.click(gaTilOppsummering());
+    await screen.findByRole('checkbox');
+    expect(fullfor().getAttribute('aria-disabled')).toBe('true');
+    expect(commitKall()).toHaveLength(1);
+  });
+});
+
