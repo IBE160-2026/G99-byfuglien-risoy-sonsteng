@@ -534,3 +534,7 @@ Se `c5-retest-resultat-2026-12-14.md`: ekstern person gjennomførte 9/9 steg sel
 **Lars' godkjenning 14.12.2026:** «Jeg har gjennomgått KI-loggen og godkjenner den, samt kravvurderingen av C-5 som oppfylt med dokumenterte metodiske forbehold.» Menneskelig godkjent; forbeholdene og forsøk 1 er uendret.
 
 **Sum nå:** 43 oppfylt, 5 delvis (FR-13, FR-21, NFR-4, NFR-8, C-8), 0 ikke oppfylt.
+
+### 10.25 Code review av Story 3.10 (14.12.2026)
+
+Lars har godtatt at etiketter og feiltekster (sjekklisten punkt 04 og 05) ikke er kontrollert separat per flate. **NFR-7** står som oppfylt, nå med dette forbeholdet: kravet om manuell kontroll er bare delvis dekket for etiketter (K1–K2, B3–B5 og automatiske etikettester). FU-01 er fortsatt et kjent avvik fra Story 2.5 (aria-live). Ingen kravstatus eller sum er endret.

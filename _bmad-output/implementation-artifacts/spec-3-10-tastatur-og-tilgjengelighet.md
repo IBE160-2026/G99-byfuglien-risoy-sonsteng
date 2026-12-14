@@ -63,7 +63,7 @@ context:
 **Execution** (ingen automatiske tester; leveransen er et dokument og en manuell gjennomføring):
 - [x] `docs/tilgjengelighet/sjekkliste-kjerneflyt.md` -- struktur over, stabile punkt-id-er, kolonner for Edge og Chrome
 - [x] Dekningskontroll: søk etter `[VALIDERES]` i begge spiner; hvert treff er enten et punkt eller ført som utenfor kjerneflyten med grunn
-- [ ] Gjennomføring (menneske) og funnbehandling; rettelser følger G4 (test først der de kan automatiseres)
+- [x] Gjennomføring (menneske) og funnbehandling; rettelser følger G4 (test først der de kan automatiseres) — gjennomført av Lars 11.12 med dokumenterte utelatelser (sjekklisten 1.5–1.7)
 
 **Acceptance Criteria:** `epics.md` Story 3.10 (fire Given-blokker). Bare den første kan oppfylles før gjennomføringen.
 
@@ -82,6 +82,14 @@ context:
 **2026-12-08 – sjekklisten oppdatert mot `main` `acc188b` (KI-agent, nattoppdrag fra Lars).** Merker for merget funksjonalitet er fjernet, tidligere menneskelige kontroller (K1–K6) er vist til uten å fylle resultatceller, de utsatte skjermleserfunnene (2.2, 2.4, N4, N8) har fått egne punkter (F2-14, F3-12, F4-18, F4-19), og avsnitt 4.1 gir en kort runde som kan tas nå. Agentprøve (ikke ført i sjekklisten): axe 0 brudd i F6, F7 og forkastingsdialogen i integrert bygg med #45–#48; F1 har `label-content-name-mismatch` på hjulets månedssektorer (synlig «Jan», navn «Januar 2026, …»).
 
 ## Review Triage Log
+
+**2026-12-14, `bmad-code-review` i fersk økt (Claude Code).** Avvik fra workflowen: gjennomført uten de parallelle underreviewerne; ingen tester eller nye kontroller. Ingen leveranseblokkerende funn. Triage, besluttet av Lars 14.12:
+
+- B1 (etiketter og feiltekster ikke ført per flate, feil begrunnelse): akseptert testavvik; begrunnelsen rettet.
+- B2 (ekstern skjerm mot «ingen storskjerm prøvd», AK3): venter på avklaring.
+- B3 (FU-01): tidligere aksept for v1 opprettholdes; F3-10 ikke bestått.
+- Dokumentasjon (funnlograder, henvisninger, kode `M`, utdaterte statuser, fokusfunnet): rettet 14.12.
+- Øvrige testhull og restrisiko (eldre bygg `e6c4614`, F6/F7 punkt 01 og 09, viewport i Chrome): akseptert, ikke ført som bestått.
 
 ## Verification
 

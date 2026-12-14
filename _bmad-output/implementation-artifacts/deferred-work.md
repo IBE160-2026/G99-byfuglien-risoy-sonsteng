@@ -392,6 +392,7 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-3-6-gjennomgangen-holdes-aktiv-pa-tvers-av-visninger.md`
   summary: Går brukeren fra F7 til F1 mens planen ikke er hentet (henter eller feil), finnes det ingen hjul som kan ta fokus, og fokus faller til `body` (low).
   evidence: `tilArsvisning` løser det med «Ny aktivitet», men den knappen finnes ikke i F7. Trenger en fokusvei, for eksempel «Gå til gjennomgangen». Tas i 3.10 (tastaturkontroll).
+  status: løst i kode (kontrollert 14.12.2026): `tilArshjuletFraGjennomgang` i `client/src/App.tsx` gir «Ny aktivitet» fokus når hjulet mangler. Ikke testet separat for veien F7→F1; `FullforingIApp.test.tsx` dekker F8.
 
 
 ## Deferred from: bmad-build av spec-3-11-ux-polering-av-kjerneflyten.md (2026-12-13)
