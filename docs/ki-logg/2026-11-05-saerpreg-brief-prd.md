@@ -2,7 +2,7 @@
 
 - **Deltakere:** Lars Tellef Risøy
 - **KI-verktøy:** Claude Code med modellen Claude Opus 5.5 (`claude-opus-5-5`). Ingen BMAD-workflow eller underagenter ble brukt. ChatGPT (OpenAI) ble brukt til vurdering av forslagene og utforming av promptene.
-- **Kontrollert av:** IKKE KONTROLLERT
+- **Kontrollert av:** Sebastian Byfuglien, 14.12.2026 (se «Menneskelig kontroll» nederst)
 
 ## Oppgave
 
@@ -137,3 +137,11 @@ funksjonalitet.
 Ikke testet. Det er ingen kode. Kontrollen var `git diff --check`, en ordvis
 diff og en manuell sammenligning mot FR-23 og FR-27–FR-29 for å bekrefte at
 ingen krav eller scope er endret.
+
+## Menneskelig kontroll 14.12.2026
+
+Sebastian Byfuglien har personlig kontrollert loggen, med KI-assistert beslutningsstøtte fra ChatGPT. Godkjent. Produktets særpreg, menneskelig styring og scope er vurdert.
+
+- Originalprompter og historisk diff er ikke uavhengig etterprøvd.
+- Dette er en ny kontroll, ikke en gjenoppretting av en tidligere signatur, og ingen formell PR-godkjenning.
+- Ført inn av KI-agent etter instruks fra Lars, med Sebastians skrivetillatelse meddelt av Lars.
