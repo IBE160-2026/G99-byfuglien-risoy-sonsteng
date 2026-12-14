@@ -132,6 +132,10 @@
 - [ ] 2026-12-09 [kveld-og-natt](981-2026-12-09-07-30-00-kveld-og-natt-pr-stabel-og-3-8.md) — bmad-code-review og manuell fokus-/skjermleser-sjekk av Story 3.8
 - [ ] 2026-12-09 [kveld-og-natt](981-2026-12-09-07-30-00-kveld-og-natt-pr-stabel-og-3-8.md) — Elias godkjenner kostnad/modell for live `npm run eval`; Lars publiserer eval-fasit v0.3
 - [ ] 2026-12-09 [kveld-og-natt](981-2026-12-09-07-30-00-kveld-og-natt-pr-stabel-og-3-8.md) — KI-loggutkast for natten (`/tmp/ki-logg-utkast-2026-12-09-natt.md`) må kontrolleres før lagring
+- [ ] 2026-12-11 [sluttforing-3-8](980-2026-12-11-14-40-00-sluttforing-3-8-og-ki-logger.md) — annet gruppemedlem kontrollerer/signerer fire nye KI-logger (de manglende promptene for 12-09-formiddag og 12-09-natt er hentet ordrett fra lokal historikk 13.12)
+- [ ] 2026-12-11 [sluttforing-3-8](980-2026-12-11-14-40-00-sluttforing-3-8-og-ki-logger.md) — 4.2: klientens ventetid på 130 s er ikke implementert i klienten
+- [ ] 2026-12-11 [sluttforing-3-8](980-2026-12-11-14-40-00-sluttforing-3-8-og-ki-logger.md) — 4.3: AC7 manuell TEKNISK-03 mot ekte modell gjenstår
+- [ ] 2026-12-11 [sluttforing-3-8](980-2026-12-11-14-40-00-sluttforing-3-8-og-ki-logger.md) — sprint-status.yaml utdatert for 3.3b, 3.4–3.6, 3.7b
 - [ ] 2026-12-11 [story-4-2-klientfrist-130s](980-2026-12-11-15-00-00-story-4-2-klientfrist-130s.md) — annet gruppemedlem kontrollerer KI-loggen og gjør code review av `feat/4-2-klientfrist-130s` før merge
 - [ ] 2026-12-11 [story-4-2-klientfrist-130s](980-2026-12-11-15-00-00-story-4-2-klientfrist-130s.md) — manuell kontroll av analyse mot ekte modell (spec 4.2) og vurdering av ukommitterte endringer fra annen økt på `feat/4-2-klientfrist-og-4-3-restrisiko`
 - [ ] 2026-12-12 [safari-stikkprove-og-sluttkontroll](978-2026-12-12-11-40-00-safari-stikkprove-og-sluttkontroll.md) — Safari-dokumentet (#71): Elias bekrefter eller utvider det som ikke er eksplisitt dekket (S-05 tastatur kontra museklikk, S-06 om datovelgeren blir stående åpen, S-01 tastatur i hjulet, S-02 dagsoversikt) og fører commit, Node-versjon og viewport hvis de er kjent; S-04 er ikke prøvd i Safari

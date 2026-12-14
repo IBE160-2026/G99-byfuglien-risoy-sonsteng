@@ -90,3 +90,21 @@ Utsatt til 4.3 i `deferred-work.md` og ikke del av akseptansekriteriene: grense 
 - TEKNISK-03 har ikke et lignende sluttmerke på ny form (low): dekkes av enhetstest i `anthropic-prompt.test.ts`; endring ville opphevet dataeiergodkjenningen.
 - Bygget før avhengighetene, og spec- og sprintstatus er ulike (low): dokumentert prosessavvik; kan ikke rettes i etterkant.
 - Målingene kan ikke gjenskapes (low), og specens review-avsnitt er uklart (retting av specen under review).
+
+## Verifisering på `main` (2026-12-11)
+
+Kontrollert mot Story 4.3 i `epics.md` etter at 3.3b, 3.4–3.6 og 3.7b er på `main` (#45, #53, #55, #57, #58). Ingen produktkode er endret. Status settes ikke til `done`: **bare AC7 gjenstår.**
+
+| AC | Status | Grunnlag |
+|---|---|---|
+| AC1 testdokument, demo-svar, manifest, ingen eval-fasit | Oppfylt | `testdata/TEKNISK-03_Ubetrodd_innhold_FIKTIV.docx`, demo-svar og manifest; AD-11-testene; ingen fil i `testdata/eval/` |
+| AC2 kode som tekst i F7, utdraget «Verifisert» | Oppfylt | `AnalyseF6.test.tsx` («viser felt, merknader og kildeutdrag fra TEKNISK-03 som ren tekst i F7»), `Gjennomgang.test.tsx` |
+| AC3 filnavn med HTML som tekst i statusteksten | Oppfylt | `AnalyseF6.test.tsx` («viser filnavn og forslagstittel med HTML som tegn») |
+| AC4 skadelig råsvar gjennom pipelinen, plan uendret | Oppfylt | `tests/server/ubetrodd-innhold.test.ts` |
+| AC5 bare godkjente og fullførte forslag lagres | Oppfylt, med én observasjon | Forkasting sender ingenting (3.8-testene), `POST /api/review/commit` avviser `kildeutdrag` (`review.test.ts`), og `ubetrodd-innhold.test.ts` viser verdier som tekst uten kildeutdrag. Den siste testen går mot `/api/activities`; ingen test sender skadelige verdier gjennom `/api/review/commit`. Ikke blokkerende |
+| AC6 avgrensningen kan ikke forekomme i teksten | Oppfylt | `anthropic-prompt.test.ts`, `anthropic-avgrensning-forsok.test.ts` |
+| AC7 manuell kjøring mot ekte modell, ført i README | **Gjenstår** | `TEKNISK-03` er ikke kjørt mot ekte modell; krever nøkkel, valgt modell og betalt kall. README-avsnittet «Ubetrodd innhold» har plass til resultatet |
+
+Rendringstesten med `renderToStaticMarkup` fra de tekniske notatene er ikke skrevet; React-rendringen av ren tekst er i stedet dekket av komponenttestene over og AD-13-søket (`tests/server/klient-uten-html.test.ts`).
+
+De tre åpne punktene i `deferred-work.md` er avklart i den filen (2026-12-11): grense for utpakket `.docx` (løst; PDF åpen), grense i `behandleSvar` (målt, ingen grense, beslutning foreslått) og `AbortSignal` i uttrekket (åpent; delvis dempet av sperren fra 4.2). Ingen av dem blokkerer `done` for 4.3.
