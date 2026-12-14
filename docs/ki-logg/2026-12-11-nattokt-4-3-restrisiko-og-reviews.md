@@ -2,7 +2,7 @@
 
 - **Deltakere:** Elias Wahlquist Sønsteng
 - **KI-verktøy:** Claude Code (Claude Sonnet 5.5), med én underagent (`general-purpose`, fersk kontekst) for review av #31
-- **Kontrollert av:** IKKE KONTROLLERT
+- **Kontrollert av:** Lars Tellef Risøy, 14.12.2026 (se «Menneskelig kontroll» nederst)
 
 ## Oppgave
 
@@ -115,3 +115,14 @@ Avvik fra prompten, begrunnet:
 ## Oppdatering 13.12.2026
 
 Etter Lars' støtte (kommentar på #67, 12.12) er ordlyden i `deferred-work.md` og spec 4.3 skjerpet i Elias' økt med Claude Code (Claude Sonnet 5.5): de tre punktene står nå som «foreslått, ikke vedtatt» med Lars' støtte og hans to presiseringer, og en tabell i spec 4.3 viser at gruppebekreftelse ikke er gitt (Elias, Sebastian og Lars bekrefter i #67 eller fører navn og dato i specen). Doble `status:`-linjer i `deferred-work.md` er rettet (den eldre linjen heter nå `historikk:`), og `sprint-status.yaml` er flettet med #61 (3-7b `review`, 3-8 `review`). Ingen kodeendring. Loggen er fortsatt **ikke kontrollert**.
+
+## Tillegg 14.12.2026 (etter økten)
+
+- **Restrisikoene** var foreslått, ikke vedtatt, da økten ble loggført. Senere: Lars støttet dem 12.12 og Sebastian 13.12 (kommentarer på #67). Gruppebekreftelsen ble ført på #67 14.12.2026; Elias' bekreftelse der er gjengitt av Lars, ikke postet av Elias selv.
+- **Status for 3.7b** (`backlog` → `review` i sprint-status, `in-progress` → `review` i specen, commit `0976f52`) ble satt direkte av KI-agenten under kryssjekken. Det er ikke dokumentert at noen BMAD-workflow ble kjørt for endringen. Det er et prosessavvik mot regelen om at statusene settes av workflowene.
+
+## Menneskelig kontroll 14.12.2026
+
+Godkjent med presisering og det dokumenterte prosessavviket om at status for 3.7b ble endret direkte, uten dokumentert BMAD-workflow. Godkjenningen av loggen er ingen godkjenning i ettertid av prosessavviket. Restrisikoene var foreslått på tidspunktet for økten; senere vedtak står i tillegget over med egne datoer.
+
+Kontrollen gjelder loggens innhold, beslutninger, dokumenterte resultater, begrensninger og prosessavvik, støttet av KI-assistert gjennomgang (ChatGPT og Claude Code) og maskinell konsistenskontroll. Lars har ikke selv sammenlignet alle prompter mot Elias' originale samtalehistorikk eller gjentatt de historiske testkjøringene. Kontrollen er ingen PR-godkjenning og ingen godkjenning av uutførte tester. Ført inn av KI-agent etter Lars' instruks.

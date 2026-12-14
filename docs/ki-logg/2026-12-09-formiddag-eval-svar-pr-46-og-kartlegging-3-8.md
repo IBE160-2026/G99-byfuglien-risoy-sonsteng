@@ -2,7 +2,7 @@
 
 - **Deltakere:** Elias Wahlquist Sønsteng (bekreftet av den hentede prompten, som er fra Elias' egen samtale)
 - **KI-verktøy:** Claude Code (Sonnet 5.5)
-- **Kontrollert av:** IKKE KONTROLLERT — skal kontrolleres og signeres av et annet gruppemedlem enn Elias før PR-en godkjennes
+- **Kontrollert av:** Lars Tellef Risøy, 14.12.2026 (se «Menneskelig kontroll» nederst)
 
 ## Oppgave
 
@@ -84,3 +84,9 @@ Ikke gjort: full test på #22, manuell fokus- og skjermlesersjekk, live eval.
 
 - Pushen til #46 kom før Lars' oppdatering om å la #46 være (se over).
 - Svarene på oppgave 1 er ikke kontrollert mot fasit v0.3.
+
+## Menneskelig kontroll 14.12.2026
+
+Godkjent med forbehold. Pushen til #46 skjedde før Lars senere ba om at PR-en skulle få være i fred, og står dokumentert. Vurderingen av eval-fasiten bygget ikke på selve fasitfilene.
+
+Kontrollen gjelder loggens innhold, beslutninger, dokumenterte resultater, begrensninger og prosessavvik, støttet av KI-assistert gjennomgang (ChatGPT og Claude Code) og maskinell konsistenskontroll. Lars har ikke selv sammenlignet alle prompter mot Elias' originale samtalehistorikk eller gjentatt de historiske testkjøringene. Kontrollen er ingen PR-godkjenning og ingen godkjenning av uutførte tester. Ført inn av KI-agent etter Lars' instruks.
