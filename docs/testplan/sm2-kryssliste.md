@@ -529,4 +529,6 @@ Lars Tellef Risøy har godkjent SM-4 som gjennomført og evaluert: tidsbruken va
 
 Se `c5-retest-resultat-2026-12-14.md`: ekstern person gjennomførte 9/9 steg selvstendig etter README på 12 minutter. **C-5 settes til oppfylt med forbehold:** samme deltaker som i forsøk 1, og eksakt SHA og API-konfigurasjon er ikke avklart. Demo-modus leser ikke `.env`. Forsøk 1 står som ikke oppfylt i historikken. Dette erstatter C-5-statusen i §10.20 og §10.22.
 
+**Tillegg (Elias, 14.12, ikke etterprøvd):** deltakeren brukte bare README, og testen ble ikke gjort på Windows-maskinen som senere ble undersøkt. Planlagt commit `4087dc5` er ikke bekreftet som testet; SHA og API-konfigurasjon er fortsatt uavklart og avgjør ikke kravet (demo-modus). Se `c5-retest-resultat-2026-12-14.md`. Statusen er uendret.
+
 **Sum nå:** 43 oppfylt, 5 delvis (FR-13, FR-21, NFR-4, NFR-8, C-8), 0 ikke oppfylt.
