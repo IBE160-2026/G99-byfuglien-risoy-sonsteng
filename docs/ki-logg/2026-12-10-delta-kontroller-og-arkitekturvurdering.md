@@ -12,11 +12,84 @@ Kvoteøkonomisk arbeidsøkt for å frigjøre avhengigheter før BMAD fase 4 (10.
 
 > Du skal gjennomføre en målrettet, kvoteøkonomisk arbeidsøkt i `G99-byfuglien-risoy-sonsteng` for å frigjøre kritiske avhengigheter og klargjøre ferdigstillingen av BMAD fase 4 (10.12.2026).
 >
-> [...] Stopp ALDRI for å stille spørsmål underveis. [...] Ikke simuler menneskelig GitHub `Approve`, arkitektursignering eller `gh pr merge` selv [...]. Ingen betalte modellkjøringer med `ANTHROPIC_API_KEY`. Ikke lagre eller commit nye filer i `docs/ki-logg/` uten min kontroll; skriv øktens KI-loggutkast til `/tmp/ki-logg-utkast-2026-12-10.md` med `Kontrollert av: IKKE KONTROLLERT`.
+> VIKTIG OM ARBEIDSFORM OG GODKJENNINGER:
+> - Stopp ALDRI for å stille spørsmål underveis. Arbeid sammenhengende gjennom alle stegene og samle alle menneskelige beslutninger/godkjenninger i ÉN oversiktlig sluttrapport til meg.
+> - Ikke simuler menneskelig GitHub `Approve`, arkitektursignering eller `gh pr merge` selv – klargjør ferdige, eksakte `gh pr review` / `gh pr comment`-kommandoer som jeg kan kjøre etter rask kontroll.
+> - Minimer tokenbruk: Gjenbruk eksisterende tester og reviewbevis. Ikke gjenta fullstendige code reviews eller tunge testsuiter på uendret kode, og ikke bruk tunge parallelle underagenter.
+> - Git-sikkerhet: Ingen direkte commits/push til `main`, ingen destruktive Git-kommandoer (`reset --hard`, `push --force`), og ingen endringer i Lars eller Sebastians brancher. Eventuelle lokale sjekker skal skje rent (og eventuelle midlertidige `/tmp`-worktrees slettes etterpå).
+> - API og KI-logg: Ingen betalte modellkjøringer med `ANTHROPIC_API_KEY`. Ikke lagre eller commit nye filer i `docs/ki-logg/` uten min kontroll; skriv øktens KI-loggutkast til `/tmp/ki-logg-utkast-2026-12-10.md` med `Kontrollert av: IKKE KONTROLLERT`.
 >
-> [...] Steg 1: Fersk Git/GitHub-status. Steg 2: P1 – Delta-kontroll for #22, #42, #49, #56. Steg 3: P1 – Arkitekturavklaring for Story 3.5 (#50 vs. #55). Steg 4: P1 – Avklaringer for eval-fasit v0.3 og klargjøring av live `npm run eval`. Steg 5: P1 – Målrettet review av 3.8-integrasjonen i #58 (og #47/#48). Steg 6: P2 – Delta-grunnlag for #55 og #57 + Epic 4-status. Steg 7: Avslutning og samlet sjekkpunkt-rapport.
+> ---
+>
+> ### Steg 1: Fersk Git/GitHub-status (kompakt)
+> 1. Kjør `git fetch --all --prune`, sjekk `git status` og kjør `gh pr list --state open --json number,title,headRefName,baseRefName,isDraft,mergeStateStatus,reviewDecision,statusCheckRollup`.
+> 2. Les kun nødvendige deler av `sprint-status.yaml`, `issues.md` og `deferred-work.md` for å bekrefte gjeldende status.
+>
+> ---
+>
+> ### Steg 2: P1 – Delta-kontroll for kritisk PR-stabel (`#22`, `#42`, `#49`, `#56`)
+> Gjenbruk eksisterende review- og CI-bevis og gjør kun raske delta-kontroller på angitt head:
+> 1. **`#22` (høyeste prioritet – blokkerer hele PR-stabelen):** Bekreft at `HEAD` er `3b443e5`, at alle CI-kontroller er grønne (`2250/2250` tester), og se raskt over konfliktløsnings-diffen.
+> 2. **`#42`:** Bekreft at `HEAD` er `a65099b`, at CI er grønn og at UX-valgene er intakte.
+> 3. **`#49`:** Bekreft at `HEAD` er `51153e1`, at CI er grønn og at de 9 menneskelig kontrollerte KI-loggene og sprintstatus oppfyller kvalitetsportene (frigjør 1.5, 1.6 og 2.5).
+> 4. **`#56`:** Kontroller diff og CI på dokumentert arbeidsomfordeling.
+> - Klargjør ferdige `gh pr review <nr> --approve -b "..."`-kommandoer for alle fire i sluttrapporten.
+>
+> ---
+>
+> ### Steg 3: P1 – Arkitekturavklaring og godkjenningsgrunnlag for Story 3.5 (`#50` vs. `#55`)
+> Sebastian trenger min arkitekturbekreftelse på datotekst i Story 3.5 (`#50`) før formell ferdigstilling av `#55` og manuell kontroll M6.
+> Undersøk den faktiske implementasjonen i `#55` (`35a196b`) opp mot `#50` og vurder konkret:
+> 1. Om den kanoniske domenetilstanden fortsatt bruker ISO-datoer (`YYYY-MM-DD` / `null`), og hvordan datotekst representeres midlertidig under redigering uten å skape en konkurrerende kilde for feltverdier.
+> 2. Hvordan ugyldig og uferdig input bevares og valideres, og at ugyldig input **ikke** kan føre til godkjenning av en gammel gyldig verdi.
+> 3. Hvordan opprinnelige ugyldige KI-verdier, kildeinformasjon og feltstatus bevares, og om tilbakeføring til opprinnelig KI-verdi gjenoppretter riktig KI-status.
+> 4. Kompatibilitet med eksisterende `Datofelt` og Epic 2.
+> - Lever en kort arkitekturfaglig vurdering: Hvis løsningen er forsvarlig, klargjør en eksplisitt arkitekturgodkjenning + ferdig `gh pr comment`-kommando til GitHub (`#50` og `#55`). Hvis det finnes en konkret mangel, spesifiser eksakt minimumsretting uten større refaktorering.
+>
+> ---
+>
+> ### Steg 4: P1 – Avklaringer for `eval-fasit v0.3` og klargjøring av live `npm run eval`
+> 1. Hent eksakte henvisninger til spesifikasjon, testplan og evalueringskode for:
+>    - **Skåring av utledede datoer**
+>    - **D24**
+>    - **C15**
+>    Formuler et klart, ferdig svar som jeg kan sende rett til Lars slik at `eval-fasit v0.3` kan publiseres umiddelbart.
+> 2. Kontroller at kjøreoppsettet for live `npm run eval` er klart i samsvar med testplanen (Sonnet 5.5 + Opus 5.5, 5 kjøringer per dokument per modell på `TEST-01`–`TEST-04` = 40 kall, estimat ~3,85 USD; NFR-6 håndteres separat av Lars). Ingen betalte kall nå.
+>
+> ---
+>
+> ### Steg 5: P1 – Målrettet review av 3.8-integrasjonen i `#58` (og avklaring av `#47` / `#48`)
+> Lars har integrert 3.7b og 3.8 i draft-PR `#58` (stacked på `#57`, 2501 grønne tester, 27/27 Edge/Chrome, ingen axe-brudd i F7/F8), og Sebastian pekte på at `forkastGjennomgangen` også må nullstille `visGjennomgang`.
+> Bruk reviewguiden i PR-beskrivelsen til `#58` og gjennomfør en målrettet delta-review av 3.8-delen i `#58`:
+> 1. Bekreft at hele 3.8-leveransen (`ForkastGjennomgang.tsx`, `ForkastGjennomgang.css`, `ForkastGjennomgang.test.tsx`, `spec-3-8-forkaste-gjennomgangen.md`) er bevart, og at App-koblingen mot 3.5 og 3.6 håndterer forkasting riktig (inkludert nullstilling av `visGjennomgang`, bevaring av planfil og eksisterende aktiviteter, mulighet for ny analyse, samt konsistent fokus/navigasjon).
+> 2. Avklar eksakt anbefaling for `#47` og `#48`: Om `#58` erstatter `#48` (slik at `#48` kan lukkes etter merge av `#58`), og hvordan `#47` bør håndteres uten konflikter eller dobbeltarbeid.
+> 3. Klargjør `#58` for min menneskelige godkjenning (ikke implementer en konkurrerende App-kobling, og ikke rebase `#48`).
+>
+> ---
+>
+> ### Steg 6: P2 – Delta-grunnlag for menneskelig review av `#55` (3.5) og `#57` (3.6) + Epic 4-status
+> 1. **Forbered målrettet kontrollgrunnlag for `#55` (3.5) og `#57` (3.6)** basert på delta-diff og eksisterende test-/reviewbevis:
+>    - `#55`: Redigering, validering/feltstatus, brukerendringsmarkering, godkjenning/avvisning, konsistent teller, ny redigering av godkjent innhold, blokkering av ugyldige forslag, ingen skriving til plan ved individuell godkjenning, og sikker rendring av ubetrodd innhold som ren tekst.
+>    - `#57`: Bevaring av gjennomgangstilstand på tvers av visninger, aktivt forslag/brukerendringer/status bevares, navigasjon under aktiv gjennomgang, ny analyse overskriver ikke eksisterende gjennomgang, ingen planendringer ved navigasjon, kompatibilitet med 3.7b/3.8.
+>    - Merk tydelig at Sebastians manuelle UX-verifikasjon gjenstår og ikke skal registreres som utført.
+> 2. **Formell status på Epic 4:** Skill kort mellom *implementert*, *verifisert*, *godkjent*, *merget* og *done* for Epic 4 (inkludert åpne punkter i 4.3, live eval i 4.4 og eventuell oppfølging av `#46`).
+>
+> ---
+>
+> ### Steg 7: Avslutning og samlet sjekkpunkt-rapport
+> - Påse at lokal `git status` er ren og at alle eventuelle `/tmp`-worktrees er slettet.
+> - Skriv KI-loggutkast for økten til `/tmp/ki-logg-utkast-2026-12-10.md` (`Kontrollert av: IKKE KONTROLLERT`).
+> - Lever én stram, handlingsklar sluttrapport organisert etter min beslutningsrekkefølge:
+>   1. **Ferdige `gh pr review --approve`-kommandoer** for `#22`, `#42`, `#49` og `#56`.
+>   2. **Arkitekturvurdering av `#55` vs. `#50`** + ferdig `gh pr comment`-kommando for arkitekturgodkjenning på GitHub.
+>   3. **Ferdig melding til Lars om `eval-fasit v0.3`** (`utledede datoer`, `D24`, `C15`) + klar kommando for live `npm run eval`.
+>   4. **Konklusjon på 3.8-integrasjonen i `#58`** (og håndtering av `#47`/`#48`).
+>   5. **Delta-kontrollgrunnlag for `#55` og `#57`** + **Epic 4 statusmatrise**.
+>   6. **KI-loggutkast** for økten.
+>
+> Start med Steg 1 umiddelbart.
 
-(Hele prompten er forkortet med `[...]`; teksten som står igjen er uendret.)
+(Prompten er gjengitt i sin helhet og ordrett. Den manglet tidligere fem utelatelser markert med `[...]`; originalteksten er gjenopprettet 2026-12-14 fra Claude Code-samtalehistorikken for prosjektet på Elias' maskin (økt 5552b4d4, første brukermelding 2026-12-10 kl. 18:26 UTC, 7484 tegn), og de to delene som stod igjen i den tidligere versjonen er sammenholdt tegn for tegn mot originalen. Ingenting er omformulert eller utelatt.)
 
 ## Hva KI leverte
 
