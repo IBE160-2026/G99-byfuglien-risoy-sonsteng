@@ -51,6 +51,9 @@ Likt for begge metoder, mot fasitarket:
 ## Før økten
 
 - Noter om deltakeren kjenner TEST-01, TEST-03, demo-svarene eller fasiten fra før (TEST-01 er bl.a. brukt i testene av Story 3.11). Velg helst en som ikke gjør det; ellers føres det som begrensning.
+- Deltaker 1 i SM-1 (13.12) har brukt TEST-01. Bruk helst en annen person; ellers føres det.
+- Sebastian har selv testet Story 3.11 med TEST-01 og bør være observatør, ikke deltaker.
+- Telleregelen i fasitarket (U-rader holdes utenfor) bekreftes av Lars før første økt.
 - Noter commit appen kjøres på.
 
 ## Registrering
