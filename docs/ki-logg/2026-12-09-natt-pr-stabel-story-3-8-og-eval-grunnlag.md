@@ -2,7 +2,7 @@
 
 - **Deltakere:** Elias Wahlquist Sønsteng
 - **KI-verktøy:** Claude Code (Claude Sonnet 5.5)
-- **Kontrollert av:** IKKE KONTROLLERT — skal kontrolleres og signeres av et annet gruppemedlem enn Elias før PR-en godkjennes
+- **Kontrollert av:** Lars Tellef Risøy, 14.12.2026 (se «Menneskelig kontroll» nederst)
 
 ## Oppgave
 Autonom kvelds- og nattøkt: fullføre 4.2 og Story 3.8, gjennomgå og (etter eksplisitt ja) godkjenne PR-er, lage beslutningsgrunnlag for live eval uten betalte kall, og overvåke GitHub.
@@ -199,3 +199,9 @@ Prøvemerge #48+main+#47+#46 i midlertidig worktree: `npm run typecheck` ren, 23
 
 ## Kontroll og avvik (valgfri)
 Kostnadsestimatet for eval er ikke målt. Ingen avvik funnet i natt.
+
+## Menneskelig kontroll 14.12.2026
+
+Godkjent med tillegg. GitHub-historikken viser at Elias (`eliaswsonsteng`) godkjente #13, #14, #17, #22, #38 og #42 den 08.12.2026 kl. 19.38 UTC og #25–#29 kl. 19.43 UTC. KI-ens tekniske review og Elias' menneskelige beslutning er to forskjellige ting.
+
+Kontrollen gjelder loggens innhold, beslutninger, dokumenterte resultater, begrensninger og prosessavvik, støttet av KI-assistert gjennomgang (ChatGPT og Claude Code) og maskinell konsistenskontroll. Lars har ikke selv sammenlignet alle prompter mot Elias' originale samtalehistorikk eller gjentatt de historiske testkjøringene. Kontrollen er ingen PR-godkjenning og ingen godkjenning av uutførte tester. Ført inn av KI-agent etter Lars' instruks.
