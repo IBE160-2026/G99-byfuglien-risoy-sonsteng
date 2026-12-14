@@ -105,7 +105,7 @@ Besluttet av Lars Tellef Risøy 2026-12-02.
 - **Intern prøve:** Lars kjører ren klone på Windows med Edge etter Sprint 1 (6.12) og etter at 3.7b er merget.
 - **Ekstern test:** lør 12.12 eller søn 13.12, når 3.7b er merget og README-utkastet (3.9) finnes. Rettinger 14.12.
 - **Resultat:** bestått/ikke bestått per steg, med dato, Node-versjon, operativsystem, nettleser, avvik og hva som ble rettet (`docs/etterproving/c5-demo-fra-ren-klone.md`, Story 3.9).
-- **Status 14.12:** forsøk 1 (13.12) ikke oppfylt; retest 14.12 med samme deltaker 9/9 steg, foreslått oppfylt med forbehold (læringseffekt, ukjent SHA, ettertidsbekreftelse av demo-modus, nøkkelfri maskin og bare README). Venter på Lars' godkjenning. Se `c5-retest-resultat-2026-12-14.md`.
+- **Status 14.12:** forsøk 1 (13.12) ikke oppfylt; retest 14.12 med samme deltaker 9/9 steg, oppfylt med forbehold (læringseffekt, ukjent SHA, ettertidsbekreftelse av demo-modus, nøkkelfri maskin og bare README). Kravvurderingen er godkjent av Lars 14.12.2026. Se `c5-retest-resultat-2026-12-14.md`.
 
 ## 5. SM-1: hele arbeidsflyten uten veiledning (MVP-kriterium)
 

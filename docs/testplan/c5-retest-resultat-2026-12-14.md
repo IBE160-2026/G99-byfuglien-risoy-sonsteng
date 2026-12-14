@@ -28,7 +28,7 @@ Tabellen og begrensningene over er uendret. Elias Wahlquist Sønsteng (observat�
 
 **Fortsatt ukjent:** eksakt testet SHA. Planlagt commit `4087dc5` er ikke bekreftet som testet og skal ikke leses som testet versjon.
 
-### Kravvurdering mot Story 3.9 / PRD C-5 (forslag til Lars, venter på menneskelig godkjenning)
+### Kravvurdering mot Story 3.9 / PRD C-5 (godkjent av Lars 14.12.2026, se under)
 
 | Kriterium | Vurdering | Grunnlag |
 | --- | --- | --- |
@@ -40,4 +40,8 @@ Tabellen og begrensningene over er uendret. Elias Wahlquist Sønsteng (observat�
 
 **Metodiske begrensninger som beholdes:** (1) deltakeren kjente oppgaven fra forsøk 1 (læringseffekt), så tidsforbedring 20 til 12 minutter og selvstendighet kan ikke tilskrives README alene; (2) SHA er ukjent, så resultatet kan ikke knyttes til en bestemt versjon; (3) kriteriene om demo-modus, nøkler og bare README er bekreftet i ettertid, ikke målt underveis.
 
-**Forslag:** C-5 føres som **oppfylt med forbehold** (de tre begrensningene). Forsøk 1 står uendret som ikke oppfylt. Gyldig først når Lars har godkjent denne vurderingen.
+**Vurdering:** C-5 føres som **oppfylt med forbehold** (de tre begrensningene). Forsøk 1 står uendret som ikke oppfylt.
+
+### Lars' godkjenning (14.12.2026)
+
+Lars Tellef Risøy har uttrykkelig godkjent kravvurderingen: «Jeg har gjennomgått KI-loggen og godkjenner den, samt kravvurderingen av C-5 som oppfylt med dokumenterte metodiske forbehold.» Godkjenningen er meddelt av Elias og ført av KI. Den gjelder vurderingen «oppfylt med forbehold»; de tre metodiske forbeholdene og forsøk 1 (ikke oppfylt) er uendret. Lars' formelle PR-godkjenning og merge gjenstår.
