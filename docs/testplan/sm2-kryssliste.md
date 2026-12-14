@@ -432,3 +432,13 @@ Utført av Lars Tellef Risøy, demo-modus, egen planfil. Nettleser, versjon og o
 
 - **UX-observasjon:** datovelgeren åpner på inneværende måned, ikke måneden til datoen som står i feltet. Ikke vurdert som kravbrudd; følges opp med Sebastian.
 - **Status:** ingen endring. NFR-7 venter på B6 (Sebastian), NFR-4 på D1–D4 og D7.
+
+### 10.16 Lars' D1–D5 og Elias' Safari-retest på `4087dc5` (14.12)
+
+| ID | Utført av | Resultat |
+| --- | --- | --- |
+| D1, D3, D4, D5 | Lars, manuelt i demo-modus | Bestått |
+| D2 | Lars, manuelt | Bestått, med begrensning: PNG-filen kunne ikke velges i filvelgeren. Avvisning etter opplasting er ikke testet |
+| S1–S3 | Elias, personlig i Safari 18.6, macOS 13.7.8, viewport 1441 × 772 | 3/3 bestått, ingen avvik |
+
+Detaljene om Safari-retesten står i `safari-og-c5-retest-2026-12-14-klargjoring.md` på #90 (head `c171c45`) og gjentas ikke her. Ingen status er endret ennå. Den godkjente datovelgerendringen er ikke med i `4087dc5`; når den integreres, må S1 og datovelgeren prøves på nytt.
