@@ -516,3 +516,7 @@ Miljø: Microsoft Edge 158.0.4370.61 (64-bit), Chromium 158.0.8127.108, Windows 
 ### 10.21 Elias' målrettede Safari-retest på `31581b5` (14.12 kl. 19.32)
 
 Safari 18.6, macOS 13.7.8. Elias prøvde datovelgeren, også i gjennomgangsvisningen med TEST-01: bestått målrettet manuell stikkprøve, ingen avvik og ingen anbefalte rettinger. Meddelt av Lars, ført av KI. Resultatet gjenbrukes på sluttversjonen så lenge `client/` og `shared/` er uendret (samle-PR #94 `b664396` har identisk produktkode). Manuell retest av datovelgeren i Edge eller Chrome, navnet og meldingstekstene på `31581b5` er ikke dekket av dette.
+
+### 10.22 Lars' avsluttende beslutninger (14.12 kveld)
+
+Lars Tellef Risøy har godkjent produktfrys, de dokumenterte ikke-kritiske restavvikene, SM-4 med metodebegrensningene og kontrollert feiltelling, og en begrenset sluttverifikasjon. NFR-4 og NFR-8 står som **delvis oppfylt**. C-5 står som **ikke oppfylt** hvis ny test ikke lar seg gjennomføre. Godkjenningen av SM-4 erstatter merknaden i §10.20 om at tellingen ikke er menneskelig kontrollert. FR-13, FR-21 og C-8 er fortsatt delvis. Sum: 42 oppfylt, 5 delvis, 1 ikke oppfylt.
