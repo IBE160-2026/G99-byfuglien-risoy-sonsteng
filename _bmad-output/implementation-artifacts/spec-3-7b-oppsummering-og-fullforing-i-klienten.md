@@ -150,4 +150,4 @@ Lars besluttet 14.12: dobbeltlagringsfeilen prioriteres; restrisikoen om sent gj
 
 **Ikke omfattet:** duplikat fordi klienten selv glemmer at utfallet var ukjent. Det er en feil og rettes i #86.
 
-**Beslutningsstatus (14.12.2026):** Lars støtter aksept for F8. Aksepten i Story 1.5 dekket ikke F8. Sebastian: ikke bekreftet. Elias: ikke bekreftet.
+**Beslutningsstatus (14.12.2026):** Lars støtter aksept for F8. Aksepten i Story 1.5 dekket ikke F8. Sebastian: ikke bekreftet. Elias: akseptert (meddelt av Lars 14.12).
