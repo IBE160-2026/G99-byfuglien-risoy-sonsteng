@@ -1,6 +1,6 @@
 # Sprint Change Proposal 2026-12-14: produktnavn og overskrift
 
-**Status:** foreslått. Venter på bekreftelse fra Sebastian Byfuglien og Elias Wahlquist Sønsteng. Ingen kode er endret.
+**Status:** foreslått. Elias Wahlquist Sønsteng har godkjent (meddelt av Lars Tellef Risøy 14.12). Venter på bekreftelse fra Sebastian Byfuglien. Ingen kode er endret.
 **Forslagsstiller:** Lars Tellef Risøy (beslutning om ønsket utforming 14.12). Utarbeidet av KI-agent.
 
 ## 1. Utløser
@@ -34,5 +34,5 @@ Liten endring: ingen ny funksjon, ingen ny avhengighet, ingen endring i arkitekt
 ## 5. Godkjenning
 
 - [ ] Sebastian Byfuglien (UX-ansvarlig)
-- [ ] Elias Wahlquist Sønsteng
+- [x] Elias Wahlquist Sønsteng (meddelt av Lars Tellef Risøy 14.12.2026)
 - [x] Lars Tellef Risøy (14.12, i prompt til Claude Code)
