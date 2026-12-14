@@ -43,6 +43,8 @@ export interface FullforingResultat {
 
 /** A commit whose outcome is not known: the plan to compare with, and what was sent. */
 export interface UsikkertForsok {
+  /** True when the owner has been given a plan fetched after this attempt. */
+  planHentet?: boolean;
   basis: readonly Aktivitet[] | null;
   sendt: readonly AktivitetInput[];
   /** The plan could not settle it: a new attempt needs the user's confirmation, also after a confirmed failure. */
@@ -161,7 +163,7 @@ export function Oppsummering({ forslag, valgtAr, planFor, sisteMelding = null, o
     }
     // A new attempt is judged against what the plan looks like now (a change from another tab included).
     basis.current = utfall.aktiviteter;
-    if (forsok.current) forsok.current = { basis: utfall.aktiviteter, sendt, maBekreftes: avklaring === 'uavklart' };
+    if (forsok.current) forsok.current = { basis: utfall.aktiviteter, sendt, maBekreftes: avklaring === 'uavklart', planHentet: true };
     setBekreftetNyttForsok(false);
     setTilstand({ fase: 'usikker', plan: avklaring, tekst });
   }

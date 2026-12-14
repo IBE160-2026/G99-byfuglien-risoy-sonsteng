@@ -8,17 +8,17 @@ export const MELDING_BEKREFTET_FEIL = 'Lagringen mislyktes. Ingen aktiviteter er
 /** After an earlier attempt with unknown outcome nothing can be claimed about what is saved. Approved for the form in 1.5. */
 export const MELDING_BEKREFTET_ETTER_UKJENT =
   'Det siste lagringsforsøket mislyktes. Et tidligere forsøk kan likevel være lagret. Kontroller planen før du prøver igjen.';
-/** [FORELØPIG – awaits UX] No new call is sent, but an earlier one may have saved. */
+/** Godkjent av Sebastian 14.12 (#64). No new call is sent, but an earlier one may have saved. */
 export const MELDING_AVSLUTTET_ETTER_UKJENT = 'Et tidligere forsøk kan likevel være lagret. Kontroller planen.';
 export const MELDING_USIKKER = 'Fikk ikke svar fra appen. Aktivitetene kan være lagret. Kontroller planen før du prøver igjen.';
 export const MELDING_IKKE_FUNNET =
   'Aktivitetene finnes ikke i planen nå. Du kan prøve å fullføre og lagre på nytt.';
 export const MELDING_UAVKLART =
   'Planen er ikke som før kallet, og det er uklart om aktivitetene ble lagret. Kontroller årshjulet selv før du prøver igjen. Gjennomgangen er fortsatt aktiv.';
-/** [FORELØPIG] «uavklart» that no plan comparison can settle any more; the plan may well be as it was. */
+/** Godkjent av Sebastian 14.12 (#64). «uavklart» that no plan comparison can settle any more; the plan may well be as it was. */
 export const MELDING_FORTSATT_UAVKLART =
   'Det er fortsatt uklart om aktivitetene ble lagret. Kontroller årshjulet selv før du prøver igjen. Gjennomgangen er fortsatt aktiv.';
-/** [FORELØPIG] What was sent is in the plan, but the choices have been changed since. */
+/** Godkjent av Sebastian 14.12 (#64). What was sent is in the plan, but the choices have been changed since. */
 export const MELDING_SENDT_FINNES =
   'Det du sendte sist, finnes i planen. Valgene er endret siden, og et nytt forsøk kan lagre aktivitetene en gang til. Kontroller årshjulet selv først. Gjennomgangen er fortsatt aktiv.';
 export const MELDING_HENTING_FEILET =

@@ -34,7 +34,7 @@ updated: 2026-11-30
 | UI-system | Ikke en del av UX-spesifikasjonen. Teknologivalg, også eventuelt komponentbibliotek, står i arkitekturen; den visuelle identiteten står i DESIGN.md. |
 | Visuell identitet | `DESIGN.md` (tokener, komponentenes utseende, kontrast). Tokenreferanser her peker til DESIGN.md-frontmatter, f.eks. `{colors.focus}`. |
 | Språk | Norsk bokmål i hele grensesnittet (C-8). PRD-ens Glossary brukes uten synonymer. |
-| Produktnavn | «Årshjul (arbeidstittel)» inntil OQ-2 er avklart. |
+| Produktnavn | «Sambandet v1» i mindre tekst over «Årshjul»; fanetittel «Årshjul – Sambandet v1» (avklart 14.12.2026). |
 | UX-prinsipp | Progressiv detaljering: År → Måned → Aktivitet. Jo nærmere brukeren går inn i planen, jo mer informasjon vises. Ingen egen uke- eller dagsvisning (PRD §7). |
 | Lagringsmodell | Følger PRD: godkjente aktivitetsforslag lagres samlet først ved «Fullfør og lagre» (FR-26, NFR-1). |
 | Demo-modus og API-nøkkel | Demo-modus slås på eksplisitt ved oppstart og er fast så lenge appen kjører. Grensesnittet har ingen modusvelger. Uten API-nøkkel starter appen normalt (AD-10, gruppevedtak 2026-11-22). Se Demo-modus-merke og State Patterns › F1/F2 Oppstart og F6. |
@@ -249,7 +249,7 @@ Atferd. Utseende står i DESIGN.md › Components med samme navn.
 
 | Komponent | Bruk | Atferdsregler |
 |---|---|---|
-| **Primærknapp** | Hovedhandling per flate | Én per flate. I bekreftelsesdialoger er det trygge valget fremhevet og standard («Avbryt» i F5, «Fortsett gjennomgangen» i F8, «Fortsett redigeringen» i F4). I F6 ved feil er «Prøv igjen» primær. |
+| **Primærknapp** | Hovedhandling per flate | Én per flate (dokumentert unntak i v1: F7 har to, «Gå til oppsummering» og «Godkjenn»; godkjent av Sebastian 14.12.2026). I bekreftelsesdialoger er det trygge valget fremhevet og standard («Avbryt» i F5, «Fortsett gjennomgangen» i F8, «Fortsett redigeringen» i F4). I F6 ved feil er «Prøv igjen» primær. |
 | **Sekundærknapp** | Øvrige handlinger | «Last opp dokument», «Avvis», «Lukk», «Gå til gjennomgangen» m.fl. I dialoger står det trygge standardvalget først/til venstre og den destruktive handlingen til høyre (vedtatt 2026-11-09). |
 | **Tekstlenke** | Navigasjon i tekst | Brukes i meldinger, f.eks. lenke til riktig periode etter lagring utenfor vist periode. Pil bare når lenken bytter flate. |
 | **Deaktivert kontroll med årsak** | «Godkjenn», «Gå til oppsummering», «Last opp dokument» under aktiv gjennomgang, «Analyser dokumentet» før fil er valgt | Kontrollen er synlig, men utilgjengelig. Årsaken står som synlig tekst ved kontrollen og er knyttet til den for skjermleser – aldri hover eller farge alene. Årsaken oppdateres når et felt forlates eller endres. Ingen generell regel om at utilgjengelige kontroller skal kunne få fokus. Per komponent velges vanlig `disabled` eller `aria-disabled`; brukes `aria-disabled`, må aktivering faktisk hindres. Forklaringen må uansett være tilgjengelig med tastatur og skjermleser (vedtatt 2026-11-09) **[VALIDERES]**. |
@@ -507,7 +507,7 @@ Ingen av punktene under blokkerer `status: final` (sortert ved UX Finalize 2026-
 | Tastaturflyt og skjermleseropplesning | [VALIDERES] | Gruppen | Implementering (testing) | memlog 2026-11-09 | Accessibility Floor |
 | Valgt-markering vs. «Må rettes»-ramme kan forveksles (begge mørk kant) | [VALIDERES] | Gruppen | Implementering (testing) | kombinert-retning-1 | Valgt/aktiv-markering, Feltstatusmelding |
 | Øvrig mikrotekst fra skissene som ikke står i eksemplene i Voice and Tone og ikke er merket vedtatt, er ikke språkvasket samlet | [FORELØPIG] | Sebastian | Implementering (språkvask av ferdige tekster) | memlog 2026-11-09 | Alle |
-| OQ-2 Endelig produktnavn | [ÅPENT] | Gruppen | Gruppen; grensesnittet bruker «Årshjul (arbeidstittel)» til da | PRD §10.2 | Toppfelt |
+| OQ-2 Endelig produktnavn | [AVKLART 14.12.2026] | Gruppen | «Sambandet v1» | PRD §10.2 | Toppfelt |
 | Gjeldende wireframes F1–F8 er oppdatert med vedtatte kategorikoder 2026-11-11 (F6 hadde ingen kategorier). `kombinert-retning-1.html` og historiske skisser viser fortsatt plassholderne «Kat. A–I». Gjeldende koder står i Kategoriliste og klassifisering. | Dokumentert avvik | Sebastian | – (spinene gjelder) | memlog 2026-11-11 | Visuelle referanser |
 | Revidert PRD ikke validert på nytt etter 2026-11-01 | Dokumentert prosjektstatus | Gruppen | Gruppen | KI-logg 2026-11-01; memlog | Alle |
 

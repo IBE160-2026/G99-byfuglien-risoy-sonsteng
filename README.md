@@ -2,7 +2,7 @@
 
 Gruppeprosjekt i **IBE160 Programmering med KI** ved Høgskolen i Molde, høsten 2026 (15 studiepoeng).
 
-Sambandet er et lokalt, KI-assistert årshjul: troppssjefen ser og vedlikeholder årets aktiviteter, og kan la en språkmodell foreslå aktiviteter fra et dokument som så gjennomgås før de lagres. Grensesnittet bruker foreløpig navnet «Årshjul (arbeidstittel)».
+Sambandet er et lokalt, KI-assistert årshjul: troppssjefen ser og vedlikeholder årets aktiviteter, og kan la en språkmodell foreslå aktiviteter fra et dokument som så gjennomgås før de lagres. Produktnavnet er «Sambandet v1», og hovedoverskriften i appen er «Årshjul».
 
 > **Bruk bare fiktive dokumenter.** Alle testdokumenter og testdata i repoet er fiktive, og ingen stammer fra Forsvaret. Ekte dokumenter fra Forsvaret skal ikke lastes opp.
 
@@ -63,7 +63,7 @@ npm ci
 npm run demo
 ```
 
-`npm ci` installerer avhengighetene. Nyere versjoner av `npm` kan da vise en `allow-scripts`-advarsel om pakken `esbuild`; bygget virker likevel.
+`npm ci` installerer avhengighetene. Det kan ta flere minutter med lite synlig fremdrift. Nyere versjoner av `npm` kan da vise en `allow-scripts`-advarsel om pakken `esbuild`; bygget virker likevel.
 
 Nekter PowerShell å kjøre `npm` med meldingen «running scripts is disabled on this system», skriv `npm.cmd` i stedet for `npm`, eller bruk Ledetekst (`cmd`).
 

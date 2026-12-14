@@ -346,7 +346,7 @@ So that alle senere stories bygger på samme struktur, samme sikkerhetsgrenser o
 
 **Given** appen åpnes i Edge eller Chrome
 **When** siden er lastet
-**Then** et app-skall vises med toppfelt som har produktnavnet «Årshjul (arbeidstittel)», og et hovedinnhold (`<main>`) under
+**Then** et app-skall vises med toppfelt som har produktnavnet «Sambandet v1» i mindre tekst over «Årshjul» (endret 14.12.2026, OQ-2), og et hovedinnhold (`<main>`) under
 **And** dokumentet har `lang="nb"` og bare lys modus
 **And** tabulatorrekkefølgen er toppfelt → hovedinnhold
 

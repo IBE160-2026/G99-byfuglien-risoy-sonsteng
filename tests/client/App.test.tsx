@@ -78,7 +78,10 @@ describe('app shell', () => {
   it('shows the product name in the top bar', async () => {
     await start();
     const header = screen.getByRole('banner');
-    expect(within(header).getByText('Årshjul (arbeidstittel)')).toBeTruthy();
+    // #88: the product name in smaller text above the main heading.
+    const navn = header.querySelector('.app-header__product')!;
+    expect([...navn.children].map((b) => b.textContent)).toEqual(['Sambandet v1', 'Årshjul']);
+    expect(header.textContent).not.toMatch(/arbeidstittel/i);
   });
 
   it('has one main region after the top bar, so tab order is top bar → main content', async () => {

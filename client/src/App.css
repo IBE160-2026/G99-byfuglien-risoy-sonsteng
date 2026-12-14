@@ -19,7 +19,16 @@
 }
 
 .app-header__product {
+  display: flex;
+  flex-direction: column;
   font: var(--font-section-title);
+  /* Two lines within the height of one control, so the header is no taller (#88). */
+  line-height: 1.1;
+}
+
+.app-header__navn {
+  font: var(--font-metadata);
+  line-height: 1.1;
 }
 
 /* Demo mode badge (DESIGN.md › demo-modus-merke): text with a 2 px dashed frame, no colour meaning. */

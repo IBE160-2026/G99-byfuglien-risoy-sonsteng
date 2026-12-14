@@ -3,7 +3,7 @@
  * Covers the integration requirements: 3.5's adapter, the plan App shows as `planFor`, edited values,
  * approved and rejected suggestions, double submit, confirmed errors, unknown outcome and the state afterwards.
  */
-import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { App } from '../../client/src/App';
 import type { Aktivitet, Aktivitetsforslag } from '../../shared/api';
@@ -385,13 +385,29 @@ describe('F8 forlates etter ukjent utfall (sperren følger gjennomgangen)', () =
   it('forkasting sier fra når planen ikke kan hentes på nytt', async () => {
     await tapteSvaret();
     forkast();
-    await waitFor(() => expect(stripetekst()).toContain('Planen kunne ikke hentes på nytt. Last siden på nytt før du kontrollerer den.'));
+    await waitFor(() => expect(stripetekst()).toContain('Planen kunne ikke hentes på nytt. Last siden på nytt når appen igjen er tilgjengelig, før du kontrollerer planen.'));
   });
 
   it('«← Til årshjulet» sier fra når planen ikke kan hentes på nytt', async () => {
     await tapteSvaret();
     tilArshjulet();
     await waitFor(() => expect(stripetekst()).toContain('Planen kunne ikke hentes på nytt. Planen som vises, er fra før lagringsforsøket.'));
+  });
+
+  it('«← Til årshjulet» påstår ikke at planen er fra før forsøket når den er hentet etterpå', async () => {
+    let svarer = true;
+    commit = () => Promise.reject(new TypeError('nett')) as unknown as Response;
+    await tilF7();
+    const vanlig = fetchMock.getMockImplementation()!;
+    fetchMock.mockImplementation((url, init) => (url === '/api/activities' && !svarer ? Promise.reject(new TypeError('nett')) : vanlig(url, init)));
+    await behandleAlle();
+    fireEvent.click(fullfor());
+    await screen.findByText(/Aktivitetene finnes ikke i planen nå/);
+    svarer = false;
+    tilArshjulet();
+    // The strip waits two frames; give the failed fetch and the strip time to show.
+    await new Promise<void>((ferdig) => setTimeout(ferdig, 300));
+    expect(stripetekst()).not.toContain('fra før lagringsforsøket');
   });
 
   it('melder at det sendte finnes i planen når valgene er endret etterpå', async () => {

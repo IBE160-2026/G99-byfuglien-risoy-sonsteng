@@ -260,7 +260,7 @@ Inspirasjon – bare som referanse, ingen kopiering av nettsteder, logoer, bilde
 
 **Anti-mønster:** dagens Excel-arbeid – tette visninger, oppsplittet informasjon, unødvendig navigasjon og behov for å åpne flere dokumenter for å få oversikt.
 
-Produktnavnet er ikke bestemt (OQ-2). Grensesnittet bruker «Årshjul (arbeidstittel)».
+Produktnavnet er «Sambandet v1» (OQ-2, avklart 14.12.2026). Toppfeltet viser det i mindre tekst rett over «Årshjul», uten høyere blokk.
 
 Bare lys modus. Mørk modus er ikke del av retningen.
 

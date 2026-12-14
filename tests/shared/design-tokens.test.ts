@@ -175,10 +175,10 @@ describe('dependencies (AD-15)', () => {
 });
 
 describe('client/index.html', () => {
-  it('declares Norwegian Bokmål, light mode and the working title', () => {
+  it('declares Norwegian Bokmål, light mode and the title', () => {
     const html = readFileSync(path.join(repoRoot, 'client/index.html'), 'utf8');
     expect(html).toContain('<html lang="nb">');
     expect(html).toContain('<meta name="color-scheme" content="light" />');
-    expect(html).toContain('<title>Årshjul (arbeidstittel)</title>');
+    expect(html).toContain('<title>Årshjul – Sambandet v1</title>');
   });
 });

@@ -137,7 +137,7 @@ Lars besluttet 14.12: dobbeltlagringsfeilen prioriteres; restrisikoen om sent gj
 | 413-tekst, rekkefølgevern for F8s egne hentinger, stille henting etter lagring, `disabled` på tilbakeknapper, dupliserte definisjoner | Utsatt til etter v1 |
 | Valgene endret etter et lagret, men ubekreftet forsøk: meldingen sier «uklart» selv om det forrige settet er funnet | Utsatt; krever ny UX-tekst |
 
-## Restrisiko i F8: sent gjennomført lagring [venter på gruppebekreftelse]
+## Restrisiko i F8: sent gjennomført lagring [akseptert 14.12.2026]
 
 **Scenario**
 
@@ -154,4 +154,4 @@ Lars besluttet 14.12: dobbeltlagringsfeilen prioriteres; restrisikoen om sent gj
 
 **Ikke omfattet:** duplikat fordi klienten selv glemmer at utfallet var ukjent. Det er en feil og rettes i #86.
 
-**Beslutningsstatus (14.12.2026):** Lars støtter aksept for F8. Aksepten i Story 1.5 dekket ikke F8. Sebastian: ikke bekreftet. Elias: akseptert (meddelt av Lars 14.12).
+**Beslutningsstatus (14.12.2026):** akseptert for v1. Aksepten i Story 1.5 dekket ikke F8, så dette er en egen beslutning: Lars, Sebastian (kommentar på #85) og Elias (kommentar på #85).

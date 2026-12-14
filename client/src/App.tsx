@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import type { Aktivitet } from '../../shared/api';
 import { bererAr, idag, type Maned } from '../../shared/dato';
-import { PRODUKTNAVN } from '../../shared/produkt';
+import { APPNAVN, PRODUKTNAVN } from '../../shared/produkt';
 import { AktivitetModal } from './aktivitet/AktivitetModal';
 import { LagretMelding } from './aktivitet/LagretMelding';
 import { NyAktivitetModal } from './aktivitet/NyAktivitetModal';
@@ -173,9 +173,13 @@ export function App({ klokke }: AppEgenskaper) {
     setFokusTilHjulet(plan.status === 'klar');
     if (plan.status !== 'klar') setUtenHjul((n) => n + 1);
     // The message may ask the user to check the plan, so it must not be the plan from before the call.
-    if (usikkertForsok.current !== null) {
+    const forsok = usikkertForsok.current;
+    if (forsok !== null) {
+      // Only true to say while no plan has been fetched since the attempt.
+      const fraForKallet = !forsok.planHentet;
       void hentOgGiVidere(startHenting).then((u) => {
-        if (u.utfall !== 'hentet') setVentendeStripe({ fullfort: { id: `plan-ikke-hentet-${++fullforTeller.current}`, tekst: PLAN_FRA_FOR_KALLET_MELDING } });
+        if (u.utfall === 'hentet') forsok.planHentet = true;
+        else if (fraForKallet) setVentendeStripe({ fullfort: { id: `plan-ikke-hentet-${++fullforTeller.current}`, tekst: PLAN_FRA_FOR_KALLET_MELDING } });
       });
     }
   }
@@ -260,7 +264,10 @@ export function App({ klokke }: AppEgenskaper) {
   return (
     <div className="app">
       <header className="app-header">
-        <span className="app-header__product">{PRODUKTNAVN}</span>
+        <span className="app-header__product">
+          <span className="app-header__navn">{PRODUKTNAVN}</span>
+          <span>{APPNAVN}</span>
+        </span>
         {erF7 && (
           // F7 has its own top bar (3.6): no year picker, month navigation, «Ny aktivitet» or «Last opp dokument».
           <button
