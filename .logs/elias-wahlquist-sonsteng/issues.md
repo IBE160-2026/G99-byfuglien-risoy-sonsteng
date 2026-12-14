@@ -136,6 +136,10 @@
 - [ ] 2026-12-11 [sluttforing-3-8](980-2026-12-11-14-40-00-sluttforing-3-8-og-ki-logger.md) — 4.2: klientens ventetid på 130 s er ikke implementert i klienten
 - [ ] 2026-12-11 [sluttforing-3-8](980-2026-12-11-14-40-00-sluttforing-3-8-og-ki-logger.md) — 4.3: AC7 manuell TEKNISK-03 mot ekte modell gjenstår
 - [ ] 2026-12-11 [sluttforing-3-8](980-2026-12-11-14-40-00-sluttforing-3-8-og-ki-logger.md) — sprint-status.yaml utdatert for 3.3b, 3.4–3.6, 3.7b
+- [ ] 2026-12-12 [nattokt-4-3](979-2026-12-12-02-00-00-nattokt-4-3-restrisiko-og-reviews.md) — 4.3 AC7: manuell TEKNISK-03 mot ekte modell (Lars); gruppen bekrefter restrisikokonklusjonene
+- [ ] 2026-12-12 [nattokt-4-3](979-2026-12-12-02-00-00-nattokt-4-3-restrisiko-og-reviews.md) — Annet gruppemedlem kontrollerer og signerer KI-loggene for #66 og nattøkten
+- [ ] 2026-12-12 [nattokt-4-3](979-2026-12-12-02-00-00-nattokt-4-3-restrisiko-og-reviews.md) — 3-3b, 3-4, 3-5, 3-6, 3-7b: spec- og sprint-status er uenige; avgjøres av bmad-code-review og manuell kontroll
+- [ ] 2026-12-12 [nattokt-4-3](979-2026-12-12-02-00-00-nattokt-4-3-restrisiko-og-reviews.md) — #66 og #30 må få main flettet inn etter at #61 er merget (konflikter i sprint-status.yaml, issues.md og README)
 - [ ] 2026-12-11 [story-4-2-klientfrist-130s](980-2026-12-11-15-00-00-story-4-2-klientfrist-130s.md) — annet gruppemedlem kontrollerer KI-loggen og gjør code review av `feat/4-2-klientfrist-130s` før merge
 - [ ] 2026-12-11 [story-4-2-klientfrist-130s](980-2026-12-11-15-00-00-story-4-2-klientfrist-130s.md) — manuell kontroll av analyse mot ekte modell (spec 4.2) og vurdering av ukommitterte endringer fra annen økt på `feat/4-2-klientfrist-og-4-3-restrisiko`
 - [ ] 2026-12-12 [safari-stikkprove-og-sluttkontroll](978-2026-12-12-11-40-00-safari-stikkprove-og-sluttkontroll.md) — Safari-dokumentet (#71): Elias bekrefter eller utvider det som ikke er eksplisitt dekket (S-05 tastatur kontra museklikk, S-06 om datovelgeren blir stående åpen, S-01 tastatur i hjulet, S-02 dagsoversikt) og fører commit, Node-versjon og viewport hvis de er kjent; S-04 er ikke prøvd i Safari

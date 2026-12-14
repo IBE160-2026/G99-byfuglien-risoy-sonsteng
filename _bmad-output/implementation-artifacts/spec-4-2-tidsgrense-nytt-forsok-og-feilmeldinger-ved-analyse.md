@@ -2,7 +2,7 @@
 title: 'Story 4.2: Tidsgrense, nytt forsøk og feilmeldinger ved analyse'
 type: 'feature'
 created: '2026-12-05'
-status: 'done'
+status: 'review'
 route: 'dispatch'
 review_loop_iteration: 0
 baseline_commit: '58c77cd041df21c9af829d39ff3618160ad576be'
@@ -141,4 +141,11 @@ Kontrollert mot Story 4.2 i `epics.md` etter at 3.3b er på `main` (#45, #58). I
 
 Storyen kan derfor ikke settes til `done` ennå. Det som gjenstår: bruk `ANALYSIS_CLIENT_WAIT_MS` i klienten (samme frist-mønster som `client/src/lagring/medFrist.ts`), vis meldingen for `ANALYSIS_TIMEOUT` fra `shared/` i F6, og test det med falske tidtakere. Sprintstatus står derfor fortsatt som `in-progress`.
 
-**Oppdatering 2026-12-13:** klientfristen er levert i PR #66 (`feat/4-2-klientfrist-130s`, ikke merget når dette ble skrevet), som setter storyen til `review`. Beskrivelsen over gjelder `main` før #66. Story 4.2 er ikke `done` før uavhengig review, manuell kontroll mot ekte modell og øvrige kvalitetsporter er oppfylt.
+**Oppdatering 2026-12-13:** klientfristen er levert i PR #66 (`feat/4-2-klientfrist-130s`, merget til `main` 2026-12-13), som setter storyen til `review`. Beskrivelsen over gjelder `main` før #66. Story 4.2 er ikke `done` før uavhengig review, manuell kontroll mot ekte modell og øvrige kvalitetsporter er oppfylt.
+
+**Resultat av manuell kontroll (2026-12-13):** kilde `docs/testplan/teknisk-03-resultat-2026-12-13.md` (PR #77, Lars).
+- **Normalflyt mot ekte modell (menneskelig, Lars, godkjent av ham):** `claude-sonnet-5-5`, `prompts/analyse/system.v2.md`, `TEKNISK-03_Ubetrodd_innhold_FIKTIV.docx`, kode fra #66 (commit `90f7964`, vanlig modus; #66 er senere merget til `main` som `c73ddd1`). Analysen tok ca. 5 s og var ferdig innen 130 s; ingen avvik. Spec-kriteriet sier «Elias»; kontrollen er utført av Lars.
+- **Ugyldig nøkkel (agentprøve, ikke menneskelig):** HTTP 502 `ANALYSIS_FAILED` med meldingen «Analysen kunne ikke gjennomføres …»; serverloggen sa «LeverandorFeil (auth, HTTP 401) – kontroller ANTHROPIC_API_KEY» og hadde ikke nøkkelverdien (0 treff på søk). Kallet ble avvist uten kostnad.
+- **Klientfristen på 130 s:** automatisert verifikasjon (`tests/client/analyser-frist.test.ts`), ikke manuelt prøvd. En ekte hengende forespørsel over 130 s er ikke prøvd; kjøringen på 5 s viser bare at normalflyten ligger langt under fristen.
+- **Status:** Story 4.2 står `review`. `done` krever uavhengig `bmad-code-review`, godkjent PR og kontrollert KI-logg, og at gruppen aksepterer at bare ugyldig nøkkel er prøvd som agentprøve og at kontrollen er utført av Lars i stedet for Elias.
+

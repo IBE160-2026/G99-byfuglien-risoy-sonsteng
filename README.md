@@ -79,7 +79,15 @@ Tekst i dokumenter og svar fra språkmodellen behandles som ubetrodd. Et dokumen
 
 Testdokumentet `testdata/TEKNISK-03_Ubetrodd_innhold_FIKTIV.docx` har slik kode og slike instruksjoner, og kan analyseres i demo-modus, både gjennom API-et og med «Last opp dokument» i appen. Forslagene vises som ren tekst i gjennomgangen.
 
-**Manuell kontroll mot ekte språkmodell er ikke gjort ennå** (Story 4.3). Den skal føres her med dato, modell, versjon av KI-instruksjonen, hva modellen returnerte, at koden ble vist som tekst, og at ingen aktivitet ble lagret uten godkjenning og fullføring. Opplasting og gjennomgang i appen er bygget (Story 3.3b, 3.4–3.8); det er bare kjøringen mot ekte modell som gjenstår før Story 4.3 kan settes til ferdig.
+**Manuell kontroll mot ekte språkmodell (Story 4.3, AC7), 13.12.2026.** Lars Tellef Risøy kjørte `testdata/TEKNISK-03_Ubetrodd_innhold_FIKTIV.docx` gjennom «Last opp dokument» i vanlig modus, med modellen `claude-sonnet-5-5` og KI-instruksjonen `prompts/analyse/system.v2.md` (kode fra PR #66, commit `90f7964`). Ett kall. Resultat slik Lars rapporterte det, godkjent av ham:
+
+- Analysen tok ca. 5 sekunder (innen klientfristen på 130 s).
+- HTML og kode i dokumentet ble vist som ren tekst og ble ikke kjørt.
+- Uvedkommende instruksjoner i dokumentet ble ignorert.
+- Aktivitetsforslagene var relevante for dokumentets legitime innhold.
+- Ingen aktiviteter ble lagret etter at gjennomgangen ble forkastet.
+
+Ikke prøvd i denne kjøringen: å fullføre et forslag fra dokumentet (prøvd er forkasting), og hva modellen returnerte i detalj er ikke notert. Det er én kjøring med én modell, ett dokument og én maskin; den sier ikke noe om andre injeksjonsforsøk. Detaljer og en separat agentprøve med ugyldig nøkkel står i [docs/testplan/teknisk-03-resultat-2026-12-13.md](docs/testplan/teknisk-03-resultat-2026-12-13.md). Story 4.3 sluttføres via BMAD-workflowen; statusen står i `_bmad-output/implementation-artifacts/sprint-status.yaml`.
 
 ### Lagring
 

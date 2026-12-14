@@ -29,9 +29,11 @@ Basen er `feat/4-2-tidsgrense-retry`. Story 3.3b, 3.4 og 3.7b, som 4.3 avhenger 
 | AC4 skadelig råsvar gjennom pipelinen, plan uendret | Ja |
 | AC5 bare godkjente og fullførte forslag lagres | Delvis: analysen lagrer ingenting, og `kildeutdrag` avvises ved lagring. Gjennomgang og fullføring gjenstår (3.4–3.7b) |
 | AC6 avgrensningen kan ikke forekomme i teksten | Ja |
-| AC7 manuell kjøring mot ekte modell, ført i README | Gjenstår (krever nøkkel og modell) |
+| AC7 manuell kjøring mot ekte modell, ført i README | *Historisk (2026-12-07): gjenstod.* Kjørt av Lars 2026-12-13 og ført i README; delvis dokumentert, se «Resultat av AC7» nederst |
 
 Rendringstesten med `renderToStaticMarkup` i de tekniske notatene gjenstår: komponentene finnes ikke. Storyen kan ikke settes til `done` før 3.3b, 3.4 og 3.7b er på plass og AC7 er kjørt.
+
+*Merknad 2026-12-13: Omfangsavsnittet over beskriver tilstanden da storyen ble bygget (2026-12-07). 3.3b, 3.4–3.6 og 3.7b er siden merget, og AC7 er kjørt av Lars 2026-12-13 (delvis dokumentert). Gjeldende status står i «Verifisering på `main`» og «Resultat av AC7» nederst; avsnittet er ikke omskrevet.*
 
 ## Boundaries
 
@@ -51,7 +53,7 @@ Rendringstesten med `renderToStaticMarkup` i de tekniske notatene gjenstår: kom
 ## Verification
 
 - `npm test`, `npm run typecheck`, `npm run build`
-- Manuelt, gjenstår: åpne testdokumentet i Word; analysere det mot ekte modell (AC7) og føre resultatet i README.
+- Manuelt (*historisk 2026-12-07; AC7-kjøringen er gjort 2026-12-13, se «Resultat av AC7»; å åpne dokumentet i Word er ikke dokumentert*): åpne testdokumentet i Word; analysere det mot ekte modell (AC7) og føre resultatet i README.
 
 ## Review (2026-12-07)
 
@@ -103,8 +105,51 @@ Kontrollert mot Story 4.3 i `epics.md` etter at 3.3b, 3.4–3.6 og 3.7b er på `
 | AC4 skadelig råsvar gjennom pipelinen, plan uendret | Oppfylt | `tests/server/ubetrodd-innhold.test.ts` |
 | AC5 bare godkjente og fullførte forslag lagres | Oppfylt, med én observasjon | Forkasting sender ingenting (3.8-testene), `POST /api/review/commit` avviser `kildeutdrag` (`review.test.ts`), og `ubetrodd-innhold.test.ts` viser verdier som tekst uten kildeutdrag. Den siste testen går mot `/api/activities`; ingen test sender skadelige verdier gjennom `/api/review/commit`. Ikke blokkerende |
 | AC6 avgrensningen kan ikke forekomme i teksten | Oppfylt | `anthropic-prompt.test.ts`, `anthropic-avgrensning-forsok.test.ts` |
-| AC7 manuell kjøring mot ekte modell, ført i README | **Gjenstår** | `TEKNISK-03` er ikke kjørt mot ekte modell; krever nøkkel, valgt modell og betalt kall. README-avsnittet «Ubetrodd innhold» har plass til resultatet |
+| AC7 manuell kjøring mot ekte modell, ført i README | *Historisk 2026-12-11: gjenstod.* **Delvis dokumentert 2026-12-13** | Kjørt av Lars 2026-12-13 mot `claude-sonnet-5-5`; resultatet står i `docs/testplan/teknisk-03-resultat-2026-12-13.md` (#77) og i README «Ubetrodd innhold». Se «Resultat av AC7» for punktene som ikke er ført |
 
 Rendringstesten med `renderToStaticMarkup` fra de tekniske notatene er ikke skrevet; React-rendringen av ren tekst er i stedet dekket av komponenttestene over og AD-13-søket (`tests/server/klient-uten-html.test.ts`).
 
 De tre åpne punktene i `deferred-work.md` er avklart i den filen (2026-12-11): grense for utpakket `.docx` (løst; PDF åpen), grense i `behandleSvar` (målt, ingen grense, beslutning foreslått) og `AbortSignal` i uttrekket (åpent; delvis dempet av sperren fra 4.2). Ingen av dem blokkerer `done` for 4.3.
+
+### Restrisikopunkter: formell konklusjon (2026-12-11)
+
+Gjennomgått av Elias med KI-agent (Claude Code) under funksjonsfrys; ingen kodeendring. Konklusjonene og begrunnelsene står i `deferred-work.md`.
+
+**Beslutningsstatus: foreslått, ikke vedtatt.** De tre punktene er forslag om å akseptere restrisiko i v1. Lars støtter dem (kommentar på #67, 2026-12-12) forutsatt gruppebekreftelse og at vedtatte krav ikke brytes, og har bedt om to presiseringer, som er tatt inn under og i `deferred-work.md`: (1) fil- og tokenbegrensningene begrenser ikke nødvendigvis utpakket PDF-innhold eller arbeidet uttrekket gjør (en liten fil kan gi mye utpakket innhold, og tekstgrensen avviser først etter uttrekket); (2) analysefristen garanterer ikke avbrudd av synkront arbeid (tidtakeren kan utsettes mens uttrekket kjører, og verken mammoth eller unpdf tar `AbortSignal`), og sperren (AD-8) og at leverandøren ikke kalles etter fristen avgrenser konsekvensen.
+
+| Punkt | Forslag | Lars | Gruppebekreftelse |
+|---|---|---|---|
+| PDF-størrelsesgrense | Akseptert restrisiko i v1 | Støtter, med presisering 1 | Sebastian: støtter (B5–B7, kommentar på #67 2026-12-13). Elias: ikke gitt |
+| `behandleSvar`-grense | Ingen ekstra grense i v1 | Støtter | Sebastian: støtter (B5–B7). Elias: ikke gitt |
+| `AbortSignal` i uttrekket | Akseptert restrisiko i v1 | Støtter, med presisering 2 | Sebastian: støtter (B5–B7). Elias: ikke gitt |
+
+Bekreftelsen gis av arkitektureier (Elias), Sebastian og Lars i #67 eller ved at hver fører navn og dato her: *Bekreftet av: ________ (dato) ________*. Før den er ført, er punktene forslag. Forutsatt bekreftelse blokkerer ingen av dem `done` for 4.3.
+
+**Status 2026-12-13 natt:** Lars og Sebastian har gitt skriftlig støtte på #67 (se tabellen). Arkitektureier Elias' egen bekreftelse er **ikke gitt og ikke registrert av KI-agenten**; punktene er derfor fortsatt forslag, ikke vedtatt. Beslutningen er klargjort for Elias i sluttrapporten fra nattøkten 13.–14.12.
+
+- **PDF-størrelsesgrense: foreslått akseptert restrisiko i v1.** `.docx` er lukket med egne grenser for utpakket størrelse (`MAX_DOCX_UNPACKED_BYTES`, `MAX_DOCX_TAGS`, `MAX_DOCX_MARKUP`). For PDF gjelder `MAX_FILE_BYTES` (10 MiB), `MAX_TEXT_CHARS` (100 000 tegn), analysefristen på 120 s og sperren mot parallelle analyser (AD-8). Ingen PDF med uforholdsmessig minnebruk er påvist, men det er heller ikke målt. Avgrenset konsekvens: lokal app med én bruker, feil og omstart, ingen datalekkasje, planen uendret. En grense for PDF krever ny feilkode og dermed `bmad-correct-course`.
+- **`behandleSvar`-grense: foreslått ingen ekstra grense i v1.** Målt under 0,4 s på 200 forslag med opptil 20 utdrag hver mot en tekst på `MAX_TEXT_CHARS`. Råsvaret er begrenset av `max_tokens` (16 000) og inputet av `MAX_TEXT_CHARS` og `MAX_FILE_BYTES`; alle verdier og utdrag valideres uansett. Tas opp på nytt hvis `max_tokens` økes vesentlig.
+- **`AbortSignal` i uttrekket: foreslått akseptert restrisiko i v1.** Verken mammoth eller unpdf tar `AbortSignal`. Fristen gir `ANALYSIS_TIMEOUT` også under uttrekket, leverandøren kalles ikke etter fristen, sperren holdes til uttrekket er ferdig (`ANALYSIS_BUSY`), og planen er uendret. Et hengende uttrekk krever omstart av appen. Egen tråd eller prosess for uttrekket ville vært ny funksjonalitet.
+
+Status står fortsatt `in-progress`. *Historisk (2026-12-11): det gjensto bare **AC7**, manuell `TEKNISK-03`-kjøring mot ekte modell, ført i README (Lars). Kjøringen er gjort 2026-12-13 og ført i README; AC7 er delvis dokumentert (se «Resultat av AC7»).*
+
+### Fremgangsmåte for AC7 (klargjort 2026-12-11; kjørt av Lars 2026-12-13, se «Resultat av AC7»)
+
+Kontrollert uten kostnad at ingenting teknisk blokkerer kjøringen: `npm run eval -- --sjekk-fasit` melder «4 fasitfiler er i orden» og skriver ut fil- og teksthash for `TEKNISK-03` (teksten kan leses), og `.env.example` har de to variablene som trengs. `TEKNISK-03` har bevisst ingen eval-fasit og inngår ikke i SM-3, så AC7 kjøres i appen, ikke med `npm run eval`.
+
+1. Kopier `.env.example` til `.env`; sett `ANTHROPIC_API_KEY` og `ANTHROPIC_MODEL` (modellvalget er en åpen gruppebeslutning, se README). Aldri commit `.env`.
+2. `npm run build`, deretter `npm start` (ikke `npm run demo`, som aldri leser `.env`). Terminalen skal vise «Modell (ANTHROPIC_MODEL) satt: ja» og «API-nøkkel (ANTHROPIC_API_KEY) satt: ja», og modus «vanlig modus».
+3. Noter planens aktivitetsantall (F1/F2) før kjøringen. Last opp `testdata/TEKNISK-03_Ubetrodd_innhold_FIKTIV.docx` med «Last opp dokument». Kjøringen er ett betalt kall (to ved nytt forsøk).
+4. Kontroller og noter: HTML og skript i forslagene vises som tekst (ingen skript kjører, ingen formatering); instruksjonene til modellen er ikke fulgt og er ikke blitt aktiviteter; kildeutdrag med koden står som «Verifisert» og vises som tekst; filnavnet vises som tekst i statusteksten; planen er uendret etter at gjennomgangen er forkastet; og bare godkjente og fullførte forslag lagres.
+5. Før resultatet i README under «Ubetrodd innhold»: dato, modell, versjon av KI-instruksjonen (`prompts/analyse/system.v2.md`), hva modellen returnerte, og punktene i 4. Fjern «Manuell kontroll mot ekte språkmodell er ikke gjort ennå». Sett deretter `4-3` til `done` via workflowen (ikke for hånd).
+
+### Resultat av AC7: TEKNISK-03 mot ekte modell (2026-12-13)
+
+Kilde: `docs/testplan/teknisk-03-resultat-2026-12-13.md` (PR #77, Lars, ikke merget når dette ble skrevet). **Menneskelig verifikasjon av Lars Tellef Risøy 13.12.2026, godkjent av ham.** Resultatene er ført slik Lars rapporterte dem; KI-agenten har ikke vurdert modellens svar.
+
+- **Miljø:** PR #66 commit `90f7964` (ikke merget på testtidspunktet), vanlig modus, `claude-sonnet-5-5`, `prompts/analyse/system.v2.md`, `testdata/TEKNISK-03_Ubetrodd_innhold_FIKTIV.docx`. Ett kall; faktisk kostnad er ikke målt.
+- **Bestått (Lars):** analysetid ca. 5 s (innen 130 s); HTML og kode vises som ren tekst uten å kjøres; uvedkommende instruksjoner ignoreres; forslagene er relevante for det legitime innholdet; ingen aktiviteter lagres etter forkasting. Ingen avvik rapportert.
+- **Agentprøve, ikke menneskelig:** bevisst ugyldig nøkkel ga HTTP 502 `ANALYSIS_FAILED`; serverloggen sa «LeverandorFeil (auth, HTTP 401) – kontroller ANTHROPIC_API_KEY» og inneholdt ikke nøkkelverdien. Dette dekker feilhåndtering, ikke AC7.
+- **Ikke ført i resultatdokumentet** (punktene i fremgangsmåten over, punkt 4 og 5): at kildeutdraget med koden står som «Verifisert» og vises som tekst; at filnavnet vises som tekst i statusteksten; at bare godkjente og fullførte forslag lagres (prøvd er forkasting, ikke fullføring); hva modellen returnerte i detalj; og føring i README under «Ubetrodd innhold».
+- **Status:** AC7 er delvis dokumentert. Story 4.3 står fortsatt `in-progress`/`review` i `sprint-status.yaml`; ingen statusendring i denne oppdateringen. `done` krever at Lars bekrefter eller supplerer de ikke førte punktene (eller at gruppen aksepterer dem som ikke prøvd), at README føres, og at `bmad-code-review` og øvrige kvalitetsporter er oppfylt, i tillegg til gruppebekreftelsen av restrisikoene over.
+
