@@ -123,3 +123,131 @@ Rette Elias' fire dokumentasjonsfunn i #31, ferdigstille NFR-6 (#62), kontroller
 ### Åpne punkter
 - Lars: kostnadsgodkjenning for live eval etter prøvekjøring; TEKNISK-03 etter modellvalg og merge av #66.
 - KI-logg for NFR-6-økten (#62) og live eval-klargjøringen (#69) mangler.
+
+## 2026-12-12 kl. 12:00 — Lars Tellef Risøy (fortsettelse: merge og KI-loggutkast)
+
+### Oppgave
+Klargjøre KI-loggutkast for #62 og #69, føre Lars' beslutning 12.12 om kontrast/klikkmål i #31, merge #63 og #68, dokumentere de tre restrisikoene i #67 og starte API-oppsettet for live eval.
+
+### Plan
+- Ikke røre #64, ikke endre Elias' aktive brancher (#67 fikk kommentar i stedet), ingen kostnadsbelagte kall.
+
+### Resultat
+- KI-loggutkast («IKKE KONTROLLERT») pushet på #62-branchen og #69-branchen; prompt mangler for opprinnelige ordre, markert.
+- #31: beslutningen ført, PR satt klar for review, kommentar til Elias.
+- #63 og #68 merget (Lars' autorisasjon 12.12, godkjent, CLEAN, CI grønn).
+- #67: kommentar med Lars' støtte og de to presiseringene (utpakket PDF-innhold; frist og synkront arbeid).
+- #62 ikke merget: venter på KI-loggkontroll. #65 ikke merget: venter på formelle BMAD-porter.
+
+### Åpne punkter
+- Kontroll av KI-loggene i #62 og #69; deretter merge av #62.
+- Gruppebekreftelse av restrisikoene i #67.
+- API-oppsett og kostnadsgodkjenning for live eval; TEKNISK-03.
+
+## 2026-12-12 kl. 14:00 — Lars Tellef Risøy (fortsettelse: live eval kjørt, SM-3, SM-2)
+
+### Oppgave
+Kjøre live eval (Sonnet og Haiku), dokumentere modellvalget (Sonnet 5.5), beregne SM-3-hypotesen, oppdatere SM-2 (#51) og følge opp BMAD-portene i #65.
+
+### Plan
+- Årsak til HTTP 400 først (kreditt), deretter prøvekjøringer og 40 formelle kall innenfor kostnadsrammen. Ingen gjentakelse av tester.
+
+### Resultat
+- HTTP 400 = for lav kreditt (ett diagnostisk kall, avvist uten kostnad). Eval: 40 formelle + 2×4 prøvekall, alle vellykkede, ca. $1,30.
+- #69: README, arkitektur-memlog, epics.md punkt 2, `sm3-vurderingsgrunnlag-2026-12-12.md` (hypotese: Sonnet 82 % av funnede forslag med høyst én feltendring, 58 % mot hele fasiten), rapporter, TEKNISK-03-prosedyre.
+- #51: SM-2 med SM-3 (evaluert, ikke faglig godkjent), NFR-6 godkjent, modellvalg. #65: gjenbrukt testbevis for 1.3, kommentar til Elias; ikke merget.
+
+### Åpne punkter
+- SM-3-vurdering (Lars 13.–14.12), Elias' kontroll av #69, skriftlig bekreftelse av modellvalget fra Elias og Sebastian.
+- TEKNISK-03 (Lars) etter merge av #66.
+- KI-logg #69: prompter mangler (nattmandatet seksjon F og eval-godkjenningene); #62: ordren 11.12 om de 30 målingene.
+
+## 2026-12-13 kl. 12:00 — Lars Tellef Risøy
+
+### Oppgave
+Utføre Lars' beslutninger: rette brutte lenker, oppdatere og få godkjent fem KI-logger, merge #62 (squash), #31 og #69, og følge opp Epic 2.
+
+### Resultat
+- #73 (lenker i ux-html-mocker-loggen, `9a0c3e8`-flytting): venter på uavhengig godkjenning; AGENTS.md krever KI-logg per økt med vesentlig KI-bruk, ikke for en ren lenkerettelse.
+- KI-loggene for #62, #69, #65, #31 og #72 presisert og registrert som kontrollert av Lars 13.12 etter hans instruks.
+- Merget: #62 (squash `7f88252`), #31 (`cab21f2`), #69 (`e425aaa`). `main` synkronisert inn i #72, #51 og #65.
+- 2.6 Chrome-fokusavvik lukket i spec; SM-2 oppdatert (merge-status, S-04).
+- Safari S-04: ikke obligatorisk alene (NFR-8/AD-12: stikkprøve).
+
+### Åpne punkter
+Ingen nye utover de i rapporten: #65 (Elias bekrefter 1.3 done), #72, #73, #71, #61/#66/#67/#70 (Sebastians review), #64, #51, TEKNISK-03 etter #66.
+
+## 2026-12-13 kl. 17:00 — Lars Tellef Risøy
+
+### Oppgave
+Reviewgrunnlag for åpne PR-er, TEKNISK-03 og avslutning av økten.
+
+### Resultat
+- Fersk review (subagenter) av #66, #71, #73, #61, #67, #70; reviewkommentarer og meldinger til Elias og Sebastian klargjort (ikke postet).
+- #76 (sesjonslogger) og #77 (TEKNISK-03-resultatdokument, `docs/testplan/teknisk-03-resultat-2026-12-13.md`) opprettet.
+- TEKNISK-03 kjørt av Lars på #66-branchen (`90f7964`) med Sonnet 5.5: ca. 5 s, alle kontroller bestått, godkjent av Lars. Feil nøkkel ga `ANALYSIS_FAILED` (agentprøve). Klientfristen 130 s er automatisert verifikasjon, ikke manuelt prøvd. Testserver stoppet.
+- Ingen merger i denne delen; #62, #31 og #69 var merget tidligere 13.12.
+
+### Åpne punkter
+- Elias retter #66, #61, #67, #70, fører TEKNISK-03 i spec 4.2/4.3 og README, og registrerer «Kontrollert av: Lars» i KI-loggene på #66 og #71.
+- Approve fra annet medlem på #73, #76, #77; Lars' Approve/Request changes på #66, #71, #61, #67, #70.
+- Avsluttende NFR-6-måling etter #64 og #66; Story 4.2/4.3 til `done` via `bmad-code-review`.
+
+## 2026-12-13 kl. 14:50 — Lars Tellef Risøy (sluttføring: #66, ren klone, kontrollert testkjøring)
+
+### Oppgave
+Sluttføringsmandat 13.12: kontrollere nye leveranser, merge PR-er med oppfylte kvalitetsporter, uavhengig godkjenning av #66 og #71, ren klone og sensorkontroll, dokumentere testfeil. Funksjonsfrys; ingen betalte API-kall.
+
+### Plan
+- Status fra GitHub (PR-er, reviews, CI), gjennomgang av #66 og #71.
+- Ren klone av `origin/main`: `npm ci`, typecheck, build, test.
+- Koordinere testkjøring med den andre økten (Story 3.11 / `fr20`).
+
+### Resultat
+- **#66 (4.2 klientfrist) merget** som `c73ddd1` etter Lars' egen godkjenning på `0d9f7d8`, grønn CI (Node 24 og 26). Koden er gjennomgått: én frist over hoder og kropp, abort, tidtaker ryddes. Testene dekker 130 s, 130 s − 1 ms, hengende kropp og avvist fetch.
+- **#71 (Safari-stikkprøve) ikke merget:** godkjent av Lars på `06d8a84`, men DIRTY etter merge av #66. Konflikt kun i `.logs/elias-wahlquist-sonsteng/issues.md`; begge sider skal beholdes. Push til Elias' branch ble avvist av tillatelsessystemet og ikke omgått. Konflikten er ikke løst på GitHub.
+- Agentens første forsøk på `gh pr review`/`gh pr merge` ble avvist; Lars godkjente selv på GitHub, deretter ble #66 merget.
+- **Ren klone av `origin/main` e425aaa (før #66), Node 24.19:** `npm ci`, typecheck og build grønne.
+  - Første `npm test` (kjørt samtidig med den andre økten): 2515 av 2520 bestått. Feilet: `tests/server/startup.test.ts` (port opptatt), `App.test.tsx` F1 «1999 og 2100», `FullforingIApp.test.tsx`, `NyAktivitetModal.test.tsx`, `RedigerAktivitet.test.tsx`.
+  - Målrettet kjøring av de fem filene (fortsatt med konkurrerende prosesser): fire startup-tester feilet på 20 s tidsavbrudd.
+  - Den andre økten kjørte vitest i `worktrees\fr20` samtidig. Etter koordinering og et eksklusivt vindu ga én full kjøring **95 filer og 2520 av 2520 bestått**, 178 s. Tolkning: tidsavbrudd under last, ikke kodefeil. Ikke bevist; én ren kjøring. Samme to langsomme tester (App F1 1999/2100, planFor-tilfellet) feilet også i den andre øktens kjøring.
+  - Ikke kjørt på `origin/main` etter #66 (fetch til klonen feilet); #66 har egne tester og CI er grønn.
+- Øvrige PR-er: #65 og #30 er APPROVED, men drafts med åpne vilkår (1.3 `done`, ekstern C-5); ikke merget. #61, #70 og #71 er DIRTY; #67 stablet på #61; nye #77, #76, #73, #72 venter på Elias' uavhengige review.
+
+### Åpne punkter
+- #71 har konflikt i Elias' `issues.md` (behold begge sider); må løses av Elias eller etter avtale/tillatelse for push til hans branch, deretter ny godkjenning om GitHub krever det.
+- Testfeil i ren klone: årsak sannsynlig last (tidsavbrudd), ikke fastslått. Kontrollkjør hele suiten på `origin/main` etter #66 uten konkurrerende prosesser; vurder å øke tidsgrensen for startup-testene og App F1 1999/2100 hvis feilen gjentar seg.
+- Sensorkontroll (README, ren installasjon, demo-modus) er ikke fullført; lokal `main` er utdatert, bruk `origin/main`. Skilles fra endelig sluttverifikasjon.
+- Avventer sluttbygget: avsluttende NFR-6 og endelig SM-2.
+- Menneskelig: Elias' review av #77, #76, #73, #72, #65; Sebastians gruppebekreftelse av #67; avklare #61/#70/#71-konflikter; #64/FR-20 (#78) hos den andre økten.
+- KI-loggutkast `docs/ki-logg/2026-12-13-sluttforing-66-og-sensorkontroll.md` er skrevet (ukommittert, `IKKE KONTROLLERT`); Lars kontrollerer før det lagres. Sensorkontroll av `origin/main` c73ddd1 er gjort: installasjon, typecheck, build og demo ok, hygiene ok; README er utdatert (Elias: #61/#67, TEKNISK-03 i README).
+
+## 2026-12-13 kl. 16:30 — Lars Tellef Risøy (fortsettelse: merger, KI-loggkontroll, klargjøring av sluttrunden)
+
+### Oppgave
+Følge Lars' beslutninger 13.12: #77 skal ha KI-logg før merge, 1.3 `done` (#65) gjelder etter Elias' bekreftelse, README/spec 4.2/4.3 ligger hos Elias, foreløpig sensorkontroll gjelder bare den kontrollerte committen. Klargjøre KI-loggkontroll samlet og sluttrunden (sensorkontroll, SM-2, NFR-6).
+
+### Plan
+- Kontrollere CI på `main`, gates for #65 og de øvrige PR-ene.
+- KI-loggutkast for #77 (prompter fra historikken til økten som skrev #77) og for denne økten.
+- Beskrive hva som må gjøres når sluttbygget foreligger.
+
+### Resultat
+- Merget etter kontroll av godkjenning på gjeldende innhold, grønn CI og kontrollert KI-logg: #73 (`dc7933c`), #71 (`aea9593`), #72 (`e47a7e3`), #65 (`5cff85a`; Elias godkjente `148f2b3` og bekreftet 1.3 `done` 13.12). CI på `main` grønn for `e47a7e3`.
+- Foreløpig sensorkontroll av `origin/main` `c73ddd1` (installasjon, typecheck, build, demo, hygiene) er testbevis for den committen, ikke endelig sluttverifikasjon. README på `main` er utdatert; Elias fører den.
+- KI-loggutkast (ukommittert, `IKKE KONTROLLERT`): `docs/ki-logg/2026-12-13-teknisk-03-resultat.md` (til #77) og `docs/ki-logg/2026-12-13-sluttforing-66-og-sensorkontroll.md` (denne økten). Lars kontrollerer; deretter committes den første på #77-branchen og den andre på en egnet branch.
+- Ikke merget: #77 (venter på KI-logg), #76 (min nye logg etter Elias' godkjenning, CI), #61 og #70 (DIRTY, Elias), #67 (stablet på #61), #64, #78, #74, #75, #51, #30, #19 (drafts eller åpne vilkår).
+
+### Klargjøring av sluttrunden (når sluttbygget foreligger)
+- **Sluttbygget** = `main` etter #64 (UX 3.11), #78 (FR-20) og Elias' README/BMAD-PR-er. Avgjør først om #64/#78 endrer det NFR-6-målingene dekker (N1–N5: årsbytte, zoom, månedsnavigasjon, åpne aktivitet); `docs/testplan/nfr6-formell-maling-2026-12-11.md` har kriteriet.
+- **NFR-6:** kjøreinstruks i `scripts/nfr6/README.md` («Kjøreinstruks for de 30 formelle målingene»): `git switch main && git pull`, `npm ci`, `npm run build`; ingen andre programmer eller instanser (port 3101); Edge og Chrome med `node --import tsx scripts/nfr6/maal-spor.mjs . <msedge|chrome> docs/testplan/planfiler/FIKTIV-nfr6-300-aktiviteter.json <ut-mappe>`; alle 30 føres, ingen forkastes. Må ikke kjøres samtidig med andre vitest- eller nettleserprosesser.
+- **Full testkjøring:** `npm run typecheck`, `npm test`, `npm run build` på sluttbygget i eksklusivt vindu (ingen andre økter; sjekk først at ingen vitest-prosesser kjører, og at porter 3000/3101 er ledige).
+- **Sensorkontroll:** ren klone av `origin/main`: `npm ci`, typecheck, build, test, `npm run demo` og analyse av `TEKNISK-03_Ubetrodd_innhold_FIKTIV.docx`; README-innhold (status, TEKNISK-03-resultat, tidsgrenser 120 s/130 s, C-5-vei) mot faktisk adferd; hygiene (ingen `.env`, `data/`, `.lnk`, nøkler; FIKTIV-merking).
+- **SM-2:** `docs/testplan/sm2-kryssliste.md` (#51, draft) regenereres mot sluttbygget; avklar først hvem som fører UX-relaterte rader (Sebastian) og at #51/#19 ikke lukkes før innholdet er ivaretatt.
+- **Story 4.2/4.3 til `done`:** `bmad-code-review` i fersk økt etter at Elias har ført TEKNISK-03 i spec 4.2/4.3 og rettet spec 4.2 `status: 'done'` mot `sprint-status.yaml` (`review`).
+
+### Åpne punkter
+- Lars: kontrollere og godkjenne de to KI-loggutkastene; så committes #77-loggen og #77 kan merges.
+- Elias: løse konflikter i #61 og #70, ny godkjenning av #76, README og spec 4.2/4.3.
+- Sebastian: #64, bekreftelse av restrisikoene i #67; FR-20 (#78) hører til den andre økten.
+- Sluttbygget: full testkjøring, sensorkontroll, NFR-6, SM-2, 4.2/4.3 `done`.

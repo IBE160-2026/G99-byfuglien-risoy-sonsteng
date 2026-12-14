@@ -426,6 +426,8 @@ Føres adskilt fra Edge og Chrome. Safari krever Mac; uten tilgang føres `IG` m
 
 **Safari: ikke gjennomført.** Safari krever Mac, som ikke er tilgjengelig. Begrensningen er dokumentert her, i SM-2-krysslisten og i NFR-8-raden (Lars' beslutning 11.12.2026).
 
+**Oppdatering 12.12.2026:** en delvis stikkprøve i Safari er senere gjort og ført i [safari-stikkprove-2026-12-12.md](../testplan/safari-stikkprove-2026-12-12.md). S-04 (hele dokumentflyten) er ikke prøvd der. Avsnittet over og tabellen under beskriver status 11.12.
+
 | Opplysning | Firefox | Safari |
 |---|---|---|
 | Versjon og operativsystem | 159.0, Windows 11 (Playwright) | Ikke tilgjengelig (krever Mac) |
