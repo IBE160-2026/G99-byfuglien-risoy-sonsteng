@@ -7,9 +7,11 @@
 import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from 'react';
 import type { Aktivitet, AktivitetInput } from '../../../shared/api';
 import { Behandlingsikon } from '../analyse/Behandlingsikon';
+import { stoppHoldtEnter } from '../felles/stoppHoldtEnter';
 import { utilgjengelig } from '../felles/utilgjengelig';
 import { hentPlan } from '../plan/hentPlan';
 import {
+  MELDING_AVSLUTTET_ETTER_UKJENT,
   MELDING_HENTING_FEILET,
   MELDING_IKKE_FUNNET,
   MELDING_INGEN_LAGRET,
@@ -41,6 +43,8 @@ export interface FullforingResultat {
 export interface UsikkertForsok {
   basis: readonly Aktivitet[] | null;
   sendt: readonly AktivitetInput[];
+  /** The plan could not settle it: a new attempt needs the user's confirmation, also after a confirmed failure. */
+  maBekreftes?: boolean;
 }
 
 interface OppsummeringProps {
@@ -63,13 +67,15 @@ interface OppsummeringProps {
 type Tilstand =
   | { fase: 'klar' }
   | { fase: 'sender' }
-  | { fase: 'bekreftet-feil'; tekst: string }
+  | { fase: 'bekreftet-feil'; tekst: string; maBekreftes: boolean }
   | { fase: 'usikker'; plan: 'henter' | 'ikke-hentet' | 'ikke-funnet' | 'uavklart' };
 
 export function Oppsummering({ forslag, valgtAr, planFor, sisteMelding = null, onTilbake, onFullfort, onTilArshjulet, onPlanHentet, usikkert }: OppsummeringProps) {
   const overskriftRef = useRef<HTMLHeadingElement>(null);
+  const egetForsok = useRef<UsikkertForsok | null>(null);
+  const forsok = usikkert ?? egetForsok;
   const [tilstand, setTilstand] = useState<Tilstand>(() =>
-    usikkert?.current ? { fase: 'usikker', plan: 'henter' } : { fase: 'klar' },
+    forsok.current ? { fase: 'usikker', plan: 'henter' } : { fase: 'klar' },
   );
   const [bekreftetNyttForsok, setBekreftetNyttForsok] = useState(false);
   const underveis = useRef(false);
@@ -88,7 +94,7 @@ export function Oppsummering({ forslag, valgtAr, planFor, sisteMelding = null, o
     };
   }, []);
   /** The plan a commit is compared with: the plan before the first call, then the latest one fetched. */
-  const basis = useRef<readonly Aktivitet[] | null>(usikkert?.current ? usikkert.current.basis : planFor);
+  const basis = useRef<readonly Aktivitet[] | null>(forsok.current ? forsok.current.basis : planFor);
   // Binding integration requirement: `planFor` is the plan the owner shows now. Before a commit is sent, or
   // after a confirmed failure, the comparison basis follows it; once the outcome is unknown, the basis is the
   // last plan this component fetched itself (see hentOgAvklar).
@@ -98,7 +104,7 @@ export function Oppsummering({ forslag, valgtAr, planFor, sisteMelding = null, o
   }, []);
   // Back in F8 with an unknown outcome: fetch the plan and compare, as right after the call. Nothing is sent.
   useEffect(() => {
-    if (usikkert?.current) void hentOgAvklar();
+    if (forsok.current) void hentOgAvklar();
     // Only when F8 is opened.
   }, []);
 
@@ -132,18 +138,18 @@ export function Oppsummering({ forslag, valgtAr, planFor, sisteMelding = null, o
     henter.current = false;
     if (!montert.current) return;
     if (utfall.utfall !== 'hentet') return setTilstand({ fase: 'usikker', plan: 'ikke-hentet' });
-    const sendt = usikkert?.current?.sendt ?? kropp.aktiviteter;
+    const sendt = forsok.current?.sendt ?? kropp.aktiviteter;
     let avklaring = avklarFullforing(basis.current, utfall.aktiviteter, sendt);
     // Saved, but the choices were changed afterwards: the review must not end as if they were saved.
     if (avklaring === 'lagret' && JSON.stringify(sendt) !== JSON.stringify(kropp.aktiviteter)) avklaring = 'uavklart';
     if (avklaring !== 'lagret') onPlanHentet?.(utfall.aktiviteter);
     if (avklaring === 'lagret') {
-      if (usikkert) usikkert.current = null;
+      forsok.current = null;
       return ferdig(utfall.aktiviteter);
     }
     // A new attempt is judged against what the plan looks like now (a change from another tab included).
     basis.current = utfall.aktiviteter;
-    if (usikkert?.current) usikkert.current = { basis: utfall.aktiviteter, sendt };
+    if (forsok.current) forsok.current = { basis: utfall.aktiviteter, sendt, maBekreftes: avklaring === 'uavklart' };
     setBekreftetNyttForsok(false);
     setTilstand({ fase: 'usikker', plan: avklaring });
   }
@@ -151,7 +157,8 @@ export function Oppsummering({ forslag, valgtAr, planFor, sisteMelding = null, o
   async function fullfor() {
     if (underveis.current || henter.current || ikkeKlar !== null) return;
     if (lagres === 0) {
-      return onFullfort({ melding: MELDING_INGEN_LAGRET, nyttValgtAr: valgtAr, plan: null, trengerHenting: false });
+      const melding = forsok.current ? MELDING_AVSLUTTET_ETTER_UKJENT : MELDING_INGEN_LAGRET;
+      return onFullfort({ melding, nyttValgtAr: valgtAr, plan: null, trengerHenting: false });
     }
     underveis.current = true;
     // The last choice has been told once; it is not announced again after an attempt to save (UX-09).
@@ -159,9 +166,12 @@ export function Oppsummering({ forslag, valgtAr, planFor, sisteMelding = null, o
     setBekreftetNyttForsok(false);
     setTilstand({ fase: 'sender' });
     try {
-      if (usikkert) usikkert.current = { basis: basis.current, sendt: kropp.aktiviteter };
+      const tidligere = forsok.current;
+      forsok.current = { basis: basis.current, sendt: kropp.aktiviteter };
       const utfall = await fullforKall(kropp);
-      if (utfall.utfall !== 'ukjent' && usikkert) usikkert.current = null;
+      if (utfall.utfall === 'lagret') forsok.current = null;
+      // This attempt saved nothing; an earlier unknown one still stands.
+      if (utfall.utfall === 'bekreftet-feil') forsok.current = tidligere;
       if (utfall.utfall === 'lagret') {
         // The plan is fetched again; if that fails, the plan is what it was plus what the server saved.
         const hentet = await hentPlan();
@@ -170,7 +180,8 @@ export function Oppsummering({ forslag, valgtAr, planFor, sisteMelding = null, o
         return ferdig(basis.current === null ? null : [...basis.current, ...utfall.svar.aktiviteter]);
       }
       if (utfall.utfall === 'bekreftet-feil') {
-        return setTilstand({ fase: 'bekreftet-feil', tekst: bekreftetFeiltekst(utfall, sendte) });
+        const tekst = bekreftetFeiltekst(utfall, sendte, tidligere !== null);
+        return setTilstand({ fase: 'bekreftet-feil', tekst, maBekreftes: tidligere?.maBekreftes ?? false });
       }
       await hentOgAvklar();
     } finally {
@@ -180,10 +191,11 @@ export function Oppsummering({ forslag, valgtAr, planFor, sisteMelding = null, o
 
   const sender = tilstand.fase === 'sender';
   const usikker = tilstand.fase === 'usikker' ? tilstand.plan : null;
+  const maBekreftes = usikker === 'uavklart' || (tilstand.fase === 'bekreftet-feil' && tilstand.maBekreftes);
   const arsak =
     usikker === 'henter' || usikker === 'ikke-hentet'
       ? 'Fullfør og lagre er utilgjengelig til planen er hentet på nytt.'
-      : usikker === 'uavklart' && !bekreftetNyttForsok
+      : maBekreftes && !bekreftetNyttForsok
         ? 'Bekreft at du har kontrollert planen før du prøver igjen.'
         : null;
   const sperretArsak = ikkeKlar ?? arsak;
@@ -228,7 +240,7 @@ export function Oppsummering({ forslag, valgtAr, planFor, sisteMelding = null, o
           {usikker === 'uavklart' && <p>{MELDING_UAVKLART}</p>}
         </div>
       )}
-      {usikker === 'uavklart' && (
+      {maBekreftes && (
         <label>
           <input type="checkbox" checked={bekreftetNyttForsok} onChange={(e) => setBekreftetNyttForsok(e.target.checked)} />{' '}
           Jeg har kontrollert planen og vil prøve å lagre på nytt.
@@ -241,6 +253,7 @@ export function Oppsummering({ forslag, valgtAr, planFor, sisteMelding = null, o
           className="button button--primary"
           {...utilgjengelig(sperretArsak !== null ? 'oppsummering-arsak' : undefined)}
           aria-disabled={sperret || undefined}
+          onKeyDown={stoppHoldtEnter}
           onClick={() => {
             if (!sperret) void fullfor();
           }}
@@ -253,7 +266,11 @@ export function Oppsummering({ forslag, valgtAr, planFor, sisteMelding = null, o
           </span>
         )}
         {usikker === 'ikke-hentet' && (
-          <button type="button" className="button button--secondary" onClick={() => void hentOgAvklar()}>
+          <button type="button" className="button button--secondary" onClick={() => {
+            // The button disappears while fetching.
+            overskriftRef.current?.focus();
+            void hentOgAvklar();
+          }}>
             Hent planen på nytt
           </button>
         )}

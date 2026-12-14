@@ -148,7 +148,7 @@ describe('bekreftet lagringsfeil', () => {
     if (code === 'STORE_CORRUPT') expect(varsel.textContent).toContain('Planfilen er skadet.');
     if (code === 'VALIDATION_FAILED') expect(varsel.textContent).toContain('Det gjelder forslag 2 (Sluttdato).');
     expect(onFullfort).not.toHaveBeenCalled();
-    expect(screen.queryByText(/aktiviteter? er lagret\. D/)).toBeNull();
+    expect(screen.queryByText(/aktivitet(er)? er lagret\. D/)).toBeNull();
     expect(fullforKnapp().hasAttribute('aria-disabled')).toBe(false);
     fireEvent.click(fullforKnapp());
     await waitFor(() => expect(commitKall()).toHaveLength(2));
@@ -374,5 +374,77 @@ describe('stabil planFor (bindende integrasjonskrav)', () => {
     byttPlan([...planFor, annen, akt('2', { tittel: 'A' })]);
     expect(onFullfort).not.toHaveBeenCalled();
     expect(hentinger).toBe(1);
+  });
+});
+
+describe('etter et forsøk med ukjent utfall (Story 3.7b, review 14.12)', () => {
+  const godkjentA = () => [f('godkjent', { tittel: 'A' })];
+  const tapt = () => Promise.reject(new TypeError('nett')) as unknown as Response;
+  const avslag = () => feil(500, 'STORE_WRITE_FAILED', 'x');
+  const APPROVED = 'Det siste lagringsforsøket mislyktes. Et tidligere forsøk kan likevel være lagret. Kontroller planen før du prøver igjen.';
+
+  /** First commit: the answer is lost. Second commit: a confirmed rejection. */
+  async function taptOgSaAvvist(planEtterForste: Aktivitet[]) {
+    let commit = 0;
+    falskApi((url) => (url === '/api/review/commit' ? (++commit === 1 ? tapt() : avslag()) : json(200, { aktiviteter: planEtterForste })));
+    vis(godkjentA());
+    fireEvent.click(fullforKnapp());
+    await screen.findByText(/Fikk ikke svar fra appen/);
+    await waitFor(() => expect(screen.queryByText('Henter planen …')).toBeNull());
+  }
+
+  it('bekreftet feil etterpå påstår ikke at ingenting er lagret', async () => {
+    await taptOgSaAvvist([...planFor]);
+    fireEvent.click(fullforKnapp());
+    expect(await screen.findByText(APPROVED)).toBeTruthy();
+    expect(screen.queryByText(/Ingen aktiviteter er lagret/)).toBeNull();
+  });
+
+  it('etter «uavklart» krever også forsøket etter en bekreftet feil ny bekreftelse', async () => {
+    await taptOgSaAvvist([...planFor, akt('2', { tittel: 'Annen' })]);
+    fireEvent.click(screen.getByRole('checkbox'));
+    fireEvent.click(fullforKnapp());
+    await screen.findByText(APPROVED);
+    expect((screen.getByRole('checkbox') as HTMLInputElement).checked).toBe(false);
+    expect(fullforKnapp().getAttribute('aria-disabled')).toBe('true');
+  });
+
+  it('en ny «uavklart» nullstiller bekreftelsen', async () => {
+    // The plan changes between the two fetches, so both attempts are «uavklart».
+    let hentinger = 0;
+    falskApi((url) => (url === '/api/review/commit' ? tapt() : json(200, { aktiviteter: [...planFor, akt(String(++hentinger + 1), { tittel: 'Annen' })] })));
+    vis(godkjentA());
+    fireEvent.click(fullforKnapp());
+    fireEvent.click(await screen.findByRole('checkbox'));
+    fireEvent.click(fullforKnapp());
+    await waitFor(() => expect(commitKall()).toHaveLength(2));
+    const boks = (await screen.findByRole('checkbox')) as HTMLInputElement;
+    expect(boks.checked).toBe(false);
+    expect(fullforKnapp().getAttribute('aria-disabled')).toBe('true');
+  });
+
+  it('knappene ut av F8 er sperret mens kallet pågår', () => {
+    falskApi(() => new Promise<Response>(() => {}) as unknown as Response);
+    vis(godkjentA());
+    fireEvent.click(fullforKnapp());
+    for (const navn of ['Tilbake til gjennomgangen', '← Til årshjulet']) {
+      expect((screen.getByRole('button', { name: navn }) as HTMLButtonElement).disabled).toBe(true);
+    }
+  });
+
+  it('holdt Enter på «Fullfør og lagre» sender ikke på nytt', () => {
+    falskApi(() => json(200, {}));
+    vis(godkjentA());
+    expect(fireEvent.keyDown(fullforKnapp(), { key: 'Enter', repeat: true })).toBe(false);
+  });
+
+  it('«Hent planen på nytt» flytter fokus til overskriften før knappen forsvinner', async () => {
+    falskApi(() => tapt());
+    vis(godkjentA());
+    fireEvent.click(fullforKnapp());
+    const hent = await screen.findByRole('button', { name: 'Hent planen på nytt' });
+    hent.focus();
+    fireEvent.click(hent);
+    expect(document.activeElement).toBe(screen.getByRole('heading', { name: 'Oppsummering' }));
   });
 });

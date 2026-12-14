@@ -56,7 +56,7 @@ function statustekst(plan: Plantilstand, ar: number): string {
 }
 
 /** What the message strip can be about. */
-type Stripemelding = { lagret: Aktivitet } | { slettet: Slettemelding } | { fullfort: Slettemelding } | { forkastet: number };
+type Stripemelding = { lagret: Aktivitet } | { slettet: Slettemelding } | { fullfort: Slettemelding } | { forkastet: number; etterUkjent: boolean };
 
 export interface AppEgenskaper {
   /** Read to find today's date; the system clock unless a test injects another. */
@@ -135,6 +135,7 @@ export function App({ klokke }: AppEgenskaper) {
   const erF7 = iGjennomgang && !visOppsummering;
   const erF8 = iGjennomgang && visOppsummering;
   const fullforTeller = useRef(0);
+  const [utenHjul, setUtenHjul] = useState(0);
   /** A commit with unknown outcome belongs to the review, not to F8, which can be left (Story 3.7b). */
   const usikkertForsok = useRef<UsikkertForsok | null>(null);
   /** Counts discarded reviews, so every message is new to the live region; focus follows. */
@@ -165,10 +166,12 @@ export function App({ klokke }: AppEgenskaper) {
     setOppsummeringsmelding(null);
     setVistManed(null);
     setFokusTilHjulet(plan.status === 'klar');
+    if (plan.status !== 'klar') setUtenHjul((n) => n + 1);
   }
 
   /** Ends the review without saving: F1 in the chosen calendar year, and nothing is sent (Story 3.8). */
   function forkastGjennomgangen() {
+    const etterUkjent = usikkertForsok.current !== null;
     usikkertForsok.current = null;
     setGjennomgang(null);
     setVisGjennomgang(false);
@@ -178,7 +181,7 @@ export function App({ klokke }: AppEgenskaper) {
     setSistBesokt(null);
     setFokusTilHjulet(false);
     setStripe(null);
-    setVentendeStripe({ forkastet: forkastinger + 1 });
+    setVentendeStripe({ forkastet: forkastinger + 1, etterUkjent });
     setForkastinger(forkastinger + 1);
   }
 
@@ -195,6 +198,7 @@ export function App({ klokke }: AppEgenskaper) {
     setSistBesokt(null);
     setValgtAr(r.nyttValgtAr);
     setFokusTilHjulet(plan.status === 'klar' || r.plan !== null);
+    if (plan.status !== 'klar' && r.plan === null) setUtenHjul((n) => n + 1);
     // Like after discarding (D2): the review view closes and the live region is back in the tree two frames later;
     // text put in the same frame was not read by Narrator (V2, 13.12.2026; passed retest, root cause not confirmed).
     setStripe(null);
@@ -224,6 +228,11 @@ export function App({ klokke }: AppEgenskaper) {
   }, [forkastinger]);
 
   // «Skjul» in F7 disappears when used; «Vis alle forslag» in the top bar takes the focus (fokusmal, Story 3.4).
+  // F8 or F7 closed without a wheel to take the focus (NFR-7).
+  useLayoutEffect(() => {
+    if (utenHjul > 0) nyAktivitetRef.current?.focus();
+  }, [utenHjul]);
+
   const fokusmal = gjennomgang?.fokusmal ?? null;
   useLayoutEffect(() => {
     if (fokusmal !== 'vis-alle') return;
@@ -335,6 +344,7 @@ export function App({ klokke }: AppEgenskaper) {
         // One slot for every text message: a deleted activity or a completed review.
         slettemelding={stripe && 'slettet' in stripe ? stripe.slettet : stripe && 'fullfort' in stripe ? stripe.fullfort : null}
         forkastet={stripe && 'forkastet' in stripe ? stripe.forkastet : null}
+        forkastetEtterUkjent={stripe !== null && 'forkastet' in stripe && stripe.etterUkjent}
         vist={vistManed ?? { ar: valgtAr }}
         // The link disappears when used; the month view puts the focus on its title.
         onApneManed={setVistManed}

@@ -5,6 +5,11 @@ import { formaterAr, type GjennomgangForslag } from './regler';
 
 /** Wording [FORELØPIG] unless marked as approved in the story. */
 export const MELDING_BEKREFTET_FEIL = 'Lagringen mislyktes. Ingen aktiviteter er lagret. Valgene dine er beholdt. Prøv igjen.';
+/** After an earlier attempt with unknown outcome nothing can be claimed about what is saved. Approved for the form in 1.5. */
+export const MELDING_BEKREFTET_ETTER_UKJENT =
+  'Det siste lagringsforsøket mislyktes. Et tidligere forsøk kan likevel være lagret. Kontroller planen før du prøver igjen.';
+/** [FORELØPIG – awaits UX] No new call is sent, but an earlier one may have saved. */
+export const MELDING_AVSLUTTET_ETTER_UKJENT = 'Et tidligere forsøk kan likevel være lagret. Kontroller planen.';
 export const MELDING_USIKKER = 'Fikk ikke svar fra appen. Aktivitetene kan være lagret. Kontroller planen før du prøver igjen.';
 export const MELDING_IKKE_FUNNET =
   'Aktivitetene finnes ikke i planen nå. Du kan prøve å fullføre og lagre på nytt.';
@@ -45,8 +50,8 @@ const FELTETIKETT: Record<string, string> = {
  * The text for a confirmed failure. Nothing is saved. VALIDATION_FAILED says which proposals and
  * fields (the server's index points into the list that was sent, i.e. the approved proposals).
  */
-export function bekreftetFeiltekst(feil: BekreftetFeil, sendte: readonly GjennomgangForslag[]): string {
-  let tekst = MELDING_BEKREFTET_FEIL;
+export function bekreftetFeiltekst(feil: BekreftetFeil, sendte: readonly GjennomgangForslag[], tidligereUkjent = false): string {
+  let tekst = tidligereUkjent ? MELDING_BEKREFTET_ETTER_UKJENT : MELDING_BEKREFTET_FEIL;
   if (feil.code === 'STORE_CORRUPT' && feil.message) tekst += ` ${feil.message}`;
   if (feil.code === 'VALIDATION_FAILED') {
     const detaljer = CommitFeilDetaljer.safeParse(feil.details).data;
