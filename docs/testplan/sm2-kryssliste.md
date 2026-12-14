@@ -476,3 +476,10 @@ Miljø: Microsoft Edge 158.0.4370.61 (64-bit), Chromium 158.0.8127.108, Windows 
 | NFR-8 | Fortsatt delvis | Ekstern skjerm prøvd; visning på projektor er ikke verifisert |
 
 **Sum nå:** 41 oppfylt, 6 delvis (FR-13, FR-21, NFR-4, NFR-7, NFR-8, C-8), 1 ikke oppfylt (C-5).
+
+### 10.19 Sluttkandidat `31581b5` (14.12 kl. 19): kjørt av KI
+
+- **Typecheck og build:** grønne.
+- **Tester:** 102 filer, 2664/2664 med `--maxWorkers=2`. Tre tidligere kjøringer var ikke grønne: to med standardoppsett og en med 4 arbeidere ga 1–2 tidsavbrudd på 5 s under last, i ulike tester. Tidsgrensen er ikke endret.
+- **NFR-6:** 30 av 30 under 1 s, samme metode, datasett og låsefil som 14.12 kl. 15.49. Nettstrøm, 0,9 GB ledig minne, andre programmer åpne. Høyest N1–N5: Edge 158.0.4370.61 56,7 / 82,1 / 31,7 / 32,5 / 35,0 ms; Chrome 159.0.8154.58 31,4 / 48,6 / 31,7 / 31,8 / 31,3 ms. Menneskelig godkjenning av denne målingen gjenstår.
+- **Manuelle resultater** i §10.15–10.18 gjelder `4087dc5`. Kandidaten har senere endringer i navn, ordlyd og gjennomgang.
