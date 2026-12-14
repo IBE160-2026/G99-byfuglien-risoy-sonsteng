@@ -2,7 +2,7 @@
 
 - **Deltakere:** Elias Wahlquist Sønsteng
 - **KI-verktøy:** Claude Code (Claude Sonnet 5.5, `claude-sonnet-5-5`), Claude desktop-app
-- **Kontrollert av:** IKKE KONTROLLERT — skal kontrolleres og signeres av et annet gruppemedlem enn Elias før PR-en godkjennes
+- **Kontrollert av:** Lars Tellef Risøy, 14.12.2026 (se «Menneskelig kontroll» nederst)
 
 ## Oppgave
 
@@ -117,3 +117,14 @@ Denne delen beskriver ikke selve økten over, men hva som skjedde med PR-ene ett
 - **#59** (eval-fasit v0.3): delta-review `d416159..b50b5c0` av Elias kl. 19:46: kun KI-loggen `2026-12-10-eval-fasit-v03-publisering.md` var endret, fasitfilene og `KJENTE-BEGRENSNINGER.md` uendret. Reviewen sier at loggen følger malen, gjengir prompter ordrett, bare beskriver kjørte tester, og at Elias ikke har bekreftet Lars' skåringssvar. Approve, merget kl. 19:49.
 - **#58** (3.7b-kobling med 3.8): delta-review av 3.8-delen kommentert 2026-12-10 kl. 18:36 (filene for `ForkastGjennomgang` og spec 3.8 identiske med #47/#48). Delta-review `8940a23..d08cfa8` med Approve 2026-12-11 kl. 13:10: produksjonskode urørt, kun testtillegg og dokumentasjon, A1 lukket etter Lars' verifikasjon 11.12, endelig UX-godkjenning ført av Lars (muntlig delegert fra Sebastian), CI grønn på Node 24 og 26. Merget 2026-12-11 kl. 13:12. #47 og #48 ble lukket av Lars kl. 13:13, siden innholdet er integrert på `main`.
 - Ikke gjort i denne oppfølgingen: ingen nye tester eller kjøringer er knyttet til den; testresultatene i denne loggen er fortsatt bare de som er oppgitt under «Testing».
+
+## Menneskelig kontroll 14.12.2026
+
+Godkjent av Lars Tellef Risøy med disse presiseringene. Lars har lest hele loggen, inkludert den gjenopprettede prompten.
+
+- Originalprompten er gjenopprettet fra Elias' Claude Code-historikk. Lars har ikke selv sammenlignet teksten med historikken på Elias' maskin.
+- Den tidligere versjonen inneholdt fem utelatelser og en stegoversikt som var en sammenfatning fremstilt som sitat. Det er rettet, og merknaden under prompten beholdes.
+- **Prosessavvik:** Lars' PR-godkjenning av #61 ble gitt før denne KI-loggkontrollen var gjennomført. Kontrollen 14.12 er ikke en tidligere gjennomført kontroll.
+- Om underagenter ble brukt i økten, er uavklart; det kan ikke fastslås fra tilgjengelig historikk.
+
+Kontrollen er ingen PR-godkjenning og ingen godkjenning av uutførte tester. Ført inn av KI-agent etter Lars' instruks.
