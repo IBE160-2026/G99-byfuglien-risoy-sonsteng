@@ -2,7 +2,7 @@
 
 **Status: klargjort, ikke gjennomført.** Dette dokumentet inneholder instruksjoner og tomme resultattabeller. Ingen resultat er ført. Resultater føres bare av den som faktisk utfører testen. Skrevet av en KI-økt (Claude Code) for Elias, 2026-12-14. Funksjonsfrys gjelder.
 
-**Kandidat:** `origin/integrasjon/kandidat-1412`, commit `4087dc5` (Lars' rapporterte integreringskandidat; ikke kontrollert mot nyere status av KI-økten utover at grenen fortsatt står på `4087dc5` 14.12). Den inneholder `0a29262` (CSS-retting av pilotavvikene) og V2 (`71c1650`). Fanetittelen er fortsatt «Årshjul (arbeidstittel)» siden #88 ikke er besluttet.
+**Kandidat:** `origin/integrasjon/kandidat-1412`, commit `4087dc5` (Lars' bekreftede kandidat: 2657/2657 tester, typecheck og build grønne, sensorprøve 16/16, oppdatert README; rapportert av Lars, ikke kjørt på nytt her). Den inneholder `0a29262` (CSS-retting av pilotavvikene) og V2 (`71c1650`). Fanetittelen er fortsatt «Årshjul (arbeidstittel)» siden #88 ikke er besluttet.
 
 ## Del 1: Safari-retest (Elias, menneskelig)
 
@@ -18,17 +18,19 @@ rm -f /tmp/safari-retest-plan.json
 DATA_FILE=/tmp/safari-retest-plan.json PORT=3066 npm run demo
 ```
 
-Åpne <http://127.0.0.1:3066> i **Safari**. Noter Safari-versjon (Safari › Om Safari) og vindusbredde før du begynner. Stopp med Ctrl+C. Rydd etterpå: `rm -f /tmp/safari-retest-plan.json`.
+Åpne <http://127.0.0.1:3066> i **Safari**. Åpne F7 slik: opplast TEST-01, velg et forslag. Noter Safari-versjon (Safari › Om Safari) og vindusbredde før du begynner. Stopp med Ctrl+C. Rydd etterpå: `rm -f /tmp/safari-retest-plan.json`.
 
-### S1–S3 (KI-økten har satt navnene; kontroller at de samsvarer med Lars' S1–S3 hvis han har egne)
+### S1–S3 (fra Sebastians retestpakke 14.12, «Safari-retest (Elias), macOS, på `4087dc5`»)
 
-Forslag fra mandatet. Last opp `testdata/TEST-01_EXREG_FROSTLYS_FIKTIV.docx`, og åpne gjennomgangen (F7) med et forslag valgt.
+Last opp `testdata/TEST-01_EXREG_FROSTLYS_FIKTIV.docx`, gå til gjennomgangen (F7) og velg et forslag.
 
-**S1 – Kalender-popover (P-1).** Åpne kalenderen under *Sluttdato*. Kontroller: hele kalenderen er synlig, ikke klippet mot høyre; neste-måned-pilen er synlig og kan klikkes; sett sluttdato før startdato og kontroller at feilmeldingen «sluttdato er før startdato» er helt synlig.
+| ID | Gjør | Forventet |
+| --- | --- | --- |
+| S1 | F7: åpne datovelgeren for sluttdato ved ca. 1440 px | Begge navigasjonspilene synlige og betjenbare |
+| S2 | Skriv en ugyldig dato i sluttdatofeltet | Hele feilmeldingen leselig, ikke klippet |
+| S3 | Se på kategorifeltet med «U – Utdanning og trening» | Hele teksten synlig |
 
-**S2 – Start- og sluttdato ved ca. 1440 px.** Vindusbredde ca. 1440 px: startdato og sluttdato står side om side uten klipping eller overlapp (jf. commit `b7e8186`).
-
-**S3 – Kategorifelt (P-2) og smalere visning.** Velg «U – Utdanning og trening»: hele teksten er synlig i det lukkede feltet. Gjenta S1 og S3 ved en smalere bredde (f.eks. 1024 og 800 px). Ved 800 px er det tidligere målt (Edge, ikke Safari) at det lukkede kategorivalget kan kuttes; noter faktisk resultat. Kontroller til slutt at redigering og lagring fungerer: rediger et forslag, godkjenn, fullfør og lagre, og se aktiviteten i årshjulet.
+Kjent og utsatt: kategorivalget kan fortsatt kuttes ved ca. 800 px (ikke en feil å melde som ny).
 
 ### Resultat (fylles ut av Elias)
 
@@ -39,8 +41,7 @@ Forslag fra mandatet. Last opp `testdata/TEST-01_EXREG_FROSTLYS_FIKTIV.docx`, og
 | macOS-versjon | |
 | S1 resultat / viewport | |
 | S2 resultat / viewport | |
-| S3 resultat / viewporter | |
-| Redigering og lagring fungerer | |
+| S3 resultat / viewport | |
 | Skjermbilder (filnavn) | |
 | Leveranseblokkerende feil (ja/nei, beskrivelse) | |
 
@@ -48,12 +49,22 @@ Ved leveranseblokkerende feil: meld til Sebastian og Lars' vindu A. Ingen parall
 
 ## Del 2: Ny ekstern C-5 (observatør: Elias; deltaker: ny person utenfor gruppen)
 
-### Avvik som må avklares før testen
+### Kloning og avvik (avklart med Lars 14.12)
 
-1. **README kloner `main`.** README (kandidaten, linje 60) sier `git clone https://github.com/IBE160-2026/G99-byfuglien-risoy-sonsteng.git`, som gir `main`, ikke integreringskandidaten. En deltaker som følger README selvstendig får altså `main` til kandidaten er merget. Enten testes `main` etter Lars' integrering (anbefalt, det er det sensor får), eller deltakeren får beskjed om å kjøre `git checkout integrasjon/kandidat-1412` etter kloningen; da er det ikke lenger ren «bare README», og avviket må føres.
-2. **Oppdatert README:** Lars må bekrefte at README på testversjonen er den oppdaterte (kandidaten har README-commits fra #74/review 4.2; #30 og #74 er ikke merget).
-3. **C-5-skjemaet** `docs/etterproving/c5-demo-fra-ren-klone.md` ligger i #30 (ikke på `main`); fyll det ut ved siden av dette dokumentet. Tidligere C-5 (13.12) står uendret i `c5-resultat-2026-12-13.md` og er formelt ikke oppfylt for selvstendig oppsett.
-4. **Maskin uten gruppens nøkler:** bekreft at det ikke finnes `.env` eller `ANTHROPIC_API_KEY` på deltakerens maskin.
+Lars har godkjent kandidat `4087dc5` til ny ekstern C-5 (`c5-sm4-okt-4087dc5.md`, kommentar på #30). Deltakeren bruker en **ren klone** og bytter deretter gren:
+
+```bash
+git clone https://github.com/IBE160-2026/G99-byfuglien-risoy-sonsteng.git
+cd G99-byfuglien-risoy-sonsteng
+git switch integrasjon/kandidat-1412
+git log -1   # skal vise 4087dc5
+```
+
+**Dette føres som avvik fra en vanlig klone av `main`:** README beskriver kloning av `main`, så branchbyttet er en muntlig/skriftlig tilleggsinstruks. Testen skiller derfor mellom (a) selvstendig gjennomføring etter at testversjonen er klargjort og (b) full oppfyllelse av det opprinnelige README-kriteriet (ren klone av `main`, bare README). Testen må ikke presenteres som ordinær oppstart fra `main`. Lars vurderer formell kravoppfyllelse.
+
+Det opprinnelige C-5-forsøket (13.12, `c5-resultat-2026-12-13.md`) er **ikke bestått** for selvstendig oppsett og beholdes uendret; dette er et nytt forsøk i tillegg.
+
+Andre forutsetninger: C-5-skjemaet `docs/etterproving/c5-demo-fra-ren-klone.md` ligger i #30 (ikke på `main`); bekreft at deltakerens maskin ikke har `.env` eller `ANTHROPIC_API_KEY`; ingen resultater føres før en faktisk ekstern deltaker har gjennomført testen.
 
 ### Observatørinstruks
 
