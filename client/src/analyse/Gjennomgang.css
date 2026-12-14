@@ -218,9 +218,14 @@
 
 .aktivt-forslag__rad {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
   align-items: start;
   gap: var(--space-gap-lg);
+}
+
+/* The longest category name needs 300 px; the date row keeps 220 px. */
+.aktivt-forslag__rad--valg {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
 }
 
 /* The zone can be narrower than the date picker (seven 44 px cells). The columns of the form then keep the width

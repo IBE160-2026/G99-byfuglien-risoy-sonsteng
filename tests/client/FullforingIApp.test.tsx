@@ -256,8 +256,8 @@ describe('F7 → F8 → lagring → F1', () => {
   });
 
   // V2 (manual check 13.12.2026): Narrator did not read the message when it was put into the live region
-  // in the same frame as the review view closed. Same rule as after discarding (D2).
-  it('setter «Ingen aktiviteter ble lagret.» inn i en senere ramme enn den F7 lukkes i (V2)', async () => {
+  // in the same frame as the review (here F8) closed. Same rule as after discarding (D2): two frames later.
+  it('setter «Ingen aktiviteter ble lagret.» inn i en senere ramme enn den F8 lukkes i (V2)', async () => {
     await tilF7();
     avvis();
     avvis();
@@ -286,7 +286,7 @@ describe('F7 → F8 → lagring → F1', () => {
       teller = false;
     }
     expect(lukket).not.toBeNull();
-    expect(innsatt!).toBeGreaterThan(lukket!);
+    expect(innsatt! - lukket!).toBeGreaterThanOrEqual(2);
   });
 
   it('gjennomgangen åpnet fra månedsvisningen: fullføring gir F1 (årshjulet)', async () => {

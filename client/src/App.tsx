@@ -193,7 +193,7 @@ export function App({ klokke }: AppEgenskaper) {
     setValgtAr(r.nyttValgtAr);
     setFokusTilHjulet(plan.status === 'klar' || r.plan !== null);
     // Like after discarding (D2): the review view closes and the live region is back in the tree two frames later;
-    // text put in the same frame was not read by Narrator (V2, 13.12.2026; cause not confirmed, retest needed).
+    // text put in the same frame was not read by Narrator (V2, 13.12.2026; passed retest, root cause not confirmed).
     setStripe(null);
     setVentendeStripe({ fullfort: { id: `fullfort-${++fullforTeller.current}`, tekst: r.melding } });
   }

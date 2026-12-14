@@ -146,7 +146,7 @@ export function AktivtForslag({ tilstand, behandling, nummer, antall, idag, onEn
             {...felles('sluttdato')}
           />
         </div>
-        <div className="aktivt-forslag__rad">
+        <div className="aktivt-forslag__rad aktivt-forslag__rad--valg">
           <Kategorifelt
             etikett="Kategori (obligatorisk)"
             ref={kontroller.kategori}

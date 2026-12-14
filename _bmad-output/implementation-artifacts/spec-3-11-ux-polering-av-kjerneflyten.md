@@ -102,6 +102,13 @@ context:
 - [x] [Review][Defer] Meldingen når F8 åpnes automatisk leses kanskje ikke opp (medium, ikke verifisert) [client/src/fullforing/Oppsummering.tsx] — deferred: avgjøres med Narrator-kontroll
 - [x] [Review][Defer] EXPERIENCE.md og DESIGN.md beskriver fortsatt deler av atferden før storyen (medium) — deferred: UX-spinene eies av Sebastian. **Rettet senere 13.12**, etter gruppevedtaket.
 
+**Ny review 14.12** (commitene `31e4956..f38840b` i `client/` og `tests/`: alternativ A, F7-CSS, V2; fire ferske underagenter startet fra forfatterøkten; ingen feilet):
+
+- [x] [Review][Patch] 300 px-minstebredden stablet også start- og sluttdato ved 1600 px og smalere, mot UX-beslutningen 13.12 (målt i Edge) [client/src/analyse/Gjennomgang.css, AktivtForslag.tsx] — bare kategoriraden har 300 px nå
+- [x] [Review][Patch] V2-testen godtok én ramme og omtalte feil visning; utdatert kommentar i App.tsx [tests/client/FullforingIApp.test.tsx, client/src/App.tsx]
+- [x] [Review][Defer] F7-oppsettet er bare testet på CSS-teksten (ingen nettlesertester i repoet), også ved zoom og under 800 px — deferred: manuell/nettlesermåling er verifikasjonen
+- Avvist: datovelgeren dekker kildeutdrag og nabofelt mens den er åpen (besluttet av Sebastian 13.12); «lagret»-meldingen utsettes også ved suksess (samme mekanisme, teksten er dekket av eksisterende tester); ingen melding når sperren oppheves (ikke et krav).
+
 **Avvist:**
 
 - false: automatisk F8 etter tilbakestilt verdi med KI-status «manglende» — serveren gir alltid tom verdi ved «manglende» (`server/core/forslag.ts:42`), så `valider()` fanger det.

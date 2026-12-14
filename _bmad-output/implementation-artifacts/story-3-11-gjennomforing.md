@@ -291,3 +291,16 @@ Edge headless styrt over DevTools-protokollen, demo-modus, TEST-01, egen midlert
 Sebastian Byfuglien retestet `678f98e` (nyeste #64 `c04b482` + V2-rettelsen): V1.1–V1.4, B14/F7, A6, C2.1, C2.2, B14/F8 og V2/C3. **Alle ti bestått, ingen avvik eller øvrige observasjoner.** V1 og V2 er lukket. UX-ansvarlig godkjenner den manuelt verifiserte UX-løsningen for Story 3.11, inkludert Lars' datovelgerrettelse og V2-rettelsen. Dette er faglig UX-godkjenning, **ikke** formell PR-godkjenning av et ennå ikke integrert sluttbygg.
 
 Gjenstår før `done`/merge (ikke UX): integrasjon av V2 (`fix/3-11-datovelger-lagdeling`, to linjer i `App.tsx`) og testdokumentasjonen i #64 (Lars), E1 og E3 på integrert sluttbygg, D5 (ikke prøvd), full testkjøring, NFR-6, samlet SM-2, sensorkontroll, uavhengig PR-godkjenning og kontrollerte KI-logger.
+
+## 18. Review og retting 14.12.2026 (KI-agent)
+
+V2 er integrert (fast-forward av `71c1650`). Fersk review av alternativ A, F7-CSS og V2 fant at 300 px-minstebredden fra `0a29262` stablet start- og sluttdato ved 1600 px og smalere. Rettet: datoraden har 220 px igjen, bare kategoriraden har 300 px. Målt i Edge headless med begge datovelgerne: datoene står side om side ved 1440, 1600 og 1920 px; alle 33 knapper er klikkbare og uten sidelengs rulling ved 800–1920 px. Sebastians retest på `678f98e` gjelder oppsettet før denne rettelsen.
+
+**Retest for Sebastian (på endelig head):**
+
+| ID | Forutsetning | Gjør | Forventet |
+|---|---|---|---|
+| B6 | Demo, TEST-01, Narrator på, ett godkjent forslag med tom tittel | Behandle alle de andre forslagene | F8 åpnes ikke; etter siste valg leses valget og «1 godkjent forslag har felt som må rettes.» |
+| R1 | F7, vindu ca. 1440 px | Se på datoene; åpne begge datovelgerne | Start- og sluttdato side om side; kalenderen er helt synlig og kan brukes; Esc gir fokus tilbake |
+
+A6, C2, B14 og C3 retestes ikke. Del E kjøres på endelig `main`.
