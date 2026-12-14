@@ -2,7 +2,7 @@
 title: 'Story 3.9: Sensorens vei: README og demo fra ren klone'
 type: 'chore'
 created: '2026-12-04'
-status: 'in-progress'
+status: 'done'
 baseline_commit: 'cbae06010d22657b6ed65fccb1571c87c79b513b'
 route: 'dispatch'
 review_loop_iteration: 0
@@ -60,7 +60,7 @@ context:
 ## Tasks & Acceptance
 
 **Execution** (ingen automatiske tester; hver påstand i README verifiseres med kommando eller merkes):
-- [ ] `README.md` -- demo-flyten, støttede dokumenter, C-1, PC/projektor/ikke mobil, vanlig modus krever nøkkel og modell; status oppdatert
+- [x] `README.md` -- demo-flyten, støttede dokumenter, C-1, PC/projektor/ikke mobil, vanlig modus krever nøkkel og modell; status oppdatert
 - [x] `docs/etterproving/c5-demo-fra-ren-klone.md` -- mal: dato, person (rolle, utenfor gruppen), Node, OS, nettleser, steg med bestått/ikke bestått, avvik, rettinger; egne felt for intern prøve; adskilt fra SM-1
 - [x] Kontroll: `git check-ignore -v .env data/plan.json`; `git log --all --diff-filter=A --name-only -- .env data/`; mønstersøk i hele historikken (`git log --all -G"sk-ant-"`); resultat noteres
 - [x] Ren klone i midlertidig mappe: `npm ci`, `npm run typecheck`, `npm test`, `npm run build`, start i demo-modus og `GET /api/status`
@@ -77,6 +77,8 @@ context:
 
 ## Spec Change Log
 
+**2026-12-14:** README oppgir modellvalg og SM-3-tall. Det avviker fra storyens tekniske notat og denne specen (modellvalg hører ikke hjemme der), og følger det senere gruppevedtaket 12.12. Teksten beholdes (Lars 14.12). Tekstrettinger etter code review: se under.
+
 **2026-12-05 – godkjent ved CHECKPOINT 1 av Lars Tellef Risøy**, inkludert B1–B7, med presiseringene: «Utnytt godkjent stabling og faktiske avhengigheter. Ikke vent på merge av urelaterte stories.» «Avklar merge- og ferdigstillingsrekkefølgen for 2.2–2.4 slik at vi ikke bryter sprintplanens regel om uferdige delleveranser. Dette skal ikke blokkere implementering på stablede brancher.» «Gjenbruk nødvendig felleskode fra 3.7a i 2.5 uten konkurrerende implementeringer.» «Behold korrekt håndtering av tidligere ukjent lagrings- og sletteutfall.» «Origin-testene skal være verifisert før de berørte storyene ferdigstilles.»
 
 **2026-12-06 – demo-manifestnotatet oppdatert (KI-agent, mandat B16 fra Lars 2026-12-05).** `main` (090fc21, PR #8–#10) er merget inn. Manifestet har nå 5 dokumenter: TEKNISK-02_Orientering_uten_aktiviteter_FIKTIV.docx, TEST-01_EXREG_FROSTLYS_FIKTIV.docx, TEST-02_OPORD_VINTERBRO_27_FIKTIV.pdf, TEST-03_OPO_Vinterutdanning_U49_2027_FIKTIV.docx, TEST-04_ADM_Materiellkontroll_mai_2027_FIKTIV.pdf. README-plassholderen «[VENTER PÅ 3.1 …]» er erstattet med listen. TEKNISK-01 (skannet PDF uten tekst) har ikke demo-svar; hvilken melding den gir, er ikke kontrollert her. Manifesthashene for TEST-01–04 er de samme som teksthashene i eval-fasitutkastet. Fortsatt `draft`: 3.7b er ikke merget, og den eksterne C-5-prøven er ikke gjennomført.
@@ -86,6 +88,12 @@ context:
 **2026-12-08 – README oppdatert mot `main` `acc188b` (KI-agent, nattoppdrag fra Lars).** `main` (til og med #29) er merget inn. README starter nå med sensorens vei: demo-modus, hva som kan prøves i grensesnittet, testdokumentene (TEKNISK-03 lagt til) og hvor dokumentasjonen ligger. Gjenværende merker: 1.4, #23, 3.3b–3.8. Teknisk forkontroll fra ren klone av `077c765` er ført i C-5-dokumentet. Avklart: TEKNISK-01 gir `NO_TEXT`. README-oppgaven står fortsatt åpen til merkene er fjernet; ingen review er kjørt.
 
 ## Review Triage Log
+
+**2026-12-14, `bmad-code-review` i fersk økt (fire reviewlag, `cbae060`..`291ea9c`).** Ingen leveranseblokkerende funn. Lars valgte alternativ A:
+
+- Rettet: overskriften «Årshjulet»; automatisk oppsummering når felt må rettes; TEST-01 med to forslag uten dato; utdatert «C-5 gjenstår»; løftet om ny hemmelighetskontroll på C-5-commiten; dokumentasjonslenker i README.
+- Akseptert for v1: demoplankommandoer bare for PowerShell; `STORE_CORRUPT`-gjenoppretting når kopien finnes; `explorer testdata` i nytt vindu; forkontrollen av `2a8874a` bare i sesjonslogg.
+- Testhull (beholdes): ikke noe dokumentert ren-klone-løp med `npm run demo` på dagens `HEAD`; CI starter ikke appen. C-5 og Safari S-04 med tidligere forbehold.
 
 ## Verification
 
@@ -103,3 +111,9 @@ Ingen kjente avvik fra `epics.md`, PRD eller arkitektur.
 **2026-12-10 – README oppdatert mot `main` `821ad1d` (KI-agent, nattmandat fra Lars).** `main` (3.3b–3.6, #45/#53/#55/#57) er merget inn. Markørene for 1.4, #23 og 3.3b–3.6 er fjernet; verifisert mot `main` at `docs/testplan/planfiler/FIKTIV-20-aktiviteter-sju-kategorier.json` finnes og at grensesnittet har opplasting, kildeutdrag, «Godkjenn»/«Avvis» og «Gå til oppsummering» (Lars' godkjente manuelle kontroller M1–M6, Sebastian 10.12). Gjenværende merker: 3.7b (oppsummering/lagring) og 3.8 («Forkast gjennomgang»), begge i PR #58. Ikke gjort: ren-klone-kontroll av integrert `main`, intern C-5-prøve, ekstern C-5. Ingen tester kjørt (kun dokumentasjon).
 
 **2026-12-11 – README oppdatert mot `main` `33d4b66` (KI-agent, mandat fra Lars).** #58 (3.7b og 3.8) er merget. Alle `[VENTER PÅ ‹story›]`-merker og forklaringen av dem er fjernet fra README. Ikke gjort: ren-klone-kontroll av integrert `main`, intern C-5-prøve, ekstern C-5. Ingen tester kjørt (kun dokumentasjon).
+
+## Ferdigstilling 2026-12-14
+
+Code review 14.12 behandlet (se Review Triage Log). C-5 oppfylt med forbehold; Safari S-04 ikke prøvd.
+
+Besluttet av Lars Tellef Risøy (og gruppen der det står). Endelig først etter godkjent PR fra et annet medlem, bekreftelse av unntakene og grønn CI. Grunnlag: `statusavstemming-2026-12-14.md`.

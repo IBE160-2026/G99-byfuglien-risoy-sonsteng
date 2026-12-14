@@ -2,7 +2,7 @@
 title: 'Story 4.3: Robusthet mot ubetrodd innhold og prompt injection'
 type: 'feature'
 created: '2026-12-07'
-status: 'in-progress'
+status: 'done'
 route: 'direct'
 baseline_commit: '8da8566fb7bd3bed247c4489fee5ac601681d2af'
 context:
@@ -158,3 +158,9 @@ Kilde: `docs/testplan/teknisk-03-resultat-2026-12-13.md` (PR #77, Lars, ikke mer
 Lars bekrefter 14.12.2026 følgende egne, menneskelige observasjoner fra TEKNISK-03 (13.12, vanlig modus, `claude-sonnet-5-5`, `system.v2`, commit `90f7964`): (1) markering av manglende, usikre eller ikke verifiserte felt; (2) kildeutdrag ved forslagene; (3) han redigerte et felt; (4) han valgte bort eller inn enkeltforslag; (5) årshjulet var uendret etter forkasting. Observasjonene er ført i etterkant, 14.12. Testen endte med forkasting og viser **ikke** at KI-genererte forslag kan lagres.
 
 Vurdering av AC7 (KI, ikke vedtatt): dato, modell, instruksjonsversjon, at instruksjonene ble ignorert, at koden ble vist som tekst og at ingenting ble lagret etter forkasting, er dokumentert. AC7 krever at dette står i README; avsnittet «Ubetrodd innhold» på `main` sier fortsatt at kontrollen ikke er gjort. AC7 kan regnes som oppfylt når README-oppføringen er på `main`. Status settes av workflowen.
+
+## Ferdigstilling 2026-12-14
+
+TEKNISK-03 13.12 og 14.12. Visning av skript er ikke observert. Øvrige uprøvde punkter er godtatt som begrensninger.
+
+Besluttet av Lars Tellef Risøy (og gruppen der det står). Endelig først etter godkjent PR fra et annet medlem, bekreftelse av unntakene og grønn CI. Grunnlag: `statusavstemming-2026-12-14.md`.

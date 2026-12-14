@@ -2,7 +2,7 @@
 title: 'Story 3.10: Tastatur- og tilgjengelighetskontroll av kjerneflyten'
 type: 'chore'
 created: '2026-12-04'
-status: 'in-progress'
+status: 'done'
 baseline_commit: 'cbae06010d22657b6ed65fccb1571c87c79b513b'
 route: 'dispatch'
 review_loop_iteration: 0
@@ -63,7 +63,7 @@ context:
 **Execution** (ingen automatiske tester; leveransen er et dokument og en manuell gjennomføring):
 - [x] `docs/tilgjengelighet/sjekkliste-kjerneflyt.md` -- struktur over, stabile punkt-id-er, kolonner for Edge og Chrome
 - [x] Dekningskontroll: søk etter `[VALIDERES]` i begge spiner; hvert treff er enten et punkt eller ført som utenfor kjerneflyten med grunn
-- [ ] Gjennomføring (menneske) og funnbehandling; rettelser følger G4 (test først der de kan automatiseres)
+- [x] Gjennomføring (menneske) og funnbehandling; rettelser følger G4 (test først der de kan automatiseres) — gjennomført av Lars 11.12 med dokumenterte utelatelser (sjekklisten 1.5–1.7)
 
 **Acceptance Criteria:** `epics.md` Story 3.10 (fire Given-blokker). Bare den første kan oppfylles før gjennomføringen.
 
@@ -82,6 +82,14 @@ context:
 **2026-12-08 – sjekklisten oppdatert mot `main` `acc188b` (KI-agent, nattoppdrag fra Lars).** Merker for merget funksjonalitet er fjernet, tidligere menneskelige kontroller (K1–K6) er vist til uten å fylle resultatceller, de utsatte skjermleserfunnene (2.2, 2.4, N4, N8) har fått egne punkter (F2-14, F3-12, F4-18, F4-19), og avsnitt 4.1 gir en kort runde som kan tas nå. Agentprøve (ikke ført i sjekklisten): axe 0 brudd i F6, F7 og forkastingsdialogen i integrert bygg med #45–#48; F1 har `label-content-name-mismatch` på hjulets månedssektorer (synlig «Jan», navn «Januar 2026, …»).
 
 ## Review Triage Log
+
+**2026-12-14, `bmad-code-review` i fersk økt (Claude Code).** Avvik fra workflowen: gjennomført uten de parallelle underreviewerne; ingen tester eller nye kontroller. Ingen leveranseblokkerende funn. Triage, besluttet av Lars 14.12:
+
+- B1 (etiketter og feiltekster ikke ført per flate, feil begrunnelse): akseptert testavvik; begrunnelsen rettet.
+- B2 (ekstern skjerm mot «ingen storskjerm prøvd», AK3): avklart av Lars. Det var en vanlig PC-skjerm. Storskjerm/projektor er ikke gjennomført, ført med begrunnelse (sjekklisten §7).
+- B3 (FU-01): tidligere aksept for v1 opprettholdes; F3-10 ikke bestått.
+- Dokumentasjon (funnlograder, henvisninger, kode `M`, utdaterte statuser, fokusfunnet): rettet 14.12.
+- Øvrige testhull og restrisiko (eldre bygg `e6c4614`, F6/F7 punkt 01 og 09, viewport i Chrome): akseptert, ikke ført som bestått.
 
 ## Verification
 
@@ -104,3 +112,9 @@ context:
 **2026-12-10 – sjekklisten oppdatert mot `main` `821ad1d` (KI-agent, nattmandat fra Lars).** `main` flettet inn. Markører for 1.4 og 3.3b–3.6 fjernet (merket betyr ikke at noe er kontrollert); gjenværende merker gjelder 3.7b og 3.8 (PR #58). Nytt avsnitt 1.2 viser Sebastians M1–M7 (M7 delvis, avvik A1) med forbehold. Ingen kontroll er markert som bestått utover det Sebastian har rapportert. Formell sluttverifikasjon av samlet produkt venter til #58 er merget.
 
 **2026-12-11 – sjekklisten oppdatert mot `main` `33d4b66` (KI-agent, mandat fra Lars).** #58 (3.7b og 3.8) er merget; markørene for 3.7b og 3.8 er fjernet (merket betyr ikke at noe er kontrollert). A1 (M7) er ført inn: Lars' verifikasjon 11.12 med 3G-profil og Narrator, lukket uten kodeendring, og Lars' beslutning om M7 etter muntlig delegasjon fra Sebastian. Ingen nye kontroller er markert som bestått. Gjenstående: projektor, kontrast, gråtoner, klikkmål, 125 %-skalering og øvrige punkter i avsnitt 4.
+
+## Ferdigstilling 2026-12-14
+
+Code review 14.12 uten de parallelle underreviewerne (dokumentert unntak). Testhull og FU-01 beholdes.
+
+Besluttet av Lars Tellef Risøy (og gruppen der det står). Endelig først etter godkjent PR fra et annet medlem, bekreftelse av unntakene og grønn CI. Grunnlag: `statusavstemming-2026-12-14.md`.

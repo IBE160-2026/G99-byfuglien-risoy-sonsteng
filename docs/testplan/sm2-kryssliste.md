@@ -513,6 +513,8 @@ Miljø: Microsoft Edge 158.0.4370.61 (64-bit), Chromium 158.0.8127.108, Windows 
 - `c692b5f` ble pushet etter en testkjøring med to tidsavbrudd.
 - Full testkjøring med standardoppsett gir tidsavbrudd under last på testmaskinen; grønn med to arbeidere (§10.19).
 
+**Tillegg 14.12.2026 (statusavstemming):** listen over gjelder tidspunktet den ble skrevet. På dokumentasjonsbranchen er alle 29 stories `done`, med unntak og begrensninger i `statusavstemming-2026-12-14.md`. Gjelder `main` først etter godkjent PR og grønn CI. Gjeldende kravregnskap står i §10.25.
+
 ### 10.21 Elias' målrettede Safari-retest på `31581b5` (14.12 kl. 19.32)
 
 Safari 18.6, macOS 13.7.8. Elias prøvde datovelgeren, også i gjennomgangsvisningen med TEST-01: bestått målrettet manuell stikkprøve, ingen avvik og ingen anbefalte rettinger. Meddelt av Lars, ført av KI. Resultatet gjenbrukes på sluttversjonen så lenge `client/` og `shared/` er uendret (samle-PR #94 `b664396` har identisk produktkode). Manuell retest av datovelgeren i Edge eller Chrome, navnet og meldingstekstene på `31581b5` er ikke dekket av dette.
@@ -534,3 +536,9 @@ Se `c5-retest-resultat-2026-12-14.md`: ekstern person gjennomførte 9/9 steg sel
 **Lars' godkjenning 14.12.2026:** «Jeg har gjennomgått KI-loggen og godkjenner den, samt kravvurderingen av C-5 som oppfylt med dokumenterte metodiske forbehold.» Menneskelig godkjent; forbeholdene og forsøk 1 er uendret.
 
 **Sum nå:** 43 oppfylt, 5 delvis (FR-13, FR-21, NFR-4, NFR-8, C-8), 0 ikke oppfylt.
+
+### 10.25 Code review av Story 3.10 (14.12.2026)
+
+Lars har godtatt at etiketter og feiltekster (sjekklisten punkt 04 og 05) ikke er kontrollert separat per flate. Etter §2 er et krav **delvis** når en del av det mangler test eller kontroll. **NFR-7 settes derfor fra oppfylt til delvis**: manuell kontroll av etiketter og feiltekster finnes bare for deler (K1–K2, B3–B5), supplert av automatiske etikettester. FU-01 er fortsatt et kjent avvik fra Story 2.5 (aria-live). **Ny sum: 42 oppfylt, 6 delvis (FR-13, FR-21, NFR-4, NFR-7, NFR-8, C-8), 0 ikke oppfylt** (erstatter summen i §10.24).
+
+Den eksterne skjermen i P1 var en vanlig PC-skjerm (Lars 14.12). Projektor og storskjerm er ikke prøvd.

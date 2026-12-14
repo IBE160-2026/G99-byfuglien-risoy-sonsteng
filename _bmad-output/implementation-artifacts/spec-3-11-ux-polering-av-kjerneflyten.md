@@ -2,7 +2,7 @@
 title: 'Story 3.11: UX-polering av kjerneflyten'
 type: 'feature'
 created: '2026-12-12'
-status: 'in-progress'
+status: 'done'
 baseline_commit: '5c7b1399e4390a55cb81543dfd873db7ad9bb202'
 route: 'dispatch'
 review_loop_iteration: 0
@@ -224,3 +224,9 @@ Tallene under er historiske.
 - Revert av `05f8717` + `448dc54` i isolert klone: typecheck, build og 96 filer / 2557 tester grønne
 
 **Manual checks:** `story-3-11-gjennomforing.md` kap. 6 (16 tester i fire grupper). Ikke markert verifisert før resultat er notert.
+
+## Ferdigstilling 2026-12-14
+
+R1 delvis, POST-antall ikke målt, kategorifeltet ved ca. 800 px: akseptert av Sebastian.
+
+Besluttet av Lars Tellef Risøy (og gruppen der det står). Endelig først etter godkjent PR fra et annet medlem, bekreftelse av unntakene og grønn CI. Grunnlag: `statusavstemming-2026-12-14.md`.

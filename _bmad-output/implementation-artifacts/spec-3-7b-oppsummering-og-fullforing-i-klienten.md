@@ -2,7 +2,7 @@
 title: 'Story 3.7b: Oppsummering og fullføring i klienten'
 type: 'feature'
 created: '2026-12-09'
-status: 'review'
+status: 'done'
 route: 'dispatch'
 baseline_commit: 'acc188b'
 context:
@@ -155,3 +155,9 @@ Lars besluttet 14.12: dobbeltlagringsfeilen prioriteres; restrisikoen om sent gj
 **Ikke omfattet:** duplikat fordi klienten selv glemmer at utfallet var ukjent. Det er en feil og rettes i #86.
 
 **Beslutningsstatus (14.12.2026):** akseptert for v1. Aksepten i Story 1.5 dekket ikke F8, så dette er en egen beslutning: Lars, Sebastian (kommentar på #85) og Elias (kommentar på #85).
+
+## Ferdigstilling 2026-12-14
+
+Ikke-kritiske restfunn (testhull, én svak test, dokumentasjon, punktene utsatt i PR #86) utsatt til etter v1. Uavkryssede reviewpunkter står som utsatt.
+
+Besluttet av Lars Tellef Risøy (og gruppen der det står). Endelig først etter godkjent PR fra et annet medlem, bekreftelse av unntakene og grønn CI. Grunnlag: `statusavstemming-2026-12-14.md`.

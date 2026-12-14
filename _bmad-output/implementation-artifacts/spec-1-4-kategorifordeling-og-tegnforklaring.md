@@ -2,7 +2,7 @@
 title: 'Story 1.4: Kategorifordeling og tegnforklaring i årshjulet'
 type: 'feature'
 created: '2026-12-03'
-status: 'review'
+status: 'done'
 route: 'dispatch'
 review_loop_iteration: 0
 baseline_commit: '48a11d1affcecca9f515cceeee7ff0cc1a140bb5'
@@ -173,3 +173,9 @@ Review 2026-12-06 (`bmad-code-review`, diffen `origin/feat/1-5-opprette-aktivite
 - Projektor **[VALIDERES]**
 
 **Review 2026-12-12 (fersk økt, statisk gjennomgang, ingen kjøring av tester).** Funn 2026-12-04 (patch) og 2026-12-07 (`ovrige` med ukjent kode) er rettet i koden (`kategorifordeling.ts`). Decision-needed om plasseringen er løst i `epics.md` (UX-DR14 og Story 1.4: under 1580 px kan tegnforklaringen stå under teksten; Lars 2026-12-08), men gruppegodkjenning er åpen. Ingen nye funn. Status satt til `review`: manuelle kontroller (Chrome, projektor, Narrator) og gruppegodkjenning gjenstår før `done`.
+
+## Ferdigstilling 2026-12-14
+
+Manuell kontroll i Chrome og Edge bestått (A–D) ved 3000 × 2000 / 200 %, ikke 1920 × 1080. Projektor ikke prøvd.
+
+Besluttet av Lars Tellef Risøy (og gruppen der det står). Endelig først etter godkjent PR fra et annet medlem, bekreftelse av unntakene og grønn CI. Grunnlag: `statusavstemming-2026-12-14.md`.

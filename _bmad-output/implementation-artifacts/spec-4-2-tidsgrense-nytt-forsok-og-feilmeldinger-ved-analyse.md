@@ -2,7 +2,7 @@
 title: 'Story 4.2: Tidsgrense, nytt forsøk og feilmeldinger ved analyse'
 type: 'feature'
 created: '2026-12-05'
-status: 'review'
+status: 'done'
 route: 'dispatch'
 review_loop_iteration: 0
 baseline_commit: '58c77cd041df21c9af829d39ff3618160ad576be'
@@ -170,3 +170,9 @@ Patch-punktene over (unntatt README, som tas på #74) er gjort i PR #89, ikke me
 Lars bekrefter 14.12.2026 følgende egne, menneskelige observasjoner fra TEKNISK-03 (13.12, vanlig modus, `claude-sonnet-5-5`, `system.v2`, commit `90f7964`): (1) markering av manglende, usikre eller ikke verifiserte felt; (2) kildeutdrag ved forslagene; (3) han redigerte et felt; (4) han valgte bort eller inn enkeltforslag; (5) årshjulet var uendret etter forkasting. Observasjonene er ført i etterkant, 14.12. Testen endte med forkasting og viser **ikke** at KI-genererte forslag kan lagres.
 
 Observasjonene endrer ikke bildet for 4.2: «Manual checks» er dekket av analysetiden (ca. 5 s, Lars) og den KI-assisterte prøven med feil nøkkel. Elias' bekreftelse på alternativ testperson gjenstår.
+
+## Ferdigstilling 2026-12-14
+
+Kontroll med ugyldig nøkkel 14.12 bestått (Lars som testperson, godtatt av Elias). Lave reviewfunn utsatt, blant dem README om 130 s og lukking av fanen.
+
+Besluttet av Lars Tellef Risøy (og gruppen der det står). Endelig først etter godkjent PR fra et annet medlem, bekreftelse av unntakene og grønn CI. Grunnlag: `statusavstemming-2026-12-14.md`.

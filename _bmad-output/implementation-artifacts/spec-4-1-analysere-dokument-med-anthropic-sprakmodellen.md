@@ -2,7 +2,7 @@
 title: 'Story 4.1: Analysere dokument med Anthropic-språkmodellen'
 type: 'feature'
 created: '2026-12-05'
-status: 'review'
+status: 'done'
 baseline_commit: 'de4f62df739d08fb15973aa8231b4ca4cf29e65a'
 route: 'dispatch'
 review_loop_iteration: 0
@@ -156,3 +156,9 @@ Patch-punktene over (unntatt README, som tas på #74) er gjort i PR #89, ikke me
 Lars bekrefter 14.12.2026 følgende egne, menneskelige observasjoner fra TEKNISK-03 (13.12, vanlig modus, `claude-sonnet-5-5`, `system.v2`, commit `90f7964`): (1) markering av manglende, usikre eller ikke verifiserte felt; (2) kildeutdrag ved forslagene; (3) han redigerte et felt; (4) han valgte bort eller inn enkeltforslag; (5) årshjulet var uendret etter forkasting. Observasjonene er ført i etterkant, 14.12. Testen endte med forkasting og viser **ikke** at KI-genererte forslag kan lagres.
 
 Vurdering mot akseptansekriteriene (KI, ikke vedtatt): «`demoMode: false`, og gjennomgangen i F7 virker» er dekket for visning, markeringer, kildeutdrag, redigering, utvalg og forkasting. Lagring og fullføring med forslag fra ekte modell er ikke observert; lagringsveien er den samme i begge moduser og er prøvd i demo-modus og automatisk, og gruppen må avgjøre om det holder. «Årshjulet og manuell registrering virker» uten nøkkel og modell dekkes ikke av TEKNISK-03 (kjørt med nøkkel). «Manual checks» navngir Elias; hans bekreftelse gjenstår.
+
+## Ferdigstilling 2026-12-14
+
+Kontroll mot ekte modell 14.12 bestått. Lave reviewfunn (test, dokumentasjon) utsatt; uavkryssede punkter står som utsatt.
+
+Besluttet av Lars Tellef Risøy (og gruppen der det står). Endelig først etter godkjent PR fra et annet medlem, bekreftelse av unntakene og grønn CI. Grunnlag: `statusavstemming-2026-12-14.md`.

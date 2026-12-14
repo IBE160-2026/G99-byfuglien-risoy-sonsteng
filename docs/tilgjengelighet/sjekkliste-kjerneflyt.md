@@ -4,9 +4,11 @@ Manuell sjekkliste for Story 3.10 (NFR-7, NFR-8). Akseptansekriteriene står i [
 
 **Status 2026-12-12: gjennomført av Lars 11.12.2026 (avsnitt 1.2–1.6); resultater er ført der kontroll er utført.** Punkter som ikke er prøvd er ført `IG` med begrunnelse (avsnitt 1.7); ingen celle er tom, bortsett fra `–` (kreves ikke) og avsnitt 5.1 sine hjelpekolonner. Tidligere menneskelige kontroller står i avsnitt 1.1.
 
-Story 3.6–3.8 er på `main`. Kontrollene er gjennomført av Lars 11.12.2026; PR-en venter på Elias' review.
+Story 3.6–3.8 er på `main`. Kontrollene er gjennomført av Lars 11.12.2026; PR #31 er godkjent av Elias og merget (`cab21f2`).
 
 > **Merknad 13.12.2026 (code review av Story 3.11):** Resultatene i denne listen gjelder bygget før Story 3.11. Ordlyden i F4-02, F4-05, F7-05, V-07, K-18, K-19 og P-08 («! Må rettes:», «? Kontroller:») er erstattet av nye feltmeldinger (UX-02), og statusfarger, knappene «Godkjenn»/«Avvis», fremdriftslinjen og den automatiske overgangen til F8 er nye. Ingen av disse er kontrollert her; se `story-3-11-manuell-testprotokoll.md` i `_bmad-output/implementation-artifacts/`. Historiske resultater er ikke endret.
+>
+> **Merknad 14.12.2026 (code review av Story 3.10):** Nyere bevis etter 3.11 står i `story-3-11-manuell-testprotokoll.md` (A1–A9), SM-2-krysslisten (K1–K5, B6) og `docs/testplan/ux-retest-resultat-2026-12-14.md`. Reviewen fant ingen ført tastaturkontroll i Chrome av F7 og F8 etter 3.11.
 
 ## 1. Slik føres resultater
 
@@ -15,6 +17,7 @@ Story 3.6–3.8 er på `main`. Kontrollene er gjennomført av Lars 11.12.2026; P
   - `AM` = automatisk måling godkjent av Lars; `AF` = agentprøve (Firefox); `S` = skjermbildekontroll av Lars; `ND` = delvis Narrator-kontroll; `IG` = ikke gjennomført, med begrunnelse (1.7)
 - Hver utfylt celle har resultat, dato og skjermoppløsning med skalering. Nettleseren går fram av kolonnen, og versjon, utfører og commit føres i avsnitt 2. Format: `B · 14.12 · 1920×1080 100 %`.
   - `B` = bestått
+  - `M` = dekket av en tidligere menneskelig kontroll sammen med kontrollen 11.12, med henvisning i cellen og forbeholdet i 1.5 (definert 14.12; brukt i F5-10)
   - `IB` = ikke bestått, med henvisning til funnloggen (`IB FU-01 · 14.12 · 1920×1080 100 %`)
   - `IG` = ikke gjennomført, alltid med begrunnelse
 - `–` er satt i malen og betyr at kontrollen ikke kreves i den kolonnen. Det er ikke et resultat.
@@ -82,11 +85,13 @@ Utført av Lars i Edge med Narrator, bare de udekkede kriteriene (F1/F2-10, F3-1
 
 Lars gjennomførte tastaturgjennomgang i Chrome (installert versjon 159.0.8154.58) av F1–F8, inkludert fullføring og lagring: bestått uten avvik for tastaturbetjening, fokusring, tabulatorrekkefølge, fokusretur og museklikk (ingen ring etter klikk). Skjermbildene for F5 og forkastbekreftelsen (gråtoner) er godkjent av Lars. Chrome-kolonnen er ført for de samme radene som Edge (`B · 11.12`). Viewport og skalering i Chrome-kjøringen ble ikke registrert; maskinens skjerm er ført i avsnitt 2.
 
-**Ikke gjennomført, med begrunnelse:** rad-spesifikke deler som aldri ble prøvd (F1-01/02/09, F2-01/02/09, F6-01/09, F7-01/09 m.fl. i Edge; se 1.3), Narrator-rader med ND (1.5), lagringsfeil og ukjent utfall (F4-13, F4-18, F4-19, F4-05 for lagringsfeil), de utsatte funnene F2-14, F3-12, F4-12, F1-12, F2-12 og skala-/layoutrader (F1-14, F2-13, F3-11, 125 % med ekte Windows-skalering), projektor (§7) og Firefox/Safari (§8). Supplerende, ikke akseptansekriterier i Story 3.10; Lars har akseptert at de utelates (11.12). Unntak å avklare: NFR-8 krever stikkprøve i Firefox og Safari (se §8).
+**Ikke gjennomført, med begrunnelse:** rad-spesifikke deler som aldri ble prøvd (F1-01/02/09, F2-01/02/09, F6-01/09, F7-01/09 m.fl. i Edge; se 1.3), Narrator-rader med ND (1.5), lagringsfeil og ukjent utfall (F4-13, F4-18, F4-19, F4-05 for lagringsfeil), de utsatte funnene F2-14, F3-12, F4-12, F1-12, F2-12 og skala-/layoutrader (F1-14, F2-13, F3-11, 125 % med ekte Windows-skalering), projektor (§7) og Firefox/Safari (§8). Lars har akseptert at de utelates (11.12; bekreftet som testavvik 14.12). NFR-8-stikkprøven er avklart: Firefox 11.12 og Safari 12.12, der S-04 ikke er prøvd og er akseptert som begrensning 13.12 (se §8).
 
 ### 1.7 Ikke gjennomført, standardbegrunnelse
 
-Rader med `IG · ikke prøvd i kontrollen 11.12; utelatt, se 1.7` er ikke kontrollert. Begrunnelse (Lars 11.12.2026): kontrollrunden ble avgrenset til kriteriene i Story 3.10 (F1–F8 med tastatur i Edge og Chrome, kontrast og klikkmål med navngitt verktøy, Narrator for udekkede obligatoriske kriterier, gråtoner, funn rettet eller åpent). Supplerende kontroller utelates uten konkret kravgrunnlag. Radene dekker blant annet etiketter og feilmeldinger i tekst (punkt 04 og 05), flatespesifikke punkter fra 11, UX-punktene [VALIDERES] (avsnitt 5) og kontrasttilstander som axe-kjøringen ikke nådde (K-07, K-08, K-22). Ingen av dem er ført som bestått. **Beslutning 12.12.2026 (Lars):** automatiserte kontrast- og klikkmålsmålinger godtas uten ytterligere DevTools-stikkprøver; forbeholdet i 1.4 er dermed lukket. Dette er en dokumentert begrensning; den gjør ikke raden til et bestått resultat.
+Rader med `IG · ikke prøvd i kontrollen 11.12; utelatt, se 1.7` er ikke kontrollert. Begrunnelse (Lars 11.12.2026): kontrollrunden ble avgrenset til kriteriene i Story 3.10 (F1–F8 med tastatur i Edge og Chrome, kontrast og klikkmål med navngitt verktøy, Narrator for udekkede obligatoriske kriterier, gråtoner, funn rettet eller åpent). Kontroller ut over dette utelates. Radene dekker blant annet etiketter og feilmeldinger i tekst (punkt 04 og 05), flatespesifikke punkter fra 11, UX-punktene [VALIDERES] (avsnitt 5) og kontrasttilstander som axe-kjøringen ikke nådde (K-07, K-08, K-22). Ingen av dem er ført som bestått. **Beslutning 12.12.2026 (Lars):** automatiserte kontrast- og klikkmålsmålinger godtas uten ytterligere DevTools-stikkprøver; forbeholdet i 1.4 er dermed lukket. Dette er en dokumentert begrensning; den gjør ikke raden til et bestått resultat.
+
+**Retting 14.12.2026 (code review av Story 3.10, beslutning B1 av Lars):** Etiketter og feilmeldinger i tekst (punkt 04 og 05) er **ikke** supplerende: AK1 i Story 3.10 nevner dem, og NFR-7 krever manuell kontroll. De er ikke kontrollert separat per flate (`IG`), og det godtas som et dokumentert testavvik, ikke som bestått. Delvis bevis: Lars' K1–K2 (skjema og feilmeldinger), Sebastians B3–B5 (F7 etter 3.11) og automatiske etikettester.
 
 ## 2. Gjennomføringsmiljø
 
@@ -403,6 +408,8 @@ F1, F7 og F8 vises på projektor eller storskjerm (1920 × 1080; ekte projektor 
 
 **Ikke gjennomført, begrunnelse (Lars 11.12.2026):** ingen projektor eller storskjerm er prøvd; ekte projektortest er utelatt som supplerende testdybde. Story 3.10 krever at det føres som ikke gjennomført med begrunnelse når tilgang mangler. Skjermbildene i `agentprover-2026-12-11.md` (1920 × 1080, 125 % og 200 %) er ikke en projektorvurdering og er ikke ført her.
 
+**Avklaring 14.12.2026 (Lars):** den eksterne skjermen som er nevnt i SM-2 (P1, «Prøvd på ekstern skjerm, fungerer») var en vanlig PC-skjerm, ikke storskjerm eller projektor. Storskjerm- og projektorkontrollen er derfor fortsatt **ikke gjennomført**, og radene under står som `IG`.
+
 | ID | Flate | Vurder | Edge | Chrome |
 |---|---|---|---|---|
 | P-01 | F1 | Tekst: månedsnavn, antall, år, toppfelt, forklaringer | IG · begrunnelse i avsnitt 7 | IG · begrunnelse i avsnitt 7 |
@@ -429,6 +436,8 @@ Føres adskilt fra Edge og Chrome. Safari krever Mac; uten tilgang føres `IG` m
 **Safari: ikke gjennomført.** Safari krever Mac, som ikke er tilgjengelig. Begrensningen er dokumentert her, i SM-2-krysslisten og i NFR-8-raden (Lars' beslutning 11.12.2026).
 
 **Oppdatering 12.12.2026:** en delvis stikkprøve i Safari er senere gjort og ført i [safari-stikkprove-2026-12-12.md](../testplan/safari-stikkprove-2026-12-12.md). S-04 (hele dokumentflyten) er ikke prøvd der. Avsnittet over og tabellen under beskriver status 11.12.
+
+**Oppdatering 14.12.2026:** Elias gjennomførte S-01–S-03, S-05 og S-06 den 12.12 (Safari 18.6). S-04 er akseptert som begrensning av Lars 13.12.
 
 | Opplysning | Firefox | Safari |
 |---|---|---|
@@ -500,3 +509,6 @@ Hvert funn (`IB` eller vurdering som krever oppfølging) skal enten være rettet
 |---|---|---|---|---|
 | FU-01 | F3-10 | «Endringene er lagret.» ble ikke lest opp av Narrator etter redigering (Lars, Edge, 11.12). Mulig avvik fra Story 2.5-kriteriet (aria-live). Årsak ikke undersøkt; leses ved H11 del A | Ikke rettet (ingen kodeendring i v1) | **Kjent, dokumentert avvik i v1** (Lars 11.12.2026). Begrunnelse: ingen kodefeil funnet; samme kode ble lest opp 07.12; meldingen finnes i DOM og er aria-live; tekstbekreftelsen er synlig. Eier: Lars Tellef Risøy. Forslag til senere utbedring: sett meldingen først etter at fokus har landet på «Rediger» (`useEffect` etter `useLayoutEffect`), med reproduksjon i Narrator før og etter |
 | FU-02 | F1/F2/F5-10 | Opprettings- og slettebekreftelse leses med forsinkelse (Narrator leser overskrift og innhold øverst først). Begrensning, ikke kravbrudd | Ingen kodeendring | Forbedringspunkt for senere versjon; eier Sebastian (UX) |
+| FU-03 | F1 (axe) | `label-content-name-mismatch` på hjulets tolv sektorer (`agentprover-2026-12-11.md`) | Ingen kodeendring | Kjent, akseptert begrensning (Lars); eier Lars Tellef Risøy |
+| FU-04 | F1, 200 % (960 × 540) | Vannrett rulling (`agentprover-2026-12-11.md`) | Ingen kodeendring | Kjent, akseptert begrensning (Lars); eier Lars Tellef Risøy |
+| FU-05 | F2 | Tab mellom aktiviteter i månedsvisningen oppleves lite intuitivt (Kontroll B, 11.12). Forbedringspunkt, ikke kravbrudd | Ingen kodeendring | Senere versjon; foreslått eier Sebastian (UX), ikke bekreftet av Sebastian (14.12) |

@@ -79,7 +79,7 @@ Fullt resultat, bekreftelse og kravvurdering: [c5-retest-resultat-2026-12-14.md]
 
 I tillegg fungerte bytte av kalenderår og å opprette, vise, redigere og slette en aktivitet.
 
-**Samlet resultat:** Bestått. README var tilstrekkelig bortsett fra at plasseringen av testdokumentet ikke var tydelig nok. Ingen andre feil eller uklarheter ble observert. Prøven er ikke C-5: deltakeren er medlem av gruppen og fikk hjelp til filstien. **Ekstern C-5 gjenstår.**
+**Samlet resultat:** Bestått. README var tilstrekkelig bortsett fra at plasseringen av testdokumentet ikke var tydelig nok. Ingen andre feil eller uklarheter ble observert. Prøven er ikke C-5: deltakeren er medlem av gruppen og fikk hjelp til filstien. **Ekstern C-5 gjensto da prøven ble gjort** (senere utført, se øverst).
 
 **Avvik og rettinger:** Brukeren trengte hjelp til å finne testdokumentets filsti. README presisert 2026-12-11 (steg 1 under «Fra dokument til årshjul» sier nå at testdokumentene ligger i `testdata/` i den klonede mappen). Ikke gjentatt.
 
@@ -124,7 +124,7 @@ Kjørt etter `git fetch --all` i et fullstendig (ikke grunt) arbeidstre, over al
 | `git log --all -p -G"ANTHROPIC_(API_KEY\|MODEL)[ \t]*="`, tillagte linjer med verdi | Ett treff: oppdiktet verdi `sk-test` i en test |
 | `git log --all -G` med mønstre for OpenAI-, GitHub-, AWS- og Google-nøkler og private nøkler | Ingen treff |
 
-**Begrensning:** mønstersøk finner bare kjente nøkkelformer. Det beviser ikke at historikken er fri for alle hemmeligheter. Spesifikasjonen for 3.9 og dette dokumentet inneholder selv søkemønsteret `sk-ant-` og vil gi treff etter commit. Kontrollen gjentas på commiten C-5 gjennomføres på.
+**Begrensning:** mønstersøk finner bare kjente nøkkelformer. Det beviser ikke at historikken er fri for alle hemmeligheter. Spesifikasjonen for 3.9 og dette dokumentet inneholder selv søkemønsteret `sk-ant-` og vil gi treff etter commit. SHA-en C-5 ble gjennomført på er ukjent, så kontrollen kan ikke gjentas på den. Den er i stedet gjentatt på `291ea9c` (code review av 3.9, 14.12): `.env` og `data/` er ignorert og aldri lagt til, og ingen treff på lange `sk-ant-`-nøkler.
 
 ## Teknisk forkontroll 2026-12-08 (KI-agent, verken C-5 eller intern prøve)
 
@@ -142,4 +142,4 @@ Miljø: Windows 11 Pro 10.0.26300, Node.js 24.19.0, npm 11.17.0. Ren klone fra G
 | `.env` og `data/` | Ignorert; bare `.env.example` er sporet; ingen treff i historikken |
 | `git log --all -G` for lang `sk-ant-`-nøkkel | Ingen treff |
 
-Kontrollen gjentas på commiten C-5 gjennomføres på.
+SHA-en C-5 ble gjennomført på er ukjent, så kontrollen kan ikke gjentas på den. Den er i stedet gjentatt på `291ea9c` (code review av 3.9, 14.12): `.env` og `data/` er ignorert og aldri lagt til, og ingen treff på lange `sk-ant-`-nøkler.
