@@ -2,7 +2,7 @@
 
 - **Deltakere:** Lars Tellef Risøy
 - **KI-verktøy:** Claude Code med modellen Claude Opus 5.5 (`claude-opus-5-5`). Ingen BMAD-workflow eller underagenter ble brukt. ChatGPT (OpenAI) ble brukt til vurdering av forslagene og utforming av promptene.
-- **Kontrollert av:** <fylles inn av gruppemedlemmet som har godkjent loggen>
+- **Kontrollert av:** IKKE KONTROLLERT
 
 ## Oppgave
 

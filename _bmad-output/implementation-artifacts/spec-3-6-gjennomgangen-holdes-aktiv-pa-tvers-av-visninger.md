@@ -65,9 +65,9 @@ context:
 ## Tasks & Acceptance
 
 **Execution (test først; RED noteres i Implementation Notes):**
-- [ ] `tests/client/GjennomgangPaTvers.test.tsx` -- skriv testene for hele matrisen først og se dem feile av riktig grunn: F7 → F1 → F7 bevarer aktivt forslag, felt, behandling og skjult oversikt; indikatortekst og N/M; hjulet uten forslag; opplasting sperret med årsak; F2-indikator; én `h1`; årsbytte; ny montering av `App`; ingen skriving til nettleserlagring (spion på `Storage`) eller `/api`.
-- [ ] `client/src/App.tsx`, `client/src/analyse/Gjennomgangsindikator.tsx`, CSS -- implementer til grønt.
-- [ ] Oppdater berørte eksisterende tester. Alle F4/F1/F2-tester er grønne.
+- [x] `tests/client/GjennomgangPaTvers.test.tsx` -- skriv testene for hele matrisen først og se dem feile av riktig grunn: F7 → F1 → F7 bevarer aktivt forslag, felt, behandling og skjult oversikt; indikatortekst og N/M; hjulet uten forslag; opplasting sperret med årsak; F2-indikator; én `h1`; årsbytte; ny montering av `App`; ingen skriving til nettleserlagring (spion på `Storage`) eller `/api`.
+- [x] `client/src/App.tsx`, `client/src/analyse/Gjennomgangsindikator.tsx`, CSS -- implementer til grønt.
+- [x] Oppdater berørte eksisterende tester. Alle F4/F1/F2-tester er grønne.
 
 **Acceptance Criteria:**
 - Gitt en aktiv gjennomgang, når nettverkskallene kontrolleres etter navigasjon mellom F7, F1 og F2, da er ingen kall sendt til `/api/activities`, `/api/review/commit` eller `/api/analyze`.
@@ -110,3 +110,18 @@ context:
 **Manual checks (Sebastian, føres med resultat før `done`):**
 - Edge/Chrome ved 1366 og 1920 px: hjulet overlapper ikke indikatoren, og tabulatorrekkefølgen er toppfelt → indikator → innhold.
 - Narrator: indikatorteksten annonseres når N endres, og årsaken ved «Last opp dokument» leses opp.
+
+**Resultat 2026-12-10 (Sebastian, manuelt på #58-bygget `e2ae060`; ført inn av KI-agenten fra `docs/testplan/manuell-kontrollrunde-2026-12-10.md`):** M1 (Edge og Chrome ved 1366 og 1920 CSS-px: hjulet overlapper ikke indikatoren, tabulatorrekkefølgen er riktig), M2 (D3: «Last opp dokument» synlig, utilgjengelig, årsak knyttet med `aria-describedby`) og M3 (Narrator annonserer ny N og leser opp årsaken) er **OK**. PR #57 er merget med Approve fra Lars (10.12.2026) og grønn CI. Story 3.6 står som `review` i `sprint-status.yaml`: de manuelle kontrollene er gjort, men en uavhengig `bmad-code-review` er ikke gjennomført. Storyen settes til `done` først når den og øvrige kvalitetsporter er oppfylt (BMAD-workflow, ikke for hånd). Det er ikke kjørt noen ny manuell kontroll siden 2026-12-10.
+
+### Review Findings
+
+**bmad-code-review 2026-12-13** (kjørt av KI-agenten i Elias' økt; fire lag som ferske underagenter på samme modell, `claude-sonnet-5-5`: blind-hunter, edge-case-hunter, verification-gap og acceptance-auditor). Granskede endringer: `git diff 2c9a4e0 821ad1d` (PR #57, kode på `main`). Alvorlighet er satt ved triage. **Ingen kjøring av tester eller UI i denne reviewen**; funnene er verifisert mot koden på `main`. Reviewen er KI-utført og er ikke en menneskelig kontroll.
+
+- [x] [Review][Patch] Testen «Enter åpner ikke F6» beviser ikke tastaturveien — `fireEvent.keyDown(knapp, { key: 'Enter' })` utløser ingen `click` i jsdom; testen kan ikke feile selv om vakten fjernes for tastaturet [tests/client/GjennomgangPaTvers.test.tsx]. Bruk `userEvent.keyboard('{Enter}')` og `' '` på fokusert knapp, eller fjern påstanden fra testnavnet. Alvorlighet: lav. Kilde: blind-hunter, verification-gap, acceptance-auditor. **Fikset 2026-12-13:** den villedende `keyDown`-linjen er fjernet og begrunnelsen står som kommentar: jsdom omsetter ikke Enter til `click` og `user-event` er ikke installert, så tastaturveien dekkes av klikktesten (native knapp). Ikke bevist med ekte tastetrykk; det gjenstår som manuell kontroll (M3 er OK for Narrator). **Oppdatering 2026-12-13:** Elias verifiserte manuelt i Safari/macOS (intern pilot, `docs/testplan/intern-pilot-2026-12-13.md`) at Enter på «Last opp dokument» og «Velg fil» fungerer ved tastaturaktivering; Elias' egen rapport, bare Safari, ikke prøvd i Edge, Chrome og Firefox.
+- [x] [Review][Patch] «Hjulet og F2 uendret» og «ingen lagring» er svakere enn akseptansekriteriet sier — hjul-testen sammenligner `aria-label` mens planen aldri endres; F2-rutenettet er ikke kontrollert; lagringsspionene dekker bare `Storage`, ikke `indexedDB` [tests/client/GjennomgangPaTvers.test.tsx]. Alvorlighet: lav. Kilde: acceptance-auditor. **Fikset 2026-12-13:** ny test for månedsvisningen (F2 uendret, ingen ny plan hentet) og `indexedDB`-spion i «ingen lagring»-testen.
+- [x] [Review][Defer] Fokus faller til `body` ved «← Til årshjulet» når planen ikke er hentet [client/src/App.tsx] — deferred: allerede ført i `deferred-work.md` («Deferred from: code review of spec-3-6 (2026-12-09)») og lagt til 3.10 (tastaturkontroll); to lag fant det på nytt. Ikke dublert.
+- [x] [Review][Defer] Sammenhengen mellom `visGjennomgang` og `gjennomgang` er en uskrevet invariant; ingen test av at en avsluttet/forkastet gjennomgang viser F1 uten indikator — deferred: `ForkastIApp`/`FullforingIApp` dekker nå forkasting og fullføring; ev. samling til én visningsverdi vurderes i 3.10.
+
+**Avvist ved triage:** `OPPLASTING_SPERRET` uten `[FORELØPIG]`/ordlyd og delt konstant (tekst er godkjent mikrotekst, spec-endring); indikatoren sier ikke at gjennomgangen er ulagret (utenfor AC); stilene i `Gjennomgangsindikator.css` (stil, lav); `.app-header`-layout ved smal bredde (M1 OK i Edge og Chrome ved 1366/1920); `Åpne måned` fra meldingsstripen i F7 uten synlig effekt (lav; `vistManed` nullstilles ved «← Til årshjulet»); F2-årsskifte mot `valgtAr` (spec sier «kalenderåret valgt i F1», dvs. tilsiktet); FR-21-kommentar (kommentar); aria-live-annonsering (dekket av M3 OK, Narrator); posisjonsbaserte `getAllByRole`-spørringer (stil); manglende test av «Ny aktivitet» under aktiv gjennomgang (lav).
+
+**Status etter review (2026-12-13):** ingen brudd på akseptansekriteriene funnet. Gjenstår **to testpatcher**. Etter BMAD-regelen gir åpne patcher `in-progress`; per Elias' instruks er `sprint-status.yaml` **ikke** endret, og storyen står fortsatt `review`. `done` krever at patchene er håndtert eller avvist av en person og at reviewen godkjennes av et annet gruppemedlem enn forfatteren.
