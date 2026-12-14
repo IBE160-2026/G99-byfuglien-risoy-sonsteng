@@ -161,3 +161,6 @@
 - [ ] 2026-12-14 [fridrift-logg4-og-logg9-10](975-2026-12-14-16-57-00-fridrift-logg4-og-logg9-10.md) — Prioritet 3–8 (loggkontrollgrunnlag, #67-vedtak, reviews, C-5, Safari-retest, BMAD) ikke påbegynt
 - [ ] 2026-12-14 [fridrift-logg4-og-logg9-10](975-2026-12-14-16-57-00-fridrift-logg4-og-logg9-10.md) — Lars må sende til-kontroll-elias-sebastian.md (kontrollgrunnlag logg 13, 8, 12, 19, 15–17 blokkert)
 - [ ] 2026-12-14 [fridrift-logg4-og-logg9-10](975-2026-12-14-16-57-00-fridrift-logg4-og-logg9-10.md) — #67 head b3554b2 venter på Lars' godkjenning; fornyet Approve på #30 og #89 er Elias' avgjørelse
+- [ ] 2026-12-14 [fridrift-logg4-og-logg9-10](975-2026-12-14-16-57-00-fridrift-logg4-og-logg9-10.md) — Safari-retest S1–S3 på kandidat 4087dc5 (instruks i docs/testplan/safari-og-c5-retest-2026-12-14-klargjoring.md); Elias utfører
+- [ ] 2026-12-14 [fridrift-logg4-og-logg9-10](975-2026-12-14-16-57-00-fridrift-logg4-og-logg9-10.md) — ny ekstern C-5: README kloner main, ikke kandidaten; trenger deltaker og avklaring med Lars
+- [ ] 2026-12-14 [fridrift-logg4-og-logg9-10](975-2026-12-14-16-57-00-fridrift-logg4-og-logg9-10.md) — A, B, C og E (#88, #85, #87, #19) ubesvart og ikke dokumentert
