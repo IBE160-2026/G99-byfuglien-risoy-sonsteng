@@ -1,6 +1,6 @@
 # NFR-6: formelle målinger på sluttkandidat `4087dc5` (14.12.2026)
 
-**Status: kjørt av KI-agent, menneskelig vurdering gjenstår.** Metode: testplan §3.2 og `scripts/nfr6/README.md`. Tidligere målinger (11.12 på `daad55e`, foreløpig 14.12 på `c86a73e`) beholdes som historikk.
+**Status: godkjent av Lars Tellef Risøy 14.12.2026** som menneskelig vurdering av det rapporterte resultatet, med forbeholdene under. Målingen er kjørt av KI-agent. Godkjenningen omfatter ikke projektortest eller andre uutførte manuelle tester. Metode: testplan §3.2 og `scripts/nfr6/README.md`. Tidligere målinger (11.12 på `daad55e`, foreløpig 14.12 på `c86a73e`) beholdes som historikk.
 
 ## Miljø
 - 14.12.2026 kl. 15.49, Surface Book 2 (i7-8650U, 8 GB), Windows 11 Pro, **på nettstrøm** før og etter.
@@ -8,8 +8,15 @@
 - Kandidat `4087dc5` (integrasjonsbranch, ikke `main`), bygget med `npm run build`.
 - 300 fiktive aktiviteter (`FIKTIV-nfr6-300-aktiviteter.json`). Ingen struping.
 
+## Kontrollerte forutsetninger for godkjenningen
+- **Datasett:** `docs/testplan/planfiler/FIKTIV-nfr6-300-aktiviteter.json` (SHA-256 `ac21927c…`), uendret siden den første formelle målingen. 300 aktiviteter: 75 i 2025, 150 i 2026, 75 i 2027; 20 i mars 2026; 107 flerdagers; alle ni kategorier (Ø 36, U 36, M 35, E 33, P 33, L 33, F 32, S 32, A 30).
+- **Metode:** vedtatt automatisert metode (testplan §3.2), `scripts/nfr6/maal-spor.mjs`, uendret siden 11.12. N1–N5 × 3 i Edge og Chrome; hver måling avsluttes først når sluttbetingelsen i `sluttbetingelser.mjs` er oppfylt. Ingen forkastet eller kjørt om.
+- **Avhengigheter:** installerte pakker samsvarer med `package-lock.json` (SHA-256 `f737fe32…`); 0 avvik (75 valgfrie plattformpakker er ikke installert).
+- **Råmålinger:** alle 30 under; verktøyets oppsummeringer og SHA-256 for de 30 sporfilene i `nfr6-maling-2026-12-14/`.
+- **Gyldighet for `main`:** kontrolleres når endelig leveranse ligger der. Er `client/`, `server/`, `shared/`, låsefilen og måleforutsetningene uendret fra `4087dc5`, gjenbrukes resultatet; ellers vurderes ny måling.
+
 ## Avvik og begrensninger
-- Kjøreinstruksen sier `main`; her er sluttkandidaten målt. `npm ci` ble ikke kjørt på nytt (installasjonen fra kandidatkjøringen er brukt).
+- Kjøreinstruksen sier `main`; her er sluttkandidaten målt. `npm ci` ble ikke kjørt på nytt; installasjonen er i stedet kontrollert mot låsefilen.
 - Fysisk skjerm er 3000 × 2000, ikke 1920 × 1080; bare viewporten er satt.
 - Claude Code og vanlige bakgrunnsprosesser var åpne (ca. 1 GB ledig minne). Ingen andre Node-prosesser eller appinstanser kjørte ved start.
 - «+N flere» viser bare at overflyt finnes; DOM-innhold er ikke bevis for ferdig tegnede piksler; én maskin.

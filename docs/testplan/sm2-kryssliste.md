@@ -387,3 +387,9 @@ Ingen kravstatus er endret. Se Review Findings i specene (PR #87).
 
 - Full Vitest 2657 av 2657, typecheck og build OK, sensorprøve i Chrome 16/16 (koordinerende KI-økt).
 - **NFR-6:** 30 av 30 under 1 s på nettstrøm, se `nfr6-formell-maling-2026-12-14.md`. Menneskelig vurdering gjenstår; NFR-6 endrer ikke status før den er gjort.
+
+### 10.12 NFR-6 godkjent (14.12, gjelder foran 10.11)
+
+- **NFR-6: oppfylt på kandidat `4087dc5`.** Lars har godkjent målingen (30 av 30 under 1 s) som menneskelig vurdering, med dokumenterte forbehold. Se `nfr6-formell-maling-2026-12-14.md`.
+- Telling på `4087dc5`: **38 oppfylt, 9 delvis** (FR-13, FR-21, NFR-4, NFR-5, NFR-7, NFR-8, NFR-9, C-1, C-8), **1 ikke oppfylt** (C-5).
+- Tallene gjelder kandidaten, ikke `main`. Gyldigheten kontrolleres når leveransen ligger på `main`. Projektortest og øvrige manuelle tester er ikke bestått ved denne godkjenningen.
