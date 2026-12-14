@@ -417,3 +417,18 @@ Ingen status er endret. Sebastians resultater fra 3.11 er tatt på `87ce12d`/`67
 - Nye hoder `e829552` (#64) og `739d3f0` (#86). Eneste produktfilendring siden hodene i kandidaten er at en ubrukt import er fjernet i `AktivtForslag.tsx`, pluss tester.
 - Vurdering (KI): NFR-6-målingen og testresultatene på `4087dc5` gjelder fortsatt for `4087dc5`. De er ikke testbevis for de nye hodene eller for `main`.
 - Å flette `739d3f0` inn i kandidaten gir konflikt i `tests/client/Gjennomgang.test.tsx`. Endelig `main` må få full kjøring, og NFR-6 sjekkes mot den SHA-en.
+
+### 10.15 Lars' manuelle testøkt på `4087dc5` (14.12): bare tastatur
+
+Utført av Lars Tellef Risøy, demo-modus, egen planfil. Nettleser, versjon og oppløsning er ikke oppgitt. Ført av KI etter Lars' rapport.
+
+| ID | Innhold | Resultat |
+| --- | --- | --- |
+| K1 | Tomt skjema, feilmeldinger, fokus og Esc | Bestått |
+| K2 | Ugyldig datointervall og blokkert lagring | Bestått |
+| K3 | Oppretting og lagring | Bestått |
+| K4 | Redigering uten duplikater | Bestått |
+| K5 | Avbrutt og bekreftet sletting | Bestått |
+
+- **UX-observasjon:** datovelgeren åpner på inneværende måned, ikke måneden til datoen som står i feltet. Ikke vurdert som kravbrudd; følges opp med Sebastian.
+- **Status:** ingen endring. NFR-7 venter på B6 (Sebastian), NFR-4 på D1–D4 og D7.
