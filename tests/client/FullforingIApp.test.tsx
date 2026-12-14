@@ -255,6 +255,40 @@ describe('F7 → F8 → lagring → F1', () => {
     expect(screen.queryByText(/Gjennomgang pågår/)).toBeNull();
   });
 
+  // V2 (manual check 13.12.2026): Narrator did not read the message when it was put into the live region
+  // in the same frame as the review view closed. Same rule as after discarding (D2).
+  it('setter «Ingen aktiviteter ble lagret.» inn i en senere ramme enn den F7 lukkes i (V2)', async () => {
+    await tilF7();
+    avvis();
+    avvis();
+    avvis();
+    await tilOppsummeringen();
+    const levende = document.querySelector('[aria-live="polite"]')!;
+    let ramme = 0;
+    let teller = true;
+    const tell = () => {
+      ramme += 1;
+      if (teller) requestAnimationFrame(tell);
+    };
+    requestAnimationFrame(tell);
+    let lukket: number | null = null;
+    let innsatt: number | null = null;
+    const observator = new MutationObserver(() => {
+      if (screen.queryByRole('heading', { name: 'Oppsummering' }) === null) lukket ??= ramme;
+      if (levende.textContent?.includes('Ingen aktiviteter ble lagret.')) innsatt ??= ramme;
+    });
+    observator.observe(document.body, { subtree: true, childList: true, characterData: true });
+    try {
+      fireEvent.click(fullfor());
+      await waitFor(() => expect(innsatt).not.toBeNull());
+    } finally {
+      observator.disconnect();
+      teller = false;
+    }
+    expect(lukket).not.toBeNull();
+    expect(innsatt!).toBeGreaterThan(lukket!);
+  });
+
   it('gjennomgangen åpnet fra månedsvisningen: fullføring gir F1 (årshjulet)', async () => {
     commit = () => {
       plan = sluttplan();
