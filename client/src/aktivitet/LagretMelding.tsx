@@ -1,7 +1,7 @@
 import type { ComponentProps } from 'react';
 import type { Aktivitet } from '../../../shared/api';
 import { bererAr, bererManed, formaterPeriode, manedFor, type Maned } from '../../../shared/dato';
-import { FORKASTET_MELDING } from '../analyse/ForkastGjennomgang';
+import { FORKASTET_ETTER_UKJENT_MELDING, PLAN_IKKE_HENTET_TILLEGG, FORKASTET_MELDING } from '../analyse/ForkastGjennomgang';
 import { manedOgAr } from '../felles/manednavn';
 import { Meldingsstripe } from '../felles/Meldingsstripe';
 import type { Slettemelding } from './Slettebekreftelse';
@@ -20,6 +20,9 @@ interface LagretMeldingProps {
   slettemelding?: Slettemelding | null;
   /** The number of the discarded review the message is about (Story 3.8), or null. */
   forkastet?: number | null;
+  /** An earlier attempt to save the discarded review has an unknown outcome. */
+  forkastetEtterUkjent?: boolean;
+  planIkkeHentet?: boolean;
   vist: VistPeriode;
   /** Opens the month view. */
   onApneManed: (maned: Maned) => void;
@@ -32,12 +35,12 @@ interface LagretMeldingProps {
  * shown period, so the added sentence and the link follow the view and disappear
  * when a period with the activity is shown.
  */
-export function LagretMelding({ aktivitet, slettemelding, forkastet, vist, onApneManed, onLukk }: LagretMeldingProps) {
+export function LagretMelding({ aktivitet, slettemelding, forkastet, forkastetEtterUkjent, planIkkeHentet, vist, onApneManed, onLukk }: LagretMeldingProps) {
   return (
     <Meldingsstripe onLukk={onLukk}>
       {/* Keyed, so a new save is new content to the live region also when the text is the same. */}
       {forkastet != null ? (
-        <span key={`forkastet-${forkastet}`}>{FORKASTET_MELDING}</span>
+        <span key={`forkastet-${forkastet}`}>{forkastetEtterUkjent ? FORKASTET_ETTER_UKJENT_MELDING : FORKASTET_MELDING}{planIkkeHentet ? ` ${PLAN_IKKE_HENTET_TILLEGG}` : ''}</span>
       ) : slettemelding ? (
         <span key={`slettet-${slettemelding.id}`}>{slettemelding.tekst}</span>
       ) : (

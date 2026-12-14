@@ -479,8 +479,8 @@ describe('POST /api/review/commit (FR-25, FR-26, NFR-1)', () => {
         });
         expect(feil.details).toEqual({
           aktiviteter: [
-            { indeks: 1, felt: { sluttdato: { status: 'ugyldig', arsak: 'sluttdato er før startdato' } } },
-            { indeks: 3, felt: { merknader: { status: 'ugyldig', arsak: expect.stringMatching(/^1 tegn for mye\./) } } },
+            { indeks: 1, felt: { sluttdato: { status: 'ugyldig', arsak: 'Sluttdato kan ikke være før startdato.' } } },
+            { indeks: 3, felt: { merknader: { status: 'ugyldig', arsak: expect.stringMatching(/^Merknaden er 1 tegn for lang/) } } },
           ],
         });
         expect(feil.message).toBe(feltMaaRettes(2, 4));

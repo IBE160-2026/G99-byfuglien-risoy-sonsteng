@@ -393,6 +393,17 @@
   summary: Går brukeren fra F7 til F1 mens planen ikke er hentet (henter eller feil), finnes det ingen hjul som kan ta fokus, og fokus faller til `body` (low).
   evidence: `tilArsvisning` løser det med «Ny aktivitet», men den knappen finnes ikke i F7. Trenger en fokusvei, for eksempel «Gå til gjennomgangen». Tas i 3.10 (tastaturkontroll).
 
+
+## Deferred from: bmad-build av spec-3-11-ux-polering-av-kjerneflyten.md (2026-12-13)
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-3-11-ux-polering-av-kjerneflyten.md`
+  summary: `App.test.tsx › når og viser 1999 og 2100` går noen ganger ut på tid (5 s) i full kjøring, så `npm test` er ikke pålitelig grønn lokalt (medium).
+  evidence: Sett på `daad55e` før Story 3.11 og i to fulle kjøringer 13.12; består alene og med `--testTimeout=30000`. Se `story-3-11-gjennomforing.md` kap. 7, 11 og 15.
+- source_spec: `_bmad-output/implementation-artifacts/spec-3-11-ux-polering-av-kjerneflyten.md`
+  summary: EXPERIENCE.md har fortsatt «? Kontroller:» og «! Må rettes: Ugyldig – …», og to beskrivelser av forslagsoversikten nevner ikke at godkjente forslag ikke viser «? Usikker» (medium).
+  evidence: Koden følger UX-02 og P04. UX-ordlyd eies av Sebastian; motsetninger mellom artefakter rettes etter AGENTS.md, ikke stille i en story.
+
+
 ## Avklaring av de tre åpne punktene fra Story 4.3 (2026-12-11)
 
 Gjort ved gjennomgang av `main` etter #58. Dette er en oversikt over faktisk status. **Ingen av de tre punktene er vedtatt:** de er forslag fra KI-agenten i Elias' økt, støttet av Lars 2026-12-12 (kommentar på #67) og Sebastian 2026-12-13 (B5–B7, kommentar på #67); Elias' bekreftelse gjenstår forutsatt gruppebekreftelse og at vedtatte krav ikke brytes. De regnes som vedtatt først når gruppen har bekreftet (arkitektur: Elias; Lars og Sebastian), og bekreftelsen føres i Story 4.3 med dato og navn. Forutsatt bekreftelse blokkerer ingen av dem at 4.3 settes til `done`; det som gjenstår for 4.3, er AC7 (manuell `TEKNISK-03` mot ekte modell).
@@ -408,6 +419,17 @@ Gjort ved gjennomgang av `main` etter #58. Dette er en oversikt over faktisk sta
 - source_spec: `_bmad-output/implementation-artifacts/spec-3-1-demo-modus-med-fiktive-testdokumenter-og-demo-svar.md`
   summary: `TextExtractor.trekkUt` tar ikke `AbortSignal`.
   evidence: `trekkUt(bytes, format)` i `server/core/ports.ts` har fortsatt ingen signal; verken `unpdf` eller mammoth får et. Fristen på 120 s gir likevel `ANALYSIS_TIMEOUT` også under uttrekket, og sperren holdes til uttrekket er ferdig (Story 4.2).
+  status: Åpen; foreslått akseptert restrisiko i v1 (ikke vedtatt): et hengende uttrekk kan ikke avbrytes og krever omstart. Foreslått å la stå til etter v1; uttrekkstid for en stor PDF er ikke målt.
+## Deferred from: bmad-build av spec-3-11-ux-polering-av-kjerneflyten.md (2026-12-13)
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-3-11-ux-polering-av-kjerneflyten.md`
+  summary: `App.test.tsx › når og viser 1999 og 2100` går noen ganger ut på tid (5 s) i full kjøring, så `npm test` er ikke pålitelig grønn lokalt (medium).
+  evidence: Sett på `daad55e` før Story 3.11 og i to fulle kjøringer 13.12; består alene og med `--testTimeout=30000`. Se `story-3-11-gjennomforing.md` kap. 7, 11 og 15.
+- source_spec: `_bmad-output/implementation-artifacts/spec-3-11-ux-polering-av-kjerneflyten.md`
+  summary: EXPERIENCE.md har fortsatt «? Kontroller:» og «! Må rettes: Ugyldig – …», og to beskrivelser av forslagsoversikten nevner ikke at godkjente forslag ikke viser «? Usikker» (medium).
+  evidence: Koden følger UX-02 og P04. UX-ordlyd eies av Sebastian; motsetninger mellom artefakter rettes etter AGENTS.md, ikke stille i en story.
+
+
   status: Vedtatt av gruppen 2026-12-14 som akseptert restrisiko i v1: et hengende uttrekk kan ikke avbrytes og krever omstart. Står til etter v1; uttrekkstid for en stor PDF er ikke målt.
 
 ## Intern UX-observasjon fra Safari-gjennomgangen (2026-12-12): mulig v2-forbedring
@@ -418,6 +440,18 @@ Gjort ved gjennomgang av `main` etter #58. Dette er en oversikt over faktisk sta
   summary: Elias foreslår at topplinjen flyttes til en venstrestilt sidemeny med faner (Årshjul, Aktivitetsoversikt, Filoversikt) som mulig v2-forbedring (low, intern UX-observasjon).
   evidence: Observasjon under gjennomgangen i Safari 18.6 (macOS Ventura 13.7.8); ikke et testresultat og ikke knyttet til S-01–S-06. Funksjonsfrysen gjelder, og forslaget er ikke et krav i PRD eller `epics.md`. Merknad (KI-agent, ikke Elias): «Aktivitetsoversikt» og «Filoversikt» finnes ikke som egne visninger i v1 (F1–F8), og v1 lagrer ikke opplastede dokumenter, så en filoversikt forutsetter en egen beslutning om lagring av dokumenter. Vurderes av UX-ansvarlig (Sebastian) ved en eventuell v2; ingen endring i v1.
   status: Åpen, utsatt til v2.
+
+## Deferred from: code review of spec-3-11-ux-polering-av-kjerneflyten (2026-12-13)
+
+- **F8-meldingen ved automatisk åpning (medium, ikke verifisert):** `Oppsummering.tsx` fyller regionen i en `useEffect` rett etter montering. `App.tsx` (D2) bruker to animasjonsrammer fordi Narrator ellers ikke leste. Avgjøres med Narrator-kontroll (manuell testprotokoll).
+- **UX-spinene henger etter (medium):** i tillegg til punktet over om EXPERIENCE.md: månedsnavigasjonen beskrives fortsatt med ◀/▶ (EXPERIENCE.md og DESIGN.md), telleren med gammel ordlyd, DESIGN.md foreskriver «! Må rettes:»/«? Kontroller:» og mangler rammen på fremdriftslinjen. Eier: Sebastian.
+  status: Rettet 13.12 etter gruppevedtaket (EXPERIENCE.md og DESIGN.md samstemt med vedtatte kriterier). Gjelder også EXPERIENCE/P04-punktet fra bmad-build over.
+
+## Deferred from: intern pilot, F7 ved 800 px (2026-12-13)
+
+- Det lukkede kategorivalget kutter lange navn når F7 har tre soner ved ca. 800 px (sonen er 223 px). Listen viser hele navnet. En retting krever annet soneoppsett (low). Eier av vurderingen: Sebastian.
+
+
 
 ## Deferred from: code review of spec-4-1-analysere-dokument-med-anthropic-sprakmodellen.md (2026-12-14)
 
@@ -446,3 +480,10 @@ Gjort ved gjennomgang av `main` etter #58. Dette er en oversikt over faktisk sta
   summary: En ekstern deltaker uten erfaring med programmering og terminal trengte hjelp til det tekniske oppsettet (`npm ci` virket stillestående, vanskelig å finne prosjektmappen og testdokumentene på Windows, første analyse startet i vanlig modus uten modellkonfigurasjon) og opplevde README som vanskelig å lese. Etter korrekt oppstart med `npm run demo` gjennomførte deltakeren kjerneflyten selvstendig (medium: C-5-kravet «bare README» er ikke oppfylt).
   evidence: Elias' rapport og rånotat 13.12 (ikke et verifisert ordrett sitat). README-versjonen og om klonen var ren er ikke notert; `README.md` på `main` mangler `git clone` og filplassering, som #30 og #74 har. Ingen kodeendring under funksjonsfrysen. Forslag til README-forbedringer og om C-5 skal gjentas på sluttbygget står i resultatfilen, avsnitt 4, og avgjøres av Lars og gruppen.
   status: Åpen; avventer gruppebeslutning.
+## Deferred from: code review of spec-4-1-analysere-dokument-med-anthropic-sprakmodellen.md (2026-12-14)
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-4-1-analysere-dokument-med-anthropic-sprakmodellen.md`
+  summary: Instruksjonen har ingen regel for gjentakende aktiviteter, avlyste eller historiske datoer eller tabellrader delt over linjer (maybe-false; ikke målt).
+  evidence: `prompts/analyse/`. En endring krever ny eval-kjøring, og nye betalte kjøringer er ikke godkjent.
+
+

@@ -78,7 +78,10 @@ describe('app shell', () => {
   it('shows the product name in the top bar', async () => {
     await start();
     const header = screen.getByRole('banner');
-    expect(within(header).getByText('Årshjul (arbeidstittel)')).toBeTruthy();
+    // #88: the product name in smaller text above the main heading.
+    const navn = header.querySelector('.app-header__product')!;
+    expect([...navn.children].map((b) => b.textContent)).toEqual(['Sambandet v1', 'Årshjul']);
+    expect(header.textContent).not.toMatch(/arbeidstittel/i);
   });
 
   it('has one main region after the top bar, so tab order is top bar → main content', async () => {
@@ -318,13 +321,13 @@ describe('F1: tegnforklaring', () => {
 });
 
 describe('F1: kalenderår', () => {
-  it('bytter hjul og velger med ◀, ▶ og nabotallene, uten nye kall', async () => {
+  it('bytter hjul og velger med årsknappene (‹ og ›), uten nye kall', async () => {
     await start();
     for (const [knapp, ar] of [
       [() => forrige(), '2025'],
       [() => neste(), '2026'],
-      [() => within(velger()).getByRole('button', { name: '2027' }), '2027'],
-      [() => within(velger()).getByRole('button', { name: '2026' }), '2026'],
+      [() => neste(), '2027'],
+      [() => forrige(), '2026'],
     ] as const) {
       fireEvent.click(knapp());
       expect(valgtAr()).toBe(ar);
@@ -679,8 +682,8 @@ describe('F2: «Ny aktivitet»', () => {
     expect(felt(/^Startdato/).value).toBe('');
     expect(felt(/^Sluttdato/).value).toBe('');
     for (const navn of ['startdato', 'sluttdato']) {
-      // Also when the field holds text.
-      fireEvent.change(felt(new RegExp(`^${navn}`, 'i')), { target: { value: '24.12.2026' } });
+      // Also when the field holds text that is not a date; a valid date decides the month instead (14.12).
+      fireEvent.change(felt(new RegExp(`^${navn}`, 'i')), { target: { value: '24.13.2026' } });
       fireEvent.click(knapp(`Åpne datovelger for ${navn}`));
       const velgeren = screen.getByRole('group', { name: `Datovelger for ${navn}` });
       expect(within(velgeren).getByText('Mars 2026')).toBeTruthy();
@@ -1009,13 +1012,16 @@ describe('F2: dagsoversikten', () => {
   });
 
   it.each([
-    ['◀', 'Forrige måned: Februar 2026', 'Neste måned: Mars 2026'],
-    ['▶', 'Neste måned: April 2026', 'Forrige måned: Mars 2026'],
+    ['‹', 'Forrige måned: Februar 2026', 'Neste måned: Mars 2026'],
+    ['›', 'Neste måned: April 2026', 'Forrige måned: Mars 2026'],
   ])('er lukket etter %s, også når man går tilbake', async (_navn, bort, tilbake) => {
     await apneListen();
-    fireEvent.click(knapp(bort));
+    const bortKnapp = knapp(bort);
+    act(() => bortKnapp.focus());
+    fireEvent.click(bortKnapp);
     expect(dagsoversikten()).toBeNull();
-    expect(document.activeElement).toBe(sidetittel());
+    // P03: a change made with a button leaves the focus on that button.
+    expect(document.activeElement).toBe(bortKnapp);
     fireEvent.click(knapp(tilbake));
     expect(sidetittel().textContent).toBe('Mars 2026');
     expect(dagsoversikten()).toBeNull();
@@ -1500,13 +1506,14 @@ describe('F4: redigering fra visningene (Story 2.5)', () => {
     expect(hentinger()).toHaveLength(1);
   });
 
-  it('datovelgeren i redigeringen åpner på vist måned', async () => {
+  it('datovelgeren i redigeringen åpner på aktivitetens dato, ikke på vist måned', async () => {
     await startMedRedigering([{ ...aktivitet('2026-02-25', '2026-03-03'), tittel: 'Over skiftet' }]);
     fireEvent.click(maned(3));
     fireEvent.click(blokker('Over skiftet')[0]!);
     fireEvent.click(knapp('Rediger'));
     fireEvent.click(knapp('Åpne datovelger for startdato'));
-    expect(document.querySelector('.datovelger')!.textContent).toMatch(/mars 2026/i);
+    expect(document.querySelector('.datovelger')!.textContent).toMatch(/februar 2026/i);
+    expect(document.activeElement?.getAttribute('aria-label')).toBe('25. februar 2026');
   });
 });
 

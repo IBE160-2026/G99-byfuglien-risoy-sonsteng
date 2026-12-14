@@ -1,14 +1,14 @@
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import type { Aktivitet } from '../../shared/api';
 import { bererAr, idag, type Maned } from '../../shared/dato';
-import { PRODUKTNAVN } from '../../shared/produkt';
+import { APPNAVN, PRODUKTNAVN } from '../../shared/produkt';
 import { AktivitetModal } from './aktivitet/AktivitetModal';
 import { LagretMelding } from './aktivitet/LagretMelding';
 import { NyAktivitetModal } from './aktivitet/NyAktivitetModal';
 import { AnalyseModal } from './analyse/AnalyseModal';
 import { Gjennomgang } from './analyse/Gjennomgang';
 import { Gjennomgangsindikator } from './analyse/Gjennomgangsindikator';
-import { Gjennomgangsteller } from './analyse/Gjennomgangsteller';
+import { skalGaTilOppsummering } from './analyse/automatiskOppsummering';
 import { tilGjennomgangForslag } from './analyse/gjennomgangsberegning';
 import {
   fokusHandtert,
@@ -25,11 +25,12 @@ import { Arvelger } from './arshjul/Arvelger';
 import { Tegnforklaring } from './arshjul/Tegnforklaring';
 import { DemoMerke, useDemoModus } from './DemoMerke';
 import { GaTilOppsummering } from './fullforing/GaTilOppsummering';
-import { Oppsummering, type FullforingResultat } from './fullforing/Oppsummering';
+import { Oppsummering, type FullforingResultat, type UsikkertForsok } from './fullforing/Oppsummering';
 import { Statusomrade } from './felles/Statusomrade';
 import { utilgjengelig } from './felles/utilgjengelig';
 import { Manedsnavigasjon } from './maned/Manedsnavigasjon';
 import { Manedsvisning } from './maned/Manedsvisning';
+import { PLAN_FRA_FOR_KALLET_MELDING } from './analyse/ForkastGjennomgang';
 import { hentOgGiVidere } from './plan/hentOgGiVidere';
 import { usePlan, type Plantilstand } from './plan/usePlan';
 import './App.css';
@@ -56,7 +57,11 @@ function statustekst(plan: Plantilstand, ar: number): string {
 }
 
 /** What the message strip can be about. */
-type Stripemelding = { lagret: Aktivitet } | { slettet: Slettemelding } | { fullfort: Slettemelding } | { forkastet: number };
+type Stripemelding =
+  | { lagret: Aktivitet }
+  | { slettet: Slettemelding }
+  | { fullfort: Slettemelding }
+  | { forkastet: number; etterUkjent: boolean; planIkkeHentet?: boolean };
 
 export interface AppEgenskaper {
   /** Read to find today's date; the system clock unless a test injects another. */
@@ -100,20 +105,44 @@ export function App({ klokke }: AppEgenskaper) {
   const [ventendeStripe, setVentendeStripe] = useState<Stripemelding | null>(null);
   const [analyseApen, setAnalyseApen] = useState(false);
   /** The review of the suggestions from an analysis (AD-2); null when there is none. The plan is never changed by it. */
-  const [gjennomgang, setGjennomgang] = useState<GjennomgangTilstand | null>(null);
-  /** The active suggestion, «Skjul»/«Vis alle forslag», the values, the choices and the focus target change only through this. */
-  const endreGjennomgang = useCallback(
-    (endring: Gjennomgangsendring) => setGjennomgang((g) => (g === null ? g : endring(g))),
-    [],
-  );
+  const [gjennomgang, setGjennomgangTilstand] = useState<GjennomgangTilstand | null>(null);
+  /** The latest review state, also between two events before the next rendering (Story 3.11, UX-08). */
+  const gjennomgangRef = useRef<GjennomgangTilstand | null>(null);
+  const setGjennomgang = useCallback((ny: GjennomgangTilstand | null) => {
+    gjennomgangRef.current = ny;
+    setGjennomgangTilstand(ny);
+  }, []);
+  /** True when F8 was opened by the last choice (UX-08); then it shows what the choice was. */
+  const [oppsummeringsmelding, setOppsummeringsmelding] = useState<string | null>(null);
   /** True when F7 is shown; false in F1/F2 while a review is active. Only a choice of view, not part of the review. */
   const [visGjennomgang, setVisGjennomgang] = useState(false);
   /** True when F8 (the summary) is shown instead of F7. Reset whenever F7 is left or the review ends. */
   const [visOppsummering, setVisOppsummering] = useState(false);
+  /**
+   * The active suggestion, «Skjul»/«Vis alle forslag», the values, the choices and the focus target change only through this.
+   * UX-08: when a choice takes the last unprocessed suggestion and nothing approved must be fixed, F8 opens by itself.
+   * Going back to F7 never opens F8 again, since only a choice can make the number of unprocessed go to 0.
+   */
+  const endreGjennomgang = useCallback((endring: Gjennomgangsendring) => {
+    const fra = gjennomgangRef.current;
+    if (fra === null) return;
+    const til = endring(fra); // `endring` must be pure
+    if (til === fra) return;
+    if (skalGaTilOppsummering(fra, til)) {
+      setOppsummeringsmelding(til.kunngjoring?.tekst ?? null);
+      setGjennomgang({ ...til, kunngjoring: null, fokusmal: null });
+      setVisOppsummering(true);
+    } else {
+      setGjennomgang(til);
+    }
+  }, [setGjennomgang]);
   const iGjennomgang = gjennomgang !== null && visGjennomgang;
   const erF7 = iGjennomgang && !visOppsummering;
   const erF8 = iGjennomgang && visOppsummering;
   const fullforTeller = useRef(0);
+  const [utenHjul, setUtenHjul] = useState(0);
+  /** A commit with unknown outcome belongs to the review, not to F8, which can be left (Story 3.7b). */
+  const usikkertForsok = useRef<UsikkertForsok | null>(null);
   /** Counts discarded reviews, so every message is new to the live region; focus follows. */
   const [forkastinger, setForkastinger] = useState(0);
   const opplastingArsakId = useId();
@@ -139,20 +168,41 @@ export function App({ klokke }: AppEgenskaper) {
   function tilArshjuletFraGjennomgang() {
     setVisGjennomgang(false);
     setVisOppsummering(false);
+    setOppsummeringsmelding(null);
     setVistManed(null);
     setFokusTilHjulet(plan.status === 'klar');
+    if (plan.status !== 'klar') setUtenHjul((n) => n + 1);
+    // The message may ask the user to check the plan, so it must not be the plan from before the call.
+    const forsok = usikkertForsok.current;
+    if (forsok !== null) {
+      // Only true to say while no plan has been fetched since the attempt.
+      const fraForKallet = !forsok.planHentet;
+      void hentOgGiVidere(startHenting).then((u) => {
+        if (u.utfall === 'hentet') forsok.planHentet = true;
+        else if (fraForKallet) setVentendeStripe({ fullfort: { id: `plan-ikke-hentet-${++fullforTeller.current}`, tekst: PLAN_FRA_FOR_KALLET_MELDING } });
+      });
+    }
   }
 
   /** Ends the review without saving: F1 in the chosen calendar year, and nothing is sent (Story 3.8). */
   function forkastGjennomgangen() {
+    const etterUkjent = usikkertForsok.current !== null;
+    usikkertForsok.current = null;
     setGjennomgang(null);
     setVisGjennomgang(false);
     setVisOppsummering(false);
+    setOppsummeringsmelding(null);
     setVistManed(null);
     setSistBesokt(null);
     setFokusTilHjulet(false);
     setStripe(null);
-    setVentendeStripe({ forkastet: forkastinger + 1 });
+    const melding = { forkastet: forkastinger + 1, etterUkjent };
+    if (!etterUkjent) setVentendeStripe(melding);
+    // The user is told to check the plan: fetch it first, and say so if it cannot be fetched.
+    else {
+      setVentendeStripe(null);
+      void hentOgGiVidere(startHenting).then((u) => setVentendeStripe({ ...melding, planIkkeHentet: u.utfall !== 'hentet' }));
+    }
     setForkastinger(forkastinger + 1);
   }
 
@@ -164,12 +214,16 @@ export function App({ klokke }: AppEgenskaper) {
     setGjennomgang(null);
     setVisGjennomgang(false);
     setVisOppsummering(false);
+    setOppsummeringsmelding(null);
     setVistManed(null);
     setSistBesokt(null);
     setValgtAr(r.nyttValgtAr);
     setFokusTilHjulet(plan.status === 'klar' || r.plan !== null);
-    setVentendeStripe(null);
-    setStripe({ fullfort: { id: `fullfort-${++fullforTeller.current}`, tekst: r.melding } });
+    if (plan.status !== 'klar' && r.plan === null) setUtenHjul((n) => n + 1);
+    // Like after discarding (D2): the review view closes and the live region is back in the tree two frames later;
+    // text put in the same frame was not read by Narrator (V2, 13.12.2026; passed retest, root cause not confirmed).
+    setStripe(null);
+    setVentendeStripe({ fullfort: { id: `fullfort-${++fullforTeller.current}`, tekst: r.melding } });
   }
 
   // D2: a modal closes and the background stops being inert in one commit. Text
@@ -194,6 +248,11 @@ export function App({ klokke }: AppEgenskaper) {
     if (forkastinger > 0) lastOppRef.current?.focus();
   }, [forkastinger]);
 
+  // F8 or F7 closed without a wheel to take the focus (NFR-7).
+  useLayoutEffect(() => {
+    if (utenHjul > 0) nyAktivitetRef.current?.focus();
+  }, [utenHjul]);
+
   // «Skjul» in F7 disappears when used; «Vis alle forslag» in the top bar takes the focus (fokusmal, Story 3.4).
   const fokusmal = gjennomgang?.fokusmal ?? null;
   useLayoutEffect(() => {
@@ -205,7 +264,10 @@ export function App({ klokke }: AppEgenskaper) {
   return (
     <div className="app">
       <header className="app-header">
-        <span className="app-header__product">{PRODUKTNAVN}</span>
+        <span className="app-header__product">
+          <span className="app-header__navn">{PRODUKTNAVN}</span>
+          <span>{APPNAVN}</span>
+        </span>
         {erF7 && (
           // F7 has its own top bar (3.6): no year picker, month navigation, «Ny aktivitet» or «Last opp dokument».
           <button
@@ -283,9 +345,12 @@ export function App({ klokke }: AppEgenskaper) {
             {`Vis alle forslag (${gjennomgang.forslag.length})`}
           </button>
         )}
-        {/* Always visible while a review is active (FR-21). */}
-        {erF7 && <Gjennomgangsteller behandling={gjennomgang.behandling} />}
-        {erF7 && <GaTilOppsummering forslag={tilGjennomgangForslag(gjennomgang)} onGaTil={() => setVisOppsummering(true)} />}
+        {/* The review status (FR-21) stands under the heading in F7 (Story 3.11, P08), always visible there. */}
+        {erF7 && <GaTilOppsummering forslag={tilGjennomgangForslag(gjennomgang)} onGaTil={() => {
+            // A manual open never shows the message of an earlier automatic one (UX-08).
+            setOppsummeringsmelding(null);
+            setVisOppsummering(true);
+          }} />}
         {(gjennomgang?.demoMode ?? demoModus) && <DemoMerke />}
       </header>
       {gjennomgang !== null && !visGjennomgang && (
@@ -303,6 +368,8 @@ export function App({ klokke }: AppEgenskaper) {
         // One slot for every text message: a deleted activity or a completed review.
         slettemelding={stripe && 'slettet' in stripe ? stripe.slettet : stripe && 'fullfort' in stripe ? stripe.fullfort : null}
         forkastet={stripe && 'forkastet' in stripe ? stripe.forkastet : null}
+        forkastetEtterUkjent={stripe !== null && 'forkastet' in stripe && stripe.etterUkjent}
+        planIkkeHentet={stripe !== null && 'forkastet' in stripe && stripe.planIkkeHentet === true}
         vist={vistManed ?? { ar: valgtAr }}
         // The link disappears when used; the month view puts the focus on its title.
         onApneManed={setVistManed}
@@ -317,10 +384,13 @@ export function App({ klokke }: AppEgenskaper) {
         {erF8 ? (
           // F8. `planFor` is always the plan shown now (a binding requirement of Story 3.7b).
           <Oppsummering
+            usikkert={usikkertForsok}
             forslag={tilGjennomgangForslag(gjennomgang)}
             valgtAr={valgtAr}
             planFor={plan.status === 'klar' ? plan.aktiviteter : null}
+            sisteMelding={oppsummeringsmelding}
             onTilbake={() => {
+              setOppsummeringsmelding(null);
               setVisOppsummering(false);
               endreGjennomgang((g) => ({ ...g, fokusmal: 'overskrift' }));
             }}
@@ -386,8 +456,10 @@ export function App({ klokke }: AppEgenskaper) {
       {analyseApen && (
         <AnalyseModal
           onForslag={(resultat) => {
+            usikkertForsok.current = null;
             setGjennomgang(startGjennomgang(resultat, resultat.filnavn));
             setVisOppsummering(false);
+            setOppsummeringsmelding(null);
             setVentendeStripe(null);
             // A message about an earlier review does not belong to this one.
             setStripe((s) => (s && ('forkastet' in s || 'fullfort' in s) ? null : s));

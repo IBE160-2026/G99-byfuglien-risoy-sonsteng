@@ -529,3 +529,8 @@ Elias Wahlquist Sønsteng har selv lest loggen, med støtte fra Claude og ChatGP
 - Endret etter at kontrollpakken ble laget 14.12 kl. 16.50: presiseringen om NFR-6 under «Testing» og seksjonen «Egen innholdskontroll». Det er ikke bekreftet at Elias har lest disse to tilleggene.
 - Kontrollen gjelder KI-loggen. Den er ingen PR-godkjenning, godkjenner ikke prosessavvik og er ingen teknisk testverifikasjon.
 - Ført inn av KI-agent etter instruks fra Lars, med Elias' skrivetillatelse meddelt av Lars.
+
+## Tilleggskontroll 14.12.2026
+
+- Elias bekreftet 14.12.2026 kl. 18.01 tilleggskontroll av NFR-6-presiseringen og av skillet mellom Lars' egen innholdskontroll og Elias' uavhengige kontroll.
+- De tidligere forbeholdene opprettholdes. Ført inn av KI-agent etter instruks fra Lars, med Elias' skrivetillatelse meddelt av Lars.

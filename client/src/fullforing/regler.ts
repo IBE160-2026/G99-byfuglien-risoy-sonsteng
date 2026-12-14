@@ -53,15 +53,23 @@ export function hindringer(forslag: readonly GjennomgangForslag[]): Hindringer {
   };
 }
 
+/** The two sentences of the reason, apart, so the view can announce only the one about errors. */
+export function hindringsdeler(forslag: readonly GjennomgangForslag[]): { ubehandlet: string | null; medFeil: string | null } {
+  const { ubehandlet, medFeil } = hindringer(forslag);
+  return {
+    ubehandlet: ubehandlet === 0 ? null : ubehandlet === 1 ? '1 forslag er ikke behandlet.' : `${ubehandlet} forslag er ikke behandlet.`,
+    medFeil:
+      medFeil === 0 ? null : medFeil === 1 ? '1 godkjent forslag har felt som må rettes.' : `${medFeil} godkjente forslag har felt som må rettes.`,
+  };
+}
+
+export const HINDRING_INNLEDNING = 'Kan ikke gå til oppsummering ennå:'; // [FORELØPIG]
+
 /** The reason shown with the unavailable button, or null when the summary can be opened. */
 export function hindringstekst(forslag: readonly GjennomgangForslag[]): string | null {
-  const { ubehandlet, medFeil } = hindringer(forslag);
-  const deler: string[] = [];
-  if (ubehandlet > 0) deler.push(ubehandlet === 1 ? '1 forslag er ikke behandlet.' : `${ubehandlet} forslag er ikke behandlet.`);
-  if (medFeil > 0) {
-    deler.push(medFeil === 1 ? '1 godkjent forslag har felt som må rettes.' : `${medFeil} godkjente forslag har felt som må rettes.`);
-  }
-  return deler.length === 0 ? null : `Kan ikke gå til oppsummering ennå: ${deler.join(' ')}`; // [FORELØPIG]
+  const { ubehandlet, medFeil } = hindringsdeler(forslag);
+  const deler = [ubehandlet, medFeil].filter((d) => d !== null);
+  return deler.length === 0 ? null : `${HINDRING_INNLEDNING} ${deler.join(' ')}`;
 }
 
 /** The years an activity touches, ascending. Dates are ISO and valid when this is called. */

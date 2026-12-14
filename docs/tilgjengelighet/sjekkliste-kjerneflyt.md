@@ -6,6 +6,8 @@ Manuell sjekkliste for Story 3.10 (NFR-7, NFR-8). Akseptansekriteriene står i [
 
 Story 3.6–3.8 er på `main`. Kontrollene er gjennomført av Lars 11.12.2026; PR-en venter på Elias' review.
 
+> **Merknad 13.12.2026 (code review av Story 3.11):** Resultatene i denne listen gjelder bygget før Story 3.11. Ordlyden i F4-02, F4-05, F7-05, V-07, K-18, K-19 og P-08 («! Må rettes:», «? Kontroller:») er erstattet av nye feltmeldinger (UX-02), og statusfarger, knappene «Godkjenn»/«Avvis», fremdriftslinjen og den automatiske overgangen til F8 er nye. Ingen av disse er kontrollert her; se `story-3-11-manuell-testprotokoll.md` i `_bmad-output/implementation-artifacts/`. Historiske resultater er ikke endret.
+
 ## 1. Slik føres resultater
 
 - **Tomt felt betyr ikke kontrollert.**
@@ -485,6 +487,10 @@ NFR-6 er ikke et akseptansekriterium i Story 3.10; resultatet føres her fordi t
 |---|---|---|---|---|---|---|
 | Høyeste verdi, Edge | 65,6 | 75,5 | 70,8 | 45,5 | 69,9 | B · 11.12 · viewport 1920×1080; godkjent av Lars 12.12 |
 | Høyeste verdi, Chrome | 50,2 | 88,6 | 59,3 | 37,5 | 73,9 | B · 11.12 · viewport 1920×1080; godkjent av Lars 12.12 |
+
+### Formell måling 14.12.2026 på sluttkandidat `4087dc5`
+
+30 av 30 under 1 s (høyeste 109,3 ms), godkjent av Lars 14.12.2026 med dokumenterte forbehold. Miljø, datasett, alle målinger og forbehold: `docs/testplan/nfr6-formell-maling-2026-12-14.md`.
 
 ## 10. Funnlogg
 

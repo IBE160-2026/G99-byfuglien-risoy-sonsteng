@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type Ref } from 'react';
-import { formaterDato, type Maned } from '../../../../shared/dato';
+import { formaterDato, tolkVisningsdato, type Maned } from '../../../../shared/dato';
 import { useEtterMuseslipp } from '../../felles/useEtterMuseslipp';
 import { Datovelger } from './Datovelger';
 import type { Feltegenskaper } from './Feltegenskaper';
@@ -8,11 +8,11 @@ import { Feltramme } from './Feltramme';
 interface DatofeltProps extends Feltegenskaper {
   /** Used in the names of the date picker, for example «startdato». */
   feltnavn: string;
-  /** Today as ÅÅÅÅ-MM-DD; the picker opens on this month unless a start month is given. */
+  /** Today as ÅÅÅÅ-MM-DD; the picker opens on this month unless the field holds a date or a start month is given. */
   idag: string;
   /** The text input. */
   ref?: Ref<HTMLInputElement>;
-  /** The month the picker opens on instead, whatever the field holds. */
+  /** The month the picker opens on instead, when the field holds no valid date. */
   startmaned?: Maned;
 }
 
@@ -94,6 +94,7 @@ export function Datofelt({
             <Datovelger
               navn={`Datovelger for ${feltnavn}`}
               idag={idag}
+              startdato={tolkVisningsdato(verdi)}
               startmaned={startmaned}
               onVelg={(dato) => {
                 onEndre(formaterDato(dato));
@@ -135,7 +136,10 @@ export function Datofelt({
                 if (!sperret) setApen(!apen);
               }}
             >
-              <span aria-hidden="true">▦</span>
+              <svg className="felt-gruppe__ikon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+                <rect x="3.5" y="5" width="17" height="15.5" rx="2" fill="none" stroke="currentColor" strokeWidth="2" />
+                <path d="M3.5 10h17M8 3v4M16 3v4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+              </svg>
             </button>
           </div>
         )}
