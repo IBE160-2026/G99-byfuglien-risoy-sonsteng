@@ -56,13 +56,14 @@ export type Analysefeilkode = Extract<
 const FOR_STORT = 'Dokumentet er for stort til å behandles. Velg et mindre dokument.';
 const KAN_IKKE_LESES =
   'Dokumentet kan ikke leses. Skannede PDF-er og bilder støttes ikke. Bruk .docx eller tekstbasert PDF.';
-const DEMO_SETNING = 'Demo-modus finnes for støttede testdokumenter.';
+export const DEMO_SETNING = 'Demo-modus finnes for støttede testdokumenter.';
 
 /**
  * One Norwegian message per analysis code (NFR-4, Story 3.3a). The server
  * sends it as `message`, and the client is to use the same text when it checks
  * the file itself or gives up waiting (Story 3.3b and later). Only ANALYSIS_TIMEOUT, ANALYSIS_FAILED
- * and MODEL_NOT_CONFIGURED end with the sentence about demo mode (FR-20).
+ * and MODEL_NOT_CONFIGURED end with the sentence about demo mode (FR-20). The client adds the same
+ * sentence to the analysis failures that have no analysis code (see client/src/analyse/analyser.ts).
  */
 export const ANALYSEMELDINGER: Readonly<Record<Analysefeilkode, string>> = {
   FILE_TOO_LARGE: FOR_STORT,
